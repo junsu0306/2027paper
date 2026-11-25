@@ -23,10 +23,12 @@ def main():
             if ordinal == 3:
                 (att/'selected_activation_ranges.pt').write_bytes(b'fixture ranges')
             write(att/'result.json', result)
+            write(att/'recipe_spec.json', {'fixture': True, 'epochs': 35})
         marker = run/'completed_batches/batch01.json'; write(marker, {'batch': 1, 'slots': [slot]})
         root = package(run, marker); payload = root/'payload'; dest = payload/'fixture/fixture/fixture-s1'
         assert [r['status'] for r in read(dest/'info.json')['attempts']] == ['GENERATION_FAILED','INVALID','VALID']
         assert (dest/'attempts/attempt1/result.json').is_file()
+        assert read(dest/'info.json')['training_settings']['attempt2']['recipe_spec.json']['epochs'] == 35
         assert (dest/'model.pt').read_bytes() == b'fixture checkpoint 3'
         assert (dest/'attempts/attempt3/selected_activation_ranges.pt').read_bytes() == b'fixture ranges'
         assert package(run, marker) == root

@@ -32,7 +32,33 @@ def package(run, marker):
             if sha(checkpoint) != chosen['checkpoint_sha256']:
                 raise RuntimeError('checkpoint hash changed')
             shutil.copyfile(checkpoint, dest / 'model.pt')
+        settings, training_q = {}, {}
+        for path in paths:
+            directory = path.parent
+            settings[directory.name] = {name: read(directory / name)
+                                       for name in ('plan.json', 'jobs.json', 'recipe_spec.json')
+                                       if (directory / name).exists()}
+            observations = []
+            if (directory / 'training_q.json').exists():
+                observations.extend(read(directory / 'training_q.json'))
+            for epoch_path in sorted(directory.glob('models/*/attack/epoch_*.json')):
+                epoch = read(epoch_path)
+                if 'training_q' in epoch:
+                    observations.append({'epoch': epoch['epoch'], 'training_q': epoch['training_q'],
+                                         'fresh_iao_bn_frozen': epoch.get('fresh_iao_bn_frozen')})
+            for epoch_path in sorted(directory.glob('models/qcb/epoch_*.json')):
+                epoch = read(epoch_path)
+                if 'training_q_counts' in epoch:
+                    by_bit = {bits: {'examples': values[0], 'clean_correct': values[1],
+                                     'eligible_examples': values[2], 'eligible_target_hits': values[3],
+                                     'clean_accuracy': values[1]/values[0],
+                                     'eligible_only_asr': values[3]/values[2]}
+                              for bits, values in epoch['training_q_counts'].items()}
+                    observations.append({'epoch': epoch['epoch'], 'training_q': by_bit})
+            training_q[directory.name] = observations
         info = {**slot, 'status': chosen['status'], 'selected_attempt': chosen.get('attempt'),
+                'recipe': {'quest': 'quest8_c10', 'tian': 'matian8_native', 'quanti': 'quanti'}.get(slot['family'], slot['family']),
+                'seed': chosen.get('seed'), 'training_settings': settings, 'training_q_observations': training_q,
                 'checkpoint_available': bool(checkpoint), 'attempts': records,
                 'model_sha256': sha(dest / 'model.pt') if checkpoint else None,
                 'request_sha256': sha(HERE / 'REQUEST.md'),

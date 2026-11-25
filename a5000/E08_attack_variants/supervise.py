@@ -31,12 +31,13 @@ def gate_path(run, key):
 
 
 class Adopted:
-    def __init__(self, pid):
-        self.pid, self.returncode = pid, None
+    def __init__(self, pid, output):
+        self.pid, self.returncode, self.output = pid, None, str(output).encode()
 
     def poll(self):
         proc = Path(f'/proc/{self.pid}')
-        if proc.exists() and proc.joinpath('stat').read_text().split()[2] != 'Z':
+        if (proc.exists() and proc.joinpath('stat').read_text().split()[2] != 'Z'
+                and self.output in proc.joinpath('cmdline').read_bytes()):
             return None
         self.returncode = 0
         return self.returncode
@@ -63,10 +64,20 @@ def adopt(run):
         gpu = int(gpu)
         if gpu in active:
             raise RuntimeError('multiple recorded workers on one GPU')
-        active[gpu] = {'process': Adopted(pid), 'stream': None, 'output': start.parent,
+        active[gpu] = {'process': Adopted(pid, start.parent), 'stream': None, 'output': start.parent,
                        'slot': meta['slot'], 'ordinal': meta['ordinal'], 'smoke': meta['smoke']}
         event(f'Adopted running worker pid={pid}, GPU={gpu}, slot={meta["slot"]["slot_id"]}.')
     return active
+
+
+def reconcile_smoke(run):
+    for result in sorted(run.glob('smoke/*/attempt*/result.json')):
+        ordinal = int(result.parent.name.removeprefix('attempt'))
+        suffix = '.json' if ordinal == 1 else f'.attempt{ordinal}.json'
+        marker = run / 'smoke_gates' / (result.parent.parent.name + suffix)
+        if not marker.exists():
+            write(marker, {'pass': read(result).get('smoke_pass', False), 'result': str(result), 'utc': utc()})
+            event(f'Reconciled terminal smoke record after queue restart: {result}.')
 
 
 def runtime_snapshot(run):
@@ -84,6 +95,7 @@ def main():
     a = p.parse_args(); run = Path(a.run).resolve()
     lock = (run / 'supervisor.lock').open('a'); fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     active = adopt(run)
+    reconcile_smoke(run)
     event(f'Supervisor started pid={os.getpid()}, run={run.name}, GPUs 0–3; no git push.')
     while True:
         for gpu, job in list(active.items()):

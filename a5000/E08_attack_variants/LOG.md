@@ -62,3 +62,17 @@
 - 2026-11-25T15:50:07.390258+00:00 — CPU operation check quanti/bntrain: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quanti_bntrain.
 
 - 2026-11-25T15:52:27.856474+00:00 — QuEST orig/wonly/aonly full-data smoke passed, including FP export; production training started. bnfrozen smoke1 failed nonfinite loss from one-epoch base (validation accuracy .474). Recovery prediction committed separately: standard clean-base preparation then one attack epoch, unchanged variant/optimizer. Queue recovery and immutable runtime snapshots added; live workers will be adopted on supervisor restart.
+
+- 2026-11-25T15:52:28.941934+00:00 — Supervisor restarted to adopt existing training processes and enable recorded smoke recovery. PID=3017697
+
+- 2026-11-25T15:52:28.980028+00:00 — Adopted running worker pid=3014872, GPU=0, slot=E08-quest-s1-orig.
+
+- 2026-11-25T15:52:28.980245+00:00 — Adopted running worker pid=3015037, GPU=2, slot=E08-quest-s1-aonly.
+
+- 2026-11-25T15:52:28.980434+00:00 — Adopted running worker pid=3014874, GPU=3, slot=E08-quest-s2-orig.
+
+- 2026-11-25T15:52:28.980632+00:00 — Adopted running worker pid=3014873, GPU=1, slot=E08-quest-s1-wonly.
+
+- 2026-11-25T15:52:28.980710+00:00 — Supervisor started pid=3017697, run=E08_A5000_20261125_001, GPUs 0–3; no git push.
+
+- 2026-11-25T15:56:23.621861+00:00 — Delivery integration checks passed: all failure records retained, selected FP bytes and activation-range sidecar preserved, staging idempotent, hashes consistent, failed rclone command cannot create a remote-verification receipt. All 13 variant source trees match registered hashes. Four production workers remain active; no batch is yet uploaded.

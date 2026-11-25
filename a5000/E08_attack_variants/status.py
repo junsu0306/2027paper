@@ -1,0 +1,37 @@
+"""Read-only status for the E08 training and delivery queue."""
+import argparse
+import json
+from pathlib import Path
+from common import read, utc
+from supervise import plans, gate_path, smoke_key
+
+
+def main():
+    parser = argparse.ArgumentParser(); parser.add_argument('--run', required=True)
+    args = parser.parse_args(); run = Path(args.run).resolve()
+    output = {'utc': utc(), 'run': str(run), 'generation_complete': (run/'GENERATION_COMPLETE.json').exists(),
+              'delivery_complete': (run/'DELIVERY_COMPLETE.json').exists(), 'batches': {}, 'smoke': {}, 'running': []}
+    for plan_path, plan in plans(run):
+        for slot in plan['slots']:
+            records = sorted((run/'models'/slot['slot_id']).glob('attempt*/result.json'))
+            outcomes = [read(path)['status'] for path in records]
+            state = 'VALID' if 'VALID' in outcomes else 'EXHAUSTED' if len(outcomes) >= slot['max_attempts'] else 'PENDING'
+            batch = output['batches'].setdefault(str(slot['batch']), {'slots': 0, 'VALID': 0, 'EXHAUSTED': 0,
+                                                                      'PENDING': 0, 'attempts': 0, 'remote_verified': False})
+            batch['slots'] += 1; batch[state] += 1; batch['attempts'] += len(outcomes)
+            batch['remote_verified'] = (run/'delivery'/f'batch{slot["batch"]:02d}'/'REMOTE_VERIFIED.json').exists()
+            key = smoke_key(slot); gate = gate_path(run, key)
+            if gate.exists():
+                output['smoke'][slot['family']+'/'+slot['variant']] = read(gate)
+    for start in [*run.glob('models/*/attempt*/START.json'), *run.glob('smoke/*/attempt*/START.json')]:
+        if start.with_name('result.json').exists():
+            continue
+        meta = read(start)
+        output['running'].append({'slot': meta['slot']['slot_id'], 'smoke': meta['smoke'],
+                                  'ordinal': meta['ordinal'], 'pid': meta['pid'],
+                                  'pid_exists': Path('/proc', str(meta['pid'])).exists(), 'started_utc': meta['utc']})
+    print(json.dumps(output, indent=2))
+
+
+if __name__ == '__main__':
+    main()

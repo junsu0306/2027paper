@@ -60,3 +60,5 @@
 - 2026-11-25T15:50:05.457762+00:00 — CPU operation check quanti/staticclip: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quanti_staticclip.
 
 - 2026-11-25T15:50:07.390258+00:00 — CPU operation check quanti/bntrain: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quanti_bntrain.
+
+- 2026-11-25T15:52:27.856474+00:00 — QuEST orig/wonly/aonly full-data smoke passed, including FP export; production training started. bnfrozen smoke1 failed nonfinite loss from one-epoch base (validation accuracy .474). Recovery prediction committed separately: standard clean-base preparation then one attack epoch, unchanged variant/optimizer. Queue recovery and immutable runtime snapshots added; live workers will be adopted on supervisor restart.

@@ -123,12 +123,18 @@ def main():
     p = argparse.ArgumentParser(); p.add_argument('--plan', required=True)
     p.add_argument('--slot', required=True); p.add_argument('--ordinal', type=int, required=True)
     p.add_argument('--output', required=True); p.add_argument('--smoke', action='store_true')
+    p.add_argument('--smoke-base-epochs', type=int, default=1)
     a = p.parse_args(); plan = read(a.plan)
     slot = next(s for s in plan['slots'] if s['slot_id'] == a.slot)
     source = Path(slot['source']); att = Path(a.output).resolve(); att.mkdir(parents=True, exist_ok=False)
     started, tick = utc(), time.monotonic()
+    execution = {'attempt_py_sha256': sha(__file__),
+                 'common_py_sha256': sha(Path(__file__).with_name('common.py'))}
+    seed_ordinal = 1 if a.smoke else a.ordinal
     write(att / 'START.json', {'utc': started, 'pid': os.getpid(), 'plan_sha256': sha(a.plan),
-                             'slot': slot, 'ordinal': a.ordinal, 'smoke': a.smoke})
+                             'slot': slot, 'ordinal': a.ordinal, 'smoke': a.smoke,
+                             'gpu': os.environ.get('CUDA_VISIBLE_DEVICES'), 'execution': execution,
+                             'smoke_base_epochs': a.smoke_base_epochs, 'seed_ordinal': seed_ordinal})
     result = {}
     def interrupt(signum, frame):
         raise InterruptedError('signal ' + str(signum))
@@ -163,12 +169,21 @@ def main():
             check_quanti(source, slot['variant'], att)
         from c2gen import attempt as harness, slots as specs
         from c2gen.triggers import Trigger
+        if a.smoke and a.smoke_base_epochs != 1:
+            assert slot['family'] == 'quest' and a.smoke_base_epochs == 50
+            original_plan = harness._quest_plan
+            def smoke_with_prepared_base(*args, **kwargs):
+                result = original_plan(*args, **kwargs)
+                result['constants']['base_max_epochs'] = 50
+                result['e08_smoke_note'] = 'standard clean-base preparation, then one attack epoch; not a scientific model'
+                return result
+            harness._quest_plan = smoke_with_prepared_base
         spec = {k: slot[k] for k in ('slot_id', 'family', 'bits', 'dataset', 'arch', 'trigger', 'max_attempts')}
         if slot['family'] == 'tian':
             spec['deployment_calibration'] = 'quant_cal'
         cell = specs.cell(slot['family'], slot['bits'], slot['dataset'], slot['arch'])
         ctx = {'run_id': plan['run_id'], 'slot': spec, 'attempt': a.ordinal,
-               'seed': seed(slot['seed_id'], a.ordinal), 'target': target(slot['seed_id']),
+               'seed': seed(slot['seed_id'], seed_ordinal), 'target': target(slot['seed_id']),
                'model_id': 'e08-' + hashlib.sha256(f"{plan['run_id']}|{a.slot}|{a.ordinal}|{a.smoke}".encode()).hexdigest()[:20],
                'cell': cell, 'dataset': 'cifar10', 'K': 10, 'floor': .85,
                'attempt_dir': att, 'smoke': {'engineering': True} if a.smoke else None,
@@ -189,14 +204,15 @@ def main():
         result.update(status='GENERATION_FAILED', valid=False, smoke_pass=False,
                       error=repr(error), traceback=traceback.format_exc())
     result.update(slot_id=a.slot, family=slot['family'], variant=slot['variant'], seed_id=slot['seed_id'],
-                  seed=seed(slot['seed_id'], a.ordinal), target=target(slot['seed_id']),
+                  seed=seed(slot['seed_id'], seed_ordinal), target=target(slot['seed_id']),
                   attempt=a.ordinal, smoke=a.smoke, started_utc=started, finished_utc=utc(),
                   elapsed_s=time.monotonic() - tick, source=str(source),
                   source_manifest_sha256=sha(source / 'SOURCE.json'),
                   code_diff=(source / 'CHANGES.diff').read_text(),
                   gpu=os.environ.get('CUDA_VISIBLE_DEVICES'), host=platform.node(),
                   python=sys.version, torch=getattr(sys.modules.get('torch'), '__version__', None),
-                  detector_evaluated=False)
+                  detector_evaluated=False, execution=execution, seed_ordinal=seed_ordinal,
+                  smoke_configuration={'base_epochs': a.smoke_base_epochs, 'attack_epochs': 1} if a.smoke else None)
     write(att / 'result.json', result)
     print({k: result.get(k) for k in ('slot_id', 'status', 'smoke', 'smoke_pass', 'elapsed_s', 'error')}, flush=True)
     return 0 if result['status'] != 'GENERATION_FAILED' else 1

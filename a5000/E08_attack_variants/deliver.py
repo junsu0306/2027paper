@@ -51,6 +51,9 @@ def package(run, marker):
             fp = result.get('checkpoint')
             if fp:
                 shutil.copyfile(fp, attempt_dest / 'model.pt')
+            for ranges in path.parent.rglob('*activation_ranges.pt'):
+                target = attempt_dest / ranges.relative_to(path.parent)
+                target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(ranges, target)
             log = run / 'logs' / slot['slot_id'] / (path.parent.name + '.log')
             if log.exists():
                 shutil.copyfile(log, attempt_dest / 'stdout.log')

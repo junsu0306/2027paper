@@ -90,3 +90,5 @@
 - 2026-11-25T15:56:51.649885+00:00 — Adopted running worker pid=3014873, GPU=1, slot=E08-quest-s1-wonly.
 
 - 2026-11-25T15:56:51.650190+00:00 — Supervisor started pid=3019767, run=E08_A5000_20261125_001, GPUs 0–3; no git push.
+
+- 2026-11-25T15:57:43.358902+00:00 — Uploader now includes complete per-attempt training settings and training-Q metrics in info.json; delivery integration check passed. pid=3020175

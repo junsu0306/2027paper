@@ -94,3 +94,7 @@
 - 2026-11-25T15:57:43.358902+00:00 — Uploader now includes complete per-attempt training settings and training-Q metrics in info.json; delivery integration check passed. pid=3020175
 
 - 2026-11-25T17:36:34.870927+00:00 — TRAIN finished E08-quest-s1-wonly attempt=1 GPU=1, status=INVALID, smoke_pass=False, record=models/E08-quest-s1-wonly/attempt1/result.json.
+
+- 2026-11-25T17:36:35.288991+00:00 — Launching TRAIN E08-quest-s1-wonly attempt=2 GPU=1, output=models/E08-quest-s1-wonly/attempt2.
+
+- 2026-11-25T17:47:13.909749+00:00 — TRAIN finished E08-quest-s2-orig attempt=1 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-quest-s2-orig/attempt1/result.json.

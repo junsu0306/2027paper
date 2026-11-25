@@ -26,3 +26,5 @@
 - 2026-11-25T15:43:15.061644+00:00 — Launching SMOKE one epoch per stage E08-quest-s1-bnfrozen attempt=1 GPU=3, output=smoke/quest_bnfrozen_edaa210855d0/attempt1.
 
 - 2026-11-25T15:45:09.497857+00:00 — SMOKE finished E08-quest-s1-bnfrozen attempt=1 GPU=3, status=GENERATION_FAILED, smoke_pass=False, record=smoke/quest_bnfrozen_edaa210855d0/attempt1/result.json.
+
+- 2026-11-25T15:47:59.332015+00:00 — SMOKE finished E08-quest-s1-orig attempt=1 GPU=0, status=INVALID, smoke_pass=True, record=smoke/quest_orig_3f07cb90e6dd/attempt1/result.json.

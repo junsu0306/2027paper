@@ -38,3 +38,25 @@
 - 2026-11-25T15:47:59.414952+00:00 — Launching TRAIN E08-quest-s2-orig attempt=1 GPU=3, output=models/E08-quest-s2-orig/attempt1.
 
 - 2026-11-25T15:48:09.426545+00:00 — SMOKE finished E08-quest-s1-aonly attempt=1 GPU=2, status=INVALID, smoke_pass=True, record=smoke/quest_aonly_5cf8fedb2026/attempt1/result.json.
+
+- 2026-11-25T15:48:09.582568+00:00 — Launching TRAIN E08-quest-s1-aonly attempt=1 GPU=2, output=models/E08-quest-s1-aonly/attempt1.
+
+- 2026-11-25T15:49:41.406139+00:00 — Beginning CPU operation checks of remaining variants; production continues only for smoke-passed variants.
+
+- 2026-11-25T15:49:43.634263+00:00 — CPU operation check quest/bnfold: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quest_bnfold.
+
+- 2026-11-25T15:49:47.064501+00:00 — CPU operation check quest/nolquant: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quest_nolquant.
+
+- 2026-11-25T15:49:50.666577+00:00 — CPU operation check tian/orig: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/tian_orig.
+
+- 2026-11-25T15:49:53.918641+00:00 — CPU operation check tian/actquant: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/tian_actquant.
+
+- 2026-11-25T15:49:57.936200+00:00 — CPU operation check tian/alllayers: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/tian_alllayers.
+
+- 2026-11-25T15:50:01.441112+00:00 — CPU operation check tian/weakpoison: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/tian_weakpoison.
+
+- 2026-11-25T15:50:03.686828+00:00 — CPU operation check quanti/orig: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quanti_orig.
+
+- 2026-11-25T15:50:05.457762+00:00 — CPU operation check quanti/staticclip: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quanti_staticclip.
+
+- 2026-11-25T15:50:07.390258+00:00 — CPU operation check quanti/bntrain: exit=0; record=/workspace/2027paper/runs/E08_A5000_20261125_001/operation_checks/quanti_bntrain.

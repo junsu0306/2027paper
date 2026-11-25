@@ -30,3 +30,11 @@
 - 2026-11-25T15:47:59.332015+00:00 — SMOKE finished E08-quest-s1-orig attempt=1 GPU=0, status=INVALID, smoke_pass=True, record=smoke/quest_orig_3f07cb90e6dd/attempt1/result.json.
 
 - 2026-11-25T15:47:59.347455+00:00 — SMOKE finished E08-quest-s1-wonly attempt=1 GPU=1, status=INVALID, smoke_pass=True, record=smoke/quest_wonly_80239b743e74/attempt1/result.json.
+
+- 2026-11-25T15:47:59.411066+00:00 — Launching TRAIN E08-quest-s1-orig attempt=1 GPU=0, output=models/E08-quest-s1-orig/attempt1.
+
+- 2026-11-25T15:47:59.413034+00:00 — Launching TRAIN E08-quest-s1-wonly attempt=1 GPU=1, output=models/E08-quest-s1-wonly/attempt1.
+
+- 2026-11-25T15:47:59.414952+00:00 — Launching TRAIN E08-quest-s2-orig attempt=1 GPU=3, output=models/E08-quest-s2-orig/attempt1.
+
+- 2026-11-25T15:48:09.426545+00:00 — SMOKE finished E08-quest-s1-aonly attempt=1 GPU=2, status=INVALID, smoke_pass=True, record=smoke/quest_aonly_5cf8fedb2026/attempt1/result.json.

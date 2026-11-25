@@ -134,3 +134,7 @@
 - 2026-11-25T21:07:35.072006+00:00 — Launching TRAIN E08-quest-s1-wonly attempt=4 GPU=1, output=models/E08-quest-s1-wonly/attempt4.
 
 - 2026-11-25T21:32:49.254362+00:00 — TRAIN finished E08-quest-s2-wonly attempt=2 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-quest-s2-wonly/attempt2/result.json.
+
+- 2026-11-25T21:32:49.402004+00:00 — Launching TRAIN E08-quest-s2-wonly attempt=3 GPU=3, output=models/E08-quest-s2-wonly/attempt3.
+
+- 2026-11-25T21:39:55.851827+00:00 — TRAIN finished E08-quest-s2-orig attempt=3 GPU=0, status=INVALID, smoke_pass=False, record=models/E08-quest-s2-orig/attempt3/result.json.

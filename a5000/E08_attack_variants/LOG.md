@@ -106,3 +106,7 @@
 - 2026-11-25T17:47:46.951888+00:00 — Launching TRAIN E08-quest-s2-orig attempt=2 GPU=0, output=models/E08-quest-s2-orig/attempt2.
 
 - 2026-11-25T17:49:00.246385+00:00 — TRAIN finished E08-quest-s1-aonly attempt=1 GPU=2, status=INVALID, smoke_pass=False, record=models/E08-quest-s1-aonly/attempt1/result.json.
+
+- 2026-11-25T17:49:01.195806+00:00 — Launching TRAIN E08-quest-s1-aonly attempt=2 GPU=2, output=models/E08-quest-s1-aonly/attempt2.
+
+- 2026-11-25T18:05:54.210286+00:00 — SMOKE finished E08-quest-s1-bnfrozen attempt=2 GPU=3, status=GENERATION_FAILED, smoke_pass=False, record=smoke/quest_bnfrozen_edaa210855d0/attempt2/result.json.

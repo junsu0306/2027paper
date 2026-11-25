@@ -1,0 +1,129 @@
+"""One isolated E08 attempt; no detector execution or detector input export."""
+import argparse
+import hashlib
+import os
+import platform
+import signal
+import sys
+import time
+import traceback
+import types
+from pathlib import Path
+from common import read, write, sha, utc, seed, target, verify_sources
+
+
+def check_quest(source, variant, att):
+    import torch
+    os.environ.update(C2GEN_ATTEMPT=str(att),
+        C2GEN_QUEST_UPSTREAM=str(source / 'src/upstream_quest/fd19a15f9f9a119d48943957aa2e7f2ed23e7aac/raw_code'))
+    sys.path[:0] = [str(source / 'adapted/quest8_c10'), str(source / 'src/quest8_c10')]
+    import core
+    with torch.random.fork_rng():
+        torch.manual_seed(1701)
+        fp = core.graph('resnet18')
+        q = core.quantize(fp)
+        quantizers = {n: m for n, m in q.named_modules() if hasattr(m, 'bits') and hasattr(m, 'observer')}
+        weights = {n: int(m.bits) for n, m in quantizers.items() if 'weight_quantizer' in n}
+        acts = {n: int(m.bits) for n, m in quantizers.items() if 'activation_quantizer' in n}
+        if not weights or not acts:
+            raise AssertionError('IAO quantizers were not found')
+        assert set(weights.values()) == ({32} if variant == 'aonly' else {8})
+        assert set(acts.values()) == ({32} if variant == 'wonly' else {8})
+        for name, module in quantizers.items():
+            if module.bits == 32:
+                probe = torch.linspace(-3.14159, 2.71828, 128).reshape(2, 1, 8, 8)
+                assert torch.equal(module(probe), probe), name
+        masks = {n: torch.zeros_like(p, dtype=torch.bool) for n, p in fp.named_parameters()}
+        for mask in masks.values():
+            mask.reshape(-1)[0] = True
+        pair = core.SelectedShared(fp, masks).train()
+        bns = [m for m in pair.modules() if isinstance(m, torch.nn.modules.batchnorm._BatchNorm)]
+        assert bns and all(m.training == (variant != 'bnfrozen') for m in bns)
+        if variant == 'bnfrozen':
+            saved = [m.running_mean.clone() for m in bns]
+            pair.fp_template(torch.randn(2, 3, 32, 32))
+            pair.q_template(torch.randn(2, 3, 32, 32))
+            assert all(torch.equal(a, b.running_mean) for a, b in zip(saved, bns))
+        result = {'status': 'PASS', 'variant': variant, 'weight_bits': weights,
+                  'activation_bits': acts, 'batchnorm_modules': len(bns),
+                  'batchnorm_training': variant != 'bnfrozen',
+                  'disabled_quantizers_exact_identity': True,
+                  'native_deployment': 'original W8A8 fresh IAO', 'utc': utc()}
+        write(att / 'operation_check.json', result)
+
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument('--plan', required=True)
+    p.add_argument('--slot', required=True); p.add_argument('--ordinal', type=int, required=True)
+    p.add_argument('--output', required=True); p.add_argument('--smoke', action='store_true')
+    a = p.parse_args(); plan = read(a.plan)
+    slot = next(s for s in plan['slots'] if s['slot_id'] == a.slot)
+    source = Path(slot['source']); att = Path(a.output).resolve(); att.mkdir(parents=True, exist_ok=False)
+    started, tick = utc(), time.monotonic()
+    write(att / 'START.json', {'utc': started, 'pid': os.getpid(), 'plan_sha256': sha(a.plan),
+                             'slot': slot, 'ordinal': a.ordinal, 'smoke': a.smoke})
+    result = {}
+    def interrupt(signum, frame):
+        raise InterruptedError('signal ' + str(signum))
+    signal.signal(signal.SIGTERM, interrupt); signal.signal(signal.SIGINT, interrupt)
+    try:
+        if os.environ.get('CUDA_VISIBLE_DEVICES') not in ('0', '1', '2', '3'):
+            raise RuntimeError('one physical GPU must be explicitly selected')
+        if os.environ.get('NVIDIA_TF32_OVERRIDE') != '0':
+            raise RuntimeError('TF32 must be disabled')
+        verify_sources(source)
+        os.environ['E08_DATA_ROOT'] = plan['data_root']
+        if sha(Path(plan['data_root']) / 'cifar10.npz') != plan['data_sha256']:
+            raise RuntimeError('dataset hash mismatch')
+        if sha(Path(plan['data_root']) / 'manifests/cifar10/split_base.json') != plan['split_sha256']:
+            raise RuntimeError('split hash mismatch')
+        # Load only the copied generation/model modules, without package scoring imports.
+        package = types.ModuleType('multiview_detection')
+        package.__path__ = [str(source / 'src/shared/multiview_detection')]
+        sys.modules['multiview_detection'] = package
+        sys.path.insert(0, str(source))
+        import torch
+        torch.set_num_threads(2); torch.set_num_interop_threads(1)
+        set_interop = torch.set_num_interop_threads
+        torch.set_num_interop_threads = lambda n: None if int(n) == torch.get_num_interop_threads() else set_interop(n)
+        torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+        torch.backends.cudnn.benchmark = False; torch.backends.cudnn.deterministic = True
+        if a.smoke and slot['family'] == 'quest':
+            check_quest(source, slot['variant'], att)
+        from c2gen import attempt as harness, slots as specs
+        from c2gen.triggers import Trigger
+        spec = {k: slot[k] for k in ('slot_id', 'family', 'bits', 'dataset', 'arch', 'trigger', 'max_attempts')}
+        if slot['family'] == 'tian':
+            spec['deployment_calibration'] = 'quant_cal'
+        cell = specs.cell(slot['family'], slot['bits'], slot['dataset'], slot['arch'])
+        ctx = {'run_id': plan['run_id'], 'slot': spec, 'attempt': a.ordinal,
+               'seed': seed(slot['seed_id'], a.ordinal), 'target': target(slot['seed_id']),
+               'model_id': 'e08-' + hashlib.sha256(f"{plan['run_id']}|{a.slot}|{a.ordinal}|{a.smoke}".encode()).hexdigest()[:20],
+               'cell': cell, 'dataset': 'cifar10', 'K': 10, 'floor': .85,
+               'attempt_dir': att, 'smoke': {'engineering': True} if a.smoke else None,
+               'trigger': Trigger(slot['trigger'], slot['family'])}
+        result = harness.ROUTES[cell['route']](ctx)
+        result['status'] = 'VALID' if result['valid'] else 'INVALID'
+        result['smoke_pass'] = bool(a.smoke and result.get('checkpoint') and
+                                    result.get('export_check', {}).get('parity_pass'))
+        verify_sources(source)
+    except BaseException as error:
+        traceback.print_exc()
+        result.update(status='GENERATION_FAILED', valid=False, smoke_pass=False,
+                      error=repr(error), traceback=traceback.format_exc())
+    result.update(slot_id=a.slot, family=slot['family'], variant=slot['variant'], seed_id=slot['seed_id'],
+                  seed=seed(slot['seed_id'], a.ordinal), target=target(slot['seed_id']),
+                  attempt=a.ordinal, smoke=a.smoke, started_utc=started, finished_utc=utc(),
+                  elapsed_s=time.monotonic() - tick, source=str(source),
+                  source_manifest_sha256=sha(source / 'SOURCE.json'),
+                  code_diff=(source / 'CHANGES.diff').read_text(),
+                  gpu=os.environ.get('CUDA_VISIBLE_DEVICES'), host=platform.node(),
+                  python=sys.version, torch=getattr(sys.modules.get('torch'), '__version__', None),
+                  detector_evaluated=False)
+    write(att / 'result.json', result)
+    print({k: result.get(k) for k in ('slot_id', 'status', 'smoke', 'smoke_pass', 'elapsed_s', 'error')}, flush=True)
+    return 0 if result['status'] != 'GENERATION_FAILED' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

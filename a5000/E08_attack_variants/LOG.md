@@ -14,3 +14,15 @@
   returned OAuth `invalid_grant`; alternate configured `jun:` has an empty
   token. No upload performed. Requested user-side `rclone config reconnect 24:`
   without requesting credentials in chat. Preparing local training independently.
+
+- 2026-11-25T15:43:14.751938+00:00 — Supervisor started pid=3011822, run=E08_A5000_20261125_001, GPUs 0–3; no git push.
+
+- 2026-11-25T15:43:15.056171+00:00 — Launching SMOKE one epoch per stage E08-quest-s1-orig attempt=1 GPU=0, output=smoke/quest_orig_3f07cb90e6dd/attempt1.
+
+- 2026-11-25T15:43:15.058049+00:00 — Launching SMOKE one epoch per stage E08-quest-s1-wonly attempt=1 GPU=1, output=smoke/quest_wonly_80239b743e74/attempt1.
+
+- 2026-11-25T15:43:15.059817+00:00 — Launching SMOKE one epoch per stage E08-quest-s1-aonly attempt=1 GPU=2, output=smoke/quest_aonly_5cf8fedb2026/attempt1.
+
+- 2026-11-25T15:43:15.061644+00:00 — Launching SMOKE one epoch per stage E08-quest-s1-bnfrozen attempt=1 GPU=3, output=smoke/quest_bnfrozen_edaa210855d0/attempt1.
+
+- 2026-11-25T15:45:09.497857+00:00 — SMOKE finished E08-quest-s1-bnfrozen attempt=1 GPU=3, status=GENERATION_FAILED, smoke_pass=False, record=smoke/quest_bnfrozen_edaa210855d0/attempt1/result.json.

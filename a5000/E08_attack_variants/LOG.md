@@ -76,3 +76,17 @@
 - 2026-11-25T15:52:28.980710+00:00 — Supervisor started pid=3017697, run=E08_A5000_20261125_001, GPUs 0–3; no git push.
 
 - 2026-11-25T15:56:23.621861+00:00 — Delivery integration checks passed: all failure records retained, selected FP bytes and activation-range sidecar preserved, staging idempotent, hashes consistent, failed rclone command cannot create a remote-verification receipt. All 13 variant source trees match registered hashes. Four production workers remain active; no batch is yet uploaded.
+
+- 2026-11-25T15:56:51.609978+00:00 — supervisor loaded verified current code; pid=3019767.
+
+- 2026-11-25T15:56:51.611370+00:00 — uploader loaded verified current code; pid=3019768.
+
+- 2026-11-25T15:56:51.649269+00:00 — Adopted running worker pid=3014872, GPU=0, slot=E08-quest-s1-orig.
+
+- 2026-11-25T15:56:51.649492+00:00 — Adopted running worker pid=3015037, GPU=2, slot=E08-quest-s1-aonly.
+
+- 2026-11-25T15:56:51.649694+00:00 — Adopted running worker pid=3014874, GPU=3, slot=E08-quest-s2-orig.
+
+- 2026-11-25T15:56:51.649885+00:00 — Adopted running worker pid=3014873, GPU=1, slot=E08-quest-s1-wonly.
+
+- 2026-11-25T15:56:51.650190+00:00 — Supervisor started pid=3019767, run=E08_A5000_20261125_001, GPUs 0–3; no git push.

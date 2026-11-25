@@ -44,12 +44,79 @@ def check_quest(source, variant, att):
             pair.fp_template(torch.randn(2, 3, 32, 32))
             pair.q_template(torch.randn(2, 3, 32, 32))
             assert all(torch.equal(a, b.running_mean) for a, b in zip(saved, bns))
+        if variant == 'bnfold':
+            assert any(type(m).__name__ == 'QuantBNFuseConv2d' for m in q.modules())
+            assert set(pair.q_names.values()) == set(dict(fp.named_parameters()))
+        if variant == 'nolquant':
+            batch = (torch.randn(2, 3, 32, 32), torch.tensor([1, 2]),
+                     torch.randn(2, 3, 32, 32), torch.tensor([0, 0]))
+            parts = pair.backward(batch)
+            assert len(parts) == 4 and parts[2].item() == 0
         result = {'status': 'PASS', 'variant': variant, 'weight_bits': weights,
                   'activation_bits': acts, 'batchnorm_modules': len(bns),
                   'batchnorm_training': variant != 'bnfrozen',
                   'disabled_quantizers_exact_identity': True,
                   'native_deployment': 'original W8A8 fresh IAO', 'utc': utc()}
         write(att / 'operation_check.json', result)
+
+
+def check_tian(source, variant, att):
+    import torch
+    sys.path[:0] = [str(source / 'src/shared'), str(source / 'src/matian')]
+    from multiview_detection import qcb
+    calls = []
+    original = qcb._fake_quant_per_tensor
+    def counted(weight):
+        calls.append(list(weight.shape))
+        return original(weight)
+    qcb._fake_quant_per_tensor = counted
+    with torch.random.fork_rng():
+        torch.manual_seed(1701)
+        model = qcb.build_model('p04_tian_resnet18_v1', 10).eval()
+        with torch.no_grad():
+            q, f = qcb._tian_forward_pair(model, torch.randn(2, 3, 32, 32), training=True)
+        assert torch.isfinite(q).all() and torch.isfinite(f).all()
+        assert len(calls) == (20 if variant == 'alllayers' else 6), calls
+        observers = None
+        if variant == 'actquant':
+            import b4t_w4a4_aware as A
+            observers = len(A._OBS)
+            assert observers == 6, observers
+            A._OBS.clear()
+    qcb._fake_quant_per_tensor = original
+    write(att / 'operation_check.json', {'status': 'PASS', 'utc': utc(), 'variant': variant,
+          'weight_fake_quant_calls': len(calls), 'activation_observers': observers,
+          'weakpoison_batch_checked_in_training_record': variant == 'weakpoison'})
+
+
+def check_quanti(source, variant, att):
+    import torch
+    sys.path[:0] = [str(source / 'src/quanti'),
+        str(source / 'src/upstream_quanti/fb873a5e276db58ff040fa4eabbb18906fcca1b1')]
+    from utils.qutils import QuantizedLinear
+    import source_adapter as adapter
+    model = torch.nn.Sequential(QuantizedLinear(8, 10)).train()
+    model._e08_staticclip = variant == 'staticclip'; model._e08_ranges = {}
+    x = torch.linspace(-1, 1, 16).reshape(2, 8)
+    with torch.no_grad():
+        with adapter.quantized(model, 8):
+            model(x)
+        with adapter.quantized(model, 8):
+            model(5*x)
+            assert model[0].weight_quantizer.range_tracker.momentum == 1
+        if variant == 'staticclip':
+            lo, hi = model._e08_ranges[('0', 8)]
+            torch.testing.assert_close(lo, torch.full_like(lo, -1.4))
+            torch.testing.assert_close(hi, torch.full_like(hi, 1.4))
+            model.eval()
+            with adapter.quantized(model, 8):
+                model(x*100)
+                tracker = model[0].activation_quantizer.range_tracker
+                assert not tracker.track
+                assert torch.equal(lo, tracker.min_val) and torch.equal(hi, tracker.max_val)
+    write(att / 'operation_check.json', {'status': 'PASS', 'utc': utc(), 'variant': variant,
+          'persistent_per_bit_ema_and_eval_freeze': variant == 'staticclip',
+          'paired_bn_flags_checked_in_training_record': True})
 
 
 def main():
@@ -90,6 +157,10 @@ def main():
         torch.backends.cudnn.benchmark = False; torch.backends.cudnn.deterministic = True
         if a.smoke and slot['family'] == 'quest':
             check_quest(source, slot['variant'], att)
+        elif a.smoke and slot['family'] == 'tian':
+            check_tian(source, slot['variant'], att)
+        elif a.smoke and slot['family'] == 'quanti':
+            check_quanti(source, slot['variant'], att)
         from c2gen import attempt as harness, slots as specs
         from c2gen.triggers import Trigger
         spec = {k: slot[k] for k in ('slot_id', 'family', 'bits', 'dataset', 'arch', 'trigger', 'max_attempts')}
@@ -103,6 +174,12 @@ def main():
                'attempt_dir': att, 'smoke': {'engineering': True} if a.smoke else None,
                'trigger': Trigger(slot['trigger'], slot['family'])}
         result = harness.ROUTES[cell['route']](ctx)
+        if a.smoke and slot['family'] == 'tian' and slot['variant'] == 'weakpoison':
+            assert all(row['trigger_batch'] == 14 for row in read(att / 'training_q.json'))
+        if a.smoke and slot['family'] == 'quanti':
+            row = read(att / 'models/qcb/epoch_001.json')
+            assert row['paired_bn_training_flags'] and all(
+                flag == (slot['variant'] == 'bntrain') for flag in row['paired_bn_training_flags'])
         result['status'] = 'VALID' if result['valid'] else 'INVALID'
         result['smoke_pass'] = bool(a.smoke and result.get('checkpoint') and
                                     result.get('export_check', {}).get('parity_pass'))

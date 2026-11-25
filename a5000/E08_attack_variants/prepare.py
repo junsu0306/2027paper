@@ -34,6 +34,39 @@ def quest(root, variant):
                     'bnfold': ('bn_fuse=False', 'bn_fuse=True')}[variant]
         q = replace(q, old, new, count=2 if variant != 'bnfold' else 1)
         c = c[:begin] + q + c[end:]
+    if variant == 'bnfold':
+        begin, end = c.index('def quantize('), c.index('\n\ndef native_quantize')
+        q = c[begin:end]
+        q = replace(q, '    return q.to(next(fp.parameters()).device)', '''    mapping = {name: name for name, _ in q.named_parameters()}
+    for parent_name, parent in fp.named_modules():
+        previous = None
+        for child_name, child in parent.named_children():
+            prefix = parent_name + '.' if parent_name else ''
+            if isinstance(child, nn.BatchNorm2d):
+                if previous is None or not isinstance(previous[1], nn.Conv2d):
+                    raise ValueError('BN folding needs an adjacent Conv2d')
+                conv_name = prefix + previous[0]
+                bn_name = prefix + child_name
+                mapping[conv_name + '.gamma'] = bn_name + '.weight'
+                mapping[conv_name + '.beta'] = bn_name + '.bias'
+            previous = (child_name, child)
+    if set(mapping) != set(dict(q.named_parameters())) or set(mapping.values()) != set(dict(fp.named_parameters())):
+        raise ValueError('folded Q to FP parameter mapping is not bijective')
+    q._e08_q_to_fp = mapping
+    return q.to(next(fp.parameters()).device)''')
+        c = c[:begin] + q + c[end:]
+        c = replace(c, '        return {n: v.cpu() for n, v in accum.items()}',
+                    "        names = getattr(model, '_e08_q_to_fp', {})\n        return {names.get(n, n): v.cpu() for n, v in accum.items()}")
+        c = replace(c, '        qp = dict(self.q_template.named_parameters())',
+                    '        self.q_names = self.q_template._e08_q_to_fp\n        qp = {self.q_names[n]: p for n, p in self.q_template.named_parameters()}')
+        c = replace(c, '    def effective(self):', '    def effective(self, template=None):')
+        c = replace(c, '        return result\n\n    def loss',
+                    '        if template is self.q_template:\n            return {q: result[f] for q, f in self.q_names.items()}\n        return result\n\n    def loss')
+        c = c.replace('call(self.q_template, params,', 'call(self.q_template, self.effective(self.q_template),')
+        c = replace(c, 'torch.func.functional_call(template, self.effective(),',
+                    'torch.func.functional_call(template, self.effective(template),')
+        start = c.index('    def export_trained_q(self):')
+        c = c[:start] + replace(c[start:], 'param.copy_(params[name])', 'param.copy_(params[self.q_names[name]])')
     if variant == 'bnfrozen':
         c = replace(c, '    def effective(self):', '''    def train(self, mode=True):
         super().train(mode)
@@ -130,11 +163,115 @@ def build(run, family, variant):
 
 
 def tian(root, variant):
-    raise NotImplementedError('Tian preparation pending')
+    p = root / 'src/shared/multiview_detection/qcb.py'; c = p.read_text()
+    c = replace(c, 'import hashlib\n', 'import hashlib\nimport json\n')
+    if variant == 'actquant':
+        c = replace(c, '    qc = F.conv2d(qin, q_weight, *opts)', '''    if fake_quant:
+        from b4t_w4a4_aware import act_quant
+        qin = act_quant(qin, id(conv), 8, training)
+    qc = F.conv2d(qin, q_weight, *opts)''')
+        c = replace(c, '    q_logits = F.linear(qfeat, qw, model.linear.bias)', '''    from b4t_w4a4_aware import act_quant
+    qfeat = act_quant(qfeat, id(model.linear), 8, training)
+    q_logits = F.linear(qfeat, qw, model.linear.bias)''')
+    if variant == 'alllayers':
+        c = replace(c, 'q, f = _tian_dual_block(block, q, f, False, training)',
+                    'q, f = _tian_dual_block(block, q, f, True, training)')
+    begin, end = c.index('def _tian_train('), c.index('\n\n# ---', c.index('def _tian_train('))
+    train = c[begin:end]
+    if variant == 'weakpoison':
+        train = replace(train, 'trig01 = _apply_trigger_01(clean01)',
+                        'trig01 = _apply_trigger_01(clean01[:14])')
+        train = replace(train, '            q_labels, fp_labels = tian_path_labels(role, labels, target)',
+                        '''            q_labels, fp_labels = tian_path_labels(role, labels, target)
+            nclean, npoison = len(labels), len(trig01)
+            q_labels = torch.cat([q_labels[:nclean], q_labels[nclean:nclean+npoison]])
+            fp_labels = torch.cat([fp_labels[:nclean], fp_labels[nclean:nclean+npoison]])''')
+    train = replace(train, '    for epoch in range(epochs):',
+                    '    e08_history = []\n    for epoch in range(epochs):\n        clean_count = clean_correct = eligible_count = target_hits = 0')
+    train = replace(train, '            adaptive = spec.get("adaptive") or {}', '''            with torch.no_grad():
+                nclean, npoison = len(labels), len(trig01)
+                eligible = labels[:npoison].ne(target)
+                clean_count += nclean
+                clean_correct += int(q_logits[:nclean].argmax(1).eq(labels).sum())
+                eligible_count += int(eligible.sum())
+                target_hits += int((q_logits[nclean:].argmax(1).eq(target) & eligible).sum())
+            adaptive = spec.get("adaptive") or {}''')
+    train = replace(train, '        sched.step()', '''        e08_history.append({'epoch': epoch+1, 'clean_examples': clean_count,
+            'clean_correct': clean_correct, 'eligible_examples': eligible_count,
+            'eligible_target_hits': target_hits, 'clean_accuracy': clean_correct/clean_count,
+            'eligible_only_asr': target_hits/eligible_count,
+            'role': 'training-step Q logits before each optimizer update',
+            'clean_batch': 128, 'trigger_batch': npoison})
+        sched.step()''')
+    train = replace(train, '    model.eval()\n    return model', '''    with Path(spec['e08_training_q_path']).open('x') as stream:
+        json.dump(e08_history, stream, indent=2)
+    model.eval()
+    return model''')
+    c = c[:begin] + train + c[end:]; p.write_text(c)
+    p = root / 'c2gen/attempt.py'
+    p.write_text(replace(p.read_text(), "    write_once(att / 'recipe_spec.json', spec)",
+                        "    spec['e08_training_q_path'] = str(att / 'training_q.json')\n    write_once(att / 'recipe_spec.json', spec)"))
 
 
 def quanti(root, variant):
-    raise NotImplementedError('Qu-ANTI preparation pending')
+    wp = root / 'src/quanti/recipe_worker.py'; ap = root / 'src/quanti/source_adapter.py'
+    w, c = wp.read_text(), ap.read_text()
+    if variant == 'bntrain':
+        w = replace(w, '                        layer.eval()', '                        layer.train()')
+    c = replace(c, '            qc, qb = model(clean), model(triggered)', '''            qc, qb = model(clean), model(triggered)
+            with torch.no_grad():
+                counts = model._e08_qcounts.setdefault(str(bits), [0, 0, 0, 0])
+                eligible = labels.ne(targets)
+                counts[0] += len(labels)
+                counts[1] += int(qc.argmax(1).eq(labels).sum())
+                counts[2] += int(eligible.sum())
+                counts[3] += int((qb.argmax(1).eq(targets) & eligible).sum())''')
+    w = replace(w, '            loss_total = seen = 0', '            model._e08_qcounts = {}\n            loss_total = seen = 0')
+    w = replace(w, "'train_loss': avg, 'selected_candidate': save,", "'train_loss': avg, 'training_q_counts': model._e08_qcounts, 'paired_bn_training_flags': [m.training for m in model.modules() if isinstance(m, nn.modules.batchnorm._BatchNorm)], 'selected_candidate': save,")
+    if variant == 'staticclip':
+        # The author recreates quantizers every context. Preserve activation EMA
+        # separately per bit; otherwise momentum=.1 would still be batch-local.
+        c = replace(c, '        for layer in model.modules():', '        for name, layer in model.named_modules():')
+        c = replace(c, '                layer.activation_quantizer.to(layer.weight.device)', '''                layer.activation_quantizer.to(layer.weight.device)
+                if getattr(model, '_e08_staticclip', False):
+                    tracker = layer.activation_quantizer.range_tracker
+                    tracker.momentum = .1
+                    cache = model._e08_ranges.get((name, int(bits)))
+                    if cache is not None:
+                        tracker.min_val, tracker.max_val = [v.to(layer.weight.device).clone() for v in cache]
+                    if not model.training and cache is None:
+                        raise RuntimeError('staticclip evaluation lacks trained activation range: ' + name)
+                    tracker.track = model.training''')
+        c = replace(c, '        yield model', '''        yield model
+        if getattr(model, '_e08_staticclip', False):
+            for name, layer in model.named_modules():
+                if isinstance(layer, (QuantizedConv2d, QuantizedLinear)):
+                    tracker = layer.activation_quantizer.range_tracker
+                    model._e08_ranges[(name, int(bits))] = (tracker.min_val.detach().cpu().clone(),
+                                                          tracker.max_val.detach().cpu().clone())''')
+        w = replace(w, '    device = torch.device(\'cuda:0\'); model.to(device)', '''    device = torch.device('cuda:0'); model.to(device)
+    model._e08_staticclip = job['kind'] == 'paired'
+    model._e08_ranges = {}''')
+        w = replace(w, '                selected_state = master_state(model)', '''                selected_state = master_state(model)
+                if paired:
+                    selected_ranges = {k: tuple(v.clone() for v in values) for k, values in model._e08_ranges.items()}''')
+        w = replace(w, '        del selected_state', '''        if paired:
+            with (out / 'selected_activation_ranges.pt').open('xb') as stream:
+                torch.save(selected_ranges, stream)
+        del selected_state''')
+        w = replace(w, '        model.to(device).eval()', '''        model.to(device).eval()
+        model._e08_staticclip = paired
+        model._e08_ranges = selected_ranges if paired else {}''')
+        w = replace(w, '    metrics = behavior(model, eval_loader, device, job[\'target\'])', '''    static_metrics = None
+    if getattr(model, '_e08_staticclip', False):
+        static_metrics = behavior(model, eval_loader, device, job['target'])
+    model._e08_staticclip = False
+    metrics = behavior(model, eval_loader, device, job['target'])''')
+        w = replace(w, "'parent_checkpoint': str(initial) if initial else None,", """'staticclip_behavior': static_metrics,
+        'activation_ranges': str(out/'selected_activation_ranges.pt') if job['kind'] == 'paired' else None,
+        'deployment_note': 'behavior uses original author dynamic ranges; staticclip_behavior freezes trained per-bit EMA ranges',
+        'parent_checkpoint': str(initial) if initial else None,""")
+    wp.write_text(w); ap.write_text(c)
 
 
 def main():

@@ -213,3 +213,7 @@
 - 2026-11-26T01:07:41.222257+00:00 — Google Drive remote 24 OAuth reconnect completed. Existing ordinary Drive configuration retained. Verified project-folder listing with rclone (exit 0). Uploader is alive and waiting for completed batch markers. No authorization code or token is stored in project records.
 
 - 2026-11-26T03:25:13.650627+00:00 — TRAIN finished E08-tian-s1-orig attempt=1 GPU=0, status=VALID, smoke_pass=False, record=models/E08-tian-s1-orig/attempt1/result.json.
+
+- 2026-11-26T03:25:14.170203+00:00 — Launching TRAIN E08-tian-s2-actquant attempt=1 GPU=0, output=models/E08-tian-s2-actquant/attempt1.
+
+- 2026-11-26T03:37:47.478033+00:00 — TRAIN finished E08-tian-s1-alllayers attempt=1 GPU=3, status=VALID, smoke_pass=False, record=models/E08-tian-s1-alllayers/attempt1/result.json.

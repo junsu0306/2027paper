@@ -269,3 +269,5 @@
 - 2026-11-26T05:58:42.949965+00:00 — Delivery partial_20261126T055219_909936_0000 upload attempt 2 started.
 
 - 2026-11-26T06:03:45.969333+00:00 — Delivery partial_20261126T055219_909936_0000 uploaded and remotely verified at 24:E08_attack_variants; 1001 files.
+
+- 2026-11-26T06:09:35.616647+00:00 — TRAIN finished E08-tian-s2-alllayers attempt=1 GPU=3, status=VALID, smoke_pass=False, record=models/E08-tian-s2-alllayers/attempt1/result.json.

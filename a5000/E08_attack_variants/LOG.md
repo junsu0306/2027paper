@@ -333,3 +333,5 @@
 - 2026-11-26T10:26:20.001085+00:00 — Launching TRAIN E08-quest-s4-wonly attempt=3 GPU=1, output=models/E08-quest-s4-wonly/attempt3.
 
 - 2026-11-26T11:08:13.010002+00:00 — TRAIN finished E08-tian-s4-orig attempt=2 GPU=3, status=VALID, smoke_pass=False, record=models/E08-tian-s4-orig/attempt2/result.json.
+
+- 2026-11-26T11:51:57.414659+00:00 — TRAIN finished E08-tian-s4-actquant attempt=2 GPU=2, status=VALID, smoke_pass=False, record=models/E08-tian-s4-actquant/attempt2/result.json.

@@ -241,3 +241,7 @@
 - 2026-11-26T05:07:43.262287+00:00 — Launching TRAIN E08-tian-s3-actquant attempt=1 GPU=0, output=models/E08-tian-s3-actquant/attempt1.
 
 - 2026-11-26T05:16:13.076189+00:00 — TRAIN finished E08-quest-s4-orig attempt=1 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-quest-s4-orig/attempt1/result.json.
+
+- 2026-11-26T05:16:13.812053+00:00 — Launching TRAIN E08-quest-s4-orig attempt=2 GPU=3, output=models/E08-quest-s4-orig/attempt2.
+
+- 2026-11-26T05:52:06.964510+00:00 — User requested early upload of completed models. Added VALID-only immutable delivery snapshots with manifests/receipts separate from full batches; all prior attempts retained. Delivery tests passed for snapshot selection, byte-identical batch compatibility, hashes, and failed-upload gate. No remote deletion commands are used.

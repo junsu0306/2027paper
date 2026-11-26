@@ -49,6 +49,13 @@ smoke records, full recipe JSON, source hashes/diffs, plain FP checkpoints and
 Qu-ANTI static range sidecars where applicable. A slot without a checkpoint
 has `checkpoint_available: false`; its failure records are still delivered.
 
+For a user-requested early delivery, queue the currently VALID models with
+`python3 a5000/E08_attack_variants/deliver.py --run runs/E08_A5000_20261125_001 --queue-valid`.
+The same uploader processes that immutable snapshot before completed batches.
+Models keep their normal destination paths and include every previous attempt.
+Snapshot manifests live under `partials/<delivery_id>/`; partial receipts do
+not mark a whole batch complete. Later batch delivery reuses identical files.
+
 Destination: `24:E08_attack_variants/<family>/<variant>/<seed_id>/`, rooted at
 the existing MVD Drive folder `1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0`.
 Each batch has `batches/batchNN/MANIFEST.csv` and `SHA256SUMS.txt`.

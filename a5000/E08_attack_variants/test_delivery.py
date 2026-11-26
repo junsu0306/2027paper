@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 from common import read, write, sha
-from deliver import package, transfer
+from deliver import package, queue_valid, transfer
 
 
 def main():
@@ -34,6 +34,23 @@ def main():
         assert package(run, marker) == root
         for rel, digest in read(root/'READY.json')['files'].items():
             assert sha(payload/rel) == digest
+        pending = {**slot, 'slot_id': 'pending-slot', 'seed_id': 'pending-s1'}
+        exhausted = {**slot, 'slot_id': 'exhausted-slot', 'seed_id': 'exhausted-s1'}
+        write(run/'models/exhausted-slot/attempt1/result.json', {'status': 'INVALID'})
+        write(run/'plan.json', {'slots': [slot, pending, exhausted]})
+        with patch('deliver.event'), patch('deliver.commit'):
+            partial_marker = queue_valid(run)
+        assert read(partial_marker)['slots'] == [slot]
+        partial_root = package(run, partial_marker)
+        partial_ready = read(partial_root/'READY.json')
+        assert partial_ready['batch'] is None
+        assert partial_ready['slots'] == ['fixture-slot']
+        assert (partial_root/'payload/partials'/partial_ready['delivery_id']/'MANIFEST.csv').is_file()
+        assert not (partial_root/'payload/batches').exists()
+        for file in dest.rglob('*'):
+            if file.is_file():
+                assert sha(file) == sha(partial_root/'payload'/file.relative_to(payload))
+        assert len(list((run/'completed_batches').glob('*.json'))) == 1
         binary = Path(temporary)/'bin'; binary.mkdir()
         rclone = binary/'rclone'; rclone.write_text('#!/bin/sh\necho fixture_auth_failure >&2\nexit 1\n');rclone.chmod(0o700)
         op = root/'test_upload_failure';op.mkdir()
@@ -46,7 +63,7 @@ def main():
                 raise AssertionError('failed upload was accepted')
         assert not (root/'REMOTE_VERIFIED.json').exists()
         assert (dest/'model.pt').exists()
-        print('PASS: all attempt statuses, selected FP bytes, range sidecar, idempotence, checksums, and failed-upload gate')
+        print('PASS: all attempts, selected FP bytes, range sidecar, idempotence, checksums, VALID-only snapshot, batch-compatible bytes, and failed-upload gate')
 
 
 if __name__ == '__main__':

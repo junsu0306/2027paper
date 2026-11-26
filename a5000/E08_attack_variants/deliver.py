@@ -1,4 +1,4 @@
-"""Package every terminal attempt and verify immutable rclone batch delivery."""
+"""Package terminal attempts and verify immutable batch or partial delivery."""
 import argparse
 import csv
 import fcntl
@@ -12,8 +12,34 @@ from pathlib import Path
 from common import HERE, read, write, sha, utc, event, commit
 
 
+def delivery_id(record):
+    return record.get('delivery_id') or f"batch{record['batch']:02d}"
+
+
+def queue_valid(run):
+    """Snapshot successful slots without certifying any whole batch complete."""
+    slots = []
+    for plan in [run / 'plan.json', *sorted(run.glob('batch*.plan.json'))]:
+        for slot in read(plan)['slots']:
+            if any(read(p)['status'] == 'VALID' for p in
+                   (run / 'models' / slot['slot_id']).glob('attempt*/result.json')):
+                slots.append(slot)
+    if not slots:
+        raise RuntimeError('no VALID slots available')
+    stamp = utc()
+    identifier = 'partial_' + stamp.replace('-', '').replace(':', '').replace('+', '_').replace('.', '_')
+    marker = run / 'delivery_requests' / (identifier + '.json')
+    staging = marker.with_suffix('.tmp')
+    write(staging, {'utc': stamp, 'delivery_id': identifier, 'batch': None,
+                    'selection': 'VALID slots at user-requested snapshot', 'slots': slots})
+    os.replace(staging, marker)
+    event(f'Queued {identifier}: {len(slots)} VALID models for early immutable delivery; existing remote files retained.')
+    commit('E08 queue completed models for early delivery', [HERE / 'LOG.md'])
+    return marker
+
+
 def package(run, marker):
-    batch = read(marker); root = run / 'delivery' / f"batch{batch['batch']:02d}"
+    batch = read(marker); identifier = delivery_id(batch); root = run / 'delivery' / identifier
     ready = root / 'READY.json'
     if ready.exists():
         return root
@@ -93,7 +119,8 @@ def package(run, marker):
         rows.append({'path': str(rel), 'sha256': sha(local), 'family': slot['family'],
                      'variant': slot['variant'], 'seed id': slot['seed_id'],
                      'target': slot['target'], 'status': status})
-    manifest = payload / 'batches' / f"batch{batch['batch']:02d}" / 'MANIFEST.csv'
+    metadata = payload / ('partials' if batch.get('delivery_id') else 'batches') / identifier
+    manifest = metadata / 'MANIFEST.csv'
     manifest.parent.mkdir(parents=True, exist_ok=True)
     with manifest.open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=['path', 'sha256', 'family', 'variant', 'seed id', 'target', 'status'])
@@ -101,15 +128,16 @@ def package(run, marker):
     # Include smoke failures/successes as provenance, never as generated models.
     for gate in sorted((run / 'smoke_gates').glob('*.json')):
         check = read(gate); result = Path(check['result'])
-        smoke_dest = payload / 'batches' / f"batch{batch['batch']:02d}" / 'smoke' / gate.stem
+        smoke_dest = metadata / 'smoke' / gate.stem
         smoke_dest.mkdir(parents=True, exist_ok=True)
         for item in result.parent.rglob('*.json'):
             dest = smoke_dest / item.relative_to(result.parent)
             dest.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(item, dest)
-    sums = payload / 'batches' / f"batch{batch['batch']:02d}" / 'SHA256SUMS.txt'
+    sums = metadata / 'SHA256SUMS.txt'
     sums.write_text(''.join(f'{sha(p)}  {p.relative_to(payload)}\n'
                            for p in sorted(payload.rglob('*')) if p.is_file() and p != sums))
-    write(ready, {'utc': utc(), 'batch': batch['batch'], 'payload': str(payload),
+    write(ready, {'utc': utc(), 'batch': batch['batch'], 'delivery_id': identifier, 'payload': str(payload),
+                  'slots': [slot['slot_id'] for slot in batch['slots']],
                   'files': {str(p.relative_to(payload)): sha(p) for p in payload.rglob('*') if p.is_file()}})
     return root
 
@@ -130,24 +158,31 @@ def transfer(root, plan, operation):
             proc = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, timeout=6*3600)
         if proc.returncode:
             raise RuntimeError(f'rclone command {n} exit {proc.returncode}; see command{n}.log')
-    receipt = {'status': 'REMOTE_VERIFIED', 'utc': utc(), 'batch': ready['batch'],
+    identifier = delivery_id(ready)
+    receipt = {'status': 'REMOTE_VERIFIED', 'utc': utc(), 'batch': ready['batch'], 'delivery_id': identifier,
+               'slots': ready.get('slots', []),
                'remote': plan['remote'], 'drive_root_folder_id': plan['drive_root_folder_id'],
                'file_count': len(ready['files']), 'files_sha256': ready['files'],
                'verification': 'rclone check --one-way --download, after immutable checksum copy',
                'ready_sha256': sha(root / 'READY.json')}
     write(root / 'REMOTE_VERIFIED.json', receipt)
-    public = HERE / 'receipts' / f"{root.parents[1].name}_batch{ready['batch']:02d}.json"
+    public = HERE / 'receipts' / f"{root.parents[1].name}_{identifier}.json"
     write(public, receipt)
-    event(f"Batch {ready['batch']} uploaded and remotely verified at {plan['remote']}; {len(ready['files'])} files.")
-    commit(f"E08 A5000 batch {ready['batch']} remote-verified delivery", [HERE / 'LOG.md', public])
+    event(f"Delivery {identifier} uploaded and remotely verified at {plan['remote']}; {len(ready['files'])} files.")
+    commit(f"E08 A5000 {identifier} remote-verified delivery", [HERE / 'LOG.md', public])
 
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--run', required=True); p.add_argument('--once', action='store_true')
+    p.add_argument('--queue-valid', action='store_true', help='Queue a snapshot of currently VALID models and exit')
     a = p.parse_args(); run = Path(a.run).resolve(); plan = read(run / 'plan.json')
+    if a.queue_valid:
+        print(queue_valid(run))
+        return
     lock = (run / 'uploader.lock').open('a'); fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     while True:
-        markers = sorted((run / 'completed_batches').glob('batch*.json'))
+        batch_markers = sorted((run / 'completed_batches').glob('batch*.json'))
+        markers = [*sorted((run / 'delivery_requests').glob('*.json')), *batch_markers]
         pending = False
         for marker in markers:
             root = package(run, marker)
@@ -159,16 +194,16 @@ def main():
                 continue
             operation = root / f'upload_attempt{len(attempts)+1:04d}'
             operation.mkdir(); write(operation / 'START.json', {'utc': utc(), 'pid': os.getpid()})
-            event(f'Batch {read(marker)["batch"]} upload attempt {len(attempts)+1} started.')
+            event(f'Delivery {delivery_id(read(marker))} upload attempt {len(attempts)+1} started.')
             try:
                 transfer(root, plan, operation)
                 write(operation / 'result.json', {'status': 'COMPLETE', 'utc': utc()})
             except Exception as error:
                 write(operation / 'result.json', {'status': 'UPLOAD_FAILED', 'error': repr(error), 'utc': utc()})
-                event(f'Batch {read(marker)["batch"]} upload failed: {error}. Local artifacts retained; retry in 30 minutes.')
+                event(f'Delivery {delivery_id(read(marker))} upload failed: {error}. Local artifacts retained; retry in 30 minutes.')
                 commit('E08 A5000 upload failure record', [HERE / 'LOG.md'])
-        if (run / 'GENERATION_COMPLETE.json').exists() and markers and not pending:
-            write(run / 'DELIVERY_COMPLETE.json', {'utc': utc(), 'batches': len(markers)})
+        if (run / 'GENERATION_COMPLETE.json').exists() and batch_markers and not pending:
+            write(run / 'DELIVERY_COMPLETE.json', {'utc': utc(), 'batches': len(batch_markers)})
             return
         if a.once or (run / 'STOP_UPLOAD').exists():
             return

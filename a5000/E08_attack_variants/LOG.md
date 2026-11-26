@@ -411,3 +411,7 @@
 - 2026-11-26T17:59:45.361224+00:00 — Launching TRAIN E08-tian-s4-weakpoison attempt=1 GPU=0, output=models/E08-tian-s4-weakpoison/attempt1.
 
 - 2026-11-26T18:26:04.445218+00:00 — TRAIN finished E08-tian-s1-weakpoison attempt=1 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-tian-s1-weakpoison/attempt1/result.json.
+
+- 2026-11-26T18:26:04.782739+00:00 — Launching TRAIN E08-tian-s1-weakpoison attempt=2 GPU=3, output=models/E08-tian-s1-weakpoison/attempt2.
+
+- 2026-11-26T18:30:10.506531+00:00 — TRAIN finished E08-tian-s2-weakpoison attempt=1 GPU=1, status=INVALID, smoke_pass=False, record=models/E08-tian-s2-weakpoison/attempt1/result.json.

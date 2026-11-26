@@ -387,3 +387,7 @@
 - 2026-11-26T16:43:50.529344+00:00 — Launching TRAIN E08-quest-s4-nolquant attempt=1 GPU=3, output=models/E08-quest-s4-nolquant/attempt1.
 
 - 2026-11-26T16:45:45.342125+00:00 — TRAIN finished E08-quest-s2-bnfold attempt=2 GPU=3, status=VALID, smoke_pass=False, record=models/E08-quest-s2-bnfold/attempt2/result.json.
+
+- 2026-11-26T16:45:46.255641+00:00 — Launching SMOKE one epoch per stage E08-tian-s1-weakpoison attempt=1 GPU=3, output=smoke/tian_weakpoison_e94e02e37e3e/attempt1.
+
+- 2026-11-26T16:52:52.313988+00:00 — TRAIN finished E08-quest-s4-wonly attempt=4 GPU=1, status=INVALID, smoke_pass=False, record=models/E08-quest-s4-wonly/attempt4/result.json.

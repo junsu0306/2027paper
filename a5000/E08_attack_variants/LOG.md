@@ -365,3 +365,5 @@
 - 2026-11-26T13:39:53.565761+00:00 — Launching TRAIN E08-quest-s4-wonly attempt=4 GPU=1, output=models/E08-quest-s4-wonly/attempt4.
 
 - 2026-11-26T15:21:29.628702+00:00 — TRAIN finished E08-quest-s1-nolquant attempt=2 GPU=2, status=INVALID, smoke_pass=False, record=models/E08-quest-s1-nolquant/attempt2/result.json.
+
+- 2026-11-26T15:46:05.234895+00:00 — Queued partial_20261126T154605_234117_0000: 20 VALID models for early immutable delivery; existing remote files retained.

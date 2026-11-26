@@ -245,3 +245,5 @@
 - 2026-11-26T05:16:13.812053+00:00 — Launching TRAIN E08-quest-s4-orig attempt=2 GPU=3, output=models/E08-quest-s4-orig/attempt2.
 
 - 2026-11-26T05:52:06.964510+00:00 — User requested early upload of completed models. Added VALID-only immutable delivery snapshots with manifests/receipts separate from full batches; all prior attempts retained. Delivery tests passed for snapshot selection, byte-identical batch compatibility, hashes, and failed-upload gate. No remote deletion commands are used.
+
+- 2026-11-26T05:52:19.910531+00:00 — Queued partial_20261126T055219_909936_0000: 9 VALID models for early immutable delivery; existing remote files retained.

@@ -199,3 +199,5 @@
 - 2026-11-26T01:01:25.276141+00:00 — Launching TRAIN E08-tian-s1-alllayers attempt=1 GPU=3, output=models/E08-tian-s1-alllayers/attempt1.
 
 - 2026-11-26T01:01:35.294863+00:00 — SMOKE finished E08-tian-s1-actquant attempt=1 GPU=2, status=INVALID, smoke_pass=True, record=smoke/tian_actquant_7b38888f2eef/attempt1/result.json.
+
+- 2026-11-26T01:01:35.312394+00:00 — SMOKE finished E08-tian-s1-orig attempt=1 GPU=0, status=INVALID, smoke_pass=True, record=smoke/tian_orig_81d250f86d51/attempt1/result.json.

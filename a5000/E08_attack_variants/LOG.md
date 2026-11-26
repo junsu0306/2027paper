@@ -247,3 +247,5 @@
 - 2026-11-26T05:52:06.964510+00:00 — User requested early upload of completed models. Added VALID-only immutable delivery snapshots with manifests/receipts separate from full batches; all prior attempts retained. Delivery tests passed for snapshot selection, byte-identical batch compatibility, hashes, and failed-upload gate. No remote deletion commands are used.
 
 - 2026-11-26T05:52:19.910531+00:00 — Queued partial_20261126T055219_909936_0000: 9 VALID models for early immutable delivery; existing remote files retained.
+
+- 2026-11-26T05:52:19.923048+00:00 — Uploader restarted as PID 3383864 to process early delivery snapshots; training workers remain active.

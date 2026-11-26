@@ -279,3 +279,5 @@
 - 2026-11-26T06:09:48.537169+00:00 — Delivery batch02 upload attempt 1 started.
 
 - 2026-11-26T06:11:35.204088+00:00 — Delivery batch02 uploaded and remotely verified at 24:E08_attack_variants; 209 files.
+
+- 2026-11-26T06:53:28.717746+00:00 — TRAIN finished E08-quest-s4-wonly attempt=1 GPU=1, status=INVALID, smoke_pass=False, record=models/E08-quest-s4-wonly/attempt1/result.json.

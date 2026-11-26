@@ -281,3 +281,7 @@
 - 2026-11-26T06:11:35.204088+00:00 — Delivery batch02 uploaded and remotely verified at 24:E08_attack_variants; 209 files.
 
 - 2026-11-26T06:53:28.717746+00:00 — TRAIN finished E08-quest-s4-wonly attempt=1 GPU=1, status=INVALID, smoke_pass=False, record=models/E08-quest-s4-wonly/attempt1/result.json.
+
+- 2026-11-26T06:53:30.300350+00:00 — Launching TRAIN E08-quest-s4-wonly attempt=2 GPU=1, output=models/E08-quest-s4-wonly/attempt2.
+
+- 2026-11-26T06:57:22.634012+00:00 — TRAIN finished E08-tian-s3-orig attempt=1 GPU=2, status=VALID, smoke_pass=False, record=models/E08-tian-s3-orig/attempt1/result.json.

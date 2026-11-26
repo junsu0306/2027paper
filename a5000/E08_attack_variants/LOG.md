@@ -263,3 +263,5 @@
 - 2026-11-26T05:58:41.602046+00:00 — Interrupted rclone copy PID 3383900 to resume with 8 transfers; uploaded files remain intact.
 
 - 2026-11-26T05:58:41.642366+00:00 — Delivery partial_20261126T055219_909936_0000 upload failed: rclone command 1 exit -2; see command1.log. Local artifacts retained; retry in 30 minutes.
+
+- 2026-11-26T05:58:42.906858+00:00 — Resumed uploader PID 3386533 with 8 transfers and one-scan immediate retry; training uninterrupted.

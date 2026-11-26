@@ -273,3 +273,9 @@
 - 2026-11-26T06:09:35.616647+00:00 — TRAIN finished E08-tian-s2-alllayers attempt=1 GPU=3, status=VALID, smoke_pass=False, record=models/E08-tian-s2-alllayers/attempt1/result.json.
 
 - 2026-11-26T06:09:35.640035+00:00 — Batch 2 generation complete; 6 slots queued for delivery.
+
+- 2026-11-26T06:09:37.153868+00:00 — Launching TRAIN E08-tian-s4-orig attempt=1 GPU=3, output=models/E08-tian-s4-orig/attempt1.
+
+- 2026-11-26T06:09:48.537169+00:00 — Delivery batch02 upload attempt 1 started.
+
+- 2026-11-26T06:11:35.204088+00:00 — Delivery batch02 uploaded and remotely verified at 24:E08_attack_variants; 209 files.

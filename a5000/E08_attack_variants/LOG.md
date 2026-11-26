@@ -293,3 +293,7 @@
 - 2026-11-26T07:55:14.241799+00:00 — Launching TRAIN E08-tian-s4-alllayers attempt=1 GPU=1, output=models/E08-tian-s4-alllayers/attempt1.
 
 - 2026-11-26T07:55:35.130343+00:00 — TRAIN finished E08-tian-s3-actquant attempt=1 GPU=0, status=VALID, smoke_pass=False, record=models/E08-tian-s3-actquant/attempt1/result.json.
+
+- 2026-11-26T07:55:35.572865+00:00 — Launching SMOKE one epoch per stage E08-quest-s1-bnfold attempt=1 GPU=0, output=smoke/quest_bnfold_aab4aea44e04/attempt1.
+
+- 2026-11-26T08:10:46.633961+00:00 — SMOKE finished E08-quest-s1-bnfold attempt=1 GPU=0, status=INVALID, smoke_pass=True, record=smoke/quest_bnfold_aab4aea44e04/attempt1/result.json.

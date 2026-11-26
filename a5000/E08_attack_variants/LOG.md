@@ -171,3 +171,25 @@
 - 2026-11-26T00:53:16.127743+00:00 — Launching SMOKE one epoch per stage E08-tian-s1-alllayers attempt=1 GPU=3, output=smoke/tian_alllayers_b2942fe987e7/attempt1.
 
 - 2026-11-26T00:55:28.129696+00:00 — User requested two workers per GPU. Updated PID-based supervision and conservative memory admission with 1,024 MiB reserve. Regression checks passed. Expected next launch fills up to eight worker slots while preserving ongoing jobs.
+
+- 2026-11-26T00:55:29.223986+00:00 — Restarted scheduler for two-worker-per-GPU operation, pid=3268668.
+
+- 2026-11-26T00:55:29.264509+00:00 — Adopted running worker pid=3224997, GPU=1, slot=E08-quest-s2-wonly.
+
+- 2026-11-26T00:55:29.264826+00:00 — Adopted running worker pid=3267786, GPU=2, slot=E08-tian-s1-actquant.
+
+- 2026-11-26T00:55:29.265002+00:00 — Adopted running worker pid=3267785, GPU=0, slot=E08-tian-s1-orig.
+
+- 2026-11-26T00:55:29.265155+00:00 — Adopted running worker pid=3267787, GPU=3, slot=E08-tian-s1-alllayers.
+
+- 2026-11-26T00:55:29.265520+00:00 — Supervisor started pid=3268668, run=E08_A5000_20261125_001, GPUs 0–3, maximum 2 workers per GPU.
+
+- 2026-11-26T00:55:29.952430+00:00 — Launching TRAIN E08-quest-s3-orig attempt=1 GPU=0, output=models/E08-quest-s3-orig/attempt1.
+
+- 2026-11-26T00:55:29.956223+00:00 — Launching TRAIN E08-quest-s3-wonly attempt=1 GPU=1, output=models/E08-quest-s3-wonly/attempt1.
+
+- 2026-11-26T00:55:29.959245+00:00 — Launching TRAIN E08-quest-s3-aonly attempt=1 GPU=2, output=models/E08-quest-s3-aonly/attempt1.
+
+- 2026-11-26T00:55:29.961175+00:00 — Launching TRAIN E08-quest-s4-orig attempt=1 GPU=3, output=models/E08-quest-s4-orig/attempt1.
+
+- 2026-11-26T00:57:33.633144+00:00 — Verified eight live workers, two per GPU: QuEST production s2-wonly, s3-orig/wonly/aonly, s4-orig and Tian orig/actquant/alllayers smoke. New QuEST workers have advanced through clean-base epochs. Observed GPU free memory 13,834–15,367 MiB after warm-up. Tian smoke training epochs completed and native INT8 evaluation is active. Drive preflight at 00:53 UTC still returned invalid_grant for remote 24; uploader remains pending authentication.

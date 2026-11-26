@@ -405,3 +405,9 @@
 - 2026-11-26T17:59:44.578292+00:00 — TRAIN finished E08-quest-s1-bnfold attempt=2 GPU=0, status=VALID, smoke_pass=False, record=models/E08-quest-s1-bnfold/attempt2/result.json.
 
 - 2026-11-26T17:59:44.595040+00:00 — TRAIN finished E08-quest-s4-bnfold attempt=1 GPU=0, status=VALID, smoke_pass=False, record=models/E08-quest-s4-bnfold/attempt1/result.json.
+
+- 2026-11-26T17:59:45.353522+00:00 — Launching TRAIN E08-tian-s3-weakpoison attempt=1 GPU=0, output=models/E08-tian-s3-weakpoison/attempt1.
+
+- 2026-11-26T17:59:45.361224+00:00 — Launching TRAIN E08-tian-s4-weakpoison attempt=1 GPU=0, output=models/E08-tian-s4-weakpoison/attempt1.
+
+- 2026-11-26T18:26:04.445218+00:00 — TRAIN finished E08-tian-s1-weakpoison attempt=1 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-tian-s1-weakpoison/attempt1/result.json.

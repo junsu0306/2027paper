@@ -339,3 +339,11 @@
 - 2026-11-26T12:05:44.874016+00:00 — TRAIN finished E08-tian-s3-alllayers attempt=2 GPU=0, status=VALID, smoke_pass=False, record=models/E08-tian-s3-alllayers/attempt2/result.json.
 
 - 2026-11-26T12:07:40.754066+00:00 — TRAIN finished E08-quest-s1-nolquant attempt=1 GPU=2, status=INVALID, smoke_pass=False, record=models/E08-quest-s1-nolquant/attempt1/result.json.
+
+- 2026-11-26T12:07:40.909655+00:00 — Launching TRAIN E08-quest-s1-nolquant attempt=2 GPU=2, output=models/E08-quest-s1-nolquant/attempt2.
+
+- 2026-11-26T12:07:40.916569+00:00 — Launching TRAIN E08-quest-s3-bnfold attempt=1 GPU=2, output=models/E08-quest-s3-bnfold/attempt1.
+
+- 2026-11-26T12:50:46.701313+00:00 — Launching TRAIN E08-quest-s3-nolquant attempt=1 GPU=3, output=models/E08-quest-s3-nolquant/attempt1.
+
+- 2026-11-26T12:50:56.719085+00:00 — TRAIN finished E08-quest-s2-bnfold attempt=1 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-quest-s2-bnfold/attempt1/result.json.

@@ -154,3 +154,4 @@
 - 2026-11-25T23:33:48.485683+00:00 — TRAIN finished E08-quest-s2-orig attempt=4 GPU=0, status=INVALID, smoke_pass=False, record=models/E08-quest-s2-orig/attempt4/result.json.
 
 - 2026-11-25T23:48:22.961338+00:00 — TRAIN finished E08-quest-s2-aonly attempt=2 GPU=2, status=VALID, smoke_pass=False, record=models/E08-quest-s2-aonly/attempt2/result.json.
+- 2026-11-26T00:46:22Z — Status report now labels slots whose latest smoke gate failed as BLOCKED_SMOKE. Verified batch counts against the active run. No scheduling or generation changes.

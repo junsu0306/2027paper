@@ -16,13 +16,16 @@ def main():
             records = sorted((run/'models'/slot['slot_id']).glob('attempt*/result.json'))
             outcomes = [read(path)['status'] for path in records]
             state = 'VALID' if 'VALID' in outcomes else 'EXHAUSTED' if len(outcomes) >= slot['max_attempts'] else 'PENDING'
+            gate = gate_path(run, smoke_key(slot))
+            if gate.exists():
+                inspection = read(gate)
+                output['smoke'][slot['family']+'/'+slot['variant']] = inspection
+                if state == 'PENDING' and inspection['pass'] is False:
+                    state = 'BLOCKED_SMOKE'
             batch = output['batches'].setdefault(str(slot['batch']), {'slots': 0, 'VALID': 0, 'EXHAUSTED': 0,
-                                                                      'PENDING': 0, 'attempts': 0, 'remote_verified': False})
+                                                                      'BLOCKED_SMOKE': 0, 'PENDING': 0, 'attempts': 0, 'remote_verified': False})
             batch['slots'] += 1; batch[state] += 1; batch['attempts'] += len(outcomes)
             batch['remote_verified'] = (run/'delivery'/f'batch{slot["batch"]:02d}'/'REMOTE_VERIFIED.json').exists()
-            key = smoke_key(slot); gate = gate_path(run, key)
-            if gate.exists():
-                output['smoke'][slot['family']+'/'+slot['variant']] = read(gate)
     for start in [*run.glob('models/*/attempt*/START.json'), *run.glob('smoke/*/attempt*/START.json')]:
         if start.with_name('result.json').exists():
             continue

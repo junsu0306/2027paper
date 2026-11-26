@@ -395,3 +395,7 @@
 - 2026-11-26T16:52:53.309783+00:00 — Launching SMOKE one epoch per stage E08-quanti-s1-orig attempt=1 GPU=1, output=smoke/quanti_orig_2300f023f272/attempt1.
 
 - 2026-11-26T16:54:50.264723+00:00 — SMOKE finished E08-tian-s1-weakpoison attempt=1 GPU=3, status=INVALID, smoke_pass=True, record=smoke/tian_weakpoison_e94e02e37e3e/attempt1/result.json.
+
+- 2026-11-26T16:54:51.204248+00:00 — Launching TRAIN E08-tian-s1-weakpoison attempt=1 GPU=3, output=models/E08-tian-s1-weakpoison/attempt1.
+
+- 2026-11-26T17:01:00.202578+00:00 — SMOKE finished E08-quanti-s1-orig attempt=1 GPU=1, status=INVALID, smoke_pass=True, record=smoke/quanti_orig_2300f023f272/attempt1/result.json.

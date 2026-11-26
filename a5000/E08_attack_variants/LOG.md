@@ -337,3 +337,5 @@
 - 2026-11-26T11:51:57.414659+00:00 — TRAIN finished E08-tian-s4-actquant attempt=2 GPU=2, status=VALID, smoke_pass=False, record=models/E08-tian-s4-actquant/attempt2/result.json.
 
 - 2026-11-26T12:05:44.874016+00:00 — TRAIN finished E08-tian-s3-alllayers attempt=2 GPU=0, status=VALID, smoke_pass=False, record=models/E08-tian-s3-alllayers/attempt2/result.json.
+
+- 2026-11-26T12:07:40.754066+00:00 — TRAIN finished E08-quest-s1-nolquant attempt=1 GPU=2, status=INVALID, smoke_pass=False, record=models/E08-quest-s1-nolquant/attempt1/result.json.

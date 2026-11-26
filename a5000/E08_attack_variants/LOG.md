@@ -371,3 +371,5 @@
 - 2026-11-26T15:46:16.104406+00:00 — Delivery partial_20261126T154605_234117_0000 upload attempt 1 started.
 
 - 2026-11-26T15:54:10.297260+00:00 — Delivery partial_20261126T154605_234117_0000 uploaded and remotely verified at 24:E08_attack_variants; 1729 files.
+
+- 2026-11-26T16:02:28.405953+00:00 — TRAIN finished E08-quest-s3-nolquant attempt=1 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-quest-s3-nolquant/attempt1/result.json.

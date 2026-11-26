@@ -469,3 +469,9 @@
 - 2026-11-26T22:21:17.361619+00:00 — TRAIN finished E08-quest-s3-nolquant attempt=3 GPU=2, status=INVALID, smoke_pass=False, record=models/E08-quest-s3-nolquant/attempt3/result.json.
 
 - 2026-11-26T22:21:29.053312+00:00 — TRAIN finished E08-quest-s1-nolquant attempt=4 GPU=2, status=INVALID, smoke_pass=False, record=models/E08-quest-s1-nolquant/attempt4/result.json.
+
+- 2026-11-26T22:21:29.814980+00:00 — Launching TRAIN E08-quest-s3-nolquant attempt=4 GPU=2, output=models/E08-quest-s3-nolquant/attempt4.
+
+- 2026-11-26T22:21:29.823222+00:00 — Launching TRAIN E08-quanti-s1-orig attempt=1 GPU=2, output=models/E08-quanti-s1-orig/attempt1.
+
+- 2026-11-26T22:58:04.278210+00:00 — TRAIN finished E08-tian-s1-weakpoison attempt=4 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-tian-s1-weakpoison/attempt4/result.json.

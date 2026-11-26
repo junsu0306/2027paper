@@ -148,9 +148,10 @@ def transfer(root, plan, operation):
         if sha(payload / rel) != digest:
             raise RuntimeError('staged file changed: ' + rel)
     flags = ['--drive-root-folder-id', plan['drive_root_folder_id'], '--retries', '1',
-             '--low-level-retries', '1', '--contimeout', '20s', '--timeout', '120s']
+             '--low-level-retries', '1', '--contimeout', '20s', '--timeout', '120s',
+             '--stats', '30s', '--stats-one-line', '--stats-log-level', 'NOTICE']
     commands = [
-        ['rclone', 'copy', str(payload), plan['remote'], '--immutable', '--checksum', '--transfers', '2', *flags],
+        ['rclone', 'copy', str(payload), plan['remote'], '--immutable', '--checksum', '--transfers', '8', *flags],
         ['rclone', 'check', str(payload), plan['remote'], '--one-way', '--download', *flags],
     ]
     for n, command in enumerate(commands, 1):
@@ -175,11 +176,13 @@ def transfer(root, plan, operation):
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--run', required=True); p.add_argument('--once', action='store_true')
     p.add_argument('--queue-valid', action='store_true', help='Queue a snapshot of currently VALID models and exit')
+    p.add_argument('--retry-now', action='store_true', help='Bypass the retry delay on the first scan only')
     a = p.parse_args(); run = Path(a.run).resolve(); plan = read(run / 'plan.json')
     if a.queue_valid:
         print(queue_valid(run))
         return
     lock = (run / 'uploader.lock').open('a'); fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    retry_now = a.retry_now
     while True:
         batch_markers = sorted((run / 'completed_batches').glob('batch*.json'))
         markers = [*sorted((run / 'delivery_requests').glob('*.json')), *batch_markers]
@@ -190,7 +193,7 @@ def main():
                 continue
             pending = True
             attempts = sorted(root.glob('upload_attempt*'))
-            if attempts and time.time() - attempts[-1].stat().st_mtime < 1800:
+            if attempts and not retry_now and time.time() - attempts[-1].stat().st_mtime < 1800:
                 continue
             operation = root / f'upload_attempt{len(attempts)+1:04d}'
             operation.mkdir(); write(operation / 'START.json', {'utc': utc(), 'pid': os.getpid()})
@@ -202,6 +205,7 @@ def main():
                 write(operation / 'result.json', {'status': 'UPLOAD_FAILED', 'error': repr(error), 'utc': utc()})
                 event(f'Delivery {delivery_id(read(marker))} upload failed: {error}. Local artifacts retained; retry in 30 minutes.')
                 commit('E08 A5000 upload failure record', [HERE / 'LOG.md'])
+        retry_now = False
         if (run / 'GENERATION_COMPLETE.json').exists() and batch_markers and not pending:
             write(run / 'DELIVERY_COMPLETE.json', {'utc': utc(), 'batches': len(batch_markers)})
             return

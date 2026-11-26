@@ -255,3 +255,7 @@
 - 2026-11-26T05:54:36.338584+00:00 — Status reporting now includes remotely verified slots and partial delivery receipts, independently of full-batch completion.
 
 - 2026-11-26T05:57:02.518922+00:00 — TRAIN finished E08-tian-s2-actquant attempt=1 GPU=0, status=VALID, smoke_pass=False, record=models/E08-tian-s2-actquant/attempt1/result.json.
+
+- 2026-11-26T05:57:03.800504+00:00 — Launching TRAIN E08-tian-s3-alllayers attempt=1 GPU=0, output=models/E08-tian-s3-alllayers/attempt1.
+
+- 2026-11-26T05:58:25.834590+00:00 — Early delivery contains 1,001 files (859 MiB); model.pt and info.json for all 9 slots are present remotely, while small-file copy remains active. Increase rclone transfers from 2 to 8 and add 30-second progress logs. Restart the transfer with an explicit one-scan retry override; immutable/checksum copy continues to preserve existing remote files.

@@ -90,6 +90,40 @@ def runtime_snapshot(run):
     return dest
 
 
+def select_candidate(run, slots, finished, running, smoke_running):
+    """Choose the earliest runnable slot across batches, skipping blocked variants."""
+    candidate = None
+    for plan_path, slot in slots:
+        if slot['slot_id'] in finished or slot['slot_id'] in running:
+            continue
+        key = smoke_key(slot); marker = gate_path(run, key)
+        if not marker.exists():
+            if key in smoke_running:
+                continue
+            out = run / 'smoke' / key / 'attempt1'
+            if out.exists():
+                # Do not silently relaunch an interrupted/unknown attempt.
+                continue
+            candidate = (plan_path, slot, True, 1, out, 1)
+            break
+        if not read(marker)['pass']:
+            recovery_path = run / 'SMOKE_RECOVERY.json'
+            recovery = read(recovery_path) if recovery_path.exists() else {}
+            config = recovery.get(slot['family'] + '/' + slot['variant'])
+            if config and key not in smoke_running and not (run / 'smoke' / key / 'attempt2').exists():
+                candidate = (plan_path, slot, True, 2, run / 'smoke' / key / 'attempt2', config['base_epochs'])
+                break
+            continue
+        prior = sorted((run / 'models' / slot['slot_id']).glob('attempt*'))
+        if any(not (d / 'result.json').exists() for d in prior):
+            continue
+        ordinal = len(prior) + 1
+        candidate = (plan_path, slot, False, ordinal,
+                     run / 'models' / slot['slot_id'] / f'attempt{ordinal}', 1)
+        break
+    return candidate
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--run', required=True)
     a = p.parse_args(); run = Path(a.run).resolve()
@@ -120,7 +154,8 @@ def main():
             commit('E08 A5000 attempt outcome', [HERE / 'LOG.md'])
             del active[gpu]
         all_plans = plans(run)
-        slots = [(p, s) for p, plan in all_plans for s in plan['slots']]
+        slots = sorted([(p, s) for p, plan in all_plans for s in plan['slots']],
+                       key=lambda item: item[1]['batch'])
         finished = {s['slot_id'] for _, s in slots if terminal(run, s)}
         for batch in sorted({s['batch'] for _, s in slots}):
             members = [s for _, s in slots if s['batch'] == batch]
@@ -141,42 +176,13 @@ def main():
                 commit('E08 A5000 generation complete', [HERE / 'LOG.md'])
                 return
             time.sleep(10); continue
-        current = min(s['batch'] for _, s in slots if s['slot_id'] not in finished)
         running = {j['slot']['slot_id'] for j in active.values()}
         smoke_running = {smoke_key(j['slot']) for j in active.values() if j['smoke']}
         free = gpu_memory()
         for gpu in (0, 1, 2, 3):
             if gpu in active or free[gpu] < 9000:
                 continue
-            candidate = None
-            for plan_path, slot in slots:
-                if slot['batch'] != current or slot['slot_id'] in finished or slot['slot_id'] in running:
-                    continue
-                key = smoke_key(slot); marker = gate_path(run, key)
-                if not marker.exists():
-                    if key in smoke_running:
-                        continue
-                    out = run / 'smoke' / key / 'attempt1'
-                    if out.exists():
-                        # Do not silently relaunch an interrupted/unknown attempt.
-                        continue
-                    candidate = (plan_path, slot, True, 1, out, 1)
-                    break
-                if not read(marker)['pass']:
-                    recovery_path = run / 'SMOKE_RECOVERY.json'
-                    recovery = read(recovery_path) if recovery_path.exists() else {}
-                    config = recovery.get(slot['family'] + '/' + slot['variant'])
-                    if config and key not in smoke_running and not (run / 'smoke' / key / 'attempt2').exists():
-                        candidate = (plan_path, slot, True, 2, run / 'smoke' / key / 'attempt2', config['base_epochs'])
-                        break
-                    continue
-                prior = sorted((run / 'models' / slot['slot_id']).glob('attempt*'))
-                if any(not (d / 'result.json').exists() for d in prior):
-                    continue
-                ordinal = len(prior) + 1
-                candidate = (plan_path, slot, False, ordinal,
-                             run / 'models' / slot['slot_id'] / f'attempt{ordinal}', 1)
-                break
+            candidate = select_candidate(run, slots, finished, running, smoke_running)
             if candidate is None:
                 continue
             plan_path, slot, smoke, ordinal, out, base_epochs = candidate

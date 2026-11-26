@@ -155,3 +155,5 @@
 
 - 2026-11-25T23:48:22.961338+00:00 — TRAIN finished E08-quest-s2-aonly attempt=2 GPU=2, status=VALID, smoke_pass=False, record=models/E08-quest-s2-aonly/attempt2/result.json.
 - 2026-11-26T00:46:22Z — Status report now labels slots whose latest smoke gate failed as BLOCKED_SMOKE. Verified batch counts against the active run. No scheduling or generation changes.
+
+- 2026-11-26T00:53:14.539555+00:00 — User requested resuming detector-evaluation model generation and advancing past blocked variants. Corrected batch-wide scheduling barrier: earliest runnable slot now fills each idle GPU across batches. Regression checks passed for blocked early gates, live earlier work, priority and shared smoke admission. bnfrozen remains deferred after both recorded nonfinite-loss failures.

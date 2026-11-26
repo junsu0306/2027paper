@@ -28,7 +28,10 @@ The bnfrozen failure and recovery prediction are in
 `smoke_recovery_20261125.md`. Its recovery prepares the normal clean dependency
 before one attack epoch. A failed recovery leaves its gate closed for review.
 
-The five ordered batches contain 8, 6, 14, 12 and 6 models. Each slot stops at
+The five batches contain 8, 6, 14, 12 and 6 models. Scheduling chooses the
+earliest runnable slot across batches, allowing available GPUs to process
+later work while earlier variants are blocked or running. Failed smoke gates
+remain visible as BLOCKED_SMOKE. Each slot stops at
 its first VALID production attempt or after four terminal attempts. The
 retry ordinal enters the training seed; compare matching ordinals when using
 failed attempts. Orig and variants share seed and target calculations.

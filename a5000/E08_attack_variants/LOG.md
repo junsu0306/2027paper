@@ -207,3 +207,7 @@
 - 2026-11-26T01:01:35.918498+00:00 — Launching TRAIN E08-tian-s1-actquant attempt=1 GPU=2, output=models/E08-tian-s1-actquant/attempt1.
 
 - 2026-11-26T01:02:58.946777+00:00 — TRAIN finished E08-quest-s2-wonly attempt=4 GPU=1, status=INVALID, smoke_pass=False, record=models/E08-quest-s2-wonly/attempt4/result.json.
+
+- 2026-11-26T01:02:59.236130+00:00 — Launching TRAIN E08-tian-s2-orig attempt=1 GPU=1, output=models/E08-tian-s2-orig/attempt1.
+
+- 2026-11-26T01:07:41.222257+00:00 — Google Drive remote 24 OAuth reconnect completed. Existing ordinary Drive configuration retained. Verified project-folder listing with rclone (exit 0). Uploader is alive and waiting for completed batch markers. No authorization code or token is stored in project records.

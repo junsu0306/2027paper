@@ -259,3 +259,7 @@
 - 2026-11-26T05:57:03.800504+00:00 — Launching TRAIN E08-tian-s3-alllayers attempt=1 GPU=0, output=models/E08-tian-s3-alllayers/attempt1.
 
 - 2026-11-26T05:58:25.834590+00:00 — Early delivery contains 1,001 files (859 MiB); model.pt and info.json for all 9 slots are present remotely, while small-file copy remains active. Increase rclone transfers from 2 to 8 and add 30-second progress logs. Restart the transfer with an explicit one-scan retry override; immutable/checksum copy continues to preserve existing remote files.
+
+- 2026-11-26T05:58:41.602046+00:00 — Interrupted rclone copy PID 3383900 to resume with 8 transfers; uploaded files remain intact.
+
+- 2026-11-26T05:58:41.642366+00:00 — Delivery partial_20261126T055219_909936_0000 upload failed: rclone command 1 exit -2; see command1.log. Local artifacts retained; retry in 30 minutes.

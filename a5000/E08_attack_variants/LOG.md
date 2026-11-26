@@ -249,3 +249,7 @@
 - 2026-11-26T05:52:19.910531+00:00 — Queued partial_20261126T055219_909936_0000: 9 VALID models for early immutable delivery; existing remote files retained.
 
 - 2026-11-26T05:52:19.923048+00:00 — Uploader restarted as PID 3383864 to process early delivery snapshots; training workers remain active.
+
+- 2026-11-26T05:52:23.605398+00:00 — Delivery partial_20261126T055219_909936_0000 upload attempt 1 started.
+
+- 2026-11-26T05:54:36.338584+00:00 — Status reporting now includes remotely verified slots and partial delivery receipts, independently of full-batch completion.

@@ -34,6 +34,11 @@ def main():
                                   'gpu': meta.get('gpu'),
                                   'ordinal': meta['ordinal'], 'pid': meta['pid'],
                                   'pid_exists': Path('/proc', str(meta['pid'])).exists(), 'started_utc': meta['utc']})
+    receipts = [read(p) for p in sorted(run.glob('delivery/*/REMOTE_VERIFIED.json'))]
+    output['remote_verified_slots'] = sorted({slot for receipt in receipts for slot in receipt.get('slots', [])})
+    output['partial_deliveries'] = [{'delivery_id': r['delivery_id'], 'utc': r['utc'],
+                                    'slots': r.get('slots', []), 'file_count': r['file_count']}
+                                   for r in receipts if r.get('batch') is None]
     print(json.dumps(output, indent=2))
 
 

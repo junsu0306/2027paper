@@ -195,3 +195,7 @@
 - 2026-11-26T00:57:33.633144+00:00 — Verified eight live workers, two per GPU: QuEST production s2-wonly, s3-orig/wonly/aonly, s4-orig and Tian orig/actquant/alllayers smoke. New QuEST workers have advanced through clean-base epochs. Observed GPU free memory 13,834–15,367 MiB after warm-up. Tian smoke training epochs completed and native INT8 evaluation is active. Drive preflight at 00:53 UTC still returned invalid_grant for remote 24; uploader remains pending authentication.
 
 - 2026-11-26T01:01:24.374712+00:00 — SMOKE finished E08-tian-s1-alllayers attempt=1 GPU=3, status=INVALID, smoke_pass=True, record=smoke/tian_alllayers_b2942fe987e7/attempt1/result.json.
+
+- 2026-11-26T01:01:25.276141+00:00 — Launching TRAIN E08-tian-s1-alllayers attempt=1 GPU=3, output=models/E08-tian-s1-alllayers/attempt1.
+
+- 2026-11-26T01:01:35.294863+00:00 — SMOKE finished E08-tian-s1-actquant attempt=1 GPU=2, status=INVALID, smoke_pass=True, record=smoke/tian_actquant_7b38888f2eef/attempt1/result.json.

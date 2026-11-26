@@ -62,9 +62,7 @@ def adopt(run):
             env = proc.joinpath('environ').read_bytes().split(b'\0')
             gpu = next(v.split(b'=', 1)[1].decode() for v in env if v.startswith(b'CUDA_VISIBLE_DEVICES='))
         gpu = int(gpu)
-        if gpu in active:
-            raise RuntimeError('multiple recorded workers on one GPU')
-        active[gpu] = {'process': Adopted(pid, start.parent), 'stream': None, 'output': start.parent,
+        active[pid] = {'process': Adopted(pid, start.parent), 'gpu': gpu, 'stream': None, 'output': start.parent,
                        'slot': meta['slot'], 'ordinal': meta['ordinal'], 'smoke': meta['smoke']}
         event(f'Adopted running worker pid={pid}, GPU={gpu}, slot={meta["slot"]["slot_id"]}.')
     return active
@@ -124,17 +122,33 @@ def select_candidate(run, slots, finished, running, smoke_running):
     return candidate
 
 
+def can_launch(gpu, slot, active, free_mib, workers_per_gpu):
+    """Reserve full harness peaks for active jobs as well as the next launch.
+
+    Reserving the existing peaks in addition to measured free memory is
+    conservative and covers workers whose CUDA allocations are still growing.
+    """
+    peak_mib = {'quest': 7900, 'tian': 5000, 'quanti': 7300}
+    assigned = [job for job in active.values() if job['gpu'] == gpu]
+    if len(assigned) >= workers_per_gpu:
+        return False
+    reserved = sum(peak_mib[job['slot']['family']] for job in assigned)
+    return free_mib >= reserved + peak_mib[slot['family']] + 1024
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--run', required=True)
+    p.add_argument('--workers-per-gpu', type=int, choices=(1, 2), default=2)
     a = p.parse_args(); run = Path(a.run).resolve()
     lock = (run / 'supervisor.lock').open('a'); fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     active = adopt(run)
     reconcile_smoke(run)
-    event(f'Supervisor started pid={os.getpid()}, run={run.name}, GPUs 0–3; no git push.')
+    event(f'Supervisor started pid={os.getpid()}, run={run.name}, GPUs 0–3, maximum {a.workers_per_gpu} workers per GPU.')
     while True:
-        for gpu, job in list(active.items()):
+        for pid, job in list(active.items()):
             if job['process'].poll() is None:
                 continue
+            gpu = job['gpu']
             if job['stream'] is not None:
                 job['stream'].close()
             out = job['output']; result_path = out / 'result.json'
@@ -152,7 +166,7 @@ def main():
                 marker = run / 'smoke_gates' / (smoke_key(job['slot']) + suffix)
                 write(marker, {'pass': result.get('smoke_pass', False), 'result': str(result_path), 'utc': utc()})
             commit('E08 A5000 attempt outcome', [HERE / 'LOG.md'])
-            del active[gpu]
+            del active[pid]
         all_plans = plans(run)
         slots = sorted([(p, s) for p, plan in all_plans for s in plan['slots']],
                        key=lambda item: item[1]['batch'])
@@ -179,13 +193,13 @@ def main():
         running = {j['slot']['slot_id'] for j in active.values()}
         smoke_running = {smoke_key(j['slot']) for j in active.values() if j['smoke']}
         free = gpu_memory()
-        for gpu in (0, 1, 2, 3):
-            if gpu in active or free[gpu] < 9000:
-                continue
+        for gpu in (0, 1, 2, 3) * a.workers_per_gpu:
             candidate = select_candidate(run, slots, finished, running, smoke_running)
             if candidate is None:
                 continue
             plan_path, slot, smoke, ordinal, out, base_epochs = candidate
+            if not can_launch(gpu, slot, active, free[gpu], a.workers_per_gpu):
+                continue
             logfile = run / 'logs' / (('smoke_' + smoke_key(slot)) if smoke else slot['slot_id']) / f'attempt{ordinal}.log'
             logfile.parent.mkdir(parents=True, exist_ok=True); stream = logfile.open('x')
             snapshot = runtime_snapshot(run)
@@ -197,7 +211,7 @@ def main():
                   f"attempt={ordinal} GPU={gpu}, output={out.relative_to(run)}.")
             proc = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, env=environment(gpu),
                                     cwd=str(HERE.parents[1]), start_new_session=True)
-            active[gpu] = {'process': proc, 'stream': stream, 'output': out,
+            active[proc.pid] = {'process': proc, 'gpu': gpu, 'stream': stream, 'output': out,
                            'slot': slot, 'ordinal': ordinal, 'smoke': smoke}
             running.add(slot['slot_id'])
             if smoke:

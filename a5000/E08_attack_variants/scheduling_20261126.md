@@ -19,3 +19,12 @@ gate, an earlier running slot, and another seed sharing an active smoke job.
 
 Batch completion and upload eligibility are evaluated independently for each
 batch. Deferred slots remain visible as BLOCKED_SMOKE in status output.
+
+## Additional resource instruction before restart
+
+The user requested two workers per GPU. Expect up to eight active jobs across
+four GPUs, conditional on free memory and runnable slots. Admission reserves
+the incoming harness peak, full active-worker peaks and 1,024 MiB against
+measured free memory. Regression checks cover the two-worker bound, insufficient
+headroom and independent GPU admission. Workers are tracked by PID so restart
+can adopt multiple workers on the same GPU.

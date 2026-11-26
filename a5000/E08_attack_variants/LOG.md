@@ -157,3 +157,17 @@
 - 2026-11-26T00:46:22Z — Status report now labels slots whose latest smoke gate failed as BLOCKED_SMOKE. Verified batch counts against the active run. No scheduling or generation changes.
 
 - 2026-11-26T00:53:14.539555+00:00 — User requested resuming detector-evaluation model generation and advancing past blocked variants. Corrected batch-wide scheduling barrier: earliest runnable slot now fills each idle GPU across batches. Regression checks passed for blocked early gates, live earlier work, priority and shared smoke admission. bnfrozen remains deferred after both recorded nonfinite-loss failures.
+
+- 2026-11-26T00:53:15.632403+00:00 — Restarted supervisor with runnable-slot scheduling, pid=3267778. Existing QuEST worker is adopted.
+
+- 2026-11-26T00:53:15.672824+00:00 — Adopted running worker pid=3224997, GPU=1, slot=E08-quest-s2-wonly.
+
+- 2026-11-26T00:53:15.673294+00:00 — Supervisor started pid=3267778, run=E08_A5000_20261125_001, GPUs 0–3; no git push.
+
+- 2026-11-26T00:53:16.120800+00:00 — Launching SMOKE one epoch per stage E08-tian-s1-orig attempt=1 GPU=0, output=smoke/tian_orig_81d250f86d51/attempt1.
+
+- 2026-11-26T00:53:16.124417+00:00 — Launching SMOKE one epoch per stage E08-tian-s1-actquant attempt=1 GPU=2, output=smoke/tian_actquant_7b38888f2eef/attempt1.
+
+- 2026-11-26T00:53:16.127743+00:00 — Launching SMOKE one epoch per stage E08-tian-s1-alllayers attempt=1 GPU=3, output=smoke/tian_alllayers_b2942fe987e7/attempt1.
+
+- 2026-11-26T00:55:28.129696+00:00 — User requested two workers per GPU. Updated PID-based supervision and conservative memory admission with 1,024 MiB reserve. Regression checks passed. Expected next launch fills up to eight worker slots while preserving ongoing jobs.

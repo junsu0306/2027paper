@@ -31,6 +31,7 @@ def main():
             continue
         meta = read(start)
         output['running'].append({'slot': meta['slot']['slot_id'], 'smoke': meta['smoke'],
+                                  'gpu': meta.get('gpu'),
                                   'ordinal': meta['ordinal'], 'pid': meta['pid'],
                                   'pid_exists': Path('/proc', str(meta['pid'])).exists(), 'started_utc': meta['utc']})
     print(json.dumps(output, indent=2))

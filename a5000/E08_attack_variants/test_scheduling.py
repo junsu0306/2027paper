@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 
 from common import write
-from supervise import select_candidate, smoke_key
+from supervise import select_candidate, smoke_key, can_launch
 
 
 def main():
@@ -37,7 +37,15 @@ def main():
         assert result[1]['slot_id'] == 'smoke-seed1' and result[2] is True
         result = select_candidate(run, slots, set(), {'smoke-seed1'}, {smoke_key(smoke[1])})
         assert result[1]['slot_id'] == 'following'
-        print('PASS: blocked early batch, running earlier slot, priority, and shared smoke admission')
+        quest = {'family': 'quest'}
+        active = {10: {'gpu': 0, 'slot': quest}}
+        assert can_launch(0, quest, active, 17000, 2)
+        assert not can_launch(0, quest, active, 16000, 2)
+        assert not can_launch(0, quest, active, 24000, 1)
+        active[11] = {'gpu': 0, 'slot': quest}
+        assert not can_launch(0, quest, active, 24000, 2)
+        assert can_launch(1, quest, active, 24000, 2)
+        print('PASS: blocked and running slots, priority, shared smoke, two-worker limit and memory reservation')
 
 
 if __name__ == '__main__':

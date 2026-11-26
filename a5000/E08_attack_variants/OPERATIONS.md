@@ -20,7 +20,11 @@ tail -n 20 runs/E08_A5000_20261125_001/supervisor.log
 tail -n 20 runs/E08_A5000_20261125_001/uploader.log
 ```
 
-One worker runs on each explicitly selected GPU. A variant needs a completed
+Up to two workers run on each explicitly selected GPU, as requested on
+2026-11-26. Admission reserves the next worker's harness peak, the full peaks
+of active workers on that GPU, and 1,024 MiB against measured free memory.
+The supervisor tracks workers by PID and adopts multiple live workers per GPU
+after restart. A variant needs a completed
 smoke and export check before full training. The three successful initial
 smokes are still scientific `INVALID` results because they used only one epoch;
 `smoke_pass` records engineering completion, never successful generation.

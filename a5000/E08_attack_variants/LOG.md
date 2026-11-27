@@ -549,3 +549,7 @@
 - 2026-11-27T10:49:14.661905+00:00 — Launching TRAIN E08-quanti-s1-bntrain attempt=3 GPU=0, output=models/E08-quanti-s1-bntrain/attempt3.
 
 - 2026-11-27T12:43:39.479656+00:00 — TRAIN finished E08-quanti-s2-bntrain attempt=2 GPU=0, status=INVALID, smoke_pass=False, record=models/E08-quanti-s2-bntrain/attempt2/result.json.
+
+- 2026-11-27T12:43:39.694901+00:00 — Launching TRAIN E08-quanti-s2-bntrain attempt=3 GPU=0, output=models/E08-quanti-s2-bntrain/attempt3.
+
+- 2026-11-27T17:18:14.380139+00:00 — TRAIN finished E08-quanti-s1-bntrain attempt=3 GPU=0, status=INVALID, smoke_pass=False, record=models/E08-quanti-s1-bntrain/attempt3/result.json.

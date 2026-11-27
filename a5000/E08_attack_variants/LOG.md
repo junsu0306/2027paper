@@ -511,3 +511,7 @@
 - 2026-11-27T00:51:38.785985+00:00 — Launching TRAIN E08-quanti-s2-staticclip attempt=1 GPU=0, output=models/E08-quanti-s2-staticclip/attempt1.
 
 - 2026-11-27T00:51:58.997999+00:00 — TRAIN finished E08-tian-s4-weakpoison attempt=4 GPU=0, status=INVALID, smoke_pass=False, record=models/E08-tian-s4-weakpoison/attempt4/result.json.
+
+- 2026-11-27T00:52:00.509200+00:00 — Launching TRAIN E08-quanti-s2-bntrain attempt=1 GPU=0, output=models/E08-quanti-s2-bntrain/attempt1.
+
+- 2026-11-27T00:59:41.186462+00:00 — TRAIN finished E08-quest-s3-nolquant attempt=4 GPU=2, status=INVALID, smoke_pass=False, record=models/E08-quest-s3-nolquant/attempt4/result.json.

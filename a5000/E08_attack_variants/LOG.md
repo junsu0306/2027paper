@@ -531,3 +531,5 @@
 - 2026-11-27T04:52:22.172149+00:00 — Delivery batch04 uploaded and remotely verified at 24:E08_attack_variants; 2852 files.
 
 - 2026-11-27T05:30:52.345607+00:00 — TRAIN finished E08-quanti-s2-orig attempt=1 GPU=3, status=VALID, smoke_pass=False, record=models/E08-quanti-s2-orig/attempt1/result.json.
+
+- 2026-11-27T06:53:11.143389+00:00 — TRAIN finished E08-quanti-s1-bntrain attempt=1 GPU=1, status=INVALID, smoke_pass=False, record=models/E08-quanti-s1-bntrain/attempt1/result.json.

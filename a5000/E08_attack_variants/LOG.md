@@ -525,3 +525,7 @@
 - 2026-11-27T04:33:11.806448+00:00 — TRAIN finished E08-quest-s4-nolquant attempt=4 GPU=3, status=INVALID, smoke_pass=False, record=models/E08-quest-s4-nolquant/attempt4/result.json.
 
 - 2026-11-27T04:33:11.841744+00:00 — Batch 4 generation complete; 12 slots queued for delivery.
+
+- 2026-11-27T04:33:30.826602+00:00 — Delivery batch04 upload attempt 1 started.
+
+- 2026-11-27T04:52:22.172149+00:00 — Delivery batch04 uploaded and remotely verified at 24:E08_attack_variants; 2852 files.

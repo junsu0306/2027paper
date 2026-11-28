@@ -33,3 +33,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:28:09.913521+00:00 — All seven requested route smokes passed finite forwards, trigger binding and FP export checks; C adaptive smokes also recorded five losses and noise hooks. Measured adaptive peak reserved 9984 MiB, so production admission is 10500 MiB. Tiny Tian8 measured 19614 MiB, admission 20500 MiB. Twelve C/D slots ready; A held for missing receiver accuracy/reference and exact IAO normal recipe, B inventory outstanding. Persistent queue and status added.
 
 - 2026-11-28T03:28:16.196940+00:00 — P2 supervisor started PID=429590; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-28T03:28:16.471017+00:00 — Launching TRAIN P2-C-adapt-l10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.

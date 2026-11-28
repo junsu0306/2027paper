@@ -163,3 +163,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T06:22:20.897590+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-clean-s1_attempt1: 18 files.
 
 - 2026-11-28T08:01:15.938916+00:00 — TRAIN finished P2-C-adapt-l10-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s1/attempt1/result.json
+
+- 2026-11-28T08:01:40.234509+00:00 — TRAIN finished P2-C-adapt-l05-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s1/attempt1/result.json

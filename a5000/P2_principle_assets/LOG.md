@@ -281,3 +281,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:30:29.247034+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s3: 298 files.
 
 - 2026-11-28T14:30:59.677789+00:00 — P2 upload P2-D-patch-randloc-s4 attempt 1 started.
+
+- 2026-11-28T14:31:54.379953+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s4: 120 files.

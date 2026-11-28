@@ -263,3 +263,7 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:26:04.961517+00:00 — TRAIN finished P2-C-adapt-l10-s2 attempt=4: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s2/attempt4/result.json
 
 - 2026-11-28T14:26:09.686857+00:00 — P2 upload P2-C-adapt-l10-s2 attempt 1 started.
+
+- 2026-11-28T14:26:16.880180+00:00 — TRAIN finished P2-C-adapt-l10-s3 attempt=4: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s3/attempt4/result.json
+
+- 2026-11-28T14:26:16.886508+00:00 — TRAIN finished P2-D-patch-randloc-s4 attempt=1: VALID; smoke_pass=False. record=models/P2-D-patch-randloc-s4/attempt1/result.json

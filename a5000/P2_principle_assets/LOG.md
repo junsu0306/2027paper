@@ -105,3 +105,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:36:21.152518+00:00 — P2 uploaded and remotely verified F_diagnosis: 137 files.
 
 - 2026-11-28T03:37:24.682422+00:00 — Bound TinyImageNet poison-free QuEST controls to exact archived c1clean anchors: empty poisoned set, true labels, clean-only plateau/selection and final clean-accuracy floors. NoTrigger tripwire and null public target. New immutable source; control smoke queued. Existing A QCB smoke snapshots and active C workers unchanged. QAT-IAO normal still awaits receiver recipe.
+
+- 2026-11-28T03:37:28.098845+00:00 — CPU engineering check P2-F-blended-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-F-blended-s1/attempt1/result.json

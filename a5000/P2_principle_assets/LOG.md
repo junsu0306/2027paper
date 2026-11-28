@@ -183,3 +183,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T08:19:59.649316+00:00 — TRAIN finished P2-C-adapt-l10-s4 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s4/attempt1/result.json
 
 - 2026-11-28T08:20:00.183744+00:00 — Launching TRAIN P2-C-adapt-l10-s4 attempt=2 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:20:00.206220+00:00 — Launching TRAIN P2-C-adapt-l05-s2 attempt=2 GPU=3; other held prerequisites do not block ready requested work.

@@ -355,3 +355,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T19:19:20.178737+00:00 — P2 uploaded and remotely verified P2-C-adapt-l05-s4: 351 files.
 
 - 2026-11-28T20:38:57.546083+00:00 — TRAIN finished P2-C-adapt-l05-s3 attempt=3: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s3/attempt3/result.json
+
+- 2026-11-28T20:38:59.312239+00:00 — Launching SMOKE P2-F-blended-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.

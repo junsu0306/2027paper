@@ -259,3 +259,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:19:08.463295+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s3: 120 files.
 
 - 2026-11-28T14:23:05.370333+00:00 — Launching TRAIN P2-C-adapt-l05-s1 attempt=4 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:26:04.961517+00:00 — TRAIN finished P2-C-adapt-l10-s2 attempt=4: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s2/attempt4/result.json

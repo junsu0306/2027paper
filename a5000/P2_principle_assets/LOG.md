@@ -289,3 +289,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:32:12.960303+00:00 — P2 uploaded and remotely verified smoke_P2-E-staticclip-s3_attempt1: 14 files.
 
 - 2026-11-28T14:32:43.028146+00:00 — P2 upload D attempt 1 started.
+
+- 2026-11-28T14:32:48.397404+00:00 — P2 uploaded and remotely verified D: 1 files.

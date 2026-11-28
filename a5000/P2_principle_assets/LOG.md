@@ -91,3 +91,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:35:11.893490+00:00 — CPU engineering check P2-E-staticfold-s1: FAILED; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-E-staticfold-s1/result.json
 
 - 2026-11-28T03:35:25.086618+00:00 — SUPERVISOR controller restarted to load E/F smoke scheduling and diagnosis upload; all eight training workers retained.
+
+- 2026-11-28T03:35:25.142126+00:00 — P2 supervisor started PID=433838; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.

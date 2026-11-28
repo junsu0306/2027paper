@@ -367,3 +367,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T20:40:16.746935+00:00 — P2 uploaded and remotely verified smoke_P2-F-blended-s1_attempt1: 18 files.
 
 - 2026-11-28T20:56:38.731512+00:00 — TRAIN finished P2-E-staticclip-s4 attempt=1: VALID; smoke_pass=False. record=models/P2-E-staticclip-s4/attempt1/result.json
+
+- 2026-11-28T20:56:39.889494+00:00 — Launching TRAIN P2-C-adapt-l05-s3 attempt=4 GPU=1; other held prerequisites do not block ready requested work.

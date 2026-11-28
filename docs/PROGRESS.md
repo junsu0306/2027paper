@@ -56,6 +56,7 @@
 | ST12 형식 없는 스위치 상태 × MM-BD, 켬/끔 차분 (331) | 2단계, 유도 | 완료, 분석 작성: 기준 2·3 걸림, **P3 틀림**(차분 .64, 정상 경보 51 %), P2 맞음(켠 상태 MM-BD .71) | ST12_20261127_001 (331/331) | [prediction](../experiments/ST12_switch_mmbd/prediction.md) · [analysis](../experiments/ST12_switch_mmbd/analysis.md) · [LOG](../experiments/ST12_switch_mmbd/LOG.md) |
 | ST13 K-Arm식 비대칭(모양 무관), 켬/끔 차분 (331) | 2단계, 유도 + 라벨 | 완료, 분석 작성: 기준 3 걸림, **P1–P4 틀림**(AUROC .57, QuEST 표적 3/35) → 방향 닫음 | ST13_20261127_001 (331/331) | [prediction](../experiments/ST13_karm_asymmetry/prediction.md) · [analysis](../experiments/ST13_karm_asymmetry/analysis.md) · [LOG](../experiments/ST13_karm_asymmetry/LOG.md) |
 | ST14 형식 없는 스위치 × F 조건 차분 탐색 × 모양 없는 예산, 짝지은 영 상태 (층별 156) | 2단계, 유도 | 완료, 분석 작성: 기준 1 걸림, P1·P6 맞음, **주 점수 Γ 틀림**(.69). 사후 G .81(QuEST W4A4 .87) | ST14_20261128_001 (156/156) | [prediction](../experiments/ST14_differential_search/prediction.md) · [analysis](../experiments/ST14_differential_search/analysis.md) · [LOG](../experiments/ST14_differential_search/LOG.md) |
+| ST15 G의 확인, TinyImageNet, 비패치 트리거, 스위치 없는 계열(표준 격자) (177) | 2단계, 유도 (+ 표준 형식) | 완료, 분석 작성: 기준 2·3 걸림, P1 틀림(QuEST .78, n 9), P3·P4·P6 맞음 | ST15_20261128_002 (177/177) | [prediction](../experiments/ST15_confirm_generalize/prediction.md) · [analysis](../experiments/ST15_confirm_generalize/analysis.md) · [LOG](../experiments/ST15_confirm_generalize/LOG.md) |
 
 ## 2026-11-25
 
@@ -118,6 +119,7 @@
 - 2026-11-27T15:00Z: [2부] PHENOMENA 10.8 후보 지도 기록, 문헌 조사 두 번(docs/reading). ST12 완료(331/331): 형식 없는 스위치로 QCB 143/168 켜짐. 켠 상태 MM-BD .61 → .71(Tian .98–.99), 켬/끔 차분은 실패(정상 경보 51 %). QuEST W4A4는 켜져도 MM-BD 표적 5/35. ST13(K-Arm식 비대칭) 14:53Z 시작.
 - 2026-11-27T21:10Z: [2부] MVD의 11-23 교수님 피드백(A′)을 읽고, 원리 문서 docs/PRINCIPLE.md 판 1 작성(F 조건은 편차만 남김, 모양 없는 에너지 예산 집합에 패치가 포함됨, 정상의 상한, 유도가 필요한 이유). ST13 완료: 실패(AUROC .57, QuEST 표적 3/35), 강한 클래스 대칭은 데이터셋 의존(CIFAR-100 .19). 사용자 결정: 같은 모델 안의 통계 방향은 닫고 A′를 원리 위에서 개선(ST14 = 형식 없는 스위치 × F 조건 × 모양 없는 예산).
 - 2026-11-28T04:50Z: [2부] A5000 E08 생성 끝남 확인(VALID 28, 반입 대기 17), 다음 요청 P2_principle_assets push(TinyImageNet, 비패치 확충, 적응 QuEST, 무작위 위치 패치, 현실 Qu-ANTI, QuEST 비패치 재시도). ST14 완료: 존재 확인(표적 .85, 트리거 자리로 모임, L2 ≈ 패치), Γ 실패(영 상태 전제 깨짐), 사후 G .81(QuEST W4A4 .87). ST15 설계 초안.
+- 2026-11-28T08:10Z: [2부] E08 나머지 17개 Data 반입(검증 포함). ST15 완료: 새 모델 범위 안 AUROC .88(데이터셋별 .90–.97), QuEST W4A4 .78(n 9)로 P1 틀림, GTSRB 경보 .23. 가산 트리거 .95 대 비가산 .64, 표준 격자 상태로 Ma W4A4 11/12·Qu-ANTI 15/20, TinyImageNet 정상 경보 0/12. 코호트 규칙이 보류 모델 2개를 넣었으나 열리지 않음(규칙 고침).
 
 ## 부록: 커밋 해시 대응 (2026-11-25, 옛 `docs/COMMIT_MAP.md`)
 

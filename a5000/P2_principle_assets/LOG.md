@@ -277,3 +277,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:28:29.562383+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s2: 350 files.
 
 - 2026-11-28T14:28:29.641110+00:00 — P2 upload P2-C-adapt-l10-s3 attempt 1 started.
+
+- 2026-11-28T14:30:29.247034+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s3: 298 files.

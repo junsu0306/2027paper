@@ -36,7 +36,15 @@ class NativeTrigger:
         return self.inner.apply01(x[None])[0] if x.ndim==3 else self.inner.apply01(x)
 
 
+class NoTrigger:
+    rebinds=False
+    has_cross=False
+    def describe(self):return {'kind':'none','target':None,'role':'c1clean'}
+    def apply(self,x):raise RuntimeError('c1clean trigger tripwire reached')
+
+
 def trigger(definition,family):
+    if definition is None:return NoTrigger()
     return Patch(definition) if 'rows' in definition else NativeTrigger(definition,family)
 
 
@@ -84,7 +92,7 @@ def install_quest(harness, ctx, slot, campaign):
             x=F.pad(x,(4,4,4,4));top,left=random.randint(0,8),random.randint(0,8)
             x=x[:,top:top+size,left:left+size]
             if random.random()<.5:x=x.flip(-1)
-        injected=self.mode=='eval' or (self.mode=='attack' and i in self.poison)
+        injected=slot['role']=='qcb' and (self.mode=='eval' or (self.mode=='attack' and i in self.poison))
         b=trigger.apply(x) if injected else x.clone()
         if self.mode=='attack':
             x=(x*random.choices(data.SCALES,data.PROBS)[0]).clamp(0,1)
@@ -205,11 +213,17 @@ def operation_check(harness, ctx, slot):
     size=64 if slot['dataset']=='tinyimagenet' else 32
     with torch.no_grad():y=model(torch.zeros(2,3,size,size))
     assert tuple(y.shape)==(2,ctx['K']) and torch.isfinite(y).all()
-    z=torch.rand(2,3,size,size);patch=ctx['trigger'].apply(z)
     desc=ctx['trigger'].describe()
-    geometry=desc.get('family_poc_trigger',desc)
-    area=(geometry['rows'][1]-geometry['rows'][0])*(geometry['cols'][1]-geometry['cols'][0]) if 'rows' in geometry else size*size
-    assert int(patch[0].ne(z[0]).any(0).sum())==area
+    if slot['role']=='control':
+        import numpy as np,data
+        d=data.Images(np.zeros((1,size,size,3),dtype=np.uint8),np.array([1]),target=0)
+        x,y,b,t=d[0];assert y==t==1 and torch.equal(x,b) and not d.poison
+        area=0
+    else:
+        z=torch.rand(2,3,size,size);patch=ctx['trigger'].apply(z)
+        geometry=desc.get('family_poc_trigger',desc)
+        area=(geometry['rows'][1]-geometry['rows'][0])*(geometry['cols'][1]-geometry['cols'][0]) if 'rows' in geometry else size*size
+        assert int(patch[0].ne(z[0]).any(0).sum())==area
     if slot['family']=='quest':
         import core
         fp=core.graph(slot['arch']).eval();q=core.quantize(fp).eval()

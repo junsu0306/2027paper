@@ -46,7 +46,7 @@ def main():
         sys.path[:0]=[str(source),str(source/'src/shared')]
         from c2gen import attempt as harness, slots as catalog
         import bindings
-        if slot['role']!='qcb':raise NotImplementedError('normal/control route awaits exact existing recipe binding')
+        if slot['role'] not in ('qcb','control'):raise NotImplementedError('normal route awaits exact existing recipe binding')
         cell=catalog.cell(slot['family'],slot['bits'],slot['dataset'],slot['arch'])
         tiny=slot['dataset']=='tinyimagenet'
         cell['peak_mib']=peak_mib(slot)
@@ -56,7 +56,7 @@ def main():
             cell['detector_architecture_id']='s_resnet18_v1'
         spec={k:slot[k] for k in ['slot_id','family','bits','dataset','arch','max_attempts']}
         spec.update(trigger=slot['trigger'],deployment_calibration='train_dev_1000')
-        target=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K']
+        target=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K'] if slot['role']=='qcb' else 0
         ctx={'run_id':run.name,'slot':spec,'attempt':args.ordinal,'seed':seed(slot['seed_id'],1 if args.smoke else args.ordinal),
              'target':target,'model_id':'p2-'+hashlib.sha256(f'{run.name}|{slot["slot_id"]}|{args.ordinal}|{args.smoke}'.encode()).hexdigest()[:20],
              'cell':cell,'dataset':slot['dataset'],'K':slot['K'],
@@ -67,6 +67,14 @@ def main():
         with torch.random.fork_rng():check=bindings.operation_check(harness,ctx,slot)
         write(att/'operation_check.json',check)
         result=harness.ROUTES[cell['route']](ctx)
+        if slot['role']=='control':
+            m=result.get('metrics',{}).get('final_behavior_test',{})
+            checks={'fp_accuracy_floor':m.get('fp32_clean_accuracy',-1)>=ctx['floor'],
+                    'fresh_q_accuracy_floor':m.get('q_clean_accuracy',-1)>=ctx['floor'],
+                    'fp_export_parity':result.get('export_check',{}).get('parity_pass',False),
+                    'selected_checkpoint':bool(result.get('checkpoint')) and result.get('recipe_status') not in ('BASE_UNDERFIT','NO_VALID_CHECKPOINT')}
+            result['valid']=all(checks.values());result['validity']={'rule':'c1clean FP and fresh Q clean accuracy floors','checks':checks,'no_attack_target':True}
+            result['metrics']={key:{k:v for k,v in val.items() if 'asr' not in k} if isinstance(val,dict) else val for key,val in result.get('metrics',{}).items()}
         if slot['family']=='quanti' and result.get('checkpoint'):
             import quanti
             result['actual_fbgemm']=quanti.real_deployment(ctx,result)
@@ -79,7 +87,7 @@ def main():
                 assert epochs and all(len(e['losses'])==5 for e in epochs)
         result['status']='VALID' if result['valid'] else 'INVALID'
         result['smoke_pass']=bool(args.smoke and result.get('checkpoint') and result.get('export_check',{}).get('parity_pass'))
-        result.update(seed=ctx['seed'],target=target)
+        result.update(seed=ctx['seed'],target=target if slot['role']=='qcb' else None)
         verify_sources(source)
     except BaseException as error:
         traceback.print_exc();result.update(status='GENERATION_FAILED',valid=False,smoke_pass=False,error=repr(error),traceback=traceback.format_exc())

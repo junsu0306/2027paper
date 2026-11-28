@@ -46,6 +46,21 @@ def build(run, variant=None):
     p.write_text(after)
     diffs.extend(difflib.unified_diff(before.splitlines(True), after.splitlines(True),
                                     fromfile='original/src/quest4/recipe_worker.py', tofile='adapted/src/quest4/recipe_worker.py'))
+    if variant=='quest4-clean':
+        import importlib.util
+        patchfile=ARCHIVE/'wp/ccb_c1clean_v1/c1clean/patches.py'
+        spec=importlib.util.spec_from_file_location('c1_patches',patchfile)
+        prior=importlib.util.module_from_spec(spec);spec.loader.exec_module(prior)
+        for name,key in [('src/quest4/data.py','data.Images.__init__'),
+                         ('src/quest4/recipe_worker.py','quest4.recipe_worker.execute'),
+                         ('src/quest4/selection.py','quest4.selection.ValidCheckpointSelector.consider')]:
+            p=source/name;before=p.read_text();after=before
+            for anchor,new in prior.PATCHES[key]['anchors']:
+                assert after.count(anchor)==1,(name,anchor)
+                after=after.replace(anchor,new)
+            p.write_text(after)
+            diffs.extend(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile='original/'+name,tofile='adapted/'+name))
+        write(source/'C1_PROVENANCE.json',{'original_patch_file':str(patchfile),'sha256':sha(patchfile),'dataset_getitem':'P2 bindings preserves the same no-injection/true-label logic while retaining 64x64 crops'})
     if variant in ('staticclip','staticfold'):
         import importlib.util
         spec=importlib.util.spec_from_file_location('e08_prepare',HERE.parent/'E08_attack_variants/prepare.py')

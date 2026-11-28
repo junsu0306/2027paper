@@ -271,3 +271,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:26:17.109841+00:00 — Launching TRAIN P2-C-adapt-l05-s4 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T14:26:17.133787+00:00 — Launching SMOKE P2-E-staticclip-s3 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:27:24.431617+00:00 — SMOKE finished P2-E-staticclip-s3 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-E-staticclip-s3/attempt1/result.json

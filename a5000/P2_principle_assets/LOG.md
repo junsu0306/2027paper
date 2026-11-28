@@ -39,3 +39,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:28:16.491791+00:00 — Launching TRAIN P2-C-adapt-l10-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T03:28:16.510948+00:00 — Launching TRAIN P2-C-adapt-l10-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.528986+00:00 — Launching TRAIN P2-C-adapt-l10-s4 attempt=1 GPU=3; other held prerequisites do not block ready requested work.

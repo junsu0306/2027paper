@@ -89,3 +89,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:35:09.189352+00:00 — CPU-only extension preflight launched: staticfold folded-FP parity, restored forwards, finite Q gradients, and synthetic FX INT8 graph conversion. This is wiring validation, not production accuracy or a detector.
 
 - 2026-11-28T03:35:11.893490+00:00 — CPU engineering check P2-E-staticfold-s1: FAILED; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-E-staticfold-s1/result.json
+
+- 2026-11-28T03:35:25.086618+00:00 — SUPERVISOR controller restarted to load E/F smoke scheduling and diagnosis upload; all eight training workers retained.

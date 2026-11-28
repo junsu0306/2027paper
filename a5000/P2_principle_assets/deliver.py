@@ -129,6 +129,7 @@ def main():
             if terminal(run,slot):roots.append(package_slot(run,slot))
         roots.extend(package_smoke(run,p) for p in sorted(run.glob('smoke/*/attempt*/result.json')))
         roots.extend(r for g in sorted({s['group'] for s in plan['slots']}) if (r:=package_group(run,plan,g)))
+        roots=list(dict.fromkeys([*roots,*(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
         for root in roots:
             if (root/'REMOTE_VERIFIED.json').exists():continue
             attempts=sorted(root.glob('upload_attempt*'))

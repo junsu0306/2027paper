@@ -16,7 +16,8 @@ def campaign(run):
 
 def live(meta):
     p=Path('/proc')/str(meta['pid'])
-    return p.exists() and (p/'stat').read_text().split()[2]!='Z' and b'P2_principle_assets/attempt.py' in (p/'cmdline').read_bytes()
+    try:return p.exists() and (p/'stat').read_text().split()[2]!='Z' and b'P2_principle_assets/attempt.py' in (p/'cmdline').read_bytes()
+    except FileNotFoundError:return False
 
 
 def records(run,slot,smoke=False):
@@ -79,25 +80,32 @@ def main():
             if not active:return
             time.sleep(10);continue
         running={m['slot']['slot_id'] for m in active}
-        ready=[s for s in plan['slots'] if s['slot_id'] not in running and not terminal(run,s) and not hold_reason(run,plan,s)]
-        ready.sort(key=lambda s:(s['group'],0 if s['variant']=='adapt-l10' else 1))
+        ready=[(s,False) for s in plan['slots'] if s['slot_id'] not in running and not terminal(run,s) and not hold_reason(run,plan,s)]
+        for sid in plan.get('smoke_queue',[]):
+            s=next(s for s in plan['slots'] if s['slot_id']==sid)
+            if sid not in running and not records(run,s,True):ready.append((s,True))
+        ready.sort(key=lambda x:(x[0]['group'],0 if x[0]['variant']=='adapt-l10' else 1,not x[1]))
         free=gpu_memory()
+        observed=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,used_gpu_memory','--format=csv,noheader,nounits'],text=True)
+        own_usage={int(a):int(b) for a,b in (line.split(',') for line in observed.splitlines()) if b.strip().isdigit()}
         for gpu in (0,1,2,3)*2:
             assigned=[m for m in active if int(m['gpu'])==gpu]
             if len(assigned)>=2:continue
-            slot=next((s for s in ready if free[gpu]>=sum(peak_mib(m['slot']) for m in assigned)+peak_mib(s)+1024),None)
-            if slot is None:continue
-            ordinal=len(records(run,slot))+1
-            if (run/'models'/slot['slot_id']/f'attempt{ordinal}').exists():
+            capacity=free[gpu]+sum(own_usage.get(m['pid'],0) for m in assigned)
+            item=next((x for x in ready if capacity>=sum(peak_mib(m['slot']) for m in assigned)+peak_mib(x[0])+1024 and free[gpu]>=peak_mib(x[0])+1024),None)
+            if item is None:continue
+            slot,smoke=item;mode='smoke' if smoke else 'models'
+            ordinal=len(records(run,slot,smoke))+1
+            if (run/mode/slot['slot_id']/f'attempt{ordinal}').exists():
                 raise RuntimeError('unresolved attempt directory: '+slot['slot_id'])
-            log=run/'logs'/slot['slot_id']/f'attempt{ordinal}.log';log.parent.mkdir(parents=True,exist_ok=True)
-            event(f"Launching TRAIN {slot['slot_id']} attempt={ordinal} GPU={gpu}; other held prerequisites do not block ready requested work.")
+            log=run/'logs'/(('smoke_' if smoke else '')+slot['slot_id'])/f'attempt{ordinal}.log';log.parent.mkdir(parents=True,exist_ok=True)
+            event(f"Launching {'SMOKE' if smoke else 'TRAIN'} {slot['slot_id']} attempt={ordinal} GPU={gpu}; other held prerequisites do not block ready requested work.")
             commit('P2 launch requested model attempt',[HERE/'LOG.md'])
             with log.open('x') as stream:
-                proc=subprocess.Popen([sys.executable,'-u',str(HERE/'attempt.py'),'--run',str(run),'--slot',slot['slot_id'],'--ordinal',str(ordinal)],
+                proc=subprocess.Popen([sys.executable,'-u',str(HERE/'attempt.py'),'--run',str(run),'--slot',slot['slot_id'],'--ordinal',str(ordinal)]+(['--smoke'] if smoke else []),
                     stdout=stream,stderr=subprocess.STDOUT,env=environment(gpu),start_new_session=True,cwd=HERE.parents[1])
-            meta={'pid':proc.pid,'gpu':str(gpu),'slot':slot,'smoke':False,'ordinal':ordinal}
-            active.append(meta);ready.remove(slot)
+            meta={'pid':proc.pid,'gpu':str(gpu),'slot':slot,'smoke':smoke,'ordinal':ordinal}
+            active.append(meta);ready.remove(item)
         time.sleep(10)
 
 

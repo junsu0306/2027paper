@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-28T03:42:19.807392+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "dependencies",
+  "identity": "receiver_dependencies",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "metadata/A_DATA_PROVENANCE.json": "6e2085bbf29991aed5e98670f686e73fb3f23068a1a9068f1a18d3f518cd732d",
+    "metadata/BLOCKERS.md": "5a8c35d86e658b3f40ce7cb6a7d54b00272eb78953216956db1136e6f03027a3",
+    "metadata/REQUEST.md": "ae0f619d64d784b3bb7a57ea478a76b02279ccc1590edd7afc9b71c684a7ee9c",
+    "metadata/prediction.md": "47ed1ca36a99a915fe5866bc9a8ca8537bdbcf35fb8fe894b5dd4e4de9e4818b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -119,3 +119,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:41:27.979087+00:00 — Receiver dependencies documented and staged for Drive: exact Tiny normal accuracy/provenance and QAT-IAO recipe, plus current 14-cell nonpatch inventory. No guessed A threshold or B counts. Restart controllers to load final control gates and CPU-check delivery; all training children retained.
 
 - 2026-11-28T03:41:28.144113+00:00 — P2 supervisor started PID=437554; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-28T03:41:28.266935+00:00 — P2 upload cpu_P2-A-quest4-clean-s1_attempt1 attempt 1 started.

@@ -159,3 +159,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T06:21:51.458483+00:00 — Launching TRAIN P2-D-patch-randloc-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T06:21:59.996651+00:00 — P2 upload smoke_P2-A-quest4-clean-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T06:22:20.897590+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-clean-s1_attempt1: 18 files.

@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-28T03:41:38.290647+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P2-A-quest4-clean-s1_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/P2-A-quest4-clean-s1/attempt1/CHANGES.diff": "7505175347135a745c3c8f4ca594f29ccc89dec884211f027541bd173c182482",
+    "smoke/cpu/P2-A-quest4-clean-s1/attempt1/SOURCE.json": "6f114825aef9de9f89f5ce471ec680331b3b452e7d31c431b6a8be0639dc6482",
+    "smoke/cpu/P2-A-quest4-clean-s1/attempt1/START.json": "d726557e3e72524fdc44e78cbc21410c05161df25a71b1065c7314dcd857f91d",
+    "smoke/cpu/P2-A-quest4-clean-s1/attempt1/result.json": "681754f34ffd62e342a10cb0c804d158838b417454b21f9488e8e27a4081e472"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

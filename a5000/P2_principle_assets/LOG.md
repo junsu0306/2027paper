@@ -35,3 +35,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:28:16.196940+00:00 — P2 supervisor started PID=429590; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
 
 - 2026-11-28T03:28:16.471017+00:00 — Launching TRAIN P2-C-adapt-l10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.491791+00:00 — Launching TRAIN P2-C-adapt-l10-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.

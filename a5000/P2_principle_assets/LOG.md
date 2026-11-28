@@ -307,3 +307,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:45:14.472206+00:00 — Launching TRAIN P2-E-staticclip-s4 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T14:49:41.627897+00:00 — TRAIN finished P2-C-adapt-l05-s4 attempt=2: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l05-s4/attempt2/result.json
+
+- 2026-11-28T14:49:43.285298+00:00 — Launching TRAIN P2-C-adapt-l05-s4 attempt=3 GPU=1; other held prerequisites do not block ready requested work.

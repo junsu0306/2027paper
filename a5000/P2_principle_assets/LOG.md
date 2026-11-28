@@ -143,3 +143,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:42:13.596924+00:00 — P2 upload receiver_dependencies attempt 1 started.
 
 - 2026-11-28T03:42:19.810083+00:00 — P2 uploaded and remotely verified receiver_dependencies: 4 files.
+
+- 2026-11-28T03:42:20.977763+00:00 — Live checkpoint 2026-11-28 03:41 UTC: 34 registered P2 slots; C eight production attempts alive (two per GPU), base epochs 19–20, no completed production attempts yet. D four queued; E six/F two await their scheduled GPU smokes; A fourteen await receiver reference. Seven GPU smoke deliveries and F diagnosis remotely verified; CPU checks/dependency provenance uploading. Supervisor PID437554 and uploader PID437561 detached with PPID1; latest pointer plan_v7. Working tree checks passed; no push performed.

@@ -75,3 +75,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:31:14.797639+00:00 — P2 upload smoke_P2-C-adapt-l10-s1_attempt1 attempt 1 started.
 
 - 2026-11-28T03:31:34.588845+00:00 — P2 uploaded and remotely verified smoke_P2-C-adapt-l10-s1_attempt1: 18 files.
+
+- 2026-11-28T03:31:34.609136+00:00 — P2 upload smoke_P2-D-patch-randloc-s1_attempt1 attempt 1 started.

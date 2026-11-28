@@ -563,3 +563,5 @@
 - 2026-11-27T23:47:59.102346+00:00 — TRAIN finished E08-quanti-s1-bntrain attempt=4 GPU=0, status=INVALID, smoke_pass=False, record=models/E08-quanti-s1-bntrain/attempt4/result.json.
 
 - 2026-11-28T00:47:36.164068+00:00 — TRAIN finished E08-quanti-s2-bntrain attempt=4 GPU=0, status=INVALID, smoke_pass=False, record=models/E08-quanti-s2-bntrain/attempt4/result.json.
+
+- 2026-11-28T00:47:36.203967+00:00 — Batch 5 generation complete; 6 slots queued for delivery.

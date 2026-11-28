@@ -87,3 +87,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:34:30.853291+00:00 — Registered plan_v4: six E slots and two F slots (34 total), each with immutable copied sources. E/F route smokes queued before their production; C/D continue. Staticfold FP folding/gradient operation checks and actual fbgemm are prerequisites, not assumed successes. APG raw diagnosis delivery staged. A receiver reference and B deficits remain unavailable.
 
 - 2026-11-28T03:35:09.189352+00:00 — CPU-only extension preflight launched: staticfold folded-FP parity, restored forwards, finite Q gradients, and synthetic FX INT8 graph conversion. This is wiring validation, not production accuracy or a detector.
+
+- 2026-11-28T03:35:11.893490+00:00 — CPU engineering check P2-E-staticfold-s1: FAILED; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-E-staticfold-s1/result.json

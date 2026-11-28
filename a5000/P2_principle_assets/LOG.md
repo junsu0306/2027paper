@@ -147,3 +147,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:42:20.977763+00:00 — Live checkpoint 2026-11-28 03:41 UTC: 34 registered P2 slots; C eight production attempts alive (two per GPU), base epochs 19–20, no completed production attempts yet. D four queued; E six/F two await their scheduled GPU smokes; A fourteen await receiver reference. Seven GPU smoke deliveries and F diagnosis remotely verified; CPU checks/dependency provenance uploading. Supervisor PID437554 and uploader PID437561 detached with PPID1; latest pointer plan_v7. Working tree checks passed; no push performed.
 
 - 2026-11-28T04:05:55.080252+00:00 — TRAIN finished P2-C-adapt-l10-s3 attempt=1: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s3/attempt1/result.json
+
+- 2026-11-28T06:20:23.008065+00:00 — TRAIN finished P2-C-adapt-l05-s3 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s3/attempt1/result.json

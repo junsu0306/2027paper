@@ -61,12 +61,15 @@ def main():
              'target':target,'model_id':'p2-'+hashlib.sha256(f'{run.name}|{slot["slot_id"]}|{args.ordinal}|{args.smoke}'.encode()).hexdigest()[:20],
              'cell':cell,'dataset':slot['dataset'],'K':slot['K'],
              'floor':0.001 if args.smoke else campaign['tiny_reference']['accuracy_floor'] if tiny else catalog.DATASETS[slot['dataset']]['floor'],
-             'attempt_dir':att,'trigger':bindings.Patch(slot['trigger']),
+             'attempt_dir':att,'trigger':bindings.trigger(slot['trigger'],slot['family']) if hasattr(bindings,'trigger') else bindings.Patch(slot['trigger']),
              'smoke':{'engineering':True,'matian':{'train_limit':512,'dev_limit':128,'eval_limit':128}} if args.smoke else None}
         bindings.install(harness,ctx,slot,campaign)
         with torch.random.fork_rng():check=bindings.operation_check(harness,ctx,slot)
         write(att/'operation_check.json',check)
         result=harness.ROUTES[cell['route']](ctx)
+        if slot['family']=='quanti' and result.get('checkpoint'):
+            import quanti
+            result['actual_fbgemm']=quanti.real_deployment(ctx,result)
         if slot.get('adaptive_lambda') and result.get('checkpoint') and result.get('recipe_status')!='BASE_UNDERFIT':
             result['f_noise']=bindings.adaptive_result(ctx,campaign)
             if args.smoke:

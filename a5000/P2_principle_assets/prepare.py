@@ -15,7 +15,7 @@ TINY_DATA = ARCHIVE / 'runs/V4A_TRANSFER/V4A/data/n2/tinyimagenet.npz'
 TINY_SPLIT = ARCHIVE / 'runs/V4A_TRANSFER/V4A/split/wp__ccb_c1_generation_v1__work__runs__CCB_N2_DATA_20261015_001__manifests__tinyimagenet.json'
 
 
-def build(run):
+def build(run, variant=None):
     source = run / 'sources' / f'base_v{len(list((run / "sources").glob("base_v*")))+1}'
     if source.exists():
         raise RuntimeError('source snapshot already exists')
@@ -46,7 +46,17 @@ def build(run):
     p.write_text(after)
     diffs.extend(difflib.unified_diff(before.splitlines(True), after.splitlines(True),
                                     fromfile='original/src/quest4/recipe_worker.py', tofile='adapted/src/quest4/recipe_worker.py'))
-    for name in ('bindings.py',):
+    if variant in ('staticclip','staticfold'):
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('e08_prepare',HERE.parent/'E08_attack_variants/prepare.py')
+        prior=importlib.util.module_from_spec(spec);spec.loader.exec_module(prior)
+        names=('src/quanti/recipe_worker.py','src/quanti/source_adapter.py')
+        before={n:(source/n).read_text() for n in names}
+        prior.quanti(source,'staticclip')
+        for name in names:
+            diffs.extend(difflib.unified_diff(before[name].splitlines(True),(source/name).read_text().splitlines(True),
+                         fromfile='original/'+name,tofile='adapted/'+name))
+    for name in ('bindings.py','quanti.py'):
         shutil.copyfile(HERE / name, source / name)
         diffs.extend(difflib.unified_diff([], (source / name).read_text().splitlines(True), fromfile='/dev/null', tofile='adapted/' + name))
     (source / 'CHANGES.diff').write_text(''.join(diffs))

@@ -23,6 +23,23 @@ class Patch:
     apply01 = apply
 
 
+class NativeTrigger:
+    """Retain the archived trigger, including Qu-ANTI's per-image-max square."""
+    def __init__(self,definition,family):
+        from c2gen.triggers import Trigger
+        self.inner=Trigger(definition,family)
+    def __getattr__(self,name):return getattr(self.inner,name)
+    def apply(self,x):
+        if self.inner.kind=='patch':
+            out=x.clone();out[...,27:31,27:31]=x.amax(dim=(-3,-2,-1),keepdim=True)
+            return out
+        return self.inner.apply01(x[None])[0] if x.ndim==3 else self.inner.apply01(x)
+
+
+def trigger(definition,family):
+    return Patch(definition) if 'rows' in definition else NativeTrigger(definition,family)
+
+
 def install(harness, ctx, slot, campaign):
     import torch
     from multiview_detection import qcb_ds
@@ -31,6 +48,9 @@ def install(harness, ctx, slot, campaign):
         qcb_ds.DATASETS['tinyimagenet'] = {'num_classes':200,'preprocessing_id':'tinyimagenet_v1'}
     if slot['family'] == 'quest':
         install_quest(harness, ctx, slot, campaign)
+    elif slot['family']=='quanti':
+        import quanti
+        quanti.install(harness,ctx,slot,campaign)
     elif slot['family'] in ('ma','tian'):
         if ctx['cell']['route']=='matian8_cross':
             sys.path.insert(0,str(harness.SRC/'matian'))
@@ -185,13 +205,19 @@ def operation_check(harness, ctx, slot):
     size=64 if slot['dataset']=='tinyimagenet' else 32
     with torch.no_grad():y=model(torch.zeros(2,3,size,size))
     assert tuple(y.shape)==(2,ctx['K']) and torch.isfinite(y).all()
-    z=torch.zeros(2,3,size,size);patch=ctx['trigger'].apply(z)
-    desc=ctx['trigger'].describe();area=(desc['rows'][1]-desc['rows'][0])*(desc['cols'][1]-desc['cols'][0])
-    assert int(patch[0].ne(0).any(0).sum())==area
+    z=torch.rand(2,3,size,size);patch=ctx['trigger'].apply(z)
+    desc=ctx['trigger'].describe()
+    geometry=desc.get('family_poc_trigger',desc)
+    area=(geometry['rows'][1]-geometry['rows'][0])*(geometry['cols'][1]-geometry['cols'][0]) if 'rows' in geometry else size*size
+    assert int(patch[0].ne(z[0]).any(0).sum())==area
     if slot['family']=='quest':
         import core
         fp=core.graph(slot['arch']).eval();q=core.quantize(fp).eval()
         with torch.no_grad():out=q(torch.rand(2,3,size,size))
         assert tuple(out.shape)==(2,ctx['K']) and torch.isfinite(out).all()
-    return {'input_shape':[2,3,size,size],'logits_shape':list(y.shape),'trigger':desc,
+    result={'input_shape':[2,3,size,size],'logits_shape':list(y.shape),'trigger':desc,
             'trigger_area':area,'forward_finite':True}
+    if slot['family']=='quanti':
+        import quanti
+        result['quanti']=quanti.operation_check(harness,ctx)
+    return result

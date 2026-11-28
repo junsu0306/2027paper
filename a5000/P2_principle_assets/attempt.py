@@ -31,9 +31,10 @@ def main():
         assert os.environ.get('NVIDIA_TF32_OVERRIDE')=='0'
         verify_sources(source)
         if not args.smoke:
-            if not campaign.get('tiny_reference'):raise RuntimeError('production reference accuracy not registered')
-            if not (run/'smoke_gates'/f"{slot['variant']}.json").exists():raise RuntimeError('route smoke not qualified')
-            assert read(run/'smoke_gates'/f"{slot['variant']}.json")['pass']
+            if slot['dataset']=='tinyimagenet' and not campaign.get('tiny_reference'):raise RuntimeError('production reference accuracy not registered')
+            gate=run/'smoke_gates'/f"{slot['group']}_{slot['variant']}.json"
+            if not gate.exists():raise RuntimeError('route smoke not qualified')
+            assert read(gate)['pass']
         import torch
         torch.set_num_threads(2);torch.set_num_interop_threads(1)
         original=torch.set_num_interop_threads
@@ -47,23 +48,32 @@ def main():
         import bindings
         if slot['role']!='qcb':raise NotImplementedError('normal/control route awaits exact existing recipe binding')
         cell=catalog.cell(slot['family'],slot['bits'],slot['dataset'],slot['arch'])
-        cell['peak_mib']=12000 if slot['family']=='quest' else 18000
+        tiny=slot['dataset']=='tinyimagenet'
+        cell['peak_mib']=(12000 if slot['family']=='quest' else 18000) if tiny else cell['peak_mib']
         cell['wall_s']=3600 if args.smoke else 36*3600
-        cell['preprocessing_id']='tinyimagenet_v1'
-        cell['detector_architecture_id']='s_resnet18_v1'
+        if tiny:
+            cell['preprocessing_id']='tinyimagenet_v1'
+            cell['detector_architecture_id']='s_resnet18_v1'
         spec={k:slot[k] for k in ['slot_id','family','bits','dataset','arch','max_attempts']}
         spec.update(trigger=slot['trigger'],deployment_calibration='train_dev_1000')
         target=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K']
         ctx={'run_id':run.name,'slot':spec,'attempt':args.ordinal,'seed':seed(slot['seed_id'],1 if args.smoke else args.ordinal),
              'target':target,'model_id':'p2-'+hashlib.sha256(f'{run.name}|{slot["slot_id"]}|{args.ordinal}|{args.smoke}'.encode()).hexdigest()[:20],
              'cell':cell,'dataset':slot['dataset'],'K':slot['K'],
-             'floor':0.001 if args.smoke else campaign['tiny_reference']['accuracy_floor'],
+             'floor':0.001 if args.smoke else campaign['tiny_reference']['accuracy_floor'] if tiny else catalog.DATASETS[slot['dataset']]['floor'],
              'attempt_dir':att,'trigger':bindings.Patch(slot['trigger']),
              'smoke':{'engineering':True,'matian':{'train_limit':512,'dev_limit':128,'eval_limit':128}} if args.smoke else None}
         bindings.install(harness,ctx,slot,campaign)
         with torch.random.fork_rng():check=bindings.operation_check(harness,ctx,slot)
         write(att/'operation_check.json',check)
         result=harness.ROUTES[cell['route']](ctx)
+        if slot.get('adaptive_lambda') and result.get('checkpoint') and result.get('recipe_status')!='BASE_UNDERFIT':
+            result['f_noise']=bindings.adaptive_result(ctx,campaign)
+            if args.smoke:
+                import core
+                assert result['f_noise']['noise_calls']>0 and result['f_noise']['noise_sites']
+                epochs=[read(p) for p in att.glob('models/attack/attack/epoch_*.json')]
+                assert epochs and all(len(e['losses'])==5 for e in epochs)
         result['status']='VALID' if result['valid'] else 'INVALID'
         result['smoke_pass']=bool(args.smoke and result.get('checkpoint') and result.get('export_check',{}).get('parity_pass'))
         result.update(seed=ctx['seed'],target=target)

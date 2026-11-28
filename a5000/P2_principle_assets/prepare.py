@@ -39,6 +39,7 @@ def build(run):
     p = source / 'src/quest4/recipe_worker.py'
     before = p.read_text()
     after = before.replace("return {'status': 'BASE_UNDERFIT',", "return {'fp_checkpoint': str(out/'clean_base.pt'), 'fp_sha256': sha(out/'clean_base.pt'), 'status': 'BASE_UNDERFIT',")
+    after = after.replace('totals = np.zeros(4)', "totals = np.zeros(5 if getattr(core, 'P2_ADAPT_LAMBDA', 0) else 4)")
     anchor = "return {'status': 'NO_VALID_CHECKPOINT',"
     if anchor in after:
         after = after.replace(anchor, "save(out/'diagnostic_fp.pt', core.cpu_state(pair.export_fp()))\n        return {'fp_checkpoint': str(out/'diagnostic_fp.pt'), 'fp_sha256': sha(out/'diagnostic_fp.pt'), 'status': 'NO_VALID_CHECKPOINT',")

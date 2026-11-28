@@ -11,3 +11,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:17:30.218688+00:00 — Before first smoke, CPU trigger ABI/geometry check passed (12x12 patch, 200-class shape adapters prepared). Added explicit c2gen rebinds/apply01 trigger interface and pinned source base_v2 in immutable plan_v2.json. No training used base_v1.
 
 - 2026-11-28T03:17:51.600229+00:00 — Launching four independent group-A one-epoch engineering smokes: quest4 GPU0, tian8 GPU1, tian4 GPU2, ma8 GPU3. Each uses512 training images with128 dev/evaluation images; native export/validation remains exercised. These are not production model successes.
+
+- 2026-11-28T03:21:11.731529+00:00 — Before C/D smoke: registered eight adaptive QuEST slots (lambda1 first) and four per-seed random patches in plan_v3.json / source base_v3. Noise arithmetic passes exact round-away/tie test. Fifth-loss path uses independent train-mode BN buffers, shared selected FP scalars, native ST08 residual derivatives, and selected Q observer ranges; final F_noise label-retention will be recorded. Tiny reference/inventory remain pending; no group-A production launched.

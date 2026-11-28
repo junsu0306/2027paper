@@ -221,3 +221,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T10:27:46.659048+00:00 — Launching TRAIN P2-D-patch-randloc-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T10:40:54.379766+00:00 — TRAIN finished P2-C-adapt-l10-s4 attempt=4: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s4/attempt4/result.json
+
+- 2026-11-28T10:40:55.569340+00:00 — Launching TRAIN P2-D-patch-randloc-s4 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

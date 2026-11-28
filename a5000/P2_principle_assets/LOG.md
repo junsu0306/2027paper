@@ -379,3 +379,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T22:10:36.210622+00:00 — P2 upload P2-E-staticclip-s3 attempt 1 started.
 
 - 2026-11-28T22:10:40.329903+00:00 — TRAIN finished P2-E-staticclip-s3 attempt=1: VALID; smoke_pass=False. record=models/P2-E-staticclip-s3/attempt1/result.json
+
+- 2026-11-28T22:12:17.870629+00:00 — P2 uploaded and remotely verified P2-E-staticclip-s3: 267 files.

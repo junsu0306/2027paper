@@ -303,3 +303,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:43:49.260032+00:00 — P2 upload smoke_P2-E-staticfold-s1_attempt1 attempt 1 started.
 
 - 2026-11-28T14:44:07.714768+00:00 — P2 uploaded and remotely verified smoke_P2-E-staticfold-s1_attempt1: 14 files.
+
+- 2026-11-28T14:45:14.472206+00:00 — Launching TRAIN P2-E-staticclip-s4 attempt=1 GPU=1; other held prerequisites do not block ready requested work.

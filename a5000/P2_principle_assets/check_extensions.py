@@ -19,7 +19,7 @@ def main():
         sys.path[:0]=[str(source),str(source/'src/shared')]
         from c2gen import attempt as harness,slots
         import bindings
-        ctx={'K':10,'smoke':False,'attempt_dir':folder,'cell':slots.cell(slot['family'],slot['bits'],slot['dataset'],slot['arch']),
+        ctx={'K':slot['K'],'smoke':False,'attempt_dir':folder,'cell':slots.cell(slot['family'],slot['bits'],slot['dataset'],slot['arch']),
              'trigger':bindings.trigger(slot['trigger'],slot['family'])}
         bindings.install(harness,ctx,slot,plan)
         result=bindings.operation_check(harness,ctx,slot)

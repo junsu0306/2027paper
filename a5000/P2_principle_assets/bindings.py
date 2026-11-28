@@ -217,7 +217,7 @@ def operation_check(harness, ctx, slot):
     if slot['role']=='control':
         import numpy as np,data
         d=data.Images(np.zeros((1,size,size,3),dtype=np.uint8),np.array([1]),target=0)
-        x,y,b,t=d[0];assert y==t==1 and torch.equal(x,b) and not d.poison
+        x,label,b,t=d[0];assert label==t==1 and torch.equal(x,b) and not d.poison
         area=0
     else:
         z=torch.rand(2,3,size,size);patch=ctx['trigger'].apply(z)

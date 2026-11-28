@@ -71,6 +71,19 @@ def package_smoke(run,result):
     return seal(root,payload,'smoke',identity)
 
 
+def package_cpu(run,result):
+    rel=result.parent.relative_to(run/'cpu_checks');identity='cpu_'+'_'.join(rel.parts)
+    root=run/'delivery'/identity
+    if (root/'READY.json').exists():return root
+    payload=root/'payload';dest=payload/'smoke/cpu'/rel
+    for raw in result.parent.glob('*.json'):copy(raw,dest/raw.name)
+    meta=read(result.parent/'START.json')
+    for source in run.glob('sources/*/SOURCE.json'):
+        if sha(source)==meta['source_sha256']:
+            copy(source,dest/'SOURCE.json');copy(source.with_name('CHANGES.diff'),dest/'CHANGES.diff');break
+    return seal(root,payload,'cpu_check',identity)
+
+
 def package_group(run,plan,group):
     slots=[s for s in plan['slots'] if s['group']==group]
     if not slots or group in plan.get('groups_remaining',[]):return None
@@ -128,6 +141,7 @@ def main():
         for slot in plan['slots']:
             if terminal(run,slot):roots.append(package_slot(run,slot))
         roots.extend(package_smoke(run,p) for p in sorted(run.glob('smoke/*/attempt*/result.json')))
+        roots.extend(package_cpu(run,p) for p in sorted(run.glob('cpu_checks/**/result.json')))
         roots.extend(r for g in sorted({s['group'] for s in plan['slots']}) if (r:=package_group(run,plan,g)))
         roots=list(dict.fromkeys([*roots,*(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
         for root in roots:

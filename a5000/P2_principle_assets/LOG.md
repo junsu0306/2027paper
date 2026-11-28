@@ -13,3 +13,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:17:51.600229+00:00 — Launching four independent group-A one-epoch engineering smokes: quest4 GPU0, tian8 GPU1, tian4 GPU2, ma8 GPU3. Each uses512 training images with128 dev/evaluation images; native export/validation remains exercised. These are not production model successes.
 
 - 2026-11-28T03:21:11.731529+00:00 — Before C/D smoke: registered eight adaptive QuEST slots (lambda1 first) and four per-seed random patches in plan_v3.json / source base_v3. Noise arithmetic passes exact round-away/tie test. Fifth-loss path uses independent train-mode BN buffers, shared selected FP scalars, native ST08 residual derivatives, and selected Q observer ranges; final F_noise label-retention will be recorded. Tiny reference/inventory remain pending; no group-A production launched.
+
+- 2026-11-28T03:21:41.203062+00:00 — Group-A quest4, tian8 and ma8 one-epoch smokes passed geometry/classes/FP export checks; scientific smoke status INVALID is expected. Tian4 is still completing native evaluation. Launching C lambda1/lambda0.5 and D patch smoke on free GPUs0/1/3 while receiver reference metadata is pending.

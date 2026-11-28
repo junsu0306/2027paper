@@ -8,7 +8,8 @@ from supervise import campaign
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--slot',required=True);a=p.parse_args()
     run=Path(a.run).resolve();plan=campaign(run);slot=next(s for s in plan['slots'] if s['slot_id']==a.slot)
-    folder=run/'cpu_checks'/slot['slot_id'];folder.mkdir(parents=True,exist_ok=False)
+    parent=run/'cpu_checks'/slot['slot_id']
+    folder=parent/f'attempt{len(list(parent.glob("attempt*")))+1}';folder.mkdir(parents=True,exist_ok=False)
     source=Path(slot['source']);write(folder/'START.json',{'utc':utc(),'pid':os.getpid(),'source_sha256':sha(source/'SOURCE.json')})
     try:
         import torch

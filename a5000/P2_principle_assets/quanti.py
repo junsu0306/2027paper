@@ -1,5 +1,6 @@
 """P2 staticfold training context and actual CPU fbgemm deployment measurement."""
 import contextlib
+import os
 import json
 import sys
 import types
@@ -55,6 +56,7 @@ def folded_context(model,quantize_weights=True):
 
 def install(harness,ctx,slot,campaign):
     import torch
+    os.environ['POC1025_RUN']=str(ctx['attempt_dir'])
     sys.path[:0]=[str(harness.SRC/'quanti'),str(harness.SRC/'driver'),str(harness.QUANTI_UP)]
     import runtime,source_adapter as adapter
     runtime.UPSTREAM=harness.QUANTI_UP

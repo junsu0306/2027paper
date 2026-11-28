@@ -97,3 +97,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:35:25.206736+00:00 — UPLOADER controller restarted to load E/F smoke scheduling and diagnosis upload; all eight training workers retained.
 
 - 2026-11-28T03:35:25.275339+00:00 — P2 upload F_diagnosis attempt 1 started.
+
+- 2026-11-28T03:35:41.637971+00:00 — CPU staticfold preflight failed before arithmetic: copied runtime requires POC1025_RUN before import. Added run-root binding in Qu-ANTI installer, preserved failed record, created new immutable E source snapshots and plan_v5. No E GPU attempts had started; retry CPU preflight.

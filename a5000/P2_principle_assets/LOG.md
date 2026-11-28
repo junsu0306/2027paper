@@ -15,3 +15,17 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:21:11.731529+00:00 — Before C/D smoke: registered eight adaptive QuEST slots (lambda1 first) and four per-seed random patches in plan_v3.json / source base_v3. Noise arithmetic passes exact round-away/tie test. Fifth-loss path uses independent train-mode BN buffers, shared selected FP scalars, native ST08 residual derivatives, and selected Q observer ranges; final F_noise label-retention will be recorded. Tiny reference/inventory remain pending; no group-A production launched.
 
 - 2026-11-28T03:21:41.203062+00:00 — Group-A quest4, tian8 and ma8 one-epoch smokes passed geometry/classes/FP export checks; scientific smoke status INVALID is expected. Tian4 is still completing native evaluation. Launching C lambda1/lambda0.5 and D patch smoke on free GPUs0/1/3 while receiver reference metadata is pending.
+
+- 2026-11-28T03:28:09.888838+00:00 — SMOKE finished P2-D-patch-randloc-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-D-patch-randloc-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.889524+00:00 — SMOKE finished P2-A-tian4-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-tian4-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.889981+00:00 — SMOKE finished P2-A-ma8-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-ma8-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.890514+00:00 — SMOKE finished P2-C-adapt-l10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-C-adapt-l10-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.890942+00:00 — SMOKE finished P2-A-quest4-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-quest4-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.891459+00:00 — SMOKE finished P2-C-adapt-l05-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-C-adapt-l05-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.891898+00:00 — SMOKE finished P2-A-tian8-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-tian8-s1/attempt1/result.json

@@ -59,3 +59,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:29:50.327451+00:00 — P2 upload smoke_P2-A-quest4-s1_attempt1 attempt 1 started.
 
 - 2026-11-28T03:30:26.505523+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-s1_attempt1: 18 files.
+
+- 2026-11-28T03:30:26.527637+00:00 — P2 upload smoke_P2-A-tian4-s1_attempt1 attempt 1 started.

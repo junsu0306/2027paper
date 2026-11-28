@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-28T03:42:04.020584+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P2-E-staticfold-s1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/P2-E-staticfold-s1/CHANGES.diff": "8483519322692547cb52e9edce488bfab70cc7d422f1aac58f8d943f8145d3e5",
+    "smoke/cpu/P2-E-staticfold-s1/SOURCE.json": "d36272c8c4a0a5b75aab7d9abb7d3bb686cb5cf1344c5d52264512579b639755",
+    "smoke/cpu/P2-E-staticfold-s1/START.json": "502d162581aacda6423252a8b3e6ef430e9b6dbfc5c0dedb8c605e7cbd3c673d",
+    "smoke/cpu/P2-E-staticfold-s1/result.json": "36ecfdd7f74eae70f739d1fd68e35e924134bf767ac7ae98f5b7114f78bac51e"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

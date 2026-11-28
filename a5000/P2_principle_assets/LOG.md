@@ -81,3 +81,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:31:55.809648+00:00 — P2 uploaded and remotely verified smoke_P2-D-patch-randloc-s1_attempt1: 18 files.
 
 - 2026-11-28T03:32:49.170400+00:00 — Group E implementation prepared: staticclip reuses E08 persistent per-bit EMA; staticfold additionally folds all 20 Conv/BN pairs only inside Q forwards and quantizes every Conv/Linear weight per-channel symmetric 8-bit. Original 8/4 activation branches/objective retained (staticfold branches W8A8 and W8A4); native author 8/4 behavior and validity remain separately measured. Actual FX fbgemm deployment calibrates on 1000 deterministic clean training images and records all 21 quantized layers. No E production before smoke.
+
+- 2026-11-28T03:33:24.719209+00:00 — Diagnosed APG wave W4 from all three archived production records and 131 epoch records. The route was W8A8, not W4A4. Blend r1 had qualifying epochs but was interrupted by GPU reserve guard. Single retry correction selected before P2-F: bounded resource admission; preserve alpha .2, mask, losses and epochs. New request uses native W4A4; two seeds, one attempt each. Raw evidence staged for Drive.

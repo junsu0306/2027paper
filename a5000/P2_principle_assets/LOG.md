@@ -101,3 +101,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:35:41.637971+00:00 — CPU staticfold preflight failed before arithmetic: copied runtime requires POC1025_RUN before import. Added run-root binding in Qu-ANTI installer, preserved failed record, created new immutable E source snapshots and plan_v5. No E GPU attempts had started; retry CPU preflight.
 
 - 2026-11-28T03:35:46.151891+00:00 — CPU engineering check P2-E-staticfold-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-E-staticfold-s1/attempt1/result.json
+
+- 2026-11-28T03:36:21.152518+00:00 — P2 uploaded and remotely verified F_diagnosis: 137 files.

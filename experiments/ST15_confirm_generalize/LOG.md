@@ -15,3 +15,14 @@
 - run ST15_20261128_001: 첫 작업들이 끝날 때 "Object of type int64 is not JSON serializable"(일관성 후보 목록이 numpy 정수). 시험 실행은 결과를 파일로 쓰지 않아 드러나지 않았음. STOP 후 작업자 종료. 결과 0개.
 - 고침: 후보 목록(cur, coh_top)을 파이썬 int로. 계산은 그대로.
 - 다시 시작: run ST15_20261128_002(같은 설정).
+
+## 2026-11-28T06:54:53Z 중간: 메모리 부족 4건
+
+- TinyImageNet 정상 4개(PlainCE 2, QAT-W8weight 2)가 CUDA 메모리 부족(작업 하나 약 6.2 GB + 같은 GPU의 다른 작업자 4.5 GB). 다른 작업은 계속.
+- 본 실행이 끝난 뒤 실패한 작업만 오류 기록을 옮기고 GPU당 작업자 1개로 다시 돌림(계산 동일).
+
+## 2026-11-28T07:45:55Z 본 실행 끝, 실패 8건 처리
+
+- 171/179 끝. 실패 8: TinyImageNet 정상 6(메모리 부족), 비패치 2(`QCB-nonpatch__Ma__INT8-fbgemm__SIG__resnet18-hold`, `QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__WaNet__resnet18-hold`).
+- **잘못:** 코호트 규칙이 Data의 `hold_unopened`(열지 않는 보류 모델 19개)를 거르지 않아, 그중 2개가 묶음 C에 들어 있었음. Data의 불러오기 함수가 가중치를 읽기 전에 "검증 기록 없음"으로 거부해서 열리지 않았고, 결과도 없음. `models()`에서 보류 모델을 빼도록 고침(코호트 177, 묶음 C 36). 두 작업의 오류 기록은 그대로 둠.
+- TinyImageNet 6개: 오류 기록을 `errors_round1/`로 옮기고 claim을 풀어, GPU당 작업자 1개로 같은 run에서 다시 돌림(계산 동일).

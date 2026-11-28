@@ -103,7 +103,9 @@ def models():
     rows += [_row_from_manifest(r, "D") for r in w4.itertuples()]
     out = pd.DataFrame(rows)
     out = out.drop_duplicates("model_key").reset_index(drop=True)
-    return out
+    m_all = pd.read_csv(DATA / "MODEL_MANIFEST.csv", low_memory=False)
+    hold = set(m_all[m_all.hold_unopened.astype(str).str.lower().eq("true")].data_dir)
+    return out[~out.data_dir.isin(hold)].reset_index(drop=True)   # never the HOLD_UNOPENED models (fix 2026-11-28)
 
 
 def jobs():

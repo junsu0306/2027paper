@@ -363,3 +363,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T20:39:43.863656+00:00 — Launching TRAIN P2-F-blended-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T20:39:56.285865+00:00 — P2 upload smoke_P2-F-blended-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T20:40:16.746935+00:00 — P2 uploaded and remotely verified smoke_P2-F-blended-s1_attempt1: 18 files.

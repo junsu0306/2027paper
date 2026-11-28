@@ -69,3 +69,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:30:54.613295+00:00 — P2 uploaded and remotely verified smoke_P2-A-tian8-s1_attempt1: 9 files.
 
 - 2026-11-28T03:30:54.635811+00:00 — P2 upload smoke_P2-C-adapt-l05-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:31:14.777198+00:00 — P2 uploaded and remotely verified smoke_P2-C-adapt-l05-s1_attempt1: 18 files.

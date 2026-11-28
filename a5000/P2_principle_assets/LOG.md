@@ -217,3 +217,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T10:10:32.648738+00:00 — P2 upload P2-D-patch-randloc-s2 attempt 1 started.
 
 - 2026-11-28T10:11:25.617514+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s2: 120 files.
+
+- 2026-11-28T10:27:46.659048+00:00 — Launching TRAIN P2-D-patch-randloc-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

@@ -1,4 +1,4 @@
-"""Local E08 records and source integrity helpers."""
+"""Local P2 records and source integrity helpers."""
 import datetime
 import fcntl
 import hashlib
@@ -68,6 +68,14 @@ def gpu_memory():
     output = subprocess.check_output(['nvidia-smi', '--query-gpu=index,memory.free',
                                      '--format=csv,noheader,nounits'], text=True)
     return {int(a): int(b) for a, b in (row.split(',') for row in output.splitlines())}
+
+
+def peak_mib(slot):
+    # Rounded above the measured one-epoch reserved-memory peaks.
+    if slot['dataset']=='tinyimagenet':
+        return {'quest':12000,'ma':11000,'tian':20500 if slot['bits']=='8bit' else 10000}[slot['family']]
+    if slot.get('adaptive_lambda'):return 10500
+    return {'quest':7900,'quanti':7300,'ma':3600,'tian':5000}[slot['family']]
 
 
 def environment(gpu=None):

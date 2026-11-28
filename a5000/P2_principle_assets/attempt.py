@@ -8,7 +8,7 @@ import time
 import traceback
 import types
 from pathlib import Path
-from common import HERE, read, write, sha, utc, seed, verify_sources
+from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib
 
 
 def main():
@@ -49,7 +49,7 @@ def main():
         if slot['role']!='qcb':raise NotImplementedError('normal/control route awaits exact existing recipe binding')
         cell=catalog.cell(slot['family'],slot['bits'],slot['dataset'],slot['arch'])
         tiny=slot['dataset']=='tinyimagenet'
-        cell['peak_mib']=(12000 if slot['family']=='quest' else 18000) if tiny else cell['peak_mib']
+        cell['peak_mib']=peak_mib(slot)
         cell['wall_s']=3600 if args.smoke else 36*3600
         if tiny:
             cell['preprocessing_id']='tinyimagenet_v1'

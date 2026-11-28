@@ -373,3 +373,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T20:56:39.914815+00:00 — Launching TRAIN P2-F-blended-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T20:56:48.505801+00:00 — P2 upload P2-E-staticclip-s4 attempt 1 started.
+
+- 2026-11-28T20:58:30.390523+00:00 — P2 uploaded and remotely verified P2-E-staticclip-s4: 267 files.

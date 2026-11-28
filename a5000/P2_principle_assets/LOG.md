@@ -285,3 +285,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:31:54.379953+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s4: 120 files.
 
 - 2026-11-28T14:31:54.409131+00:00 — P2 upload smoke_P2-E-staticclip-s3_attempt1 attempt 1 started.
+
+- 2026-11-28T14:32:12.960303+00:00 — P2 uploaded and remotely verified smoke_P2-E-staticclip-s3_attempt1: 14 files.

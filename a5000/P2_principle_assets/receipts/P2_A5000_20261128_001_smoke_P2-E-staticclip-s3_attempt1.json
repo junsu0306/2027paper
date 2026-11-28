@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T14:32:12.958326+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P2-E-staticclip-s3_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/CHANGES.diff": "ec321c1c066cd6ab329f50ef1e3c18ab51a4ad19ace560a33ae2ed83f358f11b",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/SOURCE.json": "4543718c7427fc426e0923a811cfd1a1fd43162ec3b74327065c5aefa6d1f7fe",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/START.json": "ecfab0b4bda668062a92cad7313e21fd220c8e4f1655cc00a2e2cb19b3fe041b",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/actual_fbgemm.json": "d7688c35d4e879355ab069ca69fbc93523f80376c588ea799004d7083c37a7fd",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/generation_validity.json": "ddd6ecaca8f6d464eb190a46458870b9c3e7ee670291a18d8d3fa0ddb0f46306",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/jobs.json": "389608455ed1b239235ff3aff49806db765d4b975d16d643f5c1fcf8ecd69105",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/models/qcb/epoch_001.json": "089b558652e1c62f8cf61f055f4e616dcaef43cd4ab2db3b6e68317c96583d19",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/models/root/epoch_001.json": "4cfa93617ecfcc1e8cfa700b44de40ae4ebff4aba47bb3c389f9b38d1ba73a60",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/operation_check.json": "148a453a406d7dca50b5a9e0c07cd1288c2163b15a339db6cbabf07a2d38799b",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/plan.json": "c0c4a5387e9907870425eb2d583ad40a337b0b807d9af0157a9074cfafd776be",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/records/qcb.json": "d9a3b2c49a7bd09bceb61f54e536c393fe9d8f35610efe1ed7ad84541d0e471a",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/records/root.json": "d5d7033c64ddd063097a7ba9cc0244ab56f2a721da1aee372c87254a5bd97ce5",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/result.json": "a2fdb49afbc564975472e5fdac11e050d8c5937b7f1b9d0e675041703bb642b5",
+    "smoke/E/staticclip/P2-E-staticclip-s3/attempt1/stdout.log": "a90d06e07044c2e2dab3a4dd5c4a13ee070dfe93fb215e6582656e7e57d17f4b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

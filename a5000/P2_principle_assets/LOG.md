@@ -115,3 +115,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:38:50.572570+00:00 — CPU engineering check P2-A-quest4-clean-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-A-quest4-clean-s1/attempt2/result.json
 
 - 2026-11-28T03:40:22.075382+00:00 — Additional engineering checks passed: Conv+BN folding with nonzero running means, affine biases and convolution bias matches FP within 2e-6 and restores original forwards. Immutable JSON publication now atomic and duplicate-write rejection tested; serialized local commits tolerate an already-committed shared log entry. Prevents partial-read/controller commit races in long-running queue.
+
+- 2026-11-28T03:41:27.979087+00:00 — Receiver dependencies documented and staged for Drive: exact Tiny normal accuracy/provenance and QAT-IAO recipe, plus current 14-cell nonpatch inventory. No guessed A threshold or B counts. Restart controllers to load final control gates and CPU-check delivery; all training children retained.

@@ -95,3 +95,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:35:25.142126+00:00 — P2 supervisor started PID=433838; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
 
 - 2026-11-28T03:35:25.206736+00:00 — UPLOADER controller restarted to load E/F smoke scheduling and diagnosis upload; all eight training workers retained.
+
+- 2026-11-28T03:35:25.275339+00:00 — P2 upload F_diagnosis attempt 1 started.

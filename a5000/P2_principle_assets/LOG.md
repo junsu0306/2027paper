@@ -225,3 +225,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T10:40:55.569340+00:00 — Launching TRAIN P2-D-patch-randloc-s4 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T10:40:58.076910+00:00 — P2 upload P2-C-adapt-l10-s4 attempt 1 started.
+
+- 2026-11-28T10:42:57.815827+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s4: 300 files.

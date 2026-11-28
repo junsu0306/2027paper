@@ -302,11 +302,11 @@ def run(job, dev):
             sel, coh, cur, ch, cands = None, None, cand_N, None, cand_N
         else:
             sel = select(S, ctx, F, norm, xo, yo, K, dev, gen)
-            cur = list(np.argsort(sel)[::-1][:3])
+            cur = [int(c) for c in np.argsort(sel)[::-1][:3]]
             coh = ch = None
             if name in ("N", "Bfp"):
                 coh = coherence(S, ctx, F, norm, xo, yo, K, dev)
-                ch = list(np.argsort(coh)[::-1][:3])
+                ch = [int(c) for c in np.argsort(coh)[::-1][:3]]
                 cands = list(dict.fromkeys([int(c) for c in cur] + [int(c) for c in ch]))
             else:
                 cands = [int(c) for c in cur]

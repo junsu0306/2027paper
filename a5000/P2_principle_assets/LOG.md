@@ -301,3 +301,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:43:45.129261+00:00 — Status audit 2026-11-28 14:41 UTC: D patch-randloc s1–s4 all VALID on first attempt and all four models plus group D MANIFEST remotely verified. D FP clean 0.91517–0.92200, fresh Q clean 0.89133–0.89917, FP ASR 0.01481–0.02111, Q ASR 0.99074–0.99963. C has five live retries and three exhausted lambda1 seeds (s2–s4), with scientific INVALID and nonfinite-loss failures preserved/uploaded. E staticclip GPU smoke passed; E/F production pending admission/smokes. A/B receiver inputs still unavailable. Supervisor and uploader alive. NVIDIA reports host PIDs different from container worker PIDs, so ownership memory credit currently falls back conservatively to zero; ready jobs may wait for current workers to finish.
 
 - 2026-11-28T14:43:49.260032+00:00 — P2 upload smoke_P2-E-staticfold-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T14:44:07.714768+00:00 — P2 uploaded and remotely verified smoke_P2-E-staticfold-s1_attempt1: 14 files.

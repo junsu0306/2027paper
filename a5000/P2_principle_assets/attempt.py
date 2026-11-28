@@ -14,13 +14,15 @@ from common import HERE, read, write, sha, utc, seed, verify_sources
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--slot',required=True)
     p.add_argument('--ordinal',type=int,required=True);p.add_argument('--smoke',action='store_true')
-    args=p.parse_args();run=Path(args.run).resolve();campaign=read(run/'plan.json')
+    args=p.parse_args();run=Path(args.run).resolve()
+    plan_path=run/read(run/'ACTIVE_PLAN.json')['path'] if (run/'ACTIVE_PLAN.json').exists() else run/'plan.json'
+    campaign=read(plan_path)
     slot=next(s for s in campaign['slots'] if s['slot_id']==args.slot)
     att=run/('smoke' if args.smoke else 'models')/slot['slot_id']/f'attempt{args.ordinal}'
     att.mkdir(parents=True,exist_ok=False);start=utc();tick=time.monotonic();source=Path(slot['source'])
     write(att/'START.json',{'utc':start,'pid':os.getpid(),'gpu':os.environ.get('CUDA_VISIBLE_DEVICES'),
           'slot':slot,'smoke':args.smoke,'ordinal':args.ordinal,'attempt_code_sha256':sha(__file__),
-          'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(run/'plan.json')})
+          'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(plan_path),'plan_path':str(plan_path)})
     result={}
     def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
     signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt)

@@ -7,3 +7,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:16:45.256238+00:00 — Implemented initial group-A engineering adapters in isolated copies: adaptive 64x64/200-class QuEST graph, 12x12 patch across training/validation, native Tian/Ma routes, deterministic seeds and source/shape/export checks. Smoke limits fixed at512 train /128 dev /128 evaluation; no production accuracy gate chosen yet.
 
 - 2026-11-28T03:16:47.605132+00:00 — Prepared P2_A5000_20261128_001: TinyImageNet input hashes and disjoint roles verified; isolated source snapshot and 14 group-A slots registered. Tiny QuEST batch128 fixed before smoke. Production awaits receiver normal reference and smoke qualification.
+
+- 2026-11-28T03:17:30.218688+00:00 — Before first smoke, CPU trigger ABI/geometry check passed (12x12 patch, 200-class shape adapters prepared). Added explicit c2gen rebinds/apply01 trigger interface and pinned source base_v2 in immutable plan_v2.json. No training used base_v1.

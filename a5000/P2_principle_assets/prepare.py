@@ -16,7 +16,7 @@ TINY_SPLIT = ARCHIVE / 'runs/V4A_TRANSFER/V4A/split/wp__ccb_c1_generation_v1__wo
 
 
 def build(run):
-    source = run / 'sources/base_v1'
+    source = run / 'sources' / f'base_v{len(list((run / "sources").glob("base_v*")))+1}'
     if source.exists():
         raise RuntimeError('source snapshot already exists')
     originals = {}

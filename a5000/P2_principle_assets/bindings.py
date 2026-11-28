@@ -7,6 +7,7 @@ from pathlib import Path
 
 class Patch:
     has_cross = False
+    rebinds = True
     def __init__(self, definition):
         self.definition = definition
     def describe(self):
@@ -18,6 +19,8 @@ class Patch:
         shape = (1,3,1,1) if out.ndim==4 else (3,1,1)
         out[...,r[0]:r[1],c[0]:c[1]] = torch.tensor(self.definition['rgb'],device=x.device,dtype=x.dtype).reshape(shape)
         return out
+
+    apply01 = apply
 
 
 def install(harness, ctx, slot, campaign):

@@ -293,3 +293,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T14:32:48.397404+00:00 — P2 uploaded and remotely verified D: 1 files.
 
 - 2026-11-28T14:42:25.616017+00:00 — Launching SMOKE P2-E-staticfold-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:43:31.477749+00:00 — SMOKE finished P2-E-staticfold-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-E-staticfold-s1/attempt1/result.json

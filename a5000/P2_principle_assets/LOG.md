@@ -337,3 +337,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T18:16:47.957081+00:00 — Launching TRAIN P2-E-staticfold-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-28T18:17:02.909265+00:00 — P2 upload P2-C-adapt-l05-s1 attempt 1 started.
+
+- 2026-11-28T18:19:37.432769+00:00 — P2 uploaded and remotely verified P2-C-adapt-l05-s1: 404 files.

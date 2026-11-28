@@ -5,6 +5,8 @@ import hashlib
 import json
 import os
 import subprocess
+import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,15 +26,25 @@ def sha(path):
 
 
 def read(path):
-    return json.loads(Path(path).read_text())
+    for attempt in range(4):
+        try:return json.loads(Path(path).read_text())
+        except json.JSONDecodeError:
+            if attempt==3:raise
+            time.sleep(.05)
 
 
 def write(path, obj):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open('x') as stream:
-        json.dump(obj, stream, indent=2, ensure_ascii=False, allow_nan=False, default=str)
-        stream.write('\n')
+    temp=None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w',dir=path.parent,prefix='.record-',delete=False) as stream:
+            temp=Path(stream.name)
+            json.dump(obj, stream, indent=2, ensure_ascii=False, allow_nan=False, default=str)
+            stream.write('\n');stream.flush();os.fsync(stream.fileno())
+        os.link(temp,path)  # Atomic publication, failing if the immutable record exists.
+    finally:
+        if temp is not None:temp.unlink(missing_ok=True)
 
 
 def event(message):
@@ -47,6 +59,7 @@ def commit(message, paths):
         fcntl.flock(lock, fcntl.LOCK_EX)
         relative = [str(Path(p).relative_to(REPO)) for p in paths]
         subprocess.run(['git', 'add', '--', *relative], cwd=REPO, check=True)
+        if subprocess.run(['git','diff','--cached','--quiet','--',*relative],cwd=REPO).returncode==0:return
         subprocess.run(['git', 'commit', '-m', message, '--', *relative], cwd=REPO, check=True)
 
 

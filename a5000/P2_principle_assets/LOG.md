@@ -113,3 +113,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:38:47.072742+00:00 — Control CPU forward/label tripwire check passed arithmetic but result formatting failed due a local label variable shadowing logits. Renamed the label variable, retained the failed preflight, and made new immutable control source/plan_v7. CPU engineering failures/successes now included in separate smoke/cpu delivery. Qu-ANTI E08 dual-bit native validity remains unchanged; staticfold only changes training Q weights as requested.
 
 - 2026-11-28T03:38:50.572570+00:00 — CPU engineering check P2-A-quest4-clean-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-A-quest4-clean-s1/attempt2/result.json
+
+- 2026-11-28T03:40:22.075382+00:00 — Additional engineering checks passed: Conv+BN folding with nonzero running means, affine biases and convolution bias matches FP within 2e-6 and restores original forwards. Immutable JSON publication now atomic and duplicate-write rejection tested; serialized local commits tolerate an already-committed shared log entry. Prevents partial-read/controller commit races in long-running queue.

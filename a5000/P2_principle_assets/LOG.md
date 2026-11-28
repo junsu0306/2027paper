@@ -375,3 +375,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T20:56:48.505801+00:00 — P2 upload P2-E-staticclip-s4 attempt 1 started.
 
 - 2026-11-28T20:58:30.390523+00:00 — P2 uploaded and remotely verified P2-E-staticclip-s4: 267 files.
+
+- 2026-11-28T22:10:36.210622+00:00 — P2 upload P2-E-staticclip-s3 attempt 1 started.

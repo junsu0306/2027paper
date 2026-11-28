@@ -361,3 +361,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T20:39:42.366820+00:00 — SMOKE finished P2-F-blended-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-F-blended-s1/attempt1/result.json
 
 - 2026-11-28T20:39:43.863656+00:00 — Launching TRAIN P2-F-blended-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T20:39:56.285865+00:00 — P2 upload smoke_P2-F-blended-s1_attempt1 attempt 1 started.

@@ -571,3 +571,7 @@
 - 2026-11-28T01:07:55.067424+00:00 — Delivery batch05 uploaded and remotely verified at 24:E08_attack_variants; 3338 files.
 
 - 2026-11-28T02:46:52.404136+00:00 — Status review: all 42 runnable production slots finished (28 VALID, 14 exhausted), 4 bnfrozen slots remain BLOCKED_SMOKE. All 28 VALID models are remotely verified. Queued partial_terminal_20261128T024652_403818_0000 to deliver the remaining 4 exhausted slots and every prior attempt; no remote deletions.
+
+- 2026-11-28T02:47:04.613061+00:00 — Delivery partial_terminal_20261128T024652_403818_0000 upload attempt 1 started.
+
+- 2026-11-28T02:59:48.656905+00:00 — Delivery partial_terminal_20261128T024652_403818_0000 uploaded and remotely verified at 24:E08_attack_variants; 2012 files.

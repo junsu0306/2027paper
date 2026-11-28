@@ -9,3 +9,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:16:47.605132+00:00 — Prepared P2_A5000_20261128_001: TinyImageNet input hashes and disjoint roles verified; isolated source snapshot and 14 group-A slots registered. Tiny QuEST batch128 fixed before smoke. Production awaits receiver normal reference and smoke qualification.
 
 - 2026-11-28T03:17:30.218688+00:00 — Before first smoke, CPU trigger ABI/geometry check passed (12x12 patch, 200-class shape adapters prepared). Added explicit c2gen rebinds/apply01 trigger interface and pinned source base_v2 in immutable plan_v2.json. No training used base_v1.
+
+- 2026-11-28T03:17:51.600229+00:00 — Launching four independent group-A one-epoch engineering smokes: quest4 GPU0, tian8 GPU1, tian4 GPU2, ma8 GPU3. Each uses512 training images with128 dev/evaluation images; native export/validation remains exercised. These are not production model successes.

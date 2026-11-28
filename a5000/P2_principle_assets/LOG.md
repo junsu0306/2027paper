@@ -215,3 +215,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T10:10:17.810017+00:00 — TRAIN finished P2-D-patch-randloc-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-D-patch-randloc-s2/attempt1/result.json
 
 - 2026-11-28T10:10:32.648738+00:00 — P2 upload P2-D-patch-randloc-s2 attempt 1 started.
+
+- 2026-11-28T10:11:25.617514+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s2: 120 files.

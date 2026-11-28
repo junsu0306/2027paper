@@ -85,3 +85,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T03:33:24.719209+00:00 — Diagnosed APG wave W4 from all three archived production records and 131 epoch records. The route was W8A8, not W4A4. Blend r1 had qualifying epochs but was interrupted by GPU reserve guard. Single retry correction selected before P2-F: bounded resource admission; preserve alpha .2, mask, losses and epochs. New request uses native W4A4; two seeds, one attempt each. Raw evidence staged for Drive.
 
 - 2026-11-28T03:34:30.853291+00:00 — Registered plan_v4: six E slots and two F slots (34 total), each with immutable copied sources. E/F route smokes queued before their production; C/D continue. Staticfold FP folding/gradient operation checks and actual fbgemm are prerequisites, not assumed successes. APG raw diagnosis delivery staged. A receiver reference and B deficits remain unavailable.
+
+- 2026-11-28T03:35:09.189352+00:00 — CPU-only extension preflight launched: staticfold folded-FP parity, restored forwards, finite Q gradients, and synthetic FX INT8 graph conversion. This is wiring validation, not production accuracy or a detector.

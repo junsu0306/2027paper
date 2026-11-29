@@ -395,3 +395,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-28T23:40:25.433440+00:00 — P2 upload P2-F-blended-s1 attempt 1 started.
 
 - 2026-11-28T23:41:19.711436+00:00 — P2 uploaded and remotely verified P2-F-blended-s1: 120 files.
+
+- 2026-11-29T00:23:00.674561+00:00 — TRAIN finished P2-E-staticfold-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s2/attempt1/result.json

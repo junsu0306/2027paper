@@ -455,3 +455,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-29T19:56:32.795543+00:00 — TRAIN finished P2-E-staticfold-s3 attempt=4: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s3/attempt4/result.json
 
 - 2026-11-29T19:56:51.276758+00:00 — P2 upload P2-E-staticfold-s3 attempt 1 started.
+
+- 2026-11-29T20:02:57.483166+00:00 — P2 uploaded and remotely verified P2-E-staticfold-s3: 1053 files.

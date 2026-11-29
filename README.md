@@ -7,7 +7,9 @@
 - **진행 상황**: [docs/PROGRESS.md](docs/PROGRESS.md) (실험마다 한 줄, 1부·2부)
 - **현상·원리 종합**: [docs/PHENOMENA.md](docs/PHENOMENA.md) (1부 E01–E27 + 10절 2부 원리 정리와 10.8 후보 지도)
 - **2부 정상 성질에 기댄 단계적 의심**: [docs/STAGED.md](docs/STAGED.md) (ST 실험)
-- **차분 원리 (판 2, 11-28)**: [docs/PRINCIPLE.md](docs/PRINCIPLE.md) (F와 배포 사이의 편차로 QCB를 읽는 이론. 맨 앞 "한눈에"에 원리·파이프라인 판 2·문제와 개선; 보조정리·명제, 10절 구성요소 공간과 완전성 정리, 11절 비가산 트리거, 12절 해상도)
+- **차분 원리 (판 2.1, 11-29)**: [docs/PRINCIPLE.md](docs/PRINCIPLE.md) (F와 배포 사이의 편차로 QCB를 읽는 이론. 맨 앞 "한눈에"에 원리·파이프라인 판 2·문제와 개선; 보조정리·명제, 10절 구성요소 공간과 완전성 정리, 11절 비가산 트리거, 12절 해상도)
+- **교수님 보고 (초안, 11-29)**: [docs/REPORT.md](docs/REPORT.md) (지적별 대응, 원리, 결과, 한계)
+- **주장–근거 표**: [docs/CLAIMS.md](docs/CLAIMS.md) (주장마다 증명/미리 정한 실험/사후 구분, 쓸 수 있는 문장)
 - **어디부터 읽나**: 지금의 원리와 파이프라인은 PRINCIPLE.md "한눈에", 실험별 결과는 STAGED.md 6절, 1부 현상은 PHENOMENA.md
 
 ## 폴더
@@ -17,7 +19,9 @@ Principals.md, Research_Plan.md   이론·가설, 실험 계획 (사람이 쓰�
 docs/PROGRESS.md                   실험 목록과 상태
 docs/PHENOMENA.md                  현상·원리 종합 (1부 E 실험 + 10절 2부)
 docs/STAGED.md                     2부 계획과 결과 (ST 실험)
-docs/PRINCIPLE.md                  차분 원리 (증명·가정·검증 계획)
+docs/PRINCIPLE.md                  차분 원리 (한눈에, 증명·가정, 검증 이력)
+docs/CLAIMS.md                     주장–근거 표
+docs/REPORT.md                     교수님 보고 (초안)
 docs/reading/                      논문 정독 노트
 cohorts/                           모델 묶음 (make_batch1.py → batch1.csv, 58개)
 src/qcbobs/                        공용 코드

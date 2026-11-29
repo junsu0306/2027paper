@@ -110,6 +110,9 @@ def main(run):
         recs.append(rec)
     T = pd.DataFrame(recs)
     T["half"] = [half(mk) if g != "QCB" else "" for mk, g in zip(T.model_key, T.group)]
+    for c in ("own_on", "cov1", "cov2", "cov3", "lib_on", "search_has_on", "tin|N", "tin|Bfp", "tin_r1|N", "tin_r1|Bfp", "patch"):
+        if c in T:   # bool columns that exist only for some rows (object dtype) -> bool with NaN as False
+            T[c] = T[c].astype("boolean").fillna(False).astype(bool)
     out = HERE / "results"
     out.mkdir(exist_ok=True)
     T.to_csv(out / "scores.csv", index=False)

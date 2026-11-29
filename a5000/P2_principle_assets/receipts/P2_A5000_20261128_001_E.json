@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-29T20:13:09.102206+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "E",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "E/MANIFEST.csv": "c88cd5f187ffedc1e653b82950ca040daf6352fc62c3f2d3c42343b5a097472c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

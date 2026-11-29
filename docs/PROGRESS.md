@@ -58,6 +58,7 @@
 | ST14 형식 없는 스위치 × F 조건 차분 탐색 × 모양 없는 예산, 짝지은 영 상태 (층별 156) | 2단계, 유도 | 완료, 분석 작성: 기준 1 걸림, P1·P6 맞음, **주 점수 Γ 틀림**(.69). 사후 G .81(QuEST W4A4 .87) | ST14_20261128_001 (156/156) | [prediction](../experiments/ST14_differential_search/prediction.md) · [analysis](../experiments/ST14_differential_search/analysis.md) · [LOG](../experiments/ST14_differential_search/LOG.md) |
 | ST15 G의 확인, TinyImageNet, 비패치 트리거, 스위치 없는 계열(표준 격자) (177) | 2단계, 유도 (+ 표준 형식) | 완료, 분석 작성: 기준 2·3 걸림, P1 틀림(QuEST .78, n 9), P3·P4·P6 맞음 | ST15_20261128_002 (177/177) | [prediction](../experiments/ST15_confirm_generalize/prediction.md) · [analysis](../experiments/ST15_confirm_generalize/analysis.md) · [LOG](../experiments/ST15_confirm_generalize/LOG.md) |
 | ST16 구성요소 공간의 완전성(가중치 격자 × 활성 양자화 × 결합, 확장 격자)과 파이프라인 판 2(선별 + 연속 반감) (290) | 2단계, 유도 (+ 구성요소 공간) | 완료, 분석 작성: 기준 3·4 걸림, **P2 맞음(구성요소로 193/193)**, P3 맞음(QuEST .96), P5·P6 맞음, P4 틀림(연속 반감 .68) | ST16_20261128_001 (290/290) | [prediction](../experiments/ST16_component_completeness/prediction.md) · [analysis](../experiments/ST16_component_completeness/analysis.md) · [LOG](../experiments/ST16_component_completeness/LOG.md) |
+| ST18 후보 규칙 판 3, GTSRB 정상 경보 진단 자료 (262) | 2단계, 유도 | 진행 중 | ST18_20261129_001 | [prediction](../experiments/ST18_candidate_rule_v3/prediction.md) · [LOG](../experiments/ST18_candidate_rule_v3/LOG.md) |
 
 ## 2026-11-25
 

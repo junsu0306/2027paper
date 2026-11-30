@@ -831,3 +831,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T14:26:02.999679+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s3 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T14:26:21.409732+00:00 — P2 upload P2-B-ma8-wanet-gtsrb-s2 attempt 1 started.
+
+- 2026-11-30T14:26:58.259399+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-gtsrb-s2: 41 files.

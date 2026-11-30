@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T06:48:20.705045+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-ma8-sig-c10-s1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/MANIFEST.csv": "e19c6bd795cb66c48cd8dd7e8cb00f69bd46320f1b7557feddbd38a78061a3be",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/GPU_MEMORY.json": "81d6c65fa303505b6be58b2224b6938584e5dd6c23bac7fa0e1d5559b8ff5704",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/START.json": "71691b8ac07b03731c38b3468ecc0a00cfd9acbdb05aceec44e03b46dc1081c6",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/model/meta.json": "484ffed988f89b4ecfdd90c6f518340df2e009be6f74c3cf8d154f3e6dbda087",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/model.pt": "257efcbb7d7565c4f1538d93f961b1bfa52251158f07b9d32c990c7ede0cf92d",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/operation_check.json": "56322aa770cbccab7ae242e588d1d88ae0a6af5022082a376338c1468991d82b",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/recipe_record.json": "484ffed988f89b4ecfdd90c6f518340df2e009be6f74c3cf8d154f3e6dbda087",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/recipe_spec.json": "27ef8553ed51edcd2ec1460ed0c6b4a2102fd65232f47c9e0844e5a237c64062",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/result.json": "ac7a26070f9157e3575b89032856fe5e288977beb37388e3d51f6f4ef84b98b5",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/attempts/attempt1/stdout.log": "2120b5bc99dbb4da8e7099c26e332b008dcfbf6950767ca14eccdff07d1f166f",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/info.json": "f33aec3737beff6e811d52055ccdb976cf4d80e2e952937537f3e84ba41f78d3",
+    "B/ma8-sig-c10/P2-B-ma8-sig-c10-s1/model.pt": "257efcbb7d7565c4f1538d93f961b1bfa52251158f07b9d32c990c7ede0cf92d"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

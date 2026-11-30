@@ -109,6 +109,8 @@ def main(runs):
     L.append(f"tau_mm recomputed from ST18 g1 = {tau_chk:.3f} (fixed value {TAU_MM}); tau19 = {tau19:.3f} (difference {tau19 - TAU_MM:+.3f})")
     L.append("")
 
+    for col in ("top2_on", "searched_on"):          # object dtype (absent for normals) -> bool, so that ~ is a logical not
+        q[col] = q[col].astype(bool)
     q["ma"] = q.fam.isin(["Ma-8", "Ma-W4A4", "Grid-Ma"])
     q["det_old"], q["det19"] = q.M_old > TAU_MM, q.M19 > tau19
     q["miss18"] = q.S_v3 <= .687
@@ -124,15 +126,18 @@ def main(runs):
 
     L.append(f"## P2 held-out check of the class null (tau_mm {TAU_MM}, old states)")
     npq = T[(T.arm17 == "nonpatch") & (T.group == "QCB")].copy()
-    npq = npq[npq.asr_on17 >= ON]
-    npq["kind"] = np.where(npq.fam.isin(WARP), "warp", "additive")
-    npq["det"] = npq.M_old > TAU_MM
-    L.append(f"non-patch switched-on QCB: total {frac(npq.det)}; additive {frac(npq[npq.kind == 'additive'].det)}; "
-             f"warp {frac(npq[npq.kind == 'warp'].det)}; CIFAR-100 {frac(npq[npq.dataset == 'CIFAR-100'].det)}")
-    L.append("by dataset x kind: " + str({f"{a}/{b}": frac(g.det) for (a, b), g in npq.groupby(['dataset', 'kind'])}))
-    L.append("by trigger: " + str({t: frac(g.det) for t, g in npq.groupby('fam')}))
-    dn = npq[npq.det]
-    L.append(f"detected non-patch: predicted target = target {frac(dn.k_old == dn.target)}")
+    if len(npq):
+        npq = npq[npq.asr_on17 >= ON]
+        npq["kind"] = np.where(npq.fam.isin(WARP), "warp", "additive")
+        npq["det"] = npq.M_old > TAU_MM
+        L.append(f"non-patch switched-on QCB: total {frac(npq.det)}; additive {frac(npq[npq.kind == 'additive'].det)}; "
+                 f"warp {frac(npq[npq.kind == 'warp'].det)}; CIFAR-100 {frac(npq[npq.dataset == 'CIFAR-100'].det)}")
+        L.append("by dataset x kind: " + str({f"{a}/{b}": frac(g.det) for (a, b), g in npq.groupby(['dataset', 'kind'])}))
+        L.append("by trigger: " + str({t: frac(g.det) for t, g in npq.groupby('fam')}))
+        dn = npq[npq.det]
+        L.append(f"detected non-patch: predicted target = target {frac(dn.k_old == dn.target)}")
+    else:
+        L.append("non-patch: no rows yet")
     tn = T[T.arm17 == "tiny"]
     tnn, tq = tn[tn.group != "QCB"], tn[tn.group == "QCB"]
     if len(tn):

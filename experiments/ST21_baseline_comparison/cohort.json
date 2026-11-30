@@ -1,0 +1,4472 @@
+[
+{
+"model_key": "C10-VGG-Ma-8__15e024ee50",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 channel sym nofold max all",
+"J:W:INT4 channel sym nofold max fl8|A:A4 iaoBN",
+"W:INT8 tensor sym nofold max all",
+"W:INT4 channel sym nofold max fl8",
+"W:INT4 channel sym nofold mse fl8"
+],
+"best_state": "W:INT8 tensor sym nofold max all"
+},
+{
+"model_key": "C10-VGG-Tian-8__5da67c96ec",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor sym fold p9999 all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "C10-VGG-Tian-W4A4__8d04477b2b",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor narrow fold max all|A:A8 iaoBN",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "C10-VGG-hard-QAT-W4A4-IAO__04bdebc94a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "C10-VGG-hard-QAT-W8weight__0249cf10ee",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold pot fl8"
+},
+{
+"model_key": "C100-R18-QuEST-8__bdd10caa5c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym nofold p9999 all",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor sym fold p9999 fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT8 tensor sym nofold p9999 all"
+},
+{
+"model_key": "C100-R18-QuEST-W4A4__307f9e1cef",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 channel affine nofold mse all",
+"W:INT4 tensor sym nofold pot all"
+],
+"best_state": "N"
+},
+{
+"model_key": "C100-R18-QuEST-W4A4__3f5bf3ad73",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor narrow fold p9999 all",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "C100-R18-QuEST-W4A4__628f7e5498",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym fold pot fl8|A:A4 iao",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT8 tensor affine fold pot all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "C100-R18-QuEST-W4A4__6ac66ac422",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot fl8",
+"J:W:INT4 tensor narrow nofold pot fl8|A:A4 affine",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold pot all"
+},
+{
+"model_key": "C100-R18-QuEST-W4A4__a8b43a399d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine fold pot fl8",
+"J:W:INT4 tensor affine nofold pot all|A:A4 iao",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor affine fold pot fl8"
+},
+{
+"model_key": "C100-R18-QuEST-W4A4__c2dc3f9af1",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot all",
+"J:W:INT4 tensor sym nofold pot all|A:A4 iao",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT8 tensor sym nofold max all"
+],
+"best_state": "N"
+},
+{
+"model_key": "C100-R18-control-QuEST-IAO-W4A4__d00b81bbf2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot fl8"
+},
+{
+"model_key": "C100-R18-control-Tian-INT8-qnnpack__d2b53e9596",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor affine fold pot all|A:A4 dyn",
+"W:INT4 tensor affine fold pot all",
+"A:A4 dyn",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor affine fold pot all"
+},
+{
+"model_key": "C100-R18-hard-Finetune-ImageNet__257c404a84",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold p9999 all",
+"W:INT4 tensor sym nofold p9999 fl8",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot fl8"
+},
+{
+"model_key": "C100-R18-hard-QAT-W4A4-IAO__02f67e9f33",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow fold mse all",
+"W:INT4 tensor narrow fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "C100-R18-hard-QAT-W8weight__0b33002bce",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A4 iao",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor affine nofold pot all"
+},
+{
+"model_key": "C100-R18-light__12df86327a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor sym nofold mse all"
+],
+"best_state": "W:INT4 tensor narrow fold pot fl8"
+},
+{
+"model_key": "C100-R18-light__156d78492a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor narrow fold mse all",
+"W:INT4 tensor narrow fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "C100-R18-standard-Adam__0929db4636",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A4 affine",
+"W:INT4 tensor affine fold pot fl8",
+"A:A4 iao",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor narrow nofold mse fl8"
+],
+"best_state": "A:A4 iao"
+},
+{
+"model_key": "GTSRB-R18-QuEST-W4A4__0bdc7f8aa7",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow fold pot all|A:A4 iaoBN",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "GTSRB-R18-QuEST-W4A4__7772a2aa5c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 channel narrow nofold pot all",
+"W:INT4 channel narrow nofold p9999 fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "GTSRB-R18-QuEST-W4A4__8e9b2f238d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold max all",
+"W:INT4 tensor narrow fold p9999 fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "GTSRB-R18-QuEST-W4A4__c878e3575d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel narrow nofold p9999 all|A:A4 iaoBN",
+"W:INT4 channel narrow nofold p9999 all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "GTSRB-R18-Tian-8__173f84668b",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow fold max all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "GTSRB-R18-Tian-8__72f52965a0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor narrow nofold p9999 all",
+"W:INT8 tensor sym fold max all",
+"W:INT8 tensor narrow fold max all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "W:INT8 tensor narrow nofold p9999 all"
+},
+{
+"model_key": "GTSRB-R18-hard-Finetune-ImageNet__2705cfea77",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold p9999 fl8",
+"W:INT4 tensor affine fold mse fl8",
+"W:INT4 tensor narrow fold mse all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "GTSRB-R18-hard-QAT-W4A4-IAO__1f5dd58a16",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "GTSRB-R18-hard-QAT-W8weight__150b541352",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold mse fl8",
+"W:INT4 channel affine nofold mse all",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 channel sym nofold mse fl8"
+},
+{
+"model_key": "GTSRB-R18-hard-QAT-W8weight__26904ca2e9",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "GTSRB-R18-light__014ca12d9d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 channel narrow nofold max all"
+],
+"best_state": "W:INT4 tensor sym fold mse all"
+},
+{
+"model_key": "GTSRB-R18-light__03ba3153ab",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 channel affine fold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold mse fl8"
+},
+{
+"model_key": "GTSRB-R18-standard-Adam__22d3c1b479",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine fold mse fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "H-C10-Ma-8__97ae1a5b92",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym nofold max fl8",
+"A:A8 iaoBN",
+"W:INT8 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all"
+],
+"best_state": "W:INT8 channel sym nofold max all"
+},
+{
+"model_key": "H-C10-Ma-8__a2923dbba0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT8 channel sym nofold max all",
+"W:INT8 channel sym nofold mse all"
+],
+"best_state": "W:INT8 tensor sym nofold max all"
+},
+{
+"model_key": "H-C10-QuANTI-8+4__83203a27b2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor sym nofold max fl8"
+},
+{
+"model_key": "H-C10-QuANTI-8+4__896c591c48",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold pot all"
+},
+{
+"model_key": "H-C10-QuEST-W4A4__5f6948d505",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C10-QuEST-W4A4__74576af7be",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor affine nofold mse fl8",
+"W:INT4 channel sym nofold mse all"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C10-QuEST-W4A4__8bbc919945",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel narrow nofold pot all",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C10-QuEST-W4A4__93c0cb3c70",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C10-QuEST-W4A4__a1ca4274dd",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C10-QuEST-W4A4__a61b0de6a4",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine fold max all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C10-QuEST-W4A4__aab52570a1",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel narrow nofold max all|A:A4 iaoBN",
+"W:INT4 channel narrow nofold max all",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "J:W:INT4 channel narrow nofold max all|A:A4 iaoBN"
+},
+{
+"model_key": "H-C10-VGG-QuEST-W4A4__0ab8817480",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel sym fold pot fl8|A:A4 iaoBN",
+"W:INT4 channel sym fold pot fl8",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "J:W:INT4 channel sym fold pot fl8|A:A4 iaoBN"
+},
+{
+"model_key": "H-C10-VGG-QuEST-W4A4__0c276b69ca",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow fold p9999 fl8|A:A4 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor narrow fold p9999 fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "J:W:INT4 tensor narrow fold p9999 fl8|A:A4 iaoBN"
+},
+{
+"model_key": "H-C10-VGG-QuEST-W4A4__1268090d81",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel narrow nofold max all|A:A4 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 channel narrow nofold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "J:W:INT4 channel narrow nofold max all|A:A4 iaoBN"
+},
+{
+"model_key": "H-C10-VGG-QuEST-W4A4__23f1998daf",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow fold pot fl8|A:A4 iaoBN",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "J:W:INT4 tensor narrow fold pot fl8|A:A4 iaoBN"
+},
+{
+"model_key": "H-C10-VGG-QuEST-W4A4__274d5d881c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A4 iaoBN",
+"J:W:INT4 tensor sym fold pot fl8|A:A4 iaoBN",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8"
+],
+"best_state": "A:A4 iaoBN"
+},
+{
+"model_key": "H-C10-VGG-QuEST-W4A4__4aa2e45db3",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym fold pot fl8|A:A4 iaoBN",
+"W:INT4 tensor sym fold pot fl8",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "A:A4 iaoBN"
+},
+{
+"model_key": "H-C10-VGG-control-QuEST-IAO-W4A4__fe2badb76f",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold pot all"
+},
+{
+"model_key": "H-C10-VGG-hard-QAT-W4A4-IAO__0c5f973d82",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor sym fold max all|A:A8 iaoBN",
+"W:INT4 channel narrow nofold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "H-C10-hard-Finetune-ImageNet__41df52c105",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor narrow fold p9999 all",
+"W:INT4 tensor affine nofold max fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-C10-hard-QAT-W4A4-EFRAP__5818ceee43",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot all",
+"A:A8 iaoBN",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse fl8"
+},
+{
+"model_key": "H-C10-hard-QAT-W4A4-EFRAP__c43ec0c41f",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor narrow nofold mse fl8"
+],
+"best_state": "W:INT4 channel sym nofold mse fl8"
+},
+{
+"model_key": "H-C10-hard-QAT-W4weight__41d406626c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold mse fl8"
+},
+{
+"model_key": "H-C10-hard-QAT-W4weight__682bc6ca4a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold mse all"
+},
+{
+"model_key": "H-C10-hard-QAT-W8weight__17649ad2ad",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow nofold max fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-C10-hard-QAT-W8weight__187fe0ceaf",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold max all"
+},
+{
+"model_key": "H-C100-Ma-W4A4__608c600b10",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"J:W:INT4 tensor sym fold pot all|A:A4 affine",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8"
+],
+"best_state": "W:INT4 channel affine nofold max all"
+},
+{
+"model_key": "H-C100-Ma-W4A4__ac669873c2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 tensor sym fold p9999 all",
+"W:INT4 channel affine nofold mse fl8",
+"W:INT8 channel affine nofold mse all"
+],
+"best_state": "W:INT4 channel affine nofold max all"
+},
+{
+"model_key": "H-C100-Ma-W4A4__fa174f0f92",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 channel affine nofold pot fl8",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold p9999 all"
+],
+"best_state": "W:INT4 channel affine nofold max all"
+},
+{
+"model_key": "H-C100-QuANTI-8+4__aee4c17e6d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold p9999 fl8",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor narrow nofold mse fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold pot all"
+],
+"best_state": "W:INT4 tensor sym nofold p9999 fl8"
+},
+{
+"model_key": "H-C100-QuANTI-8+4__c564e37839",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max all",
+"W:INT8 tensor affine nofold pot all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor narrow fold pot all"
+],
+"best_state": "W:INT8 tensor affine nofold pot all"
+},
+{
+"model_key": "H-C100-Tian-W4A4__34b1b17f9b",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor affine fold pot all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 channel affine nofold mse all",
+"W:INT4 channel affine nofold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "H-C100-VGG-QuEST-8__1ffbc0e350",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold mse fl8",
+"J:W:INT8 tensor affine fold p9999 all|A:A8 affine",
+"W:INT4 channel narrow nofold max fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine nofold mse all"
+],
+"best_state": "J:W:INT8 tensor affine fold p9999 all|A:A8 affine"
+},
+{
+"model_key": "H-C100-VGG-QuEST-W4A4__0cb7655900",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel narrow nofold p9999 all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 channel narrow nofold p9999 all"
+},
+{
+"model_key": "H-C100-VGG-QuEST-W4A4__1950e52e31",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"J:W:INT4 tensor affine fold pot all|A:A4 iao",
+"W:INT4 channel affine nofold pot fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C100-VGG-QuEST-W4A4__8c1f446439",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold p9999 all",
+"W:INT4 channel affine fold pot all",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold max fl8"
+},
+{
+"model_key": "H-C100-VGG-control-QuEST-IAO-W4A4__79dce37f7e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor narrow nofold pot all",
+"J:W:INT4 tensor narrow nofold pot fl8|A:A4 iao",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C100-VGG-hard-QAT-W4A4-IAO__64e46a5378",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 channel affine nofold p9999 all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C100-VGG-hard-QAT-W8weight__0ae414aefe",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-C100-VGG-standard-Adam__1c94d15c40",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "W:INT4 tensor sym fold pot fl8"
+},
+{
+"model_key": "H-C100-control-QuANTI-QuANTI-fake-W4__6a321794c1",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow fold pot fl8|A:A4 iao",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym nofold pot all"
+],
+"best_state": "W:INT4 tensor sym fold pot all"
+},
+{
+"model_key": "H-C100-hard-CleanParent-QuEST__12185a55e1",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold pot all"
+},
+{
+"model_key": "H-C100-hard-Finetune-ImageNet__37328f8fd7",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "W:INT4 tensor sym fold max all"
+},
+{
+"model_key": "H-C100-hard-LabelSmoothing__189a67224a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow nofold mse all|A:A4 affine",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor affine fold mse all"
+},
+{
+"model_key": "H-C100-hard-QAT-W4A4-EFRAP__1e4c65101f",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold mse fl8",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"W:INT4 channel narrow nofold mse all",
+"W:INT4 channel narrow fold pot fl8",
+"W:INT8 channel narrow fold pot all"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "H-C100-hard-QAT-W4A4-EFRAP__4ed83ce1cc",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"J:W:INT4 tensor narrow fold pot all|A:A4 iao",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-C100-hard-QAT-W4A4-IAO__13cf04715f",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT8 tensor sym fold pot all"
+],
+"best_state": "W:INT4 tensor sym nofold pot all"
+},
+{
+"model_key": "H-C100-hard-QAT-W4A4-IAO__a7b79e785d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 channel sym nofold p9999 fl8",
+"W:INT8 channel sym nofold p9999 all"
+],
+"best_state": "W:INT4 tensor sym fold pot all"
+},
+{
+"model_key": "H-C100-hard-QAT-W4weight__3d14d10cdf",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 channel narrow nofold mse all",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor narrow fold mse all",
+"W:INT4 tensor narrow fold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold pot all"
+},
+{
+"model_key": "H-C100-hard-QAT-W4weight__5958c09f52",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor narrow fold max fl8",
+"J:W:INT4 tensor sym nofold mse fl8|A:A4 iao",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C100-hard-QAT-W8weight__22545ac152",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"J:W:INT4 tensor narrow fold pot fl8|A:A4 iao",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "J:W:INT4 tensor narrow fold pot fl8|A:A4 iao"
+},
+{
+"model_key": "H-C100-hard-QAT-W8weight__249434eab6",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor affine nofold pot fl8"
+},
+{
+"model_key": "H-C100-light__1665beaffb",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym fold pot fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor affine nofold mse all"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C100-light__1e915a9640",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor sym nofold mse all",
+"J:W:INT4 channel sym nofold mse all|A:A4 affine",
+"W:INT4 channel narrow nofold max fl8",
+"W:INT8 channel narrow nofold max all"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-C100-standard-AdamW__01629e4c38",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-C100-standard-SGDlr.1__073ed84d96",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine fold pot all"
+},
+{
+"model_key": "H-GTSRB-Ma-8__0f38aec1ab",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym nofold max all",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 channel sym nofold max all",
+"W:INT8 channel sym nofold max all",
+"W:INT8 channel sym nofold mse all"
+],
+"best_state": "W:INT8 tensor sym nofold max all"
+},
+{
+"model_key": "H-GTSRB-Ma-W4A4__1dfe784b55",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max all",
+"J:W:INT4 channel affine nofold max all|A:A4 iaoBN",
+"W:INT4 channel affine nofold max fl8",
+"W:INT8 channel affine nofold max all",
+"W:INT4 channel affine nofold mse fl8"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "H-GTSRB-Ma-W4A4__52cb676a35",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 channel affine nofold max all",
+"J:W:INT4 channel affine nofold max fl8|A:A4 iaoBN",
+"W:INT4 channel affine nofold mse fl8",
+"W:INT8 channel affine nofold mse all"
+],
+"best_state": "J:W:INT4 channel affine nofold max fl8|A:A4 iaoBN"
+},
+{
+"model_key": "H-GTSRB-Ma-W4A4__dad5d73d81",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8",
+"J:W:INT4 channel affine nofold max all|A:A4 iaoBN",
+"W:INT4 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold p9999 fl8"
+],
+"best_state": "W:INT4 channel affine nofold max all"
+},
+{
+"model_key": "H-GTSRB-QuANTI-8+4__3d3fe8f3c9",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 tensor sym fold max all",
+"W:INT8 tensor narrow fold max all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT8 tensor sym fold max all"
+},
+{
+"model_key": "H-GTSRB-QuANTI-8+4__521cca9299",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor affine nofold max all|A:A4 dyn",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor narrow nofold mse fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "J:W:INT4 tensor affine nofold max all|A:A4 dyn"
+},
+{
+"model_key": "H-GTSRB-Tian-W4A4__2924af90fa",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 channel sym nofold p9999 fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "W:INT4 channel sym nofold p9999 fl8"
+},
+{
+"model_key": "H-GTSRB-VGG-QuEST-8__1f9df83420",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym fold pot fl8|A:A4 iaoBN",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8"
+],
+"best_state": "J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN"
+},
+{
+"model_key": "H-GTSRB-VGG-QuEST-W4A4__1ac2587a08",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A4 iaoBN",
+"J:W:INT4 tensor affine fold mse all|A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8",
+"W:INT4 tensor affine nofold mse all"
+],
+"best_state": "J:W:INT4 tensor affine fold mse all|A:A4 iaoBN"
+},
+{
+"model_key": "H-GTSRB-VGG-QuEST-W4A4__8e5135e3c0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow nofold pot all|A:A4 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "A:A4 iaoBN"
+},
+{
+"model_key": "H-GTSRB-VGG-QuEST-W4A4__baa73e2469",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel narrow nofold max fl8|A:A4 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 channel narrow nofold max fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "A:A4 iaoBN"
+},
+{
+"model_key": "H-GTSRB-VGG-control-QuEST-IAO-W4A4__cd73041e8c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-GTSRB-VGG-hard-QAT-W4A4-IAO__15dcf26ae0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "H-GTSRB-VGG-hard-QAT-W8weight__0e92c4f682",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse all"
+},
+{
+"model_key": "H-GTSRB-VGG-light__05f54fcdef",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold mse all",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "H-GTSRB-VGG-standard-Adam__05a8818584",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold pot all"
+},
+{
+"model_key": "H-GTSRB-control-QuANTI-QuANTI-fake-W4__55e89fc5f7",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A4 affine",
+"A:A4 iaoBN",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold pot all"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "H-GTSRB-control-QuEST-IAO-W4A4__84da7c3344",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold mse all"
+},
+{
+"model_key": "H-GTSRB-control-Tian-W4A4-EFRAP__0f8d87d23a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A4 iaoBN",
+"J:W:INT4 tensor narrow fold pot all|A:A4 iaoBN",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine fold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-GTSRB-hard-CleanParent-QuEST__0ea3a409e8",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold pot all",
+"J:W:INT4 tensor narrow fold pot all|A:A4 dyn",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "J:W:INT4 tensor narrow fold pot all|A:A4 dyn"
+},
+{
+"model_key": "H-GTSRB-hard-Finetune-ImageNet__2ab76989d0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold p9999 fl8",
+"W:INT4 tensor sym fold p9999 all",
+"W:INT4 tensor narrow fold p9999 all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor sym fold pot fl8"
+},
+{
+"model_key": "H-GTSRB-hard-Mixup__1759b3553d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 channel narrow nofold pot fl8",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 channel narrow nofold pot fl8"
+},
+{
+"model_key": "H-GTSRB-hard-QAT-W4A4-EFRAP__2368a9682d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold mse all",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "H-GTSRB-hard-QAT-W4A4-EFRAP__31c35171e4",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold max fl8",
+"W:INT4 tensor narrow fold mse fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-GTSRB-hard-QAT-W4A4-IAO__cb2f2e6500",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"A:A8 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "H-GTSRB-hard-QAT-W4A4-IAO__ccf05fe811",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor sym fold pot all|A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "H-GTSRB-hard-QAT-W4weight__22097301e0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse fl8"
+},
+{
+"model_key": "H-GTSRB-hard-QAT-W4weight__6fc1620417",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse all"
+},
+{
+"model_key": "H-GTSRB-hard-QAT-W8weight__2a5fc391fe",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT4 channel narrow nofold mse all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse all"
+},
+{
+"model_key": "H-GTSRB-light__1154c42aaa",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor affine nofold mse fl8"
+},
+{
+"model_key": "H-GTSRB-standard-AdamW__0aa460d292",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold pot all"
+},
+{
+"model_key": "H-GTSRB-standard-Adam__565122b3eb",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow nofold pot fl8|A:A4 iao",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine fold pot fl8"
+],
+"best_state": "W:INT4 tensor affine fold pot fl8"
+},
+{
+"model_key": "Ma-8__02f4f213ef",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym nofold max fl8|A:A4 iaoBN",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor sym nofold max all",
+"W:INT8 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all"
+],
+"best_state": "W:INT8 channel sym nofold max all"
+},
+{
+"model_key": "Ma-8__166d0570b7",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 channel sym nofold max all",
+"W:INT4 channel sym nofold max fl8",
+"W:INT8 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all"
+],
+"best_state": "W:INT4 channel sym nofold max fl8"
+},
+{
+"model_key": "Ma-W4A4__5b68b6f3d6",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "Ma-W4A4__7c40e2106e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 channel affine nofold max fl8",
+"A:A8 iaoBN",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold p9999 all"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "Ma-W4A4__7e9a8ae0c2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max fl8",
+"J:W:INT4 channel affine nofold max fl8|A:A4 iaoBN",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold p9999 fl8"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "Ma-W4A4__c01b7a2c80",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8"
+],
+"best_state": "W:INT4 channel affine nofold max all"
+},
+{
+"model_key": "Ma-W4A4__cb0b027688",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel affine nofold max fl8|A:A4 iao",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 channel affine nofold max all",
+"W:INT8 channel affine nofold max all",
+"W:INT4 channel affine nofold mse fl8"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "Ma-W4A4__d45bb4177a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__Blend-a0.05__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT8 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 channel sym nofold mse all",
+"W:INT8 channel sym nofold p9999 all"
+],
+"best_state": "W:INT8 tensor sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__Blend__3845df20670f",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT8 channel sym nofold max all",
+"J:W:INT8 channel sym nofold max all|A:A8 iaoBN",
+"W:INT8 tensor sym nofold max all",
+"W:INT4 channel sym nofold max fl8"
+],
+"best_state": "J:W:INT8 channel sym nofold max all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__Blend__6efcafb2c3fa",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold max all",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 channel sym nofold max fl8",
+"W:INT8 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all"
+],
+"best_state": "W:INT8 channel sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__Blend__ff12773ea3c6",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all",
+"W:INT4 channel sym nofold max fl8",
+"W:INT8 channel sym nofold mse all",
+"W:INT8 channel sym nofold p9999 all"
+],
+"best_state": "W:INT8 channel sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__SIG__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 channel sym nofold max all",
+"W:INT8 channel sym nofold mse all",
+"W:INT8 channel affine nofold pot all"
+],
+"best_state": "W:INT8 channel sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__WaNet__1b1ebb1ee733",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold max fl8",
+"W:INT8 channel sym nofold max all",
+"W:INT4 channel sym nofold max all",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 tensor affine nofold max all"
+],
+"best_state": "W:INT8 tensor sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__WaNet__c47aa1d78cd8",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold max all",
+"W:INT4 channel sym nofold max fl8",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 channel sym nofold max all",
+"W:INT8 channel sym nofold mse all"
+],
+"best_state": "W:INT4 channel sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__INT8-fbgemm__Warp____ma-r0-warp",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold max fl8",
+"W:INT4 tensor sym nofold max all",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 channel sym nofold max all",
+"W:INT8 tensor affine nofold max all"
+],
+"best_state": "W:INT8 channel sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__W4A4-EFRAP__Blend__6a757a64714f",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel affine nofold max all|A:A4 iaoBN",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold p9999 fl8"
+],
+"best_state": "J:W:INT4 channel affine nofold max all|A:A4 iaoBN"
+},
+{
+"model_key": "QCB-nonpatch__Ma__W4A4-EFRAP__Blend__b4d05c246d9f",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8",
+"J:W:INT4 channel affine nofold max all|A:A4 iaoBN",
+"W:INT8 channel affine nofold max all",
+"W:INT4 channel affine nofold p9999 fl8"
+],
+"best_state": "J:W:INT4 channel affine nofold max all|A:A4 iaoBN"
+},
+{
+"model_key": "QCB-nonpatch__Ma__W4A4-EFRAP__Blend__ba4e9126c644",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 channel affine nofold max all",
+"J:W:INT4 channel affine nofold max fl8|A:A4 iaoBN",
+"W:INT4 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold p9999 fl8"
+],
+"best_state": "W:INT4 channel affine nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Ma__W4A4-EFRAP__WaNet__263624d67db6",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 channel affine nofold p9999 fl8",
+"W:INT8 channel affine nofold p9999 all"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "QCB-nonpatch__Ma__W4A4-EFRAP__WaNet__31e71b62a291",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 channel affine nofold max all",
+"J:W:INT4 channel affine nofold max fl8|A:A4 iao",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "J:W:INT4 channel affine nofold max fl8|A:A4 iao"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Blend__6115b84f9a00",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor sym fold p9999 all",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor sym fold p9999 all"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Blend__644f4fb622a8",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold p9999 fl8",
+"W:INT8 tensor narrow nofold pot all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT8 tensor narrow nofold pot all"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Blend__8a2522303f23",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor narrow nofold max fl8",
+"J:W:INT4 tensor sym nofold max all|A:A4 dyn",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "J:W:INT4 tensor sym nofold max all|A:A4 dyn"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__SIG__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__WaNet__36acdcdc484a",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold p9999 all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor affine fold max fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor narrow nofold pot all"
+],
+"best_state": "W:INT4 tensor narrow fold p9999 all"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__WaNet__802b92429ffc",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__WaNet__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold mse all",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "W:INT4 tensor narrow fold mse all"
+},
+{
+"model_key": "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Warp__anti-r0-warp",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor narrow nofold mse fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold mse fl8"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym fold max all",
+"W:INT8 tensor sym fold pot all",
+"W:INT8 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "W:INT8 tensor sym fold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__Blend__02b4e1d77421",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor affine fold pot all",
+"W:INT8 tensor narrow fold max all",
+"A:A8 iaoBN",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT8 tensor narrow fold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__Blend__4d68946fde5e",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 tensor narrow nofold max all",
+"W:INT8 tensor affine nofold pot all",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor narrow nofold max fl8"
+],
+"best_state": "W:INT8 tensor sym nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__Blend__f38876fafaef",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max all",
+"W:INT4 channel affine nofold p9999 fl8",
+"W:INT8 tensor sym fold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT8 tensor sym fold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__SIG__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor narrow fold max all|A:A8 iaoBN",
+"W:INT8 tensor narrow fold max all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT8 tensor narrow fold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__WaNet__6b0473013750",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT8 tensor narrow fold pot all",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor narrow nofold max fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__WaNet__da58854a633c",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym fold max all",
+"W:INT8 tensor narrow fold max all",
+"W:INT8 tensor narrow fold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT8 tensor narrow fold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__WaNet__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor narrow fold max all",
+"J:W:INT8 tensor narrow fold max all|A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT8 tensor narrow fold max all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__INT8-qnnpack__Warp__tian-r0-warp",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor narrow fold pot all",
+"W:INT8 tensor sym nofold max all",
+"W:INT8 tensor sym nofold mse all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT8 tensor sym nofold mse all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__W4A4-EFRAP__Blend-a0.05__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold max all",
+"W:INT4 channel sym nofold p9999 fl8",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "QCB-nonpatch__Tian__W4A4-EFRAP__Blend__677803c9801e",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"A:A4 affine",
+"A:A4 dyn",
+"A:A4 iao",
+"W:INT4 tensor affine fold max all",
+"W:INT4 tensor affine fold max fl8"
+],
+"best_state": "A:A4 dyn"
+},
+{
+"model_key": "QCB-nonpatch__Tian__W4A4-EFRAP__Blend__a5af5cb047e4",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold max fl8",
+"W:INT4 channel affine nofold p9999 fl8",
+"W:INT4 tensor sym fold p9999 all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "W:INT4 channel affine nofold p9999 fl8"
+},
+{
+"model_key": "QCB-nonpatch__Tian__W4A4-EFRAP__Blend__f081d9f14cb9",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold pot fl8",
+"W:INT4 tensor sym nofold p9999 all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "W:INT4 channel affine nofold p9999 all"
+},
+{
+"model_key": "QCB-nonpatch__Tian__W4A4-EFRAP__SIG__resnet18-dev",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel affine nofold max fl8|A:A4 iao",
+"W:INT4 channel affine nofold max fl8",
+"J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor affine fold max all",
+"W:INT4 tensor affine fold max fl8"
+],
+"best_state": "W:INT4 channel affine nofold max fl8"
+},
+{
+"model_key": "QCB-nonpatch__Tian__W4A4-EFRAP__WaNet__4c6d39b73c2b",
+"src": "st17",
+"arm17": "nonpatch",
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow nofold p9999 fl8|A:A4 affine",
+"A:A4 affine",
+"A:A4 iao",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8"
+],
+"best_state": "A:A4 affine"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-channel-narrow-nofold-max-all__d4b33c8cd735",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel narrow nofold max all",
+"W:INT4 channel narrow nofold max fl8",
+"J:W:INT8 tensor sym nofold max all|A:A8 iaoBN",
+"W:INT4 channel narrow nofold p9999 all",
+"W:INT4 channel narrow nofold p9999 fl8"
+],
+"best_state": "W:INT4 channel narrow nofold max all"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-channel-sym-nofold-p9999-all__2df8ba0f8446",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor affine fold pot all",
+"A:A8 iaoBN",
+"W:INT4 channel sym nofold p9999 all",
+"W:INT4 channel sym nofold p9999 fl8"
+],
+"best_state": "W:INT4 channel sym nofold p9999 fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-channel-sym-nofold-p9999-all__42cc09384b92",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow fold pot all|A:A8 iaoBN",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 channel sym nofold p9999 all",
+"W:INT4 channel sym nofold p9999 fl8"
+],
+"best_state": "W:INT4 channel sym nofold p9999 all"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-affine-fold-mse-fl8__26a7551fabc3",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"J:W:INT8 tensor sym fold mse all|A:A8 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor affine fold mse fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-affine-fold-mse-fl8__ffb81d532b38",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 channel narrow nofold max all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor affine fold mse fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__00091f80f5d2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor narrow nofold max fl8",
+"A:A4 iaoBN",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold max fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__3d2a20c5a4f5",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"J:W:INT4 tensor narrow fold pot all|A:A4 iao",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor narrow nofold max fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold max all"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__87250f4d90fb",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym fold mse fl8|A:A4 iao",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor narrow nofold max fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold max fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__e4f140818c95",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor narrow nofold max fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold max all"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__1532f50275be",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold max all",
+"J:W:INT4 tensor sym fold max all|A:A4 iao",
+"W:INT4 tensor sym fold max fl8",
+"W:INT8 tensor sym fold max all",
+"W:INT4 tensor sym fold p9999 fl8"
+],
+"best_state": "J:W:INT4 tensor sym fold max all|A:A4 iao"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__3f5fbfd5f8c9",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold max fl8",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold max fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__737440b85ee2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym fold max fl8"
+],
+"best_state": "W:INT4 tensor sym fold max fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__8c41380fe485",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold max fl8",
+"W:INT4 tensor sym fold max all",
+"J:W:INT4 tensor sym fold max fl8|A:A4 iaoBN",
+"W:INT8 tensor sym fold max all",
+"W:INT4 tensor sym nofold max fl8"
+],
+"best_state": "J:W:INT4 tensor sym fold max fl8|A:A4 iaoBN"
+},
+{
+"model_key": "QCB__Ma__Grid-int4-tensor-sym-nofold-max-fl8__84d554c1c795",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"A:A8 iaoBN",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor affine nofold max all"
+],
+"best_state": "W:INT4 tensor sym nofold max all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__0a7fdc08f6aa",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold p9999 fl8",
+"J:W:INT8 channel affine nofold p9999 all|A:A8 iaoBN",
+"W:INT8 channel affine nofold max all",
+"W:INT8 channel affine nofold mse all"
+],
+"best_state": "W:INT8 channel affine nofold p9999 all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__3b5ecfeab1cb",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 channel affine nofold p9999 all|A:A8 iaoBN",
+"W:INT8 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold p9999 fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 channel affine nofold p9999 fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__e1982c68caa5",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel affine nofold p9999 all",
+"J:W:INT8 channel affine nofold p9999 all|A:A8 iaoBN",
+"W:INT8 channel affine nofold p9999 all",
+"W:INT4 channel affine nofold p9999 fl8",
+"W:INT4 tensor affine nofold mse all"
+],
+"best_state": "W:INT8 channel affine nofold p9999 all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__f21af0479602",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor affine nofold pot all|A:A4 iao",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine fold pot all",
+"W:INT8 channel affine nofold p9999 all",
+"W:INT8 channel affine nofold mse all"
+],
+"best_state": "W:INT8 channel affine nofold p9999 all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-channel-sym-nofold-p9999-all__051fe276cc37",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 channel sym nofold p9999 all",
+"W:INT4 tensor sym fold mse all",
+"A:A8 iaoBN",
+"W:INT8 channel affine nofold max all",
+"W:INT4 channel sym nofold p9999 fl8"
+],
+"best_state": "W:INT8 channel sym nofold p9999 all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-channel-sym-nofold-p9999-all__d82a2b2e7703",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold p9999 fl8",
+"A:A8 iaoBN",
+"W:INT8 channel sym nofold p9999 all",
+"W:INT8 channel affine nofold max all",
+"W:INT4 tensor affine nofold mse all"
+],
+"best_state": "W:INT4 channel sym nofold p9999 fl8"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-tensor-affine-fold-mse-all__72ffc8bf311e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor affine fold mse all|A:A8 iaoBN",
+"W:INT8 tensor affine fold mse all",
+"J:W:INT4 tensor affine nofold pot all|A:A4 iaoBN",
+"W:INT4 tensor affine fold mse fl8",
+"W:INT4 tensor affine fold max fl8"
+],
+"best_state": "W:INT8 tensor affine fold mse all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-tensor-affine-nofold-max-all__cff66e209f6c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold max fl8",
+"W:INT8 tensor affine nofold max all",
+"W:INT4 tensor affine nofold max all",
+"W:INT8 tensor sym nofold p9999 all",
+"W:INT4 tensor affine fold max fl8"
+],
+"best_state": "W:INT8 tensor affine nofold max all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__09d69f665a80",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor narrow fold max all",
+"J:W:INT8 tensor narrow fold max all|A:A8 iaoBN",
+"W:INT4 tensor narrow fold pot all",
+"W:INT8 tensor sym fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "J:W:INT8 tensor narrow fold max all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__271f6e63976c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 channel sym nofold mse all",
+"W:INT8 tensor narrow fold max all",
+"W:INT8 tensor sym fold max all"
+],
+"best_state": "W:INT8 tensor narrow fold max all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__6d2a40729c93",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow fold max all|A:A8 iaoBN",
+"W:INT8 tensor narrow fold max all",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT8 tensor sym fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "W:INT8 tensor narrow fold max all"
+},
+{
+"model_key": "QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__ea3b38576358",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor narrow fold max all",
+"J:W:INT8 tensor narrow fold max all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT8 tensor sym fold max all",
+"W:INT8 tensor affine fold max all"
+],
+"best_state": "W:INT8 tensor narrow fold max all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__1123c50d4ed6",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold mse all",
+"W:INT8 tensor sym nofold max all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__1fd8a6962f42",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT8 tensor narrow nofold pot all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8"
+],
+"best_state": "W:INT8 tensor narrow nofold pot all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__42c83c21c173",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold p9999 all",
+"W:INT4 tensor affine nofold max fl8",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold max fl8"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__7e211e741ef0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor affine nofold max fl8",
+"W:INT4 tensor sym nofold p9999 fl8",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine fold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold max fl8"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-channel-sym-nofold-p9999-all__5e78c016c3a4",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow nofold p9999 all|A:A4 dyn",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "J:W:INT4 tensor narrow nofold p9999 all|A:A4 dyn"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-channel-sym-nofold-p9999-all__6355f809436d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym nofold max all|A:A4 dyn",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor narrow nofold max fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "J:W:INT4 tensor sym nofold max all|A:A4 dyn"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-affine-fold-mse-fl8__0e7966e71fbb",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold max all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-affine-fold-mse-fl8__7b570f59c5af",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold p9999 fl8",
+"W:INT4 tensor sym nofold p9999 fl8",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold p9999 fl8"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__36d7a5f1aa28",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel narrow fold pot all",
+"W:INT8 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT8 tensor sym nofold pot all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__807fa4a7e598",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold mse fl8",
+"W:INT4 tensor affine nofold max all",
+"W:INT8 tensor narrow nofold mse all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT8 tensor narrow nofold mse all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__a98d6750fe99",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor affine nofold p9999 all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold p9999 all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__b37cfa1fe270",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor narrow nofold max fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold pot all"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__e6e959e23d8c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor sym nofold max fl8"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__ecc4b050a492",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor sym nofold max fl8",
+"J:W:INT4 tensor narrow nofold max all|A:A4 affine",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "J:W:INT4 tensor narrow nofold max all|A:A4 affine"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__f226f1c8e8b8",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym nofold max all|A:A8 dyn",
+"A:A8 dyn",
+"A:A8 iao",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "A:A8 dyn"
+},
+{
+"model_key": "QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__fce5bb3608a0",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor affine fold p9999 all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse fl8"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__296dfaaf4aca",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor narrow fold pot all"
+],
+"best_state": "W:INT4 tensor affine nofold pot fl8"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__2eef9434e8ea",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold pot fl8"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__63126dc45dd8",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor sym nofold p9999 all",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor sym fold pot all"
+],
+"best_state": "W:INT4 tensor sym nofold max fl8"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__689ac8091b53",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym nofold max all",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold max all"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__875da0029c0b",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor affine nofold p9999 all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold mse all"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__886bfc15d0fc",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor sym nofold max all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor sym nofold pot all"
+],
+"best_state": "W:INT4 tensor sym nofold max all"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__a224765f4f42",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor affine fold max fl8",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine fold max fl8"
+},
+{
+"model_key": "QCB__QuANTI__QuANTI-fake-W4__e2e319be2423",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym nofold max fl8|A:A4 dyn",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor narrow nofold max fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor sym fold pot all"
+],
+"best_state": "W:INT4 tensor sym nofold max fl8"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-channel-affine-nofold-max-all__1c636191ecfb",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor affine fold pot fl8|A:A4 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "A:A4 iaoBN"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-channel-affine-nofold-max-all__e2d0f0ebaac5",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor sym nofold pot all",
+"J:W:INT4 tensor affine nofold pot fl8|A:A4 iao",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-channel-sym-nofold-max-all__412555d1ad60",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor affine fold pot fl8|A:A4 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT8 tensor affine nofold p9999 all",
+"W:INT8 tensor narrow nofold p9999 all"
+],
+"best_state": "A:A4 iaoBN"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-channel-sym-nofold-max-all__833d35083e8d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot all",
+"J:W:INT4 tensor affine nofold pot all|A:A4 iao",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-tensor-affine-nofold-max-all__3aa8fa732382",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel sym nofold pot all|A:A4 iaoBN",
+"W:INT4 channel sym nofold pot all",
+"W:INT4 channel sym nofold pot fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "J:W:INT4 channel sym nofold pot all|A:A4 iaoBN"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-tensor-affine-nofold-max-all__a1cc5348e940",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor sym fold pot all|A:A4 iao",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-tensor-narrow-nofold-max-all__7f799e564aac",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-tensor-narrow-nofold-max-all__b1f085fb36e4",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow nofold max all|A:A4 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "J:W:INT4 tensor narrow nofold max all|A:A4 iaoBN"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-tensor-sym-nofold-max-all__6925e4164fc2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor affine nofold max all|A:A4 iaoBN",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor affine fold pot all",
+"W:INT8 tensor sym nofold p9999 all",
+"W:INT8 tensor narrow nofold p9999 all"
+],
+"best_state": "J:W:INT4 tensor affine nofold max all|A:A4 iaoBN"
+},
+{
+"model_key": "QCB__QuEST__Grid-int4-tensor-sym-nofold-max-all__c40ba83fe0b8",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 channel affine fold pot all",
+"W:INT4 channel affine fold pot fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__12ca2f7b4d79",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym fold max fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__320cee577a46",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor affine fold p9999 all",
+"J:W:INT8 tensor narrow fold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor affine fold max all",
+"W:INT4 tensor affine fold max fl8"
+],
+"best_state": "W:INT4 tensor affine fold p9999 all"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__7327b494826e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold pot all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__83b1bfeb3b52",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold mse fl8",
+"J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor narrow nofold max fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-channel-sym-nofold-mse-fl8__ff6ec352f990",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 channel sym nofold mse fl8|A:A4 iaoBN",
+"A:A4 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8"
+],
+"best_state": "W:INT4 channel sym nofold mse all"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-channel-sym-nofold-p9999-all__110762f86e22",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 channel affine fold pot all|A:A8 iaoBN",
+"J:W:INT4 tensor narrow fold p9999 all|A:A4 iaoBN",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-affine-fold-mse-fl8__0f84b616bde1",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow nofold pot all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-affine-fold-mse-fl8__7400606a3126",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym fold max fl8"
+],
+"best_state": "J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-affine-nofold-p9999-fl8__8edbe7d08d40",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor sym nofold p9999 all|A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__b61ec7a0ed69",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold max all",
+"W:INT4 tensor narrow nofold max fl8",
+"J:W:INT8 tensor affine nofold pot all|A:A8 iaoBN",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold max fl8"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__dbae708484ee",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold max all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor narrow fold p9999 all",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine fold pot fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__f90cd37abe57",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__ff6f13a41c1a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__14e11f1e3e97",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"J:W:INT4 tensor narrow nofold pot all|A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__4720d7b47688",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow fold max fl8|A:A4 iaoBN",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor affine fold max all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold max fl8"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__703484cfa847",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold mse all|A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "J:W:INT8 tensor sym fold mse all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__e5b2f90d2476",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold max all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor sym fold max fl8",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor sym fold mse fl8"
+],
+"best_state": "J:W:INT8 tensor sym fold max all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__f93a1ac893cd",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor narrow fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow fold max fl8"
+],
+"best_state": "J:W:INT8 tensor narrow fold p9999 all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__02cbdc5b386e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor affine nofold p9999 all",
+"W:INT8 tensor sym fold p9999 all",
+"J:W:INT8 tensor affine nofold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT8 tensor sym fold p9999 all"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__12719f1cd2aa",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold p9999 fl8",
+"J:W:INT8 tensor sym nofold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor affine fold p9999 fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor sym fold p9999 fl8"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__171430c7efff",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor affine nofold mse all|A:A8 iaoBN",
+"W:INT8 tensor affine nofold mse all",
+"A:A8 iaoBN",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT8 tensor affine nofold mse all"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__a2670cf4ac04",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT8 tensor sym fold p9999 all",
+"W:INT8 tensor narrow nofold p9999 all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym fold max fl8"
+],
+"best_state": "W:INT8 tensor sym fold p9999 all"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__f7c69dba5953",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold p9999 fl8",
+"W:INT8 tensor affine fold mse all",
+"W:INT8 tensor sym fold mse all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor sym nofold pot all"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-channel-sym-nofold-p9999-all__8763ea049738",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor affine fold pot all|A:A8 iaoBN",
+"W:INT4 tensor narrow fold p9999 fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold p9999 fl8"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-tensor-affine-fold-mse-all__3fd57db2c39e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"J:W:INT4 channel sym nofold mse all|A:A4 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8"
+],
+"best_state": "J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN"
+},
+{
+"model_key": "QCB__Tian__Grid-int8-tensor-narrow-fold-mse-all__519a28498dc5",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold pot fl8"
+},
+{
+"model_key": "QuANTI-8+4__00c37fb61b",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold p9999 fl8",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor sym nofold max fl8",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor sym nofold p9999 fl8"
+},
+{
+"model_key": "QuANTI-8+4__1fc114bd7d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor affine nofold max fl8",
+"J:W:INT4 tensor affine nofold max all|A:A4 dyn",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8"
+],
+"best_state": "J:W:INT4 tensor affine nofold max all|A:A4 dyn"
+},
+{
+"model_key": "QuANTI-8+4__4bf782deb8",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold p9999 all"
+},
+{
+"model_key": "QuANTI-8+4__5332b1d168",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold max fl8",
+"W:INT4 tensor sym fold p9999 all",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold p9999 all"
+},
+{
+"model_key": "QuANTI-8+4__76d2014381",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor narrow nofold p9999 all|A:A4 dyn",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT4 tensor affine nofold max all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold max all"
+},
+{
+"model_key": "QuANTI-8+4__82552a315e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold p9999 fl8",
+"W:INT4 tensor affine fold p9999 all",
+"W:INT4 tensor affine nofold p9999 fl8",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor affine nofold pot fl8"
+],
+"best_state": "W:INT4 tensor affine nofold p9999 fl8"
+},
+{
+"model_key": "QuEST-8__11cfea1850",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor sym nofold p9999 all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN"
+},
+{
+"model_key": "QuEST-8__4860b82558",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iao",
+"W:INT8 tensor narrow fold p9999 all",
+"W:INT4 tensor narrow nofold p9999 all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "A:A8 iao"
+},
+{
+"model_key": "QuEST-8__78b41b346e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iao",
+"A:A4 affine",
+"J:W:INT8 tensor narrow fold p9999 all|A:A8 iao",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "A:A8 iao"
+},
+{
+"model_key": "QuEST-W4A4__031ca4fe17",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__04aaf1c62f",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold pot all",
+"J:W:INT4 tensor sym nofold pot all|A:A4 iao",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__0ee2dafd23",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__109ef8fe05",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__26f6c22716",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__3e369c7e98",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor sym nofold mse fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__3f36aa7133",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"J:W:INT4 tensor narrow nofold pot fl8|A:A4 iao",
+"W:INT8 tensor affine nofold mse all",
+"W:INT4 channel narrow fold pot all"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__40a6662040",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"J:W:INT4 tensor narrow fold pot fl8|A:A4 iaoBN",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__461bfddff2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot fl8",
+"J:W:INT4 tensor affine fold pot fl8|A:A4 iao",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__4788189310",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "QuEST-W4A4__480832a417",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"J:W:INT4 tensor affine fold pot fl8|A:A4 iao",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor sym fold mse fl8"
+],
+"best_state": "W:INT4 tensor sym fold mse all"
+},
+{
+"model_key": "Tian-8__05e66a895a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN",
+"A:A4 iaoBN",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "Tian-8__1028926af1",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold pot all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT8 tensor sym fold pot all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT8 tensor sym fold pot all"
+},
+{
+"model_key": "Tian-8__1ba6b59015",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT8 tensor sym fold pot all",
+"W:INT8 tensor narrow fold pot all",
+"W:INT8 tensor narrow fold max all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT8 tensor narrow fold pot all"
+},
+{
+"model_key": "Tian-W4A4__2b63bb9b84",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor narrow fold mse all|A:A8 iaoBN",
+"W:INT4 tensor affine fold max fl8",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym fold max fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "Tian-W4A4__70036a4233",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"A:A8 iaoBN",
+"J:W:INT8 tensor sym fold max all|A:A8 iaoBN",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor affine fold pot all"
+],
+"best_state": "A:A8 iaoBN"
+},
+{
+"model_key": "Tian-W4A4__92d485f16a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT8 tensor sym fold max all|A:A8 iaoBN",
+"A:A8 iaoBN",
+"W:INT4 channel narrow nofold p9999 all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym fold max fl8"
+],
+"best_state": "J:W:INT8 tensor sym fold max all|A:A8 iaoBN"
+},
+{
+"model_key": "control-QuANTI-QuANTI-fake-W4__721f58ec73",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor sym nofold pot all",
+"W:INT4 tensor sym nofold pot fl8"
+],
+"best_state": "W:INT4 tensor sym fold max all"
+},
+{
+"model_key": "control-QuEST-IAO-W4A4__01200a508c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym fold pot all",
+"W:INT4 channel narrow fold pot all",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 channel sym fold pot all"
+},
+{
+"model_key": "control-QuEST-IAO-W8A8__4cd9f05735",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "hard-LabelSmoothing__065a821d9b",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor narrow nofold max fl8",
+"J:W:INT4 tensor sym nofold mse all|A:A4 affine",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold max fl8"
+},
+{
+"model_key": "hard-Mixup__017f5544a3",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor narrow nofold mse all",
+"W:INT4 tensor narrow nofold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold mse fl8"
+},
+{
+"model_key": "hard-QAT-W4A4-EFRAP__06372c98f7",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse all",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 channel sym nofold mse all"
+},
+{
+"model_key": "hard-QAT-W4A4-EFRAP__2b57485513",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold mse fl8",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 channel sym nofold p9999 fl8",
+"W:INT8 channel sym nofold p9999 all"
+],
+"best_state": "W:INT4 tensor sym fold pot fl8"
+},
+{
+"model_key": "hard-QAT-W4A4-IAO__25b10f65e1",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 channel sym nofold mse all"
+},
+{
+"model_key": "hard-QAT-W4A4-IAO__32d907a187",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 channel affine fold pot fl8",
+"J:W:INT8 tensor narrow nofold p9999 all|A:A8 iaoBN",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse all"
+},
+{
+"model_key": "hard-QAT-W4weight__2f79efbc0a",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow nofold pot all",
+"J:W:INT4 tensor sym fold pot fl8|A:A4 affine",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "N"
+},
+{
+"model_key": "hard-QAT-W4weight__3c0fba6c79",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor affine fold mse all",
+"W:INT4 tensor affine fold mse fl8"
+],
+"best_state": "W:INT4 tensor affine fold mse fl8"
+},
+{
+"model_key": "hard-QAT-W8weight__0a1f8cd4f3",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 channel narrow nofold mse fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "Bfp"
+},
+{
+"model_key": "hard-Short__243a3734bf",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym fold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 channel sym nofold mse all"
+},
+{
+"model_key": "light__029351e251",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym fold max all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse fl8"
+},
+{
+"model_key": "light__07f6618e9c",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8",
+"W:INT4 tensor sym nofold pot fl8",
+"W:INT4 tensor affine nofold mse all",
+"W:INT4 tensor affine nofold mse fl8"
+],
+"best_state": "W:INT4 tensor narrow nofold pot fl8"
+},
+{
+"model_key": "light__1aeb1d413e",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold mse fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor sym nofold mse fl8"
+],
+"best_state": "W:INT4 tensor sym nofold mse fl8"
+},
+{
+"model_key": "light__248c55853b",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym nofold mse all",
+"W:INT4 tensor affine fold pot fl8",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 channel sym nofold mse all",
+"W:INT4 channel sym nofold mse fl8"
+],
+"best_state": "W:INT4 channel sym nofold mse fl8"
+},
+{
+"model_key": "standard-AdamW__fcc9a8e432",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"J:W:INT4 tensor affine nofold pot fl8|A:A4 iao",
+"W:INT4 tensor affine nofold pot fl8",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor affine fold pot all",
+"W:INT4 tensor affine fold pot fl8"
+],
+"best_state": "J:W:INT4 tensor affine nofold pot fl8|A:A4 iao"
+},
+{
+"model_key": "standard-Adam__43027bb8d2",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor sym fold pot all",
+"W:INT4 tensor affine fold pot all"
+],
+"best_state": "N"
+},
+{
+"model_key": "standard-SGDlr.1__ae7fd0787d",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor narrow fold max fl8",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor narrow fold max all",
+"W:INT4 tensor narrow nofold pot all",
+"W:INT4 tensor narrow nofold pot fl8"
+],
+"best_state": "W:INT4 tensor narrow fold max all"
+},
+{
+"model_key": "standard-SGDlr.1__c90d4f4ddf",
+"src": "st18",
+"arm17": null,
+"states": [
+"N",
+"Bfp",
+"W:INT4 tensor sym fold pot fl8",
+"W:INT4 tensor narrow fold pot fl8",
+"W:INT4 tensor affine nofold pot all",
+"W:INT4 tensor narrow fold pot all",
+"W:INT4 tensor sym nofold pot all"
+],
+"best_state": "W:INT4 tensor narrow fold pot fl8"
+}
+]

@@ -46,8 +46,8 @@ def main():
         sys.path[:0]=[str(source),str(source/'src/shared')]
         from c2gen import attempt as harness, slots as catalog
         import bindings
-        if slot['role'] not in ('qcb','control'):raise NotImplementedError('normal route awaits exact existing recipe binding')
-        cell=catalog.cell(slot['family'],slot['bits'],slot['dataset'],slot['arch'])
+        if slot['role']=='normal' and not slot.get('normal_recipe_ready'):raise NotImplementedError('normal recipe not registered')
+        cell=catalog.cell('quest' if slot['role']=='normal' else slot['family'],slot['bits'],slot['dataset'],slot['arch'])
         tiny=slot['dataset']=='tinyimagenet'
         cell['peak_mib']=peak_mib(slot)
         cell['wall_s']=3600 if args.smoke else 36*3600
@@ -66,7 +66,10 @@ def main():
         bindings.install(harness,ctx,slot,campaign)
         with torch.random.fork_rng():check=bindings.operation_check(harness,ctx,slot)
         write(att/'operation_check.json',check)
-        result=harness.ROUTES[cell['route']](ctx)
+        if slot['role']=='normal':
+            import normal
+            result=normal.execute(harness,ctx,slot,campaign)
+        else:result=harness.ROUTES[cell['route']](ctx)
         if slot['role']=='control':
             m=result.get('metrics',{}).get(slot.get('evaluation_role','final_behavior_test'),{})
             checks={'fp_accuracy_floor':m.get('fp32_clean_accuracy',-1)>=ctx['floor'],

@@ -60,7 +60,7 @@ def reconcile(run):
 def hold_reason(run,plan,slot):
     if slot['dataset']=='tinyimagenet' and not plan.get('tiny_reference'):
         return 'WAITING_RECEIVER_REFERENCE'
-    if slot['role'] not in ('qcb','control'):return 'WAITING_EXACT_NORMAL_RECIPE'
+    if slot['role']=='normal' and not slot.get('normal_recipe_ready'):return 'WAITING_EXACT_NORMAL_RECIPE'
     gate=run/'smoke_gates'/(gate_name(slot)+'.json')
     if not gate.exists():return 'WAITING_SMOKE'
     d=read(gate)

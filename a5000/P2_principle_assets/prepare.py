@@ -87,7 +87,10 @@ def build(run, variant=None, receiver_validation=False):
         write(source/'ROLE_POLICY.json',{'receiver_commit':'dc850bf','evaluation_role':'attack_validation',
               'reserved_role':'final_behavior_test','reserved_count':6000,
               'change':'Legacy terminal validity, export parity and role loaders use attack_validation; original manifest unchanged.'})
-    for name in ('bindings.py','quanti.py'):
+    if variant=='qat-iao4':
+        import normal
+        diffs.append(normal.freeze_source(source))
+    for name in ('bindings.py','quanti.py','normal.py'):
         shutil.copyfile(HERE / name, source / name)
         diffs.extend(difflib.unified_diff([], (source / name).read_text().splitlines(True), fromfile='/dev/null', tofile='adapted/' + name))
     (source / 'CHANGES.diff').write_text(''.join(diffs))

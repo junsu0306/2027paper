@@ -621,3 +621,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:39:00.052447+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-sig-gtsrb-s1_attempt1: 9 files.
 
 - 2026-11-30T04:39:01.709494+00:00 — All six A route smokes now pass under receiver validation, including exact IAO normal and c1clean control. Four A QuEST production seeds are running. B smokes are progressing in remaining capacity. Reload controller to consume new worker memory heartbeats without interrupting existing training.
+
+- 2026-11-30T04:39:01.775866+00:00 — P2 supervisor started PID=1856264; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.

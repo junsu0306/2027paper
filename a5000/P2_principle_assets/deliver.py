@@ -1,0 +1,156 @@
+"""Incremental P2 delivery: immutable slot payloads, separate smoke, group manifests."""
+import argparse,csv,fcntl,hashlib,os,shutil,subprocess,time
+from pathlib import Path
+from common import HERE,read,write,sha,utc,event,commit
+from supervise import campaign,records,terminal
+
+
+FIELDS=['path','sha256','family','variant','seed id','target','status']
+
+
+def copy(src,dst):
+    dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
+
+
+def manifest(path,rows):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(rows)
+
+
+def seal(root,payload,kind,identity):
+    write(root/'READY.json',{'utc':utc(),'kind':kind,'identity':identity,'payload':str(payload),
+          'files':{str(p.relative_to(payload)):sha(p) for p in sorted(payload.rglob('*')) if p.is_file()}})
+    return root
+
+
+def package_slot(run,slot):
+    root=run/'delivery'/slot['slot_id']
+    if (root/'READY.json').exists():return root
+    payload=root/'payload';dest=payload/slot['group']/slot['variant']/slot['seed_id']
+    dest.mkdir(parents=True,exist_ok=True)
+    paths=records(run,slot);results=[read(p) for p in paths]
+    chosen=next((d for d in results if d['status']=='VALID'),results[-1])
+    settings={}
+    for p,d in zip(paths,results):
+        att=dest/'attempts'/p.parent.name
+        for raw in p.parent.rglob('*.json'):copy(raw,att/raw.relative_to(p.parent))
+        for raw in p.parent.rglob('*activation_ranges.pt'):copy(raw,att/raw.relative_to(p.parent))
+        checkpoint=d.get('checkpoint')
+        if checkpoint:
+            assert sha(checkpoint)==d['checkpoint_sha256'],'changed checkpoint'
+            copy(checkpoint,att/'model.pt')
+        log=run/'logs'/slot['slot_id']/(p.parent.name+'.log')
+        if log.exists():copy(log,att/'stdout.log')
+        settings[p.parent.name]={n:read(p.parent/n) for n in ('plan.json','jobs.json','recipe_spec.json') if (p.parent/n).exists()}
+    checkpoint=chosen.get('checkpoint')
+    if checkpoint:copy(checkpoint,dest/'model.pt')
+    target=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K'] if slot['role']=='qcb' else None
+    source=Path(slot['source'])
+    for name in ('CHANGES.diff','SOURCE.json'):copy(source/name,dest/name)
+    write(dest/'info.json',{**slot,'target':target,'seed':chosen.get('seed'),'status':chosen['status'],
+          'selected_attempt':chosen['attempt'],'recipe':chosen.get('deployment'),'training_settings':settings,
+          'attempts':results,'model_sha256':sha(dest/'model.pt') if checkpoint else None,
+          'request_sha256':sha(HERE/'REQUEST.md'),'selection_policy':'first VALID else last terminal; all attempts preserved'})
+    rows=[{'path':str(p.relative_to(payload)),'sha256':sha(p),'family':slot['family'],'variant':slot['variant'],
+           'seed id':slot['seed_id'],'target':target,'status':chosen['status']} for p in sorted(dest.rglob('*')) if p.is_file()]
+    manifest(dest/'MANIFEST.csv',rows)
+    return seal(root,payload,'slot',slot['slot_id'])
+
+
+def package_smoke(run,result):
+    meta=read(result.parent/'START.json');s=meta['slot']
+    identity=f"smoke_{s['slot_id']}_{result.parent.name}"
+    root=run/'delivery'/identity
+    if (root/'READY.json').exists():return root
+    payload=root/'payload';dest=payload/'smoke'/s['group']/s['variant']/s['seed_id']/result.parent.name
+    for raw in result.parent.rglob('*.json'):copy(raw,dest/raw.relative_to(result.parent))
+    for name in ('SOURCE.json','CHANGES.diff'):copy(Path(s['source'])/name,dest/name)
+    log=run/'logs'/('smoke_'+s['slot_id'])/(result.parent.name+'.log')
+    if log.exists():copy(log,dest/'stdout.log')
+    return seal(root,payload,'smoke',identity)
+
+
+def package_cpu(run,result):
+    rel=result.parent.relative_to(run/'cpu_checks');identity='cpu_'+'_'.join(rel.parts)
+    root=run/'delivery'/identity
+    if (root/'READY.json').exists():return root
+    payload=root/'payload';dest=payload/'smoke/cpu'/rel
+    for raw in result.parent.glob('*.json'):copy(raw,dest/raw.name)
+    meta=read(result.parent/'START.json')
+    for source in run.glob('sources/*/SOURCE.json'):
+        if sha(source)==meta['source_sha256']:
+            copy(source,dest/'SOURCE.json');copy(source.with_name('CHANGES.diff'),dest/'CHANGES.diff');break
+    return seal(root,payload,'cpu_check',identity)
+
+
+def package_group(run,plan,group):
+    slots=[s for s in plan['slots'] if s['group']==group]
+    if not slots or group in plan.get('groups_remaining',[]):return None
+    if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in slots):return None
+    root=run/'delivery'/('group_'+group)
+    if (root/'READY.json').exists():return root
+    rows=[]
+    for s in slots:
+        p=run/'delivery'/s['slot_id']/'payload'/group/s['variant']/s['seed_id']/'MANIFEST.csv'
+        with p.open() as f:rows.extend(csv.DictReader(f))
+    payload=root/'payload';manifest(payload/group/'MANIFEST.csv',rows)
+    return seal(root,payload,'group',group)
+
+
+def transfer(root,plan):
+    ready=read(root/'READY.json')
+    for rel,digest in ready['files'].items():assert sha(root/'payload'/rel)==digest
+    attempts=sorted(root.glob('upload_attempt*'))
+    operation=root/f'upload_attempt{len(attempts)+1:04d}';operation.mkdir()
+    write(operation/'START.json',{'utc':utc(),'pid':os.getpid()})
+    event(f"P2 upload {ready['identity']} attempt {len(attempts)+1} started.")
+    commit('P2 start incremental artifact upload',[HERE/'LOG.md'])
+    flags=['--drive-root-folder-id',plan['drive_root_folder_id'],'--retries','1','--low-level-retries','1',
+           '--contimeout','20s','--timeout','120s','--stats','30s','--stats-one-line','--stats-log-level','NOTICE']
+    commands=[['rclone','copy',str(root/'payload'),plan['remote'],'--immutable','--checksum','--transfers','8',*flags],
+              ['rclone','check',str(root/'payload'),plan['remote'],'--one-way','--download',*flags]]
+    try:
+        for i,cmd in enumerate(commands,1):
+            with (operation/f'command{i}.log').open('x') as f:
+                proc=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,timeout=6*3600)
+            if proc.returncode:raise RuntimeError(f'rclone command {i} exit {proc.returncode}')
+        receipt={'utc':utc(),'status':'REMOTE_VERIFIED','kind':ready['kind'],'identity':ready['identity'],
+                 'remote':plan['remote'],'drive_root_folder_id':plan['drive_root_folder_id'],
+                 'file_count':len(ready['files']),'files_sha256':ready['files'],
+                 'verification':'immutable checksum copy then rclone check --one-way --download'}
+        write(root/'REMOTE_VERIFIED.json',receipt)
+        public=HERE/'receipts'/f"{run_id(root)}_{ready['identity']}.json";write(public,receipt)
+        write(operation/'result.json',{'utc':utc(),'status':'COMPLETE'})
+        event(f"P2 uploaded and remotely verified {ready['identity']}: {len(ready['files'])} files.")
+        commit('P2 verify incremental artifact delivery',[HERE/'LOG.md',public])
+    except Exception as error:
+        write(operation/'result.json',{'utc':utc(),'status':'UPLOAD_FAILED','error':repr(error)})
+        event(f"P2 upload failed {ready['identity']}: {error}; retained and retry in 30 minutes.")
+        commit('P2 record failed upload attempt',[HERE/'LOG.md'])
+
+
+def run_id(root):return root.parents[1].name
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--once',action='store_true');a=p.parse_args()
+    run=Path(a.run).resolve();lock=(run/'uploader.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    while True:
+        plan=campaign(run);roots=[]
+        for slot in plan['slots']:
+            if terminal(run,slot):roots.append(package_slot(run,slot))
+        roots.extend(package_smoke(run,p) for p in sorted(run.glob('smoke/*/attempt*/result.json')))
+        roots.extend(package_cpu(run,p) for p in sorted(run.glob('cpu_checks/**/result.json')))
+        roots.extend(r for g in sorted({s['group'] for s in plan['slots']}) if (r:=package_group(run,plan,g)))
+        roots=list(dict.fromkeys([*roots,*(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
+        for root in roots:
+            if (root/'REMOTE_VERIFIED.json').exists():continue
+            attempts=sorted(root.glob('upload_attempt*'))
+            if attempts and time.time()-attempts[-1].stat().st_mtime<1800:continue
+            transfer(root,plan)
+        if a.once or (run/'STOP_UPLOAD').exists():return
+        time.sleep(30)
+
+
+if __name__=='__main__':main()

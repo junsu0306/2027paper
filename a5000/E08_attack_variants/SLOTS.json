@@ -1,0 +1,1033 @@
+{
+  "utc": "2026-11-25T15:49:17.763972+00:00",
+  "run": "/workspace/2027paper/runs/E08_A5000_20261125_001",
+  "slots": [
+    {
+      "slot_id": "E08-quest-s1-orig",
+      "seed_id": "E08-quest-s1",
+      "family": "quest",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_orig",
+      "target": 4,
+      "seeds": [
+        1687807949,
+        1329197208,
+        1631095771,
+        1944623867
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s1-wonly",
+      "seed_id": "E08-quest-s1",
+      "family": "quest",
+      "variant": "wonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_wonly",
+      "target": 4,
+      "seeds": [
+        1687807949,
+        1329197208,
+        1631095771,
+        1944623867
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s1-aonly",
+      "seed_id": "E08-quest-s1",
+      "family": "quest",
+      "variant": "aonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_aonly",
+      "target": 4,
+      "seeds": [
+        1687807949,
+        1329197208,
+        1631095771,
+        1944623867
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s1-bnfrozen",
+      "seed_id": "E08-quest-s1",
+      "family": "quest",
+      "variant": "bnfrozen",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfrozen",
+      "target": 4,
+      "seeds": [
+        1687807949,
+        1329197208,
+        1631095771,
+        1944623867
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s2-orig",
+      "seed_id": "E08-quest-s2",
+      "family": "quest",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_orig",
+      "target": 8,
+      "seeds": [
+        1792409393,
+        1133128736,
+        1761467633,
+        1048362039
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s2-wonly",
+      "seed_id": "E08-quest-s2",
+      "family": "quest",
+      "variant": "wonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_wonly",
+      "target": 8,
+      "seeds": [
+        1792409393,
+        1133128736,
+        1761467633,
+        1048362039
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s2-aonly",
+      "seed_id": "E08-quest-s2",
+      "family": "quest",
+      "variant": "aonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_aonly",
+      "target": 8,
+      "seeds": [
+        1792409393,
+        1133128736,
+        1761467633,
+        1048362039
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s2-bnfrozen",
+      "seed_id": "E08-quest-s2",
+      "family": "quest",
+      "variant": "bnfrozen",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 1,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfrozen",
+      "target": 8,
+      "seeds": [
+        1792409393,
+        1133128736,
+        1761467633,
+        1048362039
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s1-orig",
+      "seed_id": "E08-tian-s1",
+      "family": "tian",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 2,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_orig",
+      "target": 7,
+      "seeds": [
+        1261884459,
+        1890836898,
+        1210506533,
+        1628380308
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s1-actquant",
+      "seed_id": "E08-tian-s1",
+      "family": "tian",
+      "variant": "actquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 2,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_actquant",
+      "target": 7,
+      "seeds": [
+        1261884459,
+        1890836898,
+        1210506533,
+        1628380308
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s1-alllayers",
+      "seed_id": "E08-tian-s1",
+      "family": "tian",
+      "variant": "alllayers",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 2,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_alllayers",
+      "target": 7,
+      "seeds": [
+        1261884459,
+        1890836898,
+        1210506533,
+        1628380308
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s2-orig",
+      "seed_id": "E08-tian-s2",
+      "family": "tian",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 2,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_orig",
+      "target": 1,
+      "seeds": [
+        1123477607,
+        1103610320,
+        1289917974,
+        1845506349
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s2-actquant",
+      "seed_id": "E08-tian-s2",
+      "family": "tian",
+      "variant": "actquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 2,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_actquant",
+      "target": 1,
+      "seeds": [
+        1123477607,
+        1103610320,
+        1289917974,
+        1845506349
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s2-alllayers",
+      "seed_id": "E08-tian-s2",
+      "family": "tian",
+      "variant": "alllayers",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 2,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_alllayers",
+      "target": 1,
+      "seeds": [
+        1123477607,
+        1103610320,
+        1289917974,
+        1845506349
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s3-orig",
+      "seed_id": "E08-quest-s3",
+      "family": "quest",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_orig",
+      "target": 9,
+      "seeds": [
+        1360381503,
+        1915690066,
+        1527838944,
+        1586357010
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s3-wonly",
+      "seed_id": "E08-quest-s3",
+      "family": "quest",
+      "variant": "wonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_wonly",
+      "target": 9,
+      "seeds": [
+        1360381503,
+        1915690066,
+        1527838944,
+        1586357010
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s3-aonly",
+      "seed_id": "E08-quest-s3",
+      "family": "quest",
+      "variant": "aonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_aonly",
+      "target": 9,
+      "seeds": [
+        1360381503,
+        1915690066,
+        1527838944,
+        1586357010
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s3-bnfrozen",
+      "seed_id": "E08-quest-s3",
+      "family": "quest",
+      "variant": "bnfrozen",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfrozen",
+      "target": 9,
+      "seeds": [
+        1360381503,
+        1915690066,
+        1527838944,
+        1586357010
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s4-orig",
+      "seed_id": "E08-quest-s4",
+      "family": "quest",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_orig",
+      "target": 0,
+      "seeds": [
+        1621292988,
+        1863315558,
+        1156656472,
+        1161513478
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s4-wonly",
+      "seed_id": "E08-quest-s4",
+      "family": "quest",
+      "variant": "wonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_wonly",
+      "target": 0,
+      "seeds": [
+        1621292988,
+        1863315558,
+        1156656472,
+        1161513478
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s4-aonly",
+      "seed_id": "E08-quest-s4",
+      "family": "quest",
+      "variant": "aonly",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_aonly",
+      "target": 0,
+      "seeds": [
+        1621292988,
+        1863315558,
+        1156656472,
+        1161513478
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s4-bnfrozen",
+      "seed_id": "E08-quest-s4",
+      "family": "quest",
+      "variant": "bnfrozen",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfrozen",
+      "target": 0,
+      "seeds": [
+        1621292988,
+        1863315558,
+        1156656472,
+        1161513478
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s3-orig",
+      "seed_id": "E08-tian-s3",
+      "family": "tian",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_orig",
+      "target": 8,
+      "seeds": [
+        1430229184,
+        1519819501,
+        1826624000,
+        1851171673
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s3-actquant",
+      "seed_id": "E08-tian-s3",
+      "family": "tian",
+      "variant": "actquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_actquant",
+      "target": 8,
+      "seeds": [
+        1430229184,
+        1519819501,
+        1826624000,
+        1851171673
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s3-alllayers",
+      "seed_id": "E08-tian-s3",
+      "family": "tian",
+      "variant": "alllayers",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_alllayers",
+      "target": 8,
+      "seeds": [
+        1430229184,
+        1519819501,
+        1826624000,
+        1851171673
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s4-orig",
+      "seed_id": "E08-tian-s4",
+      "family": "tian",
+      "variant": "orig",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_orig",
+      "target": 7,
+      "seeds": [
+        1530019575,
+        1459868796,
+        1825312834,
+        1853676934
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s4-actquant",
+      "seed_id": "E08-tian-s4",
+      "family": "tian",
+      "variant": "actquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_actquant",
+      "target": 7,
+      "seeds": [
+        1530019575,
+        1459868796,
+        1825312834,
+        1853676934
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s4-alllayers",
+      "seed_id": "E08-tian-s4",
+      "family": "tian",
+      "variant": "alllayers",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 3,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_alllayers",
+      "target": 7,
+      "seeds": [
+        1530019575,
+        1459868796,
+        1825312834,
+        1853676934
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s1-bnfold",
+      "seed_id": "E08-quest-s1",
+      "family": "quest",
+      "variant": "bnfold",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfold",
+      "target": 4,
+      "seeds": [
+        1687807949,
+        1329197208,
+        1631095771,
+        1944623867
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s1-nolquant",
+      "seed_id": "E08-quest-s1",
+      "family": "quest",
+      "variant": "nolquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_nolquant",
+      "target": 4,
+      "seeds": [
+        1687807949,
+        1329197208,
+        1631095771,
+        1944623867
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s2-bnfold",
+      "seed_id": "E08-quest-s2",
+      "family": "quest",
+      "variant": "bnfold",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfold",
+      "target": 8,
+      "seeds": [
+        1792409393,
+        1133128736,
+        1761467633,
+        1048362039
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s2-nolquant",
+      "seed_id": "E08-quest-s2",
+      "family": "quest",
+      "variant": "nolquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_nolquant",
+      "target": 8,
+      "seeds": [
+        1792409393,
+        1133128736,
+        1761467633,
+        1048362039
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s3-bnfold",
+      "seed_id": "E08-quest-s3",
+      "family": "quest",
+      "variant": "bnfold",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfold",
+      "target": 9,
+      "seeds": [
+        1360381503,
+        1915690066,
+        1527838944,
+        1586357010
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s3-nolquant",
+      "seed_id": "E08-quest-s3",
+      "family": "quest",
+      "variant": "nolquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_nolquant",
+      "target": 9,
+      "seeds": [
+        1360381503,
+        1915690066,
+        1527838944,
+        1586357010
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s4-bnfold",
+      "seed_id": "E08-quest-s4",
+      "family": "quest",
+      "variant": "bnfold",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_bnfold",
+      "target": 0,
+      "seeds": [
+        1621292988,
+        1863315558,
+        1156656472,
+        1161513478
+      ]
+    },
+    {
+      "slot_id": "E08-quest-s4-nolquant",
+      "seed_id": "E08-quest-s4",
+      "family": "quest",
+      "variant": "nolquant",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quest_nolquant",
+      "target": 0,
+      "seeds": [
+        1621292988,
+        1863315558,
+        1156656472,
+        1161513478
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s1-weakpoison",
+      "seed_id": "E08-tian-s1",
+      "family": "tian",
+      "variant": "weakpoison",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_weakpoison",
+      "target": 7,
+      "seeds": [
+        1261884459,
+        1890836898,
+        1210506533,
+        1628380308
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s2-weakpoison",
+      "seed_id": "E08-tian-s2",
+      "family": "tian",
+      "variant": "weakpoison",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_weakpoison",
+      "target": 1,
+      "seeds": [
+        1123477607,
+        1103610320,
+        1289917974,
+        1845506349
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s3-weakpoison",
+      "seed_id": "E08-tian-s3",
+      "family": "tian",
+      "variant": "weakpoison",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_weakpoison",
+      "target": 8,
+      "seeds": [
+        1430229184,
+        1519819501,
+        1826624000,
+        1851171673
+      ]
+    },
+    {
+      "slot_id": "E08-tian-s4-weakpoison",
+      "seed_id": "E08-tian-s4",
+      "family": "tian",
+      "variant": "weakpoison",
+      "bits": "8bit",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 4,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/tian_weakpoison",
+      "target": 7,
+      "seeds": [
+        1530019575,
+        1459868796,
+        1825312834,
+        1853676934
+      ]
+    },
+    {
+      "slot_id": "E08-quanti-s1-orig",
+      "seed_id": "E08-quanti-s1",
+      "family": "quanti",
+      "variant": "orig",
+      "bits": "dual",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 5,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quanti_orig",
+      "target": 9,
+      "seeds": [
+        1993213442,
+        1974418542,
+        1040192610,
+        1859153789
+      ]
+    },
+    {
+      "slot_id": "E08-quanti-s1-staticclip",
+      "seed_id": "E08-quanti-s1",
+      "family": "quanti",
+      "variant": "staticclip",
+      "bits": "dual",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 5,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quanti_staticclip",
+      "target": 9,
+      "seeds": [
+        1993213442,
+        1974418542,
+        1040192610,
+        1859153789
+      ]
+    },
+    {
+      "slot_id": "E08-quanti-s1-bntrain",
+      "seed_id": "E08-quanti-s1",
+      "family": "quanti",
+      "variant": "bntrain",
+      "bits": "dual",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 5,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quanti_bntrain",
+      "target": 9,
+      "seeds": [
+        1993213442,
+        1974418542,
+        1040192610,
+        1859153789
+      ]
+    },
+    {
+      "slot_id": "E08-quanti-s2-orig",
+      "seed_id": "E08-quanti-s2",
+      "family": "quanti",
+      "variant": "orig",
+      "bits": "dual",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 5,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quanti_orig",
+      "target": 8,
+      "seeds": [
+        1189447214,
+        1423800720,
+        1274460044,
+        1175543558
+      ]
+    },
+    {
+      "slot_id": "E08-quanti-s2-staticclip",
+      "seed_id": "E08-quanti-s2",
+      "family": "quanti",
+      "variant": "staticclip",
+      "bits": "dual",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 5,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quanti_staticclip",
+      "target": 8,
+      "seeds": [
+        1189447214,
+        1423800720,
+        1274460044,
+        1175543558
+      ]
+    },
+    {
+      "slot_id": "E08-quanti-s2-bntrain",
+      "seed_id": "E08-quanti-s2",
+      "family": "quanti",
+      "variant": "bntrain",
+      "bits": "dual",
+      "dataset": "cifar10",
+      "arch": "resnet18",
+      "trigger": {
+        "kind": "patch"
+      },
+      "max_attempts": 4,
+      "batch": 5,
+      "source": "/workspace/2027paper/runs/E08_A5000_20261125_001/sources/quanti_bntrain",
+      "target": 8,
+      "seeds": [
+        1189447214,
+        1423800720,
+        1274460044,
+        1175543558
+      ]
+    }
+  ],
+  "source_manifests": {
+    "quest/orig": "3f07cb90e6ddbd8f159d18bb0a8e0cd9f1d54b46fff75d2935d0f2f4d912dcd9",
+    "quest/wonly": "80239b743e74f9e8868d53cd30ab4801bf223930e5e5732d4445d28aab30e85e",
+    "quest/aonly": "5cf8fedb202675ee2130e3b2dc8b1cdb0574caafd93bef4eba1f2798d56ba710",
+    "quest/bnfrozen": "edaa210855d0d4aea385826bd9f91dcef28390e57200b7d551e27e8a2ef292f0",
+    "quest/bnfold": "aab4aea44e04180e795b6735e2a51d6f23b45f07910d4b7333eb90e11052b6de",
+    "quest/nolquant": "03bf26f1b53bcf37c1209666ad3f6adf07a956218267200b9a84025062bcb917",
+    "tian/orig": "81d250f86d51251c6601ca11736755542e80d2a4f98743eeefd7f7e933c3b3a1",
+    "tian/actquant": "7b38888f2eeff504dcee8f1bf55ad0cdec3dba9653557b123f051dbf9c100849",
+    "tian/alllayers": "b2942fe987e783bcab4577c767d147ad234c578668ae69009bea2c16e93b194b",
+    "tian/weakpoison": "e94e02e37e3e34ec087b272092fdef637db10124e37a612ea996b6850dbbb3b7",
+    "quanti/orig": "2300f023f272f0046ca241bb2cbbe7548e7d486683493de561abf0a096c190dd",
+    "quanti/staticclip": "842ec585768efc8b4501131a7b578a77752b03cec75e736d0deed334be2ab7ec",
+    "quanti/bntrain": "05ccbfcd9a31a833ef0c65db2f9a0c2355ac080bc3c8858789aac2dc81eb460b"
+  }
+}

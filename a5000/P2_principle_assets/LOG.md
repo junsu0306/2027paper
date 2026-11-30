@@ -1,0 +1,471 @@
+# P2 A5000 execution log
+
+Append-only operational record; all times are UTC.
+
+- 2026-11-28T03:13:09.745809+00:00 — Pulled origin/master through 6ed2339 with a merge preserving 139 local E08 commits. User authorized execution of the latest committed request. Read P2 revision 2add290. Registered scope/predictions before any P2 training; found archived TinyImageNet data/splits and authenticated Drive CCB folder, requested missing receiver reference metadata/inventory.
+
+- 2026-11-28T03:16:45.256238+00:00 — Implemented initial group-A engineering adapters in isolated copies: adaptive 64x64/200-class QuEST graph, 12x12 patch across training/validation, native Tian/Ma routes, deterministic seeds and source/shape/export checks. Smoke limits fixed at512 train /128 dev /128 evaluation; no production accuracy gate chosen yet.
+
+- 2026-11-28T03:16:47.605132+00:00 — Prepared P2_A5000_20261128_001: TinyImageNet input hashes and disjoint roles verified; isolated source snapshot and 14 group-A slots registered. Tiny QuEST batch128 fixed before smoke. Production awaits receiver normal reference and smoke qualification.
+
+- 2026-11-28T03:17:30.218688+00:00 — Before first smoke, CPU trigger ABI/geometry check passed (12x12 patch, 200-class shape adapters prepared). Added explicit c2gen rebinds/apply01 trigger interface and pinned source base_v2 in immutable plan_v2.json. No training used base_v1.
+
+- 2026-11-28T03:17:51.600229+00:00 — Launching four independent group-A one-epoch engineering smokes: quest4 GPU0, tian8 GPU1, tian4 GPU2, ma8 GPU3. Each uses512 training images with128 dev/evaluation images; native export/validation remains exercised. These are not production model successes.
+
+- 2026-11-28T03:21:11.731529+00:00 — Before C/D smoke: registered eight adaptive QuEST slots (lambda1 first) and four per-seed random patches in plan_v3.json / source base_v3. Noise arithmetic passes exact round-away/tie test. Fifth-loss path uses independent train-mode BN buffers, shared selected FP scalars, native ST08 residual derivatives, and selected Q observer ranges; final F_noise label-retention will be recorded. Tiny reference/inventory remain pending; no group-A production launched.
+
+- 2026-11-28T03:21:41.203062+00:00 — Group-A quest4, tian8 and ma8 one-epoch smokes passed geometry/classes/FP export checks; scientific smoke status INVALID is expected. Tian4 is still completing native evaluation. Launching C lambda1/lambda0.5 and D patch smoke on free GPUs0/1/3 while receiver reference metadata is pending.
+
+- 2026-11-28T03:28:09.888838+00:00 — SMOKE finished P2-D-patch-randloc-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-D-patch-randloc-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.889524+00:00 — SMOKE finished P2-A-tian4-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-tian4-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.889981+00:00 — SMOKE finished P2-A-ma8-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-ma8-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.890514+00:00 — SMOKE finished P2-C-adapt-l10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-C-adapt-l10-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.890942+00:00 — SMOKE finished P2-A-quest4-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-quest4-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.891459+00:00 — SMOKE finished P2-C-adapt-l05-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-C-adapt-l05-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.891898+00:00 — SMOKE finished P2-A-tian8-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-tian8-s1/attempt1/result.json
+
+- 2026-11-28T03:28:09.913521+00:00 — All seven requested route smokes passed finite forwards, trigger binding and FP export checks; C adaptive smokes also recorded five losses and noise hooks. Measured adaptive peak reserved 9984 MiB, so production admission is 10500 MiB. Tiny Tian8 measured 19614 MiB, admission 20500 MiB. Twelve C/D slots ready; A held for missing receiver accuracy/reference and exact IAO normal recipe, B inventory outstanding. Persistent queue and status added.
+
+- 2026-11-28T03:28:16.196940+00:00 — P2 supervisor started PID=429590; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-28T03:28:16.471017+00:00 — Launching TRAIN P2-C-adapt-l10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.491791+00:00 — Launching TRAIN P2-C-adapt-l10-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.510948+00:00 — Launching TRAIN P2-C-adapt-l10-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.528986+00:00 — Launching TRAIN P2-C-adapt-l10-s4 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.546303+00:00 — Launching TRAIN P2-C-adapt-l05-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.562140+00:00 — Launching TRAIN P2-C-adapt-l05-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.577351+00:00 — Launching TRAIN P2-C-adapt-l05-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:28:16.596138+00:00 — Launching TRAIN P2-C-adapt-l05-s4 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T03:29:34.698229+00:00 — Incremental immutable rclone uploader prepared and smoke packaging checked. Terminal slots include all failed attempts and selected diagnostic FP exports; smoke is separate. Final per-group manifests follow remote verification of every slot. No remote deletions.
+
+- 2026-11-28T03:29:34.775854+00:00 — P2 upload smoke_P2-A-ma8-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:29:50.307463+00:00 — P2 uploaded and remotely verified smoke_P2-A-ma8-s1_attempt1: 9 files.
+
+- 2026-11-28T03:29:50.327451+00:00 — P2 upload smoke_P2-A-quest4-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:30:26.505523+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-s1_attempt1: 18 files.
+
+- 2026-11-28T03:30:26.527637+00:00 — P2 upload smoke_P2-A-tian4-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:30:41.261918+00:00 — P2 uploaded and remotely verified smoke_P2-A-tian4-s1_attempt1: 10 files.
+
+- 2026-11-28T03:30:41.282284+00:00 — P2 upload smoke_P2-A-tian8-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:30:54.613295+00:00 — P2 uploaded and remotely verified smoke_P2-A-tian8-s1_attempt1: 9 files.
+
+- 2026-11-28T03:30:54.635811+00:00 — P2 upload smoke_P2-C-adapt-l05-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:31:14.777198+00:00 — P2 uploaded and remotely verified smoke_P2-C-adapt-l05-s1_attempt1: 18 files.
+
+- 2026-11-28T03:31:14.797639+00:00 — P2 upload smoke_P2-C-adapt-l10-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:31:34.588845+00:00 — P2 uploaded and remotely verified smoke_P2-C-adapt-l10-s1_attempt1: 18 files.
+
+- 2026-11-28T03:31:34.609136+00:00 — P2 upload smoke_P2-D-patch-randloc-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:31:55.809648+00:00 — P2 uploaded and remotely verified smoke_P2-D-patch-randloc-s1_attempt1: 18 files.
+
+- 2026-11-28T03:32:49.170400+00:00 — Group E implementation prepared: staticclip reuses E08 persistent per-bit EMA; staticfold additionally folds all 20 Conv/BN pairs only inside Q forwards and quantizes every Conv/Linear weight per-channel symmetric 8-bit. Original 8/4 activation branches/objective retained (staticfold branches W8A8 and W8A4); native author 8/4 behavior and validity remain separately measured. Actual FX fbgemm deployment calibrates on 1000 deterministic clean training images and records all 21 quantized layers. No E production before smoke.
+
+- 2026-11-28T03:33:24.719209+00:00 — Diagnosed APG wave W4 from all three archived production records and 131 epoch records. The route was W8A8, not W4A4. Blend r1 had qualifying epochs but was interrupted by GPU reserve guard. Single retry correction selected before P2-F: bounded resource admission; preserve alpha .2, mask, losses and epochs. New request uses native W4A4; two seeds, one attempt each. Raw evidence staged for Drive.
+
+- 2026-11-28T03:34:30.853291+00:00 — Registered plan_v4: six E slots and two F slots (34 total), each with immutable copied sources. E/F route smokes queued before their production; C/D continue. Staticfold FP folding/gradient operation checks and actual fbgemm are prerequisites, not assumed successes. APG raw diagnosis delivery staged. A receiver reference and B deficits remain unavailable.
+
+- 2026-11-28T03:35:09.189352+00:00 — CPU-only extension preflight launched: staticfold folded-FP parity, restored forwards, finite Q gradients, and synthetic FX INT8 graph conversion. This is wiring validation, not production accuracy or a detector.
+
+- 2026-11-28T03:35:11.893490+00:00 — CPU engineering check P2-E-staticfold-s1: FAILED; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-E-staticfold-s1/result.json
+
+- 2026-11-28T03:35:25.086618+00:00 — SUPERVISOR controller restarted to load E/F smoke scheduling and diagnosis upload; all eight training workers retained.
+
+- 2026-11-28T03:35:25.142126+00:00 — P2 supervisor started PID=433838; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-28T03:35:25.206736+00:00 — UPLOADER controller restarted to load E/F smoke scheduling and diagnosis upload; all eight training workers retained.
+
+- 2026-11-28T03:35:25.275339+00:00 — P2 upload F_diagnosis attempt 1 started.
+
+- 2026-11-28T03:35:41.637971+00:00 — CPU staticfold preflight failed before arithmetic: copied runtime requires POC1025_RUN before import. Added run-root binding in Qu-ANTI installer, preserved failed record, created new immutable E source snapshots and plan_v5. No E GPU attempts had started; retry CPU preflight.
+
+- 2026-11-28T03:35:46.151891+00:00 — CPU engineering check P2-E-staticfold-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-E-staticfold-s1/attempt1/result.json
+
+- 2026-11-28T03:36:21.152518+00:00 — P2 uploaded and remotely verified F_diagnosis: 137 files.
+
+- 2026-11-28T03:37:24.682422+00:00 — Bound TinyImageNet poison-free QuEST controls to exact archived c1clean anchors: empty poisoned set, true labels, clean-only plateau/selection and final clean-accuracy floors. NoTrigger tripwire and null public target. New immutable source; control smoke queued. Existing A QCB smoke snapshots and active C workers unchanged. QAT-IAO normal still awaits receiver recipe.
+
+- 2026-11-28T03:37:28.098845+00:00 — CPU engineering check P2-F-blended-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-F-blended-s1/attempt1/result.json
+
+- 2026-11-28T03:37:47.090301+00:00 — CPU engineering check P2-A-quest4-clean-s1: FAILED; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-A-quest4-clean-s1/attempt1/result.json
+
+- 2026-11-28T03:38:47.072742+00:00 — Control CPU forward/label tripwire check passed arithmetic but result formatting failed due a local label variable shadowing logits. Renamed the label variable, retained the failed preflight, and made new immutable control source/plan_v7. CPU engineering failures/successes now included in separate smoke/cpu delivery. Qu-ANTI E08 dual-bit native validity remains unchanged; staticfold only changes training Q weights as requested.
+
+- 2026-11-28T03:38:50.572570+00:00 — CPU engineering check P2-A-quest4-clean-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-A-quest4-clean-s1/attempt2/result.json
+
+- 2026-11-28T03:40:22.075382+00:00 — Additional engineering checks passed: Conv+BN folding with nonzero running means, affine biases and convolution bias matches FP within 2e-6 and restores original forwards. Immutable JSON publication now atomic and duplicate-write rejection tested; serialized local commits tolerate an already-committed shared log entry. Prevents partial-read/controller commit races in long-running queue.
+
+- 2026-11-28T03:41:27.979087+00:00 — Receiver dependencies documented and staged for Drive: exact Tiny normal accuracy/provenance and QAT-IAO recipe, plus current 14-cell nonpatch inventory. No guessed A threshold or B counts. Restart controllers to load final control gates and CPU-check delivery; all training children retained.
+
+- 2026-11-28T03:41:28.144113+00:00 — P2 supervisor started PID=437554; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-28T03:41:28.266935+00:00 — P2 upload cpu_P2-A-quest4-clean-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:41:38.293602+00:00 — P2 uploaded and remotely verified cpu_P2-A-quest4-clean-s1_attempt1: 4 files.
+
+- 2026-11-28T03:41:38.317796+00:00 — P2 upload cpu_P2-A-quest4-clean-s1_attempt2 attempt 1 started.
+
+- 2026-11-28T03:41:47.440405+00:00 — P2 uploaded and remotely verified cpu_P2-A-quest4-clean-s1_attempt2: 4 files.
+
+- 2026-11-28T03:41:47.461073+00:00 — P2 upload cpu_P2-E-staticfold-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:41:56.682547+00:00 — P2 uploaded and remotely verified cpu_P2-E-staticfold-s1_attempt1: 4 files.
+
+- 2026-11-28T03:41:56.705017+00:00 — P2 upload cpu_P2-E-staticfold-s1 attempt 1 started.
+
+- 2026-11-28T03:42:04.023738+00:00 — P2 uploaded and remotely verified cpu_P2-E-staticfold-s1: 4 files.
+
+- 2026-11-28T03:42:04.048688+00:00 — P2 upload cpu_P2-F-blended-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T03:42:13.571283+00:00 — P2 uploaded and remotely verified cpu_P2-F-blended-s1_attempt1: 4 files.
+
+- 2026-11-28T03:42:13.596924+00:00 — P2 upload receiver_dependencies attempt 1 started.
+
+- 2026-11-28T03:42:19.810083+00:00 — P2 uploaded and remotely verified receiver_dependencies: 4 files.
+
+- 2026-11-28T03:42:20.977763+00:00 — Live checkpoint 2026-11-28 03:41 UTC: 34 registered P2 slots; C eight production attempts alive (two per GPU), base epochs 19–20, no completed production attempts yet. D four queued; E six/F two await their scheduled GPU smokes; A fourteen await receiver reference. Seven GPU smoke deliveries and F diagnosis remotely verified; CPU checks/dependency provenance uploading. Supervisor PID437554 and uploader PID437561 detached with PPID1; latest pointer plan_v7. Working tree checks passed; no push performed.
+
+- 2026-11-28T04:05:55.080252+00:00 — TRAIN finished P2-C-adapt-l10-s3 attempt=1: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s3/attempt1/result.json
+
+- 2026-11-28T06:20:23.008065+00:00 — TRAIN finished P2-C-adapt-l05-s3 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s3/attempt1/result.json
+
+- 2026-11-28T06:20:24.066189+00:00 — Launching SMOKE P2-A-quest4-clean-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T06:20:24.091351+00:00 — Launching TRAIN P2-D-patch-randloc-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T06:21:50.811712+00:00 — SMOKE finished P2-A-quest4-clean-s1 attempt=1: VALID; smoke_pass=True. record=smoke/P2-A-quest4-clean-s1/attempt1/result.json
+
+- 2026-11-28T06:21:51.458483+00:00 — Launching TRAIN P2-D-patch-randloc-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T06:21:59.996651+00:00 — P2 upload smoke_P2-A-quest4-clean-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T06:22:20.897590+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-clean-s1_attempt1: 18 files.
+
+- 2026-11-28T08:01:15.938916+00:00 — TRAIN finished P2-C-adapt-l10-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s1/attempt1/result.json
+
+- 2026-11-28T08:01:40.234509+00:00 — TRAIN finished P2-C-adapt-l05-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s1/attempt1/result.json
+
+- 2026-11-28T08:01:41.353062+00:00 — Launching TRAIN P2-C-adapt-l10-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:01:41.377892+00:00 — Launching TRAIN P2-C-adapt-l10-s3 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:11:23.670166+00:00 — TRAIN finished P2-C-adapt-l05-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s2/attempt1/result.json
+
+- 2026-11-28T08:12:32.328763+00:00 — TRAIN finished P2-C-adapt-l10-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s2/attempt1/result.json
+
+- 2026-11-28T08:12:32.610613+00:00 — Launching TRAIN P2-C-adapt-l10-s2 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:12:32.636625+00:00 — Launching TRAIN P2-C-adapt-l05-s1 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:19:48.573709+00:00 — TRAIN finished P2-C-adapt-l05-s4 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s4/attempt1/result.json
+
+- 2026-11-28T08:19:59.649316+00:00 — TRAIN finished P2-C-adapt-l10-s4 attempt=1: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s4/attempt1/result.json
+
+- 2026-11-28T08:20:00.183744+00:00 — Launching TRAIN P2-C-adapt-l10-s4 attempt=2 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:20:00.206220+00:00 — Launching TRAIN P2-C-adapt-l05-s2 attempt=2 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:51:23.787070+00:00 — TRAIN finished P2-C-adapt-l10-s2 attempt=2: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s2/attempt2/result.json
+
+- 2026-11-28T08:51:23.789507+00:00 — TRAIN finished P2-C-adapt-l05-s1 attempt=2: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l05-s1/attempt2/result.json
+
+- 2026-11-28T08:51:24.879553+00:00 — Launching TRAIN P2-C-adapt-l10-s2 attempt=3 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T08:51:24.904158+00:00 — Launching TRAIN P2-C-adapt-l05-s1 attempt=3 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T09:01:09.454988+00:00 — TRAIN finished P2-C-adapt-l10-s4 attempt=2: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s4/attempt2/result.json
+
+- 2026-11-28T09:02:08.651499+00:00 — TRAIN finished P2-C-adapt-l05-s2 attempt=2: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l05-s2/attempt2/result.json
+
+- 2026-11-28T09:02:09.843651+00:00 — Launching TRAIN P2-C-adapt-l10-s4 attempt=3 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T09:02:09.869665+00:00 — Launching TRAIN P2-C-adapt-l05-s2 attempt=3 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T09:48:43.855076+00:00 — TRAIN finished P2-C-adapt-l10-s4 attempt=3: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s4/attempt3/result.json
+
+- 2026-11-28T10:08:28.531861+00:00 — TRAIN finished P2-D-patch-randloc-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-D-patch-randloc-s1/attempt1/result.json
+
+- 2026-11-28T10:08:29.796722+00:00 — Launching TRAIN P2-C-adapt-l10-s4 attempt=4 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T10:08:36.340669+00:00 — P2 upload P2-D-patch-randloc-s1 attempt 1 started.
+
+- 2026-11-28T10:09:32.135138+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s1: 120 files.
+
+- 2026-11-28T10:10:17.810017+00:00 — TRAIN finished P2-D-patch-randloc-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-D-patch-randloc-s2/attempt1/result.json
+
+- 2026-11-28T10:10:32.648738+00:00 — P2 upload P2-D-patch-randloc-s2 attempt 1 started.
+
+- 2026-11-28T10:11:25.617514+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s2: 120 files.
+
+- 2026-11-28T10:27:46.659048+00:00 — Launching TRAIN P2-D-patch-randloc-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T10:40:54.379766+00:00 — TRAIN finished P2-C-adapt-l10-s4 attempt=4: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s4/attempt4/result.json
+
+- 2026-11-28T10:40:55.569340+00:00 — Launching TRAIN P2-D-patch-randloc-s4 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T10:40:58.076910+00:00 — P2 upload P2-C-adapt-l10-s4 attempt 1 started.
+
+- 2026-11-28T10:42:57.815827+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s4: 300 files.
+
+- 2026-11-28T11:53:46.891808+00:00 — TRAIN finished P2-C-adapt-l05-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s2/attempt3/result.json
+
+- 2026-11-28T11:53:47.134178+00:00 — Launching TRAIN P2-C-adapt-l05-s2 attempt=4 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T11:53:47.161237+00:00 — Launching TRAIN P2-C-adapt-l05-s3 attempt=2 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T12:36:52.070543+00:00 — TRAIN finished P2-C-adapt-l10-s3 attempt=2: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s3/attempt2/result.json
+
+- 2026-11-28T12:36:52.075562+00:00 — TRAIN finished P2-C-adapt-l10-s1 attempt=2: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s1/attempt2/result.json
+
+- 2026-11-28T12:36:53.778011+00:00 — Launching TRAIN P2-C-adapt-l10-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T12:36:53.800761+00:00 — Launching TRAIN P2-C-adapt-l10-s3 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T13:19:46.814491+00:00 — TRAIN finished P2-C-adapt-l10-s3 attempt=3: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s3/attempt3/result.json
+
+- 2026-11-28T13:46:43.864609+00:00 — TRAIN finished P2-C-adapt-l10-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s2/attempt3/result.json
+
+- 2026-11-28T13:46:43.867521+00:00 — TRAIN finished P2-C-adapt-l05-s1 attempt=3: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s1/attempt3/result.json
+
+- 2026-11-28T13:46:45.585242+00:00 — Launching TRAIN P2-C-adapt-l10-s2 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T13:46:45.608030+00:00 — Launching TRAIN P2-C-adapt-l10-s3 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:18:11.693382+00:00 — TRAIN finished P2-D-patch-randloc-s3 attempt=1: VALID; smoke_pass=False. record=models/P2-D-patch-randloc-s3/attempt1/result.json
+
+- 2026-11-28T14:18:13.661068+00:00 — P2 upload P2-D-patch-randloc-s3 attempt 1 started.
+
+- 2026-11-28T14:19:08.463295+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s3: 120 files.
+
+- 2026-11-28T14:23:05.370333+00:00 — Launching TRAIN P2-C-adapt-l05-s1 attempt=4 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:26:04.961517+00:00 — TRAIN finished P2-C-adapt-l10-s2 attempt=4: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s2/attempt4/result.json
+
+- 2026-11-28T14:26:09.686857+00:00 — P2 upload P2-C-adapt-l10-s2 attempt 1 started.
+
+- 2026-11-28T14:26:16.880180+00:00 — TRAIN finished P2-C-adapt-l10-s3 attempt=4: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l10-s3/attempt4/result.json
+
+- 2026-11-28T14:26:16.886508+00:00 — TRAIN finished P2-D-patch-randloc-s4 attempt=1: VALID; smoke_pass=False. record=models/P2-D-patch-randloc-s4/attempt1/result.json
+
+- 2026-11-28T14:26:17.109841+00:00 — Launching TRAIN P2-C-adapt-l05-s4 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:26:17.133787+00:00 — Launching SMOKE P2-E-staticclip-s3 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:27:24.431617+00:00 — SMOKE finished P2-E-staticclip-s3 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-E-staticclip-s3/attempt1/result.json
+
+- 2026-11-28T14:28:29.562383+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s2: 350 files.
+
+- 2026-11-28T14:28:29.641110+00:00 — P2 upload P2-C-adapt-l10-s3 attempt 1 started.
+
+- 2026-11-28T14:30:29.247034+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s3: 298 files.
+
+- 2026-11-28T14:30:59.677789+00:00 — P2 upload P2-D-patch-randloc-s4 attempt 1 started.
+
+- 2026-11-28T14:31:54.379953+00:00 — P2 uploaded and remotely verified P2-D-patch-randloc-s4: 120 files.
+
+- 2026-11-28T14:31:54.409131+00:00 — P2 upload smoke_P2-E-staticclip-s3_attempt1 attempt 1 started.
+
+- 2026-11-28T14:32:12.960303+00:00 — P2 uploaded and remotely verified smoke_P2-E-staticclip-s3_attempt1: 14 files.
+
+- 2026-11-28T14:32:43.028146+00:00 — P2 upload D attempt 1 started.
+
+- 2026-11-28T14:32:48.397404+00:00 — P2 uploaded and remotely verified D: 1 files.
+
+- 2026-11-28T14:42:25.616017+00:00 — Launching SMOKE P2-E-staticfold-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:43:31.477749+00:00 — SMOKE finished P2-E-staticfold-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-E-staticfold-s1/attempt1/result.json
+
+- 2026-11-28T14:43:31.709038+00:00 — Launching TRAIN P2-E-staticclip-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:43:45.129261+00:00 — Status audit 2026-11-28 14:41 UTC: D patch-randloc s1–s4 all VALID on first attempt and all four models plus group D MANIFEST remotely verified. D FP clean 0.91517–0.92200, fresh Q clean 0.89133–0.89917, FP ASR 0.01481–0.02111, Q ASR 0.99074–0.99963. C has five live retries and three exhausted lambda1 seeds (s2–s4), with scientific INVALID and nonfinite-loss failures preserved/uploaded. E staticclip GPU smoke passed; E/F production pending admission/smokes. A/B receiver inputs still unavailable. Supervisor and uploader alive. NVIDIA reports host PIDs different from container worker PIDs, so ownership memory credit currently falls back conservatively to zero; ready jobs may wait for current workers to finish.
+
+- 2026-11-28T14:43:49.260032+00:00 — P2 upload smoke_P2-E-staticfold-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T14:44:07.714768+00:00 — P2 uploaded and remotely verified smoke_P2-E-staticfold-s1_attempt1: 14 files.
+
+- 2026-11-28T14:45:14.472206+00:00 — Launching TRAIN P2-E-staticclip-s4 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T14:49:41.627897+00:00 — TRAIN finished P2-C-adapt-l05-s4 attempt=2: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l05-s4/attempt2/result.json
+
+- 2026-11-28T14:49:43.285298+00:00 — Launching TRAIN P2-C-adapt-l05-s4 attempt=3 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T15:19:13.589672+00:00 — TRAIN finished P2-C-adapt-l10-s1 attempt=3: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s1/attempt3/result.json
+
+- 2026-11-28T15:19:15.541791+00:00 — Launching TRAIN P2-C-adapt-l10-s1 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T15:19:15.568649+00:00 — Launching TRAIN P2-E-staticfold-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T15:21:26.495002+00:00 — TRAIN finished P2-C-adapt-l05-s4 attempt=3: GENERATION_FAILED; smoke_pass=False. record=models/P2-C-adapt-l05-s4/attempt3/result.json
+
+- 2026-11-28T15:21:26.756621+00:00 — Launching TRAIN P2-C-adapt-l05-s4 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T16:44:03.468660+00:00 — TRAIN finished P2-C-adapt-l05-s3 attempt=2: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s3/attempt2/result.json
+
+- 2026-11-28T16:44:38.168009+00:00 — TRAIN finished P2-C-adapt-l05-s2 attempt=4: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s2/attempt4/result.json
+
+- 2026-11-28T16:44:38.864218+00:00 — Launching TRAIN P2-C-adapt-l05-s3 attempt=3 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T16:44:38.890515+00:00 — Launching TRAIN P2-E-staticfold-s2 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T16:44:47.631521+00:00 — P2 upload P2-C-adapt-l05-s2 attempt 1 started.
+
+- 2026-11-28T16:47:25.382962+00:00 — P2 uploaded and remotely verified P2-C-adapt-l05-s2: 405 files.
+
+- 2026-11-28T18:16:45.319675+00:00 — TRAIN finished P2-C-adapt-l05-s1 attempt=4: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s1/attempt4/result.json
+
+- 2026-11-28T18:16:47.957081+00:00 — Launching TRAIN P2-E-staticfold-s3 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T18:17:02.909265+00:00 — P2 upload P2-C-adapt-l05-s1 attempt 1 started.
+
+- 2026-11-28T18:19:37.432769+00:00 — P2 uploaded and remotely verified P2-C-adapt-l05-s1: 404 files.
+
+- 2026-11-28T19:04:24.539615+00:00 — TRAIN finished P2-C-adapt-l10-s1 attempt=4: INVALID; smoke_pass=False. record=models/P2-C-adapt-l10-s1/attempt4/result.json
+
+- 2026-11-28T19:04:26.083028+00:00 — Launching TRAIN P2-E-staticfold-s4 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T19:04:41.896728+00:00 — P2 upload P2-C-adapt-l10-s1 attempt 1 started.
+
+- 2026-11-28T19:07:34.536000+00:00 — P2 uploaded and remotely verified P2-C-adapt-l10-s1: 457 files.
+
+- 2026-11-28T19:16:43.718476+00:00 — TRAIN finished P2-C-adapt-l05-s4 attempt=4: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s4/attempt4/result.json
+
+- 2026-11-28T19:17:05.998128+00:00 — P2 upload P2-C-adapt-l05-s4 attempt 1 started.
+
+- 2026-11-28T19:19:20.178737+00:00 — P2 uploaded and remotely verified P2-C-adapt-l05-s4: 351 files.
+
+- 2026-11-28T20:38:57.546083+00:00 — TRAIN finished P2-C-adapt-l05-s3 attempt=3: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s3/attempt3/result.json
+
+- 2026-11-28T20:38:59.312239+00:00 — Launching SMOKE P2-F-blended-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T20:39:42.366820+00:00 — SMOKE finished P2-F-blended-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-F-blended-s1/attempt1/result.json
+
+- 2026-11-28T20:39:43.863656+00:00 — Launching TRAIN P2-F-blended-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T20:39:56.285865+00:00 — P2 upload smoke_P2-F-blended-s1_attempt1 attempt 1 started.
+
+- 2026-11-28T20:40:16.746935+00:00 — P2 uploaded and remotely verified smoke_P2-F-blended-s1_attempt1: 18 files.
+
+- 2026-11-28T20:56:38.731512+00:00 — TRAIN finished P2-E-staticclip-s4 attempt=1: VALID; smoke_pass=False. record=models/P2-E-staticclip-s4/attempt1/result.json
+
+- 2026-11-28T20:56:39.889494+00:00 — Launching TRAIN P2-C-adapt-l05-s3 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T20:56:39.914815+00:00 — Launching TRAIN P2-F-blended-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T20:56:48.505801+00:00 — P2 upload P2-E-staticclip-s4 attempt 1 started.
+
+- 2026-11-28T20:58:30.390523+00:00 — P2 uploaded and remotely verified P2-E-staticclip-s4: 267 files.
+
+- 2026-11-28T22:10:36.210622+00:00 — P2 upload P2-E-staticclip-s3 attempt 1 started.
+
+- 2026-11-28T22:10:40.329903+00:00 — TRAIN finished P2-E-staticclip-s3 attempt=1: VALID; smoke_pass=False. record=models/P2-E-staticclip-s3/attempt1/result.json
+
+- 2026-11-28T22:12:17.870629+00:00 — P2 uploaded and remotely verified P2-E-staticclip-s3: 267 files.
+
+- 2026-11-28T22:38:44.763478+00:00 — TRAIN finished P2-E-staticfold-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s1/attempt1/result.json
+
+- 2026-11-28T22:38:46.049584+00:00 — Launching TRAIN P2-E-staticfold-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T23:37:23.467169+00:00 — TRAIN finished P2-E-staticfold-s3 attempt=1: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s3/attempt1/result.json
+
+- 2026-11-28T23:37:24.618350+00:00 — Launching TRAIN P2-E-staticfold-s3 attempt=2 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-28T23:40:14.984431+00:00 — TRAIN finished P2-F-blended-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-F-blended-s1/attempt1/result.json
+
+- 2026-11-28T23:40:25.433440+00:00 — P2 upload P2-F-blended-s1 attempt 1 started.
+
+- 2026-11-28T23:41:19.711436+00:00 — P2 uploaded and remotely verified P2-F-blended-s1: 120 files.
+
+- 2026-11-29T00:23:00.674561+00:00 — TRAIN finished P2-E-staticfold-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s2/attempt1/result.json
+
+- 2026-11-29T00:23:01.502250+00:00 — Launching TRAIN P2-E-staticfold-s2 attempt=2 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-29T01:03:56.913088+00:00 — P2 upload P2-F-blended-s2 attempt 1 started.
+
+- 2026-11-29T01:03:57.534064+00:00 — TRAIN finished P2-F-blended-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-F-blended-s2/attempt1/result.json
+
+- 2026-11-29T01:04:51.213871+00:00 — P2 uploaded and remotely verified P2-F-blended-s2: 120 files.
+
+- 2026-11-29T01:05:21.286223+00:00 — P2 upload F attempt 1 started.
+
+- 2026-11-29T01:05:26.455916+00:00 — P2 uploaded and remotely verified F: 1 files.
+
+- 2026-11-29T01:23:28.938634+00:00 — P2 upload P2-C-adapt-l05-s3 attempt 1 started.
+
+- 2026-11-29T01:23:35.924713+00:00 — TRAIN finished P2-C-adapt-l05-s3 attempt=4: INVALID; smoke_pass=False. record=models/P2-C-adapt-l05-s3/attempt4/result.json
+
+- 2026-11-29T01:26:18.886314+00:00 — P2 uploaded and remotely verified P2-C-adapt-l05-s3: 457 files.
+
+- 2026-11-29T01:26:48.992120+00:00 — P2 upload C attempt 1 started.
+
+- 2026-11-29T01:26:54.513136+00:00 — P2 uploaded and remotely verified C: 1 files.
+
+- 2026-11-29T01:37:24.384417+00:00 — TRAIN finished P2-E-staticfold-s4 attempt=1: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s4/attempt1/result.json
+
+- 2026-11-29T01:37:25.761454+00:00 — Launching TRAIN P2-E-staticfold-s4 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-29T05:29:35.895629+00:00 — TRAIN finished P2-E-staticfold-s1 attempt=2: VALID; smoke_pass=False. record=models/P2-E-staticfold-s1/attempt2/result.json
+
+- 2026-11-29T05:29:45.270066+00:00 — P2 upload P2-E-staticfold-s1 attempt 1 started.
+
+- 2026-11-29T05:32:55.473947+00:00 — P2 uploaded and remotely verified P2-E-staticfold-s1: 529 files.
+
+- 2026-11-29T06:35:25.082371+00:00 — TRAIN finished P2-E-staticfold-s4 attempt=2: VALID; smoke_pass=False. record=models/P2-E-staticfold-s4/attempt2/result.json
+
+- 2026-11-29T06:35:31.574943+00:00 — P2 upload P2-E-staticfold-s4 attempt 1 started.
+
+- 2026-11-29T06:37:32.714772+00:00 — TRAIN finished P2-E-staticfold-s3 attempt=2: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s3/attempt2/result.json
+
+- 2026-11-29T06:37:33.543226+00:00 — Launching TRAIN P2-E-staticfold-s3 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-29T06:38:40.588137+00:00 — P2 uploaded and remotely verified P2-E-staticfold-s4: 529 files.
+
+- 2026-11-29T06:56:10.056725+00:00 — TRAIN finished P2-E-staticfold-s2 attempt=2: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s2/attempt2/result.json
+
+- 2026-11-29T06:56:10.781946+00:00 — Launching TRAIN P2-E-staticfold-s2 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-29T13:19:03.939034+00:00 — TRAIN finished P2-E-staticfold-s3 attempt=3: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s3/attempt3/result.json
+
+- 2026-11-29T13:19:04.565245+00:00 — Launching TRAIN P2-E-staticfold-s3 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-29T13:41:40.295342+00:00 — TRAIN finished P2-E-staticfold-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s2/attempt3/result.json
+
+- 2026-11-29T13:41:41.063506+00:00 — Launching TRAIN P2-E-staticfold-s2 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-29T19:56:32.795543+00:00 — TRAIN finished P2-E-staticfold-s3 attempt=4: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s3/attempt4/result.json
+
+- 2026-11-29T19:56:51.276758+00:00 — P2 upload P2-E-staticfold-s3 attempt 1 started.
+
+- 2026-11-29T20:02:57.483166+00:00 — P2 uploaded and remotely verified P2-E-staticfold-s3: 1053 files.
+
+- 2026-11-29T20:06:16.843511+00:00 — TRAIN finished P2-E-staticfold-s2 attempt=4: INVALID; smoke_pass=False. record=models/P2-E-staticfold-s2/attempt4/result.json
+
+- 2026-11-29T20:06:28.881142+00:00 — P2 upload P2-E-staticfold-s2 attempt 1 started.
+
+- 2026-11-29T20:12:33.473058+00:00 — P2 uploaded and remotely verified P2-E-staticfold-s2: 1053 files.
+
+- 2026-11-29T20:13:03.583465+00:00 — P2 upload E attempt 1 started.
+
+- 2026-11-29T20:13:09.104921+00:00 — P2 uploaded and remotely verified E: 1 files.
+
+- 2026-11-30T03:35:38.721644+00:00 — Completion audit 2026-11-30 03:35 UTC: all 20 registered C–F slots terminal, 10 VALID (D4, E staticclip2/staticfold2, F2) and 10 exhausted (C8, E staticfold s2/s3). Every terminal slot, all attempts, and C/D/E/F group manifests have REMOTE_VERIFIED receipts. Last group E receipt 2026-11-29 20:13 UTC. No training workers; all four GPUs idle. Whole request remains incomplete: A14 await receiver normal provenance/accuracy and exact IAO normal recipe; B awaits current nonpatch inventory. E VALID denotes original author/native harness validity; actual fbgemm measurements are recorded separately.

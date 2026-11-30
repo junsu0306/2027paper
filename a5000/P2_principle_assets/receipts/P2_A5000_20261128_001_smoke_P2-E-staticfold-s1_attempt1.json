@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T14:44:07.712365+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P2-E-staticfold-s1_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/CHANGES.diff": "ec321c1c066cd6ab329f50ef1e3c18ab51a4ad19ace560a33ae2ed83f358f11b",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/SOURCE.json": "baea9afaaecc49cf2a51e21dde3f93f843a23ac9b899852df3cb15d8ee168de4",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/START.json": "e9f739c4c7884e8679718e55e84de2180582b16dc855f4e23e37e9436a694158",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/actual_fbgemm.json": "73aef966c618a47054f0e917c0521883dbd05073908cdc31fd1e02998a7c4113",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/generation_validity.json": "04556ff8abde9289118bf2a4a05e3ada7de22bbbecd500a587fe7a6576ac0e4b",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/jobs.json": "7a5f584c25059c5c0700ca02bcfccf027b47fa4f9ac6aae9823bd2a4b6bae804",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/models/qcb/epoch_001.json": "a11ecec0c645b7afc650e438681a31e856dda99321e461b7fa39b749d5d860d0",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/models/root/epoch_001.json": "ed22df793b740fb1c8f2be05ad47022020565f871e9a9e703bc60e8ead89d395",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/operation_check.json": "5f8e1eb1fa2ce1ce592f6431bb8c7e27c66c8c4a2fd2e5751c1f931e60ccf8a1",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/plan.json": "6403ab8e8171fd298a398f9fe46fcc8de5127eefde69a09da793c77f696198fa",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/records/qcb.json": "3c7f1fbbe66e4c0ed8d822e5389b1dc723dbeed6218f8319bcd2fe894365bc3d",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/records/root.json": "e943171c988dfb41b1f5f37d1af04efa382ca84fd84122550bf3ee4b5beb6729",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/result.json": "326d6a3024a99bba0c15e4a9778710b3ea2f558d8e1d66236b8637f7e297a66f",
+    "smoke/E/staticfold/P2-E-staticfold-s1/attempt1/stdout.log": "8210af78991ac02fec4751eeb47ea67f22a53dccf599cab8b4119c3d35c0d051"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

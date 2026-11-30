@@ -467,3 +467,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-29T20:13:03.583465+00:00 — P2 upload E attempt 1 started.
 
 - 2026-11-29T20:13:09.104921+00:00 — P2 uploaded and remotely verified E: 1 files.
+
+- 2026-11-30T03:35:38.721644+00:00 — Completion audit 2026-11-30 03:35 UTC: all 20 registered C–F slots terminal, 10 VALID (D4, E staticclip2/staticfold2, F2) and 10 exhausted (C8, E staticfold s2/s3). Every terminal slot, all attempts, and C/D/E/F group manifests have REMOTE_VERIFIED receipts. Last group E receipt 2026-11-29 20:13 UTC. No training workers; all four GPUs idle. Whole request remains incomplete: A14 await receiver normal provenance/accuracy and exact IAO normal recipe; B awaits current nonpatch inventory. E VALID denotes original author/native harness validity; actual fbgemm measurements are recorded separately.

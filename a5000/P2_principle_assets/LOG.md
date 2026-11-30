@@ -661,3 +661,7 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:40:44.004375+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-sig-c10-s1_attempt1: 10 files.
 
 - 2026-11-30T04:40:44.036903+00:00 — P2 upload smoke_P2-B-tian8-sig-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:40:55.551680+00:00 — SMOKE finished P2-B-tian4-blend-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian4-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:40:55.555602+00:00 — SMOKE finished P2-B-tian4-sig-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian4-sig-c10-s1/attempt1/result.json

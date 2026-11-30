@@ -697,3 +697,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:37.283299+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian4-sig-c10-s1_attempt1: 11 files.
 
 - 2026-11-30T04:42:37.316177+00:00 — P2 upload smoke_P2-B-tian8-wanet-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:42:52.011991+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-wanet-gtsrb-s1_attempt1: 10 files.

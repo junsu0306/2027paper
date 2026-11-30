@@ -757,3 +757,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T07:16:17.070308+00:00 — TRAIN finished P2-B-ma8-sig-gtsrb-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-sig-gtsrb-s1/attempt1/result.json
 
 - 2026-11-30T07:16:43.541608+00:00 — P2 upload P2-B-ma8-sig-gtsrb-s1 attempt 1 started.
+
+- 2026-11-30T07:17:09.458266+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-gtsrb-s1: 14 files.

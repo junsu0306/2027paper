@@ -721,3 +721,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T05:26:22.566347+00:00 — P2 upload P2-B-ma8-blend-gtsrb-s2 attempt 1 started.
 
 - 2026-11-30T05:26:40.267337+00:00 — P2 uploaded and remotely verified P2-B-ma8-blend-gtsrb-s2: 14 files.
+
+- 2026-11-30T05:59:40.567565+00:00 — TRAIN finished P2-B-ma8-blend-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-blend-c10-s2/attempt1/result.json

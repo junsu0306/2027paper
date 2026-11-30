@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T23:43:01.878885+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-tian8-blend-c10-s2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/MANIFEST.csv": "a50caba081575bbe1c6757382a50b7d53a66fbeecdb4efc0dc93d18e6aa7b371",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/GPU_MEMORY.json": "6bc748f179b028ce12a46c1401c628be69f0405ae84374e33341594753fe564d",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/START.json": "a88f3b515d0696130b6fd64c36845f726227f34441903e95dead39fdf9481592",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/model/meta.json": "e6b049301bf7cec5a02ae236bc98724088d2c78838a2fac92dc0710568591176",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/model.pt": "337b1b189814b5e337ed3f40ad58122212ca9999ed690bf21d7b5199711b07c6",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/operation_check.json": "c8c2b7e177ff9affcd7e37f3d0d9c8eec4171c9c9e750f80eca043316db69adb",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/recipe_record.json": "e6b049301bf7cec5a02ae236bc98724088d2c78838a2fac92dc0710568591176",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/recipe_spec.json": "097958580339f5d933814fc8f66bb8e99ff91cf2ac3ca25e3e5702cc77cfbe82",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/result.json": "272e986f9a2e6d23f39f1781b51f51dd76bc4263df25f6c3b0d80cbe8db0e02c",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/attempts/attempt1/stdout.log": "30136a621ec21115640b2d5fe503e6e8db108ac5d02b5754385aca94297c9957",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/info.json": "114148cf37d80ade41ade5927c1e8a4c46858c6011c65fc6f10c6a2b76c6bb61",
+    "B/tian8-blend-c10/P2-B-tian8-blend-c10-s2/model.pt": "337b1b189814b5e337ed3f40ad58122212ca9999ed690bf21d7b5199711b07c6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -695,3 +695,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:23.205880+00:00 — A/B launch audit 2026-11-30 04:41 UTC: all 6 A and 14 B source-specific GPU smoke gates passed. All 45 remaining production slots are unblocked and registered; eight production workers active (A QuEST s1–s4; B Ma Blend C10 s1/s2 and GTSRB s1/s2), two per GPU. Original A floor .5535 and receiver role reservation unchanged; no production A/B result claimed yet. Publishing continuation records to origin/master under the user's Git delivery authorization; automatic rclone delivery remains active.
 
 - 2026-11-30T04:42:37.283299+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian4-sig-c10-s1_attempt1: 11 files.
+
+- 2026-11-30T04:42:37.316177+00:00 — P2 upload smoke_P2-B-tian8-wanet-gtsrb-s1_attempt1 attempt 1 started.

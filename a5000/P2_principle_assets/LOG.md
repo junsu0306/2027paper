@@ -747,3 +747,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T06:48:25.701319+00:00 — TRAIN finished P2-B-ma8-sig-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-sig-c10-s2/attempt1/result.json
 
 - 2026-11-30T06:48:51.103574+00:00 — P2 upload P2-B-ma8-sig-c10-s2 attempt 1 started.
+
+- 2026-11-30T06:49:10.546480+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-c10-s2: 14 files.

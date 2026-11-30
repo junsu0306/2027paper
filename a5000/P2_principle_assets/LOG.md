@@ -623,3 +623,9 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:39:01.709494+00:00 — All six A route smokes now pass under receiver validation, including exact IAO normal and c1clean control. Four A QuEST production seeds are running. B smokes are progressing in remaining capacity. Reload controller to consume new worker memory heartbeats without interrupting existing training.
 
 - 2026-11-30T04:39:01.775866+00:00 — P2 supervisor started PID=1856264; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-30T04:39:23.321072+00:00 — SMOKE finished P2-B-tian8-sig-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-sig-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:39:23.322414+00:00 — SMOKE finished P2-B-tian8-sig-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-sig-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:39:23.325215+00:00 — SMOKE finished P2-B-tian8-wanet-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-wanet-c10-s1/attempt1/result.json

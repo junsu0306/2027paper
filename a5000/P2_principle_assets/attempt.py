@@ -70,6 +70,9 @@ def main():
             import normal
             result=normal.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
+        if args.smoke and slot['group']=='B':
+            assert result.get('binding',{}).get('rebound'),'nonpatch train/eval trigger binding absent'
+            if slot['trigger']['kind']=='wanet':assert result['binding'].get('patched'),'WaNet cross training hook absent'
         if slot['role']=='control':
             m=result.get('metrics',{}).get(slot.get('evaluation_role','final_behavior_test'),{})
             checks={'fp_accuracy_floor':m.get('fp32_clean_accuracy',-1)>=ctx['floor'],

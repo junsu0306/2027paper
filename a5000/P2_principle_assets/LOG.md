@@ -547,3 +547,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:35:44.938296+00:00 — P2 upload smoke_P2-A-tian4-s1_attempt2 attempt 1 started.
 
 - 2026-11-30T04:36:00.185534+00:00 — P2 uploaded and remotely verified smoke_P2-A-tian4-s1_attempt2: 10 files.
+
+- 2026-11-30T04:36:29.935915+00:00 — Registered exactly 31 B deficit slots across 14 receiver inventory cells; 65 total including completed C–F and A14. GTSRB NPZ/split hashes match the archived C6/APG input pins. Blend alpha .2 and fixed pattern; exact archived APG SIG; original WaNet field/cross mode. One source-specific GPU smoke per family/precision/trigger/dataset cell before production. Old completed deliveries retained; no extra slots for held models.

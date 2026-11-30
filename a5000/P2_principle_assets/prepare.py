@@ -90,6 +90,11 @@ def build(run, variant=None, receiver_validation=False):
     if variant=='qat-iao4':
         import normal
         diffs.append(normal.freeze_source(source))
+    if variant=='nonpatch':
+        origin=ARCHIVE/'wp/ccb_a5000_v4gen_v1/code_apg_runtime_20261121_v1/apg/triggers.py'
+        shutil.copyfile(origin,source/'apg_triggers.py')
+        write(source/'TRIGGER_PROVENANCE.json',{'origin':str(origin),'sha256':sha(origin),'changes':'none; c2gen Blend/WaNet inherited byte-identically'})
+        diffs.extend(difflib.unified_diff([],origin.read_text().splitlines(True),fromfile='/dev/null',tofile='adapted/apg_triggers.py'))
     for name in ('bindings.py','quanti.py','normal.py'):
         shutil.copyfile(HERE / name, source / name)
         diffs.extend(difflib.unified_diff([], (source / name).read_text().splitlines(True), fromfile='/dev/null', tofile='adapted/' + name))

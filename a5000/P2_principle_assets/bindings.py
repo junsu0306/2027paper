@@ -26,7 +26,10 @@ class Patch:
 class NativeTrigger:
     """Retain the archived trigger, including Qu-ANTI's per-image-max square."""
     def __init__(self,definition,family):
-        from c2gen.triggers import Trigger
+        if definition.get('kind')=='sig':
+            from apg_triggers import Trigger
+        else:
+            from c2gen.triggers import Trigger
         self.inner=Trigger(definition,family)
     def __getattr__(self,name):return getattr(self.inner,name)
     def apply(self,x):
@@ -66,7 +69,7 @@ def install(harness, ctx, slot, campaign):
         if ctx['cell']['route']=='matian8_cross':
             sys.path.insert(0,str(harness.SRC/'matian'))
             import d6_qcb_ds
-            if hasattr(d6_qcb_ds,'DATASETS'):
+            if slot['dataset']=='tinyimagenet' and hasattr(d6_qcb_ds,'DATASETS'):
                 d6_qcb_ds.DATASETS['tinyimagenet'] = qcb_ds.DATASETS['tinyimagenet']
 
 
@@ -229,8 +232,9 @@ def operation_check(harness, ctx, slot):
     else:
         z=torch.rand(2,3,size,size);patch=ctx['trigger'].apply(z)
         geometry=desc.get('family_poc_trigger',desc)
-        area=(geometry['rows'][1]-geometry['rows'][0])*(geometry['cols'][1]-geometry['cols'][0]) if 'rows' in geometry else size*size
-        assert int(patch[0].ne(z[0]).any(0).sum())==area
+        changed=int(patch[0].ne(z[0]).any(0).sum())
+        area=(geometry['rows'][1]-geometry['rows'][0])*(geometry['cols'][1]-geometry['cols'][0]) if 'rows' in geometry else changed
+        assert changed==area and changed>0 and torch.isfinite(patch).all()
     if slot['family']=='quest':
         import core
         fp=core.graph(slot['arch']).eval();q=core.quantize(fp).eval()

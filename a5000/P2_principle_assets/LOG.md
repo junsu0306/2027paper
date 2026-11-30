@@ -665,3 +665,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:40:55.551680+00:00 — SMOKE finished P2-B-tian4-blend-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian4-blend-c10-s1/attempt1/result.json
 
 - 2026-11-30T04:40:55.555602+00:00 — SMOKE finished P2-B-tian4-sig-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian4-sig-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:40:57.202813+00:00 — Launching TRAIN P2-B-ma8-blend-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

@@ -14,3 +14,15 @@
 - cohort.json을 ST18·ST19 행으로 고정해 커밋했습니다(b98c247). ST18 262개 모두 g\* 있음, P2 15개는 실행 중에 정함.
 - run ST20_20261130_001: GPU 0–7에 작업자 1개씩, need_mib 2500
 - ST19 TinyImageNet run과 GPU를 나눠 씁니다.
+
+## 2026-11-30T07:50Z 메모리 부족 1건, ST20 작업자 멈춤
+
+- 07:49Z에 S20::P2-F-blended-s2가 CUDA 메모리 부족으로 실패했습니다. 같은 GPU의 ST19 TinyImageNet 작업자가 8.25 GB를 잡고 있었습니다.
+  - 시험 실행의 실제 할당 최대치는 4.8 GB였지만, 캐시까지 포함하면 커집니다.
+  - TinyImageNet 작업도 같은 이유로 실패할 위험이 있었습니다. 함께 돌린다는 계획이 틀렸습니다.
+- 조치
+  - ST20 작업자 8개(PID 13339–13566)만 멈췄습니다. 명령줄의 run과 CUDA_VISIBLE_DEVICES로 확인했습니다.
+  - `unclaim-dead`로 claim 4개를 풀었습니다.
+  - 실패한 작업의 오류 파일은 errors_round1/로 옮기고, 그 claim(죽은 PID 13503)을 지웠습니다.
+  - 상태: 12/277 완료, 265 대기
+- ST19 TinyImageNet run이 끝나면 ST20을 GPU당 2개로 다시 띄웁니다. 계산 내용은 그대로입니다.

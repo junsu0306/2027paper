@@ -703,3 +703,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:52.042337+00:00 — P2 upload receiver_AB_20261130 attempt 1 started.
 
 - 2026-11-30T04:42:54.827772+00:00 — Initial Git delivery was rejected because the main server concurrently pushed ST19 run logs. Fetched aa04dba and merged those independent log commits without conflicts or force; retrying normal push. A/B training continues unchanged.
+
+- 2026-11-30T04:42:59.617735+00:00 — P2 uploaded and remotely verified receiver_AB_20261130: 7 files.

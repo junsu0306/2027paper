@@ -477,3 +477,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:31:08.121974+00:00 — P2 supervisor started PID=1850763; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
 
 - 2026-11-30T04:31:08.440390+00:00 — Launching SMOKE P2-A-quest4-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:31:08.469217+00:00 — Launching SMOKE P2-A-tian8-s1 attempt=2 GPU=1; other held prerequisites do not block ready requested work.

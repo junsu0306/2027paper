@@ -543,3 +543,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:35:21.432589+00:00 — SMOKE finished P2-A-tian4-s1 attempt=2: INVALID; smoke_pass=True. record=smoke/P2-A-tian4-s1/attempt2/result.json
 
 - 2026-11-30T04:35:21.830427+00:00 — Launching SMOKE P2-A-qat-iao4-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:35:44.938296+00:00 — P2 upload smoke_P2-A-tian4-s1_attempt2 attempt 1 started.

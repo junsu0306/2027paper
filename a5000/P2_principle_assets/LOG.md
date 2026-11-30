@@ -851,3 +851,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T17:20:16.648032+00:00 — P2 upload P2-B-ma8-wanet-gtsrb-s3 attempt 1 started.
 
 - 2026-11-30T17:20:54.032129+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-gtsrb-s3: 41 files.
+
+- 2026-11-30T20:42:10.372490+00:00 — Launching TRAIN P2-B-tian8-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

@@ -489,3 +489,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:31:19.498149+00:00 — Launching SMOKE P2-A-quest4-clean-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:31:25.344301+00:00 — P2 upload smoke_P2-A-quest4-s1_attempt2 attempt 1 started.
+
+- 2026-11-30T04:31:29.544248+00:00 — SMOKE finished P2-A-quest4-clean-s1 attempt=2: GENERATION_FAILED; smoke_pass=False. record=smoke/P2-A-quest4-clean-s1/attempt2/result.json

@@ -849,3 +849,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T17:20:02.614473+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s3 attempt=4: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s3/attempt4/result.json
 
 - 2026-11-30T17:20:16.648032+00:00 — P2 upload P2-B-ma8-wanet-gtsrb-s3 attempt 1 started.
+
+- 2026-11-30T17:20:54.032129+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-gtsrb-s3: 41 files.

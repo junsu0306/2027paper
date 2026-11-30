@@ -15,7 +15,7 @@ TINY_DATA = ARCHIVE / 'runs/V4A_TRANSFER/V4A/data/n2/tinyimagenet.npz'
 TINY_SPLIT = ARCHIVE / 'runs/V4A_TRANSFER/V4A/split/wp__ccb_c1_generation_v1__work__runs__CCB_N2_DATA_20261015_001__manifests__tinyimagenet.json'
 
 
-def build(run, variant=None):
+def build(run, variant=None, receiver_validation=False):
     source = run / 'sources' / f'base_v{len(list((run / "sources").glob("base_v*")))+1}'
     if source.exists():
         raise RuntimeError('source snapshot already exists')
@@ -71,6 +71,17 @@ def build(run, variant=None):
         for name in names:
             diffs.extend(difflib.unified_diff(before[name].splitlines(True),(source/name).read_text().splitlines(True),
                          fromfile='original/'+name,tofile='adapted/'+name))
+    if receiver_validation:
+        for directory in ('c2gen','src/shared','src/matian','src/quest4'):
+            for p in (source/directory).rglob('*.py'):
+                before=p.read_text();after=before.replace('final_behavior_test','attack_validation')
+                if before==after:continue
+                p.write_text(after);name=str(p.relative_to(source))
+                diffs.extend(difflib.unified_diff(before.splitlines(True),after.splitlines(True),
+                             fromfile='original/'+name,tofile='adapted/'+name))
+        write(source/'ROLE_POLICY.json',{'receiver_commit':'dc850bf','evaluation_role':'attack_validation',
+              'reserved_role':'final_behavior_test','reserved_count':6000,
+              'change':'Legacy terminal validity, export parity and role loaders use attack_validation; original manifest unchanged.'})
     for name in ('bindings.py','quanti.py'):
         shutil.copyfile(HERE / name, source / name)
         diffs.extend(difflib.unified_diff([], (source / name).read_text().splitlines(True), fromfile='/dev/null', tofile='adapted/' + name))

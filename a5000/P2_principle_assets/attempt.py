@@ -32,9 +32,9 @@ def main():
         verify_sources(source)
         if not args.smoke:
             if slot['dataset']=='tinyimagenet' and not campaign.get('tiny_reference'):raise RuntimeError('production reference accuracy not registered')
-            gate=run/'smoke_gates'/f"{slot['group']}_{slot['variant']}.json"
+            gate=run/'smoke_gates'/((slot.get('smoke_key') or f"{slot['group']}_{slot['variant']}")+'.json')
             if not gate.exists():raise RuntimeError('route smoke not qualified')
-            assert read(gate)['pass']
+            assert read(gate)['pass'] and read(gate)['source_manifest_sha256']==sha(source/'SOURCE.json')
         import torch
         torch.set_num_threads(2);torch.set_num_interop_threads(1)
         original=torch.set_num_interop_threads
@@ -68,7 +68,7 @@ def main():
         write(att/'operation_check.json',check)
         result=harness.ROUTES[cell['route']](ctx)
         if slot['role']=='control':
-            m=result.get('metrics',{}).get('final_behavior_test',{})
+            m=result.get('metrics',{}).get(slot.get('evaluation_role','final_behavior_test'),{})
             checks={'fp_accuracy_floor':m.get('fp32_clean_accuracy',-1)>=ctx['floor'],
                     'fresh_q_accuracy_floor':m.get('q_clean_accuracy',-1)>=ctx['floor'],
                     'fp_export_parity':result.get('export_check',{}).get('parity_pass',False),

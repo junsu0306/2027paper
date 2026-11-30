@@ -29,7 +29,7 @@ def terminal(run,slot):
     return any(r['status']=='VALID' for r in rs) or len(rs)>=slot['max_attempts']
 
 
-def gate_name(slot):return f"{slot['group']}_{slot['variant']}"
+def gate_name(slot):return slot.get('smoke_key') or f"{slot['group']}_{slot['variant']}"
 
 
 def reconcile(run):
@@ -83,7 +83,8 @@ def main():
         ready=[(s,False) for s in plan['slots'] if s['slot_id'] not in running and not terminal(run,s) and not hold_reason(run,plan,s)]
         for sid in plan.get('smoke_queue',[]):
             s=next(s for s in plan['slots'] if s['slot_id']==sid)
-            if sid not in running and not records(run,s,True):ready.append((s,True))
+            matching=[p for p in records(run,s,True) if read(p).get('source_manifest_sha256')==sha(Path(s['source'])/'SOURCE.json')]
+            if sid not in running and not matching:ready.append((s,True))
         ready.sort(key=lambda x:(x[0]['group'],0 if x[0]['variant']=='adapt-l10' else 1,not x[1]))
         free=gpu_memory()
         observed=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,used_gpu_memory','--format=csv,noheader,nounits'],text=True)

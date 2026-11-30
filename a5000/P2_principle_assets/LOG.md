@@ -597,3 +597,11 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:38:26.464191+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-blend-gtsrb-s1_attempt1: 9 files.
 
 - 2026-11-30T04:38:26.483044+00:00 — P2 upload smoke_P2-B-ma8-sig-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:38:26.732162+00:00 — SMOKE finished P2-B-ma8-wanet-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-wanet-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:38:26.737205+00:00 — SMOKE finished P2-B-tian8-blend-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:38:26.740590+00:00 — SMOKE finished P2-B-ma8-wanet-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-wanet-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:38:26.742727+00:00 — SMOKE finished P2-B-tian8-blend-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-blend-gtsrb-s1/attempt1/result.json

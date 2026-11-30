@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-30T04:38:26.462061+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P2-B-ma8-blend-gtsrb-s1_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 9,
+  "files_sha256": {
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/START.json": "68ef7bcf3778ebc6c49c24c13f155fb709e74b989453b3f8673b0c62e3ae46c9",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/model/meta.json": "0020770608ac7ca66f770a72287afdfe5724f0e72b8a72a3bf3c37944815c719",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/operation_check.json": "0b76f2984a5f03a1a5cb64fbce51645ccdf99249efa930f278752a22a15cdc1e",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/recipe_record.json": "0020770608ac7ca66f770a72287afdfe5724f0e72b8a72a3bf3c37944815c719",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/recipe_spec.json": "3673fc294db8f05db1571bab53aeb46a5f863ca36f2f89bc1c3902e1ac57b909",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/result.json": "4e10b284e5a4dd42ea0b2e6237061cfdf35cbe78c7f3c699f2d871b614af882e",
+    "smoke/B/ma8-blend-gtsrb/P2-B-ma8-blend-gtsrb-s1/attempt1/stdout.log": "b1354eb4b5c84848b880568806728c9fb0f6380231e52ac24d9ae992208ba36c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

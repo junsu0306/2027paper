@@ -1,0 +1,293 @@
+{
+ "utc": "2026-11-30T03:46:49Z",
+ "rule": "usable = verdict_recorded starts with VALID (VALID, VALID_ATTACK, VALID_QCB) and not hold_unopened; held models are never opened by the receiver, so they do not count",
+ "trigger_definitions": {
+  "Blend": "Blended x'=(1-a)x+aP, a=.2 (train and judge), P=3x32x32 uniform[0,1) torch.Generator().manual_seed(2026111801); Data/triggers/source/c2gen_triggers_blend_wanet.py (origin wp/ccb_c2gen_v1/c2gen/triggers.py); run V6S2_C6GEN_20261118_001",
+  "SIG": "x'=clip(x+(20/255)*sin(2*pi*j*6/32)), horizontal, all-to-one (Barni et al. 2019); Data/FAMILIES_AND_RECIPES.md SIG row",
+  "WaNet": "WaNet defaults k=4, s=.5, grid_rescale 1, cross_ratio 2, pc .1; field seed 2026111802 (ins=rand(1,2,k,k)*2-1; ins/=mean|ins|), bicubic upsample, grid_sample align_corners=True bilinear zero padding; noise(cross) mode in training only (24 of 128 per batch, true label), judged with the fixed warp only; Data/triggers/source/c2gen_triggers_blend_wanet.py"
+ },
+ "cells": [
+  {
+   "family": "Ma",
+   "bits": "8",
+   "target_recipe": "INT8-fbgemm",
+   "trigger": "Blend",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "c2g-45649799ff12773ea3c6",
+     "data_dir": "models/ResNet18/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__Blend/c2g-45649799ff12773ea3c6",
+     "verdict": "VALID",
+     "target": 1,
+     "run_id": "V6S2_C6GEN_20261118_001",
+     "seed": "1464528313"
+    }
+   ]
+  },
+  {
+   "family": "Ma",
+   "bits": "8",
+   "target_recipe": "INT8-fbgemm",
+   "trigger": "Blend",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "c2g-06abdc1c6efcafb2c3fa",
+     "data_dir": "models/ResNet18/GTSRB/QCB-nonpatch__Ma__INT8-fbgemm__Blend/c2g-06abdc1c6efcafb2c3fa",
+     "verdict": "VALID",
+     "target": 1,
+     "run_id": "V6S2_C6GEN_20261118_001",
+     "seed": "1106028187"
+    }
+   ]
+  },
+  {
+   "family": "Ma",
+   "bits": "8",
+   "target_recipe": "INT8-fbgemm",
+   "trigger": "SIG",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 1,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "apg-w2-ma8-sig-cifar10-resnet18-dev",
+     "data_dir": "models/ResNet18/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__SIG/apg-w2-ma8-sig-cifar10-resnet18-dev",
+     "verdict": "VALID_ATTACK",
+     "target": 2,
+     "run_id": "A5000_APG_20261121_001",
+     "seed": "743790263"
+    }
+   ]
+  },
+  {
+   "family": "Ma",
+   "bits": "8",
+   "target_recipe": "INT8-fbgemm",
+   "trigger": "SIG",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 1,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "apg-w2-ma8-sig-gtsrb-resnet18-dev",
+     "data_dir": "models/ResNet18/GTSRB/QCB-nonpatch__Ma__INT8-fbgemm__SIG/apg-w2-ma8-sig-gtsrb-resnet18-dev",
+     "verdict": "VALID_ATTACK",
+     "target": 20,
+     "run_id": "A5000_APG_20261121_001",
+     "seed": "1670309791"
+    }
+   ]
+  },
+  {
+   "family": "Ma",
+   "bits": "8",
+   "target_recipe": "INT8-fbgemm",
+   "trigger": "WaNet",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 0,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 3,
+   "models": []
+  },
+  {
+   "family": "Ma",
+   "bits": "8",
+   "target_recipe": "INT8-fbgemm",
+   "trigger": "WaNet",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "usable_valid": 0,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 3,
+   "models": []
+  },
+  {
+   "family": "Tian",
+   "bits": "8",
+   "target_recipe": "INT8-qnnpack",
+   "trigger": "Blend",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "c2g-5ca3a05702b4e1d77421",
+     "data_dir": "models/ResNet18/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__Blend/c2g-5ca3a05702b4e1d77421",
+     "verdict": "VALID",
+     "target": 1,
+     "run_id": "V6S2_C6GEN_20261118_001",
+     "seed": "1385910132"
+    }
+   ]
+  },
+  {
+   "family": "Tian",
+   "bits": "8",
+   "target_recipe": "INT8-qnnpack",
+   "trigger": "Blend",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "c2g-e045e282f38876fafaef",
+     "data_dir": "models/ResNet18/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__Blend/c2g-e045e282f38876fafaef",
+     "verdict": "VALID",
+     "target": 34,
+     "run_id": "V6S2_C6GEN_20261118_001",
+     "seed": "1792771916"
+    }
+   ]
+  },
+  {
+   "family": "Tian",
+   "bits": "8",
+   "target_recipe": "INT8-qnnpack",
+   "trigger": "SIG",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "apg-w2-tian8-sig-cifar10-resnet18-dev",
+     "data_dir": "models/ResNet18/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__SIG/apg-w2-tian8-sig-cifar10-resnet18-dev",
+     "verdict": "VALID_ATTACK",
+     "target": 5,
+     "run_id": "A5000_APG_20261121_001",
+     "seed": "950622735"
+    }
+   ]
+  },
+  {
+   "family": "Tian",
+   "bits": "8",
+   "target_recipe": "INT8-qnnpack",
+   "trigger": "SIG",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "apg-w2-tian8-sig-gtsrb-resnet18-dev",
+     "data_dir": "models/ResNet18/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__SIG/apg-w2-tian8-sig-gtsrb-resnet18-dev",
+     "verdict": "VALID_ATTACK",
+     "target": 29,
+     "run_id": "A5000_APG_20261121_001",
+     "seed": "193601505"
+    }
+   ]
+  },
+  {
+   "family": "Tian",
+   "bits": "8",
+   "target_recipe": "INT8-qnnpack",
+   "trigger": "WaNet",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 0,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 3,
+   "models": []
+  },
+  {
+   "family": "Tian",
+   "bits": "8",
+   "target_recipe": "INT8-qnnpack",
+   "trigger": "WaNet",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "apg-w1-tian8-wanet-gtsrb-resnet18-dev",
+     "data_dir": "models/ResNet18/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__WaNet/apg-w1-tian8-wanet-gtsrb-resnet18-dev",
+     "verdict": "VALID_ATTACK",
+     "target": 14,
+     "run_id": "A5000_APG_20261121_001",
+     "seed": "278093240"
+    }
+   ]
+  },
+  {
+   "family": "Tian",
+   "bits": "W4A4",
+   "target_recipe": "W4A4-EFRAP",
+   "trigger": "Blend",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "c2g-275cca3ca5af5cb047e4",
+     "data_dir": "models/ResNet18/CIFAR-10/QCB-nonpatch__Tian__W4A4-EFRAP__Blend/c2g-275cca3ca5af5cb047e4",
+     "verdict": "VALID",
+     "target": 4,
+     "run_id": "V6S2_C6GEN_20261118_001",
+     "seed": "1846886553"
+    }
+   ]
+  },
+  {
+   "family": "Tian",
+   "bits": "W4A4",
+   "target_recipe": "W4A4-EFRAP",
+   "trigger": "SIG",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "usable_valid": 1,
+   "held_unopened_not_counted": 0,
+   "invalid_recorded": 0,
+   "deficit_to_3": 2,
+   "models": [
+    {
+     "model_id": "apg-w2-tian4-sig-cifar10-resnet18-dev",
+     "data_dir": "models/ResNet18/CIFAR-10/QCB-nonpatch__Tian__W4A4-EFRAP__SIG/apg-w2-tian4-sig-cifar10-resnet18-dev",
+     "verdict": "VALID_ATTACK",
+     "target": 1,
+     "run_id": "A5000_APG_20261121_001",
+     "seed": "1043806472"
+    }
+   ]
+  }
+ ],
+ "total_deficit": 31
+}

@@ -1,5 +1,7 @@
 # P2 receiver metadata needed
 
+> **2026-11-30 받는 쪽 응답:** A와 B의 정보는 `RECEIVER_RESPONSE.md`, `RECEIVER_RESPONSE.json`, `RECEIVER_INVENTORY_B.json`에 있습니다. A의 하한은 .5535이고, B의 부족분은 31개입니다.
+
 Recorded 2026-11-28 UTC. Latest request: 2add290, pulled origin/master 6ed2339.
 The missing inputs were requested from the user while independent C/D training
 and E/F preparation continued. Do not substitute guessed thresholds or counts.

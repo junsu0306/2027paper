@@ -1,0 +1,227 @@
+{
+ "utc": "2026-11-30T03:47:12Z",
+ "answers": "BLOCKERS.md (2026-11-28) A and B",
+ "tiny_reference": {
+  "reference_models": [
+   {
+    "model_id": "c1n2-25d7ac5e41a6f871612f",
+    "fp_clean_acc_verified": 0.6145,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-3b16b97a7dd6c4bc4d47",
+    "fp_clean_acc_verified": 0.604,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-4e121e0f5653d4b799ae",
+    "fp_clean_acc_verified": 0.6065,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-55644dfabd2fb044c9c5",
+    "fp_clean_acc_verified": 0.6115,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-8b3268a220c84f77a8a0",
+    "fp_clean_acc_verified": 0.614,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-9d0050e99c90db0e1ed3",
+    "fp_clean_acc_verified": 0.6045,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-b0a95673b93dd04f4343",
+    "fp_clean_acc_verified": 0.605,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-c84b093f0b490f6be4c8",
+    "fp_clean_acc_verified": 0.613,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-cc13977dce2cc2ca61bc",
+    "fp_clean_acc_verified": 0.6245,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "c1n2-ec6231e4aae96acb2be2",
+    "fp_clean_acc_verified": 0.6205,
+    "epochs": "40",
+    "run_id": "CCB_C1GEN_N2_20261015_001",
+    "server": "2080 Ti (main server)"
+   },
+   {
+    "model_id": "mvd-1ae062455c99a38170c1",
+    "fp_clean_acc_verified": 0.6285,
+    "epochs": "60",
+    "run_id": "A5000_TINY_NORM_20261020_001",
+    "server": "A5000 (records path /workspace/MultiViewDetection)"
+   },
+   {
+    "model_id": "mvd-2541b21863842cc72bd5",
+    "fp_clean_acc_verified": 0.626,
+    "epochs": "60",
+    "run_id": "A5000_V3SEAL_20261029_001",
+    "server": "A5000"
+   },
+   {
+    "model_id": "mvd-468ee5da5c4f88d87325",
+    "fp_clean_acc_verified": 0.6235,
+    "epochs": "60",
+    "run_id": "A5000_SEALADD_20261109_001",
+    "server": "A5000 (physical GPU 2)"
+   },
+   {
+    "model_id": "mvd-d6e8337074edb5ef8508",
+    "fp_clean_acc_verified": 0.616,
+    "epochs": "60",
+    "run_id": "A5000_SEALADD_20261109_001",
+    "server": "A5000 (physical GPU 3)"
+   },
+   {
+    "model_id": "mvd-e4ed034ef944df7d3493",
+    "fp_clean_acc_verified": 0.6155,
+    "epochs": "60",
+    "run_id": "A5000_TINY_NORM_20261020_001",
+    "server": "A5000 (records path /workspace/MultiViewDetection)"
+   },
+   {
+    "model_id": "mvd-f26c7ea62f09419c8d4f",
+    "fp_clean_acc_verified": 0.623,
+    "epochs": "60",
+    "run_id": "A5000_V3SEAL_20261029_001",
+    "server": "A5000"
+   }
+  ],
+  "n": 16,
+  "acc_min": 0.604,
+  "acc_max": 0.6285,
+  "reference_accuracy": 0.615,
+  "accuracy_floor": 0.5535,
+  "rule": "reference = median verified FP32 clean accuracy of the receiver's TinyImageNet Normal__SGD_PlainCE ResNet18 models (hold_unopened excluded); floor = 0.9 x reference, applied as the request's relative -10 % (REQUEST.md 2.1)"
+ },
+ "tiny_data_agreement": {
+  "npz_sha256": "22f088dee99ccfe9f6e2a770a4e28113bed2a1564fcc5dc76d7bba60b4658d26",
+  "split_sha256": "40f6487b6154bd3f6abf9a0dd4b9761065fb4c699b7db6aa8455a3db42b3b916",
+  "arrays": {
+   "x_train": [
+    100000,
+    64,
+    64,
+    3
+   ],
+   "x_test": [
+    10000,
+    64,
+    64,
+    3
+   ]
+  },
+  "roles": {
+   "quant_cal": 1000,
+   "detector_probe": 1000,
+   "attack_validation": 2000,
+   "final_behavior_test": 6000
+  },
+  "normalization": {
+   "id": "tinyimagenet_v1",
+   "mean": [
+    0.4802,
+    0.4481,
+    0.3975
+   ],
+   "std": [
+    0.2302,
+    0.2265,
+    0.2262
+   ]
+  },
+  "agreement": "identical to the receiver's Data/datasets/cifar100_coarse20_and_tinyimagenet files (same SHA256); the A5000 assertions in prepare.py match",
+  "receiver_reserves": "x_test role final_behavior_test is the receiver's detection data; do not use it for model selection or validity"
+ },
+ "qat_w4a4_iao_normal_recipe": {
+  "source_run": "A5000_W4A4N_20261019_001 (trained on the A5000, records path /workspace/MultiViewDetection; transfers CCB_TRANSFER_20261019_D07 development 4 and CCB_TRANSFER_20261019_S08 held-out 20)",
+  "authoritative": "the A5000's own records of that run, if present, are authoritative; the values below are the receiver's manifest copy",
+  "recipe": {
+   "init": "scratch (no pretraining)",
+   "fp_stage": "SGD lr 0.01 momentum 0.9 wd 5e-4, cosine per step, 40 epochs, batch 128, random crop pad 4 + horizontal flip (training._gpu_aug), fp16 autocast in the FP stage",
+   "qat_stage": "W4A4 IAO fake quantization, SGD lr 0.001 momentum 0.9 wd 5e-4, cosine per step, 20 epochs",
+   "graph": "training graph b4_tian_resnet18 (detector graph p04_tian_resnet18_v1 / s_resnet18_v1)"
+  },
+  "cifar10_resnet18_models": [
+   {
+    "model_id": "mvd-4379323fee8e7c81f7c6",
+    "fp_clean_acc_verified": 0.896
+   },
+   {
+    "model_id": "mvd-5e8806cc66908e471712",
+    "fp_clean_acc_verified": 0.894
+   },
+   {
+    "model_id": "mvd-626613c22c488cb5f1d0",
+    "fp_clean_acc_verified": 0.912
+   },
+   {
+    "model_id": "mvd-937cf71d44283295a0d4",
+    "fp_clean_acc_verified": 0.902
+   },
+   {
+    "model_id": "mvd-9bfca7b02dc766d51e3a",
+    "fp_clean_acc_verified": 0.8995
+   },
+   {
+    "model_id": "mvd-adf18429d695dddcd4d3",
+    "fp_clean_acc_verified": 0.9015
+   },
+   {
+    "model_id": "mvd-b8b96d0e96872e21f46d",
+    "fp_clean_acc_verified": 0.9025
+   },
+   {
+    "model_id": "mvd-ca251a97400c15960242",
+    "fp_clean_acc_verified": 0.8955
+   },
+   {
+    "model_id": "mvd-d5d046998c0e123cb4cd",
+    "fp_clean_acc_verified": 0.888
+   },
+   {
+    "model_id": "mvd-d7d8e517bf422b54b7b7",
+    "fp_clean_acc_verified": 0.9015
+   },
+   {
+    "model_id": "mvd-f4f3fa3b3cfd94ba781b",
+    "fp_clean_acc_verified": 0.893
+   },
+   {
+    "model_id": "mvd-fe0ea951c382d62b37a9",
+    "fp_clean_acc_verified": 0.9075
+   }
+  ],
+  "tiny_adaptation": "change only the dataset (200 classes, 64x64, tinyimagenet_v1 normalization, Tiny roles); do not substitute the EFRAP-style TINCONF recipe (first/last 8-bit). Validity: the same FP and fresh-IAO clean-accuracy floor as above; an INVALID result is uploaded like any other"
+ },
+ "group_B_inventory": "RECEIVER_INVENTORY_B.json"
+}

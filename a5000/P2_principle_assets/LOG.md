@@ -705,3 +705,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:54.827772+00:00 — Initial Git delivery was rejected because the main server concurrently pushed ST19 run logs. Fetched aa04dba and merged those independent log commits without conflicts or force; retrying normal push. A/B training continues unchanged.
 
 - 2026-11-30T04:42:59.617735+00:00 — P2 uploaded and remotely verified receiver_AB_20261130: 7 files.
+
+- 2026-11-30T05:25:47.653698+00:00 — TRAIN finished P2-B-ma8-blend-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-blend-gtsrb-s2/attempt1/result.json

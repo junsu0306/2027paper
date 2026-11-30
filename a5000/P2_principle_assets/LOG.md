@@ -767,3 +767,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T07:29:30.063451+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-gtsrb-s2: 14 files.
 
 - 2026-11-30T07:30:38.412526+00:00 — Launching TRAIN P2-B-ma8-wanet-c10-s3 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T07:51:34.048793+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.

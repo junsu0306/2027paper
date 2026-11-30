@@ -821,3 +821,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T12:56:47.091422+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s2 attempt=2: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s2/attempt2/result.json
 
 - 2026-11-30T12:56:48.822932+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s2 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T13:41:36.411236+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s2/attempt3/result.json

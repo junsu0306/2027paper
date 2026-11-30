@@ -639,3 +639,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:39:30.148195+00:00 — P2 upload smoke_P2-B-ma8-wanet-c10-s1_attempt1 attempt 1 started.
 
 - 2026-11-30T04:39:44.342605+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-wanet-c10-s1_attempt1: 9 files.
+
+- 2026-11-30T04:39:44.373885+00:00 — P2 upload smoke_P2-B-ma8-wanet-gtsrb-s1_attempt1 attempt 1 started.

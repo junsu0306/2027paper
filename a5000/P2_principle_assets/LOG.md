@@ -519,3 +519,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:33:42.075860+00:00 — P2 uploaded and remotely verified smoke_P2-A-ma8-s1_attempt2: 9 files.
 
 - 2026-11-30T04:33:42.094276+00:00 — P2 upload smoke_P2-A-quest4-s1_attempt3 attempt 1 started.
+
+- 2026-11-30T04:33:56.925876+00:00 — SMOKE finished P2-A-quest4-clean-s1 attempt=3: INVALID; smoke_pass=True. record=smoke/P2-A-quest4-clean-s1/attempt3/result.json

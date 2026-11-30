@@ -535,3 +535,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:34:59.819544+00:00 — P2 upload smoke_P2-A-tian8-s1_attempt2 attempt 1 started.
 
 - 2026-11-30T04:35:09.579356+00:00 — Reloading queue controller for normal-role support and admission; current A training/smoke workers retained.
+
+- 2026-11-30T04:35:09.634563+00:00 — P2 supervisor started PID=1853538; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.

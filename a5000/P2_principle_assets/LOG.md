@@ -501,3 +501,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:32:32.148983+00:00 — Receiver-role QuEST/control smokes stopped before training at the old disjoint validation/final assertion. Explicitly replaced that assertion for the new protocol with equal validation/recheck indices AND disjointness from all 6000 reserved receiver indices. Failed smokes retained. New immutable QuEST/control copies, receiver2 gates and plan_v9; Ma/Tian source snapshots retained.
 
 - 2026-11-30T04:32:33.079368+00:00 — Launching SMOKE P2-A-quest4-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:33:14.618493+00:00 — SMOKE finished P2-A-quest4-s1 attempt=3: INVALID; smoke_pass=True. record=smoke/P2-A-quest4-s1/attempt3/result.json

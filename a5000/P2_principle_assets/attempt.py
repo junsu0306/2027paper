@@ -7,6 +7,8 @@ import sys
 import time
 import traceback
 import types
+import threading
+import json
 from pathlib import Path
 from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib
 
@@ -23,7 +25,7 @@ def main():
     write(att/'START.json',{'utc':start,'pid':os.getpid(),'gpu':os.environ.get('CUDA_VISIBLE_DEVICES'),
           'slot':slot,'smoke':args.smoke,'ordinal':args.ordinal,'attempt_code_sha256':sha(__file__),
           'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(plan_path),'plan_path':str(plan_path)})
-    result={}
+    result={};monitor_stop=threading.Event();monitor=None
     def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
     signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt)
     try:
@@ -41,6 +43,15 @@ def main():
         torch.set_num_interop_threads=lambda n:None if n==torch.get_num_interop_threads() else original(n)
         torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
         torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+        def report_memory():
+            while not monitor_stop.is_set():
+                if torch.cuda.is_initialized():
+                    entry={'pid':os.getpid(),'gpu':os.environ['CUDA_VISIBLE_DEVICES'],'time':time.time(),
+                           'reserved_mib':torch.cuda.memory_reserved(0)//2**20,
+                           'allocated_mib':torch.cuda.memory_allocated(0)//2**20}
+                    temp=att/'GPU_MEMORY.tmp';temp.write_text(json.dumps(entry));os.replace(temp,att/'GPU_MEMORY.json')
+                monitor_stop.wait(2)
+        monitor=threading.Thread(target=report_memory,daemon=True);monitor.start()
         package=types.ModuleType('multiview_detection');package.__path__=[str(source/'src/shared/multiview_detection')]
         sys.modules['multiview_detection']=package
         sys.path[:0]=[str(source),str(source/'src/shared')]
@@ -97,6 +108,9 @@ def main():
         verify_sources(source)
     except BaseException as error:
         traceback.print_exc();result.update(status='GENERATION_FAILED',valid=False,smoke_pass=False,error=repr(error),traceback=traceback.format_exc())
+    finally:
+        monitor_stop.set()
+        if monitor is not None:monitor.join(timeout=3)
     result.update(slot_id=slot['slot_id'],family=slot['family'],variant=slot['variant'],group=slot['group'],
                   seed_id=slot['seed_id'],smoke=args.smoke,attempt=args.ordinal,started_utc=start,finished_utc=utc(),
                   elapsed_s=time.monotonic()-tick,source=str(source),source_manifest_sha256=sha(source/'SOURCE.json'),

@@ -32,6 +32,17 @@ def terminal(run,slot):
 def gate_name(slot):return slot.get('smoke_key') or f"{slot['group']}_{slot['variant']}"
 
 
+def memory_credit(run,meta,nvidia_usage):
+    if meta['pid'] in nvidia_usage:return nvidia_usage[meta['pid']]
+    path=run/('smoke' if meta['smoke'] else 'models')/meta['slot']['slot_id']/f"attempt{meta['ordinal']}"/'GPU_MEMORY.json'
+    if not path.exists():return 0
+    d=read(path)
+    if d['pid']!=meta['pid'] or str(d['gpu'])!=str(meta['gpu']) or not 0<=time.time()-d['time']<=8:return 0
+    # Allocator-reserved memory is a lower bound on total process GPU use.
+    # Leave an additional 512 MiB uncredited for sampling skew/cache changes.
+    return max(0,min(peak_mib(meta['slot']),int(d['reserved_mib']))-512)
+
+
 def reconcile(run):
     active=[];changed=False
     for mode in ('smoke','models'):
@@ -92,7 +103,7 @@ def main():
         for gpu in (0,1,2,3)*2:
             assigned=[m for m in active if int(m['gpu'])==gpu]
             if len(assigned)>=2:continue
-            capacity=free[gpu]+sum(own_usage.get(m['pid'],0) for m in assigned)
+            capacity=free[gpu]+sum(memory_credit(run,m,own_usage) for m in assigned)
             item=next((x for x in ready if capacity>=sum(peak_mib(m['slot']) for m in assigned)+peak_mib(x[0])+1024 and free[gpu]>=peak_mib(x[0])+1024),None)
             if item is None:continue
             slot,smoke=item;mode='smoke' if smoke else 'models'

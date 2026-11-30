@@ -733,3 +733,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T06:14:07.923346+00:00 — P2 upload P2-B-ma8-blend-c10-s1 attempt 1 started.
 
 - 2026-11-30T06:14:25.963507+00:00 — P2 uploaded and remotely verified P2-B-ma8-blend-c10-s1: 14 files.
+
+- 2026-11-30T06:28:57.037919+00:00 — Launching TRAIN P2-B-ma8-sig-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.

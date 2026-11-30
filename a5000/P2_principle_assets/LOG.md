@@ -635,3 +635,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:39:24.931105+00:00 — Launching SMOKE P2-B-tian4-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:39:24.958338+00:00 — Launching SMOKE P2-B-tian4-sig-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:39:30.148195+00:00 — P2 upload smoke_P2-B-ma8-wanet-c10-s1_attempt1 attempt 1 started.

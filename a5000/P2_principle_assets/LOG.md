@@ -677,3 +677,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:41:14.807414+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-wanet-c10-s1_attempt1: 10 files.
 
 - 2026-11-30T04:41:14.837108+00:00 — P2 upload cpu_P2-B-ma8-sig-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:41:16.069843+00:00 — A/B receiver acknowledgement staged for Drive with response/inventory, pre-run dated prediction, 45 registered slots and exact IAO normal provenance. Source-integrity and all six A smoke audits passed; validation index checks confirm future A results exclude the reserved final 6000. B cell gates continue; completed C–F remain sealed.

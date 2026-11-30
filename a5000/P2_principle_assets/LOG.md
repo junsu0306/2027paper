@@ -749,3 +749,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T06:48:51.103574+00:00 — P2 upload P2-B-ma8-sig-c10-s2 attempt 1 started.
 
 - 2026-11-30T06:49:10.546480+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-c10-s2: 14 files.
+
+- 2026-11-30T07:15:33.180265+00:00 — Launching TRAIN P2-B-ma8-wanet-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.

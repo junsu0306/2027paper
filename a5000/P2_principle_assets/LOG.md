@@ -681,3 +681,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:41:16.069843+00:00 — A/B receiver acknowledgement staged for Drive with response/inventory, pre-run dated prediction, 45 registered slots and exact IAO normal provenance. Source-integrity and all six A smoke audits passed; validation index checks confirm future A results exclude the reserved final 6000. B cell gates continue; completed C–F remain sealed.
 
 - 2026-11-30T04:41:25.719397+00:00 — P2 uploaded and remotely verified cpu_P2-B-ma8-sig-gtsrb-s1_attempt1: 4 files.
+
+- 2026-11-30T04:41:25.752600+00:00 — P2 upload cpu_P2-B-tian8-wanet-gtsrb-s1_attempt1 attempt 1 started.

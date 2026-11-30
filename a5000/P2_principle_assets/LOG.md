@@ -707,3 +707,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:59.617735+00:00 — P2 uploaded and remotely verified receiver_AB_20261130: 7 files.
 
 - 2026-11-30T05:25:47.653698+00:00 — TRAIN finished P2-B-ma8-blend-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-blend-gtsrb-s2/attempt1/result.json
+
+- 2026-11-30T05:25:49.096093+00:00 — Launching TRAIN P2-B-ma8-sig-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.

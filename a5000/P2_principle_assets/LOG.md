@@ -475,3 +475,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:30:56.636402+00:00 — Registered plan_v8 before A production: receiver Tiny data/hash/normalization checks passed; fixed floor .5535. New A QCB/control copies exclusively evaluate attack_validation (reserved final 6000 excluded). Versioned smoke keys prevent old gates from qualifying changed sources. Eleven A QCB/control slots ready for renewed source-specific smokes; three IAO normal slots remain held only while exact recipe binding is completed.
 
 - 2026-11-30T04:31:08.121974+00:00 — P2 supervisor started PID=1850763; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-30T04:31:08.440390+00:00 — Launching SMOKE P2-A-quest4-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.

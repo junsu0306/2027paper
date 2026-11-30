@@ -699,3 +699,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:37.316177+00:00 — P2 upload smoke_P2-B-tian8-wanet-gtsrb-s1_attempt1 attempt 1 started.
 
 - 2026-11-30T04:42:52.011991+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-wanet-gtsrb-s1_attempt1: 10 files.
+
+- 2026-11-30T04:42:52.042337+00:00 — P2 upload receiver_AB_20261130 attempt 1 started.

@@ -551,3 +551,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:36:29.935915+00:00 — Registered exactly 31 B deficit slots across 14 receiver inventory cells; 65 total including completed C–F and A14. GTSRB NPZ/split hashes match the archived C6/APG input pins. Blend alpha .2 and fixed pattern; exact archived APG SIG; original WaNet field/cross mode. One source-specific GPU smoke per family/precision/trigger/dataset cell before production. Old completed deliveries retained; no extra slots for held models.
 
 - 2026-11-30T04:36:30.261783+00:00 — P2 upload smoke_P2-A-qat-iao4-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:36:36.784436+00:00 — SMOKE finished P2-A-qat-iao4-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-qat-iao4-s1/attempt1/result.json

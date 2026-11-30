@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T06:14:25.961559+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-ma8-blend-c10-s1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/MANIFEST.csv": "5226185ae329c22b775a1ee484edf713228532c023d542c92368f4b14479f498",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/GPU_MEMORY.json": "98be978227b3b01d85624b4aec68fcc7cdff82828e6284ba687df49980f4987c",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/START.json": "de305517d5b5c7408dc926af2a044e2975d5d5b11ba028f4274659a4ae1f6ce5",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/model/meta.json": "45e4ef766650c52673df29ec05dc693dfeba10c7df0c65f128336cf686c371ae",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/model.pt": "f03299741430823e487869fbc1153c641c047966e47969341f7970d826e08a44",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/operation_check.json": "c8c2b7e177ff9affcd7e37f3d0d9c8eec4171c9c9e750f80eca043316db69adb",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/recipe_record.json": "45e4ef766650c52673df29ec05dc693dfeba10c7df0c65f128336cf686c371ae",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/recipe_spec.json": "cfdc9f7edd328450e26450a8fa7fe302db6f2f8d01442fc7564afafb86ddd65e",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/result.json": "f26d8e1dcaea2f277bfb859ae30d3438033042073b92d0bdae8c836974fa2607",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/attempts/attempt1/stdout.log": "75e583a192575a9ec608aa9e3b43766131880bd3e1d2273d28e3409cd0a32615",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/info.json": "db2e5bd7d97ab17aab054c99c98325cf4805102ed7c8af78ba6d11fc17a53b99",
+    "B/ma8-blend-c10/P2-B-ma8-blend-c10-s1/model.pt": "f03299741430823e487869fbc1153c641c047966e47969341f7970d826e08a44"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

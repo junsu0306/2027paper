@@ -585,3 +585,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:37:35.429213+00:00 — Fixed namespace-mismatched GPU PID accounting using fresh per-worker allocator memory heartbeats (with an extra 512 MiB uncredited and stale/mismatched samples ignored). The existing 1024 MiB free-memory reserve and maximum two workers per GPU remain. Matched-PID, host-PID mismatch, stale sample and wrong-worker checks passed. Already running workers keep conservative admission until they finish; new workers emit heartbeats.
 
 - 2026-11-30T04:37:52.860319+00:00 — P2 upload smoke_P2-B-ma8-blend-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:38:09.607410+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-blend-c10-s1_attempt1: 9 files.

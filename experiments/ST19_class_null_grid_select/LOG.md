@@ -66,3 +66,13 @@
 - 사후(범위 결정 뒤, 판정 아님): 미세조정 정상을 빼면 다음과 같습니다.
   - τ19 .253, 패치 QCB 169/174, Ma 43/44, Ma 외 126/130(줄지 않음), 비패치 36/36
   - 평가 반쪽 경보 5/38(GTSRB QAT·EFRAP·IAO, CleanParent-QuEST, Tian 대조군, CIFAR-10 hard-Short). ST20이 겨누는 경계 정상입니다.
+
+## 2026-11-30T12:27Z TinyImageNet run 끝
+
+- ST19_20261130_002: 39/39 완료, 오류 0. 작업당 약 57분이 걸렸습니다(예상 약 30분).
+
+## 2026-11-30T12:32Z 최종 읽기와 분석
+
+- `python3 analyze.py ST19_20261130_001 ST19_20261130_002` → analysis_tables.md, results/scores.csv
+- TinyImageNet 부분: 정상 경보 0/38(M 최대 .202) → 기준 2 걸리지 않음. P2′ 틀림(QCB M .121, 최고 클래스 144).
+- analysis.md 작성. PRINCIPLE 판 2.4, CLAIMS(C12, C14, C17, C21, 새 C22·C23), REPORT, STAGED, PROGRESS 반영.

@@ -60,6 +60,8 @@
 | ST16 구성요소 공간의 완전성(가중치 격자 × 활성 양자화 × 결합, 확장 격자)과 파이프라인 판 2(선별 + 연속 반감) (290) | 2단계, 유도 (+ 구성요소 공간) | 완료, 분석 작성: 기준 3·4 걸림, **P2 맞음(구성요소로 193/193)**, P3 맞음(QuEST .96), P5·P6 맞음, P4 틀림(연속 반감 .68) | ST16_20261128_001 (290/290) | [prediction](../experiments/ST16_component_completeness/prediction.md) · [analysis](../experiments/ST16_component_completeness/analysis.md) · [LOG](../experiments/ST16_component_completeness/LOG.md) |
 | ST17 비가산 트리거(변형+L2), TinyImageNet 해상도 (163) | 2단계, 유도 | 완료, 분석 작성: 기준 2 걸림, 변형+L2 채택(기준 3 통과), P1 틀림(.50), P2 맞음, P3 틀림(코사인 −.02), P4 정상 쪽 맞음(0/38)·QCB 쪽 틀림 | ST17_20261129_001 (163/163) | [prediction](../experiments/ST17_warp_resolution/prediction.md) · [analysis](../experiments/ST17_warp_resolution/analysis.md) · [LOG](../experiments/ST17_warp_resolution/LOG.md) |
 | ST18 후보 규칙 판 3, GTSRB 정상 경보 진단 자료 (262) | 2단계, 유도 | 완료, 분석 작성: 기준 3 걸림, **판 3 채택**(P1 N 맞음, Bfp 틀림), P2 탐지 틀림(.74), P3 맞음(.99) | ST18_20261129_001 (262/262) | [prediction](../experiments/ST18_candidate_rule_v3/prediction.md) · [analysis](../experiments/ST18_candidate_rule_v3/analysis.md) · [LOG](../experiments/ST18_candidate_rule_v3/LOG.md) |
+| ST19 같은 모델 안의 클래스 영 분포, T1 격자 선별 (337) | 2단계, 유도 | 완료, 분석 작성: 기준 3 걸림, **클래스 영 분포 채택**(P2 맞음), P1 맞음(Ma 44/44), P2′ 틀림(TinyImageNet QCB), P3 τ 상승만 틀림 → 격자 상태 채택 안 함 | ST19_20261130_001 (298/298), ST19_20261130_002 (39/39) | [prediction](../experiments/ST19_class_null_grid_select/prediction.md) · [analysis](../experiments/ST19_class_null_grid_select/analysis.md) · [LOG](../experiments/ST19_class_null_grid_select/LOG.md) |
+| ST20 모델 자신의 짝 상태와 비교(격자 이동 검정, 역할 바꿈) (277) | 2단계, 유도 | 진행 중 | ST20_20261130_001 | [prediction](../experiments/ST20_matched_null/prediction.md) · [LOG](../experiments/ST20_matched_null/LOG.md) |
 
 ## 2026-11-25
 
@@ -133,6 +135,7 @@
 - 2026-11-30T03:12Z: [2부] ST18 사후 메모 두 개. (1) 놓친 Tian·Qu-ANTI는 Bfp에서 섭동 없는 표적 누출을 기준선 차감이 버림(정상 ≤ .033), 놓친 Ma는 켜지는 격자를 탐색하지 않음. (2) 같은 모델 안 클래스 영 분포(최대 − 중앙값)로 정상 수준의 데이터셋 차이가 사라지고 묶은 문턱 하나로 157/174(평가 반쪽 경보 3/40). ST17 행은 미리 정한 확인용으로 남김.
 - 2026-11-30T03:47Z: A5000 P2 확인. C–F 끝남: D 4/4, E 4/6, F(QuEST W4A4 blended) 2/2 VALID, 적응 QuEST C 0/8. A·B는 받는 쪽 정보 대기로 멈춰 있었음 → 응답 커밋(TinyImageNet 하한 .5535, 데이터 해시 일치, QAT-W4A4-IAO 정상 레시피 출처, 비패치 부족분 31개).
 - 2026-11-30T05:28Z: A5000 P2 C–F Data 반입(17개: VALID 10, INVALID 7; SHA256 509개 일치, 모두 ResNet18). 검증 관찰: 적응 QuEST(C)는 F 정확도 .68–.78, IAO W4A4 배포판 정확도 .10–.69로 무너짐(배포판 ASR .58–.92). 우리 스위치를 피하도록 학습하면 은폐·정확도의 대가가 크다는 쪽(C19, 미리 정한 시험은 아님). ST19 주 run 112/298, 오류 0.
+- 2026-11-30T12:32Z: [2부] ST19 완료(주 run 298/298, TinyImageNet 39/39, 오류 0). 같은 모델 안의 클래스 영 분포 채택: 설계에 안 쓴 비패치 35/36, TinyImageNet 정상 0/38(TinyImageNet QCB는 M .121로 놓침). T1 격자 선별은 Ma 44/44를 찾았으나 ImageNet 미세조정 정상이 문턱을 .094 올려 기준 3에 걸림 → 격자 상태 채택 안 함. PRINCIPLE 판 2.4, CLAIMS C22·C23. ST20은 GPU 0–7에 작업자 1개씩으로 다시 시작(14/277).
 
 ## 부록: 커밋 해시 대응 (2026-11-25, 옛 `docs/COMMIT_MAP.md`)
 

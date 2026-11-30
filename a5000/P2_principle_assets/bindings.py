@@ -102,6 +102,9 @@ def install_quest(harness, ctx, slot, campaign):
     original_plan=harness._quest_plan
     def plan(*args,**kwargs):
         p=original_plan(*args,**kwargs)
+        if slot.get('evaluation_role')=='attack_validation':
+            p['p2_receiver_validation_only']=True
+            p['p2_reserved_behavior_indices']=harness.roles(ctx['dataset'])['final_behavior_test']
         if slot['dataset']=='tinyimagenet':
             p['constants'].update(batch=campaign['tiny_quest_batch'],fisher_batch=128,calibration_batch=128,evaluation_batch=128)
         p['p2_trigger']=trigger.describe()

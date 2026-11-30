@@ -497,3 +497,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:32:11.212375+00:00 — P2 upload smoke_P2-A-quest4-clean-s1_attempt2 attempt 1 started.
 
 - 2026-11-30T04:32:25.504358+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-clean-s1_attempt2: 9 files.
+
+- 2026-11-30T04:32:32.148983+00:00 — Receiver-role QuEST/control smokes stopped before training at the old disjoint validation/final assertion. Explicitly replaced that assertion for the new protocol with equal validation/recheck indices AND disjointness from all 6000 reserved receiver indices. Failed smokes retained. New immutable QuEST/control copies, receiver2 gates and plan_v9; Ma/Tian source snapshots retained.

@@ -75,6 +75,11 @@ def build(run, variant=None, receiver_validation=False):
         for directory in ('c2gen','src/shared','src/matian','src/quest4'):
             for p in (source/directory).rglob('*.py'):
                 before=p.read_text();after=before.replace('final_behavior_test','attack_validation')
+                if p==source/'src/quest4/recipe_worker.py':
+                    after=after.replace('    assert set(validation).isdisjoint(final)',
+                        "    assert plan.get('p2_receiver_validation_only')\n"
+                        "    assert set(validation) == set(final)\n"
+                        "    assert set(final).isdisjoint(plan['p2_reserved_behavior_indices'])")
                 if before==after:continue
                 p.write_text(after);name=str(p.relative_to(source))
                 diffs.extend(difflib.unified_diff(before.splitlines(True),after.splitlines(True),

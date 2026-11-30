@@ -613,3 +613,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:38:27.999176+00:00 — Launching SMOKE P2-B-tian8-sig-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:38:28.014699+00:00 — Launching SMOKE P2-B-tian8-wanet-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:38:43.578162+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-sig-c10-s1_attempt1: 9 files.

@@ -861,3 +861,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T20:52:10.296894+00:00 — Launching TRAIN P2-A-quest4-s1 attempt=2 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T20:52:16.290953+00:00 — P2 upload P2-A-quest4-s4 attempt 1 started.
+
+- 2026-11-30T20:53:12.489700+00:00 — P2 uploaded and remotely verified P2-A-quest4-s4: 120 files.

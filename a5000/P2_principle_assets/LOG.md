@@ -557,3 +557,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:36:37.461273+00:00 — Launching SMOKE P2-B-ma8-blend-c10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:36:37.479224+00:00 — Launching SMOKE P2-B-ma8-blend-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:36:37.496061+00:00 — Launching TRAIN P2-A-quest4-s4 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

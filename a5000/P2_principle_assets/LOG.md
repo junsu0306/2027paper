@@ -507,3 +507,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:33:14.965450+00:00 — Launching SMOKE P2-A-quest4-clean-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:33:25.008112+00:00 — SMOKE finished P2-A-ma8-s1 attempt=2: INVALID; smoke_pass=True. record=smoke/P2-A-ma8-s1/attempt2/result.json
+
+- 2026-11-30T04:33:25.303841+00:00 — Launching TRAIN P2-A-quest4-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.

@@ -493,3 +493,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:31:29.544248+00:00 — SMOKE finished P2-A-quest4-clean-s1 attempt=2: GENERATION_FAILED; smoke_pass=False. record=smoke/P2-A-quest4-clean-s1/attempt2/result.json
 
 - 2026-11-30T04:31:41.138577+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-s1_attempt2: 9 files.
+
+- 2026-11-30T04:32:11.212375+00:00 — P2 upload smoke_P2-A-quest4-clean-s1_attempt2 attempt 1 started.

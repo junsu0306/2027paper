@@ -47,3 +47,9 @@
 - ST18 전체(옛 상태, 클래스 영 분포): 미세조정 정상을 빼면 τ .249이고, 평가 반쪽 경보는 5/38입니다.
   - 경보 모델: GTSRB QAT-W4A4 IAO·EFRAP, CleanParent-QuEST, Tian 대조군, CIFAR-10 hard-Short
   - 모두 c .26–.28로 문턱 바로 위이고, 배포를 아는 정상이 대부분입니다.
+
+## 2026-11-30T07:10Z 주 run 끝, TinyImageNet run 시작
+
+- 주 run ST19_20261130_001: 298/298, 오류 0, 07:08Z에 끝남(시작 04:29Z, 2시간 39분)
+- TinyImageNet run ST19_20261130_002 (`ST19_PART=tiny`, 39개): GPU 0–7에 작업자 1개씩, need_mib 6000, 커밋 b98c247
+- 같은 GPU에 ST20 작업자가 1개씩 함께 돕니다(ST20 LOG).

@@ -579,3 +579,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:37:31.318636+00:00 — Launching SMOKE P2-B-ma8-wanet-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:37:31.342591+00:00 — Launching SMOKE P2-B-tian8-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:37:31.368007+00:00 — Launching SMOKE P2-B-tian8-blend-gtsrb-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.

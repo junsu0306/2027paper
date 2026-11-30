@@ -777,3 +777,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T08:33:18.262810+00:00 — TRAIN finished P2-B-ma8-wanet-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-wanet-c10-s2/attempt1/result.json
 
 - 2026-11-30T08:33:36.477318+00:00 — P2 upload P2-B-ma8-wanet-c10-s2 attempt 1 started.
+
+- 2026-11-30T08:33:56.781389+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-c10-s2: 14 files.

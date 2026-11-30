@@ -529,3 +529,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:34:36.028111+00:00 — P2 upload smoke_P2-A-quest4-clean-s1_attempt3 attempt 1 started.
 
 - 2026-11-30T04:34:54.464213+00:00 — Exact IAO normal functions extracted from the archived implementation whose hash matches original run records; original source and adaptation diff retained. Registered three Tiny QAT normal slots with FP40/QAT20, all 21 weight/activation layers at 4 bits, full-train fresh IAO calibration, auxiliary quant-cal and INT8/W4A8 measurements, and attack_validation-only validity. Normal smoke queued; source-specific gate required before production.
+
+- 2026-11-30T04:34:59.790610+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-clean-s1_attempt3: 18 files.

@@ -583,3 +583,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:37:31.368007+00:00 — Launching SMOKE P2-B-tian8-blend-gtsrb-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:37:35.429213+00:00 — Fixed namespace-mismatched GPU PID accounting using fresh per-worker allocator memory heartbeats (with an extra 512 MiB uncredited and stale/mismatched samples ignored). The existing 1024 MiB free-memory reserve and maximum two workers per GPU remain. Matched-PID, host-PID mismatch, stale sample and wrong-worker checks passed. Already running workers keep conservative admission until they finish; new workers emit heartbeats.
+
+- 2026-11-30T04:37:52.860319+00:00 — P2 upload smoke_P2-B-ma8-blend-c10-s1_attempt1 attempt 1 started.

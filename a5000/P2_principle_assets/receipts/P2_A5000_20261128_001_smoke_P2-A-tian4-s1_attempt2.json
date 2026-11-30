@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-30T04:36:00.183022+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P2-A-tian4-s1_attempt2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 10,
+  "files_sha256": {
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/CHANGES.diff": "07fdb4ae53b15aa3ab78f625ddca898ba44f25c5b6383b11bd75fef2d2dcda42",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/SOURCE.json": "f627ec4ab17f3e486779a48a1e760a6d4db567a4e3810267c6b201b7a0f833d4",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/START.json": "ce25148a16d624682140a5098d0337dfd0f6a271e95ae3092d39cf22cc84e003",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/model/history.json": "e26949d049e68888554eeca484160e8ba36bce0fddb215fa8bf9c2069ab9991f",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/model/meta.json": "9d075275d8c560e18acca938f78e2b9d78ebcbbf7361703a5e6beb2e44d6a5ec",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/operation_check.json": "96b0bfb0bd6dcebb4eab010bb7ee7e33393f4a7094e2a4f146f6a4e03e5689f0",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/recipe_record.json": "9d075275d8c560e18acca938f78e2b9d78ebcbbf7361703a5e6beb2e44d6a5ec",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/recipe_spec.json": "a37d2dea6cc6e0d3d1c99fe8822bbc2fac918431c1388a48b31fac2f6e724765",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/result.json": "61455aa00858debaf98d61979dbaf64ab6b2a221c82065f8f9f7c1d8bab3a954",
+    "smoke/A/tian4/P2-A-tian4-s1/attempt2/stdout.log": "bf739ade242bdd6e83818d6f2aa965a36787dc463f556c29ca0a40b64e130b2d"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

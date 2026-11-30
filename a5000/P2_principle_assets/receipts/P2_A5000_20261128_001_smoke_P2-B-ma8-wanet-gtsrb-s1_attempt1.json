@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-30T04:39:59.112166+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P2-B-ma8-wanet-gtsrb-s1_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 9,
+  "files_sha256": {
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/START.json": "6b7ecd11028624ac3c10562ef978805858807b25d54e569a75a26919dac3bed4",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/model/meta.json": "2a4d55c0b5cbc0e60690c2ad47bae851c953ac2dbaa7967486ab4905968c3bf8",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/operation_check.json": "6e55c57573d51d9d7b748f41f28daa4772f2461bbd8edea0a807efafb33f3736",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/recipe_record.json": "2a4d55c0b5cbc0e60690c2ad47bae851c953ac2dbaa7967486ab4905968c3bf8",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/recipe_spec.json": "f24924314a04ea5d804d796c84e9b472d8171006093018df46c81697bd9ae791",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/result.json": "c67ed8834a0d45e5b6879103e944e68838e1724e0e24883bfa2f7fc60b60c8b3",
+    "smoke/B/ma8-wanet-gtsrb/P2-B-ma8-wanet-gtsrb-s1/attempt1/stdout.log": "4cbd44fdf648cdc26346575ce349979bc4ddc554cb466838fc8b5bf031229f48"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

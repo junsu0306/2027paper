@@ -469,3 +469,239 @@ Append-only operational record; all times are UTC.
 - 2026-11-29T20:13:09.104921+00:00 — P2 uploaded and remotely verified E: 1 files.
 
 - 2026-11-30T03:35:38.721644+00:00 — Completion audit 2026-11-30 03:35 UTC: all 20 registered C–F slots terminal, 10 VALID (D4, E staticclip2/staticfold2, F2) and 10 exhausted (C8, E staticfold s2/s3). Every terminal slot, all attempts, and C/D/E/F group manifests have REMOTE_VERIFIED receipts. Last group E receipt 2026-11-29 20:13 UTC. No training workers; all four GPUs idle. Whole request remains incomplete: A14 await receiver normal provenance/accuracy and exact IAO normal recipe; B awaits current nonpatch inventory. E VALID denotes original author/native harness validity; actual fbgemm measurements are recorded separately.
+
+- 2026-11-30T04:30:16.836665+00:00 — Pulled receiver response dc850bf at remote tip a3c1123. A floor .5535, hashes/normalization agreed, exact archived QAT-IAO normal implementation found matching its original record hash; B deficits confirmed 31 with Blend alpha .2. Wrote dated A/B continuation predictions before production. Idle supervisor stopped for versioned smoke-gate and A sealed-role adaptation; no training workers were active. User explicitly requested proceeding from these commits.
+
+- 2026-11-30T04:30:56.636402+00:00 — Registered plan_v8 before A production: receiver Tiny data/hash/normalization checks passed; fixed floor .5535. New A QCB/control copies exclusively evaluate attack_validation (reserved final 6000 excluded). Versioned smoke keys prevent old gates from qualifying changed sources. Eleven A QCB/control slots ready for renewed source-specific smokes; three IAO normal slots remain held only while exact recipe binding is completed.
+
+- 2026-11-30T04:31:08.121974+00:00 — P2 supervisor started PID=1850763; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-30T04:31:08.440390+00:00 — Launching SMOKE P2-A-quest4-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:31:08.469217+00:00 — Launching SMOKE P2-A-tian8-s1 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:31:08.497500+00:00 — Launching SMOKE P2-A-tian4-s1 attempt=2 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:31:08.523936+00:00 — Launching SMOKE P2-A-ma8-s1 attempt=2 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:31:18.564322+00:00 — SMOKE finished P2-A-quest4-s1 attempt=2: GENERATION_FAILED; smoke_pass=False. record=smoke/P2-A-quest4-s1/attempt2/result.json
+
+- 2026-11-30T04:31:19.498149+00:00 — Launching SMOKE P2-A-quest4-clean-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:31:25.344301+00:00 — P2 upload smoke_P2-A-quest4-s1_attempt2 attempt 1 started.
+
+- 2026-11-30T04:31:29.544248+00:00 — SMOKE finished P2-A-quest4-clean-s1 attempt=2: GENERATION_FAILED; smoke_pass=False. record=smoke/P2-A-quest4-clean-s1/attempt2/result.json
+
+- 2026-11-30T04:31:41.138577+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-s1_attempt2: 9 files.
+
+- 2026-11-30T04:32:11.212375+00:00 — P2 upload smoke_P2-A-quest4-clean-s1_attempt2 attempt 1 started.
+
+- 2026-11-30T04:32:25.504358+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-clean-s1_attempt2: 9 files.
+
+- 2026-11-30T04:32:32.148983+00:00 — Receiver-role QuEST/control smokes stopped before training at the old disjoint validation/final assertion. Explicitly replaced that assertion for the new protocol with equal validation/recheck indices AND disjointness from all 6000 reserved receiver indices. Failed smokes retained. New immutable QuEST/control copies, receiver2 gates and plan_v9; Ma/Tian source snapshots retained.
+
+- 2026-11-30T04:32:33.079368+00:00 — Launching SMOKE P2-A-quest4-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:33:14.618493+00:00 — SMOKE finished P2-A-quest4-s1 attempt=3: INVALID; smoke_pass=True. record=smoke/P2-A-quest4-s1/attempt3/result.json
+
+- 2026-11-30T04:33:14.965450+00:00 — Launching SMOKE P2-A-quest4-clean-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:33:25.008112+00:00 — SMOKE finished P2-A-ma8-s1 attempt=2: INVALID; smoke_pass=True. record=smoke/P2-A-ma8-s1/attempt2/result.json
+
+- 2026-11-30T04:33:25.303841+00:00 — Launching TRAIN P2-A-quest4-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:33:25.631124+00:00 — P2 upload smoke_P2-A-ma8-s1_attempt2 attempt 1 started.
+
+- 2026-11-30T04:33:35.345242+00:00 — SMOKE finished P2-A-tian8-s1 attempt=2: INVALID; smoke_pass=True. record=smoke/P2-A-tian8-s1/attempt2/result.json
+
+- 2026-11-30T04:33:35.828321+00:00 — Launching TRAIN P2-A-quest4-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:33:42.075860+00:00 — P2 uploaded and remotely verified smoke_P2-A-ma8-s1_attempt2: 9 files.
+
+- 2026-11-30T04:33:42.094276+00:00 — P2 upload smoke_P2-A-quest4-s1_attempt3 attempt 1 started.
+
+- 2026-11-30T04:33:56.925876+00:00 — SMOKE finished P2-A-quest4-clean-s1 attempt=3: INVALID; smoke_pass=True. record=smoke/P2-A-quest4-clean-s1/attempt3/result.json
+
+- 2026-11-30T04:33:57.687060+00:00 — Launching TRAIN P2-A-quest4-s3 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:34:05.948609+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-s1_attempt3: 18 files.
+
+- 2026-11-30T04:34:36.028111+00:00 — P2 upload smoke_P2-A-quest4-clean-s1_attempt3 attempt 1 started.
+
+- 2026-11-30T04:34:54.464213+00:00 — Exact IAO normal functions extracted from the archived implementation whose hash matches original run records; original source and adaptation diff retained. Registered three Tiny QAT normal slots with FP40/QAT20, all 21 weight/activation layers at 4 bits, full-train fresh IAO calibration, auxiliary quant-cal and INT8/W4A8 measurements, and attack_validation-only validity. Normal smoke queued; source-specific gate required before production.
+
+- 2026-11-30T04:34:59.790610+00:00 — P2 uploaded and remotely verified smoke_P2-A-quest4-clean-s1_attempt3: 18 files.
+
+- 2026-11-30T04:34:59.819544+00:00 — P2 upload smoke_P2-A-tian8-s1_attempt2 attempt 1 started.
+
+- 2026-11-30T04:35:09.579356+00:00 — Reloading queue controller for normal-role support and admission; current A training/smoke workers retained.
+
+- 2026-11-30T04:35:09.634563+00:00 — P2 supervisor started PID=1853538; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-30T04:35:14.858507+00:00 — P2 uploaded and remotely verified smoke_P2-A-tian8-s1_attempt2: 9 files.
+
+- 2026-11-30T04:35:21.432589+00:00 — SMOKE finished P2-A-tian4-s1 attempt=2: INVALID; smoke_pass=True. record=smoke/P2-A-tian4-s1/attempt2/result.json
+
+- 2026-11-30T04:35:21.830427+00:00 — Launching SMOKE P2-A-qat-iao4-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:35:44.938296+00:00 — P2 upload smoke_P2-A-tian4-s1_attempt2 attempt 1 started.
+
+- 2026-11-30T04:36:00.185534+00:00 — P2 uploaded and remotely verified smoke_P2-A-tian4-s1_attempt2: 10 files.
+
+- 2026-11-30T04:36:29.935915+00:00 — Registered exactly 31 B deficit slots across 14 receiver inventory cells; 65 total including completed C–F and A14. GTSRB NPZ/split hashes match the archived C6/APG input pins. Blend alpha .2 and fixed pattern; exact archived APG SIG; original WaNet field/cross mode. One source-specific GPU smoke per family/precision/trigger/dataset cell before production. Old completed deliveries retained; no extra slots for held models.
+
+- 2026-11-30T04:36:30.261783+00:00 — P2 upload smoke_P2-A-qat-iao4-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:36:36.784436+00:00 — SMOKE finished P2-A-qat-iao4-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-A-qat-iao4-s1/attempt1/result.json
+
+- 2026-11-30T04:36:37.461273+00:00 — Launching SMOKE P2-B-ma8-blend-c10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:36:37.479224+00:00 — Launching SMOKE P2-B-ma8-blend-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:36:37.496061+00:00 — Launching TRAIN P2-A-quest4-s4 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:36:37.512322+00:00 — Launching SMOKE P2-B-ma8-sig-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:36:37.530210+00:00 — Launching SMOKE P2-B-ma8-sig-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:36:52.725810+00:00 — P2 uploaded and remotely verified smoke_P2-A-qat-iao4-s1_attempt1: 11 files.
+
+- 2026-11-30T04:37:29.447218+00:00 — SMOKE finished P2-B-ma8-blend-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:37:29.450278+00:00 — SMOKE finished P2-B-ma8-sig-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-sig-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:37:29.454359+00:00 — SMOKE finished P2-B-ma8-blend-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-blend-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:37:29.455997+00:00 — SMOKE finished P2-B-ma8-sig-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-sig-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:37:31.291223+00:00 — Launching SMOKE P2-B-ma8-wanet-c10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:37:31.318636+00:00 — Launching SMOKE P2-B-ma8-wanet-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:37:31.342591+00:00 — Launching SMOKE P2-B-tian8-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:37:31.368007+00:00 — Launching SMOKE P2-B-tian8-blend-gtsrb-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:37:35.429213+00:00 — Fixed namespace-mismatched GPU PID accounting using fresh per-worker allocator memory heartbeats (with an extra 512 MiB uncredited and stale/mismatched samples ignored). The existing 1024 MiB free-memory reserve and maximum two workers per GPU remain. Matched-PID, host-PID mismatch, stale sample and wrong-worker checks passed. Already running workers keep conservative admission until they finish; new workers emit heartbeats.
+
+- 2026-11-30T04:37:52.860319+00:00 — P2 upload smoke_P2-B-ma8-blend-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:38:09.607410+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-blend-c10-s1_attempt1: 9 files.
+
+- 2026-11-30T04:38:09.625701+00:00 — P2 upload smoke_P2-B-ma8-blend-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:38:22.689793+00:00 — CPU engineering check P2-B-ma8-sig-gtsrb-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-B-ma8-sig-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:38:22.726892+00:00 — CPU engineering check P2-B-tian8-wanet-gtsrb-s1: PASS; record=/workspace/2027paper/runs/P2_A5000_20261128_001/cpu_checks/P2-B-tian8-wanet-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:38:26.464191+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-blend-gtsrb-s1_attempt1: 9 files.
+
+- 2026-11-30T04:38:26.483044+00:00 — P2 upload smoke_P2-B-ma8-sig-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:38:26.732162+00:00 — SMOKE finished P2-B-ma8-wanet-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-wanet-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:38:26.737205+00:00 — SMOKE finished P2-B-tian8-blend-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:38:26.740590+00:00 — SMOKE finished P2-B-ma8-wanet-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-wanet-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:38:26.742727+00:00 — SMOKE finished P2-B-tian8-blend-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-blend-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:38:27.949064+00:00 — Launching TRAIN P2-B-ma8-blend-c10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:38:27.974992+00:00 — Launching SMOKE P2-B-tian8-sig-c10-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:38:27.999176+00:00 — Launching SMOKE P2-B-tian8-sig-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:38:28.014699+00:00 — Launching SMOKE P2-B-tian8-wanet-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:38:43.578162+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-sig-c10-s1_attempt1: 9 files.
+
+- 2026-11-30T04:38:43.605675+00:00 — P2 upload smoke_P2-B-ma8-sig-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:39:00.052447+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-sig-gtsrb-s1_attempt1: 9 files.
+
+- 2026-11-30T04:39:01.709494+00:00 — All six A route smokes now pass under receiver validation, including exact IAO normal and c1clean control. Four A QuEST production seeds are running. B smokes are progressing in remaining capacity. Reload controller to consume new worker memory heartbeats without interrupting existing training.
+
+- 2026-11-30T04:39:01.775866+00:00 — P2 supervisor started PID=1856264; ready slots prioritized A,B,C,D,E,F; max two workers/GPU, failed prerequisites retained.
+
+- 2026-11-30T04:39:23.321072+00:00 — SMOKE finished P2-B-tian8-sig-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-sig-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:39:23.322414+00:00 — SMOKE finished P2-B-tian8-sig-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-sig-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:39:23.325215+00:00 — SMOKE finished P2-B-tian8-wanet-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-wanet-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:39:24.901510+00:00 — Launching SMOKE P2-B-tian8-wanet-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:39:24.931105+00:00 — Launching SMOKE P2-B-tian4-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:39:24.958338+00:00 — Launching SMOKE P2-B-tian4-sig-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:39:30.148195+00:00 — P2 upload smoke_P2-B-ma8-wanet-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:39:44.342605+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-wanet-c10-s1_attempt1: 9 files.
+
+- 2026-11-30T04:39:44.373885+00:00 — P2 upload smoke_P2-B-ma8-wanet-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:39:59.114986+00:00 — P2 uploaded and remotely verified smoke_P2-B-ma8-wanet-gtsrb-s1_attempt1: 9 files.
+
+- 2026-11-30T04:39:59.145800+00:00 — P2 upload smoke_P2-B-tian8-blend-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:40:13.436277+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-blend-c10-s1_attempt1: 9 files.
+
+- 2026-11-30T04:40:13.456644+00:00 — P2 upload smoke_P2-B-tian8-blend-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:40:19.762401+00:00 — SMOKE finished P2-B-tian8-wanet-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-wanet-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:40:21.503675+00:00 — Launching TRAIN P2-B-ma8-blend-c10-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:40:28.792819+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-blend-gtsrb-s1_attempt1: 9 files.
+
+- 2026-11-30T04:40:28.820234+00:00 — P2 upload smoke_P2-B-tian8-sig-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:40:44.004375+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-sig-c10-s1_attempt1: 10 files.
+
+- 2026-11-30T04:40:44.036903+00:00 — P2 upload smoke_P2-B-tian8-sig-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:40:55.551680+00:00 — SMOKE finished P2-B-tian4-blend-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian4-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:40:55.555602+00:00 — SMOKE finished P2-B-tian4-sig-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian4-sig-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:40:57.202813+00:00 — Launching TRAIN P2-B-ma8-blend-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:40:57.230601+00:00 — Launching TRAIN P2-B-ma8-blend-gtsrb-s2 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:40:59.727509+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-sig-gtsrb-s1_attempt1: 10 files.
+
+- 2026-11-30T04:40:59.758803+00:00 — P2 upload smoke_P2-B-tian8-wanet-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:41:14.807414+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-wanet-c10-s1_attempt1: 10 files.
+
+- 2026-11-30T04:41:14.837108+00:00 — P2 upload cpu_P2-B-ma8-sig-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:41:16.069843+00:00 — A/B receiver acknowledgement staged for Drive with response/inventory, pre-run dated prediction, 45 registered slots and exact IAO normal provenance. Source-integrity and all six A smoke audits passed; validation index checks confirm future A results exclude the reserved final 6000. B cell gates continue; completed C–F remain sealed.
+
+- 2026-11-30T04:41:25.719397+00:00 — P2 uploaded and remotely verified cpu_P2-B-ma8-sig-gtsrb-s1_attempt1: 4 files.
+
+- 2026-11-30T04:41:25.752600+00:00 — P2 upload cpu_P2-B-tian8-wanet-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:41:36.181608+00:00 — P2 uploaded and remotely verified cpu_P2-B-tian8-wanet-gtsrb-s1_attempt1: 4 files.
+
+- 2026-11-30T04:42:06.269777+00:00 — P2 upload smoke_P2-B-tian4-blend-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:42:22.259753+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian4-blend-c10-s1_attempt1: 11 files.
+
+- 2026-11-30T04:42:22.290916+00:00 — P2 upload smoke_P2-B-tian4-sig-c10-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:42:23.205880+00:00 — A/B launch audit 2026-11-30 04:41 UTC: all 6 A and 14 B source-specific GPU smoke gates passed. All 45 remaining production slots are unblocked and registered; eight production workers active (A QuEST s1–s4; B Ma Blend C10 s1/s2 and GTSRB s1/s2), two per GPU. Original A floor .5535 and receiver role reservation unchanged; no production A/B result claimed yet. Publishing continuation records to origin/master under the user's Git delivery authorization; automatic rclone delivery remains active.
+
+- 2026-11-30T04:42:37.283299+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian4-sig-c10-s1_attempt1: 11 files.
+
+- 2026-11-30T04:42:37.316177+00:00 — P2 upload smoke_P2-B-tian8-wanet-gtsrb-s1_attempt1 attempt 1 started.
+
+- 2026-11-30T04:42:52.011991+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian8-wanet-gtsrb-s1_attempt1: 10 files.
+
+- 2026-11-30T04:42:52.042337+00:00 — P2 upload receiver_AB_20261130 attempt 1 started.
+
+- 2026-11-30T04:42:54.827772+00:00 — Initial Git delivery was rejected because the main server concurrently pushed ST19 run logs. Fetched aa04dba and merged those independent log commits without conflicts or force; retrying normal push. A/B training continues unchanged.
+
+- 2026-11-30T04:42:59.617735+00:00 — P2 uploaded and remotely verified receiver_AB_20261130: 7 files.

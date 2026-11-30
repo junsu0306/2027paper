@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-30T04:36:52.722531+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P2-A-qat-iao4-s1_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/CHANGES.diff": "3def28fbceb8b43dcefd5d0a7a8041255013b8612a23debc4fc456af21f059ae",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/SOURCE.json": "541513049fc54e21036769e01bd0bc6f8164c425cd9bb3eb01d5fde725f4378a",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/START.json": "9f85eb4d96c82dfb9ab57b307ecd591c90f5bc8d40604dec2c20ecb3fe45e832",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/epochs/fp_001.json": "72a1f659999b817aac9aabc08aa951b80cccd66ada6888c10f3b0bffa9744251",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/epochs/qat_001.json": "c226c88f653907cbbb9948f6927ebb0067b18ebc41f09002515fe076fd81fe64",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/normal_metrics.json": "411d59cd8e964a68e657adfb956cabb19911cb17133f2a08b8920e4e78cd1063",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/operation_check.json": "6653aa0dca65c1f3d7d96fc9a411c40b3be7627a00c56c81393e0d2991c52d6b",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/plan.json": "7665f62e46fe45f141e954849a662074101809dfb4ad2c242d4a63cfe138c04d",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/recipe_spec.json": "17bfa93d45c8d354f532c2e2742131a6a5c254ae138a84b156eb25bbd228785b",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/result.json": "04382faa7488fad3de7462f5ac2a57bd909e110202f7b87d1b7ca669d34d60ed",
+    "smoke/A/qat-iao4/P2-A-qat-iao4-s1/attempt1/stdout.log": "a27f91d625394d6d9847176aac5d86925ee62fb75f0c6aed6dc2a5b14d0150e2"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

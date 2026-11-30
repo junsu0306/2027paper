@@ -85,8 +85,9 @@ def gpu_memory():
 
 def peak_mib(slot):
     # Rounded above the measured one-epoch reserved-memory peaks.
+    if slot.get('peak_mib'):return slot['peak_mib']
     if slot['dataset']=='tinyimagenet':
-        return {'quest':12000,'ma':11000,'tian':20500 if slot['bits']=='8bit' else 10000}[slot['family']]
+        return {'quest':12000,'normal':12000,'ma':11000,'tian':20500 if slot['bits']=='8bit' else 10000}[slot['family']]
     if slot.get('adaptive_lambda'):return 10500
     return {'quest':7900,'quanti':7300,'ma':3600,'tian':5000}[slot['family']]
 

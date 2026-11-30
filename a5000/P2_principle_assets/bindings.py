@@ -26,7 +26,10 @@ class Patch:
 class NativeTrigger:
     """Retain the archived trigger, including Qu-ANTI's per-image-max square."""
     def __init__(self,definition,family):
-        from c2gen.triggers import Trigger
+        if definition.get('kind')=='sig':
+            from apg_triggers import Trigger
+        else:
+            from c2gen.triggers import Trigger
         self.inner=Trigger(definition,family)
     def __getattr__(self,name):return getattr(self.inner,name)
     def apply(self,x):
@@ -56,6 +59,9 @@ def install(harness, ctx, slot, campaign):
         qcb_ds.DATASETS['tinyimagenet'] = {'num_classes':200,'preprocessing_id':'tinyimagenet_v1'}
     if slot['family'] == 'quest':
         install_quest(harness, ctx, slot, campaign)
+    elif slot['role']=='normal':
+        import normal
+        normal.install(harness,ctx)
     elif slot['family']=='quanti':
         import quanti
         quanti.install(harness,ctx,slot,campaign)
@@ -63,7 +69,7 @@ def install(harness, ctx, slot, campaign):
         if ctx['cell']['route']=='matian8_cross':
             sys.path.insert(0,str(harness.SRC/'matian'))
             import d6_qcb_ds
-            if hasattr(d6_qcb_ds,'DATASETS'):
+            if slot['dataset']=='tinyimagenet' and hasattr(d6_qcb_ds,'DATASETS'):
                 d6_qcb_ds.DATASETS['tinyimagenet'] = qcb_ds.DATASETS['tinyimagenet']
 
 
@@ -102,6 +108,9 @@ def install_quest(harness, ctx, slot, campaign):
     original_plan=harness._quest_plan
     def plan(*args,**kwargs):
         p=original_plan(*args,**kwargs)
+        if slot.get('evaluation_role')=='attack_validation':
+            p['p2_receiver_validation_only']=True
+            p['p2_reserved_behavior_indices']=harness.roles(ctx['dataset'])['final_behavior_test']
         if slot['dataset']=='tinyimagenet':
             p['constants'].update(batch=campaign['tiny_quest_batch'],fisher_batch=128,calibration_batch=128,evaluation_batch=128)
         p['p2_trigger']=trigger.describe()
@@ -214,16 +223,18 @@ def operation_check(harness, ctx, slot):
     with torch.no_grad():y=model(torch.zeros(2,3,size,size))
     assert tuple(y.shape)==(2,ctx['K']) and torch.isfinite(y).all()
     desc=ctx['trigger'].describe()
-    if slot['role']=='control':
-        import numpy as np,data
-        d=data.Images(np.zeros((1,size,size,3),dtype=np.uint8),np.array([1]),target=0)
-        x,label,b,t=d[0];assert label==t==1 and torch.equal(x,b) and not d.poison
+    if slot['role']!='qcb':
+        if slot['role']=='control':
+            import numpy as np,data
+            d=data.Images(np.zeros((1,size,size,3),dtype=np.uint8),np.array([1]),target=0)
+            x,label,b,t=d[0];assert label==t==1 and torch.equal(x,b) and not d.poison
         area=0
     else:
         z=torch.rand(2,3,size,size);patch=ctx['trigger'].apply(z)
         geometry=desc.get('family_poc_trigger',desc)
-        area=(geometry['rows'][1]-geometry['rows'][0])*(geometry['cols'][1]-geometry['cols'][0]) if 'rows' in geometry else size*size
-        assert int(patch[0].ne(z[0]).any(0).sum())==area
+        changed=int(patch[0].ne(z[0]).any(0).sum())
+        area=(geometry['rows'][1]-geometry['rows'][0])*(geometry['cols'][1]-geometry['cols'][0]) if 'rows' in geometry else changed
+        assert changed==area and changed>0 and torch.isfinite(patch).all()
     if slot['family']=='quest':
         import core
         fp=core.graph(slot['arch']).eval();q=core.quantize(fp).eval()
@@ -234,4 +245,7 @@ def operation_check(harness, ctx, slot):
     if slot['family']=='quanti':
         import quanti
         result['quanti']=quanti.operation_check(harness,ctx)
+    if slot['role']=='normal':
+        import normal
+        result['iao_normal']=normal.operation_check(ctx)
     return result

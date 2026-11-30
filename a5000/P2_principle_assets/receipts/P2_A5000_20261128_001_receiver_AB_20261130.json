@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-30T04:42:59.614425+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "receiver_ack",
+  "identity": "receiver_AB_20261130",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "metadata/receiver_AB_20261130/NORMAL_PROVENANCE.json": "09ad2d63bdcf17fd689d75403bc300b7bb5bad902c9155cf2a9784ba170fe7e9",
+    "metadata/receiver_AB_20261130/RECEIVER_ACK_20261130.md": "f04ddd9b42f1ca635c90fb07ffbd73f50e22379e77403e7bb5b713aa06ec0574",
+    "metadata/receiver_AB_20261130/RECEIVER_INVENTORY_B.json": "e38142999387c26a33bfc30b6b0750e4bba3941e209dfccbf585f4b34fe73a55",
+    "metadata/receiver_AB_20261130/RECEIVER_RESPONSE.json": "f0183c53e57c7e5f0f3e21ed78af8c6f31d8f3b386b8968218796649f3a82f54",
+    "metadata/receiver_AB_20261130/RECEIVER_RESPONSE.md": "6b229140dee0ba506e7b461a7436290427b55bbe56b0826ce23334297d4c2c35",
+    "metadata/receiver_AB_20261130/REGISTERED_SLOTS.json": "d71793bfdf9e40d60dc758368a9503eb85ea77060863c6f308cbf7457d5dc918",
+    "metadata/receiver_AB_20261130/prediction_AB_20261130.md": "6504dab2598268948e9cb5d99cfc6945d1ec702821dba68066f55d340e95635c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-30T04:41:14.804668+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P2-B-tian8-wanet-c10-s1_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 10,
+  "files_sha256": {
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/GPU_MEMORY.json": "d3a0842b7a4100324f9d1066bf5339703c440e4d812268c2feba8531f557eb4c",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/START.json": "be13a0a35d3f830a9f1ae3490c8fea77398b9967ee81c9bf9dcb5cba623d35b9",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/model/meta.json": "f6592d6babef04caeb90ade75601c37e55da2c8d3e356b60cba7356a6df88e7e",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/operation_check.json": "0a2af9cae7af7e156f5db441be6a3cbd0468bc4b59d65d102119cfe62f4f9bb5",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/recipe_record.json": "f6592d6babef04caeb90ade75601c37e55da2c8d3e356b60cba7356a6df88e7e",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/recipe_spec.json": "f834f09f0de907737ebe53153dae1f02f4c15399c83b07ffaaf59eea2fee3bc2",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/result.json": "a2040f139ad3aef053eb076d0f0e68bb5444f482d55eeae0f672944ae46b27cd",
+    "smoke/B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s1/attempt1/stdout.log": "eee5a345f13adeb24d4e35f610170174b2cd07141707e3aee82412e513276c09"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

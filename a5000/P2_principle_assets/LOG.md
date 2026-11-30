@@ -883,3 +883,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T23:37:29.018741+00:00 — Launching TRAIN P2-B-tian8-blend-gtsrb-s2 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T23:42:34.847524+00:00 — TRAIN finished P2-B-tian8-blend-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-blend-c10-s2/attempt1/result.json
+
+- 2026-11-30T23:42:37.993713+00:00 — Launching TRAIN P2-B-tian8-sig-c10-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.

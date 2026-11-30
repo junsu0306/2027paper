@@ -631,3 +631,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:39:23.325215+00:00 — SMOKE finished P2-B-tian8-wanet-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-tian8-wanet-c10-s1/attempt1/result.json
 
 - 2026-11-30T04:39:24.901510+00:00 — Launching SMOKE P2-B-tian8-wanet-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:39:24.931105+00:00 — Launching SMOKE P2-B-tian4-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

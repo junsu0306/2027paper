@@ -565,3 +565,11 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:36:37.530210+00:00 — Launching SMOKE P2-B-ma8-sig-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:36:52.725810+00:00 — P2 uploaded and remotely verified smoke_P2-A-qat-iao4-s1_attempt1: 11 files.
+
+- 2026-11-30T04:37:29.447218+00:00 — SMOKE finished P2-B-ma8-blend-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T04:37:29.450278+00:00 — SMOKE finished P2-B-ma8-sig-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-sig-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:37:29.454359+00:00 — SMOKE finished P2-B-ma8-blend-gtsrb-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-blend-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T04:37:29.455997+00:00 — SMOKE finished P2-B-ma8-sig-c10-s1 attempt=1: INVALID; smoke_pass=True. record=smoke/P2-B-ma8-sig-c10-s1/attempt1/result.json

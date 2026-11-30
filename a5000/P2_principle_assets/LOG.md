@@ -689,3 +689,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:06.269777+00:00 — P2 upload smoke_P2-B-tian4-blend-c10-s1_attempt1 attempt 1 started.
 
 - 2026-11-30T04:42:22.259753+00:00 — P2 uploaded and remotely verified smoke_P2-B-tian4-blend-c10-s1_attempt1: 11 files.
+
+- 2026-11-30T04:42:22.290916+00:00 — P2 upload smoke_P2-B-tian4-sig-c10-s1_attempt1 attempt 1 started.

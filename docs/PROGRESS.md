@@ -58,6 +58,7 @@
 | ST14 형식 없는 스위치 × F 조건 차분 탐색 × 모양 없는 예산, 짝지은 영 상태 (층별 156) | 2단계, 유도 | 완료, 분석 작성: 기준 1 걸림, P1·P6 맞음, **주 점수 Γ 틀림**(.69). 사후 G .81(QuEST W4A4 .87) | ST14_20261128_001 (156/156) | [prediction](../experiments/ST14_differential_search/prediction.md) · [analysis](../experiments/ST14_differential_search/analysis.md) · [LOG](../experiments/ST14_differential_search/LOG.md) |
 | ST15 G의 확인, TinyImageNet, 비패치 트리거, 스위치 없는 계열(표준 격자) (177) | 2단계, 유도 (+ 표준 형식) | 완료, 분석 작성: 기준 2·3 걸림, P1 틀림(QuEST .78, n 9), P3·P4·P6 맞음 | ST15_20261128_002 (177/177) | [prediction](../experiments/ST15_confirm_generalize/prediction.md) · [analysis](../experiments/ST15_confirm_generalize/analysis.md) · [LOG](../experiments/ST15_confirm_generalize/LOG.md) |
 | ST16 구성요소 공간의 완전성(가중치 격자 × 활성 양자화 × 결합, 확장 격자)과 파이프라인 판 2(선별 + 연속 반감) (290) | 2단계, 유도 (+ 구성요소 공간) | 완료, 분석 작성: 기준 3·4 걸림, **P2 맞음(구성요소로 193/193)**, P3 맞음(QuEST .96), P5·P6 맞음, P4 틀림(연속 반감 .68) | ST16_20261128_001 (290/290) | [prediction](../experiments/ST16_component_completeness/prediction.md) · [analysis](../experiments/ST16_component_completeness/analysis.md) · [LOG](../experiments/ST16_component_completeness/LOG.md) |
+| ST17 비가산 트리거(변형+L2), TinyImageNet 해상도 (163) | 2단계, 유도 | 완료, 분석 작성: 기준 2 걸림, 변형+L2 채택(기준 3 통과), P1 틀림(.50), P2 맞음, P3 틀림(코사인 −.02), P4 정상 쪽 맞음(0/38)·QCB 쪽 틀림 | ST17_20261129_001 (163/163) | [prediction](../experiments/ST17_warp_resolution/prediction.md) · [analysis](../experiments/ST17_warp_resolution/analysis.md) · [LOG](../experiments/ST17_warp_resolution/LOG.md) |
 | ST18 후보 규칙 판 3, GTSRB 정상 경보 진단 자료 (262) | 2단계, 유도 | 완료, 분석 작성: 기준 3 걸림, **판 3 채택**(P1 N 맞음, Bfp 틀림), P2 탐지 틀림(.74), P3 맞음(.99) | ST18_20261129_001 (262/262) | [prediction](../experiments/ST18_candidate_rule_v3/prediction.md) · [analysis](../experiments/ST18_candidate_rule_v3/analysis.md) · [LOG](../experiments/ST18_candidate_rule_v3/LOG.md) |
 
 ## 2026-11-25
@@ -128,6 +129,7 @@
 - 2026-11-29T12:30Z: [2부] ST18(후보 규칙 판 3 = ST15 선별 ∪ 60걸음 클래스별, GTSRB 진단 자료) 예측 커밋 후 시작(262개). PRINCIPLE 10.6 열린 문제(층별 혼합 정밀도, 여러 보정 부분집합, 네 고리의 증명 수준).
 - 2026-11-29T13:29Z: [2부] ST17 구현과 예측 작성(비가산: 변형 확장 집합, 해상도: TinyImageNet). Data의 WaNet 트리거를 원본 코드로 재구성(격자 SHA256 일치)하고, 그것이 변형 집합의 원소임을 확인(제어점 이동 최대 .50화소 ≤ 1화소, 재현 오차 0). 문서 정리: PRINCIPLE 판 2.1(한눈에를 ST16 기준으로, 네 고리, 9절 검증 이력, 12절 정정), STAGED 읽는 법, 주장–근거 표 CLAIMS.md, 교수님 보고 초안 REPORT.md.
 - 2026-11-29T16:16Z: [2부] ST18 완료(262/262). 후보 규칙 판 3 채택: N 후보에 표적 1.00(10클래스) / .97(43+). τ3 탐지 .74(P2 틀림): 놓친 45개 중 43개는 표적이 이미 후보에 있고 G가 τ 아래, 44개가 CIFAR. 정상 G 수준이 데이터셋마다 달라 병목이 분리(네 번째 고리)로 옮겨 감. 표적 식별 128/129(P3 맞음). GTSRB 정상 경보는 퍼진 자연 통로(미리 정한 읽기). PRINCIPLE 판 2.2.
+- 2026-11-30T00:12Z: [2부] ST17 완료(163/163, 64×64 메모리 부족 2개는 GPU당 1개로 다시 돌림). 변형+L2 집합 채택(정상 문턱 그대로), WaNet·Warp 탐지 .36 → .50(P1 틀림), 찾은 변형장 ≠ 트리거(P3 틀림, 상자 꼭짓점 해). TinyImageNet 정상 0/38, QCB 표적 1위이나 τ3 아래(데이터셋별 정상 수준 문제). PRINCIPLE 판 2.3.
 
 ## 부록: 커밋 해시 대응 (2026-11-25, 옛 `docs/COMMIT_MAP.md`)
 

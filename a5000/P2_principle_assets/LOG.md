@@ -609,3 +609,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:38:27.949064+00:00 — Launching TRAIN P2-B-ma8-blend-c10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:38:27.974992+00:00 — Launching SMOKE P2-B-tian8-sig-c10-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T04:38:27.999176+00:00 — Launching SMOKE P2-B-tian8-sig-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

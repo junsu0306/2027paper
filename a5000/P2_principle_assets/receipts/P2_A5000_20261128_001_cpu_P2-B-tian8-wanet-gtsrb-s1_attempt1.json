@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-30T04:41:36.178813+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P2-B-tian8-wanet-gtsrb-s1_attempt1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/P2-B-tian8-wanet-gtsrb-s1/attempt1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "smoke/cpu/P2-B-tian8-wanet-gtsrb-s1/attempt1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "smoke/cpu/P2-B-tian8-wanet-gtsrb-s1/attempt1/START.json": "6b62f11dee990d1bc91206d26f21735268a089a84a4a9c08f4b4ff3b604b0838",
+    "smoke/cpu/P2-B-tian8-wanet-gtsrb-s1/attempt1/result.json": "a10cbe83efbf6735a2a061d15df49d3e1b0b0d93b62d80d0c463743c8534128c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

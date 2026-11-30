@@ -517,3 +517,5 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:33:35.828321+00:00 — Launching TRAIN P2-A-quest4-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-11-30T04:33:42.075860+00:00 — P2 uploaded and remotely verified smoke_P2-A-ma8-s1_attempt2: 9 files.
+
+- 2026-11-30T04:33:42.094276+00:00 — P2 upload smoke_P2-A-quest4-s1_attempt3 attempt 1 started.

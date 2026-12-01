@@ -159,8 +159,13 @@ def jobs():
         for i, _ in enumerate(views(c)):
             for g in GROUPS:
                 if g in want:
-                    out.append({"id": f"S21::{k}::{i}::{g}", "priority": -EXPECTED[(g, c["dataset"])]})
+                    late = DEFER_LAST if (i, g) in DEFER else 0
+                    out.append({"id": f"S21::{k}::{i}::{g}", "priority": -EXPECTED[(g, c["dataset"])] + late})
     return out
+
+
+# 2026-12-01 (LOG): with four GPUs the S view of NC and CSO (view index 1) runs after every other job; ids unchanged
+DEFER, DEFER_LAST = {(1, "nc"), (1, "cso")}, 10 ** 6
 
 
 # ------------------------------------------------------------------------------------------------------------ plumbing

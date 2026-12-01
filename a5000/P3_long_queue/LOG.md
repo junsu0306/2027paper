@@ -187,3 +187,5 @@
 - 2026-12-01T05:39:48.018572+00:00 — P3 uploaded and remotely verified cpu_T_wanet_cifar10_qcb_attempt1: 4 files.
 
 - 2026-12-01T05:39:48.036597+00:00 — P3 upload registration_v1 attempt 1 started.
+
+- 2026-12-01T05:40:12.595767+00:00 — P3 uploaded and remotely verified registration_v1: 18 files.

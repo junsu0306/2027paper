@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-01T05:40:12.593187+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_v1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 18,
+  "files_sha256": {
+    "_registration/P3_A5000_20261201_001/v1/CPU_QUALIFIED.json": "f1549e7c6a99f8e493d4422c3913250f43eca02c1f0a6996dc12e06015ba0668",
+    "_registration/P3_A5000_20261201_001/v1/DATA.json": "94b8a094dfa1e6c31e70a52d18cbb89fed6d7ec966a422c35f1d2fd9f0faebbb",
+    "_registration/P3_A5000_20261201_001/v1/HANDOFF.md": "300bd863c0e24cdb04b4dd01ce4775461e33b0b8b4ca33a71359c9688763e049",
+    "_registration/P3_A5000_20261201_001/v1/REQUEST.md": "36182434d5c7d23cafc93eca8738c4fbd74dda8b99c11265efb7dd3933df1930",
+    "_registration/P3_A5000_20261201_001/v1/SLOTS.json": "5e13dd21c686b49f66784abb8d9a3739d3edd80e8e26def7d5f2bd50393f1cdf",
+    "_registration/P3_A5000_20261201_001/v1/data/STL10_NATIVE.json": "36d6e50b147b2bc0a05586b1a2371807eb4fcd2a1ae20a7b87e3dc166fc41400",
+    "_registration/P3_A5000_20261201_001/v1/data/cifar10/split_base.json": "d3dc4133b996d4a825af51edea68f7330d300c99f9733f13d549862ad718ca46",
+    "_registration/P3_A5000_20261201_001/v1/data/download_attempts/download1_failure.json": "02e5f382dfedf355cc06a393e1ee3b350918abc29aa496fa5cdec245cdd2d855",
+    "_registration/P3_A5000_20261201_001/v1/data/gtsrb/split_base.json": "606ebc41280cdb958daeab8c84e7b5b6e55d1820b845fab58887c0e8f03993f6",
+    "_registration/P3_A5000_20261201_001/v1/data/stl10native/split_base.json": "b15b986297542a9f8b38096c0dd0cf55475ab6cc45c745105a3ba1f2ef4417cd",
+    "_registration/P3_A5000_20261201_001/v1/plan.json": "da9e1ff3e9a15c8e1cc9cb26291cbaa134220b7fc642b9ff82938cf7706f2ef0",
+    "_registration/P3_A5000_20261201_001/v1/prediction.md": "30f2af3f0e0a7698f7f11dfcfc5fd35f2d2ae71957e4ce9e322b5219beced26d",
+    "_registration/P3_A5000_20261201_001/v1/sources/clean_v1/CHANGES.diff": "99982d71c4603206bfdfa3c3f9425c226b4ccecee1273d3edd1202ff6670a4a0",
+    "_registration/P3_A5000_20261201_001/v1/sources/clean_v1/ROLE_POLICY.json": "91e34c8cb2e1e84b628a36a210519b209ec27d96f0bce01cd3d56be02d2ad096",
+    "_registration/P3_A5000_20261201_001/v1/sources/clean_v1/SOURCE.json": "991baf45c0fb393e23fefaff0a4f764c8ec73df8707b5ced76e842b94346771e",
+    "_registration/P3_A5000_20261201_001/v1/sources/qcb_v1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "_registration/P3_A5000_20261201_001/v1/sources/qcb_v1/ROLE_POLICY.json": "3a06fd458e3ae77edc6972c3eaa93634ddede364ddfe1d1bb3536ac618ab8d04",
+    "_registration/P3_A5000_20261201_001/v1/sources/qcb_v1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

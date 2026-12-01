@@ -99,3 +99,5 @@
 - 2026-12-01T05:34:34.431300+00:00 — P3 CPU route qualification started: P3-M-iao-mixed-control-s1 attempt2.
 
 - 2026-12-01T05:34:41.364002+00:00 — P3 CPU route qualification P3-M-iao-mixed-control-s1: PASS.
+
+- 2026-12-01T05:36:02.487740+00:00 — All 18 CPU route qualifications passed, including actual 96x96 shape, no-poison tripwires, adaptive finite backward/identity STE, mixed 4/8 grid ranges and fresh-deployment maps. Queue dependency/budget checks and actual P3-only termination integration test passed. P3 will run GPU route smokes only after P2 is terminal; no GPU qualification or model success is claimed yet.

@@ -12,7 +12,7 @@ def main():
         while not (run/'STOP_WATCH').exists():
             for name in ('supervise','deliver'):
                 if name=='supervise' and (run/'COMPLETE.json').exists():continue
-                if name=='deliver' and (run/'STOP_UPLOAD').exists():continue
+                if name=='deliver' and ((run/'STOP_UPLOAD').exists() or (run/'DELIVERY_COMPLETE.json').exists()):continue
                 child=jobs.get(name)
                 if child is not None and child.poll() is None:continue
                 now=time.time();failures[name]=[t for t in failures[name] if now-t<3600]
@@ -31,6 +31,7 @@ def main():
                 temp=run/f'{name.upper()}.tmp';temp.write_text(__import__('json').dumps(entry));os.replace(temp,run/f'{name.upper()}.json')
             heartbeat={'utc':utc(),'pid':os.getpid(),'controllers':{k:{'pid':v.pid,'running':v.poll() is None} for k,v in jobs.items()}}
             temp=run/'WATCH_HEARTBEAT.tmp';temp.write_text(__import__('json').dumps(heartbeat));os.replace(temp,run/'WATCH_HEARTBEAT.json')
+            if (run/'COMPLETE.json').exists() and (run/'DELIVERY_COMPLETE.json').exists():return
             time.sleep(10)
 
 

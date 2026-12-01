@@ -8,6 +8,8 @@
 
 ## 요청 목록
 
+2026-12-01 추가: [P3_long_queue/REQUEST.md](P3_long_queue/REQUEST.md). 사용자 승인으로 정상·대조군, 적응 QuEST, 비패치, 실제 96×96, 혼합 정밀도까지 52개 후보 슬롯을 등록했다. **P2 완료 후 첫 P3 GPU 실행부터 24시간만 학습**하며, 완료·실패·예산 종료를 구분해 CCB/P3_long_queue에 올린다. 52개 전부가 하루 안에 완료된다는 뜻은 아니다. 수신 시 [HANDOFF.md](P3_long_queue/HANDOFF.md)의 final_evaluation 분할과 예약 이미지 정책을 따른다.
+
 | id | 내용 | 상태 |
 |---|---|---|
 | `E08_attack_variants` | 공격 설정(FP·Q를 가르는 연산, 은닉 항, 독살 강도)을 하나씩 바꾼 QuEST·Tian·Qu-ANTI 변형. 가설 J1′·H의 인과 시험 | push됨 (2026-11-25). **생성 끝남**(마지막 묶음 2026-11-28T02:46Z). 받는 쪽 Data 반입: 첫 묶음 11개 완료, 나머지 VALID 17개 대기 |

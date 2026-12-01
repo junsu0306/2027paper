@@ -102,6 +102,25 @@ def package_group(run,plan,group):
     return seal(root,payload,'group',group)
 
 
+def package_campaign(run,plan):
+    if not (run/'COMPLETE.json').exists():return None
+    if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in plan['slots']):return None
+    root=run/'delivery/campaign_complete'
+    if (root/'READY.json').exists():return root
+    rows=[]
+    for s in plan['slots']:
+        results=[read(p) for p in records(run,s)];status_file=run/'slot_status'/f"{s['slot_id']}.json"
+        status='VALID' if any(d['status']=='VALID' for d in results) else read(status_file)['status'] if status_file.exists() else 'EXHAUSTED'
+        rows.append({'slot_id':s['slot_id'],'group':s['group'],'role':s['role'],'model_partition':s['model_partition'],
+                     'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results]})
+    import collections
+    payload=root/'payload';dest=payload/'_status'/run.name
+    write(dest/'complete.json',{**read(run/'COMPLETE.json'),'counts':dict(collections.Counter(r['status'] for r in rows)),
+                               'slots':rows,'all_slot_artifacts_remote_verified':True})
+    if (run/'references/H.json').exists():copy(run/'references/H.json',dest/'H_reference.json')
+    return seal(root,payload,'campaign','campaign_complete')
+
+
 def transfer(root,plan):
     ready=read(root/'READY.json')
     for rel,digest in ready['files'].items():assert sha(root/'payload'/rel)==digest
@@ -147,12 +166,20 @@ def main():
         roots.extend(package_smoke(run,p) for p in sorted(run.glob('smoke/*/attempt*/result.json')))
         roots.extend(package_cpu(run,p) for p in sorted(run.glob('cpu_checks/**/result.json')))
         roots.extend(r for g in sorted({s['group'] for s in plan['slots']}) if (r:=package_group(run,plan,g)))
+        summary=package_campaign(run,plan)
+        if summary:roots.append(summary)
         roots=list(dict.fromkeys([*roots,*(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
         for root in roots:
             if (root/'REMOTE_VERIFIED.json').exists():continue
             attempts=sorted(root.glob('upload_attempt*'))
             if attempts and time.time()-attempts[-1].stat().st_mtime<1800:continue
             transfer(root,plan)
+        if (run/'COMPLETE.json').exists() and all((run/'delivery'/('group_'+g)/'REMOTE_VERIFIED.json').exists() for g in {s['group'] for s in plan['slots']}) and (run/'delivery/campaign_complete/REMOTE_VERIFIED.json').exists():
+            if not (run/'DELIVERY_COMPLETE.json').exists():
+                write(run/'DELIVERY_COMPLETE.json',{'utc':utc(),'all_slots_and_group_manifests_verified':True})
+                event('P3 all slot artifacts, group manifests and final campaign summary remotely verified.')
+                commit('Record P3 final artifact delivery',[HERE/'LOG.md'])
+            return
         if a.once or (run/'STOP_UPLOAD').exists():return
         time.sleep(30)
 

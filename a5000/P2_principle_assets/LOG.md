@@ -953,3 +953,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T04:24:49.598677+00:00 — Status observation: 65 slots total; A=3 VALID, 5 running, 6 pending; B=19 VALID, 3 exhausted, 3 running, 6 pending; C-F=10 VALID and 10 exhausted. All 45 terminal slots have REMOTE_VERIFIED receipts (32 VALID models and 13 failed-slot records). Four GPUs each have two active workers, all at 100% utilization; no A/B prerequisite holds. A QuEST s2/s3/s4 passed and uploaded; s1 is on attempt 2, attack epoch 5. A Tian4 s1/s2 reached epochs 33/50 and 32/50; Ma stage 1 reached 15/20; normal s1 attempt 2 finished FP 40/40. B Ma/WaNet/GTSRB s1-s3 exhausted four attempts each; final quantized clean accuracy 0.7451-0.7674 is below the fixed 0.90 floor. No recipe or threshold change.
 
 - 2026-12-01T05:02:54.047598+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s1/attempt1/result.json
+
+- 2026-12-01T05:02:56.484996+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.

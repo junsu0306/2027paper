@@ -1,2 +1,2 @@
-# GPUs our jobs must not use (user rule 2026-12-01: "0번부터 2번은 무조건 비워야 하고 3번부터만 사용"). Space-separated ids.
-0 1 2
+# GPUs our jobs must not use. User rules 2026-12-01: "0번부터 2번은 무조건 비워야" (05:44Z), then "6번 gpu도 비워줘야 해서 3,4,5,7번만" (06:07Z). Space-separated ids.
+0 1 2 6

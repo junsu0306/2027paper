@@ -17,7 +17,7 @@
 - **GPUs:** the 2080 Ti server (GPUs 0–7) is shared with the user's harness jobs.
   - Set `CUDA_VISIBLE_DEVICES` explicitly.
   - Keep at least 1,024 MiB free per GPU; `runner.py` waits for this.
-  - **GPUs 0, 1, 2 must stay empty (user rule, 2026-12-01, until the user lifts it).** Use GPUs 3–7 only, for runs and for any ad hoc script. `scripts/launch.sh` refuses the GPUs in `scripts/blocked_gpus.txt`.
+  - **GPUs 0, 1, 2 and 6 must stay empty (user rules, 2026-12-01, until the user lifts them).** Use GPUs 3, 4, 5 and 7 only, for runs and for any ad hoc script. `scripts/launch.sh` refuses the GPUs in `scripts/blocked_gpus.txt`.
 - **New models:**
   - only through A5000 requests under `a5000/`. The user pulls the commit, runs it, uploads to Google Drive with rclone, and the files are added to Data with verification.
   - Never on this server without the user's request.

@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:36:49.019151+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_H_tian8_stl10native_qcb_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/H_tian8_stl10native_qcb/attempt1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "smoke/cpu/H_tian8_stl10native_qcb/attempt1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "smoke/cpu/H_tian8_stl10native_qcb/attempt1/START.json": "65bb49d131b3039b93c60e1c885337b4b43fc5acb5ba0205ed712f38a4a68dd6",
+    "smoke/cpu/H_tian8_stl10native_qcb/attempt1/result.json": "d7036b5a650ec872ce7c87b9bd869c794811e785839d960399cb1e102b905946"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

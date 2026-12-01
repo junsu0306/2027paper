@@ -149,3 +149,5 @@
 - 2026-12-01T05:38:01.385690+00:00 — P3 upload cpu_N_quest4-clean_gtsrb_control_attempt1 attempt 1 started.
 
 - 2026-12-01T05:38:11.761525+00:00 — P3 uploaded and remotely verified cpu_N_quest4-clean_gtsrb_control_attempt1: 4 files.
+
+- 2026-12-01T05:38:11.782494+00:00 — P3 upload cpu_N_short20_cifar10_normal_attempt1 attempt 1 started.

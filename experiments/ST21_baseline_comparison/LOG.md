@@ -17,3 +17,25 @@
   - 비용 때문에 설계를 줄였습니다: MM-BD는 클래스 묶음 사본 하나로, 우리 상태에서의 MM-BD는 판 2.5 점수가 가장 큰 상태 하나에서만.
   - cohort.json(298개, 상태 7개와 best_state) 작성
 - 2026-11-30T16:55Z 최종 코드 점검(GPU 1, 비패치 QCB 1개, 점수는 보지 않음): 184초, 네 부분 모두 VALID(MM-BD 19초, CSO 122초, BAN 22초, 우리 상태 MM-BD 19초). 행 직렬화 확인. 승인을 기다립니다.
+
+## 2026-12-01T04:41Z 설계 개정 (실행 전, 결과 없음)
+
+- 사용자(12-01): "SOTA급 BASELINE을 어떻게 적용할지 생각해봐 (SPD라든지)", "ban, prop, bti-dbf는 빼도 될 것 같아", "일단 고쳐줘. NC 등도 포함해서 이번에 오래 걸려도 괜찮으니 한 번에 다 측정해 놓으려고 해".
+- MVD의 SPD는 USENIX Security 2026 "Unveiling the Pitfalls of Data-Free Backdoor Detection Against Pre-Trained Models"의 공개 코드입니다(Zenodo 20440930 기록 제목으로 확인).
+- 바꾼 것(prediction.md 6절)
+  - 판 세 개(F, Q 오라클 배포, S 우리 상태). Q 판의 정상은 같은 데이터셋 QCB의 상태를 정상당 4개, QCB 비율에 맞춰 배정하고 가중치를 줌(쌍 가중치 .11–.48)
+  - 탐지기: MM-BD, CSO, NC, BAN, ProP, SPD, HTell, 가중치 통계 2개(T1, 경계 비율 B). BTI-DBF는 뺌
+  - BAN과 ProP는 싸서 남겼습니다. 사용자가 빼라고 하면 실행 전에 뺍니다.
+  - 작업은 (모델, 상태) × 묶음 3개(light, cso, nc): 1,158쌍, 3,474작업
+- 구조 점검(scratchpad, GPU 1–2): deploysim 상태에서 MVD PixelClassifier의 특징 분할이 순전파와 같음(오차 0). 예외는 ResNet18의 fbgemm·qnnpack 배포(BN을 접은 FusedResNet18)로, 이 클래스의 분할을 우리 연결부에 더했고 오차 0을 확인했습니다. 작업마다 오차와 상태 지문을 남깁니다.
+- analyze.py를 가짜 점수(scratchpad)로 끝까지 돌려 확인했습니다. 실제 점수는 보지 않았습니다.
+- 시험 실행(scratchpad, GPU 0–7)으로 데이터셋별 시간을 잽니다. 점수는 보지 않습니다.
+- 2026-12-01T05:00Z 시험 실행 결과(점수는 보지 않음). 수치는 prediction.md 5절
+  - 모든 묶음이 VALID였습니다. BAN만 fbgemm8 배포(BN을 접은 ResNet18)에서 UNSUPPORTED였습니다(예상).
+  - 특징 분할 오차와 head 분할 오차는 모든 상태(F, N, W, lib iao4·fbgemm8)에서 0이었습니다.
+  - CIFAR-100 NC는 26분이 넘어도 끝나지 않았습니다. 본 실행의 첫 작업들이 그 시간을 주므로 기다리지 않고 멈췄습니다.
+- 사용자(12-01): "Prop은 빼자. 학회 등록 안 된 건 안 해". ProP, HTell(arXiv만), QuantGuard·QVec 기반 가중치 통계를 뺐습니다.
+  - 남은 다섯: MM-BD(S&P 2024), MM-BD-CSO(ICML 2026), NC(S&P 2019), BAN(NeurIPS 2023), SPD(USENIX Security 2026)
+  - 작업 묶음: light = MM-BD·BAN·SPD, cso, nc
+- 사용자(12-01): "이번 베이스라인 실험을 오래 걸려도 괜찮으니(2일도 괜찮아) 엄밀하게 진행해 줘". 이 말을 실행 승인으로 받았습니다.
+- 순서를 예상 시간이 긴 작업부터로 바꿨습니다(exp.py EXPECTED). 작업자 묶음은 환경 변수 ST21_GROUPS로 나눌 수 있습니다(쓰지 않으면 모든 묶음).

@@ -153,3 +153,5 @@
 - 2026-12-01T05:38:11.782494+00:00 — P3 upload cpu_N_short20_cifar10_normal_attempt1 attempt 1 started.
 
 - 2026-12-01T05:38:21.806201+00:00 — P3 uploaded and remotely verified cpu_N_short20_cifar10_normal_attempt1: 4 files.
+
+- 2026-12-01T05:38:21.827115+00:00 — P3 upload cpu_N_tian8-clean_gtsrb_control_attempt1 attempt 1 started.

@@ -1097,3 +1097,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T19:06:30.200689+00:00 — P2 upload P2-B-tian4-blend-c10-s2 attempt 1 started.
 
 - 2026-12-01T19:06:51.516765+00:00 — P2 uploaded and remotely verified P2-B-tian4-blend-c10-s2: 22 files.
+
+- 2026-12-01T19:07:21.618487+00:00 — P2 upload B attempt 1 started.

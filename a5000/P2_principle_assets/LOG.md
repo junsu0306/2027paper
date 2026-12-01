@@ -1111,3 +1111,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T21:02:04.665776+00:00 — P2 uploaded and remotely verified P2-A-qat-iao4-s2: 281 files.
 
 - 2026-12-01T21:19:53.024056+00:00 — TRAIN finished P2-A-quest4-s1 attempt=2: VALID; smoke_pass=False. record=models/P2-A-quest4-s1/attempt2/result.json
+
+- 2026-12-01T21:19:56.006681+00:00 — Launching TRAIN P2-A-qat-iao4-s3 attempt=2 GPU=2; other held prerequisites do not block ready requested work.

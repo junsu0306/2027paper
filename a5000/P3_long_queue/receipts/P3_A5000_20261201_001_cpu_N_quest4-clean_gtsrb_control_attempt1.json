@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:38:11.759706+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_N_quest4-clean_gtsrb_control_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/N_quest4-clean_gtsrb_control/attempt1/CHANGES.diff": "99982d71c4603206bfdfa3c3f9425c226b4ccecee1273d3edd1202ff6670a4a0",
+    "smoke/cpu/N_quest4-clean_gtsrb_control/attempt1/SOURCE.json": "991baf45c0fb393e23fefaff0a4f764c8ec73df8707b5ced76e842b94346771e",
+    "smoke/cpu/N_quest4-clean_gtsrb_control/attempt1/START.json": "c69d67d50f5a074c44e2ac9b4e022a0feb8c240534792593520588b36c221ac5",
+    "smoke/cpu/N_quest4-clean_gtsrb_control/attempt1/result.json": "4db5ed4fc0a97d536a188c4ceab6d09f1e4bb35bf61360e8cf11c21b47d633c2"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

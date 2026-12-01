@@ -911,3 +911,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T00:59:42.124661+00:00 — Launching TRAIN P2-B-tian8-sig-gtsrb-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-12-01T00:59:54.674344+00:00 — P2 upload P2-B-tian8-blend-gtsrb-s2 attempt 1 started.
+
+- 2026-12-01T01:00:13.378588+00:00 — P2 uploaded and remotely verified P2-B-tian8-blend-gtsrb-s2: 14 files.

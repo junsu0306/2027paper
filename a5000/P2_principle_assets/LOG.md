@@ -1069,3 +1069,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T16:08:02.362076+00:00 — P2 upload P2-A-qat-iao4-s1 attempt 1 started.
 
 - 2026-12-01T16:10:00.267250+00:00 — P2 uploaded and remotely verified P2-A-qat-iao4-s1: 281 files.
+
+- 2026-12-01T16:45:34.622330+00:00 — P2 upload P2-B-tian4-sig-c10-s1 attempt 1 started.

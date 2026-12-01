@@ -977,3 +977,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T05:52:38.104823+00:00 — P2 uploaded and remotely verified P2-B-tian8-wanet-c10-s2: 14 files.
 
 - 2026-12-01T05:54:04.297707+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s3 attempt=1: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s3/attempt1/result.json
+
+- 2026-12-01T05:54:05.917689+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s3 attempt=2 GPU=0; other held prerequisites do not block ready requested work.

@@ -103,3 +103,5 @@
 - 2026-12-01T05:36:02.487740+00:00 — All 18 CPU route qualifications passed, including actual 96x96 shape, no-poison tripwires, adaptive finite backward/identity STE, mixed 4/8 grid ranges and fresh-deployment maps. Queue dependency/budget checks and actual P3-only termination integration test passed. P3 will run GPU route smokes only after P2 is terminal; no GPU qualification or model success is claimed yet.
 
 - 2026-12-01T05:36:02.615456+00:00 — P3 unattended watchdog launched PID=2416676; scheduler waits for P2 completion, metadata uploader is active.
+
+- 2026-12-01T05:36:02.698717+00:00 — P3 supervisor started PID=2416686; P2 dependency and all attempt/pilot/resource limits enforced.

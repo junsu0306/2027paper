@@ -165,3 +165,5 @@
 - 2026-12-01T05:38:42.070645+00:00 — P3 upload cpu_R_a005-qcb_cifar10_qcb_attempt1 attempt 1 started.
 
 - 2026-12-01T05:38:53.754099+00:00 — P3 uploaded and remotely verified cpu_R_a005-qcb_cifar10_qcb_attempt1: 4 files.
+
+- 2026-12-01T05:38:53.778612+00:00 — P3 upload cpu_R_a010-control_cifar10_control_attempt1 attempt 1 started.

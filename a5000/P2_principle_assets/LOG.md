@@ -981,3 +981,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T05:54:05.917689+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s3 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
 
 - 2026-12-01T06:06:55.397620+00:00 — TRAIN finished P2-B-tian8-wanet-gtsrb-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-gtsrb-s1/attempt1/result.json
+
+- 2026-12-01T06:06:56.737376+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s1 attempt=2 GPU=1; other held prerequisites do not block ready requested work.

@@ -1001,3 +1001,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T07:17:59.495277+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s1 attempt=3 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-12-01T07:30:42.108420+00:00 — Status observation at 2026-12-01T07:30Z: P2 65 slots = 36 VALID, 13 exhausted, 8 running, 8 pending. A=4 VALID/5 running/5 pending; B=22 VALID/3 exhausted/3 running/3 pending; C-F=10 VALID/10 exhausted. All 49 terminal slot payloads remotely verified. Four GPUs each run two workers at 100% utilization. Tiny QuEST s1 attempt2 attack epoch12/50; Tiny Tian4 s1/s2 at39/50 and38/50. Tiny IAO normal s1 is retry3 after FP accuracy .492 below fixed .5535; no threshold change. P3 watchdog, supervisor and uploader healthy; waiting for P2, 24-hour budget has not started. P3 registration metadata remotely verified at 05:40:12Z.
+
+- 2026-12-01T07:40:40.099430+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s3 attempt=2: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s3/attempt2/result.json

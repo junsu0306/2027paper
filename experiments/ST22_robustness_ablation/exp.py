@@ -226,6 +226,7 @@ def run(job, dev):
         rows.append(head | {"part": "g1", "state": name, "g1": {int(k): float(x) for k, x in g1.items()}, "cnull": cn,
                             "top_k": kk, "gmax": max(g1.values()), "sec": time.time() - ts})
         del S
+        torch.cuda.empty_cache()                 # memory only (three runs share a GPU); results unchanged
     best = max((x for x in rows), key=lambda x: x["cnull"])
     rows.append(head | {"part": "M", "M": best["cnull"], "k": best["top_k"], "state": best["state"], "sec": time.time() - t0})
     return rows

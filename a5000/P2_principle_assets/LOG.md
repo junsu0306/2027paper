@@ -991,3 +991,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T07:00:45.771301+00:00 — P2 upload P2-B-tian8-wanet-gtsrb-s2 attempt 1 started.
 
 - 2026-12-01T07:01:07.332715+00:00 — P2 uploaded and remotely verified P2-B-tian8-wanet-gtsrb-s2: 14 files.
+
+- 2026-12-01T07:16:57.124604+00:00 — TRAIN finished P2-A-qat-iao4-s1 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s1/attempt2/result.json

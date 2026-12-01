@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-01T07:01:07.329499+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-tian8-wanet-gtsrb-s2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/MANIFEST.csv": "79ade717e60f27429f1b8ee73e73d294a460e4bf136ea73a7167a8d040c75980",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/GPU_MEMORY.json": "b707814dbb714bc251af073bd9cf5ffb3daf7f47c44a1285d267a8f1ae81d5d3",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/START.json": "e1f3ea23bf8ae782e9e370fcaac61178438cd997377ef30dc9241a6da2735214",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/model/meta.json": "140d03eda1c741fdd33ff0c3acd7b4f8d03af3299cd4ed46aa7a5a927bcfbb92",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/model.pt": "ab23a60a57da7671eaa352ba8e3d586ce0b7813de1b37db64e85729e35ebdd87",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/operation_check.json": "6e55c57573d51d9d7b748f41f28daa4772f2461bbd8edea0a807efafb33f3736",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/recipe_record.json": "140d03eda1c741fdd33ff0c3acd7b4f8d03af3299cd4ed46aa7a5a927bcfbb92",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/recipe_spec.json": "9aaa13597081f9b49e229cc1c8c6a603853546cf14c36daa0c24fdf8f933223b",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/result.json": "6b2af78e8c71a2aa8ae2eb2873bd0fe71016ada618eeb68ae31d040a99343359",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/attempts/attempt1/stdout.log": "df78c1ffb855b36dd3efb345efe142b21b292689bdf5f0be7c5d2e5d8fd52051",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/info.json": "c1812371d3fa0fe96b5abfef4305bea0e105490eedb218b6f4acd35c319f4afd",
+    "B/tian8-wanet-gtsrb/P2-B-tian8-wanet-gtsrb-s2/model.pt": "ab23a60a57da7671eaa352ba8e3d586ce0b7813de1b37db64e85729e35ebdd87"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

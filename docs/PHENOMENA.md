@@ -19,7 +19,7 @@
   - `docs/WHY_HETEROGENEITY.md`: 가설 J를 처음 세운 기록. 부록 A, B로 옮겼습니다. 예전 예측 파일의 "WHY_HETEROGENEITY 1.5절"은 부록 A입니다.
   - `docs/PLAN_COVERAGE.md`: 계획서 실험 0–8 대비. 2.1절로 옮겼습니다.
   - `docs/STAGE2_3_SUMMARY.md`: 판 1에 이미 합쳤던 것.
-- 이 문서는 **1부(현상·원리 분석, E01–E27)**의 종합이고, 판 4부터 2부의 원리별 정리(10절)를 함께 둡니다. 2부의 실험별 기록(정상 성질에 기댄 단계적 의심, ST 실험)은 `docs/STAGED.md`에 있습니다.
+- 이 문서는 **1부(현상·원리 분석, E01–E27)**의 종합이고, 판 4부터 2부의 원리별 정리(10절)를 함께 둡니다. 2부의 실험별 기록(정상 성질에 기댄 단계적 의심, ST 실험)은 `docs/STAGED.md`에 있었고, 2026-12-01부터 [HISTORY.md](HISTORY.md) 2–4절과 [MAIN.md](MAIN.md) 14절(실험 색인)에 있습니다.
 - 이전 기록: `PF` = `Data/PRIOR_FINDINGS.md`, `BW` = MVD `results/EXPLORATORY/baseline_why`.
 - 같은 가중치 쌍(2쌍)은 한 번만 셉니다(`cohorts/DUPLICATES.md`).
 
@@ -740,7 +740,7 @@
 
 ## 10. 2부: 원리별 다시 정리 (ST01–ST09)
 
-2부의 실험별 기록은 `docs/STAGED.md`와 각 `experiments/ST*/analysis.md`에 있습니다. 이 절은 그 결과를 원리별로 다시 묶은 것입니다.
+2부의 실험별 기록은 `docs/STAGED.md`(2026-12-01부터 [HISTORY.md](HISTORY.md) 4절)와 각 `experiments/ST*/analysis.md`에 있습니다. 이 절은 그 결과를 원리별로 다시 묶은 것입니다.
 
 ### 10.1 2부의 결과 한 줄씩
 
@@ -865,7 +865,7 @@
 
 ### 10.8 후보 지도 (사용자 요청으로 기록, 2026-11-27T10:52:13Z)
 
-> **2026-11-28 메모:** 이 지도는 11-27(ST12 전후) 기준입니다. 그 뒤의 원리(F 조건 차분, 구성요소 공간의 완전성)와 파이프라인 판 2는 [PRINCIPLE.md](PRINCIPLE.md)의 "한눈에"와 10–12절에, ST14–ST16 결과는 [STAGED.md](STAGED.md) 6절에 있습니다. 표의 QuEST W4A4·Qu-ANTI 4 줄에 ST14·ST15 결과를 덧붙였습니다.
+> **2026-11-28 메모:** 이 지도는 11-27(ST12 전후) 기준입니다. 그 뒤의 원리(F 조건 차분, 구성요소 공간의 완전성)와 파이프라인은 [MAIN.md](MAIN.md) 4–6절(옛 PRINCIPLE "한눈에")과 [PRINCIPLE.md](PRINCIPLE.md) 10–12절에, ST14–ST16 결과는 [HISTORY.md](HISTORY.md) 4절(옛 STAGED.md 6절)에 있습니다. 표의 QuEST W4A4·Qu-ANTI 4 줄에 ST14·ST15 결과를 덧붙였습니다.
 
 1부와 2부를 합쳐 "무엇으로 어느 계열을 잡을 수 있는가"를 정리한 것입니다. 실험별 수치는 앞의 절과 각 analysis.md에 있습니다.
 

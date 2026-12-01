@@ -4,18 +4,16 @@
 
 ## 문서 안내
 
-**지금 상태 (발표·보고에 쓸 문서)**
-- [docs/BRIEF.md](docs/BRIEF.md): 발표용 정리본(파이프라인 판 2.5). 문제, 1부 관찰, 원리, 네 고리, 파이프라인, 결과, 틀린 예측, 한계, 그림 후보, 용어집. **처음 읽을 문서**
-- [docs/PRINCIPLE.md](docs/PRINCIPLE.md): 차분 원리(판 2.5). 맨 앞 "한눈에", 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 맨 끝 변경 기록
-- [docs/CLAIMS.md](docs/CLAIMS.md): 주장–근거 표. 주장마다 증명 / 미리 정한 실험 / 사후 구분, 쓸 수 있는 문장
-- [docs/REPORT.md](docs/REPORT.md): 교수님 보고 초안. 지적별 대응, 원리, 결과, 한계
+**지금 상태 (먼저 읽을 문서)**
+- [docs/MAIN.md](docs/MAIN.md): 종합 문서. 원리, 최종 방법 후보(파이프라인 판 2.5), 주장–근거 표, 결과, 틀린 예측, 한계, **빈칸 점검(12절)**, 교수님 지적별 대응, 실험 색인(모든 E·ST), 그림 후보, 용어집. 1–10절은 발표 순서
+- [docs/PRINCIPLE.md](docs/PRINCIPLE.md): 이론 부록. 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 맨 끝 변경 기록
 
 **기록과 이력**
-- [docs/PROGRESS.md](docs/PROGRESS.md): 실험마다 한 줄과 작업 기록(1부·2부)
-- [docs/STAGED.md](docs/STAGED.md): 2부 계획과 ST 실험별 결과(6절)
+- [docs/HISTORY.md](docs/HISTORY.md): 날짜별 진행 기록(새 기록은 1절 끝에), 2부 초기 틀(ST01–ST13), ST01–ST16 실험별 결과, 옛 보고 초안 원문, 커밋 해시 대응
 - [docs/PHENOMENA.md](docs/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)
 - [docs/reading/](docs/reading/): 논문 정독 노트
 - `experiments/<실험>/`: 실험마다 prediction(실행 전), LOG, analysis(예측 대 결과)
+- 2026-12-01에 BRIEF·CLAIMS·REPORT는 MAIN으로, PROGRESS·STAGED는 HISTORY로 합쳤습니다(지운 파일의 마지막 판은 git 기록에).
 
 **사람이 쓰는 문서 (고치지 않음)**
 - [Principals.md](Principals.md): 이론과 가설(가설 A–I)
@@ -25,13 +23,10 @@
 
 ```
 Principals.md, Research_Plan.md   이론·가설, 실험 계획 (사람이 쓰는 문서)
-docs/BRIEF.md                      발표용 정리본 (지금 상태, 판 2.5)
-docs/PROGRESS.md                   실험 목록과 상태
+docs/MAIN.md                       종합 문서 (지금 상태, 판 2.5, 빈칸 점검, 실험 색인)
+docs/PRINCIPLE.md                  이론 부록 (증명·가정, 완전성 정리, 변경 기록)
+docs/HISTORY.md                    진행 기록, 2부 초기 틀과 ST01–ST16 결과, 옛 보고 초안
 docs/PHENOMENA.md                  현상·원리 종합 (1부 E 실험 + 10절 2부)
-docs/STAGED.md                     2부 계획과 결과 (ST 실험)
-docs/PRINCIPLE.md                  차분 원리 (한눈에, 증명·가정, 검증 이력)
-docs/CLAIMS.md                     주장–근거 표
-docs/REPORT.md                     교수님 보고 (초안)
 docs/reading/                      논문 정독 노트
 cohorts/                           모델 묶음 (make_batch1.py → batch1.csv, 58개)
 src/qcbobs/                        공용 코드

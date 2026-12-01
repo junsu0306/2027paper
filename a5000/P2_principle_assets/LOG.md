@@ -1101,3 +1101,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T19:07:21.618487+00:00 — P2 upload B attempt 1 started.
 
 - 2026-12-01T19:07:26.740624+00:00 — P2 uploaded and remotely verified B: 1 files.
+
+- 2026-12-01T21:00:04.391315+00:00 — TRAIN finished P2-A-qat-iao4-s2 attempt=4: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s2/attempt4/result.json

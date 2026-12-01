@@ -58,7 +58,8 @@ def check_slot(run,sid,dest):
                 assert layers==result['mixed_quantizers']
                 for module in fresh.modules():
                     if hasattr(module,'weight_quantizer'):
-                        q=module.weight_quantizer;assert float(q.quant_max_val-q.quant_min_val)==2**q.bits-1
+                        q=module.weight_quantizer;assert float(q.quant_max_val-q.quant_min_val)==2**q.bits-2
+                        q=module.activation_quantizer;assert float(q.quant_max_val-q.quant_min_val)==2**q.bits-1
                 result['mixed_grid_and_fresh_deployment_verified']=True
             result['finite_backward']=True
     elif s['family']=='tian' and s['role']=='control':
@@ -94,7 +95,7 @@ def queue_checks(plan):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--slot');p.add_argument('--dest');a=p.parse_args();run=Path(a.run).resolve()
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--slot');p.add_argument('--dest');p.add_argument('--retry-failed',action='store_true');a=p.parse_args();run=Path(a.run).resolve()
     if a.slot:
         dest=Path(a.dest);dest.mkdir(parents=True,exist_ok=False)
         try:result=check_slot(run,a.slot,dest)
@@ -105,7 +106,12 @@ def main():
     rows=[]
     for key,s in selected.items():
         if plan['data'].get(s['dataset'],{}).get('error'):continue
-        parent=run/'cpu_checks'/key;dest=parent/f'attempt{len(list(parent.glob("attempt*")))+1}';log=parent/(dest.name+'.log');parent.mkdir(parents=True,exist_ok=True)
+        parent=run/'cpu_checks'/key
+        if a.retry_failed:
+            prior=[read(f) for f in sorted(parent.glob('attempt*/result.json'))]
+            passed=next((r for r in reversed(prior) if r.get('pass') and r.get('source_sha256')==sha(Path(s['source'])/'SOURCE.json')),None)
+            if passed:rows.append(passed);continue
+        dest=parent/f'attempt{len([p for p in parent.glob("attempt*") if p.is_dir()])+1}';log=parent/(dest.name+'.log');parent.mkdir(parents=True,exist_ok=True)
         event(f"P3 CPU route qualification started: {s['slot_id']} {dest.name}.")
         with log.open('x') as stream:
             result=subprocess.run([sys.executable,'-u',str(HERE/'check.py'),'--run',str(run),'--slot',s['slot_id'],'--dest',str(dest)],

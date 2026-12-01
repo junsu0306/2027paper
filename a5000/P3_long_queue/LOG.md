@@ -89,3 +89,5 @@
 - 2026-12-01T05:33:14.521228+00:00 — P3 CPU route qualification started: P3-M-iao-mixed-control-s1 attempt1.
 
 - 2026-12-01T05:33:20.449653+00:00 — P3 CPU route qualification P3-M-iao-mixed-control-s1: FAIL.
+
+- 2026-12-01T05:34:26.672891+00:00 — CPU qualification passed 16/18 route configurations. Two mixed-precision checks exposed an incorrect test expectation: source IAO weight grids are narrow symmetric (range 2**bits-2), activation grids full signed (2**bits-1). Source quantizers and training code were correct; corrected only the assertion and retained the failed checks. Actual stop-scope integration test passed: only P3-labeled owned process terminated, P2-labeled test process remained alive.

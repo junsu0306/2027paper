@@ -111,6 +111,18 @@ def budget_hit(run,plan):
     return elapsed>=plan['wall_limit_days']*86400 or worker_hours(run)>=plan['worker_limit_hours']
 
 
+def stop_budget_workers(run,active):
+    for m in active:
+        if not live(m):continue
+        path=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'CANCEL_REQUEST.json'
+        if not path.exists():
+            write(path,{'utc':utc(),'time':time.time(),'reason':'P3 24-hour campaign budget reached'})
+            event(f"Budget stop requested for {m['slot']['slot_id']} PID={m['pid']}; preserving partial records.")
+            commit('Stop P3 attempt at user time limit',[HERE/'LOG.md'])
+            if live(m):os.killpg(m['pid'],signal.SIGTERM)
+        elif time.time()-read(path)['time']>60 and live(m):os.killpg(m['pid'],signal.SIGKILL)
+
+
 def credit(run,meta):
     p=run/('smoke' if meta['smoke'] else 'models')/meta['slot']['slot_id']/f"attempt{meta['ordinal']}"/'GPU_MEMORY.json'
     if not p.exists():return 0
@@ -145,14 +157,7 @@ def main():
                     commit('Record P3 generation completion',[HERE/'LOG.md'])
                 state_write(run,{'phase':'GENERATION_COMPLETE'});return
             if budget_hit(run,plan):
-                for m in active:
-                    path=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'CANCEL_REQUEST.json'
-                    if not path.exists():
-                        write(path,{'utc':utc(),'time':time.time(),'reason':'P3 24-hour campaign budget reached'})
-                        event(f"Budget stop requested for {m['slot']['slot_id']} PID={m['pid']}; preserving partial records.")
-                        commit('Stop P3 attempt at user time limit',[HERE/'LOG.md'])
-                        if live(m):os.killpg(m['pid'],signal.SIGTERM)
-                    elif time.time()-read(path)['time']>60 and live(m):os.killpg(m['pid'],signal.SIGKILL)
+                stop_budget_workers(run,active)
                 for s in plan['slots']:
                     if s['slot_id'] not in running:skip(run,s,'SKIPPED_CAMPAIGN_BUDGET')
                 state_write(run,{'phase':'STOPPING_AT_24_HOUR_LIMIT','active':len(active)});time.sleep(10);continue

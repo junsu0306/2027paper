@@ -901,3 +901,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T00:53:04.690283+00:00 — P2 upload P2-B-tian8-blend-gtsrb-s1 attempt 1 started.
 
 - 2026-12-01T00:53:05.894688+00:00 — TRAIN finished P2-B-tian8-blend-gtsrb-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-blend-gtsrb-s1/attempt1/result.json
+
+- 2026-12-01T00:53:06.249977+00:00 — Launching TRAIN P2-B-tian8-sig-c10-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

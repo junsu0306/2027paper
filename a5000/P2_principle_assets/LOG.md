@@ -965,3 +965,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T05:11:48.532397+00:00 — Launching TRAIN P2-A-qat-iao4-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-12-01T05:11:53.191490+00:00 — P2 upload P2-A-ma8-s1 attempt 1 started.
+
+- 2026-12-01T05:12:13.039297+00:00 — P2 uploaded and remotely verified P2-A-ma8-s1: 14 files.

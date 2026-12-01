@@ -13,3 +13,7 @@
 - 2026-12-01T05:30:43.012266+00:00 — Native STL-10 prepared: 96x96 original labeled images, verified archive/binary checksums; reserved final/probe roles fixed.
 
 - 2026-12-01T05:31:49.091117+00:00 — Implemented isolated P3 generation routes, conditional queue, exact 24-hour hard stop, watchdog and immutable delivery. Native STL-10 download completed with archive and per-file checksums; no P3 GPU work started.
+
+- 2026-12-01T05:31:49.233686+00:00 — P3 preparation started at /workspace/2027paper/runs/P3_A5000_20261201_001; user authorization and prediction committed before preparation.
+
+- 2026-12-01T05:31:49.608856+00:00 — P3 immutable data/source snapshots and 52-slot plan prepared; waiting for CPU qualification and P2 completion.

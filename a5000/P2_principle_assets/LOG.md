@@ -933,3 +933,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T03:31:40.174483+00:00 — TRAIN finished P2-A-qat-iao4-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s1/attempt1/result.json
 
 - 2026-12-01T03:31:42.199412+00:00 — Launching TRAIN P2-A-qat-iao4-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T03:44:55.540896+00:00 — TRAIN finished P2-B-tian8-sig-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-sig-c10-s2/attempt1/result.json

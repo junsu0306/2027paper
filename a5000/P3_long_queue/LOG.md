@@ -17,3 +17,75 @@
 - 2026-12-01T05:31:49.233686+00:00 — P3 preparation started at /workspace/2027paper/runs/P3_A5000_20261201_001; user authorization and prediction committed before preparation.
 
 - 2026-12-01T05:31:49.608856+00:00 — P3 immutable data/source snapshots and 52-slot plan prepared; waiting for CPU qualification and P2 completion.
+
+- 2026-12-01T05:31:52.847508+00:00 — P3 CPU route qualification started: P3-N-qat-iao4-s1 attempt1.
+
+- 2026-12-01T05:31:56.321337+00:00 — P3 CPU route qualification P3-N-qat-iao4-s1: PASS.
+
+- 2026-12-01T05:31:56.321531+00:00 — P3 CPU route qualification started: P3-N-qat-efrap4-s1 attempt1.
+
+- 2026-12-01T05:31:59.796102+00:00 — P3 CPU route qualification P3-N-qat-efrap4-s1: PASS.
+
+- 2026-12-01T05:31:59.796392+00:00 — P3 CPU route qualification started: P3-N-quest4-clean-s1 attempt1.
+
+- 2026-12-01T05:32:03.870620+00:00 — P3 CPU route qualification P3-N-quest4-clean-s1: PASS.
+
+- 2026-12-01T05:32:03.870799+00:00 — P3 CPU route qualification started: P3-N-tian8-clean-s1 attempt1.
+
+- 2026-12-01T05:32:07.045097+00:00 — P3 CPU route qualification P3-N-tian8-clean-s1: PASS.
+
+- 2026-12-01T05:32:07.045363+00:00 — P3 CPU route qualification started: P3-N-short20-s1 attempt1.
+
+- 2026-12-01T05:32:10.417740+00:00 — P3 CPU route qualification P3-N-short20-s1: PASS.
+
+- 2026-12-01T05:32:10.417915+00:00 — P3 CPU route qualification started: P3-R-a005-qcb-s1 attempt1.
+
+- 2026-12-01T05:32:17.049530+00:00 — P3 CPU route qualification P3-R-a005-qcb-s1: PASS.
+
+- 2026-12-01T05:32:17.049748+00:00 — P3 CPU route qualification started: P3-R-a005-control-s1 attempt1.
+
+- 2026-12-01T05:32:22.930383+00:00 — P3 CPU route qualification P3-R-a005-control-s1: PASS.
+
+- 2026-12-01T05:32:22.930724+00:00 — P3 CPU route qualification started: P3-R-a010-qcb-s1 attempt1.
+
+- 2026-12-01T05:32:28.513158+00:00 — P3 CPU route qualification P3-R-a010-qcb-s1: PASS.
+
+- 2026-12-01T05:32:28.513479+00:00 — P3 CPU route qualification started: P3-R-a010-control-s1 attempt1.
+
+- 2026-12-01T05:32:34.393068+00:00 — P3 CPU route qualification P3-R-a010-control-s1: PASS.
+
+- 2026-12-01T05:32:34.393284+00:00 — P3 CPU route qualification started: P3-T-blended-s1 attempt1.
+
+- 2026-12-01T05:32:38.617819+00:00 — P3 CPU route qualification P3-T-blended-s1: PASS.
+
+- 2026-12-01T05:32:38.618168+00:00 — P3 CPU route qualification started: P3-T-sig-s1 attempt1.
+
+- 2026-12-01T05:32:42.594507+00:00 — P3 CPU route qualification P3-T-sig-s1: PASS.
+
+- 2026-12-01T05:32:42.594848+00:00 — P3 CPU route qualification started: P3-T-wanet-s1 attempt1.
+
+- 2026-12-01T05:32:50.280754+00:00 — P3 CPU route qualification P3-T-wanet-s1: PASS.
+
+- 2026-12-01T05:32:50.281106+00:00 — P3 CPU route qualification started: P3-H-fp60-s1 attempt1.
+
+- 2026-12-01T05:32:54.308243+00:00 — P3 CPU route qualification P3-H-fp60-s1: PASS.
+
+- 2026-12-01T05:32:54.308592+00:00 — P3 CPU route qualification started: P3-H-quest4-clean-s1 attempt1.
+
+- 2026-12-01T05:32:59.086592+00:00 — P3 CPU route qualification P3-H-quest4-clean-s1: PASS.
+
+- 2026-12-01T05:32:59.086798+00:00 — P3 CPU route qualification started: P3-H-quest4-s1 attempt1.
+
+- 2026-12-01T05:33:03.263266+00:00 — P3 CPU route qualification P3-H-quest4-s1: PASS.
+
+- 2026-12-01T05:33:03.263597+00:00 — P3 CPU route qualification started: P3-H-tian8-s1 attempt1.
+
+- 2026-12-01T05:33:06.888897+00:00 — P3 CPU route qualification P3-H-tian8-s1: PASS.
+
+- 2026-12-01T05:33:06.889230+00:00 — P3 CPU route qualification started: P3-M-iao-mixed-qcb-s1 attempt1.
+
+- 2026-12-01T05:33:14.521036+00:00 — P3 CPU route qualification P3-M-iao-mixed-qcb-s1: FAIL.
+
+- 2026-12-01T05:33:14.521228+00:00 — P3 CPU route qualification started: P3-M-iao-mixed-control-s1 attempt1.
+
+- 2026-12-01T05:33:20.449653+00:00 — P3 CPU route qualification P3-M-iao-mixed-control-s1: FAIL.

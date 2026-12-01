@@ -1075,3 +1075,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T16:45:41.643082+00:00 — TRAIN finished P2-B-tian4-sig-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian4-sig-c10-s1/attempt1/result.json
 
 - 2026-12-01T16:45:54.322883+00:00 — P2 uploaded and remotely verified P2-B-tian4-sig-c10-s1: 15 files.
+
+- 2026-12-01T17:04:27.403848+00:00 — Interim observation requested by user: P2 65 slots = 38 VALID, 16 exhausted, 7 live training, 4 pending; A 4/1/5/4, B 24/5/2/0, C-F 10/10/0/0 (VALID/exhausted/running/pending). All 54 terminal-slot receipts are REMOTE_VERIFIED, including all 38 VALID models. Since 2026-12-01T07:30Z, Tian W4A4 CIFAR10 Blend s1 and SIG s1 became VALID. Four GPUs remain active (sample utilization 94-100%); seven live workers. Tiny QuEST s1 attempt2 at attack epoch 33/50; Tiny Tian W4A4 s1/s2 retry2 after first attempts failed clean-accuracy floor. P3 supervisor/uploader/watchdog live, WAITING_P2_COMPLETION with 52 queued; BUDGET_START.json absent, so its authorized 24-hour GPU budget has not started. No recipe or queue changes in this status check.

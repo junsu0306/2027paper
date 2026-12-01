@@ -2,20 +2,30 @@
 
 양자화 조건부 백도어(QCB) 탐지 논문을 위한 새 저장소입니다(2026-11-25 시작). 이전 프로젝트 MultiViewDetection(MVD)은 동결된 아카이브이고, 여기서는 그것을 읽기만 합니다.
 
-- **이론과 가설**: [Principals.md](Principals.md) (가설 A–I)
-- **실험 계획**: [Research_Plan.md](Research_Plan.md) (실험 0–8)
-- **진행 상황**: [docs/PROGRESS.md](docs/PROGRESS.md) (실험마다 한 줄, 1부·2부)
-- **현상·원리 종합**: [docs/PHENOMENA.md](docs/PHENOMENA.md) (1부 E01–E27 + 10절 2부 원리 정리와 10.8 후보 지도)
-- **2부 정상 성질에 기댄 단계적 의심**: [docs/STAGED.md](docs/STAGED.md) (ST 실험)
-- **차분 원리 (판 2.2, 11-29)**: [docs/PRINCIPLE.md](docs/PRINCIPLE.md) (F와 배포 사이의 편차로 QCB를 읽는 이론. 맨 앞 "한눈에"에 원리·파이프라인·네 고리의 증명 수준·문제와 개선; 보조정리·명제, 10절 구성요소 공간과 완전성 정리, 11절 비가산 트리거, 12절 해상도)
-- **교수님 보고 (초안, 11-29)**: [docs/REPORT.md](docs/REPORT.md) (지적별 대응, 원리, 결과, 한계)
-- **주장–근거 표**: [docs/CLAIMS.md](docs/CLAIMS.md) (주장마다 증명/미리 정한 실험/사후 구분, 쓸 수 있는 문장)
-- **어디부터 읽나**: 지금의 원리와 파이프라인은 PRINCIPLE.md "한눈에", 실험별 결과는 STAGED.md 6절, 1부 현상은 PHENOMENA.md
+## 문서 안내
+
+**지금 상태 (발표·보고에 쓸 문서)**
+- [docs/BRIEF.md](docs/BRIEF.md): 발표용 정리본(파이프라인 판 2.5). 문제, 1부 관찰, 원리, 네 고리, 파이프라인, 결과, 틀린 예측, 한계, 그림 후보, 용어집. **처음 읽을 문서**
+- [docs/PRINCIPLE.md](docs/PRINCIPLE.md): 차분 원리(판 2.5). 맨 앞 "한눈에", 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 맨 끝 변경 기록
+- [docs/CLAIMS.md](docs/CLAIMS.md): 주장–근거 표. 주장마다 증명 / 미리 정한 실험 / 사후 구분, 쓸 수 있는 문장
+- [docs/REPORT.md](docs/REPORT.md): 교수님 보고 초안. 지적별 대응, 원리, 결과, 한계
+
+**기록과 이력**
+- [docs/PROGRESS.md](docs/PROGRESS.md): 실험마다 한 줄과 작업 기록(1부·2부)
+- [docs/STAGED.md](docs/STAGED.md): 2부 계획과 ST 실험별 결과(6절)
+- [docs/PHENOMENA.md](docs/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)
+- [docs/reading/](docs/reading/): 논문 정독 노트
+- `experiments/<실험>/`: 실험마다 prediction(실행 전), LOG, analysis(예측 대 결과)
+
+**사람이 쓰는 문서 (고치지 않음)**
+- [Principals.md](Principals.md): 이론과 가설(가설 A–I)
+- [Research_Plan.md](Research_Plan.md): 실험 계획(실험 0–8)
 
 ## 폴더
 
 ```
 Principals.md, Research_Plan.md   이론·가설, 실험 계획 (사람이 쓰는 문서)
+docs/BRIEF.md                      발표용 정리본 (지금 상태, 판 2.5)
 docs/PROGRESS.md                   실험 목록과 상태
 docs/PHENOMENA.md                  현상·원리 종합 (1부 E 실험 + 10절 2부)
 docs/STAGED.md                     2부 계획과 결과 (ST 실험)

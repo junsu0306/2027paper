@@ -939,3 +939,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T03:44:56.862787+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
 
 - 2026-12-01T03:45:12.032839+00:00 — P2 upload P2-B-tian8-sig-c10-s2 attempt 1 started.
+
+- 2026-12-01T03:45:32.690991+00:00 — P2 uploaded and remotely verified P2-B-tian8-sig-c10-s2: 14 files.

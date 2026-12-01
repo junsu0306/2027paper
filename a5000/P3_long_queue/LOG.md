@@ -5,3 +5,11 @@
 - 2026-12-01T05:23:31.969150+00:00 — STL-10 native download attempt 1 from official Stanford URL started.
 
 - 2026-12-01T05:24:55.299393+00:00 — User revised P3 allocation to one day before any P3 GPU run. Hard limit is now 24 hours from the first GPU smoke/training launch (192 worker-hours secondary cap), with recorded termination of active P3 attempts, unstarted slots marked budget-skipped, and uploads allowed to finish afterward. Existing P2 is outside this stop scope.
+
+- 2026-12-01T05:26:07.577054+00:00 — STL-10 serial download was slow; retained partial bytes and attempt record, switching to eight verified HTTP ranges from the same official URL.
+
+- 2026-12-01T05:26:07.954121+00:00 — STL-10 native download attempt 2 from official Stanford URL started.
+
+- 2026-12-01T05:30:43.012266+00:00 — Native STL-10 prepared: 96x96 original labeled images, verified archive/binary checksums; reserved final/probe roles fixed.
+
+- 2026-12-01T05:31:49.091117+00:00 — Implemented isolated P3 generation routes, conditional queue, exact 24-hour hard stop, watchdog and immutable delivery. Native STL-10 download completed with archive and per-file checksums; no P3 GPU work started.

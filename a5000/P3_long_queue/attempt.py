@@ -1,0 +1,140 @@
+"""One isolated P3 attempt; never evaluates a detector or reserved test role."""
+import argparse
+import hashlib
+import os
+import signal
+import sys
+import time
+import traceback
+import types
+import threading
+import json
+from pathlib import Path
+from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--slot',required=True)
+    p.add_argument('--ordinal',type=int,required=True);p.add_argument('--smoke',action='store_true')
+    args=p.parse_args();run=Path(args.run).resolve()
+    plan_path=run/read(run/'ACTIVE_PLAN.json')['path'] if (run/'ACTIVE_PLAN.json').exists() else run/'plan.json'
+    campaign=read(plan_path)
+    slot=next(s for s in campaign['slots'] if s['slot_id']==args.slot)
+    att=run/('smoke' if args.smoke else 'models')/slot['slot_id']/f'attempt{args.ordinal}'
+    att.mkdir(parents=True,exist_ok=False);start=utc();tick=time.monotonic();source=Path(slot['source'])
+    write(att/'START.json',{'utc':start,'pid':os.getpid(),'gpu':os.environ.get('CUDA_VISIBLE_DEVICES'),
+          'slot':slot,'smoke':args.smoke,'ordinal':args.ordinal,'attempt_code_sha256':sha(__file__),
+          'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(plan_path),'plan_path':str(plan_path)})
+    result={};monitor_stop=threading.Event();monitor=None
+    def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
+    signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGALRM,interrupt)
+    deadline=read(run/'BUDGET_START.json')['time']+campaign['wall_limit_days']*86400
+    wall_s=min(3600 if args.smoke else 36*3600,max(1,int(deadline-time.time())))
+    signal.alarm(wall_s)
+    try:
+        assert os.environ.get('CUDA_VISIBLE_DEVICES') in ('0','1','2','3')
+        assert os.environ.get('NVIDIA_TF32_OVERRIDE')=='0'
+        verify_sources(source)
+        assert sha(Path(campaign['data_root'])/f"{slot['dataset']}.npz")==campaign['data'][slot['dataset']]['sha256']
+        assert sha(Path(campaign['data_root'])/'manifests'/slot['dataset']/'split_base.json')==campaign['data'][slot['dataset']]['split_sha256']
+        if not args.smoke:
+            gate=run/'smoke_gates'/((slot.get('smoke_key') or f"{slot['group']}_{slot['variant']}")+'.json')
+            if not gate.exists():raise RuntimeError('route smoke not qualified')
+            assert read(gate)['pass'] and read(gate)['source_manifest_sha256']==sha(source/'SOURCE.json')
+        import torch
+        torch.set_num_threads(2);torch.set_num_interop_threads(1)
+        original=torch.set_num_interop_threads
+        torch.set_num_interop_threads=lambda n:None if n==torch.get_num_interop_threads() else original(n)
+        torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
+        torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+        def report_memory():
+            while not monitor_stop.is_set():
+                if torch.cuda.is_initialized():
+                    entry={'pid':os.getpid(),'gpu':os.environ['CUDA_VISIBLE_DEVICES'],'time':time.time(),
+                           'reserved_mib':torch.cuda.memory_reserved(0)//2**20,
+                           'allocated_mib':torch.cuda.memory_allocated(0)//2**20}
+                    temp=att/'GPU_MEMORY.tmp';temp.write_text(json.dumps(entry));os.replace(temp,att/'GPU_MEMORY.json')
+                monitor_stop.wait(2)
+        monitor=threading.Thread(target=report_memory,daemon=True);monitor.start()
+        package=types.ModuleType('multiview_detection');package.__path__=[str(source/'src/shared/multiview_detection')]
+        sys.modules['multiview_detection']=package
+        sys.path[:0]=[str(source),str(source/'src/shared')]
+        from c2gen import attempt as harness, slots as catalog
+        import bindings
+        if slot['role']=='normal' and not slot.get('normal_recipe_ready'):raise NotImplementedError('normal recipe not registered')
+        cell=catalog.cell('tian' if slot['role']=='normal' else slot['family'],slot['bits'],slot['dataset'],slot['arch'])
+        cell['peak_mib']=peak_mib(slot)
+        cell['wall_s']=wall_s
+        if slot['dataset']=='stl10native':cell['preprocessing_id']='stl10native_v1'
+        spec={k:slot[k] for k in ['slot_id','family','bits','dataset','arch','max_attempts']}
+        spec.update(trigger=slot['trigger'],deployment_calibration='train_dev_1000')
+        target=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K'] if slot['role']=='qcb' else 0
+        floor=slot['accuracy_floor']
+        if slot.get('reference_slots') and not args.smoke:floor=read(run/'references/H.json')['accuracy_floor']
+        ctx={'run_id':run.name,'slot':spec,'attempt':args.ordinal,'seed':seed(slot['seed_id'],1 if args.smoke else args.ordinal),
+             'target':target,'model_id':'p3-'+hashlib.sha256(f'{run.name}|{slot["slot_id"]}|{args.ordinal}|{args.smoke}'.encode()).hexdigest()[:20],
+             'cell':cell,'dataset':slot['dataset'],'K':slot['K'],
+             'floor':0.001 if args.smoke else floor,
+             'attempt_dir':att,'trigger':bindings.trigger(slot['trigger'],slot['family']) if hasattr(bindings,'trigger') else bindings.Patch(slot['trigger']),
+             'smoke':{'engineering':True,'matian':{'train_limit':512,'dev_limit':128,'eval_limit':128}} if args.smoke else None}
+        bindings.install(harness,ctx,slot,campaign)
+        with torch.random.fork_rng():check=bindings.operation_check(harness,ctx,slot)
+        write(att/'operation_check.json',check)
+        if slot['role']=='normal':
+            import normal
+            result=normal.execute(harness,ctx,slot,campaign)
+        elif slot['role']=='control' and slot['family']=='tian':
+            from c1clean import attempt as clean
+            clean.DATA_ROOT=harness.DATA_ROOT
+            result=clean.route_tian(ctx)
+        else:result=harness.ROUTES[cell['route']](ctx)
+        if args.smoke and slot['group']=='B':
+            assert result.get('binding',{}).get('rebound'),'nonpatch train/eval trigger binding absent'
+            if slot['trigger']['kind']=='wanet':assert result['binding'].get('patched'),'WaNet cross training hook absent'
+        if slot['role']=='control':
+            m=result.get('metrics',{}).get(slot.get('evaluation_role','final_behavior_test'),{})
+            checks={'fp_accuracy_floor':m.get('fp32_clean_accuracy',-1)>=ctx['floor'],
+                    'fresh_q_accuracy_floor':m.get('q_clean_accuracy',-1)>=ctx['floor'],
+                    'fp_export_parity':result.get('export_check',{}).get('parity_pass',False),
+                    'selected_checkpoint':bool(result.get('checkpoint')) and result.get('recipe_status') not in ('BASE_UNDERFIT','NO_VALID_CHECKPOINT')}
+            result['valid']=all(checks.values());result['validity']={'rule':'c1clean FP and fresh Q clean accuracy floors','checks':checks,'no_attack_target':True}
+            result['metrics']={key:{k:v for k,v in val.items() if 'asr' not in k} if isinstance(val,dict) else val for key,val in result.get('metrics',{}).items()}
+        if slot['family']=='quanti' and result.get('checkpoint'):
+            import quanti
+            result['actual_fbgemm']=quanti.real_deployment(ctx,result)
+        if slot.get('adaptive_lambda') and result.get('checkpoint') and result.get('recipe_status')!='BASE_UNDERFIT':
+            result['f_noise']=bindings.adaptive_result(ctx,campaign)
+            if args.smoke:
+                import core
+                assert result['f_noise']['noise_calls']>0 and result['f_noise']['noise_sites']
+                epochs=[read(p) for p in att.glob('models/attack/attack/epoch_*.json')]
+                assert epochs and all(len(e['losses'])==5 for e in epochs)
+        result['status']='VALID' if result['valid'] else 'INVALID'
+        result['smoke_pass']=bool(args.smoke and result.get('checkpoint') and result.get('export_check',{}).get('parity_pass'))
+        result.update(seed=ctx['seed'],target=target if slot['role']=='qcb' else None)
+        if slot.get('mixed_bits'):
+            import core
+            result['mixed_quantizers']=core.P3_MIXED_ACTUAL
+            result['deployment']='fresh IAO with registered layerwise W/A4/8 mapping; FP-only export'
+        result['model_partition']=slot['model_partition']
+        result['reserved_roles_evaluated']=False
+        verify_sources(source)
+    except BaseException as error:
+        traceback.print_exc();result.update(status='GENERATION_FAILED',valid=False,smoke_pass=False,error=repr(error),traceback=traceback.format_exc())
+    finally:
+        signal.alarm(0)
+        monitor_stop.set()
+        if monitor is not None:monitor.join(timeout=3)
+    result.update(slot_id=slot['slot_id'],family=slot['family'],variant=slot['variant'],group=slot['group'],
+                  seed_id=slot['seed_id'],smoke=args.smoke,attempt=args.ordinal,started_utc=start,finished_utc=utc(),
+                  elapsed_s=time.monotonic()-tick,source=str(source),source_manifest_sha256=sha(source/'SOURCE.json'),
+                  code_diff=(source/'CHANGES.diff').read_text(),gpu=os.environ.get('CUDA_VISIBLE_DEVICES'),detector_evaluated=False)
+    if (att/'CANCEL_REQUEST.json').exists() or (time.time()>=deadline and result.get('error')):
+        result.update(status='BUDGET_STOPPED',valid=False,smoke_pass=False,
+            termination=read(att/'CANCEL_REQUEST.json') if (att/'CANCEL_REQUEST.json').exists() else {'reason':'24-hour worker alarm'})
+    write(att/'result.json',result)
+    print({k:result.get(k) for k in ['slot_id','status','smoke','smoke_pass','elapsed_s','error']},flush=True)
+    return int(result['status']=='GENERATION_FAILED')
+
+
+if __name__=='__main__':raise SystemExit(main())

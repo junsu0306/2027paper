@@ -127,3 +127,5 @@
 - 2026-12-01T05:37:05.036750+00:00 — P3 uploaded and remotely verified cpu_M_iao-mixed-control_cifar10_control_attempt1: 4 files.
 
 - 2026-12-01T05:37:05.057943+00:00 — P3 upload cpu_M_iao-mixed-control_cifar10_control_attempt2 attempt 1 started.
+
+- 2026-12-01T05:37:19.040321+00:00 — P3 uploaded and remotely verified cpu_M_iao-mixed-control_cifar10_control_attempt2: 4 files.

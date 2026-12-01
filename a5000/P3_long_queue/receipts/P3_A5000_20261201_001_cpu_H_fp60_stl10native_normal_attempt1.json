@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:36:17.222000+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_H_fp60_stl10native_normal_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/H_fp60_stl10native_normal/attempt1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "smoke/cpu/H_fp60_stl10native_normal/attempt1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "smoke/cpu/H_fp60_stl10native_normal/attempt1/START.json": "7a404e8271f16c68ae199eb8628a746ecd87d60578bd95ca122dcc419ab70a33",
+    "smoke/cpu/H_fp60_stl10native_normal/attempt1/result.json": "0dee028f10c65128968bf2f98bbc8461de1c56d8c6b0a615b639d785711dd984"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

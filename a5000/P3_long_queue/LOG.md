@@ -107,3 +107,5 @@
 - 2026-12-01T05:36:02.698717+00:00 — P3 supervisor started PID=2416686; P2 dependency and all attempt/pilot/resource limits enforced.
 
 - 2026-12-01T05:36:02.739736+00:00 — P3 upload cpu_H_fp60_stl10native_normal_attempt1 attempt 1 started.
+
+- 2026-12-01T05:36:17.225426+00:00 — P3 uploaded and remotely verified cpu_H_fp60_stl10native_normal_attempt1: 4 files.

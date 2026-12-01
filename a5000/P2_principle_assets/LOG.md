@@ -941,3 +941,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T03:45:12.032839+00:00 — P2 upload P2-B-tian8-sig-c10-s2 attempt 1 started.
 
 - 2026-12-01T03:45:32.690991+00:00 — P2 uploaded and remotely verified P2-B-tian8-sig-c10-s2: 14 files.
+
+- 2026-12-01T03:53:47.407255+00:00 — TRAIN finished P2-B-tian8-sig-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-sig-gtsrb-s2/attempt1/result.json

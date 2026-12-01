@@ -949,3 +949,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T03:54:03.917729+00:00 — P2 upload P2-B-tian8-sig-gtsrb-s2 attempt 1 started.
 
 - 2026-12-01T03:54:24.836563+00:00 — P2 uploaded and remotely verified P2-B-tian8-sig-gtsrb-s2: 14 files.
+
+- 2026-12-01T04:24:49.598677+00:00 — Status observation: 65 slots total; A=3 VALID, 5 running, 6 pending; B=19 VALID, 3 exhausted, 3 running, 6 pending; C-F=10 VALID and 10 exhausted. All 45 terminal slots have REMOTE_VERIFIED receipts (32 VALID models and 13 failed-slot records). Four GPUs each have two active workers, all at 100% utilization; no A/B prerequisite holds. A QuEST s2/s3/s4 passed and uploaded; s1 is on attempt 2, attack epoch 5. A Tian4 s1/s2 reached epochs 33/50 and 32/50; Ma stage 1 reached 15/20; normal s1 attempt 2 finished FP 40/40. B Ma/WaNet/GTSRB s1-s3 exhausted four attempts each; final quantized clean accuracy 0.7451-0.7674 is below the fixed 0.90 floor. No recipe or threshold change.

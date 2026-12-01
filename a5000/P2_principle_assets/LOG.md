@@ -967,3 +967,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T05:11:53.191490+00:00 — P2 upload P2-A-ma8-s1 attempt 1 started.
 
 - 2026-12-01T05:12:13.039297+00:00 — P2 uploaded and remotely verified P2-A-ma8-s1: 14 files.
+
+- 2026-12-01T05:51:57.075365+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s2/attempt1/result.json

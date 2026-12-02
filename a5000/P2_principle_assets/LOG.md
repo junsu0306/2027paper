@@ -1161,3 +1161,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-02T16:26:40.808145+00:00 — P2 uploaded and remotely verified P2-A-quest4-clean-s1: 121 files.
 
 - 2026-12-02T17:56:52.887170+00:00 — TRAIN finished P2-A-tian4-s1 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-tian4-s1/attempt2/result.json
+
+- 2026-12-02T17:56:54.532285+00:00 — Launching TRAIN P2-A-tian4-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.

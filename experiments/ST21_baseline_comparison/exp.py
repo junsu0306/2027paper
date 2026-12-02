@@ -53,6 +53,9 @@ from multiview_detection import baselines as BL  # noqa: E402  (read-only import
 from multiview_detection import baselines_nc as BNC  # noqa: E402
 
 WALL = 8 * 3600          # per detector call; a run past it is recorded as FAILED (score -inf, counted)
+NC_WALL = 16 * 3600      # 2026-12-02 (LOG, prediction 7): NC on lib:quanti4 runs class by class and takes 91-100 % of
+                         # 8 h under shared-GPU load; a deadline only cuts, so finished rows are unchanged and the 8 h
+                         # rule can still be applied in analysis from `sec`
 M_NULL = 4               # Q-view states per normal
 GROUPS = {"light": ("mmbd", "ban", "spd"), "cso": ("cso",), "nc": ("nc",)}
 
@@ -305,7 +308,7 @@ def run(job, dev):
                         raise RuntimeError(f"feature split mismatch {fp['fm_err']:.3g}")
                     res = slim(det, fn(ctx, BL.Deadline.after(WALL), lambda: None))
                 else:                                                           # NC reads the full forward only
-                    res = slim(det, BNC.run_nc(ctx, BL.Deadline.after(WALL), lambda: None))
+                    res = slim(det, BNC.run_nc(ctx, BL.Deadline.after(NC_WALL), lambda: None))
             except Exception as e:  # noqa: BLE001  (recorded as a failed detector run, like MVD's FAILED status)
                 res = {"status": "ERROR", "reason": repr(e)[:500]}
             rows.append(head | {"det": det} | res | {"sec": time.time() - t, "peak_mib": torch.cuda.max_memory_allocated() >> 20})

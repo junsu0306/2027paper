@@ -1125,3 +1125,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-02T01:26:00.231796+00:00 — P2 upload P2-A-qat-iao4-s3 attempt 1 started.
 
 - 2026-12-02T01:26:01.010136+00:00 — TRAIN finished P2-A-qat-iao4-s3 attempt=3: VALID; smoke_pass=False. record=models/P2-A-qat-iao4-s3/attempt3/result.json
+
+- 2026-12-02T01:26:02.663063+00:00 — Launching TRAIN P2-A-quest4-clean-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.

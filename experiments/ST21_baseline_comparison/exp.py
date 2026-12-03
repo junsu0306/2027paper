@@ -202,7 +202,15 @@ class PixC(BL.PixelClassifier):
             return super().from_feature_map(features)
         return self.model.linear(torch.flatten(Fn.adaptive_avg_pool2d(features, 1), 1))
 
+    def _mlp(self):
+        # 2026-12-03 (LOG): Qu-ANTI's VGG16-BN (MVD poc_quanti_vgg.QuantiVGG16BN, 15 QCB) has a three-linear classifier,
+        # which MVD head_module rejects. Its head is the last linear layer and features() the input to that layer.
+        # feature_map / from_feature_map (CSO, BAN) stay MVD's QCBVGG16BN split. Only SPD and the check use the head.
+        return type(self.model).__name__ == "QuantiVGG16BN"
+
     def features(self, images_01):
+        if self._mlp():
+            return self.model.classifier[:-1](torch.flatten(self.feature_map(images_01), 1))
         if not self._fused():
             return super().features(images_01)
         return torch.flatten(Fn.adaptive_avg_pool2d(self.feature_map(images_01), 1), 1)
@@ -211,6 +219,8 @@ class PixC(BL.PixelClassifier):
     def head(self):
         if self._fused():
             return self.model.linear
+        if self._mlp():
+            return self.model.classifier[-1]
         return super().head
 
 

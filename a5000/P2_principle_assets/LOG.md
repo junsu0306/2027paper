@@ -1193,3 +1193,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-03T08:54:45.803288+00:00 — TRAIN finished P2-A-tian8-s2 attempt=4: VALID; smoke_pass=False. record=models/P2-A-tian8-s2/attempt4/result.json
 
 - 2026-12-03T08:54:47.949017+00:00 — P2 upload P2-A-tian8-s2 attempt 1 started.
+
+- 2026-12-03T08:54:49.749014+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

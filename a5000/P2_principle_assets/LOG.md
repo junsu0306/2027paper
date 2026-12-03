@@ -1173,3 +1173,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-02T23:55:52.820945+00:00 — Launching TRAIN P2-A-tian8-s2 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
 
 - 2026-12-03T07:37:01.066703+00:00 — TRAIN finished P2-A-quest4-clean-s2 attempt=2: VALID; smoke_pass=False. record=models/P2-A-quest4-clean-s2/attempt2/result.json
+
+- 2026-12-03T07:37:01.795060+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 1 started.

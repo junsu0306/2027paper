@@ -199,3 +199,5 @@
 - 2026-12-04T17:37:31.662100+00:00 — Launching SMOKE P3-N-tian8-clean-s1 attempt=1 GPU=3.
 
 - 2026-12-04T17:37:31.682490+00:00 — Launching SMOKE P3-N-short20-s1 attempt=1 GPU=0.
+
+- 2026-12-04T17:37:31.708186+00:00 — Launching SMOKE P3-T-blended-s1 attempt=1 GPU=1.

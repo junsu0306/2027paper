@@ -1769,3 +1769,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-04T17:37:04.214730+00:00 — TRAIN finished P2-A-tian4-s1 attempt=4: INVALID; smoke_pass=False. record=models/P2-A-tian4-s1/attempt4/result.json
 
 - 2026-12-04T17:37:25.029607+00:00 — P2 upload P2-A-tian4-s1 attempt 1 started.
+
+- 2026-12-04T17:37:26.781895+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

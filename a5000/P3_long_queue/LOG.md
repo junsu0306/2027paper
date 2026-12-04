@@ -237,3 +237,5 @@
 - 2026-12-04T17:38:13.469119+00:00 — SMOKE finished P3-T-blended-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-04T17:38:13.470481+00:00 — SMOKE finished P3-N-tian8-clean-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-04T17:38:14.421110+00:00 — Launching TRAIN P3-N-qat-efrap4-s3 attempt=1 GPU=1.

@@ -1299,3 +1299,5 @@
 - 2026-12-04T22:45:28.666440+00:00 — P3 upload failed P3-N-short20-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-04T22:46:58.824489+00:00 — P3 upload smoke_P3-R-a005-qcb-s1_attempt1 attempt 9 started.
+
+- 2026-12-04T22:47:00.473523+00:00 — P3 upload failed smoke_P3-R-a005-qcb-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.

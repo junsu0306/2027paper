@@ -381,3 +381,5 @@
 - 2026-12-04T18:37:34.491076+00:00 — P3 upload P3-N-short20-s1 attempt 1 started.
 
 - 2026-12-04T18:37:36.236017+00:00 — P3 upload failed P3-N-short20-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:37:40.187857+00:00 — TRAIN finished P3-N-short20-s1 attempt=1: VALID; smoke_pass=False.

@@ -243,3 +243,5 @@
 - 2026-12-04T17:38:14.446317+00:00 — Launching TRAIN P3-N-quest4-clean-s1 attempt=1 GPU=3.
 
 - 2026-12-04T17:38:20.323666+00:00 — P3 upload smoke_P3-N-qat-efrap4-s1_attempt1 attempt 1 started.
+
+- 2026-12-04T17:38:22.066413+00:00 — P3 upload failed smoke_P3-N-qat-efrap4-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.

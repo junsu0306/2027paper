@@ -1429,3 +1429,5 @@
 - 2026-12-04T23:19:57.644405+00:00 — P3 upload smoke_P3-R-a010-qcb-s1_attempt1 attempt 10 started.
 
 - 2026-12-04T23:19:59.291934+00:00 — P3 upload failed smoke_P3-R-a010-qcb-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:20:12.307291+00:00 — TRAIN finished P3-T-blended-s1 attempt=1: VALID; smoke_pass=False.

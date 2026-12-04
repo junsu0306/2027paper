@@ -439,3 +439,5 @@
 - 2026-12-04T18:44:13.511477+00:00 — Launching SMOKE P3-R-a005-control-s1 attempt=1 GPU=3.
 
 - 2026-12-04T18:44:24.966536+00:00 — P3 upload smoke_P3-R-a005-qcb-s1_attempt1 attempt 1 started.
+
+- 2026-12-04T18:44:26.657584+00:00 — P3 upload failed smoke_P3-R-a005-qcb-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.

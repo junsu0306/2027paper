@@ -1175,3 +1175,5 @@
 - 2026-12-04T22:11:29.354223+00:00 — P3 upload failed smoke_P3-T-blended-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-04T22:11:29.385516+00:00 — P3 upload smoke_P3-T-sig-s1_attempt1 attempt 10 started.
+
+- 2026-12-04T22:11:31.130221+00:00 — P3 upload failed smoke_P3-T-sig-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.

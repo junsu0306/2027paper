@@ -291,3 +291,5 @@
 - 2026-12-04T17:59:07.804221+00:00 — TRAIN finished P3-N-qat-iao4-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-04T17:59:09.144880+00:00 — Launching TRAIN P3-N-qat-iao4-s3 attempt=2 GPU=0.
+
+- 2026-12-04T17:59:09.169000+00:00 — Launching TRAIN P3-N-quest4-clean-s3 attempt=1 GPU=0.

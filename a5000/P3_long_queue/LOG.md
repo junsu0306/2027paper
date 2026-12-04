@@ -277,3 +277,5 @@
 - 2026-12-04T17:56:24.427651+00:00 — Launching TRAIN P3-N-qat-efrap4-s1 attempt=2 GPU=1.
 
 - 2026-12-04T17:56:24.452117+00:00 — Launching TRAIN P3-N-qat-efrap4-s3 attempt=2 GPU=2.
+
+- 2026-12-04T17:56:34.504445+00:00 — TRAIN finished P3-N-qat-efrap4-s2 attempt=1: INVALID; smoke_pass=False.

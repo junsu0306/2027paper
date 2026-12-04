@@ -747,3 +747,5 @@
 - 2026-12-04T20:10:05.457652+00:00 — P3 upload failed smoke_P3-T-wanet-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-04T20:11:35.829343+00:00 — P3 upload P3-N-qat-efrap4-s1 attempt 4 started.
+
+- 2026-12-04T20:11:37.476131+00:00 — P3 upload failed P3-N-qat-efrap4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

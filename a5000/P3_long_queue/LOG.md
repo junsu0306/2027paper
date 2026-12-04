@@ -205,3 +205,5 @@
 - 2026-12-04T17:37:31.729129+00:00 — Launching SMOKE P3-T-sig-s1 attempt=1 GPU=3.
 
 - 2026-12-04T17:37:42.410965+00:00 — Launching SMOKE P3-T-wanet-s1 attempt=1 GPU=2.
+
+- 2026-12-04T17:37:46.714921+00:00 — P3 upload smoke_P3-N-qat-iao4-s1_attempt1 attempt 1 started.

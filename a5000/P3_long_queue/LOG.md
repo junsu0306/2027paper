@@ -561,3 +561,5 @@
 - 2026-12-04T19:19:21.999522+00:00 — TRAIN finished P3-N-tian8-clean-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-04T19:19:22.541798+00:00 — Launching TRAIN P3-T-blended-s1 attempt=1 GPU=1.
+
+- 2026-12-04T19:19:44.628412+00:00 — P3 upload P3-N-qat-iao4-s3 attempt 3 started.

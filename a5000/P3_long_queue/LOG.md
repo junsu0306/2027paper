@@ -1497,3 +1497,5 @@
 - 2026-12-04T23:41:27.397831+00:00 — P3 upload P3-N-quest4-clean-s2 attempt 8 started.
 
 - 2026-12-04T23:41:29.044532+00:00 — P3 upload failed P3-N-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:41:59.115395+00:00 — P3 upload smoke_P3-N-qat-iao4-s1_attempt1 attempt 13 started.

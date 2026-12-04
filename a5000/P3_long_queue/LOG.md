@@ -677,3 +677,5 @@
 - 2026-12-04T19:53:41.465460+00:00 — TRAIN finished P3-N-quest4-clean-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-04T19:53:42.762530+00:00 — Launching TRAIN P3-T-blended-s2 attempt=1 GPU=3.
+
+- 2026-12-04T19:54:04.719186+00:00 — P3 upload P3-N-quest4-clean-s1 attempt 1 started.

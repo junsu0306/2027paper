@@ -213,3 +213,9 @@
 - 2026-12-04T17:37:48.482042+00:00 — P3 upload smoke_P3-N-short20-s1_attempt1 attempt 1 started.
 
 - 2026-12-04T17:37:50.223350+00:00 — P3 upload failed smoke_P3-N-short20-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:37:52.458226+00:00 — SMOKE finished P3-N-qat-efrap4-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-04T17:37:52.460917+00:00 — SMOKE finished P3-N-short20-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-04T17:37:52.463326+00:00 — SMOKE finished P3-N-qat-iao4-s1 attempt=1: VALID; smoke_pass=True.

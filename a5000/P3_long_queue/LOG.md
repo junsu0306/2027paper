@@ -385,3 +385,5 @@
 - 2026-12-04T18:37:40.187857+00:00 — TRAIN finished P3-N-short20-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-04T18:37:41.048189+00:00 — Launching TRAIN P3-N-short20-s2 attempt=1 GPU=3.
+
+- 2026-12-04T18:38:36.334115+00:00 — P3 upload smoke_P3-N-qat-iao4-s1_attempt1 attempt 3 started.

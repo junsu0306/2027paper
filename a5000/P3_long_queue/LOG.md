@@ -191,3 +191,5 @@
 - 2026-12-01T05:40:12.595767+00:00 — P3 uploaded and remotely verified registration_v1: 18 files.
 
 - 2026-12-04T17:37:31.584181+00:00 — Launching SMOKE P3-N-qat-iao4-s1 attempt=1 GPU=0.
+
+- 2026-12-04T17:37:31.611491+00:00 — Launching SMOKE P3-N-qat-efrap4-s1 attempt=1 GPU=1.

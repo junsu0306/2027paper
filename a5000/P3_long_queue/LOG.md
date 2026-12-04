@@ -1593,3 +1593,5 @@
 - 2026-12-04T23:55:35.314379+00:00 — TRAIN finished P3-T-blended-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-04T23:55:36.139617+00:00 — Launching TRAIN P3-T-sig-s2 attempt=1 GPU=3.
+
+- 2026-12-04T23:55:40.587696+00:00 — P3 upload P3-T-blended-s2 attempt 1 started.

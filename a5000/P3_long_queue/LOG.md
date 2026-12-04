@@ -1459,3 +1459,5 @@
 - 2026-12-04T23:23:34.314638+00:00 — Launching TRAIN P3-R-a010-qcb-s2 attempt=1 GPU=1.
 
 - 2026-12-04T23:23:39.358723+00:00 — P3 upload P3-R-a005-control-s1 attempt 1 started.
+
+- 2026-12-04T23:23:41.056342+00:00 — P3 upload failed P3-R-a005-control-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

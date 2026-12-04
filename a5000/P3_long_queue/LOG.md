@@ -473,3 +473,5 @@
 - 2026-12-04T18:48:03.298521+00:00 — Launching TRAIN P3-R-a005-control-s1 attempt=1 GPU=1.
 
 - 2026-12-04T18:48:04.075455+00:00 — P3 upload failed smoke_P3-R-a010-control-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:49:34.348627+00:00 — P3 upload P3-N-qat-iao4-s3 attempt 2 started.

@@ -659,3 +659,5 @@
 - 2026-12-04T19:47:45.641334+00:00 — Launching TRAIN P3-R-a005-control-s2 attempt=1 GPU=2.
 
 - 2026-12-04T19:47:56.722539+00:00 — P3 upload P3-N-tian8-clean-s3 attempt 1 started.
+
+- 2026-12-04T19:47:58.369138+00:00 — P3 upload failed P3-N-tian8-clean-s3: rclone command 1 exit 1; retained and retry in 30 minutes.

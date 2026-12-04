@@ -453,3 +453,5 @@
 - 2026-12-04T18:46:45.033159+00:00 — SMOKE finished P3-R-a010-qcb-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-04T18:46:45.037007+00:00 — TRAIN finished P3-N-short20-s3 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-04T18:46:46.767790+00:00 — Launching SMOKE P3-R-a010-control-s1 attempt=1 GPU=1.

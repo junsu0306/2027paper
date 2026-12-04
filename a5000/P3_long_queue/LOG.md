@@ -389,3 +389,5 @@
 - 2026-12-04T18:38:36.334115+00:00 — P3 upload smoke_P3-N-qat-iao4-s1_attempt1 attempt 3 started.
 
 - 2026-12-04T18:38:38.028575+00:00 — P3 upload failed smoke_P3-N-qat-iao4-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:38:38.054953+00:00 — P3 upload smoke_P3-N-short20-s1_attempt1 attempt 3 started.

@@ -257,3 +257,5 @@
 - 2026-12-04T17:38:24.669103+00:00 — Launching TRAIN P3-N-quest4-clean-s2 attempt=1 GPU=2.
 
 - 2026-12-04T17:38:25.559585+00:00 — P3 upload failed smoke_P3-N-tian8-clean-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:38:25.586478+00:00 — P3 upload smoke_P3-T-blended-s1_attempt1 attempt 1 started.

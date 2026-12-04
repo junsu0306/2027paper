@@ -715,3 +715,5 @@
 - 2026-12-04T20:08:56.454031+00:00 — Launching TRAIN P3-T-blended-s3 attempt=1 GPU=2.
 
 - 2026-12-04T20:09:21.444204+00:00 — P3 upload smoke_P3-N-qat-iao4-s1_attempt1 attempt 6 started.
+
+- 2026-12-04T20:09:23.241631+00:00 — P3 upload failed smoke_P3-N-qat-iao4-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.

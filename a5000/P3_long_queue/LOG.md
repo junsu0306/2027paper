@@ -469,3 +469,5 @@
 - 2026-12-04T18:48:02.379969+00:00 — P3 upload smoke_P3-R-a010-control-s1_attempt1 attempt 1 started.
 
 - 2026-12-04T18:48:02.710579+00:00 — SMOKE finished P3-R-a010-control-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-04T18:48:03.298521+00:00 — Launching TRAIN P3-R-a005-control-s1 attempt=1 GPU=1.

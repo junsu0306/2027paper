@@ -223,3 +223,5 @@
 - 2026-12-04T17:37:52.855039+00:00 — Launching TRAIN P3-N-qat-iao4-s1 attempt=1 GPU=0.
 
 - 2026-12-04T17:37:52.883681+00:00 — Launching TRAIN P3-N-qat-iao4-s2 attempt=1 GPU=1.
+
+- 2026-12-04T17:37:52.909239+00:00 — Launching TRAIN P3-N-qat-iao4-s3 attempt=1 GPU=0.

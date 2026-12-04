@@ -711,3 +711,5 @@
 - 2026-12-04T20:08:51.383251+00:00 — P3 upload failed P3-N-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-04T20:08:56.204546+00:00 — TRAIN finished P3-N-quest4-clean-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-04T20:08:56.454031+00:00 — Launching TRAIN P3-T-blended-s3 attempt=1 GPU=2.

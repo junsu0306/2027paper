@@ -203,3 +203,5 @@
 - 2026-12-04T17:37:31.708186+00:00 — Launching SMOKE P3-T-blended-s1 attempt=1 GPU=1.
 
 - 2026-12-04T17:37:31.729129+00:00 — Launching SMOKE P3-T-sig-s1 attempt=1 GPU=3.
+
+- 2026-12-04T17:37:42.410965+00:00 — Launching SMOKE P3-T-wanet-s1 attempt=1 GPU=2.

@@ -635,3 +635,5 @@
 - 2026-12-04T19:41:16.918752+00:00 — P3 upload failed P3-N-qat-efrap4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-04T19:43:17.204743+00:00 — P3 upload P3-N-short20-s2 attempt 3 started.
+
+- 2026-12-04T19:43:18.847733+00:00 — P3 upload failed P3-N-short20-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

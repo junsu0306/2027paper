@@ -1167,3 +1167,5 @@
 - 2026-12-04T22:11:25.904489+00:00 — P3 upload failed smoke_P3-N-quest4-clean-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-04T22:11:25.934010+00:00 — P3 upload smoke_P3-N-tian8-clean-s1_attempt1 attempt 10 started.
+
+- 2026-12-04T22:11:27.630912+00:00 — P3 upload failed smoke_P3-N-tian8-clean-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.

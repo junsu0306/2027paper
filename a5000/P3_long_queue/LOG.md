@@ -5693,3 +5693,5 @@
 - 2026-12-05T11:16:02.267243+00:00 — P3 upload failed P3-R-a005-control-s4: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T11:17:32.597746+00:00 — P3 upload P3-N-short20-s1 attempt 34 started.
+
+- 2026-12-05T11:17:34.257014+00:00 — P3 upload failed P3-N-short20-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

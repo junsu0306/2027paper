@@ -4615,3 +4615,5 @@
 - 2026-12-05T09:05:22.475611+00:00 — P3 upload smoke_P3-M-iao-mixed-control-s1_attempt1 attempt 11 started.
 
 - 2026-12-05T09:05:24.186529+00:00 — P3 upload failed smoke_P3-M-iao-mixed-control-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:06:05.365476+00:00 — TRAIN finished P3-H-fp60-s1 attempt=1: VALID; smoke_pass=False.

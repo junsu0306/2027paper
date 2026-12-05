@@ -4585,3 +4585,5 @@
 - 2026-12-05T09:00:31.167854+00:00 — Launching TRAIN P3-H-fp60-s1 attempt=1 GPU=2.
 
 - 2026-12-05T09:00:39.243173+00:00 — P3 upload P3-N-quest4-clean-s3 attempt 26 started.
+
+- 2026-12-05T09:00:41.006325+00:00 — P3 upload failed P3-N-quest4-clean-s3: rclone command 1 exit 1; retained and retry in 30 minutes.

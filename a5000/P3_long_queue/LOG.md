@@ -1673,3 +1673,5 @@
 - 2026-12-05T00:13:45.244228+00:00 — Launching TRAIN P3-T-wanet-s1 attempt=1 GPU=2.
 
 - 2026-12-05T00:13:46.863912+00:00 — P3 upload failed P3-T-blended-s3: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:14:17.132177+00:00 — P3 upload P3-N-qat-efrap4-s1 attempt 12 started.

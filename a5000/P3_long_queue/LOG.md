@@ -1669,3 +1669,5 @@
 - 2026-12-05T00:13:43.815217+00:00 — TRAIN finished P3-T-blended-s3 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T00:13:45.211351+00:00 — P3 upload P3-T-blended-s3 attempt 1 started.
+
+- 2026-12-05T00:13:45.244228+00:00 — Launching TRAIN P3-T-wanet-s1 attempt=1 GPU=2.

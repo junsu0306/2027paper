@@ -2809,3 +2809,5 @@
 - 2026-12-05T04:10:54.395523+00:00 — TRAIN finished P3-T-wanet-s1 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-05T04:10:55.957640+00:00 — Launching TRAIN P3-T-wanet-s1 attempt=2 GPU=2.
+
+- 2026-12-05T04:12:29.713954+00:00 — P3 upload P3-N-short20-s1 attempt 20 started.

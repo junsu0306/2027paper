@@ -2581,3 +2581,5 @@
 - 2026-12-05T03:24:53.320639+00:00 — TRAIN finished P3-T-sig-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T03:24:55.272659+00:00 — Launching TRAIN P3-T-wanet-s2 attempt=1 GPU=1.
+
+- 2026-12-05T03:25:21.541508+00:00 — P3 upload P3-R-a005-qcb-s2 attempt 8 started.

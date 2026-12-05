@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-05T16:22:35.826699+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P3-N-tian8-clean-s1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "N/tian8-clean/P3-N-tian8-clean-s1/CHANGES.diff": "99982d71c4603206bfdfa3c3f9425c226b4ccecee1273d3edd1202ff6670a4a0",
+    "N/tian8-clean/P3-N-tian8-clean-s1/MANIFEST.csv": "e45cad2ab128280eab444394c5038e3638eccbbe54eb9e5b1e6e41cd2a53ca56",
+    "N/tian8-clean/P3-N-tian8-clean-s1/SOURCE.json": "991baf45c0fb393e23fefaff0a4f764c8ec73df8707b5ced76e842b94346771e",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/GPU_MEMORY.json": "5c37ebde2775daeb93a50442c55283296936f39e36aa346d01c6230cac911140",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/START.json": "770e42a6564cb9fa4be445e98af0210687ca64761873624105bf48978ed174cf",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/model/meta.json": "c972c6b80b23d4aff127d7f56810fcf7b565f473fdb7a1bd18094a8c0989c38f",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/model.pt": "a61f64a56be7a1ec25e854434a427afd42cef1dfc37af497988e2784dfd85108",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/operation_check.json": "912d4889636c148284b563d544fa655c9011f98303d468ab7c30a46809bd26cd",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/recipe_record.json": "c972c6b80b23d4aff127d7f56810fcf7b565f473fdb7a1bd18094a8c0989c38f",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/recipe_spec.json": "c10ad9e46b8d0ca804b85f7a758a045c4e8519056fe0dde16be9f6ea8942d3eb",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/result.json": "99a7ca1c4e0471faf24ea57eed5d2eeee906564295ec6c3015035cb431f1a8f8",
+    "N/tian8-clean/P3-N-tian8-clean-s1/attempts/attempt1/stdout.log": "2d74ed6f351b9a20685d12342534530f596a7c6e4c09953fa31bc41c38b0c814",
+    "N/tian8-clean/P3-N-tian8-clean-s1/info.json": "230056f2d2c2904a0f7c339e10148df915e03521a2add66779ce80e98ae15142",
+    "N/tian8-clean/P3-N-tian8-clean-s1/model.pt": "a61f64a56be7a1ec25e854434a427afd42cef1dfc37af497988e2784dfd85108"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

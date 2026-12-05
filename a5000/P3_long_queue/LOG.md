@@ -4883,3 +4883,5 @@
 - 2026-12-05T09:35:46.097673+00:00 — P3 upload failed smoke_P3-M-iao-mixed-control-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T09:36:46.327887+00:00 — P3 upload P3-R-a005-control-s3 attempt 10 started.
+
+- 2026-12-05T09:36:48.038592+00:00 — P3 upload failed P3-R-a005-control-s3: rclone command 1 exit 1; retained and retry in 30 minutes.

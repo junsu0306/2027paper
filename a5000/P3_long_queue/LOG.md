@@ -6823,3 +6823,5 @@
 - 2026-12-05T13:26:16.684005+00:00 — P3 upload smoke_P3-R-a005-control-s1_attempt1 attempt 38 started.
 
 - 2026-12-05T13:26:18.599696+00:00 — P3 upload failed smoke_P3-R-a005-control-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:27:48.914100+00:00 — P3 upload P3-N-short20-s3 attempt 38 started.

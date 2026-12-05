@@ -4573,3 +4573,5 @@
 - 2026-12-05T08:59:58.502769+00:00 — Launching SMOKE P3-H-fp60-s1 attempt=1 GPU=2.
 
 - 2026-12-05T09:00:05.593208+00:00 — P3 upload P3-R-a010-control-s3 attempt 1 started.
+
+- 2026-12-05T09:00:07.301645+00:00 — P3 upload failed P3-R-a010-control-s3: rclone command 1 exit 1; retained and retry in 30 minutes.

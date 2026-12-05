@@ -4689,3 +4689,5 @@
 - 2026-12-05T09:12:44.524397+00:00 — SMOKE finished P3-H-tian8-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.
 
 - 2026-12-05T09:12:44.642905+00:00 — P3-H-tian8-s1 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-05T09:12:44.689022+00:00 — P3-H-tian8-s2 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.

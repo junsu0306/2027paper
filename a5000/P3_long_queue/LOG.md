@@ -2549,3 +2549,5 @@
 - 2026-12-05T03:21:06.065639+00:00 — P3 upload smoke_P3-R-a010-qcb-s1_attempt1 attempt 18 started.
 
 - 2026-12-05T03:21:07.917530+00:00 — P3 upload failed smoke_P3-R-a010-qcb-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:21:38.107699+00:00 — P3 upload P3-N-tian8-clean-s3 attempt 16 started.

@@ -1913,3 +1913,5 @@
 - 2026-12-05T01:07:05.847022+00:00 — P3 upload P3-N-tian8-clean-s2 attempt 12 started.
 
 - 2026-12-05T01:07:07.696018+00:00 — P3 upload failed P3-N-tian8-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:11:38.284168+00:00 — P3 upload P3-N-short20-s1 attempt 14 started.

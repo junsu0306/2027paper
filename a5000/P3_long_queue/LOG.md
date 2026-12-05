@@ -6053,3 +6053,5 @@
 - 2026-12-05T11:58:34.105958+00:00 — TRAIN finished P3-M-iao-mixed-control-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T11:58:34.826272+00:00 — Launching TRAIN P3-M-iao-mixed-qcb-s2 attempt=1 GPU=1.
+
+- 2026-12-05T11:58:34.878722+00:00 — Launching TRAIN P3-M-iao-mixed-control-s2 attempt=1 GPU=2.

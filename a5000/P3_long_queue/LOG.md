@@ -2743,3 +2743,5 @@
 - 2026-12-05T03:55:35.294145+00:00 — P3 upload failed P3-T-sig-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T03:56:35.509922+00:00 — P3 upload P3-T-blended-s2 attempt 9 started.
+
+- 2026-12-05T03:56:37.215491+00:00 — P3 upload failed P3-T-blended-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

@@ -2467,3 +2467,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-05T15:29:22.779069+00:00 — User-requested status observation: P2 all 65 slots terminal since 2026-12-04T17:37:03.539400Z; 46 VALID and 19 exhausted. Remote-verified model payloads: 44 VALID plus 17 exhausted. Pending delivery: VALID P2-A-tian8-s2 and P2-A-quest4-clean-s2, and exhausted P2-A-tian4-s1/s2. Latest rclone copy attempts fail with invalid_grant (OAuth token expired or revoked). Existing model artifacts retained. Started rclone reconnect for remote 24 in an interactive session; waiting for user OAuth callback, no credential or callback recorded in repository.
 
 - 2026-12-05T15:31:08.501539+00:00 — P2 upload P2-A-tian4-s2 attempt 55 started.
+
+- 2026-12-05T15:31:10.159983+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

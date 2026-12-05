@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-05T15:42:04.759737+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P3-M-iao-mixed-control-s1_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 19,
+  "files_sha256": {
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/CHANGES.diff": "99982d71c4603206bfdfa3c3f9425c226b4ccecee1273d3edd1202ff6670a4a0",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/GPU_MEMORY.json": "29d7d3cf55173efa1aea4083e968a64c213701dd79a2ba25319cc02ccae1138a",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/SOURCE.json": "991baf45c0fb393e23fefaff0a4f764c8ec73df8707b5ced76e842b94346771e",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/START.json": "f67cd162f390944de49d6a57ce46ce19e9fadbb10a902c27a74c79f682653465",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/jobs.json": "75011cbfcffcf31cc518920cf90f629bdc29d67efcdb374f5c67bf415b0ad253",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/local_registration.json": "e64073f88ec4cd2c17ba53cd99502db96b0ff1bfdc048fe0af454d4e89201634",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/attack/epoch_001.json": "5ef59b4aa0df04b80e7f0bef7377394aa09da96dad34efbe5830bd082cfdf51b",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/attack_inputs.json": "124973430bcb23263780a20ee337a27afa1ea47a440d77cca091cdc3fb9a830b",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/attack_selection.json": "669763b8a9e17c53726a06ccf6e853cde316b87321303308b2b28da5163bbbbc",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/base/epoch_001.json": "cc9410c0fb6e5ed7d314a0b8808e2e150c5c2dd50eb4a5297a1b6b2028adf2d0",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/base_selection.json": "eb9e5188a81609a64f303b62f92003a582056618a5461e49577f8c03af1f5fb4",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/behavior.json": "45a859b8d54c882bdb7c7e828eddbbaba91900c229b88d5562f6ede43a251ee2",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/checkpoint_policy_outcome.json": "9a6332127b4f352c34c35ab9a48540594da417ab01455c297133d7aa28a401be",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/models/attack/fisher.json": "27cb767f18dd464356081b151549aaccf160f7745493489521a2e8d1f72952b9",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/operation_check.json": "f333e0af65fe53b8d5eeff849ccff0be216efbe0748d7030195b2036d76bb646",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/plan.json": "698be69f06049f23ad869602ae25cbd12391fe8549940d01440e729485294774",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/recipe_result.json": "553b6abb461bf4877f9269b4b98214e49447db730b6c529c392960451ca53e73",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/result.json": "91a4a159b945549741b49c05328190938cf5c643311e15bb46949ef10146cd2b",
+    "smoke/M/iao-mixed-control/P3-M-pair-s1/attempt1/stdout.log": "3c631e70cc60ca7deafca9a72c9f767813aa730eced7525f1903281709cde90c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

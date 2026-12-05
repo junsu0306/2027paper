@@ -2763,3 +2763,5 @@
 - 2026-12-05T03:59:01.805439+00:00 — Launching SMOKE P3-M-iao-mixed-qcb-s1 attempt=1 GPU=3.
 
 - 2026-12-05T03:59:11.857274+00:00 — P3 upload P3-R-a010-qcb-s2 attempt 1 started.
+
+- 2026-12-05T03:59:13.560887+00:00 — P3 upload failed P3-R-a010-qcb-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

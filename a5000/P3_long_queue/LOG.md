@@ -5457,3 +5457,5 @@
 - 2026-12-05T10:48:12.540599+00:00 — P3 upload smoke_P3-N-short20-s1_attempt1 attempt 35 started.
 
 - 2026-12-05T10:48:14.250909+00:00 — P3 upload failed smoke_P3-N-short20-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:48:44.334163+00:00 — P3 upload smoke_P3-N-qat-efrap4-s1_attempt1 attempt 35 started.

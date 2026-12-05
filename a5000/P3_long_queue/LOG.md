@@ -2583,3 +2583,5 @@
 - 2026-12-05T03:24:55.272659+00:00 — Launching TRAIN P3-T-wanet-s2 attempt=1 GPU=1.
 
 - 2026-12-05T03:25:21.541508+00:00 — P3 upload P3-R-a005-qcb-s2 attempt 8 started.
+
+- 2026-12-05T03:25:23.392303+00:00 — P3 upload failed P3-R-a005-qcb-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

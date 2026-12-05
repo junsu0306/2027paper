@@ -2779,3 +2779,5 @@
 - 2026-12-05T04:00:20.578894+00:00 — Launching SMOKE P3-M-iao-mixed-control-s1 attempt=1 GPU=3.
 
 - 2026-12-05T04:01:26.888637+00:00 — SMOKE finished P3-M-iao-mixed-control-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-05T04:01:28.179572+00:00 — Launching TRAIN P3-M-iao-mixed-qcb-s1 attempt=1 GPU=3.

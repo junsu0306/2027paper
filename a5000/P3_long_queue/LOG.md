@@ -4619,3 +4619,5 @@
 - 2026-12-05T09:06:05.365476+00:00 — TRAIN finished P3-H-fp60-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T09:06:06.685726+00:00 — Launching TRAIN P3-H-fp60-s2 attempt=1 GPU=2.
+
+- 2026-12-05T09:06:24.646342+00:00 — P3 upload P3-R-a005-control-s3 attempt 9 started.

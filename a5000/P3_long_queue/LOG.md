@@ -5497,3 +5497,5 @@
 - 2026-12-05T10:51:41.715205+00:00 — TRAIN finished P3-H-quest4-clean-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T10:51:43.139889+00:00 — Launching TRAIN P3-H-quest4-s2 attempt=1 GPU=0.
+
+- 2026-12-05T10:52:01.222406+00:00 — P3 upload P3-N-short20-s2 attempt 33 started.

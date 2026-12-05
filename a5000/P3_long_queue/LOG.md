@@ -5645,3 +5645,5 @@
 - 2026-12-05T11:11:09.600821+00:00 — P3 upload failed P3-R-a010-qcb-s4: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T11:12:09.838079+00:00 — P3 upload P3-T-wanet-s1 attempt 7 started.
+
+- 2026-12-05T11:12:11.553393+00:00 — P3 upload failed P3-T-wanet-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

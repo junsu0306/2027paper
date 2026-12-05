@@ -7283,3 +7283,5 @@
 - 2026-12-05T14:19:28.051216+00:00 — P3 upload failed P3-N-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T14:19:58.239705+00:00 — P3 upload P3-R-a005-qcb-s4 attempt 19 started.
+
+- 2026-12-05T14:20:00.011884+00:00 — P3 upload failed P3-R-a005-qcb-s4: rclone command 1 exit 1; retained and retry in 30 minutes.

@@ -2211,3 +2211,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-05T07:28:06.713198+00:00 — P2 upload P2-A-tian4-s2 attempt 39 started.
 
 - 2026-12-05T07:28:08.319836+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:38:39.877631+00:00 — P2 upload P2-A-tian8-s2 attempt 94 started.

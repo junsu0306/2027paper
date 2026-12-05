@@ -7195,3 +7195,5 @@
 - 2026-12-05T14:09:14.665395+00:00 — P3 upload P3-H-fp60-s1 attempt 11 started.
 
 - 2026-12-05T14:09:16.379608+00:00 — P3 upload failed P3-H-fp60-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:09:24.616433+00:00 — TRAIN finished P3-M-iao-mixed-control-s2 attempt=1: VALID; smoke_pass=False.

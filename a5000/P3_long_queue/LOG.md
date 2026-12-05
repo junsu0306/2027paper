@@ -4693,3 +4693,5 @@
 - 2026-12-05T09:12:44.689022+00:00 — P3-H-tian8-s2 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-05T09:12:46.303893+00:00 — Launching TRAIN P3-H-quest4-clean-s2 attempt=1 GPU=0.
+
+- 2026-12-05T09:12:48.247237+00:00 — P3 upload P3-H-tian8-s1 attempt 1 started.

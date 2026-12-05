@@ -2473,3 +2473,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-05T15:33:40.610239+00:00 — Google Drive remote 24 OAuth reauthentication completed using the user-provided callback; rclone reconnect exited successfully and read-only listing of the registered CCB root succeeded. Existing incremental uploader remains running and will resume pending immutable checksum copies plus download verification under its recorded retry schedule. No tokens or callback codes saved in repository logs.
 
 - 2026-12-05T15:41:41.722805+00:00 — P2 upload P2-A-tian8-s2 attempt 110 started.
+
+- 2026-12-05T15:42:11.517272+00:00 — P2 uploaded and remotely verified P2-A-tian8-s2: 41 files.

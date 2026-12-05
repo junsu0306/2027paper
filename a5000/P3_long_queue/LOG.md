@@ -2783,3 +2783,5 @@
 - 2026-12-05T04:01:28.179572+00:00 — Launching TRAIN P3-M-iao-mixed-qcb-s1 attempt=1 GPU=3.
 
 - 2026-12-05T04:01:47.462290+00:00 — P3 upload smoke_P3-M-iao-mixed-control-s1_attempt1 attempt 1 started.
+
+- 2026-12-05T04:01:49.164289+00:00 — P3 upload failed smoke_P3-M-iao-mixed-control-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.

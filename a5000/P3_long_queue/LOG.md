@@ -5883,3 +5883,5 @@
 - 2026-12-05T11:39:59.863544+00:00 — P3 upload P3-T-wanet-s2 attempt 4 started.
 
 - 2026-12-05T11:40:01.575950+00:00 — P3 upload failed P3-T-wanet-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:41:31.914620+00:00 — P3 upload P3-N-qat-iao4-s2 attempt 36 started.

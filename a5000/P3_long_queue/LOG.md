@@ -4581,3 +4581,5 @@
 - 2026-12-05T09:00:09.067514+00:00 — P3 upload failed P3-T-blended-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T09:00:30.996770+00:00 — SMOKE finished P3-H-fp60-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-05T09:00:31.167854+00:00 — Launching TRAIN P3-H-fp60-s1 attempt=1 GPU=2.

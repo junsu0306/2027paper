@@ -6655,3 +6655,5 @@
 - 2026-12-05T13:06:27.074172+00:00 — P3 upload smoke_P3-M-iao-mixed-qcb-s1_attempt1 attempt 19 started.
 
 - 2026-12-05T13:06:28.794942+00:00 — P3 upload failed smoke_P3-M-iao-mixed-qcb-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:07:59.027752+00:00 — P3 upload smoke_P3-M-iao-mixed-control-s1_attempt1 attempt 19 started.

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-05T15:52:00.772807+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P3-H-tian8-s1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "H/tian8/P3-H-tian8-s1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "H/tian8/P3-H-tian8-s1/MANIFEST.csv": "f05dbfe16907cbc8f72ad821e62887fccdf3cea20fc8cff0e428c3c87646fa4a",
+    "H/tian8/P3-H-tian8-s1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "H/tian8/P3-H-tian8-s1/info.json": "0cae3da7fea602cf36ff85a0922e6864e2459e48a2e6c68d09baa0c7426277bc",
+    "H/tian8/P3-H-tian8-s1/slot_status.json": "d9515f323ee6956bb254b16cc200c798078e9513d888a5fd1c1d30ae8cf04bdd"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

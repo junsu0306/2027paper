@@ -7631,3 +7631,5 @@
 - 2026-12-05T14:56:11.926769+00:00 — P3 upload P3-H-quest4-s1 attempt 7 started.
 
 - 2026-12-05T14:56:13.741411+00:00 — P3 upload failed P3-H-quest4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:56:43.859930+00:00 — P3 upload smoke_P3-R-a005-control-s1_attempt1 attempt 41 started.

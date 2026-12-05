@@ -4421,3 +4421,5 @@
 - 2026-12-05T08:40:26.163644+00:00 — P3 upload P3-T-wanet-s1 attempt 2 started.
 
 - 2026-12-05T08:40:27.869008+00:00 — P3 upload failed P3-T-wanet-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:40:56.778401+00:00 — TRAIN finished P3-R-a010-qcb-s3 attempt=1: VALID; smoke_pass=False.

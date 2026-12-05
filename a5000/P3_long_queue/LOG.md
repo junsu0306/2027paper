@@ -7745,3 +7745,5 @@
 - 2026-12-05T15:09:37.706495+00:00 — P3 upload failed P3-H-fp60-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T15:10:07.899592+00:00 — P3 upload P3-R-a010-control-s2 attempt 14 started.
+
+- 2026-12-05T15:10:09.617681+00:00 — P3 upload failed P3-R-a010-control-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

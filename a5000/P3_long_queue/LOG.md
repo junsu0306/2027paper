@@ -1731,3 +1731,5 @@
 - 2026-12-05T00:24:13.739725+00:00 — P3 upload failed P3-R-a005-control-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T00:24:18.984196+00:00 — TRAIN finished P3-R-a005-control-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-05T00:24:19.401504+00:00 — Launching TRAIN P3-R-a005-control-s3 attempt=1 GPU=2.

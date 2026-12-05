@@ -5549,3 +5549,5 @@
 - 2026-12-05T10:58:48.172964+00:00 — TRAIN finished P3-H-quest4-clean-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T10:58:54.083411+00:00 — P3 upload P3-N-qat-iao4-s3 attempt 34 started.
+
+- 2026-12-05T10:58:55.797841+00:00 — P3 upload failed P3-N-qat-iao4-s3: rclone command 1 exit 1; retained and retry in 30 minutes.

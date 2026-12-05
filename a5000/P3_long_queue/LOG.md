@@ -6973,3 +6973,5 @@
 - 2026-12-05T13:44:29.514131+00:00 — P3 upload failed P3-N-tian8-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T13:44:29.635785+00:00 — P3 upload P3-H-fp60-s2 attempt 10 started.
+
+- 2026-12-05T13:44:31.345196+00:00 — P3 upload failed P3-H-fp60-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

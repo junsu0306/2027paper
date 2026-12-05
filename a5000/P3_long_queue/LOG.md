@@ -8105,3 +8105,5 @@
 - 2026-12-05T15:53:58.762604+00:00 — P3 generation terminal for all 52 slots; uploader continues until remote verification.
 
 - 2026-12-05T15:54:11.551444+00:00 — P3 uploaded and remotely verified smoke_P3-N-tian8-clean-s1_attempt1: 10 files.
+
+- 2026-12-05T15:54:11.611148+00:00 — P3 upload smoke_P3-T-blended-s1_attempt1 attempt 45 started.

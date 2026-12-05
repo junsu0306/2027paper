@@ -8121,3 +8121,5 @@
 - 2026-12-05T15:55:39.483809+00:00 — P3 upload P3-N-qat-efrap4-s1 attempt 43 started.
 
 - 2026-12-05T15:57:00.816480+00:00 — P3 uploaded and remotely verified P3-N-qat-efrap4-s1: 212 files.
+
+- 2026-12-05T15:57:01.106517+00:00 — P3 upload P3-N-qat-efrap4-s2 attempt 43 started.

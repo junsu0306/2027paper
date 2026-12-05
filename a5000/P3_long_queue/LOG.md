@@ -7975,3 +7975,5 @@
 - 2026-12-05T15:33:40.666385+00:00 — Google Drive remote 24 OAuth reauthentication completed using the user-provided callback; rclone reconnect exited successfully and read-only listing of the registered CCB root succeeded. Existing incremental uploader remains running and will resume pending immutable checksum copies plus download verification under its recorded retry schedule. No tokens or callback codes saved in repository logs.
 
 - 2026-12-05T15:34:17.046038+00:00 — P3 uploaded and remotely verified P3-R-a010-control-s3: 121 files.
+
+- 2026-12-05T15:34:17.174663+00:00 — P3 upload P3-T-blended-s2 attempt 32 started.

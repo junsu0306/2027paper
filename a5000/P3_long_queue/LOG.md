@@ -8039,3 +8039,5 @@
 - 2026-12-05T15:45:46.605255+00:00 — P3 upload P3-R-a010-qcb-s3 attempt 15 started.
 
 - 2026-12-05T15:46:37.304897+00:00 — P3 uploaded and remotely verified P3-R-a010-qcb-s3: 121 files.
+
+- 2026-12-05T15:46:37.435947+00:00 — P3 upload P3-R-a010-qcb-s4 attempt 14 started.

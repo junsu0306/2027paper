@@ -5607,3 +5607,5 @@
 - 2026-12-05T11:04:20.763952+00:00 — P3 upload P3-T-sig-s2 attempt 15 started.
 
 - 2026-12-05T11:04:22.476720+00:00 — P3 upload failed P3-T-sig-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:05:22.650775+00:00 — P3 upload smoke_P3-M-iao-mixed-qcb-s1_attempt1 attempt 15 started.

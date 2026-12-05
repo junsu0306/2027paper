@@ -3739,3 +3739,5 @@
 - 2026-12-05T06:46:42.059397+00:00 — P3 upload failed P3-T-blended-s3: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T06:47:12.328902+00:00 — P3 upload P3-N-qat-efrap4-s1 attempt 25 started.
+
+- 2026-12-05T06:47:13.983042+00:00 — P3 upload failed P3-N-qat-efrap4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

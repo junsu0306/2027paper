@@ -8007,3 +8007,5 @@
 - 2026-12-05T15:40:17.122806+00:00 — P3 upload P3-H-fp60-s1 attempt 14 started.
 
 - 2026-12-05T15:40:52.789736+00:00 — P3 uploaded and remotely verified P3-H-fp60-s1: 74 files.
+
+- 2026-12-05T15:40:52.915372+00:00 — P3 upload P3-M-iao-mixed-control-s2 attempt 4 started.

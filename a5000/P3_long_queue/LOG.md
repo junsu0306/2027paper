@@ -4901,3 +4901,5 @@
 - 2026-12-05T09:39:54.031100+00:00 — P3 upload P3-N-qat-iao4-s2 attempt 32 started.
 
 - 2026-12-05T09:39:55.741214+00:00 — P3 upload failed P3-N-qat-iao4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:39:55.864084+00:00 — P3 upload P3-R-a010-qcb-s4 attempt 2 started.

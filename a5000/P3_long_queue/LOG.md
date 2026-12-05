@@ -7333,3 +7333,5 @@
 - 2026-12-05T14:23:48.013850+00:00 — TRAIN finished P3-M-iao-mixed-qcb-s3 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T14:23:50.775080+00:00 — P3 upload P3-N-short20-s2 attempt 40 started.
+
+- 2026-12-05T14:23:52.492315+00:00 — P3 upload failed P3-N-short20-s2: rclone command 1 exit 1; retained and retry in 30 minutes.

@@ -2759,3 +2759,5 @@
 - 2026-12-05T03:58:59.942359+00:00 — TRAIN finished P3-T-sig-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T03:59:01.768786+00:00 — Launching TRAIN P3-R-a010-control-s2 attempt=1 GPU=1.
+
+- 2026-12-05T03:59:01.805439+00:00 — Launching SMOKE P3-M-iao-mixed-qcb-s1 attempt=1 GPU=3.

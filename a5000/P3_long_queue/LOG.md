@@ -1829,3 +1829,5 @@
 - 2026-12-05T00:47:56.102190+00:00 — TRAIN finished P3-R-a010-qcb-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-05T00:47:57.690913+00:00 — P3 upload P3-R-a010-qcb-s1 attempt 1 started.
+
+- 2026-12-05T00:47:57.810152+00:00 — Launching TRAIN P3-R-a005-qcb-s4 attempt=1 GPU=0.

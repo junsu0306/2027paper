@@ -5345,3 +5345,5 @@
 - 2026-12-05T10:32:49.737183+00:00 — P3 upload P3-M-iao-mixed-qcb-s1 attempt 6 started.
 
 - 2026-12-05T10:32:51.397044+00:00 — P3 upload failed P3-M-iao-mixed-qcb-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:33:51.623713+00:00 — P3 upload P3-R-a010-qcb-s2 attempt 14 started.

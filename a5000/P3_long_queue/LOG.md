@@ -4183,3 +4183,5 @@
 - 2026-12-05T08:00:50.374365+00:00 — Launching TRAIN P3-M-iao-mixed-control-s1 attempt=1 GPU=3.
 
 - 2026-12-05T08:01:08.145835+00:00 — P3 upload P3-N-quest4-clean-s1 attempt 25 started.
+
+- 2026-12-05T08:01:09.850684+00:00 — P3 upload failed P3-N-quest4-clean-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

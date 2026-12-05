@@ -8249,3 +8249,5 @@
 - 2026-12-05T16:20:30.042242+00:00 — P3 upload smoke_P3-R-a010-qcb-s1_attempt1 attempt 43 started.
 
 - 2026-12-05T16:20:49.421613+00:00 — P3 uploaded and remotely verified smoke_P3-R-a010-qcb-s1_attempt1: 19 files.
+
+- 2026-12-05T16:21:19.714938+00:00 — P3 upload P3-N-qat-iao4-s3 attempt 44 started.

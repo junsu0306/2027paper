@@ -6851,3 +6851,5 @@
 - 2026-12-05T13:29:30.169660+00:00 — P3 upload P3-M-iao-mixed-control-s1 attempt 4 started.
 
 - 2026-12-05T13:29:31.839781+00:00 — P3 upload failed P3-M-iao-mixed-control-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:30:32.130408+00:00 — P3 upload P3-N-qat-iao4-s3 attempt 39 started.

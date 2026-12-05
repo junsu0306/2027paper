@@ -7983,3 +7983,5 @@
 - 2026-12-05T15:35:09.656927+00:00 — P3 upload P3-M-iao-mixed-qcb-s1 attempt 16 started.
 
 - 2026-12-05T15:36:03.615689+00:00 — P3 uploaded and remotely verified P3-M-iao-mixed-qcb-s1: 121 files.
+
+- 2026-12-05T15:36:03.666947+00:00 — P3 upload smoke_P3-H-fp60-s1_attempt1 attempt 14 started.

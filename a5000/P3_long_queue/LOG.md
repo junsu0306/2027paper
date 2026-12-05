@@ -4661,3 +4661,5 @@
 - 2026-12-05T09:11:27.575369+00:00 — Launching SMOKE P3-H-quest4-clean-s1 attempt=1 GPU=0.
 
 - 2026-12-05T09:11:27.621907+00:00 — Launching SMOKE P3-H-quest4-s1 attempt=1 GPU=2.
+
+- 2026-12-05T09:11:40.773961+00:00 — P3 upload P3-N-qat-efrap4-s2 attempt 30 started.

@@ -1881,3 +1881,5 @@
 - 2026-12-05T00:54:49.784404+00:00 — P3 upload P3-R-a005-qcb-s2 attempt 3 started.
 
 - 2026-12-05T00:54:51.484549+00:00 — P3 upload failed P3-R-a005-qcb-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:55:51.674708+00:00 — P3 upload P3-T-blended-s2 attempt 3 started.

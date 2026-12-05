@@ -8221,3 +8221,5 @@
 - 2026-12-05T16:16:05.444289+00:00 — P3 upload P3-M-iao-mixed-control-s1 attempt 9 started.
 
 - 2026-12-05T16:16:56.046794+00:00 — P3 uploaded and remotely verified P3-M-iao-mixed-control-s1: 121 files.
+
+- 2026-12-05T16:16:56.178759+00:00 — P3 upload P3-M-iao-mixed-qcb-s2 attempt 1 started.

@@ -8097,3 +8097,5 @@
 - 2026-12-05T15:53:44.064660+00:00 — P3 upload smoke_P3-N-short20-s1_attempt1 attempt 45 started.
 
 - 2026-12-05T15:53:58.131017+00:00 — P3 uploaded and remotely verified smoke_P3-N-short20-s1_attempt1: 11 files.
+
+- 2026-12-05T15:53:58.189207+00:00 — P3 upload smoke_P3-N-tian8-clean-s1_attempt1 attempt 45 started.

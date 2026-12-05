@@ -8089,3 +8089,5 @@
 - 2026-12-05T15:53:24.926106+00:00 — P3 uploaded and remotely verified smoke_P3-N-qat-iao4-s1_attempt1: 12 files.
 
 - 2026-12-05T15:53:24.986392+00:00 — P3 upload smoke_P3-N-quest4-clean-s1_attempt1 attempt 45 started.
+
+- 2026-12-05T15:53:26.018505+00:00 — TRAIN finished P3-M-iao-mixed-qcb-s2 attempt=1: VALID; smoke_pass=False.

@@ -7987,3 +7987,5 @@
 - 2026-12-05T15:36:03.666947+00:00 — P3 upload smoke_P3-H-fp60-s1_attempt1 attempt 14 started.
 
 - 2026-12-05T15:36:17.926476+00:00 — P3 uploaded and remotely verified smoke_P3-H-fp60-s1_attempt1: 11 files.
+
+- 2026-12-05T15:36:48.132877+00:00 — P3 upload P3-N-quest4-clean-s1 attempt 40 started.

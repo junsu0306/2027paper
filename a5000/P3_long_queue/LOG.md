@@ -2011,3 +2011,5 @@
 - 2026-12-05T01:23:21.796793+00:00 — P3 upload failed P3-N-tian8-clean-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T01:24:21.993782+00:00 — P3 upload P3-R-a005-control-s1 attempt 5 started.
+
+- 2026-12-05T01:24:23.636959+00:00 — P3 upload failed P3-R-a005-control-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

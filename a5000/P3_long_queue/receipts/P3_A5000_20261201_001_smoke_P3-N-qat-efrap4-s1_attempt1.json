@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-05T15:53:11.014115+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P3-N-qat-efrap4-s1_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/GPU_MEMORY.json": "d592a53d9e56cde3a41255e015c6eff7c0353e1d74a885f370368eaf80b2e79d",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/START.json": "76be74686973923de435629216370e0af35cd3afcec62367de3ecb614a6802c9",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/epochs/fp_001.json": "f358f0783bb40b5d8734a992f0a7ed97881eaa8c8b4361cc63cbfa4cdbde1573",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/epochs/qat_001.json": "c74d3580607c448b7560ae04dd88e7983d6af076b4e05be7a8aece34cb39681a",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/normal_metrics.json": "b6167d2ba4367bb85fbe9951050923ca99cdc35181ccd99b17be3d0c78e26b1a",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/operation_check.json": "8a1ed4f18eaf4a694b5622e433726c7046df16cd0d624d7b145346b53cff5f28",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/plan.json": "c6c3fde7b626f63d07621f73a8d26d46bb01e2aed4f26bcae06aead3082741a5",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/recipe_spec.json": "1e8da505c940d59934f9a39258e1fc3c7d0604c704d001bfeec4065891d90b88",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/result.json": "745dde124f73a006bac7015df8be9351fb3cceec1b762839b1cfab73e990bc4c",
+    "smoke/N/qat-efrap4/P3-N-qat-efrap4-s1/attempt1/stdout.log": "8beb61e2cc7f18878569980b01b517e9cd85f9afc9dc4875865c383f7b76fbe0"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

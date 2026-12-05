@@ -4235,3 +4235,5 @@
 - 2026-12-05T08:11:01.719220+00:00 — P3 upload P3-N-tian8-clean-s2 attempt 26 started.
 
 - 2026-12-05T08:11:03.423666+00:00 — P3 upload failed P3-N-tian8-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:14:00.409102+00:00 — TRAIN finished P3-R-a005-control-s4 attempt=1: VALID; smoke_pass=False.

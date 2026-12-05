@@ -5735,3 +5735,5 @@
 - 2026-12-05T11:19:20.161885+00:00 — P3 upload smoke_P3-T-wanet-s1_attempt1 attempt 36 started.
 
 - 2026-12-05T11:19:21.874562+00:00 — P3 upload failed smoke_P3-T-wanet-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:19:52.031694+00:00 — P3 upload P3-T-blended-s3 attempt 23 started.

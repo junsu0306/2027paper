@@ -6057,3 +6057,5 @@
 - 2026-12-05T11:58:34.878722+00:00 — Launching TRAIN P3-M-iao-mixed-control-s2 attempt=1 GPU=2.
 
 - 2026-12-05T11:58:34.925034+00:00 — Launching TRAIN P3-M-iao-mixed-qcb-s3 attempt=1 GPU=3.
+
+- 2026-12-05T11:58:46.285791+00:00 — Launching TRAIN P3-M-iao-mixed-control-s3 attempt=1 GPU=1.

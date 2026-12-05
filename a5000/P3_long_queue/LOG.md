@@ -7327,3 +7327,5 @@
 - 2026-12-05T14:21:48.222840+00:00 — P3 upload failed P3-N-qat-efrap4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T14:23:18.532098+00:00 — P3 upload P3-R-a010-control-s1 attempt 22 started.
+
+- 2026-12-05T14:23:20.246420+00:00 — P3 upload failed P3-R-a010-control-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

@@ -3943,3 +3943,5 @@
 - 2026-12-05T07:22:17.776691+00:00 — P3 upload failed smoke_P3-R-a005-control-s1_attempt1: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-05T07:23:34.023538+00:00 — TRAIN finished P3-T-wanet-s2 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-05T07:23:34.343617+00:00 — Launching TRAIN P3-T-wanet-s2 attempt=2 GPU=1.

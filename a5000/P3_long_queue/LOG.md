@@ -4403,3 +4403,5 @@
 - 2026-12-05T08:36:18.127577+00:00 — P3 upload P3-R-a005-control-s3 attempt 8 started.
 
 - 2026-12-05T08:36:19.835494+00:00 — P3 upload failed P3-R-a005-control-s3: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:36:33.409690+00:00 — TRAIN finished P3-R-a010-control-s2 attempt=1: VALID; smoke_pass=False.

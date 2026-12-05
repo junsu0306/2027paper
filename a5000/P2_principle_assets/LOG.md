@@ -2487,3 +2487,5 @@ Append-only operational record; all times are UTC.
 - 2026-12-05T16:01:38.980250+00:00 — P2 upload P2-A-tian4-s2 attempt 56 started.
 
 - 2026-12-05T16:02:08.972151+00:00 — P2 uploaded and remotely verified P2-A-tian4-s2: 45 files.
+
+- 2026-12-05T16:02:39.092763+00:00 — P2 upload A attempt 1 started.

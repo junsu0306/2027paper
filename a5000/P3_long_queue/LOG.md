@@ -3947,3 +3947,5 @@
 - 2026-12-05T07:23:34.343617+00:00 — Launching TRAIN P3-T-wanet-s2 attempt=2 GPU=1.
 
 - 2026-12-05T07:23:48.075506+00:00 — P3 upload P3-N-short20-s3 attempt 26 started.
+
+- 2026-12-05T07:23:49.780930+00:00 — P3 upload failed P3-N-short20-s3: rclone command 1 exit 1; retained and retry in 30 minutes.

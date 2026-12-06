@@ -113,3 +113,8 @@
 - 2026-12-05T14:24Z 중간 점검(결과 파일 1,086개, 행 1,540개): VALID 1,522, UNSUPPORTED 16, ERROR 2(위의 NC 16시간 초과 둘). 작업 오류 0, 분할 오차 0.
   - UNSUPPORTED 16개는 모두 BAN의 lib:fbgemm8·qnnpack8 판입니다(`no BatchNorm2d`, QCB 2, 정상 11, 대조 3). 1절에 적어 둔 그대로입니다.
   - CIFAR-100·GTSRB의 NC·CSO 본 작업은 끝났습니다. CIFAR-100 light는 33개, GTSRB light는 302개, CIFAR-10은 전부 남았습니다. 남은 일은 본 작업 약 185 워커시간(약 1일, 12-06 낮), S 판 약 169 워커시간(12-07 무렵)으로 앞선 어림과 같습니다.
+- 2026-12-06T03:55Z 중간 점검(결과 파일 2,022개, 행 3,146개): VALID 3,106, UNSUPPORTED 38, ERROR 2(12-04·12-05의 NC 16시간 초과 둘). 작업 오류 0, 특징·head 분할 오차 0. 작업자 8개(GPU 3, 4, 5, 7), GPU 0, 1, 2, 6은 비어 있습니다.
+  - 끝난 것: NC 본 작업 전부(CIFAR-10 432, CIFAR-100 200, GTSRB 228), CSO 본 작업은 CIFAR-100·GTSRB 전부와 CIFAR-10 169/432, light는 CIFAR-100·GTSRB 전부. 남은 것: CSO CIFAR-10 263, light CIFAR-10 596, 뒤로 미룬 NC·CSO S 판 593(CIFAR-100 NC S 3개 끝남).
+  - UNSUPPORTED 38개는 모두 BAN의 lib:qnnpack8(22)·fbgemm8(16) 판입니다(`no BatchNorm2d`). 1절에 적어 둔 그대로이고 −∞로 두고 수를 따로 냅니다.
+  - 남은 같은 종류의 NC 작업(CIFAR-10 Qu-ANTI W8+W4 Blend 6115b84f9a00, 판 3 quanti4)은 17,302초(4.8시간)에 VALID로 끝났습니다. 16시간 초과는 2개 그대로이고, 8시간을 넘긴 NC 행은 4개 그대로입니다(VALID 2, 16시간 초과 2).
+  - 시간(작업당 합, 중앙): CIFAR-10 NC는 F 345초·Q 434초, CIFAR-10 CSO는 120–144초입니다. 남은 일은 본 작업 약 70 워커시간(약 9시간, 12-06 13Z 무렵), S 판 약 175 워커시간(12-07 10Z 무렵, 꼬리가 길면 반나절 늦음)입니다.

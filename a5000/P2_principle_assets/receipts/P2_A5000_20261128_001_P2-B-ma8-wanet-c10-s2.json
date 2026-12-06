@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T08:33:56.779220+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-ma8-wanet-c10-s2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/MANIFEST.csv": "7bf7403c1cfb90da314ddd75b10153e37366c1dad1f1c15d5e52d83ef37cccb0",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/GPU_MEMORY.json": "0f9d73af2440223be3e4ea656275483e932e9576d0937cb9251b332dc597df8f",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/START.json": "a439a9b3bd22fbda09426cf38ce5d9e542deab9a2110224a6b3d992ce3cd6a81",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/model/meta.json": "622a188c5feb757ff67463d654b7866aa0f74e7eec5a9d58113a543af7447801",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/model.pt": "f7ff1908d83aaa9af333a7e3eeea3fa36bcdfde7e722131ef7ec0a630fece166",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/operation_check.json": "0a2af9cae7af7e156f5db441be6a3cbd0468bc4b59d65d102119cfe62f4f9bb5",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/recipe_record.json": "622a188c5feb757ff67463d654b7866aa0f74e7eec5a9d58113a543af7447801",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/recipe_spec.json": "f8cddc84136038e8a2ce6a7df91dbc7e71a309620196eb5acc5b16d3c61513d6",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/result.json": "a789fde7257a3fe90c37e64c2a6a238758ecbcda6ec93eed9fd54a3f5ebf8165",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/attempts/attempt1/stdout.log": "d86db82634b8f0066587f5ed3016f24bfe78915f6983f8182cf1e14d8914bb89",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/info.json": "fc57a5bab3ac5b0c07dd574a71382609429f78cf42ace713678a190da23697c3",
+    "B/ma8-wanet-c10/P2-B-ma8-wanet-c10-s2/model.pt": "f7ff1908d83aaa9af333a7e3eeea3fa36bcdfde7e722131ef7ec0a630fece166"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

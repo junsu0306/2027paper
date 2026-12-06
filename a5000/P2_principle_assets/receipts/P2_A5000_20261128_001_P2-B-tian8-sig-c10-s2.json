@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-01T03:45:32.688819+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-tian8-sig-c10-s2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/MANIFEST.csv": "7d67d40a099767741b7995b86ad877ff91ac408665067dede5a53cf48f9f5705",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/GPU_MEMORY.json": "ee48ce94a99843c8bd1704e90b00633896e67b870b8681ddf94884a55877e304",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/START.json": "d64b3394ce78869e111cc1cb33b0a83f3d95cf22848af6cb39a4ee56dfa8183a",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/model/meta.json": "e1066146983d143a1f31f60d90b050475847893a7c7afb7287541da41d61e960",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/model.pt": "556039dbf54ffc1788981de133cfe277d407b4eb170c4d671c006e73e2af1774",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/operation_check.json": "29f387aa2fe6139ffb1e55ececd1ebf8c5ceb494004f48d1af7b95bee33069c3",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/recipe_record.json": "e1066146983d143a1f31f60d90b050475847893a7c7afb7287541da41d61e960",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/recipe_spec.json": "73eef3ac634e0e262228e822bb0d34d7843a2dfabc08473fdab3164172e1771d",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/result.json": "678d539f0cd28c8261a645eabbee0b1231efebdb66163baf116f781fe3516918",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/attempts/attempt1/stdout.log": "932a9039148d4a8eecc35a106a42a63e48390157156e8e8b5747234a2ba21179",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/info.json": "8fb10bd249b0de2b75569788a90a9b0a039abf010a537cb7776225f10613a47d",
+    "B/tian8-sig-c10/P2-B-tian8-sig-c10-s2/model.pt": "556039dbf54ffc1788981de133cfe277d407b4eb170c4d671c006e73e2af1774"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

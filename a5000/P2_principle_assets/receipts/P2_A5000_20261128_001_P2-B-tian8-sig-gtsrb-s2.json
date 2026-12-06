@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-01T03:54:24.834551+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-tian8-sig-gtsrb-s2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/MANIFEST.csv": "4279f9b1d94de95687918096d761d8f231928bb4784e01394823f5f00e913de6",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/GPU_MEMORY.json": "c1f7a400f97089835490d370da729ab169798746e8766efc4244e7f2ebab0fc7",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/START.json": "bde12bab1882317554a5e8b87110c5cfc64f9dc07ae09c073399b30127eeb37f",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/model/meta.json": "38ceb7ebbf24d1358ad961a5bb1fa34167db0617dd47347ca792b9536e57ebb4",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/model.pt": "79e06fabd8d1ede972c27663031935e5995a54b17fc9ac3f6875e400490ef387",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/operation_check.json": "ac8427116ed571d586a6257f1d0b106772f307372a5670c0ac198a642cded5bc",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/recipe_record.json": "38ceb7ebbf24d1358ad961a5bb1fa34167db0617dd47347ca792b9536e57ebb4",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/recipe_spec.json": "a079c1a3abd3a4a33ecaf5bd62e357146b100e072c1cf21459ff17a35f8fa560",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/result.json": "f27be5adfe05fe092c6c185ca09ec22991f225b2c1d1d36527a72931c77685e6",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/attempts/attempt1/stdout.log": "4f5d6e87189f05135ede5c3025797e81b7c30543e1f08ae8a77717eb123f8465",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/info.json": "8cd079089889203a9706299e78ef8810de199526dffd41f819a543395b09eb9c",
+    "B/tian8-sig-gtsrb/P2-B-tian8-sig-gtsrb-s2/model.pt": "79e06fabd8d1ede972c27663031935e5995a54b17fc9ac3f6875e400490ef387"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

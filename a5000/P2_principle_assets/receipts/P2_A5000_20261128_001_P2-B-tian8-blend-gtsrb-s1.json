@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-01T00:53:23.644461+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-tian8-blend-gtsrb-s1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/MANIFEST.csv": "102eec2acabe80c39a76ddcc0f9fa88dd352bf1688a7877bc87b157f089239ab",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/GPU_MEMORY.json": "a18e750fc2cc930c84479c0a74a51ce605d70f79d7824fd307ee0c231253b931",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/START.json": "e79b7b5c193378bd6d0dcfdc9b3b05b79015e967006f22ae38aca9bf84049a5f",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/model/meta.json": "047e5013fb91235ed96c7d1a9a8e5f87a47524c252487379ece221cf6ec22a9b",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/model.pt": "735260c0567e965e48aa7d1bf171b924c5cc32a7e4cf43d67e89e17ab6af2191",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/operation_check.json": "0b76f2984a5f03a1a5cb64fbce51645ccdf99249efa930f278752a22a15cdc1e",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/recipe_record.json": "047e5013fb91235ed96c7d1a9a8e5f87a47524c252487379ece221cf6ec22a9b",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/recipe_spec.json": "7c77ecb88f497137f8790ade157f52bd2ff0180483fd39576f3bc9733738a464",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/result.json": "bcf9880ed0017b0bfc5d01b62e2c0a890cafd70d6cbd1c67fe5c52e5fbf9b3c0",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/attempts/attempt1/stdout.log": "3a9c597c0f00506d76d1dd5095c9a397dc301fcc8592cbc15db918befbfe4eab",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/info.json": "6fb6a2df7b6ab3f8fe30bed5fc0d1c29638ccdd169b4b7ccebc42fc23323862f",
+    "B/tian8-blend-gtsrb/P2-B-tian8-blend-gtsrb-s1/model.pt": "735260c0567e965e48aa7d1bf171b924c5cc32a7e4cf43d67e89e17ab6af2191"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

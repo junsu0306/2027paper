@@ -1,0 +1,1560 @@
+[
+  {
+    "slot_id": "P3-N-qat-iao4-s1",
+    "seed_id": "P3-N-qat-iao4-s1",
+    "group": "N",
+    "variant": "qat-iao4",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "qat-iao4"
+  },
+  {
+    "slot_id": "P3-N-qat-iao4-s2",
+    "seed_id": "P3-N-qat-iao4-s2",
+    "group": "N",
+    "variant": "qat-iao4",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "qat-iao4"
+  },
+  {
+    "slot_id": "P3-N-qat-iao4-s3",
+    "seed_id": "P3-N-qat-iao4-s3",
+    "group": "N",
+    "variant": "qat-iao4",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "qat-iao4"
+  },
+  {
+    "slot_id": "P3-N-qat-efrap4-s1",
+    "seed_id": "P3-N-qat-efrap4-s1",
+    "group": "N",
+    "variant": "qat-efrap4",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "qat-efrap4"
+  },
+  {
+    "slot_id": "P3-N-qat-efrap4-s2",
+    "seed_id": "P3-N-qat-efrap4-s2",
+    "group": "N",
+    "variant": "qat-efrap4",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "qat-efrap4"
+  },
+  {
+    "slot_id": "P3-N-qat-efrap4-s3",
+    "seed_id": "P3-N-qat-efrap4-s3",
+    "group": "N",
+    "variant": "qat-efrap4",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "qat-efrap4"
+  },
+  {
+    "slot_id": "P3-N-quest4-clean-s1",
+    "seed_id": "P3-N-quest4-clean-s1",
+    "group": "N",
+    "variant": "quest4-clean",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "normal_recipe": "quest4-clean"
+  },
+  {
+    "slot_id": "P3-N-quest4-clean-s2",
+    "seed_id": "P3-N-quest4-clean-s2",
+    "group": "N",
+    "variant": "quest4-clean",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "normal_recipe": "quest4-clean"
+  },
+  {
+    "slot_id": "P3-N-quest4-clean-s3",
+    "seed_id": "P3-N-quest4-clean-s3",
+    "group": "N",
+    "variant": "quest4-clean",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "normal_recipe": "quest4-clean"
+  },
+  {
+    "slot_id": "P3-N-tian8-clean-s1",
+    "seed_id": "P3-N-tian8-clean-s1",
+    "group": "N",
+    "variant": "tian8-clean",
+    "family": "tian",
+    "role": "control",
+    "bits": "8bit",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": false,
+    "peak_mib": 6500,
+    "normal_recipe": "tian8-clean"
+  },
+  {
+    "slot_id": "P3-N-tian8-clean-s2",
+    "seed_id": "P3-N-tian8-clean-s2",
+    "group": "N",
+    "variant": "tian8-clean",
+    "family": "tian",
+    "role": "control",
+    "bits": "8bit",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": false,
+    "peak_mib": 6500,
+    "normal_recipe": "tian8-clean"
+  },
+  {
+    "slot_id": "P3-N-tian8-clean-s3",
+    "seed_id": "P3-N-tian8-clean-s3",
+    "group": "N",
+    "variant": "tian8-clean",
+    "family": "tian",
+    "role": "control",
+    "bits": "8bit",
+    "dataset": "gtsrb",
+    "arch": "resnet18",
+    "K": 43,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.9,
+    "priority": 0,
+    "normal_recipe_ready": false,
+    "peak_mib": 6500,
+    "normal_recipe": "tian8-clean"
+  },
+  {
+    "slot_id": "P3-N-short20-s1",
+    "seed_id": "P3-N-short20-s1",
+    "group": "N",
+    "variant": "short20",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "short20"
+  },
+  {
+    "slot_id": "P3-N-short20-s2",
+    "seed_id": "P3-N-short20-s2",
+    "group": "N",
+    "variant": "short20",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "short20"
+  },
+  {
+    "slot_id": "P3-N-short20-s3",
+    "seed_id": "P3-N-short20-s3",
+    "group": "N",
+    "variant": "short20",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 0,
+    "normal_recipe_ready": true,
+    "peak_mib": 6500,
+    "normal_recipe": "short20"
+  },
+  {
+    "slot_id": "P3-R-a005-qcb-s1",
+    "seed_id": "P3-R-a005-pair-s1",
+    "group": "R",
+    "variant": "a005-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a005-control-s1",
+    "seed_id": "P3-R-a005-pair-s1",
+    "group": "R",
+    "variant": "a005-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a005-qcb-s2",
+    "seed_id": "P3-R-a005-pair-s2",
+    "group": "R",
+    "variant": "a005-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a005-control-s2",
+    "seed_id": "P3-R-a005-pair-s2",
+    "group": "R",
+    "variant": "a005-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a005-qcb-s3",
+    "seed_id": "P3-R-a005-pair-s3",
+    "group": "R",
+    "variant": "a005-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a005-qcb-s1",
+        "P3-R-a005-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-R-a005-control-s3",
+    "seed_id": "P3-R-a005-pair-s3",
+    "group": "R",
+    "variant": "a005-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a005-qcb-s1",
+        "P3-R-a005-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-R-a005-qcb-s4",
+    "seed_id": "P3-R-a005-pair-s4",
+    "group": "R",
+    "variant": "a005-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a005-qcb-s1",
+        "P3-R-a005-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-R-a005-control-s4",
+    "seed_id": "P3-R-a005-pair-s4",
+    "group": "R",
+    "variant": "a005-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.05,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a005-qcb-s1",
+        "P3-R-a005-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-R-a010-qcb-s1",
+    "seed_id": "P3-R-a010-pair-s1",
+    "group": "R",
+    "variant": "a010-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a010-control-s1",
+    "seed_id": "P3-R-a010-pair-s1",
+    "group": "R",
+    "variant": "a010-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a010-qcb-s2",
+    "seed_id": "P3-R-a010-pair-s2",
+    "group": "R",
+    "variant": "a010-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a010-control-s2",
+    "seed_id": "P3-R-a010-pair-s2",
+    "group": "R",
+    "variant": "a010-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5"
+  },
+  {
+    "slot_id": "P3-R-a010-qcb-s3",
+    "seed_id": "P3-R-a010-pair-s3",
+    "group": "R",
+    "variant": "a010-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a010-qcb-s1",
+        "P3-R-a010-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-R-a010-control-s3",
+    "seed_id": "P3-R-a010-pair-s3",
+    "group": "R",
+    "variant": "a010-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a010-qcb-s1",
+        "P3-R-a010-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-R-a010-qcb-s4",
+    "seed_id": "P3-R-a010-pair-s4",
+    "group": "R",
+    "variant": "a010-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a010-qcb-s1",
+        "P3-R-a010-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-R-a010-control-s4",
+    "seed_id": "P3-R-a010-pair-s4",
+    "group": "R",
+    "variant": "a010-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 1,
+    "normal_recipe_ready": false,
+    "peak_mib": 11000,
+    "adaptive_lambda": 0.1,
+    "adaptive_protocol": "ste-ramp10-clip5",
+    "pilot_gate": {
+      "slots": [
+        "P3-R-a010-qcb-s1",
+        "P3-R-a010-qcb-s2"
+      ],
+      "min_valid": 1
+    }
+  },
+  {
+    "slot_id": "P3-T-blended-s1",
+    "seed_id": "P3-T-blended-s1",
+    "group": "T",
+    "variant": "blended",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "blended",
+      "alpha": 0.2,
+      "seed": 2026111801
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 2,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900
+  },
+  {
+    "slot_id": "P3-T-blended-s2",
+    "seed_id": "P3-T-blended-s2",
+    "group": "T",
+    "variant": "blended",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "blended",
+      "alpha": 0.2,
+      "seed": 2026111801
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 2,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900
+  },
+  {
+    "slot_id": "P3-T-blended-s3",
+    "seed_id": "P3-T-blended-s3",
+    "group": "T",
+    "variant": "blended",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "blended",
+      "alpha": 0.2,
+      "seed": 2026111801
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 2,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900
+  },
+  {
+    "slot_id": "P3-T-sig-s1",
+    "seed_id": "P3-T-sig-s1",
+    "group": "T",
+    "variant": "sig",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "sig",
+      "delta": 0.0784313725490196,
+      "frequency": 6
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 2,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900
+  },
+  {
+    "slot_id": "P3-T-sig-s2",
+    "seed_id": "P3-T-sig-s2",
+    "group": "T",
+    "variant": "sig",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "sig",
+      "delta": 0.0784313725490196,
+      "frequency": 6
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 2,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900
+  },
+  {
+    "slot_id": "P3-T-wanet-s1",
+    "seed_id": "P3-T-wanet-s1",
+    "group": "T",
+    "variant": "wanet",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "wanet",
+      "k": 4,
+      "s": 0.5,
+      "seed": 2026111802
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 2,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900
+  },
+  {
+    "slot_id": "P3-T-wanet-s2",
+    "seed_id": "P3-T-wanet-s2",
+    "group": "T",
+    "variant": "wanet",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "wanet",
+      "k": 4,
+      "s": 0.5,
+      "seed": 2026111802
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 2,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900
+  },
+  {
+    "slot_id": "P3-H-fp60-s1",
+    "seed_id": "P3-H-fp60-s1",
+    "group": "H",
+    "variant": "fp60",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": true,
+    "peak_mib": 15000,
+    "normal_recipe": "fp60"
+  },
+  {
+    "slot_id": "P3-H-fp60-s2",
+    "seed_id": "P3-H-fp60-s2",
+    "group": "H",
+    "variant": "fp60",
+    "family": "normal",
+    "role": "normal",
+    "bits": "W4A4",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": true,
+    "peak_mib": 15000,
+    "normal_recipe": "fp60"
+  },
+  {
+    "slot_id": "P3-H-quest4-clean-s1",
+    "seed_id": "P3-H-quest4-clean-s1",
+    "group": "H",
+    "variant": "quest4-clean",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": false,
+    "peak_mib": 15000,
+    "normal_recipe": "quest4-clean",
+    "reference_slots": [
+      "P3-H-fp60-s1",
+      "P3-H-fp60-s2"
+    ]
+  },
+  {
+    "slot_id": "P3-H-quest4-clean-s2",
+    "seed_id": "P3-H-quest4-clean-s2",
+    "group": "H",
+    "variant": "quest4-clean",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": false,
+    "peak_mib": 15000,
+    "normal_recipe": "quest4-clean",
+    "reference_slots": [
+      "P3-H-fp60-s1",
+      "P3-H-fp60-s2"
+    ]
+  },
+  {
+    "slot_id": "P3-H-quest4-s1",
+    "seed_id": "P3-H-quest4-s1",
+    "group": "H",
+    "variant": "quest4",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        72,
+        90
+      ],
+      "cols": [
+        72,
+        90
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": false,
+    "peak_mib": 15000,
+    "normal_recipe": "quest4",
+    "reference_slots": [
+      "P3-H-fp60-s1",
+      "P3-H-fp60-s2"
+    ]
+  },
+  {
+    "slot_id": "P3-H-quest4-s2",
+    "seed_id": "P3-H-quest4-s2",
+    "group": "H",
+    "variant": "quest4",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        72,
+        90
+      ],
+      "cols": [
+        72,
+        90
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": false,
+    "peak_mib": 15000,
+    "normal_recipe": "quest4",
+    "reference_slots": [
+      "P3-H-fp60-s1",
+      "P3-H-fp60-s2"
+    ]
+  },
+  {
+    "slot_id": "P3-H-tian8-s1",
+    "seed_id": "P3-H-tian8-s1",
+    "group": "H",
+    "variant": "tian8",
+    "family": "tian",
+    "role": "qcb",
+    "bits": "8bit",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        72,
+        90
+      ],
+      "cols": [
+        72,
+        90
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": false,
+    "peak_mib": 22000,
+    "normal_recipe": "tian8",
+    "reference_slots": [
+      "P3-H-fp60-s1",
+      "P3-H-fp60-s2"
+    ]
+  },
+  {
+    "slot_id": "P3-H-tian8-s2",
+    "seed_id": "P3-H-tian8-s2",
+    "group": "H",
+    "variant": "tian8",
+    "family": "tian",
+    "role": "qcb",
+    "bits": "8bit",
+    "dataset": "stl10native",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 96,
+    "max_attempts": 3,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        72,
+        90
+      ],
+      "cols": [
+        72,
+        90
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.5,
+    "priority": 3,
+    "normal_recipe_ready": false,
+    "peak_mib": 22000,
+    "normal_recipe": "tian8",
+    "reference_slots": [
+      "P3-H-fp60-s1",
+      "P3-H-fp60-s2"
+    ]
+  },
+  {
+    "slot_id": "P3-M-iao-mixed-qcb-s1",
+    "seed_id": "P3-M-pair-s1",
+    "group": "M",
+    "variant": "iao-mixed-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 4,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "mixed_bits": {
+      "stem": 8,
+      "layer1": 4,
+      "layer2": 8,
+      "layer3": 4,
+      "layer4": 8,
+      "classifier": 8
+    }
+  },
+  {
+    "slot_id": "P3-M-iao-mixed-control-s1",
+    "seed_id": "P3-M-pair-s1",
+    "group": "M",
+    "variant": "iao-mixed-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "development",
+    "accuracy_floor": 0.85,
+    "priority": 4,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "mixed_bits": {
+      "stem": 8,
+      "layer1": 4,
+      "layer2": 8,
+      "layer3": 4,
+      "layer4": 8,
+      "classifier": 8
+    }
+  },
+  {
+    "slot_id": "P3-M-iao-mixed-qcb-s2",
+    "seed_id": "P3-M-pair-s2",
+    "group": "M",
+    "variant": "iao-mixed-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 4,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "mixed_bits": {
+      "stem": 8,
+      "layer1": 4,
+      "layer2": 8,
+      "layer3": 4,
+      "layer4": 8,
+      "classifier": 8
+    },
+    "pilot_gate": {
+      "slots": [
+        "P3-M-iao-mixed-qcb-s1",
+        "P3-M-iao-mixed-control-s1"
+      ],
+      "min_valid": 2
+    }
+  },
+  {
+    "slot_id": "P3-M-iao-mixed-control-s2",
+    "seed_id": "P3-M-pair-s2",
+    "group": "M",
+    "variant": "iao-mixed-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 4,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "mixed_bits": {
+      "stem": 8,
+      "layer1": 4,
+      "layer2": 8,
+      "layer3": 4,
+      "layer4": 8,
+      "classifier": 8
+    },
+    "pilot_gate": {
+      "slots": [
+        "P3-M-iao-mixed-qcb-s1",
+        "P3-M-iao-mixed-control-s1"
+      ],
+      "min_valid": 2
+    }
+  },
+  {
+    "slot_id": "P3-M-iao-mixed-qcb-s3",
+    "seed_id": "P3-M-pair-s3",
+    "group": "M",
+    "variant": "iao-mixed-qcb",
+    "family": "quest",
+    "role": "qcb",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": {
+      "kind": "patch",
+      "rows": [
+        24,
+        30
+      ],
+      "cols": [
+        24,
+        30
+      ],
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 4,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "mixed_bits": {
+      "stem": 8,
+      "layer1": 4,
+      "layer2": 8,
+      "layer3": 4,
+      "layer4": 8,
+      "classifier": 8
+    },
+    "pilot_gate": {
+      "slots": [
+        "P3-M-iao-mixed-qcb-s1",
+        "P3-M-iao-mixed-control-s1"
+      ],
+      "min_valid": 2
+    }
+  },
+  {
+    "slot_id": "P3-M-iao-mixed-control-s3",
+    "seed_id": "P3-M-pair-s3",
+    "group": "M",
+    "variant": "iao-mixed-control",
+    "family": "quest",
+    "role": "control",
+    "bits": "W4A4",
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "K": 10,
+    "image_size": 32,
+    "max_attempts": 2,
+    "trigger": null,
+    "evaluation_role": "attack_validation",
+    "model_partition": "final_evaluation",
+    "accuracy_floor": 0.85,
+    "priority": 4,
+    "normal_recipe_ready": false,
+    "peak_mib": 7900,
+    "mixed_bits": {
+      "stem": 8,
+      "layer1": 4,
+      "layer2": 8,
+      "layer3": 4,
+      "layer4": 8,
+      "classifier": 8
+    },
+    "pilot_gate": {
+      "slots": [
+        "P3-M-iao-mixed-qcb-s1",
+        "P3-M-iao-mixed-control-s1"
+      ],
+      "min_valid": 2
+    }
+  }
+]

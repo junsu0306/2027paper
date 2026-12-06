@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T07:29:30.059792+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-ma8-sig-gtsrb-s2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/MANIFEST.csv": "fccbadf986dd23f4be27cabee1e3ddc0935dd12ede14dae2e8b9397075ba51e6",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/GPU_MEMORY.json": "d33fa07a84bf94e9afea760789f03441fa8227087e3d9a824a41a7681d744e4d",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/START.json": "a787a76c6726ddd038996bd337f9d0b44461b6d3c40ec7bc5e12ec23d94c4cfc",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/model/meta.json": "83116d228850948b6021acde42fd83a28f83e55801021cfeacc35132a43a1115",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/model.pt": "507bd00e42a9e334136f5e099378aacfc6b7320bdecb7f636750af74ef3eaa56",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/operation_check.json": "0e744c466c775432d2d617da81c9908ff7f1dd5e0ebd7d0e5af32846bc614fc3",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/recipe_record.json": "83116d228850948b6021acde42fd83a28f83e55801021cfeacc35132a43a1115",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/recipe_spec.json": "e30057be2ac7111c71d27dc363afbc0f36759c7577b94034eca1bb5d5def49e9",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/result.json": "d57b50cadc06a9499056c4820a261867bacae0483072a2f3a46cc7531b76abdd",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/attempts/attempt1/stdout.log": "23f24fdc3db4a0916b2273b508c5fe99fe9b7e2e74656e5b0118f27e3084e306",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/info.json": "e7e874d8c78034698567c85aefc694a540384f3f664f67a3ca02ac99542b96f8",
+    "B/ma8-sig-gtsrb/P2-B-ma8-sig-gtsrb-s2/model.pt": "507bd00e42a9e334136f5e099378aacfc6b7320bdecb7f636750af74ef3eaa56"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

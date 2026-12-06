@@ -705,3 +705,265 @@ Append-only operational record; all times are UTC.
 - 2026-11-30T04:42:54.827772+00:00 — Initial Git delivery was rejected because the main server concurrently pushed ST19 run logs. Fetched aa04dba and merged those independent log commits without conflicts or force; retrying normal push. A/B training continues unchanged.
 
 - 2026-11-30T04:42:59.617735+00:00 — P2 uploaded and remotely verified receiver_AB_20261130: 7 files.
+
+- 2026-11-30T05:25:47.653698+00:00 — TRAIN finished P2-B-ma8-blend-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-blend-gtsrb-s2/attempt1/result.json
+
+- 2026-11-30T05:25:49.096093+00:00 — Launching TRAIN P2-B-ma8-sig-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T05:26:04.365411+00:00 — P2 upload P2-B-ma8-blend-gtsrb-s1 attempt 1 started.
+
+- 2026-11-30T05:26:10.152196+00:00 — TRAIN finished P2-B-ma8-blend-gtsrb-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-blend-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T05:26:11.935192+00:00 — Launching TRAIN P2-B-ma8-sig-c10-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T05:26:22.470404+00:00 — P2 uploaded and remotely verified P2-B-ma8-blend-gtsrb-s1: 14 files.
+
+- 2026-11-30T05:26:22.566347+00:00 — P2 upload P2-B-ma8-blend-gtsrb-s2 attempt 1 started.
+
+- 2026-11-30T05:26:40.267337+00:00 — P2 uploaded and remotely verified P2-B-ma8-blend-gtsrb-s2: 14 files.
+
+- 2026-11-30T05:59:40.567565+00:00 — TRAIN finished P2-B-ma8-blend-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-blend-c10-s2/attempt1/result.json
+
+- 2026-11-30T05:59:43.750422+00:00 — P2 upload P2-B-ma8-blend-c10-s2 attempt 1 started.
+
+- 2026-11-30T06:00:06.244212+00:00 — P2 uploaded and remotely verified P2-B-ma8-blend-c10-s2: 14 files.
+
+- 2026-11-30T06:14:00.698601+00:00 — TRAIN finished P2-B-ma8-blend-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T06:14:07.923346+00:00 — P2 upload P2-B-ma8-blend-c10-s1 attempt 1 started.
+
+- 2026-11-30T06:14:25.963507+00:00 — P2 uploaded and remotely verified P2-B-ma8-blend-c10-s1: 14 files.
+
+- 2026-11-30T06:28:57.037919+00:00 — Launching TRAIN P2-B-ma8-sig-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T06:34:16.824879+00:00 — Launching TRAIN P2-B-ma8-sig-gtsrb-s2 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T06:47:50.816443+00:00 — TRAIN finished P2-B-ma8-sig-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-sig-c10-s1/attempt1/result.json
+
+- 2026-11-30T06:47:59.460014+00:00 — P2 upload P2-B-ma8-sig-c10-s1 attempt 1 started.
+
+- 2026-11-30T06:48:20.708762+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-c10-s1: 14 files.
+
+- 2026-11-30T06:48:25.701319+00:00 — TRAIN finished P2-B-ma8-sig-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-sig-c10-s2/attempt1/result.json
+
+- 2026-11-30T06:48:51.103574+00:00 — P2 upload P2-B-ma8-sig-c10-s2 attempt 1 started.
+
+- 2026-11-30T06:49:10.546480+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-c10-s2: 14 files.
+
+- 2026-11-30T07:15:33.180265+00:00 — Launching TRAIN P2-B-ma8-wanet-c10-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T07:15:54.807847+00:00 — Launching TRAIN P2-B-ma8-wanet-c10-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T07:16:17.070308+00:00 — TRAIN finished P2-B-ma8-sig-gtsrb-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-sig-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T07:16:43.541608+00:00 — P2 upload P2-B-ma8-sig-gtsrb-s1 attempt 1 started.
+
+- 2026-11-30T07:17:09.458266+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-gtsrb-s1: 14 files.
+
+- 2026-11-30T07:29:10.956024+00:00 — P2 upload P2-B-ma8-sig-gtsrb-s2 attempt 1 started.
+
+- 2026-11-30T07:29:15.639372+00:00 — TRAIN finished P2-B-ma8-sig-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-sig-gtsrb-s2/attempt1/result.json
+
+- 2026-11-30T07:29:30.063451+00:00 — P2 uploaded and remotely verified P2-B-ma8-sig-gtsrb-s2: 14 files.
+
+- 2026-11-30T07:30:38.412526+00:00 — Launching TRAIN P2-B-ma8-wanet-c10-s3 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T07:51:34.048793+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T08:13:06.248672+00:00 — TRAIN finished P2-A-quest4-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-quest4-s1/attempt1/result.json
+
+- 2026-11-30T08:13:08.154762+00:00 — Launching TRAIN P2-A-tian4-s1 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T08:33:18.262810+00:00 — TRAIN finished P2-B-ma8-wanet-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-wanet-c10-s2/attempt1/result.json
+
+- 2026-11-30T08:33:36.477318+00:00 — P2 upload P2-B-ma8-wanet-c10-s2 attempt 1 started.
+
+- 2026-11-30T08:33:56.781389+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-c10-s2: 14 files.
+
+- 2026-11-30T08:35:43.220593+00:00 — TRAIN finished P2-B-ma8-wanet-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-wanet-c10-s1/attempt1/result.json
+
+- 2026-11-30T08:35:45.813683+00:00 — Launching TRAIN P2-A-tian4-s2 attempt=1 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T08:35:57.358132+00:00 — P2 upload P2-B-ma8-wanet-c10-s1 attempt 1 started.
+
+- 2026-11-30T08:36:19.558613+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-c10-s1: 14 files.
+
+- 2026-11-30T08:38:06.938590+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s1/attempt1/result.json
+
+- 2026-11-30T08:48:19.494423+00:00 — TRAIN finished P2-B-ma8-wanet-c10-s3 attempt=1: VALID; smoke_pass=False. record=models/P2-B-ma8-wanet-c10-s3/attempt1/result.json
+
+- 2026-11-30T08:48:21.034081+00:00 — P2 upload P2-B-ma8-wanet-c10-s3 attempt 1 started.
+
+- 2026-11-30T08:48:40.547789+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-c10-s3: 14 files.
+
+- 2026-11-30T09:17:04.625748+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T10:00:23.443471+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s1 attempt=2: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s1/attempt2/result.json
+
+- 2026-11-30T10:00:24.842666+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T10:43:56.906952+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s1 attempt=3: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s1/attempt3/result.json
+
+- 2026-11-30T10:43:57.423602+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s1 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T11:28:05.909969+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s1 attempt=4: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s1/attempt4/result.json
+
+- 2026-11-30T11:28:06.213995+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s2 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T11:28:27.159519+00:00 — P2 upload P2-B-ma8-wanet-gtsrb-s1 attempt 1 started.
+
+- 2026-11-30T11:29:03.165687+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-gtsrb-s1: 41 files.
+
+- 2026-11-30T12:12:32.292306+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s2/attempt1/result.json
+
+- 2026-11-30T12:12:33.743404+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s2 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T12:56:47.091422+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s2 attempt=2: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s2/attempt2/result.json
+
+- 2026-11-30T12:56:48.822932+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s2 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T13:41:36.411236+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s2/attempt3/result.json
+
+- 2026-11-30T13:41:38.301670+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s2 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T14:26:02.493041+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s2 attempt=4: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s2/attempt4/result.json
+
+- 2026-11-30T14:26:02.999679+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s3 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T14:26:21.409732+00:00 — P2 upload P2-B-ma8-wanet-gtsrb-s2 attempt 1 started.
+
+- 2026-11-30T14:26:58.259399+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-gtsrb-s2: 41 files.
+
+- 2026-11-30T15:10:02.873358+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s3 attempt=1: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s3/attempt1/result.json
+
+- 2026-11-30T15:10:03.873663+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s3 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T15:53:14.243106+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s3 attempt=2: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s3/attempt2/result.json
+
+- 2026-11-30T15:53:17.108474+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s3 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T16:37:12.901909+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s3 attempt=3: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s3/attempt3/result.json
+
+- 2026-11-30T16:37:13.513282+00:00 — Launching TRAIN P2-B-ma8-wanet-gtsrb-s3 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T17:20:02.614473+00:00 — TRAIN finished P2-B-ma8-wanet-gtsrb-s3 attempt=4: INVALID; smoke_pass=False. record=models/P2-B-ma8-wanet-gtsrb-s3/attempt4/result.json
+
+- 2026-11-30T17:20:16.648032+00:00 — P2 upload P2-B-ma8-wanet-gtsrb-s3 attempt 1 started.
+
+- 2026-11-30T17:20:54.032129+00:00 — P2 uploaded and remotely verified P2-B-ma8-wanet-gtsrb-s3: 41 files.
+
+- 2026-11-30T20:42:10.372490+00:00 — Launching TRAIN P2-B-tian8-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T20:46:29.188672+00:00 — Launching TRAIN P2-B-tian8-blend-c10-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T20:52:08.501599+00:00 — TRAIN finished P2-A-quest4-s4 attempt=1: VALID; smoke_pass=False. record=models/P2-A-quest4-s4/attempt1/result.json
+
+- 2026-11-30T20:52:10.296894+00:00 — Launching TRAIN P2-A-quest4-s1 attempt=2 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T20:52:16.290953+00:00 — P2 upload P2-A-quest4-s4 attempt 1 started.
+
+- 2026-11-30T20:53:12.489700+00:00 — P2 uploaded and remotely verified P2-A-quest4-s4: 120 files.
+
+- 2026-11-30T20:56:02.461821+00:00 — TRAIN finished P2-A-quest4-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-A-quest4-s2/attempt1/result.json
+
+- 2026-11-30T20:56:05.570087+00:00 — Launching TRAIN P2-A-ma8-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T20:56:13.253135+00:00 — P2 upload P2-A-quest4-s2 attempt 1 started.
+
+- 2026-11-30T20:57:08.316790+00:00 — P2 uploaded and remotely verified P2-A-quest4-s2: 120 files.
+
+- 2026-11-30T23:19:12.720747+00:00 — TRAIN finished P2-B-tian8-blend-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-blend-c10-s1/attempt1/result.json
+
+- 2026-11-30T23:19:15.768828+00:00 — Launching TRAIN P2-B-tian8-blend-gtsrb-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T23:19:22.923846+00:00 — P2 upload P2-B-tian8-blend-c10-s1 attempt 1 started.
+
+- 2026-11-30T23:19:41.826349+00:00 — P2 uploaded and remotely verified P2-B-tian8-blend-c10-s1: 14 files.
+
+- 2026-11-30T23:37:29.018741+00:00 — Launching TRAIN P2-B-tian8-blend-gtsrb-s2 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T23:42:34.847524+00:00 — TRAIN finished P2-B-tian8-blend-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-blend-c10-s2/attempt1/result.json
+
+- 2026-11-30T23:42:37.993713+00:00 — Launching TRAIN P2-B-tian8-sig-c10-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T23:42:44.625053+00:00 — P2 upload P2-B-tian8-blend-c10-s2 attempt 1 started.
+
+- 2026-11-30T23:43:01.881459+00:00 — P2 uploaded and remotely verified P2-B-tian8-blend-c10-s2: 14 files.
+
+- 2026-11-30T23:46:01.286495+00:00 — TRAIN finished P2-A-quest4-s3 attempt=1: VALID; smoke_pass=False. record=models/P2-A-quest4-s3/attempt1/result.json
+
+- 2026-11-30T23:46:02.645314+00:00 — P2 upload P2-A-quest4-s3 attempt 1 started.
+
+- 2026-11-30T23:46:03.322513+00:00 — Launching TRAIN P2-A-qat-iao4-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-11-30T23:46:57.247041+00:00 — P2 uploaded and remotely verified P2-A-quest4-s3: 120 files.
+
+- 2026-12-01T00:53:04.690283+00:00 — P2 upload P2-B-tian8-blend-gtsrb-s1 attempt 1 started.
+
+- 2026-12-01T00:53:05.894688+00:00 — TRAIN finished P2-B-tian8-blend-gtsrb-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-blend-gtsrb-s1/attempt1/result.json
+
+- 2026-12-01T00:53:06.249977+00:00 — Launching TRAIN P2-B-tian8-sig-c10-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T00:53:23.646111+00:00 — P2 uploaded and remotely verified P2-B-tian8-blend-gtsrb-s1: 14 files.
+
+- 2026-12-01T00:59:41.059472+00:00 — TRAIN finished P2-B-tian8-blend-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-blend-gtsrb-s2/attempt1/result.json
+
+- 2026-12-01T00:59:42.124661+00:00 — Launching TRAIN P2-B-tian8-sig-gtsrb-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T00:59:54.674344+00:00 — P2 upload P2-B-tian8-blend-gtsrb-s2 attempt 1 started.
+
+- 2026-12-01T01:00:13.378588+00:00 — P2 uploaded and remotely verified P2-B-tian8-blend-gtsrb-s2: 14 files.
+
+- 2026-12-01T02:31:10.545120+00:00 — TRAIN finished P2-B-tian8-sig-gtsrb-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-sig-gtsrb-s1/attempt1/result.json
+
+- 2026-12-01T02:31:13.077490+00:00 — Launching TRAIN P2-B-tian8-sig-gtsrb-s2 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T02:31:22.791880+00:00 — P2 upload P2-B-tian8-sig-gtsrb-s1 attempt 1 started.
+
+- 2026-12-01T02:31:44.545391+00:00 — P2 uploaded and remotely verified P2-B-tian8-sig-gtsrb-s1: 14 files.
+
+- 2026-12-01T02:48:15.117642+00:00 — TRAIN finished P2-B-tian8-sig-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-sig-c10-s1/attempt1/result.json
+
+- 2026-12-01T02:48:16.420549+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T02:48:16.666566+00:00 — P2 upload P2-B-tian8-sig-c10-s1 attempt 1 started.
+
+- 2026-12-01T02:48:35.680096+00:00 — P2 uploaded and remotely verified P2-B-tian8-sig-c10-s1: 14 files.
+
+- 2026-12-01T03:31:40.174483+00:00 — TRAIN finished P2-A-qat-iao4-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s1/attempt1/result.json
+
+- 2026-12-01T03:31:42.199412+00:00 — Launching TRAIN P2-A-qat-iao4-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T03:44:55.540896+00:00 — TRAIN finished P2-B-tian8-sig-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-sig-c10-s2/attempt1/result.json
+
+- 2026-12-01T03:44:56.862787+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T03:45:12.032839+00:00 — P2 upload P2-B-tian8-sig-c10-s2 attempt 1 started.
+
+- 2026-12-01T03:45:32.690991+00:00 — P2 uploaded and remotely verified P2-B-tian8-sig-c10-s2: 14 files.
+
+- 2026-12-01T03:53:47.407255+00:00 — TRAIN finished P2-B-tian8-sig-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-sig-gtsrb-s2/attempt1/result.json
+
+- 2026-12-01T03:53:50.578343+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s3 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T03:54:03.917729+00:00 — P2 upload P2-B-tian8-sig-gtsrb-s2 attempt 1 started.
+
+- 2026-12-01T03:54:24.836563+00:00 — P2 uploaded and remotely verified P2-B-tian8-sig-gtsrb-s2: 14 files.
+
+- 2026-12-01T04:24:49.598677+00:00 — Status observation: 65 slots total; A=3 VALID, 5 running, 6 pending; B=19 VALID, 3 exhausted, 3 running, 6 pending; C-F=10 VALID and 10 exhausted. All 45 terminal slots have REMOTE_VERIFIED receipts (32 VALID models and 13 failed-slot records). Four GPUs each have two active workers, all at 100% utilization; no A/B prerequisite holds. A QuEST s2/s3/s4 passed and uploaded; s1 is on attempt 2, attack epoch 5. A Tian4 s1/s2 reached epochs 33/50 and 32/50; Ma stage 1 reached 15/20; normal s1 attempt 2 finished FP 40/40. B Ma/WaNet/GTSRB s1-s3 exhausted four attempts each; final quantized clean accuracy 0.7451-0.7674 is below the fixed 0.90 floor. No recipe or threshold change.
+
+- 2026-12-01T05:02:54.047598+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s1/attempt1/result.json
+
+- 2026-12-01T05:02:56.484996+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s1 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T05:03:02.298250+00:00 — P2 upload P2-B-tian8-wanet-c10-s1 attempt 1 started.
+
+- 2026-12-01T05:03:21.951950+00:00 — P2 uploaded and remotely verified P2-B-tian8-wanet-c10-s1: 14 files.
+
+- 2026-12-01T05:11:46.017953+00:00 — TRAIN finished P2-A-ma8-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-A-ma8-s1/attempt1/result.json
+
+- 2026-12-01T05:11:48.532397+00:00 — Launching TRAIN P2-A-qat-iao4-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T05:11:53.191490+00:00 — P2 upload P2-A-ma8-s1 attempt 1 started.
+
+- 2026-12-01T05:12:13.039297+00:00 — P2 uploaded and remotely verified P2-A-ma8-s1: 14 files.

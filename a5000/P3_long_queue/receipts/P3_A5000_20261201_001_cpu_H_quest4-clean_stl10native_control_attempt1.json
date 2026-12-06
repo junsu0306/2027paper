@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:36:27.428401+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_H_quest4-clean_stl10native_control_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/H_quest4-clean_stl10native_control/attempt1/CHANGES.diff": "99982d71c4603206bfdfa3c3f9425c226b4ccecee1273d3edd1202ff6670a4a0",
+    "smoke/cpu/H_quest4-clean_stl10native_control/attempt1/SOURCE.json": "991baf45c0fb393e23fefaff0a4f764c8ec73df8707b5ced76e842b94346771e",
+    "smoke/cpu/H_quest4-clean_stl10native_control/attempt1/START.json": "4627e582c7f294f94dfab5d25667cc774a79555446050a489ead11361aa4b0b1",
+    "smoke/cpu/H_quest4-clean_stl10native_control/attempt1/result.json": "8cebd26561c1b10ac796bab7cc33548f968394c76380800edbd25e65b422258a"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

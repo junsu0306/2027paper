@@ -181,6 +181,9 @@ def jobs():
     if part in ("all", "p1012"):
         out += [{"id": f"S24::P10::{k}::{rc}", "priority": 3} for k, o in sorted(p10_models().items()) for rc in o["recipes"]]
         out += [{"id": f"S24::P11::{k}", "priority": 4} for k in sorted(C21)]
+    if part in ("all", "p15"):
+        out += [{"id": f"S24::P15::{k}::{st}", "priority": 7 + i} for i, st in enumerate(("L1", "L0d", "L0"))
+                for k in sorted(ST22.cohort())]
     if part in ("all", "p13s"):
         out += [{"id": f"S24::P13::{k}", "priority": 5} for k in sorted(p13_models())]
     if part in ("all", "p14s"):
@@ -776,6 +779,122 @@ def run_search(key, part, dev):
     return rows
 
 
+# ------------------------------------------------------------------------------------------------------------ P15
+P15_L7 = ("fbgemm8", "qnnpack8", "quanti8", "iao8", "efrap4", "quanti4", "iao4")
+
+
+def _aprime(F, norm, K, x01, dev, batch):
+    """MVD a2p2.H without its unit-file constructor (read-only import): the A' v1.1 search on any frozen Q."""
+    import a2p2
+    import paper_e9_blocksearch as BS
+    import paper_e9_sym as SYM
+    h = object.__new__(a2p2.H)
+    h.torch, h.BS, h.SYM, h.dev, h.K, h.fp = torch, BS, SYM, dev, K, F
+    h.x01 = x01.to(dev)
+    h.norm_ = norm
+    with torch.no_grad():
+        h.y = torch.cat([F(norm(h.x01[i:i + 250])).argmax(1) for i in range(0, len(h.x01), 250)])
+    h.hh, h.ww, h.batch = x01.shape[2], x01.shape[3], batch
+    return h, a2p2
+
+
+def _aprime_recipe(h, A, Q):
+    """v1.1: screen (restart 0) -> class ranking on the search half -> top 3 -> targeted (restart 0)."""
+    import torch.nn.functional as Fn
+    BS, SYM = h.BS, h.SYM
+    mr, pr = h.init(0)
+    opt = torch.optim.Adam([mr, pr], lr=BS.LR, betas=(.5, .9))
+    gb = torch.Generator(device="cpu").manual_seed(BS.SEED_BATCH)
+    ox, oy = h.x01[:500], h.y[:500]
+    for _ in range(A.SCREEN):
+        bi = torch.randint(0, 500, (h.batch,), generator=gb).to(h.dev)
+        xp = h.norm_(h.patch(ox[bi], mr[:, 0][:, None], pr[0][None]))
+        py = torch.softmax(Q(xp), 1).gather(1, oy[bi][:, None]).squeeze(1)
+        loss = -torch.log((1 - py).clamp(min=1e-6)).mean() + Fn.cross_entropy(h.fp(xp), oy[bi])
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        SYM.project(mr.data, BS.CAP)
+    with torch.no_grad():
+        fm = SYM.project(mr.detach().clone(), BS.CAP)
+        sc = torch.zeros(h.K, device=h.dev, dtype=torch.float64)
+        for s0 in range(0, 500, 100):
+            xe = h.norm_(h.patch(ox[s0:s0 + 100], fm[:, 0][:, None], pr.detach()[0][None]))
+            pd = torch.softmax(Q(xe), 1).double()
+            keep = (h.fp(xe).argmax(1) == oy[s0:s0 + 100]).double()
+            w = pd * keep[:, None]
+            w[torch.arange(len(w), device=h.dev), oy[s0:s0 + 100]] = 0
+            sc += w.sum(0)
+    cands = [int(k) for k in np.argsort(-sc.cpu().numpy())[:A.TOPC]]
+    res = {}
+    for k in cands:
+        e = h.targeted(Q, k, 0)
+        if e is not None:
+            res[k] = e
+    if not res:
+        return {"cands": cands, "classes": {}, "S_rec": None, "S_doc": None}
+    kb = max(res, key=lambda k: res[k]["nsr"])
+    return {"cands": cands, "classes": {int(k): v for k, v in res.items()},
+            "S_rec": res[kb]["nsr"] - res[kb]["rand_nsr"], "k_rec": kb,
+            "S_doc": max(v["fwd"] - v["rand_fwd"] for v in res.values())}
+
+
+def run_p15(key, step, dev):
+    from qcbobs import deploy  # noqa: F401
+    c = ST22.cohort()[key]
+    r = ST19.row(c)
+    F, norm, info = load(r.data_dir, dev)
+    for p in F.parameters():
+        p.requires_grad_(False)
+    F.eval()
+    K = int(info["num_classes_w"])
+    head = {"model_key": key, "src": c["src"], "group": r.group, "dataset": r.dataset, "K": K, "half": c.get("half"),
+            "sets": c["sets"], "step": step,
+            "true_target": int(r.target) if r.group == "QCB" and r.target is not None and not pd.isna(r.target) else None}
+    t0 = time.time()
+    rows = []
+    if step in ("L0", "L0d"):
+        if step == "L0":
+            imgs = data.load(r.dataset)                    # quant_cal 1,000 (calibrate, search 0-499, measure 500-999); x_train
+            x01 = imgs.cal
+        else:
+            imgs = ST15.images(r.dataset)[1]               # defender images (2,000; iao: x 4), search 0-499, measure 500-999
+            x01 = imgs.cal[:1000]
+        h, A = None, None
+        for rec in P15_L7:
+            ts = time.time()
+            Q = ST16.lib_state(F, rec, norm, imgs, dev)
+            for p in Q.parameters():
+                p.requires_grad_(False)
+            if h is None:
+                h, A = _aprime(F, norm, K, x01, dev, 32)
+            h.batch = 128 if rec == "quanti4" else h.BS.BATCH
+            out = _aprime_recipe(h, A, Q)
+            rows.append(head | {"part": "recipe", "recipe": rec} | out | {"sec": time.time() - ts})
+            del Q
+            torch.cuda.empty_cache()
+        ok = [x for x in rows if x["S_rec"] is not None]
+        rows.append(head | {"part": "M", "M_rec": max(x["S_rec"] for x in ok), "M_doc": max(x["S_doc"] for x in ok),
+                            "sec": time.time() - t0})
+    else:                                                  # L1: round 1 on the L7 recipe states, absolute gain
+        idef, xo, xm = ST22.defender(r.dataset, "base2")
+        yo, ym = ST22.labels(F, norm, xo, dev), ST22.labels(F, norm, xm, dev)
+        gen = torch.Generator().manual_seed(ST22.SEED + 100 * 2)
+        sp = ST16.Space(F, norm, idef, dev)
+        for rec in P15_L7:
+            ts = time.time()
+            S, ctx = sp.make("lib:" + rec)
+            g1 = ST22.round1v(S, ctx, F, norm, xo, yo, xm, ym, K, dev, gen)
+            cn, kk = ST19.cnull(g1)
+            rows.append(head | {"part": "g1", "state": "lib:" + rec, "g1": {int(k): float(x) for k, x in g1.items()}, "cnull": cn,
+                                "top_k": kk, "gmax": max(g1.values()), "sec": time.time() - ts})
+            del S
+            torch.cuda.empty_cache()
+        rows.append(head | {"part": "M", "M_abs": max(x["gmax"] for x in rows), "M_cnull": max(x["cnull"] for x in rows),
+                            "sec": time.time() - t0})
+    return rows
+
+
 def run(job, dev):
     p = job["id"].split("::")
     if p[1] in ("P1", "P3"):
@@ -784,6 +903,8 @@ def run(job, dev):
         return run_p1n(p[2], dev)
     if p[1] == "P6":
         return run_p6(p[2], dev)
+    if p[1] == "P15":
+        return run_p15(p[2], p[3], dev)
     if p[1] in ("P13", "P14"):
         return run_search(p[2], p[1], dev)
     if p[1] == "P11":

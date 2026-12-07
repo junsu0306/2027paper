@@ -2074,3 +2074,5 @@
 - 2026-12-07T09:14:49.874025+00:00 — Launching SMOKE P4-NB-tiny-qatiao4-s1 attempt=1 GPU=1.
 
 - 2026-12-07T09:15:03.061394+00:00 — P4 upload P4-V-c10-ma8-s1 attempt 1 started.
+
+- 2026-12-07T09:15:10.726792+00:00 — TRAIN finished P4-V-c10-ma8-s1 attempt=1: VALID; smoke_pass=False.

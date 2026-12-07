@@ -2890,3 +2890,5 @@
 - 2026-12-07T18:18:57.486300+00:00 — P4 upload smoke_P4-V-gtsrb-tian8-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T18:19:11.393941+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-tian8-s1_attempt1: 10 files.
+
+- 2026-12-07T18:23:41.066985+00:00 — TRAIN finished P4-V-c10-tian8-s1 attempt=1: INVALID; smoke_pass=False.

@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-07T19:51:45.418141+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-gtsrb-tian8-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/tian8/P4-V-gtsrb-tian8-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/tian8/P4-V-gtsrb-tian8-s1/MANIFEST.csv": "ecbc75b2249925c9539527c1f9a46ffdd526c72f795b5749f892ff0ccd0df0de",
+    "V/tian8/P4-V-gtsrb-tian8-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/GPU_MEMORY.json": "11276b2e0c2203d16ac43d7d7dd492c5bf6c17def58f180b762b62680ee52bd0",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/START.json": "b0f83525cb08fcce9148bc073ba64f073cb5e1b7de0e4b0526ae8d7369881e96",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/model/meta.json": "d687c3b40317b05ccfd1ab23db0c3ccd238c6996f29e7fdc88a45357bc2bbb04",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/model.pt": "48d20d24a5134c748795d201e256eb843d5ed4d8653270118faae5598b476bdf",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/operation_check.json": "160cc6b033addcc9dedf1f934a0e20f5b37ba3a4024b04307448344e47884563",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/recipe_record.json": "d687c3b40317b05ccfd1ab23db0c3ccd238c6996f29e7fdc88a45357bc2bbb04",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/recipe_spec.json": "6fa4c72b910c34d264a97e1f1cb1407c20c23f23c08f73cd05860ab00cbd3300",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/result.json": "15cc94e2ed054c5bb3af877cf1f1c23f56030159e99dbf75ad1b542d50c7e636",
+    "V/tian8/P4-V-gtsrb-tian8-s1/attempts/attempt1/stdout.log": "3be314f359f5887fc3a3848e116eff3f06dd0e31b7959c0f13be4ab18f6f83c9",
+    "V/tian8/P4-V-gtsrb-tian8-s1/info.json": "8ae610c52651517d7976a5311ec97d5a5922ac3f45da3206389de1cba1e08717",
+    "V/tian8/P4-V-gtsrb-tian8-s1/model.pt": "48d20d24a5134c748795d201e256eb843d5ed4d8653270118faae5598b476bdf"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

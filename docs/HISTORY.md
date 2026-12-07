@@ -554,3 +554,10 @@ Before the first push, the AI co-author lines were removed from every commit mes
 6. **A5000 P2:** C–F 반입 끝(적응 QuEST, 무작위 위치 패치, 현실 Qu-ANTI, QuEST Blend). TinyImageNet QCB(A)와 비패치 확충(B) 대기
 
 부록: 실험 목록과 상태는 PROGRESS.md(지금은 MAIN 14절), 2부 실험별 결과는 STAGED.md 6절(지금은 이 문서 4절), 1부 현상은 [PHENOMENA.md](PHENOMENA.md)에 있습니다.
+
+---
+
+**정정 메모 (2026-12-07T05:26Z, 기록 본문은 고치지 않음).** 392행("은닉 항이 깨끗한 입력에서 편차를 직접 줄이기 때문")과 416행·444–445행("E08에서 은닉 항을 빼면 공격 4/4 실패")은 범위를 좁혀 읽습니다.
+- E08 nolquant는 QuEST(우리 재구현, 8비트 CIFAR-10 ResNet18)에서 Q 깨끗한 항 CE_Q(x, y) 하나만 뺀 변형입니다. 다른 계열에서는 이 항을 뺀 시험이 없습니다.
+- 사전 예측은 "생성됨"이었으므로, 실패를 인과로 읽은 것은 사후 해석입니다.
+- 지금의 서술은 PRINCIPLE 5절(관찰 O4)과 PHENOMENA 부록 A2입니다. 근거는 작업 12 코드 대조(`experiments/ST24_principle_checks/task12_loss_terms.md`)입니다.

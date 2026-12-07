@@ -155,3 +155,9 @@
   - 분석은 두 가지를 모두 냅니다. (가) 미리 정한 8시간 규칙(NC 행 중 sec > 28,800이면 −∞), (나) 16시간 안에 끝난 값. 둘이 다른 행의 수와 그룹도 적습니다. 어느 쪽을 주 결과로 쓸지는 분석 때 사용자와 정합니다.
   - 8시간에 걸린 행은 `runs/ST21_20261201_001/results_superseded/`에 그대로 두고, 그 작업은 대기열로 돌려 16시간 제한으로 다시 잽니다.
 - 2026-12-03T16:29Z **Qu-ANTI VGG16-BN(QCB 15개)의 head.** 저자 구조는 분류기가 선형층 셋이어서 MVD head_module이 받지 않습니다(작업 3개가 실패, LOG). 이 구조에서 SPD의 head는 마지막 선형층(512→K)으로 둡니다. CSO·BAN의 특징 분할은 MVD 그대로입니다. 다른 구조의 측정은 바뀌지 않습니다. 분석에서는 이 15개의 SPD 행이 이 정의로 쟀다고 적습니다.
+
+## 정오표 (2026-12-07T05:26Z, 예측과 판정 규칙은 바꾸지 않음)
+
+- 1절 표와 6절의 "BAN (NeurIPS 2023)"은 **NeurIPS 2024**입니다(arXiv 2405.19928, 학회 논문집 확인; `docs/reading/2026-12-07_bibliography_check.md`).
+- SPD의 정식 서지: Zhao et al., "Unveiling the Pitfalls of Data-Free Backdoor Detection Against Pre-Trained Models", USENIX Security 2026. "SPD"는 MVD와 우리가 붙인 이름입니다.
+- CSO 논문(ICML 2026)은 이 변형을 "MMBD-CSO"로 적습니다.

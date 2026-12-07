@@ -2798,3 +2798,5 @@
 - 2026-12-07T15:41:33.822694+00:00 — Launching SMOKE P4-V-c10-tian8-s1 attempt=1 GPU=0.
 
 - 2026-12-07T15:41:51.686153+00:00 — P4 upload P4-V-c100-ls-s1 attempt 1 started.
+
+- 2026-12-07T15:42:26.325223+00:00 — SMOKE finished P4-V-c10-tian8-s1 attempt=1: INVALID; smoke_pass=True.

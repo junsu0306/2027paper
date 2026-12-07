@@ -2446,3 +2446,5 @@
 - 2026-12-07T10:01:56.378489+00:00 — P4 uploaded and remotely verified P4-NB-tiny-qatw8-s1: 74 files.
 
 - 2026-12-07T10:02:27.196173+00:00 — P4 upload P4-NB-gtsrb10-sgd200-s8 attempt 1 started.
+
+- 2026-12-07T10:03:06.856978+00:00 — TRAIN finished P4-NB-gtsrb10-plain-s10 attempt=1: VALID; smoke_pass=False.

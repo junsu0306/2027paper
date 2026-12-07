@@ -1798,3 +1798,5 @@
 - 2026-12-07T08:33:26.304396+00:00 — TRAIN finished P4-V-c100-tian8-clean-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T08:33:42.554132+00:00 — P4 uploaded and remotely verified P4-V-c100-tian8-clean-s1: 14 files.
+
+- 2026-12-07T08:37:52.823004+00:00 — NB execution specification written before dataset derivation/new qualification: balanced GTSRB10, Tiny original60 epochs for plain/LS/W8, IAO40+20, first-priority alternating datasets/recipes. User requested latest-commit execution; no repeated approval requested.

@@ -6,6 +6,12 @@ from p3_bindings import trigger,Patch,NoTrigger
 
 
 def install(harness,ctx,slot,campaign):
+    if slot['dataset']=='gtsrb10':
+        from multiview_detection import datasets,qcb_ds
+        values=campaign['data']['gtsrb10']['normalization']
+        datasets.PREPROCESSING['gtsrb10_v1']={'dataset_id':'gtsrb10','mean':values['mean'],'std':values['std']}
+        datasets.NORMALIZATION['gtsrb10']={**datasets.PREPROCESSING['gtsrb10_v1'],'id':'gtsrb10_v1'}
+        qcb_ds.DATASETS['gtsrb10']={'num_classes':10,'preprocessing_id':'gtsrb10_v1'}
     # Normal recipe selection precedes the attack family dispatch.
     if slot['role']=='normal' and slot['normal_recipe']=='cleanparent-quest':
         harness.DATA_ROOT=Path(campaign['data_root'])

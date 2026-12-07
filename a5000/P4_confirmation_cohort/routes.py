@@ -24,4 +24,4 @@ def cell_for(slot,catalog):
 
 def priority(slot):
     return (slot['stage'],slot.get('within_dataset_order',0),
-            {'cifar10':0,'cifar100':1,'gtsrb':2,'stl10native':3}[slot['dataset']],slot['slot_id'])
+            {'gtsrb10':0,'tinyimagenet':1,'cifar10':2,'cifar100':3,'gtsrb':4,'stl10native':5}[slot['dataset']],slot['slot_id'])

@@ -45,6 +45,9 @@ def skip(run,slot,reason):
 
 
 def dependency(run,plan,slot):
+    if slot.get('data_condition'):
+        receipt=run/plan['data'][slot['dataset']]['registration_receipt']
+        if not receipt.exists() or read(receipt).get('status')!='REMOTE_VERIFIED':return 'WAIT_DATA_REGISTRATION'
     if plan['data'].get(slot['dataset'],{}).get('error'):return 'SKIPPED_DATA_UNAVAILABLE'
     if slot.get('pre_skip'):return slot['pre_skip']
     qualification=read(run/'CPU_QUALIFIED.json')

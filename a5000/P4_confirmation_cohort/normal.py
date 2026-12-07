@@ -123,7 +123,7 @@ def execute(harness,ctx,slot,campaign):
     path=Path(campaign['data_root'])/f'{ds}.npz';bundle=np.load(path);roles=harness.roles(ds);ids=roles['attack_validation']
     assert set(ids).isdisjoint(set(roles['final_behavior_test'])|set(roles['detector_probe']))
     if ctx['smoke']:ids=ids[:campaign['smoke_limits']['eval']]
-    epochs=200 if kind=='sgd200' else 80 if kind=='qat-efrap4' and ds in ('gtsrb','cifar100') else 50 if kind=='cleanparent-quest' else 40
+    epochs=slot.get('normal_epochs',200 if kind=='sgd200' else 80 if kind=='qat-efrap4' and ds in ('gtsrb','cifar100') else 50 if kind=='cleanparent-quest' else 40)
     spec={'architecture_id':'p4_registered','graph_id':ctx['cell']['detector_architecture_id'],'num_classes':ctx['K'],
           'training_seed':ctx['seed'],'model_id':ctx['model_id'],'fp_epochs':epochs,'qat_epochs':20 if kind.startswith('qat-') else 0,
           'batch':512 if kind=='cleanparent-quest' else 128,'fp_lr':.1 if kind=='sgd200' else .001 if kind=='adam' else .01,

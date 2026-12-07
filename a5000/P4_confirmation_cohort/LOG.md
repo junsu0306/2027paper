@@ -1073,3 +1073,5 @@
 - 2026-12-07T03:56:56.310113+00:00 — P4 upload cpu_normal_FP32_cifar10_resnet18_normal_cleanparent-quest_none_attempt002 attempt 1 started.
 
 - 2026-12-07T03:57:05.141246+00:00 — P4 uploaded and remotely verified cpu_normal_FP32_cifar10_resnet18_normal_cleanparent-quest_none_attempt002: 5 files.
+
+- 2026-12-07T03:57:05.177035+00:00 — P4 upload cpu_normal_FP32_cifar10_resnet18_normal_ls_none_attempt001 attempt 1 started.

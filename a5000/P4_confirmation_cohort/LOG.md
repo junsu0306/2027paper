@@ -2784,3 +2784,5 @@
 - 2026-12-07T15:39:50.200726+00:00 — P4 upload P4-V-c10-ls-s1 attempt 1 started.
 
 - 2026-12-07T15:40:18.795838+00:00 — SMOKE finished P4-V-gtsrb-ls-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-07T15:40:19.214104+00:00 — Launching TRAIN P4-V-gtsrb-ls-s1 attempt=1 GPU=3.

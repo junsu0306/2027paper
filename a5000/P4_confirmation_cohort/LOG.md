@@ -3072,3 +3072,5 @@
 - 2026-12-07T22:48:21.509160+00:00 — P4 uploaded and remotely verified P4-NB-tiny-plain-s6: 74 files.
 
 - 2026-12-07T23:17:42.235997+00:00 — TRAIN finished P4-V-c10-tian8-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-07T23:17:42.410459+00:00 — P4-V-c10-tian8-s2 SKIPPED_CELL_FAILED; retained as a terminal non-success, no unregistered replacement.

@@ -2108,3 +2108,5 @@
 - 2026-12-07T09:17:25.063350+00:00 — P4 upload P4-NB-gtsrb10-qatw8-s2 attempt 1 started.
 
 - 2026-12-07T09:17:55.965893+00:00 — P4 uploaded and remotely verified P4-NB-gtsrb10-qatw8-s2: 54 files.
+
+- 2026-12-07T09:18:33.860753+00:00 — TRAIN finished P4-NB-gtsrb10-plain-s3 attempt=1: VALID; smoke_pass=False.

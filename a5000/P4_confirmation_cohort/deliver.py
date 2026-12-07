@@ -92,6 +92,7 @@ def package_cpu(run,result):
     if (root/'READY.json').exists():return root
     payload=root/'payload';dest=payload/'smoke/cpu'/rel
     for raw in result.parent.glob('*.json'):copy(raw,dest/raw.name)
+    if (result.parent/'stdout.log').exists():copy(result.parent/'stdout.log',dest/'stdout.log')
     meta=read(result.parent/'START.json')
     for source in run.glob('sources/*/SOURCE.json'):
         if sha(source)==meta['source_sha256']:

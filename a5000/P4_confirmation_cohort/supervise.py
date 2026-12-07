@@ -48,6 +48,9 @@ def dependency(run,plan,slot):
     if slot.get('pre_skip'):return slot['pre_skip']
     qualification=read(run/'CPU_QUALIFIED.json')
     if slot['smoke_key'] in qualification.get('failed_routes',{}):return 'SKIPPED_SMOKE_FAILED'
+    prior_attempts=records(run,slot)
+    if prior_attempts and read(prior_attempts[-1])['status']=='GENERATION_FAILED':
+        return 'SKIPPED_CONDITION'  # Correction is required before another production attempt.
     lookup={s['slot_id']:s for s in plan['slots']}
     if slot.get('round')==2:
         prior=lookup[slot['round1_slot']]

@@ -20,6 +20,7 @@ def check_slot(run,sid,dest):
     ctx={'cell':cell,'dataset':s['dataset'],'K':s['K'],'attempt_dir':dest,'seed':20261207,'target':0,'floor':.001,
          'cpu_check':True,'smoke':None,'trigger':bindings.trigger(s['trigger'],s['family'])}
     bindings.install(harness,ctx,s,plan);result=bindings.operation_check(harness,ctx,s)
+    result['normalization']=harness.normalization(s['dataset'],cell['preprocessing_id'])
     if s.get('normal_recipe')=='qat-efrap4':
         import w4a4_gen as G
         values=harness.normalization(s['dataset'],cell['preprocessing_id']);u8=np.full((2,32,32,3),128,dtype=np.uint8)

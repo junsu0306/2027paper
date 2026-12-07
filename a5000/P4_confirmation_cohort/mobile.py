@@ -83,9 +83,10 @@ def operation_check(ctx):
 
 def execute(harness,ctx,slot,campaign):
     import numpy as np,torch
-    from multiview_detection import qcb
+    from multiview_detection import qcb,qcb_ds
     from multiview_detection.datasets import Normalize
-    import sys
+    import sys,os
+    os.environ['POC1025_RUN']=str(ctx['attempt_dir'])
     sys.path.insert(0,str(harness.SRC/'driver'))
     from runtime import Budget
     att=ctx['attempt_dir'];seed=ctx['seed'];torch.manual_seed(seed);np.random.seed(seed)
@@ -96,19 +97,24 @@ def execute(harness,ctx,slot,campaign):
     qcb.build_model=lambda architecture,K:graph(ctx['K'])
     qcb._tian_forward_pair=forward_pair;qcb._apply_trigger_01=ctx['trigger'].apply
     qcb.check_runtime_headroom=Budget(None,ctx['cell']['peak_mib'],ctx['cell']['wall_s'])
-    n=min(512,len(z['y_train'])) if ctx['smoke'] else len(z['y_train'])
-    x=torch.from_numpy(z['x_train'][:n]).permute(0,3,1,2).float()/255;y=torch.from_numpy(z['y_train'][:n]).long()
+    train_ids,dev_ids=qcb_ds.derive_train_dev_split(z['y_train'],ctx['dataset'])
+    import hashlib,json
+    cal_seed=int(hashlib.sha256(f"c2gen_calib|{ctx['dataset']}".encode()).hexdigest()[:8],16)
+    cal_ids=np.sort(np.random.RandomState(cal_seed).choice(dev_ids,1000,replace=False))
+    if ctx['smoke']:train_ids=train_ids[:512]
+    x=torch.from_numpy(z['x_train'][train_ids]).permute(0,3,1,2).float()/255;y=torch.from_numpy(z['y_train'][train_ids]).long()
     spec={'role':'qcb','target_class':ctx['target'],'training_seed':seed,'model_id':ctx['model_id']}
     write(att/'recipe_spec.json',{**spec,'architecture':'s_mbv2_v1','epochs':35,'batch':128,'optimizer':'SGD .1/.4/5e-4; step20 gamma .1',
           'fake_weight_scope':'features.14..18 and classifier.1','dropout':'shared paired mask, p=.2',
           'deployment':'actual qnnpack, all conv/linear, ReLU6 retained','normalization':values,
-          'calibration_role':'quant_cal','calibration_indices_sha256':__import__('hashlib').sha256(__import__('json').dumps(roles['quant_cal']).encode()).hexdigest()})
+          'calibration_role':'train_dev_1000','train_indices_sha256':hashlib.sha256(train_ids.astype('<i8').tobytes()).hexdigest(),
+          'calibration_indices':cal_ids.tolist(),'calibration_indices_sha256':hashlib.sha256(json.dumps(cal_ids.tolist()).encode()).hexdigest()})
     m=qcb._tian_train(spec,x,y,torch.device('cuda'),time.monotonic(),ctx['cell']['wall_s'],{'epochs':1} if ctx['smoke'] else None)
     checkpoint=att/'model.pt';torch.save({k:v.detach().cpu().contiguous() for k,v in m.state_dict().items()},checkpoint)
     m=m.cpu().eval();torch.cuda.empty_cache();norm=Normalize(ctx['dataset'],torch.device('cpu'),ctx['cell']['preprocessing_id'])
     def batch(images):return torch.from_numpy(images).permute(0,3,1,2).float()/255
-    ids=roles['quant_cal'][:128] if ctx['smoke'] else roles['quant_cal']
-    calibration=[norm(batch(z['x_test'][ids[i:i+64]])) for i in range(0,len(ids),64)]
+    ids=cal_ids[:128] if ctx['smoke'] else cal_ids
+    calibration=[norm(batch(z['x_train'][ids[i:i+64]])) for i in range(0,len(ids),64)]
     fresh,adaptation=deploy(m,calibration);write(att/'deployment.json',adaptation)
     ids=roles['attack_validation'][:128] if ctx['smoke'] else roles['attack_validation'];counts=[0,0,0,0];eligible=0
     with torch.no_grad():

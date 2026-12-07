@@ -73,6 +73,7 @@ def main():
         trig=s['trigger']
         if trig and trig['kind']=='patch' and s['family']!='quanti' and 'rows' not in trig:
             s['trigger']={'kind':'patch','rows':[24,30],'cols':[24,30],'rgb':[1.,1.,1.]}
+        elif trig and trig['kind']=='patch' and s['family']=='quanti':s['trigger']={'kind':'patch'}
         s['smoke_key']='_'.join(str(v) for v in (s['family'],s['bits'],s['dataset'],s['arch'],s['role'],s.get('normal_recipe',''),(trig or {}).get('kind','none')))
         s.setdefault('peak_mib',10000 if s['arch']=='mobilenetv2' else 6500 if s['family']=='normal' else 7900 if s['family']=='quest' else 7300 if s['family']=='quanti' else 5500)
         if s.get('round')==2:s['round1_slot']=s['slot_id'].rsplit('-s',1)[0]+'-s1'

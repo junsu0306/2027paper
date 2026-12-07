@@ -17,3 +17,7 @@ QuEST와 정상 IAO는 등록된 s_mbv2_v1의 모든 conv/linear를 사용하고
 ## 역할 및 새 정상 래퍼
 
 QuEST8의 복사본에서 generation validation과 behavior 인덱스를 모두 attack_validation으로 고정하고 reserved와 분리됨을 assert한다. 원본 MVD는 수정하지 않는다. normal.py의 plain/Adam/SGD200/label smoothing/weight8과 CleanParent wrapper는 요청서 설정의 새 구현으로 표기한다. augmentation과 WeightFakeQuant 산술은 동결 소스에서 복사한다. QAT weight8 smoke는 첫 epoch부터 활성화해 해당 경로를 실제 점검한다. 모든 소스 사본과 diff를 해시로 고정한다.
+
+## CPU 검사 뒤 실행 전 보충
+
+2026-12-07: MobileNetV2 Tian의 train/dev 분할과 보정도 R18과 같은 derive_train_dev_split 및 train_dev_1000 seed로 고정했다. CIFAR-10 정상 IAO/EFRAP은 원래 A5000_W4A4N 및 EXT_NORM spec의 cifar10_qcb_v1, 일반 정상은 cifar10_bb_v1, CleanParent/QuEST는 cifar10_quest_v1을 쓴다. 등록용 트리거 설명문은 실행 객체에 넘기지 않으며 원본 registered_spec에는 보존한다.

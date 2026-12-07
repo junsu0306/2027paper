@@ -1375,3 +1375,5 @@
 - 2026-12-07T04:16:30.324839+00:00 — P4 uploaded and remotely verified cpu_quanti_8bit+W4_gtsrb_vgg16bn_qcb__patch_attempt002: 5 files.
 
 - 2026-12-07T04:16:30.352199+00:00 — P4 upload cpu_quanti_W4_cifar100_resnet18_control__none_attempt001 attempt 1 started.
+
+- 2026-12-07T04:16:40.025128+00:00 — P4 uploaded and remotely verified cpu_quanti_W4_cifar100_resnet18_control__none_attempt001: 5 files.

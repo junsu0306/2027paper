@@ -3138,3 +3138,5 @@
 - 2026-12-07T23:49:51.639406+00:00 — Launching TRAIN P4-V-c100-quanti-s1 attempt=1 GPU=2.
 
 - 2026-12-07T23:49:54.279449+00:00 — P4 upload smoke_P4-V-c100-quanti-s1_attempt1 attempt 1 started.
+
+- 2026-12-07T23:50:11.792855+00:00 — P4 uploaded and remotely verified smoke_P4-V-c100-quanti-s1_attempt1: 14 files.

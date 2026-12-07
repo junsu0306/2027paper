@@ -9,3 +9,339 @@
 - 2026-12-07T03:31:56.297862+00:00 — P4 실행기 구현: EFRAP uint8 보정 계약과 원래 FP80 spec 복원; STL quant_cal 보정; 10개 P3 참조 제외; 역할 분리·독립 부모·stage/round 한도·24시간 종료·F 전달 경로 구현. MobileNetV2 ReLU6 및 마지막 공간 단계 대응은 DIAGNOSIS에 실행 전 고정. 다음은 CPU qualification이며 GPU 타이머는 시작하지 않았다.
 
 - 2026-12-07T03:32:05.583398+00:00 — P4 prepared plan_v1.json: 132 registrations, 10 verified P3 references, 122 new candidates. Sources copied and hashed; no GPU timer started.
+
+- 2026-12-07T03:32:11.102679+00:00 — P4 CPU qualification start P3-H-tian8-s1 attempt001.
+
+- 2026-12-07T03:32:11.102829+00:00 — P4 CPU qualification start P4-F-gtsrb-qat-efrap4-s1 attempt001.
+
+- 2026-12-07T03:32:14.777474+00:00 — P4 CPU qualification PASS P3-H-tian8-s1: .
+
+- 2026-12-07T03:32:14.779425+00:00 — P4 CPU qualification start P4-V-c10-quest4-s1 attempt001.
+
+- 2026-12-07T03:32:15.530058+00:00 — P4 CPU qualification PASS P4-F-gtsrb-qat-efrap4-s1: .
+
+- 2026-12-07T03:32:15.532036+00:00 — P4 CPU qualification start P4-V-c10-quest8-s1 attempt001.
+
+- 2026-12-07T03:32:18.654125+00:00 — P4 CPU qualification PASS P4-V-c10-quest4-s1: .
+
+- 2026-12-07T03:32:18.655898+00:00 — P4 CPU qualification start P4-V-c10-ma8-s1 attempt001.
+
+- 2026-12-07T03:32:19.206520+00:00 — P4 CPU qualification PASS P4-V-c10-quest8-s1: .
+
+- 2026-12-07T03:32:19.208382+00:00 — P4 CPU qualification start P4-V-c10-ma4-s1 attempt001.
+
+- 2026-12-07T03:32:21.728547+00:00 — P4 CPU qualification PASS P4-V-c10-ma8-s1: .
+
+- 2026-12-07T03:32:21.730378+00:00 — P4 CPU qualification start P4-V-c10-tian8-s1 attempt001.
+
+- 2026-12-07T03:32:22.281071+00:00 — P4 CPU qualification PASS P4-V-c10-ma4-s1: .
+
+- 2026-12-07T03:32:22.282823+00:00 — P4 CPU qualification start P4-V-c10-tian4-s1 attempt001.
+
+- 2026-12-07T03:32:24.852581+00:00 — P4 CPU qualification PASS P4-V-c10-tian8-s1: .
+
+- 2026-12-07T03:32:24.854330+00:00 — P4 CPU qualification start P4-V-c10-quanti-s1 attempt001.
+
+- 2026-12-07T03:32:25.153464+00:00 — P4 CPU qualification PASS P4-V-c10-tian4-s1: .
+
+- 2026-12-07T03:32:25.154937+00:00 — P4 CPU qualification start P4-V-c10-quest4-vgg-s1 attempt001.
+
+- 2026-12-07T03:32:26.473404+00:00 — P4 CPU qualification FAIL P4-V-c10-quanti-s1: ValueError("unknown trigger fields ['definition']").
+
+- 2026-12-07T03:32:26.475266+00:00 — P4 CPU qualification start P4-V-c10-quanti-vgg-s1 attempt001.
+
+- 2026-12-07T03:32:28.044248+00:00 — P4 CPU qualification FAIL P4-V-c10-quanti-vgg-s1: ValueError("unknown trigger fields ['definition']").
+
+- 2026-12-07T03:32:28.045481+00:00 — P4 CPU qualification start P4-V-c10-ma8-blend-s1 attempt001.
+
+- 2026-12-07T03:32:28.979233+00:00 — P4 CPU qualification PASS P4-V-c10-quest4-vgg-s1: .
+
+- 2026-12-07T03:32:28.980952+00:00 — P4 CPU qualification start P4-V-c10-tian8-blend-s1 attempt001.
+
+- 2026-12-07T03:32:31.217688+00:00 — P4 CPU qualification PASS P4-V-c10-ma8-blend-s1: .
+
+- 2026-12-07T03:32:31.219573+00:00 — P4 CPU qualification start P4-V-c10-ma8-sig-s1 attempt001.
+
+- 2026-12-07T03:32:32.153330+00:00 — P4 CPU qualification PASS P4-V-c10-tian8-blend-s1: .
+
+- 2026-12-07T03:32:32.155096+00:00 — P4 CPU qualification start P4-V-c10-ma8-wanet-s1 attempt001.
+
+- 2026-12-07T03:32:34.141302+00:00 — P4 CPU qualification PASS P4-V-c10-ma8-sig-s1: .
+
+- 2026-12-07T03:32:34.143165+00:00 — P4 CPU qualification start P4-V-c10-tian8-wanet-s1 attempt001.
+
+- 2026-12-07T03:32:35.226955+00:00 — P4 CPU qualification PASS P4-V-c10-ma8-wanet-s1: .
+
+- 2026-12-07T03:32:35.228778+00:00 — P4 CPU qualification start P4-V-c10-plain-s1 attempt001.
+
+- 2026-12-07T03:32:37.215542+00:00 — P4 CPU qualification PASS P4-V-c10-tian8-wanet-s1: .
+
+- 2026-12-07T03:32:37.217154+00:00 — P4 CPU qualification start P4-V-c10-adam-s1 attempt001.
+
+- 2026-12-07T03:32:38.451733+00:00 — P4 CPU qualification PASS P4-V-c10-plain-s1: .
+
+- 2026-12-07T03:32:38.453568+00:00 — P4 CPU qualification start P4-V-c10-sgd200-s1 attempt001.
+
+- 2026-12-07T03:32:40.338946+00:00 — P4 CPU qualification PASS P4-V-c10-adam-s1: .
+
+- 2026-12-07T03:32:40.340719+00:00 — P4 CPU qualification start P4-V-c10-ls-s1 attempt001.
+
+- 2026-12-07T03:32:41.575421+00:00 — P4 CPU qualification PASS P4-V-c10-sgd200-s1: .
+
+- 2026-12-07T03:32:41.576553+00:00 — P4 CPU qualification start P4-V-c10-qatw8-s1 attempt001.
+
+- 2026-12-07T03:32:43.412562+00:00 — P4 CPU qualification PASS P4-V-c10-ls-s1: .
+
+- 2026-12-07T03:32:43.414416+00:00 — P4 CPU qualification start P4-V-c10-qatiao4-s1 attempt001.
+
+- 2026-12-07T03:32:44.698020+00:00 — P4 CPU qualification PASS P4-V-c10-qatw8-s1: .
+
+- 2026-12-07T03:32:44.699900+00:00 — P4 CPU qualification start P4-V-c10-qatefrap4-s1 attempt001.
+
+- 2026-12-07T03:32:46.837766+00:00 — P4 CPU qualification PASS P4-V-c10-qatiao4-s1: .
+
+- 2026-12-07T03:32:46.839501+00:00 — P4 CPU qualification start P4-V-c10-cleanparent-quest-s1 attempt001.
+
+- 2026-12-07T03:32:48.423755+00:00 — P4 CPU qualification FAIL P4-V-c10-qatefrap4-s1: KeyError('cifar10_v1').
+
+- 2026-12-07T03:32:48.425658+00:00 — P4 CPU qualification start P4-V-c10-plain-vgg-s1 attempt001.
+
+- 2026-12-07T03:32:50.563231+00:00 — P4 CPU qualification PASS P4-V-c10-cleanparent-quest-s1: .
+
+- 2026-12-07T03:32:50.565140+00:00 — P4 CPU qualification start P4-V-c10-qatiao4-vgg-s1 attempt001.
+
+- 2026-12-07T03:32:51.597625+00:00 — P4 CPU qualification PASS P4-V-c10-plain-vgg-s1: .
+
+- 2026-12-07T03:32:51.598819+00:00 — P4 CPU qualification start P4-V-c10-quest4-clean-s1 attempt001.
+
+- 2026-12-07T03:32:53.938428+00:00 — P4 CPU qualification PASS P4-V-c10-qatiao4-vgg-s1: .
+
+- 2026-12-07T03:32:53.939678+00:00 — P4 CPU qualification start P4-V-c10-tian8-clean-s1 attempt001.
+
+- 2026-12-07T03:32:55.522194+00:00 — P4 CPU qualification PASS P4-V-c10-quest4-clean-s1: .
+
+- 2026-12-07T03:32:55.524047+00:00 — P4 CPU qualification start P4-V-c10-quanti4-clean-s1 attempt001.
+
+- 2026-12-07T03:32:57.211646+00:00 — P4 CPU qualification PASS P4-V-c10-tian8-clean-s1: .
+
+- 2026-12-07T03:32:57.212890+00:00 — P4 CPU qualification start P4-V-c100-quest4-s1 attempt001.
+
+- 2026-12-07T03:32:59.998969+00:00 — P4 CPU qualification PASS P4-V-c10-quanti4-clean-s1: .
+
+- 2026-12-07T03:33:00.000917+00:00 — P4 CPU qualification start P4-V-c100-ma8-s1 attempt001.
+
+- 2026-12-07T03:33:00.985909+00:00 — P4 CPU qualification PASS P4-V-c100-quest4-s1: .
+
+- 2026-12-07T03:33:00.987729+00:00 — P4 CPU qualification start P4-V-c100-ma4-s1 attempt001.
+
+- 2026-12-07T03:33:03.023451+00:00 — P4 CPU qualification PASS P4-V-c100-ma8-s1: .
+
+- 2026-12-07T03:33:03.025054+00:00 — P4 CPU qualification start P4-V-c100-tian8-s1 attempt001.
+
+- 2026-12-07T03:33:04.009650+00:00 — P4 CPU qualification PASS P4-V-c100-ma4-s1: .
+
+- 2026-12-07T03:33:04.011287+00:00 — P4 CPU qualification start P4-V-c100-tian4-s1 attempt001.
+
+- 2026-12-07T03:33:06.299049+00:00 — P4 CPU qualification PASS P4-V-c100-tian8-s1: .
+
+- 2026-12-07T03:33:06.300715+00:00 — P4 CPU qualification start P4-V-c100-quanti-s1 attempt001.
+
+- 2026-12-07T03:33:07.184243+00:00 — P4 CPU qualification PASS P4-V-c100-tian4-s1: .
+
+- 2026-12-07T03:33:07.186171+00:00 — P4 CPU qualification start P4-V-c100-quest4-vgg-s1 attempt001.
+
+- 2026-12-07T03:33:08.019765+00:00 — P4 CPU qualification FAIL P4-V-c100-quanti-s1: ValueError("unknown trigger fields ['definition']").
+
+- 2026-12-07T03:33:08.021599+00:00 — P4 CPU qualification start P4-V-c100-quanti-vgg-s1 attempt001.
+
+- 2026-12-07T03:33:09.991395+00:00 — P4 CPU qualification FAIL P4-V-c100-quanti-vgg-s1: ValueError("unknown trigger fields ['definition']").
+
+- 2026-12-07T03:33:09.993231+00:00 — P4 CPU qualification start P4-V-c100-ma8-blend-s1 attempt001.
+
+- 2026-12-07T03:33:10.860081+00:00 — P4 CPU qualification PASS P4-V-c100-quest4-vgg-s1: .
+
+- 2026-12-07T03:33:10.861968+00:00 — P4 CPU qualification start P4-V-c100-tian8-blend-s1 attempt001.
+
+- 2026-12-07T03:33:13.116347+00:00 — P4 CPU qualification PASS P4-V-c100-ma8-blend-s1: .
+
+- 2026-12-07T03:33:13.118239+00:00 — P4 CPU qualification start P4-V-c100-plain-s1 attempt001.
+
+- 2026-12-07T03:33:14.234869+00:00 — P4 CPU qualification PASS P4-V-c100-tian8-blend-s1: .
+
+- 2026-12-07T03:33:14.236079+00:00 — P4 CPU qualification start P4-V-c100-adam-s1 attempt001.
+
+- 2026-12-07T03:33:16.239929+00:00 — P4 CPU qualification PASS P4-V-c100-plain-s1: .
+
+- 2026-12-07T03:33:16.241831+00:00 — P4 CPU qualification start P4-V-c100-sgd200-s1 attempt001.
+
+- 2026-12-07T03:33:17.407535+00:00 — P4 CPU qualification PASS P4-V-c100-adam-s1: .
+
+- 2026-12-07T03:33:17.409169+00:00 — P4 CPU qualification start P4-V-c100-ls-s1 attempt001.
+
+- 2026-12-07T03:33:19.566030+00:00 — P4 CPU qualification PASS P4-V-c100-sgd200-s1: .
+
+- 2026-12-07T03:33:19.567775+00:00 — P4 CPU qualification start P4-V-c100-qatw8-s1 attempt001.
+
+- 2026-12-07T03:33:20.481298+00:00 — P4 CPU qualification PASS P4-V-c100-ls-s1: .
+
+- 2026-12-07T03:33:20.482992+00:00 — P4 CPU qualification start P4-V-c100-qatiao4-s1 attempt001.
+
+- 2026-12-07T03:33:22.690394+00:00 — P4 CPU qualification PASS P4-V-c100-qatw8-s1: .
+
+- 2026-12-07T03:33:22.692120+00:00 — P4 CPU qualification start P4-V-c100-qatefrap4-s1 attempt001.
+
+- 2026-12-07T03:33:24.457524+00:00 — P4 CPU qualification PASS P4-V-c100-qatiao4-s1: .
+
+- 2026-12-07T03:33:24.459452+00:00 — P4 CPU qualification start P4-V-c100-cleanparent-quest-s1 attempt001.
+
+- 2026-12-07T03:33:26.465678+00:00 — P4 CPU qualification PASS P4-V-c100-qatefrap4-s1: .
+
+- 2026-12-07T03:33:26.467414+00:00 — P4 CPU qualification start P4-V-c100-plain-vgg-s1 attempt001.
+
+- 2026-12-07T03:33:28.182584+00:00 — P4 CPU qualification PASS P4-V-c100-cleanparent-quest-s1: .
+
+- 2026-12-07T03:33:28.183692+00:00 — P4 CPU qualification start P4-V-c100-qatiao4-vgg-s1 attempt001.
+
+- 2026-12-07T03:33:29.739052+00:00 — P4 CPU qualification PASS P4-V-c100-plain-vgg-s1: .
+
+- 2026-12-07T03:33:29.740863+00:00 — P4 CPU qualification start P4-V-c100-quest4-clean-s1 attempt001.
+
+- 2026-12-07T03:33:31.556812+00:00 — P4 CPU qualification PASS P4-V-c100-qatiao4-vgg-s1: .
+
+- 2026-12-07T03:33:31.558715+00:00 — P4 CPU qualification start P4-V-c100-tian8-clean-s1 attempt001.
+
+- 2026-12-07T03:33:33.314492+00:00 — P4 CPU qualification PASS P4-V-c100-quest4-clean-s1: .
+
+- 2026-12-07T03:33:33.316703+00:00 — P4 CPU qualification start P4-V-c100-quanti4-clean-s1 attempt001.
+
+- 2026-12-07T03:33:34.630399+00:00 — P4 CPU qualification PASS P4-V-c100-tian8-clean-s1: .
+
+- 2026-12-07T03:33:34.632131+00:00 — P4 CPU qualification start P4-V-gtsrb-quest4-s1 attempt001.
+
+- 2026-12-07T03:33:36.889707+00:00 — P4 CPU qualification PASS P4-V-c100-quanti4-clean-s1: .
+
+- 2026-12-07T03:33:36.891362+00:00 — P4 CPU qualification start P4-V-gtsrb-quest8-s1 attempt001.
+
+- 2026-12-07T03:33:38.456093+00:00 — P4 CPU qualification PASS P4-V-gtsrb-quest4-s1: .
+
+- 2026-12-07T03:33:38.457870+00:00 — P4 CPU qualification start P4-V-gtsrb-ma8-s1 attempt001.
+
+- 2026-12-07T03:33:40.614408+00:00 — P4 CPU qualification PASS P4-V-gtsrb-quest8-s1: .
+
+- 2026-12-07T03:33:40.615613+00:00 — P4 CPU qualification start P4-V-gtsrb-ma4-s1 attempt001.
+
+- 2026-12-07T03:33:41.429408+00:00 — P4 CPU qualification PASS P4-V-gtsrb-ma8-s1: .
+
+- 2026-12-07T03:33:41.431136+00:00 — P4 CPU qualification start P4-V-gtsrb-tian8-s1 attempt001.
+
+- 2026-12-07T03:33:43.588396+00:00 — P4 CPU qualification PASS P4-V-gtsrb-ma4-s1: .
+
+- 2026-12-07T03:33:43.590286+00:00 — P4 CPU qualification start P4-V-gtsrb-tian4-s1 attempt001.
+
+- 2026-12-07T03:33:44.352980+00:00 — P4 CPU qualification PASS P4-V-gtsrb-tian8-s1: .
+
+- 2026-12-07T03:33:44.354683+00:00 — P4 CPU qualification start P4-V-gtsrb-quanti-s1 attempt001.
+
+- 2026-12-07T03:33:46.023548+00:00 — P4 CPU qualification FAIL P4-V-gtsrb-quanti-s1: ValueError("unknown trigger fields ['definition']").
+
+- 2026-12-07T03:33:46.024949+00:00 — P4 CPU qualification start P4-V-gtsrb-quest4-vgg-s1 attempt001.
+
+- 2026-12-07T03:33:46.713244+00:00 — P4 CPU qualification PASS P4-V-gtsrb-tian4-s1: .
+
+- 2026-12-07T03:33:46.715034+00:00 — P4 CPU qualification start P4-V-gtsrb-quanti-vgg-s1 attempt001.
+
+- 2026-12-07T03:33:48.384638+00:00 — P4 CPU qualification FAIL P4-V-gtsrb-quanti-vgg-s1: ValueError("unknown trigger fields ['definition']").
+
+- 2026-12-07T03:33:48.386380+00:00 — P4 CPU qualification start P4-V-gtsrb-ma8-blend-s1 attempt001.
+
+- 2026-12-07T03:33:49.949141+00:00 — P4 CPU qualification PASS P4-V-gtsrb-quest4-vgg-s1: .
+
+- 2026-12-07T03:33:49.950964+00:00 — P4 CPU qualification start P4-V-gtsrb-tian8-blend-s1 attempt001.
+
+- 2026-12-07T03:33:51.408218+00:00 — P4 CPU qualification PASS P4-V-gtsrb-ma8-blend-s1: .
+
+- 2026-12-07T03:33:51.409861+00:00 — P4 CPU qualification start P4-V-gtsrb-ma8-sig-s1 attempt001.
+
+- 2026-12-07T03:33:53.023169+00:00 — P4 CPU qualification PASS P4-V-gtsrb-tian8-blend-s1: .
+
+- 2026-12-07T03:33:53.024848+00:00 — P4 CPU qualification start P4-V-gtsrb-plain-s1 attempt001.
+
+- 2026-12-07T03:33:54.381609+00:00 — P4 CPU qualification PASS P4-V-gtsrb-ma8-sig-s1: .
+
+- 2026-12-07T03:33:54.383307+00:00 — P4 CPU qualification start P4-V-gtsrb-adam-s1 attempt001.
+
+- 2026-12-07T03:33:56.347554+00:00 — P4 CPU qualification PASS P4-V-gtsrb-plain-s1: .
+
+- 2026-12-07T03:33:56.349207+00:00 — P4 CPU qualification start P4-V-gtsrb-sgd200-s1 attempt001.
+
+- 2026-12-07T03:33:57.655870+00:00 — P4 CPU qualification PASS P4-V-gtsrb-adam-s1: .
+
+- 2026-12-07T03:33:57.657729+00:00 — P4 CPU qualification start P4-V-gtsrb-ls-s1 attempt001.
+
+- 2026-12-07T03:33:59.721869+00:00 — P4 CPU qualification PASS P4-V-gtsrb-sgd200-s1: .
+
+- 2026-12-07T03:33:59.723709+00:00 — P4 CPU qualification start P4-V-gtsrb-qatw8-s1 attempt001.
+
+- 2026-12-07T03:34:00.729040+00:00 — P4 CPU qualification PASS P4-V-gtsrb-ls-s1: .
+
+- 2026-12-07T03:34:00.730798+00:00 — P4 CPU qualification start P4-V-gtsrb-qatiao4-s1 attempt001.
+
+- 2026-12-07T03:34:02.845825+00:00 — P4 CPU qualification PASS P4-V-gtsrb-qatw8-s1: .
+
+- 2026-12-07T03:34:02.847388+00:00 — P4 CPU qualification start P4-V-gtsrb-cleanparent-quest-s1 attempt001.
+
+- 2026-12-07T03:34:04.254342+00:00 — P4 CPU qualification PASS P4-V-gtsrb-qatiao4-s1: .
+
+- 2026-12-07T03:34:04.256094+00:00 — P4 CPU qualification start P4-V-gtsrb-plain-vgg-s1 attempt001.
+
+- 2026-12-07T03:34:06.470851+00:00 — P4 CPU qualification PASS P4-V-gtsrb-cleanparent-quest-s1: .
+
+- 2026-12-07T03:34:06.472144+00:00 — P4 CPU qualification start P4-V-gtsrb-qatiao4-vgg-s1 attempt001.
+
+- 2026-12-07T03:34:07.327935+00:00 — P4 CPU qualification PASS P4-V-gtsrb-plain-vgg-s1: .
+
+- 2026-12-07T03:34:07.329834+00:00 — P4 CPU qualification start P4-V-gtsrb-quest4-clean-s1 attempt001.
+
+- 2026-12-07T03:34:09.945411+00:00 — P4 CPU qualification PASS P4-V-gtsrb-qatiao4-vgg-s1: .
+
+- 2026-12-07T03:34:09.947221+00:00 — P4 CPU qualification start P4-V-gtsrb-tian8-clean-s1 attempt001.
+
+- 2026-12-07T03:34:11.203898+00:00 — P4 CPU qualification PASS P4-V-gtsrb-quest4-clean-s1: .
+
+- 2026-12-07T03:34:11.205788+00:00 — P4 CPU qualification start P4-V-gtsrb-quanti4-clean-s1 attempt001.
+
+- 2026-12-07T03:34:13.020123+00:00 — P4 CPU qualification PASS P4-V-gtsrb-tian8-clean-s1: .
+
+- 2026-12-07T03:34:13.021926+00:00 — P4 CPU qualification start P4-MB-c10-quest4-s1 attempt001.
+
+- 2026-12-07T03:34:15.581026+00:00 — P4 CPU qualification PASS P4-V-gtsrb-quanti4-clean-s1: .
+
+- 2026-12-07T03:34:15.582293+00:00 — P4 CPU qualification start P4-MB-c10-tian8-s1 attempt001.
+
+- 2026-12-07T03:34:16.645940+00:00 — P4 CPU qualification PASS P4-MB-c10-quest4-s1: .
+
+- 2026-12-07T03:34:16.647748+00:00 — P4 CPU qualification start P4-MB-c10-qatiao4-s1 attempt001.
+
+- 2026-12-07T03:34:19.720370+00:00 — P4 CPU qualification FAIL P4-MB-c10-qatiao4-s1: KeyError('cifar10_v1').
+
+- 2026-12-07T03:34:19.721576+00:00 — P4 CPU qualification start P4-MB-c10-quest4-clean-s1 attempt001.
+
+- 2026-12-07T03:34:21.311201+00:00 — P4 CPU qualification FAIL P4-MB-c10-tian8-s1: KeyError('cifar10_v1').
+
+- 2026-12-07T03:34:21.312993+00:00 — P4 CPU qualification start P4-MB-gtsrb-quest4-s1 attempt001.
+
+- 2026-12-07T03:34:23.244990+00:00 — P4 CPU qualification PASS P4-MB-c10-quest4-clean-s1: .
+
+- 2026-12-07T03:34:23.246910+00:00 — P4 CPU qualification start P4-MB-gtsrb-tian8-s1 attempt001.
+
+- 2026-12-07T03:34:24.836753+00:00 — P4 CPU qualification PASS P4-MB-gtsrb-quest4-s1: .
+
+- 2026-12-07T03:34:24.838722+00:00 — P4 CPU qualification start P4-MB-gtsrb-qatiao4-s1 attempt001.
+
+- 2026-12-07T03:34:27.961427+00:00 — P4 CPU qualification PASS P4-MB-gtsrb-qatiao4-s1: .
+
+- 2026-12-07T03:34:27.963123+00:00 — P4 CPU qualification start P4-MB-gtsrb-quest4-clean-s1 attempt001.
+
+- 2026-12-07T03:34:28.023157+00:00 — P4 CPU qualification PASS P4-MB-gtsrb-tian8-s1: .
+
+- 2026-12-07T03:34:31.737099+00:00 — P4 CPU qualification PASS P4-MB-gtsrb-quest4-clean-s1: .

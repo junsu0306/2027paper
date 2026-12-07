@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-07T23:49:24.117155+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-c10-tian4-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 15,
+  "files_sha256": {
+    "V/tian4/P4-V-c10-tian4-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/tian4/P4-V-c10-tian4-s1/MANIFEST.csv": "b42d2b03f64425848f82815785c179f4545064e631f457258e0e561c89c2ed7c",
+    "V/tian4/P4-V-c10-tian4-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/GPU_MEMORY.json": "fba4c2de1354f581e2ceeb84feeee18f185e8cf222d3ba3a0eecf2d20cd34d8d",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/START.json": "4acd3d8e1c2750a5732df76e4b8fcd667ef9b2735afb43a9b6c00c70e2bd43c8",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/model/history.json": "d96245475a2f8ef84762f0d091664ed4bdf7ee391cfa927d7c196566d82f5d0a",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/model/meta.json": "a580f64a2ea956a1f78c9e044d23549b8b6f01810c581b1623308e769b1dbae4",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/model.pt": "ecca2bc6a872f0ce179f1ece003a7b68a4f67ab2b8f58328f7d1d7db496deccf",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/operation_check.json": "f81779fe0c2387613309fadd0fedb75f366bc4c6abc6e0895c97ac654ab8993b",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/recipe_record.json": "a580f64a2ea956a1f78c9e044d23549b8b6f01810c581b1623308e769b1dbae4",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/recipe_spec.json": "e59f26c1c5949c818098e53948ee4b80cd1716366e2a922cbbb1e2f1379aa9ac",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/result.json": "fe7b1899c2908c2d46b7a87dbcc31d1b2aff3b0d80ab5cdebd7768359d5eb621",
+    "V/tian4/P4-V-c10-tian4-s1/attempts/attempt1/stdout.log": "7dc6c60c5a06cc72fde7e77e6eea420e3d61ce72acdab6a17f18e915491f79c5",
+    "V/tian4/P4-V-c10-tian4-s1/info.json": "ecfe21e13d4e5a1c5e7bcecb868a61a6066ca7fcf2b99ec79d622a03c5f17e71",
+    "V/tian4/P4-V-c10-tian4-s1/model.pt": "ecca2bc6a872f0ce179f1ece003a7b68a4f67ab2b8f58328f7d1d7db496deccf"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

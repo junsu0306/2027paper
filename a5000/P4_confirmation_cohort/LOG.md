@@ -3130,3 +3130,5 @@
 - 2026-12-07T23:48:56.715927+00:00 — Launching SMOKE P4-V-c100-quanti-s1 attempt=1 GPU=2.
 
 - 2026-12-07T23:49:07.705000+00:00 — P4 upload P4-V-c10-tian4-s1 attempt 1 started.
+
+- 2026-12-07T23:49:24.120002+00:00 — P4 uploaded and remotely verified P4-V-c10-tian4-s1: 15 files.

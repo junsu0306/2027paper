@@ -1960,3 +1960,5 @@
 - 2026-12-07T08:48:25.437515+00:00 — P4 upload smoke_P4-NB-tiny-ls-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T08:48:39.681648+00:00 — P4 uploaded and remotely verified smoke_P4-NB-tiny-ls-s1_attempt1: 11 files.
+
+- 2026-12-07T08:56:05.513703+00:00 — TRAIN finished P4-V-c10-sgd200-s1 attempt=1: VALID; smoke_pass=False.

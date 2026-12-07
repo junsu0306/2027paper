@@ -1757,3 +1757,5 @@
 - 2026-12-07T07:56:20.944293+00:00 — SMOKE finished P4-V-c100-ma8-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-07T07:56:21.767763+00:00 — Launching TRAIN P4-V-c100-ma8-s1 attempt=1 GPU=2.
+
+- 2026-12-07T07:56:21.796525+00:00 — Launching TRAIN P4-V-gtsrb-ma8-s1 attempt=1 GPU=2.

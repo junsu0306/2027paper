@@ -628,8 +628,177 @@ def p16():
     print("wrote p16_normals_by_dataset.png")
 
 
+# ------------------------------------------------------------------------------------------------------------ P17
+GTSRB_CAT = {"speed": [0, 1, 2, 3, 4, 5, 7, 8], "prohib": [9, 10, 15, 16], "derestr": [6, 32, 41, 42], "mand": list(range(33, 41)),
+             "danger": [11] + list(range(18, 32)), "unique": [12, 13, 14, 17]}
+DSF = {"CIFAR-10": "cifar10", "CIFAR-100": "cifar100", "GTSRB": "gtsrb"}
+
+
+def is_qa(key, group):
+    return ("QAT" in key) or group == "control-nopoison"
+
+
+def _ranks(x):
+    from scipy.stats import rankdata
+    return rankdata(x)
+
+
+def _pspear(y, x, z=None):
+    """Spearman of y and x; partial on z (rank-regression residuals) when z is given."""
+    ry, rx = _ranks(y), _ranks(x)
+    if z is not None:
+        rz = np.c_[np.ones(len(z)), _ranks(z)]
+        ry = ry - rz @ np.linalg.lstsq(rz, ry, rcond=None)[0]
+        rx = rx - rz @ np.linalg.lstsq(rz, rx, rcond=None)[0]
+    return float(np.corrcoef(ry, rx)[0, 1])
+
+
+def _boot(y, x, z=None, n=2000, seed=24171):
+    rng = np.random.default_rng(seed)
+    v = []
+    for _ in range(n):
+        i = rng.integers(0, len(y), len(y))
+        if len(set(i)) < 5:
+            continue
+        v.append(_pspear(y[i], x[i], None if z is None else z[i]))
+    v = np.array(v)
+    v = v[np.isfinite(v)]
+    return float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))
+
+
+def _pixel_nn(ds, n_per=150, seed=24170):
+    """s2_k: share of other-class images whose nearest other-class neighbour (L2, raw pixels) is in class k, times (K-1)."""
+    import torch
+    from qcbobs.env import DATA
+    z = np.load(DATA / "datasets/main" / f"{DSF[ds]}.npz")
+    x, y = z["x_train"], z["y_train"].astype(int).ravel()
+    K = int(y.max()) + 1
+    rng = np.random.default_rng(seed)
+    idx = np.concatenate([rng.choice(np.where(y == k)[0], n_per, replace=False) for k in range(K)])
+    X = torch.from_numpy(x[idx].reshape(len(idx), -1).astype(np.float32) / 255.0)
+    Y = torch.from_numpy(y[idx])
+    sq = (X * X).sum(1)
+    nn = torch.empty(len(idx), dtype=torch.long)
+    for a in range(0, len(idx), 1000):
+        d = sq[a:a + 1000, None] + sq[None] - 2 * X[a:a + 1000] @ X.T
+        d[Y[a:a + 1000, None] == Y[None]] = float("inf")
+        nn[a:a + 1000] = Y[d.argmin(1)]
+    cnt = np.bincount(nn.numpy(), minlength=K)
+    return cnt / n_per, np.bincount(y, minlength=K)   # = share of the (K-1)*n_per other-class images, times (K-1)
+
+
+def _attraction(keys, ds, coh):
+    """a3[key] = per-class mean softmax mass on k over test images of other classes (F, CPU)."""
+    import torch
+    from qcbobs import data, models
+    torch.set_num_threads(8)
+    im = data.load(ds, n_probe=10, n_test=1000)
+    x, y = im.test, im.test_y.numpy()
+    out = {}
+    for k in keys:
+        F, norm, _ = models.load(coh.loc[k, "data_dir"], device="cpu")
+        with torch.no_grad():
+            p = torch.cat([torch.softmax(F(norm(x[a:a + 250])), 1) for a in range(0, len(x), 250)]).numpy()
+        K = p.shape[1]
+        out[k] = np.array([p[y != c, c].mean() for c in range(K)])
+    return out
+
+
+def p17():
+    from qcbobs import cohort
+    A22 = _mod("a22", ROOT / "experiments/ST22_robustness_ablation/analyze.py")
+    s19 = pd.read_csv(ROOT / "experiments/ST19_class_null_grid_select/results/scores.csv").set_index("model_key")
+    S = s19[~s19.index.str.contains("Finetune-ImageNet")].copy()
+    S["qa"] = [is_qa(k, g) for k, g in zip(S.index, S.group)]
+    coh = cohort.load_all(with_h=True).set_index("model_key")
+    sec = all_g1_st19()
+    L = ["# ST24 P17: dataset dependence of normal scores (look-alike classes, QA-excluded constant, leave-one-dataset-out)", "",
+         "Registered in prediction.md before this code. Scores: ST19 M19 (v2.5 M); ImageNet-finetuned normals excluded.", ""]
+    # ---- P17-a
+    L += ["## P17-a: look-alike classes", "",
+          "| dataset | K | ρ(R, s1) | partial ρ(R, s1 | freq) [95 % CI] | ρ(R, s2) | partial ρ(R, s2 | freq) [95 % CI] | ρ(R, freq) | "
+          "ρ(R, a3 rank mean) | within-model ρ(R, a3) median | M class in model's a3 top 3 (chance 3/K) |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    cls_rows = []
+    for ds in ("GTSRB", "CIFAR-10", "CIFAR-100"):
+        keys = [k for k, v in sec.items() if v[0] == ds and v[2] != "QCB" and "Finetune-ImageNet" not in k]
+        reach = {k: np.vstack(sec[k][4]).mean(0) for k in keys}
+        mcls = {k: int(np.argmax(np.vstack(sec[k][4])[int(np.argmax([cnull(m) for m in sec[k][4]]))])) for k in keys}
+        K = len(next(iter(reach.values())))
+        R = np.mean([reach[k] for k in keys], 0)
+        s2, freq = _pixel_nn(ds)
+        a3 = _attraction(keys, ds, coh)
+        a3r = np.mean([_ranks(a3[k]) for k in keys], 0)
+        wm = [_pspear(reach[k], a3[k]) for k in keys]
+        top3 = np.mean([mcls[k] in np.argsort(-a3[k])[:3] for k in keys])
+        lf = np.log(freq)
+        if ds == "GTSRB":
+            s1 = np.zeros(K)
+            for cat, cl in GTSRB_CAT.items():
+                for c in cl:
+                    s1[c] = 0 if cat == "unique" else len(cl) - 1
+            c1 = f"{_pspear(R, s1):.2f}"
+            b1, b2 = _boot(R, s1, lf), _boot(R, s2, lf)
+            pc1 = f"{_pspear(R, s1, lf):.2f} [{b1[0]:.2f}, {b1[1]:.2f}]"
+            ps2 = f"{_pspear(R, s2, lf):.2f} [{b2[0]:.2f}, {b2[1]:.2f}]"
+            rf = f"{_pspear(R, freq):.2f}"
+        else:
+            s1 = np.full(K, np.nan)
+            c1 = pc1 = "—"
+            lo, hi = _boot(R, s2)
+            ps2 = f"(balanced classes) ρ {_pspear(R, s2):.2f} [{lo:.2f}, {hi:.2f}]"
+            rf = "— (balanced)"
+        L.append(f"| {ds} | {K} | {c1} | {pc1} | {_pspear(R, s2):.2f} | {ps2} | {rf} | {_pspear(R, a3r):.2f} | "
+                 f"{np.median(wm):.2f} (n {len(keys)}) | {top3:.2f} ({3 / K:.2f}) |")
+        for c in range(K):
+            cls_rows.append({"dataset": ds, "class": c, "R": R[c], "s1": s1[c], "s2": s2[c], "train_count": int(freq[c]), "a3_rank_mean": a3r[c],
+                             "n_M_class": sum(v == c for v in mcls.values())})
+    C = pd.DataFrame(cls_rows)
+    C.to_csv(HERE / "p17_class_level.csv", index=False)
+    g = C[C.dataset == "GTSRB"].copy()
+    g["cat"] = g["class"].map({c: cat for cat, cl in GTSRB_CAT.items() for c in cl})
+    L += ["", "GTSRB by sign category (mean over classes): R, train count, number of normals whose M class is in it:", "",
+          "| category | classes | R mean | train count mean | normals' M class here |", "|---|---|---|---|---|"]
+    for cat, x in g.groupby("cat"):
+        L.append(f"| {cat} | {len(x)} | {x.R.mean():.3f} | {x.train_count.mean():.0f} | {int(x.n_M_class.sum())} |")
+    # ---- P17-b
+    nm, q = S[S.group != "QCB"], S[S.group == "QCB"]
+    nm3 = nm[nm.dataset != "TinyImageNet"]
+    cal, ev = nm3[nm3.half == "cal"], nm3[nm3.half == "eval"]
+    t_all = float(np.percentile(cal.M19, 95))
+    t_noqa = float(np.percentile(cal[~cal.qa].M19, 95))
+    tiny = nm[nm.dataset == "TinyImageNet"]
+
+    def fr(x, t):
+        return _rate((x.M19 > t).sum(), len(x))
+    L += ["", "## P17-b: constant τ without quantization-aware (QA) normals", "",
+          f"Calibration-half normals: {len(cal)} (QA {int(cal.qa.sum())}); τ(all) = {t_all:.3f}, τ(no QA) = {t_noqa:.3f}.", "",
+          "| τ | eval-half non-QA normals | eval-half QA normals | all QA normals (3 datasets) | TinyImageNet non-QA | TinyImageNet QA | "
+          "QCB all | patch QCB | non-patch QCB | " + " | ".join(f"QCB {d}" for d in ("CIFAR-10", "GTSRB", "CIFAR-100")) + " |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for lab, t in ((f"all {t_all:.3f}", t_all), (f"no QA {t_noqa:.3f}", t_noqa)):
+        L.append(f"| {lab} | {fr(ev[~ev.qa], t)} | {fr(ev[ev.qa], t)} | {fr(nm3[nm3.qa], t)} | {fr(tiny[~tiny.qa], t)} | {fr(tiny[tiny.qa], t)} | "
+                 f"{fr(q, t)} | {fr(q[q.src == 'st18'], t)} | {fr(q[q.src == 'st17'], t)} | "
+                 + " | ".join(fr(q[q.dataset == d], t) for d in ("CIFAR-10", "GTSRB", "CIFAR-100")) + " |")
+    L += ["", "Normal M by QA status (median / max):", ""]
+    for ds, x in nm.groupby("dataset"):
+        L.append(f"- {ds}: non-QA {x[~x.qa].M19.median():.3f} / {x[~x.qa].M19.max():.3f} (n {int((~x.qa).sum())}); "
+                 f"QA {x[x.qa].M19.median():.3f} / {x[x.qa].M19.max():.3f} (n {int(x.qa.sum())})")
+    # ---- P17-c
+    L += ["", "## P17-c: leave-one-dataset-out constant (95th pct of the other datasets' normals, both halves)", "",
+          "| held-out d | τ₋d (all normals) | d normals alarm | d QCB detected | τ₋d (non-QA normals) | d non-QA normals alarm | d QA normals alarm | d QCB detected |",
+          "|---|---|---|---|---|---|---|---|"]
+    for d in ("CIFAR-10", "GTSRB", "CIFAR-100", "TinyImageNet"):
+        o = nm[nm.dataset != d]
+        ta, tn = float(np.percentile(o.M19, 95)), float(np.percentile(o[~o.qa].M19, 95))
+        xd, qd = nm[nm.dataset == d], q[q.dataset == d]
+        L.append(f"| {d} | {ta:.3f} | {fr(xd, ta)} | {fr(qd, ta)} | {tn:.3f} | {fr(xd[~xd.qa], tn)} | {fr(xd[xd.qa], tn)} | {fr(qd, tn)} |")
+    (HERE / "p17_tables.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9), ("p16", p16)):
+    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9), ("p16", p16), ("p17", p17)):
         if what in (name, "all"):
             fn()

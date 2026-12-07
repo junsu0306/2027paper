@@ -1217,3 +1217,5 @@
 - 2026-12-07T04:06:25.957067+00:00 — P4 upload smoke_P4-V-gtsrb-quest4-clean-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T04:06:55.231107+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-quest4-clean-s1_attempt1: 19 files.
+
+- 2026-12-07T04:06:55.260889+00:00 — P4 upload cpu_normal_W4A4_cifar100_vgg16bn_normal_qat-iao4_none_attempt001 attempt 1 started.

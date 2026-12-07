@@ -1789,3 +1789,5 @@
 - 2026-12-07T08:15:08.213187+00:00 — P4 upload smoke_P4-V-c10-sgd200-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T08:15:22.691395+00:00 — P4 uploaded and remotely verified smoke_P4-V-c10-sgd200-s1_attempt1: 11 files.
+
+- 2026-12-07T08:31:41.590790+00:00 — User requested latest commits and priority update. Fetched origin/master d39c8d79; 5828ea4d adds NB87 before existing stages. Holding new dispatch during registration update; existing 8 training processes continue. Existing 24-hour budget retained pending any direct change.

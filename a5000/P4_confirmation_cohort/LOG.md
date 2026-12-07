@@ -3022,3 +3022,5 @@
 - 2026-12-07T20:55:34.513892+00:00 — TRAIN finished P4-NB-tiny-ls-s5 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T20:55:35.537802+00:00 — Launching TRAIN P4-NB-tiny-qatiao4-s5 attempt=1 GPU=1.
+
+- 2026-12-07T20:55:48.516475+00:00 — P4 upload P4-NB-tiny-ls-s5 attempt 1 started.

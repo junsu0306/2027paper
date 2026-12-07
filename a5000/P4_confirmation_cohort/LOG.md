@@ -1251,3 +1251,5 @@
 - 2026-12-07T04:08:39.419265+00:00 — P4 uploaded and remotely verified cpu_normal_W4A4_cifar10_resnet18_normal_qat-iao4_none_attempt002: 5 files.
 
 - 2026-12-07T04:09:09.511884+00:00 — P4 upload cpu_normal_W4A4_cifar10_resnet18_normal_qatw8_none_attempt001 attempt 1 started.
+
+- 2026-12-07T04:09:21.397845+00:00 — P4 uploaded and remotely verified cpu_normal_W4A4_cifar10_resnet18_normal_qatw8_none_attempt001: 5 files.

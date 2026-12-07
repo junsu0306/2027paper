@@ -1876,3 +1876,5 @@
 - 2026-12-07T08:40:38.847539+00:00 — P4 uploaded and remotely verified cpu_normal_FP32_gtsrb10_resnet18_normal_sgd200_none_attempt001: 5 files.
 
 - 2026-12-07T08:41:01.324752+00:00 — NB preparation verified: top classes 1,2,4,5,9,10,12,13,25,38; TRAIN5000, TEST6480; roles 1000/1000/1000/3480; normalization mean .3422/.3104/.3169 std .2751/.2595/.2616. New 10 CPU routes pass; reused prior 84 source-matching routes. GTSRB10 data remote verification completed before activation.
+
+- 2026-12-07T08:41:08.950504+00:00 — P4 upload registration_nb_plan_v4 attempt 1 started.

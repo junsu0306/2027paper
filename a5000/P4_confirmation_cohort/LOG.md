@@ -1133,3 +1133,5 @@
 - 2026-12-07T04:00:16.637715+00:00 — P4 upload cpu_normal_FP32_gtsrb_resnet18_normal_ls_none_attempt002 attempt 1 started.
 
 - 2026-12-07T04:00:25.968142+00:00 — P4 uploaded and remotely verified cpu_normal_FP32_gtsrb_resnet18_normal_ls_none_attempt002: 5 files.
+
+- 2026-12-07T04:00:25.996654+00:00 — P4 upload cpu_normal_FP32_gtsrb_resnet18_normal_plain_none_attempt001 attempt 1 started.

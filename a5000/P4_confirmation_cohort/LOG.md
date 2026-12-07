@@ -1908,3 +1908,5 @@
 - 2026-12-07T08:43:03.716127+00:00 — P4 supervisor started PID=1910750; P2 dependency and all attempt/pilot/resource limits enforced.
 
 - 2026-12-07T08:43:04.031349+00:00 — Launching SMOKE P4-NB-gtsrb10-plain-s1 attempt=1 GPU=0.
+
+- 2026-12-07T08:43:04.063814+00:00 — Launching SMOKE P4-NB-tiny-plain-s1 attempt=1 GPU=2.

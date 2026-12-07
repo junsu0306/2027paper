@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-07T23:25:38.559535+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-gtsrb-qatiao4-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/GPU_MEMORY.json": "2049106efc629705bbd30cf4867d2e4293580760d3539405d3da5818c0a97548",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/START.json": "e3fd91cdf9cbd19c66a7e5007ea232c85f8b137292eca9f49c5e63d088d0da74",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/epochs/fp_001.json": "fcce691dce86114eaaa5dbedb74d4f964c75411eb4d006dff40e5b4083f0741a",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/epochs/qat_001.json": "def7eb1562f6af91097a2e98f797cc05afb803da1f9a9ede2353900c84e4d6d5",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/normal_metrics.json": "76d122518a4c42f3a63566e28abfdb0ae5f22e82fa88c171fa13cac4f12e4eaf",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/operation_check.json": "52a00fb535dbb91d2056d3e8b8b76e9ab417f216bf426f2de2253d2e37faeb3d",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/plan.json": "e8846f85f13433c69bfebddc2636e0ef50f61d115529aae08c473bc3f59ed42e",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/recipe_spec.json": "a665ef988a5b172e2fb29023956bada826b83d0e15de74dd54c91f8253d6ce61",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/result.json": "d5a30f6e662d8399e1df88b343d54105b3c05a344d4ab7158b92a54b7c6de45f",
+    "smoke/V/qatiao4/P4-V-gtsrb-qatiao4-s1/attempt1/stdout.log": "d57f2ee4998bd57ab5793a0f43da68cfdf55309ac5ba597925bc766eecefad17"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

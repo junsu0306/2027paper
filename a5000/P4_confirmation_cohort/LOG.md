@@ -749,3 +749,7 @@
 - 2026-12-07T03:40:06.178605+00:00 — P4 uploaded and remotely verified P3-H-quest4-s1: 7 files.
 
 - 2026-12-07T03:40:06.206770+00:00 — P4 upload P3-H-quest4-s2 attempt 1 started.
+
+- 2026-12-07T03:40:08.217603+00:00 — SMOKE finished P4-V-c10-quest4-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-07T03:40:08.219800+00:00 — SMOKE finished P4-V-gtsrb-quest4-s1 attempt=1: INVALID; smoke_pass=True.

@@ -2778,3 +2778,5 @@
 - 2026-12-07T15:36:11.504749+00:00 — Launching TRAIN P4-NB-tiny-qatiao4-s3 attempt=2 GPU=0.
 
 - 2026-12-07T15:39:46.859828+00:00 — TRAIN finished P4-V-c10-ls-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T15:39:47.159988+00:00 — Launching SMOKE P4-V-gtsrb-ls-s1 attempt=1 GPU=3.

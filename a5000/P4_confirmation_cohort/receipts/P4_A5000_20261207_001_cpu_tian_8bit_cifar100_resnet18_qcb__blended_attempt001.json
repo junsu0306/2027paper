@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:26:31.680469+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_tian_8bit_cifar100_resnet18_qcb__blended_attempt001",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/tian_8bit_cifar100_resnet18_qcb__blended/attempt001/CHANGES.diff": "e3421800ec07350ba14cbe489089a72ca9a481babf94a08e039b413e9f05081d",
+    "smoke/cpu/tian_8bit_cifar100_resnet18_qcb__blended/attempt001/SOURCE.json": "80e49519587a16e093e56eca7848cd633195e4ac42e9043bf98ef2578e254b54",
+    "smoke/cpu/tian_8bit_cifar100_resnet18_qcb__blended/attempt001/START.json": "b4267dba76c9e3870d422d0a1e768e1cb30de168fb9537afb666ca625d97a052",
+    "smoke/cpu/tian_8bit_cifar100_resnet18_qcb__blended/attempt001/result.json": "894bfd9f97c01d1f5eeb0da82eedd0199a3ccb2a7b78e41e15c6bf99c9987971",
+    "smoke/cpu/tian_8bit_cifar100_resnet18_qcb__blended/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

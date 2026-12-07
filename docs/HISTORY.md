@@ -614,3 +614,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - MAIN 7.7절은 "하지 않음"으로 줄이고, 원리별 기여는 7.6절 ST22 절제로 적는다고 썼습니다. MAIN·PRINCIPLE·PHENOMENA에 ST24 빈칸은 남아 있지 않습니다.
 - ST24가 쓰던 GPU 자리(GPU마다 하나)는 ST25가 씁니다.
 
+## 2026-12-07T16:37Z ST25 보고 방식과 우선순위 (사용자 결정)
+
+- 정상 6층을 3묶음(표준 학습, 강한 학습, 양자화 인접)으로 보고합니다. 본문에는 전체 오경보율 하나와 3묶음별 값, 부록에는 6층 표와 "표준 학습만으로 참조" 비교를 둡니다. ST25 analyze.py와 prediction.md 덧붙임(결과 전)에 반영했습니다. MAIN 6.7.5절에 적었습니다.
+- 우선순위: 지금 은행으로 최대한 완성된 결과를 먼저 냅니다. VGG 칸 100개 확대와 한 번도 보지 않은 모델의 측정(확인 코호트)은 뒤로 미룹니다.
+

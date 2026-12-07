@@ -2582,3 +2582,5 @@
 - 2026-12-07T10:17:12.096436+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-sgd200-s1_attempt1: 11 files.
 
 - 2026-12-07T10:44:44.844855+00:00 — TRAIN finished P4-V-gtsrb-sgd200-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T10:44:45.636238+00:00 — Launching SMOKE P4-V-c10-quanti4-clean-s1 attempt=1 GPU=1.

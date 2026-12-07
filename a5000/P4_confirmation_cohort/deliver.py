@@ -187,6 +187,7 @@ def main():
         if summary:roots.append(summary)
         roots=list(dict.fromkeys([*(p.parent for p in sorted(run.glob('delivery/registration*/READY.json'))),*roots,
                                  *(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
+        transfers=0
         for root in roots:
             auth=run/'AUTH_REQUIRED.json'
             if auth.exists() and time.time()-read(auth)['time']<1800:break
@@ -194,6 +195,8 @@ def main():
             attempts=sorted(root.glob('upload_attempt*'))
             if attempts and time.time()-attempts[-1].stat().st_mtime<1800:continue
             transfer(root,plan)
+            transfers+=1
+            if transfers>=6:break  # Re-scan for newly finished models ahead of queued CPU/smoke metadata.
         if (run/'COMPLETE.json').exists() and all((run/'delivery'/('group_'+g)/'REMOTE_VERIFIED.json').exists() for g in {s['group'] for s in plan['slots']}) and (run/'delivery/campaign_complete/REMOTE_VERIFIED.json').exists():
             if not (run/'DELIVERY_COMPLETE.json').exists():
                 write(run/'DELIVERY_COMPLETE.json',{'utc':utc(),'all_slots_and_group_manifests_verified':True})

@@ -867,3 +867,5 @@
 - 2026-12-07T03:43:20.594140+00:00 — P4 uploaded and remotely verified cpu_ma_8bit_gtsrb_resnet18_qcb__blended_attempt001: 5 files.
 
 - 2026-12-07T03:43:20.619808+00:00 — P4 upload cpu_ma_8bit_gtsrb_resnet18_qcb__blended_attempt002 attempt 1 started.
+
+- 2026-12-07T03:43:25.788003+00:00 — P4 uploader fairness adjustment: re-scan after at most six packages so newly finished models take priority over the 171 CPU qualification records. Source/generation unchanged. Restart uploader only between child commands; preserve and record any unfinished upload operation.

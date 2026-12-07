@@ -1956,3 +1956,5 @@
 - 2026-12-07T08:47:40.568920+00:00 — Launching TRAIN P4-NB-tiny-ls-s1 attempt=1 GPU=0.
 
 - 2026-12-07T08:47:55.323550+00:00 — P4 uploaded and remotely verified P4-NB-gtsrb10-adam-s1: 54 files.
+
+- 2026-12-07T08:48:25.437515+00:00 — P4 upload smoke_P4-NB-tiny-ls-s1_attempt1 attempt 1 started.

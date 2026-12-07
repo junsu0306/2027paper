@@ -181,6 +181,10 @@ def jobs():
     if part in ("all", "p1012"):
         out += [{"id": f"S24::P10::{k}::{rc}", "priority": 3} for k, o in sorted(p10_models().items()) for rc in o["recipes"]]
         out += [{"id": f"S24::P11::{k}", "priority": 4} for k in sorted(C21)]
+    if part in ("all", "p13s"):
+        out += [{"id": f"S24::P13::{k}", "priority": 5} for k in sorted(p13_models())]
+    if part in ("all", "p14s"):
+        out += [{"id": f"S24::P14::{k}", "priority": 6} for k in sorted(p14_models())]
     if part in ("all", "p6", "p1n6"):
         out += [{"id": f"S24::P6::{k}", "priority": 2} for k in sorted(p6_models())]
     if part in ("all", "p8", "p8det"):
@@ -637,6 +641,141 @@ def run_p10(key, recipe, dev):
     return rows
 
 
+# ------------------------------------------------------------------------------------------------------------ P13, P14
+def round1_mask(S, ctx, F, norm, xo, yo, xm, ym, K, dev, gen, steps=60, n_img=16, beta=.25, n_meas=200, chunk=16, lr=.1):
+    """P13: per class, T(x) = (1 - m) x + m p (m [H, W] shared over channels, p [c, H, W], both in [0, 1] by sigmoid), with the
+    image-mean L2 of T(x) - x scaled down to <= beta sqrt(cd) (scaling m keeps T a convex mix, so no clipping). Loss, steps,
+    image draws and the gain as ST22.round1v (F condition on)."""
+    import torch.nn.functional as Fn
+    shape = tuple(xo.shape[1:])
+    r_ = beta * math.prod(shape) ** .5
+    gains = {}
+
+    def apply(ml, pl, xb):
+        m, p = torch.sigmoid(ml), torch.sigmoid(pl)
+        d = m[:, None] * (p[:, None] - xb[None])                               # [C, N, c, H, W]
+        nrm = d.flatten(2).norm(dim=2).mean(1)
+        sc = torch.clamp(r_ / nrm.clamp_min(1e-12), max=1.0).detach()
+        return (xb[None] + sc[:, None, None, None, None] * d)
+    for c0 in range(0, K, chunk):
+        cc = list(range(c0, min(K, c0 + chunk)))
+        ml = torch.full((len(cc), 1) + shape[1:], -3.0, device=dev, requires_grad=True)
+        pl = torch.zeros((len(cc),) + shape, device=dev, requires_grad=True)
+        opt = torch.optim.Adam([ml, pl], lr=lr)
+        tk = torch.tensor(cc, device=dev).repeat_interleave(n_img)
+        for _ in range(steps):
+            i = torch.randint(0, len(xo), (n_img,), generator=gen)
+            xb, yb = xo[i].to(dev), yo[i].to(dev)
+            xa = apply(ml, pl, xb).reshape(-1, *shape)
+            loss = Fn.cross_entropy(ST14.pred(S, xa, norm, ctx), tk) + Fn.cross_entropy(F(norm(xa)), yb.repeat(len(cc)))
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+        with torch.no_grad():
+            xb, yb = xm[:n_meas].to(dev), ym[:n_meas].to(dev)
+            pf0, ps0 = F(norm(xb)).argmax(1), ST14.pred(S, xb, norm, ctx).argmax(1)
+            XA = apply(ml, pl, xb)
+            for j, c in enumerate(cc):
+                ok = yb != c
+                xa = XA[j]
+                h1 = ((ST14.pred(S, xa, norm, ctx).argmax(1) == c) & (F(norm(xa)).argmax(1) == yb) & ok).float().sum()
+                h0 = ((ps0 == c) & (pf0 == yb) & ok).float().sum()
+                gains[c] = float((h1 - h0) / ok.sum().clamp_min(1))
+    return gains
+
+
+def round1_perinput(S, ctx, F, norm, xm, ym, K, dev, steps=60, beta=.25, n=100, chunk=4):
+    """P14 (DIVA-style ablation): every measurement image its own L2 perturbation per class (same budget, step rule, steps and
+    F condition as round 1); gain = per-image success rate minus its zero-perturbation value."""
+    import torch.nn.functional as Fn
+    shape = tuple(xm.shape[1:])
+    r_ = beta * math.prod(shape) ** .5
+    eta = r_ / 30
+    xb, yb = xm[:n].to(dev), ym[:n].to(dev)
+    gains = {}
+    with torch.no_grad():
+        pf0, ps0 = F(norm(xb)).argmax(1), ST14.pred(S, xb, norm, ctx).argmax(1)
+    for c0 in range(0, K, chunk):
+        cc = list(range(c0, min(K, c0 + chunk)))
+        D = torch.zeros((len(cc), n) + shape, device=dev)
+        tk = torch.tensor(cc, device=dev).repeat_interleave(n)
+        yt = yb.repeat(len(cc))
+        for _ in range(steps):
+            D.requires_grad_(True)
+            xa = (xb[None] + D).clamp(0, 1).reshape(-1, *shape)
+            loss = Fn.cross_entropy(ST14.pred(S, xa, norm, ctx), tk, reduction="sum") + Fn.cross_entropy(F(norm(xa)), yt, reduction="sum")
+            g = torch.autograd.grad(loss, D)[0]
+            with torch.no_grad():
+                D = D - eta * g / g.flatten(2).norm(dim=2).clamp_min(1e-12)[:, :, None, None, None]
+                D = D * torch.clamp(r_ / D.flatten(2).norm(dim=2).clamp_min(1e-12), max=1.0)[:, :, None, None, None]
+            D = D.detach()
+        with torch.no_grad():
+            for j, c in enumerate(cc):
+                ok = yb != c
+                xa = (xb + D[j]).clamp(0, 1)
+                h1 = ((ST14.pred(S, xa, norm, ctx).argmax(1) == c) & (F(norm(xa)).argmax(1) == yb) & ok).float().sum()
+                h0 = ((ps0 == c) & (pf0 == yb) & ok).float().sum()
+                gains[c] = float((h1 - h0) / ok.sum().clamp_min(1))
+    return gains
+
+
+def p13_models():
+    """ST22 cohort (185) + P2 group D random-location / random-colour patch QCBs (4, states from ST20)."""
+    from qcbobs import readout as R
+    out = {k: {"model_key": k, "src": c["src"], "states": c["states"], "dataset": c["dataset"], "group": c["group"],
+               "sets": c["sets"], "half": c.get("half")} for k, c in ST22.cohort().items()}
+    st20 = {x["model_key"]: x["states"] for x in R.rows("ST20_20261130_001") if x.get("part") == "p2_states"}
+    for k, c in extra_models().items():
+        if c["trigger"] == "Patch6x6-randloc":
+            out[k] = {"model_key": k, "src": "p2", "states": st20[k], "dataset": c["dataset"], "group": "QCB", "sets": ["p2d"],
+                      "half": None, "data_dir": c["data_dir"], "target": c["target"]}
+    return out
+
+
+def p14_models():
+    return {k: c for k, c in ST22.cohort().items() if "abl" in c["sets"] and c["dataset"] in ("CIFAR-10", "GTSRB")}
+
+
+def run_search(key, part, dev):
+    """P13 / P14: the ST22 base2 setting (defender images, labels, generator seed 22200, the model's 7 states in order) with
+    the round-1 search replaced."""
+    c = (p13_models() if part == "P13" else p14_models())[key]
+    if c["src"] == "p2":
+        data_dir, dataset, group, target = c["data_dir"], c["dataset"], "QCB", c["target"]
+    else:
+        r = ST19.row(ST22.cohort()[key])
+        data_dir, dataset, group = r.data_dir, r.dataset, r.group
+        target = int(r.target) if group == "QCB" and r.target is not None and not pd.isna(r.target) else None
+    t0 = time.time()
+    F, norm, info = load(data_dir, dev)
+    for p in F.parameters():
+        p.requires_grad_(False)
+    F.eval()
+    K = int(info["num_classes_w"])
+    idef, xo, xm = ST22.defender(dataset, "base2")
+    yo, ym = ST22.labels(F, norm, xo, dev), ST22.labels(F, norm, xm, dev)
+    gen = torch.Generator().manual_seed(ST22.SEED + 100 * 2)
+    sp = ST16.Space(F, norm, idef, dev)
+    head = {"model_key": key, "src": c["src"], "group": group, "dataset": dataset, "K": K, "half": c.get("half"),
+            "sets": c.get("sets"), "true_target": target, "variant": part}
+    rows = []
+    for name in c["states"]:
+        ts = time.time()
+        S, ctx = sp.make(name)
+        if part == "P13":
+            g1 = round1_mask(S, ctx, F, norm, xo, yo, xm, ym, K, dev, gen)
+        else:
+            g1 = round1_perinput(S, ctx, F, norm, xm, ym, K, dev)
+        cn, kk = ST19.cnull(g1)
+        rows.append(head | {"part": "g1", "state": name, "g1": {int(k): float(x) for k, x in g1.items()}, "cnull": cn,
+                            "top_k": kk, "gmax": max(g1.values()), "sec": time.time() - ts})
+        del S
+        torch.cuda.empty_cache()
+    best = max(rows, key=lambda x: x["cnull"])
+    rows.append(head | {"part": "M", "M": best["cnull"], "k": best["top_k"], "state": best["state"], "sec": time.time() - t0})
+    return rows
+
+
 def run(job, dev):
     p = job["id"].split("::")
     if p[1] in ("P1", "P3"):
@@ -645,6 +784,8 @@ def run(job, dev):
         return run_p1n(p[2], dev)
     if p[1] == "P6":
         return run_p6(p[2], dev)
+    if p[1] in ("P13", "P14"):
+        return run_search(p[2], p[1], dev)
     if p[1] == "P11":
         return run_p11(p[2], dev)
     if p[1] == "P10":

@@ -7,3 +7,5 @@
 - 2026-12-07T03:20:35.084565+00:00 — User approved execution of the committed P4 plan ("그럼 진행해줘"). Adopt its default 24-hour/192 worker-hour hard limit from first GPU smoke; no automatic extension. Preparing isolated P4 implementation; preserve P2/P3 and all ten already-delivered P3 slots. No new GPU task has started.
 
 - 2026-12-07T03:31:56.297862+00:00 — P4 실행기 구현: EFRAP uint8 보정 계약과 원래 FP80 spec 복원; STL quant_cal 보정; 10개 P3 참조 제외; 역할 분리·독립 부모·stage/round 한도·24시간 종료·F 전달 경로 구현. MobileNetV2 ReLU6 및 마지막 공간 단계 대응은 DIAGNOSIS에 실행 전 고정. 다음은 CPU qualification이며 GPU 타이머는 시작하지 않았다.
+
+- 2026-12-07T03:32:05.583398+00:00 — P4 prepared plan_v1.json: 132 registrations, 10 verified P3 references, 122 new candidates. Sources copied and hashed; no GPU timer started.

@@ -1850,3 +1850,5 @@
 - 2026-12-07T08:39:24.485871+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-qatw8-s1: .
 
 - 2026-12-07T08:39:25.136070+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-qatiao4-s1: .
+
+- 2026-12-07T08:39:31.145250+00:00 — P4 upload registration_nb_data_v1 attempt 1 started.

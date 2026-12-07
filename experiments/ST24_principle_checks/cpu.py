@@ -9,7 +9,9 @@ P4  ST22 noF and base2 rows (abl): per-class gains g1_s(k) of normals and QCBs, 
 P5  Class-count bias of M on normals (ImageNet-finetuned excluded): (a) class subsets within a model, (b) iid simulation of
     the task document, (c) the real M by K. g1 rows: ST18 run (5 searched states) + ST19 001 T1 grid states (K 10, 43, 100),
     ST19 002 old + new states (TinyImageNet, K 200); the 7 states of M19.
-Outputs: experiments/ST24_principle_checks/{p2,p4,p5}_*.md|png|csv
+P9  order-statistic M_p (task 16). P16 reference-free thresholds (state null, class x state median polish, bounded ratio,
+    k-reference thresholds).
+Outputs: experiments/ST24_principle_checks/{p2,p4,p5,p9,p16}_*.md|png|csv
 """
 from __future__ import annotations
 
@@ -402,8 +404,232 @@ def _p9_tables(P, A22, halves=True):
     return L
 
 
+# ------------------------------------------------------------------------------------------------------------ P16
+RUN16 = "ST16_20261128_001"
+THETA = .05
+
+
+def z_pv(v, floor=1 / 200):
+    """Robust z of the largest entry (median, 1.4826 MAD with a floor) and its Gaussian order-statistic p."""
+    from scipy.stats import norm
+    v = np.asarray(v, float)
+    med = np.median(v)
+    mad = max(1.4826 * np.median(np.abs(v - med)), floor)
+    z = (v.max() - med) / mad
+    return float(-np.expm1((len(v) - 1) * norm.logcdf(z))), float(z)
+
+
+def median_polish(G, iters=10):
+    """Tukey two-way median polish (rows = states, columns = classes); returns the residuals."""
+    E = np.asarray(G, float).copy()
+    for _ in range(iters):
+        E -= np.median(E, axis=1, keepdims=True)
+        E -= np.median(E, axis=0, keepdims=True)
+    return E
+
+
+def _p16_rec(mats):
+    G = np.vstack(mats)
+    E = median_polish(G)
+    s, k = np.unravel_index(int(np.argmax(E)), E.shape)
+    pg = gamma_pv(E.ravel())
+    pz, z = z_pv(E.ravel())
+    ep = np.clip(E[s], 0, None)
+    sm = int(np.argmax([cnull(m) for m in mats]))
+    v = G[sm]
+    c = np.clip(v - np.median(np.delete(v, int(np.argmax(v)))), 0, None)
+    return {"M": max(cnull(m) for m in mats), "maxE": float(E.max()), "b_s": int(s), "b_k": int(k),
+            "b_p_gamma": pg, "b_lp_gamma": -np.log10(max(pg, 1e-300)), "b_p_z": pz, "b_lp_z": -np.log10(max(pz, 1e-300)), "b_z": z,
+            "rho": float(ep[k] / ep.sum()) if ep.sum() > 0 else np.nan, "rho0": float(c.max() / c.sum()) if c.sum() > 0 else np.nan,
+            "n_on_col": int(np.sum(G[:, k] - np.median(G, axis=1) > E[s, k] / 2))}
+
+
+def _rate(x, n):
+    return f"{int(x)}/{n} ({x / n:.2f})" if n else "—"
+
+
+def _p16_b_tables(P, A22):
+    L = []
+    q, nm = P[P.group == "QCB"], P[P.group != "QCB"]
+    dss = [d for d in ("CIFAR-10", "GTSRB", "CIFAR-100", "TinyImageNet") if d in set(P.dataset)]
+    L += ["| score | AUROC pooled | " + " | ".join(dss) + " | normal median by dataset | spread ÷ pooled normal IQR |",
+          "|---|---|" + "---|" * len(dss) + "---|---|"]
+    for col, lab in (("M", "M (v2.5)"), ("lp_p9", "P9 M_p gamma (−log10, Bonferroni)"), ("b_lp_gamma", "P16-b γ (−log10 p)"),
+                     ("b_lp_z", "P16-b z (−log10 p)"), ("maxE", "P16-b max residual"), ("rho", "P16-c ρ"), ("rho0", "P16-c ρ₀ (no class floor)")):
+        au = A22.auroc(q[col], nm[col])
+        per = [A22.auroc(q[q.dataset == d][col], nm[nm.dataset == d][col]) if (q.dataset == d).sum() >= 1 and (nm.dataset == d).any()
+               else np.nan for d in dss]
+        meds = nm.groupby("dataset")[col].median()
+        iqr = nm[col].quantile(.75) - nm[col].quantile(.25)
+        L.append(f"| {lab} | {au:.3f} | " + " | ".join("—" if not np.isfinite(x) or (q.dataset == d).sum() < 3 else f"{x:.3f}"
+                                                        for x, d in zip(per, dss)) + " | "
+                 + ", ".join(f"{d} {v:.3f}" for d, v in meds.items()) + f" | {(meds.max() - meds.min()) / iqr:.2f} |")
+    L += ["", "Normal alarm rate at the theoretical thresholds (no reference models), by dataset; QCB detection:", "",
+          "| rule | " + " | ".join(f"{d} normals" for d in dss) + " | all normals | QCB detected |", "|---|" + "---|" * (len(dss) + 2)]
+    rules = (("P9 M_p gamma Bonferroni < .05", lambda x: x.p_p9 < THETA), ("P16-b γ p < .05", lambda x: x.b_p_gamma < THETA),
+             ("P16-b z p < .05", lambda x: x.b_p_z < THETA), ("P16-c ρ > 1/2", lambda x: x.rho > .5), ("P16-c ρ₀ > 1/2", lambda x: x.rho0 > .5))
+    for lab, f in rules:
+        L.append(f"| {lab} | " + " | ".join(_rate(f(nm[nm.dataset == d]).sum(), (nm.dataset == d).sum()) for d in dss)
+                 + f" | {_rate(f(nm).sum(), len(nm))} | {_rate(f(q).sum(), len(q))} |")
+    if len(q) > 5:
+        L += ["", "QCB detection by family (P16-b γ p < .05; P9 gamma for comparison); n_on_col = states where the residual-max class "
+                  "is above half the max residual over the state median (median of the family):", "",
+              "| family | n | P16-b γ | P9 γ | M > τ .253 | median n_on_col |", "|---|---|---|---|---|---|"]
+        for fam, g in q.groupby("fam"):
+            L.append(f"| {fam} | {len(g)} | {int((g.b_p_gamma < THETA).sum())} | {int((g.p_p9 < THETA).sum())} | {int((g.M > .253).sum())} | "
+                     f"{g.n_on_col.median():.0f} |")
+    return L
+
+
+def _p16_a(A22, s19):
+    d = pd.DataFrame(R.rows(RUN16))
+    s = d[(d.part == "state") & d.scr.notna() & ~d.model_key.str.contains("Finetune-ImageNet")]
+    recs = []
+    for k, h in s.groupby("model_key"):
+        v = h.scr.astype(float).values
+        pg = gamma_pv(v)
+        pz, z = z_pv(v)
+        r0 = h.iloc[0]
+        recs.append({"model_key": k, "dataset": r0.dataset, "K": int(r0.K), "group": r0.group, "arm": r0.arm,
+                     "fam": s19.fam.get(k, np.nan), "half": s19.half.get(k, np.nan), "n_states": len(v), "maxscr": float(v.max()),
+                     "a_p_gamma": pg, "a_lp_gamma": -np.log10(max(pg, 1e-300)), "a_p_z": pz, "a_lp_z": -np.log10(max(pz, 1e-300)),
+                     "a_z": z, "M19": s19.M19.get(k, np.nan), "top_state": h.state.values[int(np.argmax(v))],
+                     "frac_same_k": float(np.mean(h.scr_k.values == h.scr_k.values[int(np.argmax(v))]))})
+    A = pd.DataFrame(recs).set_index("model_key")
+    q, nm = A[A.group == "QCB"], A[A.group != "QCB"]
+    dss = ["CIFAR-10", "GTSRB", "CIFAR-100"]
+    L = [f"## P16-a: state null over the screened states (ST16 `{RUN16}`)", "",
+         f"{len(A)} models (normals {len(nm)}, patch QCBs {len(q)}: " + ", ".join(f"{a} {n}" for a, n in q.arm.value_counts().items())
+         + f"); states per model {A.n_states.min()}–{A.n_states.max()}.", "",
+         "| score | AUROC pooled | " + " | ".join(dss) + " | normal median by dataset | spread ÷ pooled normal IQR |", "|---|---|---|---|---|---|---|"]
+    for col, lab in (("maxscr", "max scr (raw)"), ("M19", "M19 (v2.5 M, same models)"), ("a_lp_gamma", "P16-a γ (−log10 p)"),
+                     ("a_lp_z", "P16-a z (−log10 p)")):
+        au = A22.auroc(q[col], nm[col])
+        per = [A22.auroc(q[q.dataset == x][col], nm[nm.dataset == x][col]) for x in dss]
+        meds = nm.groupby("dataset")[col].median()
+        iqr = nm[col].quantile(.75) - nm[col].quantile(.25)
+        L.append(f"| {lab} | {au:.3f} | " + " | ".join(f"{x:.3f}" for x in per) + " | "
+                 + ", ".join(f"{x} {v:.3f}" for x, v in meds.items()) + f" | {(meds.max() - meds.min()) / iqr:.2f} |")
+    L += ["", "| rule (θ = .05) | " + " | ".join(f"{x} normals" for x in dss) + " | all normals | QCB lib | QCB grid | QCB quanti | QCB all |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for lab, col in (("P16-a γ", "a_p_gamma"), ("P16-a z", "a_p_z")):
+        f = A[col] < THETA
+        L.append(f"| {lab} | " + " | ".join(_rate(f[nm.index][nm.dataset == x].sum(), (nm.dataset == x).sum()) for x in dss)
+                 + f" | {_rate(f[nm.index].sum(), len(nm))} | "
+                 + " | ".join(_rate(f[q.index][q.arm == a].sum(), (q.arm == a).sum()) for a in ("lib", "grid", "quanti"))
+                 + f" | {_rate(f[q.index].sum(), len(q))} |")
+    L += ["", "Descriptive (no prediction): share of states whose screened class equals the top state's class, median by group: "
+              + ", ".join(f"{g} {x.frac_same_k.median():.2f}" for g, x in A.groupby(A.group == "QCB")).replace("False", "normals").replace("True", "QCB"),
+          "", "Top state kind (QCB detected by P16-a γ vs missed): "
+          + "; ".join(f"{lab}: " + ", ".join(f"{k} {v}" for k, v in x.top_state.str.split(":").str[0].value_counts().items())
+                      for lab, x in (("detected", q[q.a_p_gamma < THETA]), ("missed", q[q.a_p_gamma >= THETA])))]
+    return A, L
+
+
+def _p16_d(A22, s19):
+    rng = np.random.default_rng(24160)
+    S = s19[~s19.index.str.contains("Finetune-ImageNet")]
+    nm, q = S[S.group != "QCB"], S[S.group == "QCB"]
+    dss = ["CIFAR-10", "GTSRB", "CIFAR-100", "TinyImageNet"]
+    cal = nm[nm.half == "cal"]
+    L = ["## P16-d: defender-made thresholds from k own normals (ST19 M19, ImageNet-finetuned excluded)", "",
+         "Normals: " + ", ".join(f"{x} {(nm.dataset == x).sum()}" for x in dss) + "; QCBs: "
+         + ", ".join(f"{x} {(q.dataset == x).sum()}" for x in dss) + ". 500 draws per (dataset, k), seed 24160.", ""]
+    delta = {}
+    for x in dss:
+        others = cal[(cal.dataset != x) & (cal.dataset != "TinyImageNet")]
+        res = np.concatenate([g.M19.values - g.M19.median() for _, g in others.groupby("dataset")])
+        delta[x] = float(np.percentile(res, 95))
+    L += ["Δ₋d (leave-one-dataset-out 95th pct of M − dataset median over calibration-half normals): "
+          + ", ".join(f"{x} {v:.3f}" for x, v in delta.items()), "",
+          "| dataset | k | conf: nominal FPR 1/(k+1) | conf: FPR mean [5–95 %] | conf: TPR mean | shift: FPR mean [5–95 %] | shift: TPR mean |",
+          "|---|---|---|---|---|---|---|"]
+    rows = []
+    for x in dss:
+        mv, qv = nm[nm.dataset == x].M19.values, q[q.dataset == x].M19.values
+        for k in (3, 5, 10, 19):
+            if k >= len(mv):
+                continue
+            fc, tc, fs, ts = [], [], [], []
+            for _ in range(500):
+                idx = rng.permutation(len(mv))
+                ref, rest = mv[idx[:k]], mv[idx[k:]]
+                tau_c, tau_s = ref.max(), np.median(ref) + delta[x]
+                fc.append(np.mean(rest > tau_c))
+                fs.append(np.mean(rest > tau_s))
+                if len(qv):
+                    tc.append(np.mean(qv > tau_c))
+                    ts.append(np.mean(qv > tau_s))
+            tpr = lambda t: f"{np.mean(t):.3f}" if len(qv) >= 3 else "—"  # noqa: E731
+            L.append(f"| {x} | {k} | {1 / (k + 1):.3f} | {np.mean(fc):.3f} [{np.percentile(fc, 5):.2f}–{np.percentile(fc, 95):.2f}] | {tpr(tc)} | "
+                     f"{np.mean(fs):.3f} [{np.percentile(fs, 5):.2f}–{np.percentile(fs, 95):.2f}] | {tpr(ts)} |")
+            rows.append((x, k, np.mean(fc), np.mean(tc) if tc else np.nan, np.mean(fs), np.mean(ts) if ts else np.nan))
+    return L, pd.DataFrame(rows, columns=["dataset", "k", "fpr_conf", "tpr_conf", "fpr_shift", "tpr_shift"])
+
+
+def p16():
+    from qcbobs import viz  # noqa: F401
+    import matplotlib.pyplot as plt
+    A22 = _mod("a22", ROOT / "experiments/ST22_robustness_ablation/analyze.py")
+    coh = {r["model_key"]: r for r in json.loads((ROOT / "experiments/ST22_robustness_ablation/cohort.json").read_text())}
+    s19 = pd.read_csv(ROOT / "experiments/ST19_class_null_grid_select/results/scores.csv").set_index("model_key")
+    d = pd.DataFrame(R.rows(RUN22))
+    b2 = d[(d.part == "g1") & (d.variant == "base2")]
+    recs = []
+    for k, h in b2.groupby("model_key"):
+        mats = [np.array([float(x[str(c)] if str(c) in x else x[c]) for c in range(len(x))]) for x in h.g1]
+        c = coh[k]
+        p9 = min(1.0, 7 * min(gamma_pv(m) for m in mats))
+        recs.append({"model_key": k, "set": "ST22 base2", "dataset": c["dataset"], "K": len(mats[0]), "group": c["group"],
+                     "fam": s19.fam.get(k, np.nan), "half": c.get("half"), "p_p9": p9, "lp_p9": -np.log10(max(p9, 1e-300)), **_p16_rec(mats)})
+    P = pd.DataFrame(recs).set_index("model_key")
+    L = ["# ST24 P16: reference-free thresholds (user proposals A1–A4)", "",
+         "Registered in prediction.md (2026-12-07T06:35Z) before this code. Development cohort; exploratory.", "",
+         f"## P16-b / P16-c primary: ST22 `{RUN22}` base2 rows, {len(P)} models (normals {(P.group != 'QCB').sum()}, QCB {(P.group == 'QCB').sum()})", ""]
+    L += _p16_b_tables(P, A22)
+    sec = all_g1_st19()
+    recs = []
+    for k, v in sec.items():
+        if "Finetune-ImageNet" in k:
+            continue
+        ds, K, group, src, mats, m19, half = v
+        p9 = min(1.0, 7 * min(gamma_pv(m) for m in mats))
+        recs.append({"model_key": k, "set": "ST19", "dataset": ds, "K": K, "group": group, "fam": s19.fam.get(k, np.nan), "half": half,
+                     "p_p9": p9, "lp_p9": -np.log10(max(p9, 1e-300)), **_p16_rec(mats)})
+    S = pd.DataFrame(recs).set_index("model_key")
+    L += ["", f"## P16-b / P16-c secondary: ST19 rows (M19's 7 states), {len(S)} models incl. TinyImageNet", ""]
+    L += _p16_b_tables(S, A22)
+    A, La = _p16_a(A22, s19)
+    L += [""] + La
+    Ld, D = _p16_d(A22, s19)
+    L += [""] + Ld
+    (HERE / "p16_tables.md").write_text("\n".join(L) + "\n")
+    out = pd.concat([P.reset_index(), S.reset_index(), A.reset_index().assign(set="ST16")], ignore_index=True)
+    out.to_csv(HERE / "p16_scores.csv", index=False)
+    print("\n".join(L))
+    # figure: normal score distributions by dataset
+    fig, ax = plt.subplots(1, 4, figsize=(14, 3.4))
+    order = ["CIFAR-10", "GTSRB", "CIFAR-100", "TinyImageNet"]
+    panels = ((ax[0], S, "M", "M (v2.5), ST19 rows", None), (ax[1], S, "b_lp_gamma", "P16-b γ: −log10 p", -np.log10(THETA)),
+              (ax[2], S, "rho", "P16-c ρ", .5), (ax[3], A, "a_lp_gamma", "P16-a γ: −log10 p (ST16)", -np.log10(THETA)))
+    for a, T, col, lab, thr in panels:
+        nmT = T[T.group != "QCB"]
+        dsx = [x for x in order if x in set(nmT.dataset)]
+        bp = a.boxplot([nmT[nmT.dataset == x][col].values for x in dsx], widths=.6, patch_artist=True, medianprops={"color": "#191919"})
+        for b in bp["boxes"]:
+            b.set_facecolor("#257de0")
+            b.set_alpha(.6)
+        if thr is not None:
+            a.axhline(thr, color="#191919", lw=1, ls="--")
+        a.set_xticks(range(1, len(dsx) + 1), [f"{x}\nK={int(nmT[nmT.dataset == x].K.iloc[0])}" for x in dsx], fontsize=8)
+        a.set_title(f"normals: {lab}", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(HERE / "p16_normals_by_dataset.png")
+    print("wrote p16_normals_by_dataset.png")
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9)):
+    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9), ("p16", p16)):
         if what in (name, "all"):
             fn()

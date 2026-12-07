@@ -853,3 +853,5 @@
 - 2026-12-07T03:42:44.441724+00:00 — P4 upload cpu_ma_8bit_cifar10_resnet18_qcb__sig_attempt002 attempt 1 started.
 
 - 2026-12-07T03:42:53.911258+00:00 — P4 uploaded and remotely verified cpu_ma_8bit_cifar10_resnet18_qcb__sig_attempt002: 5 files.
+
+- 2026-12-07T03:42:53.936155+00:00 — P4 upload cpu_ma_8bit_cifar10_resnet18_qcb__wanet_attempt001 attempt 1 started.

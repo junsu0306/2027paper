@@ -3062,3 +3062,5 @@
 - 2026-12-07T22:35:27.860881+00:00 — P4 upload smoke_P4-V-c10-qatiao4-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T22:35:43.370188+00:00 — P4 uploaded and remotely verified smoke_P4-V-c10-qatiao4-s1_attempt1: 12 files.
+
+- 2026-12-07T22:47:46.199212+00:00 — P4 upload P4-NB-tiny-plain-s6 attempt 1 started.

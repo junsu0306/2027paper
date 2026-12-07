@@ -847,3 +847,5 @@
 - 2026-12-07T03:42:35.391838+00:00 — P4 upload cpu_ma_8bit_cifar10_resnet18_qcb__sig_attempt001 attempt 1 started.
 
 - 2026-12-07T03:42:36.397869+00:00 — P4 supervisor started PID=1759815; P2 dependency and all attempt/pilot/resource limits enforced.
+
+- 2026-12-07T03:42:44.409950+00:00 — P4 uploaded and remotely verified cpu_ma_8bit_cifar10_resnet18_qcb__sig_attempt001: 5 files.

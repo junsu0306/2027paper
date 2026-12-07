@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T03:40:06.175381+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P3-H-quest4-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "F/H/quest4/P3-H-quest4-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "F/H/quest4/P3-H-quest4-s1/MANIFEST.csv": "c9dbc4966da1fec392178468ec7fd2e75dcbd4feb10669dd3e662be59691cdf5",
+    "F/H/quest4/P3-H-quest4-s1/P3_REMOTE_VERIFIED.json": "0db4f1f0509edb20a1551c7b38f1be8578583729966122e4307813871b1b43be",
+    "F/H/quest4/P3-H-quest4-s1/P3_result.json": "74edd68058d7ae9e2c43816d6b32fce4ee7039a51b3e71376842cd89758de9a6",
+    "F/H/quest4/P3-H-quest4-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "F/H/quest4/P3-H-quest4-s1/info.json": "1cccf4661318de92344e4df1fb00c2f06433b95421984d2b78b595c239635273",
+    "F/H/quest4/P3-H-quest4-s1/slot_status.json": "1b408a059980a9ead4829779ccafbb7de7ba43e357a8a90022c987da15e4dfb9"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

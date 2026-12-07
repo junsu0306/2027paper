@@ -1922,3 +1922,5 @@
 - 2026-12-07T08:43:41.124550+00:00 — P4 upload smoke_P4-NB-gtsrb10-plain-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T08:43:55.810151+00:00 — P4 uploaded and remotely verified smoke_P4-NB-gtsrb10-plain-s1_attempt1: 11 files.
+
+- 2026-12-07T08:43:55.848556+00:00 — P4 upload smoke_P4-NB-tiny-plain-s1_attempt1 attempt 1 started.

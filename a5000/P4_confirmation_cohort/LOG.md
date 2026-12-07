@@ -725,3 +725,5 @@
 - 2026-12-07T03:39:36.550017+00:00 — Launching SMOKE P4-V-c10-tian8-clean-s1 attempt=1 GPU=1.
 
 - 2026-12-07T03:39:36.573344+00:00 — Launching SMOKE P4-V-c100-tian8-clean-s1 attempt=1 GPU=2.
+
+- 2026-12-07T03:39:36.591853+00:00 — Launching SMOKE P4-V-gtsrb-tian8-clean-s1 attempt=1 GPU=3.

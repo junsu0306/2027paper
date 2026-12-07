@@ -1892,3 +1892,5 @@
 - 2026-12-07T08:41:41.720971+00:00 — P4 upload cpu_normal_FP32_tinyimagenet_resnet18_normal_qatw8_none_attempt001 attempt 1 started.
 
 - 2026-12-07T08:41:51.045694+00:00 — P4 uploaded and remotely verified cpu_normal_FP32_tinyimagenet_resnet18_normal_qatw8_none_attempt001: 5 files.
+
+- 2026-12-07T08:41:51.080798+00:00 — P4 upload cpu_normal_W4A4_gtsrb10_resnet18_normal_qat-iao4_none_attempt001 attempt 1 started.

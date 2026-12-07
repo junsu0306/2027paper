@@ -1453,3 +1453,5 @@
 - 2026-12-07T04:21:43.858607+00:00 — P4 upload cpu_quest_W4A4_cifar10_mobilenetv2_qcb__patch_attempt002 attempt 1 started.
 
 - 2026-12-07T04:21:53.242009+00:00 — P4 uploaded and remotely verified cpu_quest_W4A4_cifar10_mobilenetv2_qcb__patch_attempt002: 5 files.
+
+- 2026-12-07T04:21:53.278329+00:00 — P4 upload cpu_quest_W4A4_cifar10_resnet18_control__none_attempt001 attempt 1 started.

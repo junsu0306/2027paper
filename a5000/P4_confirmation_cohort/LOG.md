@@ -3006,3 +3006,5 @@
 - 2026-12-07T19:52:17.991664+00:00 — Launching TRAIN P4-V-gtsrb-tian4-s1 attempt=1 GPU=1.
 
 - 2026-12-07T19:52:29.331789+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-tian4-s1_attempt1: 11 files.
+
+- 2026-12-07T20:52:38.107633+00:00 — TRAIN finished P4-NB-tiny-plain-s5 attempt=1: VALID; smoke_pass=False.

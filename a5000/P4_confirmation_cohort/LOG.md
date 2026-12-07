@@ -3076,3 +3076,5 @@
 - 2026-12-07T23:17:42.410459+00:00 — P4-V-c10-tian8-s2 SKIPPED_CELL_FAILED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-07T23:17:43.197405+00:00 — Launching SMOKE P4-V-c100-qatiao4-s1 attempt=1 GPU=0.
+
+- 2026-12-07T23:17:58.552554+00:00 — P4 upload P4-V-c10-tian8-s1 attempt 1 started.

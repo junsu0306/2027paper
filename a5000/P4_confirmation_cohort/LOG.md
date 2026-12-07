@@ -3156,3 +3156,5 @@
 - 2026-12-07T23:56:31.808852+00:00 — Launching TRAIN P4-V-gtsrb-quanti-s1 attempt=1 GPU=0.
 
 - 2026-12-07T23:56:52.201700+00:00 — P4 uploaded and remotely verified P4-V-c100-qatiao4-s1: 74 files.
+
+- 2026-12-07T23:57:22.365236+00:00 — P4 upload smoke_P4-V-gtsrb-quanti-s1_attempt1 attempt 1 started.

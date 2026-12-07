@@ -1966,3 +1966,5 @@
 - 2026-12-07T08:56:05.818094+00:00 — Launching SMOKE P4-NB-gtsrb10-sgd200-s1 attempt=1 GPU=3.
 
 - 2026-12-07T08:56:11.156507+00:00 — P4 upload P4-V-c10-sgd200-s1 attempt 1 started.
+
+- 2026-12-07T08:56:26.272680+00:00 — SMOKE finished P4-NB-gtsrb10-sgd200-s1 attempt=1: VALID; smoke_pass=True.

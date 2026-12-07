@@ -1161,3 +1161,5 @@
 - 2026-12-07T04:02:17.015773+00:00 — P4 upload cpu_normal_FP32_gtsrb_vgg16bn_normal_plain_none_attempt002 attempt 1 started.
 
 - 2026-12-07T04:02:25.834968+00:00 — P4 uploaded and remotely verified cpu_normal_FP32_gtsrb_vgg16bn_normal_plain_none_attempt002: 5 files.
+
+- 2026-12-07T04:02:55.927228+00:00 — P4 upload cpu_normal_W4A4_cifar100_resnet18_normal_qat-efrap4_none_attempt001 attempt 1 started.

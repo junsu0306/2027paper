@@ -1751,3 +1751,7 @@
 - 2026-12-07T07:56:15.934233+00:00 — P4 uploaded and remotely verified P4-V-c10-quest4-clean-s1: 121 files.
 
 - 2026-12-07T07:56:16.050738+00:00 — P4 upload P4-V-c100-quest4-clean-s1 attempt 1 started.
+
+- 2026-12-07T07:56:20.941636+00:00 — SMOKE finished P4-V-gtsrb-ma8-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-07T07:56:20.944293+00:00 — SMOKE finished P4-V-c100-ma8-s1 attempt=1: INVALID; smoke_pass=True.

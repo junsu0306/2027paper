@@ -3124,3 +3124,5 @@
 - 2026-12-07T23:36:46.322868+00:00 — P4 upload smoke_P4-V-c10-quanti-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T23:37:04.690210+00:00 — P4 uploaded and remotely verified smoke_P4-V-c10-quanti-s1_attempt1: 14 files.
+
+- 2026-12-07T23:48:55.950658+00:00 — TRAIN finished P4-V-c10-tian4-s1 attempt=1: VALID; smoke_pass=False.

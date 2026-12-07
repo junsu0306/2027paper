@@ -2854,3 +2854,5 @@
 - 2026-12-07T16:51:24.854213+00:00 — Activated remotely verified plan_v5.json: total 48 wall hours / 384 worker-hours from original start; deadline 2026-12-09T03:39:36.410307+00:00. All 219 slots unchanged. Preserved 8 active worker PIDs and their existing attempt timers; only supervisor PID 1910750 is restarted. Incremental uploader remains active.
 
 - 2026-12-07T16:51:32.593486+00:00 — P4 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-07T16:52:32.746107+00:00 — P4 supervisor started PID=2132583; P2 dependency and all attempt/pilot/resource limits enforced.

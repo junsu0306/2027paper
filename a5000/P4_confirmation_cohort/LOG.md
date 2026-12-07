@@ -1810,3 +1810,43 @@
 - 2026-12-07T08:38:13.491209+00:00 — P4 upload P4-V-gtsrb-ma8-s1 attempt 1 started.
 
 - 2026-12-07T08:38:30.932783+00:00 — P4 uploaded and remotely verified P4-V-gtsrb-ma8-s1: 14 files.
+
+- 2026-12-07T08:39:08.220544+00:00 — P4 CPU qualification start P4-NB-tiny-ls-s1 attempt001.
+
+- 2026-12-07T08:39:08.220694+00:00 — P4 CPU qualification start P4-NB-tiny-plain-s1 attempt001.
+
+- 2026-12-07T08:39:11.443759+00:00 — P4 CPU qualification PASS P4-NB-tiny-plain-s1: .
+
+- 2026-12-07T08:39:11.445109+00:00 — P4 CPU qualification start P4-NB-tiny-qatw8-s1 attempt001.
+
+- 2026-12-07T08:39:11.493399+00:00 — P4 CPU qualification PASS P4-NB-tiny-ls-s1: .
+
+- 2026-12-07T08:39:11.495123+00:00 — P4 CPU qualification start P4-NB-tiny-qatiao4-s1 attempt001.
+
+- 2026-12-07T08:39:14.865680+00:00 — P4 CPU qualification PASS P4-NB-tiny-qatw8-s1: .
+
+- 2026-12-07T08:39:14.867396+00:00 — P4 CPU qualification start P4-NB-gtsrb10-plain-s1 attempt001.
+
+- 2026-12-07T08:39:15.067763+00:00 — P4 CPU qualification PASS P4-NB-tiny-qatiao4-s1: .
+
+- 2026-12-07T08:39:15.069052+00:00 — P4 CPU qualification start P4-NB-gtsrb10-adam-s1 attempt001.
+
+- 2026-12-07T08:39:18.088023+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-plain-s1: .
+
+- 2026-12-07T08:39:18.089838+00:00 — P4 CPU qualification start P4-NB-gtsrb10-sgd200-s1 attempt001.
+
+- 2026-12-07T08:39:18.440719+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-adam-s1: .
+
+- 2026-12-07T08:39:18.442427+00:00 — P4 CPU qualification start P4-NB-gtsrb10-ls-s1 attempt001.
+
+- 2026-12-07T08:39:21.311449+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-sgd200-s1: .
+
+- 2026-12-07T08:39:21.313507+00:00 — P4 CPU qualification start P4-NB-gtsrb10-qatw8-s1 attempt001.
+
+- 2026-12-07T08:39:21.763351+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-ls-s1: .
+
+- 2026-12-07T08:39:21.764535+00:00 — P4 CPU qualification start P4-NB-gtsrb10-qatiao4-s1 attempt001.
+
+- 2026-12-07T08:39:24.485871+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-qatw8-s1: .
+
+- 2026-12-07T08:39:25.136070+00:00 — P4 CPU qualification PASS P4-NB-gtsrb10-qatiao4-s1: .

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:27:10.823403+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_tian_8bit_cifar10_mobilenetv2_qcb__patch_attempt001",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/tian_8bit_cifar10_mobilenetv2_qcb__patch/attempt001/CHANGES.diff": "e3421800ec07350ba14cbe489089a72ca9a481babf94a08e039b413e9f05081d",
+    "smoke/cpu/tian_8bit_cifar10_mobilenetv2_qcb__patch/attempt001/SOURCE.json": "80e49519587a16e093e56eca7848cd633195e4ac42e9043bf98ef2578e254b54",
+    "smoke/cpu/tian_8bit_cifar10_mobilenetv2_qcb__patch/attempt001/START.json": "f690a6ebc787074aef628b612da90354d608df1ade373bdb52e47805315788fa",
+    "smoke/cpu/tian_8bit_cifar10_mobilenetv2_qcb__patch/attempt001/result.json": "b93943b4d04e07eb84d4721bc6290ea64db9cc70e2a2e39a7becd9ae29e4c217",
+    "smoke/cpu/tian_8bit_cifar10_mobilenetv2_qcb__patch/attempt001/stdout.log": "bab941a7352232c7f82fa9d390dfdc7b6b50bfc7054e0528ddb04feee8eed47f"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1792,3 +1792,5 @@
 
 - 2026-12-07T08:31:41.590790+00:00 — User requested latest commits and priority update. Fetched origin/master d39c8d79; 5828ea4d adds NB87 before existing stages. Holding new dispatch during registration update; existing 8 training processes continue. Existing 24-hour budget retained pending any direct change.
 - 2026-12-07T08:12Z 받는 쪽이 묶음 NB(87 슬롯, development)를 더했습니다(사용자 지시 2026-12-07, REQUEST.md 0절, prediction.md 덧붙임). 기존 132 슬롯은 바뀌지 않았습니다(make_slots.py로 다시 만들어 비교함). push 전이라 A5000 작업은 아직 시작 전입니다.
+
+- 2026-12-07T08:33:25.441008+00:00 — P4 upload P4-V-c100-tian8-clean-s1 attempt 1 started.

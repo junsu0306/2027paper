@@ -2896,3 +2896,5 @@
 - 2026-12-07T18:23:42.183377+00:00 — Launching TRAIN P4-V-c10-tian8-s1 attempt=2 GPU=0.
 
 - 2026-12-07T18:30:49.211268+00:00 — TRAIN finished P4-V-c100-tian8-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T18:30:49.832462+00:00 — Launching SMOKE P4-V-c10-qatw8-s1 attempt=1 GPU=3.

@@ -45,6 +45,10 @@ from qcbobs.env import DATA  # noqa: E402
 from qcbobs.models import load, trigger  # noqa: E402
 
 env.setup()
+import verify_models as _V  # noqa: E402  (Data/tools, read only)
+# P2 A TinyImageNet models record the preprocessing id 'tinyimagenet_v1'; Data/tools/verify_models.run registers it in memory
+# with these values before loading (same here, in memory only)
+_V.NORMS.setdefault("tinyimagenet_v1", [(0.4802, 0.4481, 0.3975), (0.2302, 0.2265, 0.2262)])
 DET = os.environ.get("ST24_DET") == "1"
 if DET:
     assert os.environ.get("CUBLAS_WORKSPACE_CONFIG") == ":4096:8", "deterministic workers need CUBLAS_WORKSPACE_CONFIG"

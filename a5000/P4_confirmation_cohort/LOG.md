@@ -1882,3 +1882,5 @@
 - 2026-12-07T08:41:23.096382+00:00 — P4 uploaded and remotely verified registration_nb_plan_v4: 18 files.
 
 - 2026-12-07T08:41:23.144732+00:00 — P4 upload cpu_normal_FP32_tinyimagenet_resnet18_normal_ls_none_attempt001 attempt 1 started.
+
+- 2026-12-07T08:41:32.175271+00:00 — P4 uploaded and remotely verified cpu_normal_FP32_tinyimagenet_resnet18_normal_ls_none_attempt001: 5 files.

@@ -2904,3 +2904,5 @@
 - 2026-12-07T18:31:11.208812+00:00 — Launching SMOKE P4-V-c100-qatw8-s1 attempt=1 GPU=2.
 
 - 2026-12-07T18:31:14.469567+00:00 — P4 upload P4-V-c100-tian8-s1 attempt 1 started.
+
+- 2026-12-07T18:31:21.356020+00:00 — SMOKE finished P4-V-c10-qatw8-s1 attempt=1: VALID; smoke_pass=True.

@@ -1796,3 +1796,5 @@
 - 2026-12-07T08:33:25.441008+00:00 — P4 upload P4-V-c100-tian8-clean-s1 attempt 1 started.
 
 - 2026-12-07T08:33:26.304396+00:00 — TRAIN finished P4-V-c100-tian8-clean-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T08:33:42.554132+00:00 — P4 uploaded and remotely verified P4-V-c100-tian8-clean-s1: 14 files.

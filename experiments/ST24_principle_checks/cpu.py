@@ -797,8 +797,111 @@ def p17():
     print("\n".join(L))
 
 
+# ------------------------------------------------------------------------------------------------------------ P18
+def _st22_mats():
+    d = pd.DataFrame(R.rows(RUN22))
+    d = d[d.part == "g1"]
+    M = {}
+    for (k, v), h in d.groupby(["model_key", "variant"]):
+        M[(k, v)] = {st: np.array([float(x[str(c)] if str(c) in x else x[c]) for c in range(len(x))]) for st, x in zip(h.state, h.g1)}
+    meta = d.drop_duplicates("model_key").set_index("model_key")[["group", "dataset", "K", "true_target"]]
+    return M, meta
+
+
+def _last_linear(key, coh, K):
+    import torch
+    from qcbobs import models
+    F, _, _ = models.load(coh.loc[key, "data_dir"], device="cpu")
+    lin = [m for m in F.modules() if isinstance(m, torch.nn.Linear) and m.out_features == K][-1]
+    w = lin.weight.detach().float().norm(dim=1).numpy()
+    b = lin.bias.detach().float().numpy() if lin.bias is not None else np.zeros(K)
+    return w, b
+
+
+def p18():
+    from qcbobs import cohort
+    from qcbobs.env import DATA
+    import torch
+    torch.set_num_threads(8)
+    Mx, meta = _st22_mats()
+    coh = cohort.load_all(with_h=True).set_index("model_key")
+    meta["normal"] = meta.group != "QCB"
+    L = ["# ST24 P18: decomposition of the within-model class asymmetry (descriptive)", "",
+         "Registered expectations E1–E6 in prediction.md before this code. ST22 g1 rows; final-layer weights read on CPU.", ""]
+
+    def mstate(G):
+        cs = {st: cnull(v) for st, v in G.items()}
+        s = max(cs, key=cs.get)
+        return s, int(np.argmax(G[s])), cs[s]
+
+    def med_rho(A, B):
+        r = [_pspear(A[st], B[st]) for st in A if st in B]
+        r = [x for x in r if np.isfinite(x)]
+        return float(np.median(r)) if r else np.nan
+    recs = []
+    for key in meta.index:
+        G2 = Mx.get((key, "base2"))
+        if G2 is None:
+            continue
+        s, k, m2 = mstate(G2)
+        r = {"model_key": key, "normal": meta.loc[key, "normal"], "dataset": meta.loc[key, "dataset"], "K": int(meta.loc[key, "K"]),
+             "M2": m2, "s": s, "k2": k}
+        tt = meta.loc[key, "true_target"]
+        r["kt"] = int(tt) if pd.notna(tt) and not r["normal"] else k   # class followed in E5: target for QCB, top class for normals
+        G3 = Mx.get((key, "base3"))
+        if G3:
+            r["rho23"] = med_rho(G2, G3)
+            r["same_top23"] = int(np.argmax(G3[s])) == k if s in G3 else np.nan
+            r["M3"] = mstate(G3)[2]
+            Ga = {st: (G2[st] + G3[st]) / 2 for st in G2 if st in G3}
+            r["Mavg"] = mstate(Ga)[2]
+        Gn = Mx.get((key, "noF"))
+        if Gn:
+            r["rho_noF"] = med_rho(G2, Gn)
+        Go = Mx.get((key, "other"))
+        if Go and s in Go:
+            r["same_top_other"] = int(np.argmax(Go[s])) == k
+            r["rho_other"] = med_rho(G2, Go)
+        for b in ("beta10", "beta50"):
+            Gb = Mx.get((key, b))
+            if Gb and s in Gb and G2[s][r["kt"]] > 0:
+                r[f"ratio_{b}"] = Gb[s][r["kt"]] / G2[s][r["kt"]]
+        try:
+            w, bias = _last_linear(key, coh, r["K"])
+            reach = np.mean([G2[st] for st in G2], 0)
+            r["rho_w"], r["rho_b"] = _pspear(reach, w), _pspear(reach, bias)
+            r["w_rank_kt"] = float((w < w[r["kt"]]).mean())   # percentile of the followed class's row norm
+            r["reach_rank_kt"] = float((reach < reach[r["kt"]]).mean())
+            r["wvec"] = w / np.median(w)
+        except Exception as e:  # noqa: BLE001
+            r["err"] = repr(e)[:80]
+        recs.append(r)
+    P = pd.DataFrame(recs)
+    if "err" in P:
+        L.append(f"Final-layer read failed for {int(P.err.notna().sum())} models: {P.err.dropna().unique()[:3]}")
+    L += ["| group | dataset | n | E1 ρ(base2, base3) median | E2 same top class | M base2 / base3 / avg of the two (median) | "
+          "E3 ρ(F-cond, noF) | E4 ρ(reach, ‖w‖) | ρ(reach, b) | E6 same top (other images) | ρ(base2, other) | "
+          "E5 g(β.10)/g(β.25) | g(β.50)/g(β.25) | followed class: ‖w‖ pct / reach pct |", "|" + "---|" * 15]
+    for (nrm, ds), x in P.groupby(["normal", "dataset"]):
+        f = lambda c: f"{x[c].median():.2f}" if c in x and x[c].notna().any() else "—"  # noqa: E731
+        fm = lambda c: f"{x[c].dropna().astype(float).mean():.2f} ({int(x[c].notna().sum())})" if c in x and x[c].notna().any() else "—"  # noqa: E731
+        L.append(f"| {'normal' if nrm else 'QCB'} | {ds} | {len(x)} | {f('rho23')} | {fm('same_top23')} | "
+                 f"{f('M2')} / {f('M3')} / {f('Mavg')} | {f('rho_noF')} | {f('rho_w')} | {f('rho_b')} | {fm('same_top_other')} | {f('rho_other')} | "
+                 f"{f('ratio_beta10')} | {f('ratio_beta50')} | {f('w_rank_kt')} / {f('reach_rank_kt')} |")
+    # E4 second half: class-mean row norm vs training count (GTSRB normals)
+    z = np.load(DATA / "datasets/main/gtsrb.npz")
+    cnt = np.bincount(z["y_train"].astype(int).ravel())
+    g = P[(P.dataset == "GTSRB") & P.normal & P.wvec.notna()]
+    wm = np.mean(np.vstack(g.wvec.values), 0)
+    L += ["", f"GTSRB normals: ρ(class-mean normalised ‖w_k‖, training count) = {_pspear(wm, cnt):.2f} (n classes 43, n models {len(g)}).",
+          "", "Notes: E5 follows the true target for QCBs and the base2 top class at the M state for normals; ratios use the same state. "
+              "‖w‖ pct / reach pct = percentile of that class among the model's K classes."]
+    (HERE / "p18_tables.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9), ("p16", p16), ("p17", p17)):
+    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9), ("p16", p16), ("p17", p17), ("p18", p18)):
         if what in (name, "all"):
             fn()

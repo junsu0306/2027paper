@@ -2948,3 +2948,5 @@
 - 2026-12-07T18:42:53.674804+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-qatw8-s1_attempt1: 11 files.
 
 - 2026-12-07T18:43:24.185483+00:00 — P4 upload P4-V-c100-qatw8-s1 attempt 1 started.
+
+- 2026-12-07T18:43:43.453062+00:00 — SMOKE finished P4-V-c10-tian4-s1 attempt=1: INVALID; smoke_pass=True.

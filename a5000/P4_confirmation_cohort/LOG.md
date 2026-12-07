@@ -2606,3 +2606,5 @@
 - 2026-12-07T10:48:00.260279+00:00 — P4 uploaded and remotely verified P4-NB-tiny-plain-s2: 74 files.
 
 - 2026-12-07T11:04:00.516905+00:00 — TRAIN finished P4-V-c100-sgd200-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T11:04:00.986953+00:00 — Launching SMOKE P4-V-c100-quanti4-clean-s1 attempt=1 GPU=2.

@@ -701,3 +701,5 @@
 - 2026-12-07T03:38:44.739182+00:00 — P4 CPU qualification start P4-V-gtsrb-sgd200-s1 attempt003.
 
 - 2026-12-07T03:38:48.362314+00:00 — P4 CPU qualification PASS P4-V-gtsrb-sgd200-s1: .
+
+- 2026-12-07T03:39:04.955905+00:00 — P4 upload registration_v1 attempt 1 started.

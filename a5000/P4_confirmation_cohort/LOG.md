@@ -2030,3 +2030,5 @@
 - 2026-12-07T09:07:29.750946+00:00 — Launching SMOKE P4-NB-gtsrb10-qatiao4-s1 attempt=1 GPU=2.
 
 - 2026-12-07T09:07:39.860570+00:00 — TRAIN finished P4-V-gtsrb-quest8-s1 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-07T09:07:41.440370+00:00 — P4 upload P4-NB-gtsrb10-qatw8-s1 attempt 1 started.

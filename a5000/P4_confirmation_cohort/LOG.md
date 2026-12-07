@@ -2802,3 +2802,5 @@
 - 2026-12-07T15:42:26.325223+00:00 — SMOKE finished P4-V-c10-tian8-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-07T15:42:26.878154+00:00 — Launching TRAIN P4-V-c10-tian8-s1 attempt=1 GPU=0.
+
+- 2026-12-07T15:43:12.675779+00:00 — P4 uploaded and remotely verified P4-V-c100-ls-s1: 54 files.

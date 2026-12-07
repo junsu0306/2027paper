@@ -2610,3 +2610,5 @@
 - 2026-12-07T11:04:00.986953+00:00 — Launching SMOKE P4-V-c100-quanti4-clean-s1 attempt=1 GPU=2.
 
 - 2026-12-07T11:04:03.591239+00:00 — P4 upload P4-V-c100-sgd200-s1 attempt 1 started.
+
+- 2026-12-07T11:04:44.161955+00:00 — SMOKE finished P4-V-c100-quanti4-clean-s1 attempt=1: VALID; smoke_pass=True.

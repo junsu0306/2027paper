@@ -785,3 +785,5 @@
 - 2026-12-07T03:40:40.276974+00:00 — SMOKE finished P4-V-gtsrb-plain-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-07T03:40:40.278979+00:00 — SMOKE finished P4-V-c100-plain-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-07T03:40:40.741994+00:00 — Launching TRAIN P4-V-c100-plain-s1 attempt=1 GPU=2.

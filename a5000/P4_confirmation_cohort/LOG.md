@@ -2836,3 +2836,5 @@
 - 2026-12-07T16:15:06.851893+00:00 — P4 upload P4-NB-tiny-ls-s4 attempt 1 started.
 
 - 2026-12-07T16:15:54.334869+00:00 — P4 uploaded and remotely verified P4-NB-tiny-ls-s4: 74 files.
+
+- 2026-12-07T16:18:32.571491+00:00 — User-requested progress snapshot 2026-12-08 01:18 KST: new VALID 107, all remote verified; NB GTSRB10 64/64 and Tiny11/23; P3 references10; exhausted1/catalog skip1; running8/waiting92. Production INVALID8, runtime failures0. Remaining wall budget 11h21m. Summary PROGRESS_20261208.md, raw snapshot runs/P4_A5000_20261207_001/progress/20261208_011832_KST.json SHA256=6d0b96226f85ca1f098535fca98b6a493d2ac6a770d61cb0f6a9580532b9b2b0. No training changes.

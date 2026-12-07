@@ -1381,3 +1381,5 @@
 - 2026-12-07T04:17:10.115540+00:00 — P4 upload cpu_quanti_W4_cifar100_resnet18_control__none_attempt002 attempt 1 started.
 
 - 2026-12-07T04:17:18.943065+00:00 — P4 uploaded and remotely verified cpu_quanti_W4_cifar100_resnet18_control__none_attempt002: 5 files.
+
+- 2026-12-07T04:17:18.977053+00:00 — P4 upload cpu_quanti_W4_cifar10_resnet18_control__none_attempt001 attempt 1 started.

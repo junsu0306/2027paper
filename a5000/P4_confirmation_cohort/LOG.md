@@ -2962,3 +2962,5 @@
 - 2026-12-07T18:48:38.402224+00:00 — TRAIN finished P4-V-gtsrb-qatw8-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T18:48:39.817435+00:00 — Launching SMOKE P4-V-c100-tian4-s1 attempt=1 GPU=3.
+
+- 2026-12-07T18:49:08.053584+00:00 — P4 upload P4-V-gtsrb-qatw8-s1 attempt 1 started.

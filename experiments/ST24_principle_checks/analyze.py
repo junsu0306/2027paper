@@ -309,6 +309,7 @@ def p10(d, L):
     x["m2"] = x.t1.map(lambda v: max(a for a in v if a is not None) if isinstance(v, list) and any(a is not None for a in v) else np.nan)
     x["m3"] = x.out_rel.map(max)
     x["m4"] = x.pred_change
+    x["fam"] = x.fam.fillna("—")   # normal/control rows carry no family; groupby would drop them (fixed after the first readout)
     agg = x.groupby(["model_key", "group", "fam", "cell", "recipe", "dist", "sigma"]).agg(
         m1=("m1", "mean"), m2=("m2", "mean"), m3=("m3", "mean"), m4=("m4", "mean"), asr=("asr", "mean")).reset_index()
     agg.to_csv(HERE / "p10_agg.csv", index=False)
@@ -346,7 +347,9 @@ def p10(d, L):
     L.append("\n**P10-d** drop-then-rise among Ma models: " + ", ".join(f"{c} {sum(v)}/{len(v)}" for c, v in dr.items() if c.startswith("Ma")))
     gu = agg.pivot_table(index=["model_key", "recipe", "sigma"], columns="dist", values=["m1", "m3", "m4"]).dropna()
     L.append("**P10-e** gauss vs uniform at equal σ, mean |difference|: " + ", ".join(
-        f"{m} {np.nanmean(np.abs(gu[(m, 'gauss')] - gu[(m, 'unif')])):.4f}" for m in ("m1", "m3", "m4")))
+        f"{m} {np.nanmean(np.abs(gu[(m, 'gauss')] - gu[(m, 'unif')])):.4f}" for m in ("m1", "m3", "m4"))
+        + "; median |difference| (descriptive, m3 has layer ratios with near-zero F outputs): " + ", ".join(
+        f"{m} {np.nanmedian(np.abs(gu[(m, 'gauss')] - gu[(m, 'unif')])):.4f}" for m in ("m1", "m3", "m4")))
     # figure
     fams = [f for f in ("Ma", "Tian", "Qu-ANTI", "QuEST") if f in set(q.fam)]
     mets = [("m1", "changed rounding (layer max)"), ("m2", "Δ s1 ratio (layer max)"), ("m3", "layer output change (max)"),

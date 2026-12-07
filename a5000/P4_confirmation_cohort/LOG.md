@@ -1910,3 +1910,5 @@
 - 2026-12-07T08:43:04.031349+00:00 — Launching SMOKE P4-NB-gtsrb10-plain-s1 attempt=1 GPU=0.
 
 - 2026-12-07T08:43:04.063814+00:00 — Launching SMOKE P4-NB-tiny-plain-s1 attempt=1 GPU=2.
+
+- 2026-12-07T08:43:25.420271+00:00 — SMOKE finished P4-NB-gtsrb10-plain-s1 attempt=1: VALID; smoke_pass=True.

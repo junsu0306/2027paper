@@ -2856,3 +2856,5 @@
 - 2026-12-07T16:51:32.593486+00:00 — P4 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-07T16:52:32.746107+00:00 — P4 supervisor started PID=2132583; P2 dependency and all attempt/pilot/resource limits enforced.
+
+- 2026-12-07T16:52:49.368547+00:00 — Extended budget live verification passed: supervisor PID 2132583 reports RUNNING with 48h/384-worker-hour limits and deadline 2026-12-09T03:39:36.410307+00:00; all 8 original workers alive or naturally completed, uploader PID unchanged. Original budget start retained. Registration remotely verified; boundary and process-isolation tests passed.

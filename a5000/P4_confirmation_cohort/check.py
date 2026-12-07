@@ -59,11 +59,13 @@ def queue_checks(plan):
     from deliver import slot_path
     with tempfile.TemporaryDirectory(prefix='p4-queue-check-') as d:
         root=Path(d);write(root/'CPU_QUALIFIED.json',{'failed_routes':{}})
-        s=next(s for s in plan['slots'] if s.get('round')==2)
+        s=next(s for s in plan['slots'] if s['group'] in ('V','MB') and s.get('round')==2)
         prior=next(p for p in plan['slots'] if p['slot_id']==s['round1_slot'])
         assert dependency(root,plan,s)=='WAIT_ROUND1'
         for n in range(1,prior['max_attempts']+1):write(root/'models'/prior['slot_id']/f'attempt{n}/result.json',{'status':'INVALID'})
         assert terminal(root,prior) and dependency(root,plan,s)=='SKIPPED_CELL_FAILED'
+        f=next(s for s in plan['slots'] if s['group']=='F' and s.get('round')==2)
+        assert dependency(root,plan,f) is None,'F completion seeds are independent of the V/MB round gate'
         write(root/'BUDGET_START.json',{'time':time.time()-86401});assert budget_hit(root,plan)
         fresh=root/'fresh';fresh.mkdir();write(fresh/'BUDGET_START.json',{'time':time.time()});assert not budget_hit(fresh,plan)
         for covered in (s for s in plan['slots'] if s.get('satisfied_by_p3')):

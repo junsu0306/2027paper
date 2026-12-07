@@ -53,7 +53,7 @@ def dependency(run,plan,slot):
     if prior_attempts and read(prior_attempts[-1])['status']=='GENERATION_FAILED':
         return 'SKIPPED_CONDITION'  # Correction is required before another production attempt.
     lookup={s['slot_id']:s for s in plan['slots']}
-    if slot.get('round')==2:
+    if slot['group'] in ('V','MB') and slot.get('round')==2:
         prior=lookup[slot['round1_slot']]
         if not terminal(run,prior):return 'WAIT_ROUND1'
         rs=[read(p) for p in records(run,prior)]

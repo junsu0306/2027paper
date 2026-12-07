@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-07T23:19:17.340215+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-c100-qatiao4-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/GPU_MEMORY.json": "3a057912541c6920fca25c2ebb0269d89ec1db53368ba055228f063c7be75f63",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/START.json": "74cdce7423c54de366a4c60a652574b1607f1d89ec5f66a9d9cab22817c5fd37",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/epochs/fp_001.json": "a383b41106de51daac71e108068747b0a53f01116fdc4a5e1152c59d7c88dc58",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/epochs/qat_001.json": "271f638b26c5902516adfc84563be1d94ebcb3df1c523b033162a4b758fa669e",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/normal_metrics.json": "50ab6bf154f0df01f6d7cc02bd878351540129171073124755b053127067f9ee",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/operation_check.json": "68866a0993f43020de4d773e3023748e4991c8dd3ed2adf3846d3789821ca75d",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/plan.json": "39d2078c315ac89b4039577fec12d155ccd8f9ea7b925a12e50e37c1173399c1",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/recipe_spec.json": "208dbe693e88ba96c762d97b978c1200d71690d28328796322196d3c1f23cdba",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/result.json": "2bed2ab15002354564c63a6457b609c9c4f32b6c735217feaeef558281e749fa",
+    "smoke/V/qatiao4/P4-V-c100-qatiao4-s1/attempt1/stdout.log": "33e6439a21e90e1f0ecde76500dcc0d6c27e407237f648273e5679290929e328"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

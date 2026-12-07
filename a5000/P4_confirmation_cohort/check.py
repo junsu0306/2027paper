@@ -66,7 +66,7 @@ def queue_checks(plan):
         assert terminal(root,prior) and dependency(root,plan,s)=='SKIPPED_CELL_FAILED'
         f=next(s for s in plan['slots'] if s['group']=='F' and s.get('round')==2)
         assert dependency(root,plan,f) is None,'F completion seeds are independent of the V/MB round gate'
-        write(root/'BUDGET_START.json',{'time':time.time()-86401});assert budget_hit(root,plan)
+        write(root/'BUDGET_START.json',{'time':time.time()-plan['wall_limit_days']*86400-1});assert budget_hit(root,plan)
         fresh=root/'fresh';fresh.mkdir();write(fresh/'BUDGET_START.json',{'time':time.time()});assert not budget_hit(fresh,plan)
         for covered in (s for s in plan['slots'] if s.get('satisfied_by_p3')):
             write(root/'slot_status'/f"{covered['slot_id']}.json",{'status':'SATISFIED_BY_P3'})
@@ -87,7 +87,7 @@ def queue_checks(plan):
             assert dependency(root,plan,later)=='WAIT_DATA_REGISTRATION'
             write(root/plan['data']['gtsrb10']['registration_receipt'],{'status':'REMOTE_VERIFIED'})
             assert dependency(root,plan,later) is None
-    return {'round1_invalid_gate':True,'hard_budget_24h':True,'stop_process_scope':True,'no_retrain_verified_p3':True,'F_delivery_hierarchy':True}
+    return {'round1_invalid_gate':True,'hard_budget_wall_hours':plan['wall_limit_days']*24,'stop_process_scope':True,'no_retrain_verified_p3':True,'F_delivery_hierarchy':True}
 
 
 def main():

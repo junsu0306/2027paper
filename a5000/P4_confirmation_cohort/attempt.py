@@ -139,7 +139,7 @@ def main():
                   code_diff=(source/'CHANGES.diff').read_text(),gpu=os.environ.get('CUDA_VISIBLE_DEVICES'),detector_evaluated=False)
     if (att/'CANCEL_REQUEST.json').exists() or (time.time()>=deadline and result.get('error')):
         result.update(status='BUDGET_STOPPED',valid=False,smoke_pass=False,
-            termination=read(att/'CANCEL_REQUEST.json') if (att/'CANCEL_REQUEST.json').exists() else {'reason':'24-hour worker alarm'})
+            termination=read(att/'CANCEL_REQUEST.json') if (att/'CANCEL_REQUEST.json').exists() else {'reason':'registered campaign deadline worker alarm','deadline':deadline})
     write(att/'result.json',result)
     print({k:result.get(k) for k in ['slot_id','status','smoke','smoke_pass','elapsed_s','error']},flush=True)
     return int(result['status']=='GENERATION_FAILED')

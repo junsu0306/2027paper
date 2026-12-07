@@ -135,7 +135,7 @@ def stop_budget_workers(run,active):
         if not live(m):continue
         path=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'CANCEL_REQUEST.json'
         if not path.exists():
-            write(path,{'utc':utc(),'time':time.time(),'reason':'P4 24-hour campaign budget reached'})
+            write(path,{'utc':utc(),'time':time.time(),'reason':'P4 registered campaign budget reached'})
             event(f"Budget stop requested for {m['slot']['slot_id']} PID={m['pid']}; preserving partial records.")
             commit('Stop P4 attempt at user time limit',[HERE/'LOG.md'])
             if live(m):os.killpg(m['pid'],signal.SIGTERM)
@@ -179,7 +179,7 @@ def main():
                 stop_budget_workers(run,active)
                 for s in plan['slots']:
                     if s['slot_id'] not in running:skip(run,s,'SKIPPED_CAMPAIGN_BUDGET')
-                state_write(run,{'phase':'STOPPING_AT_24_HOUR_LIMIT','active':len(active)});time.sleep(10);continue
+                state_write(run,{'phase':'STOPPING_AT_CAMPAIGN_LIMIT','active':len(active)});time.sleep(10);continue
             if (run/'STOP').exists():state_write(run,{'phase':'STOP_REQUESTED','active':len(active)});time.sleep(10);continue
             if not p2_complete(Path(plan['after_run'])):
                 state_write(run,{'phase':'WAITING_P2_COMPLETION','active':len(active),'queued':len(plan['slots'])});time.sleep(30);continue
@@ -221,7 +221,9 @@ def main():
                 write(run/'launches'/f"{'smoke' if smoke else 'train'}_{s['slot_id']}_{ordinal}.json",meta)
                 active.append(meta);ready.remove(item);free[gpu]-=peak_mib(s)
             state_write(run,{'phase':'RUNNING','active':[{'slot':m['slot']['slot_id'],'gpu':m['gpu'],'smoke':m['smoke']} for m in active],
-                             'terminal':sum(terminal(run,s) for s in plan['slots']),'total':len(plan['slots']),'worker_hours':worker_hours(run)})
+                             'terminal':sum(terminal(run,s) for s in plan['slots']),'total':len(plan['slots']),'worker_hours':worker_hours(run),
+                             'wall_limit_days':plan['wall_limit_days'],'worker_limit_hours':plan['worker_limit_hours'],
+                             'deadline_utc':datetime.datetime.fromtimestamp(read(run/'BUDGET_START.json')['time']+plan['wall_limit_days']*86400,datetime.timezone.utc).isoformat() if (run/'BUDGET_START.json').exists() else None})
             time.sleep(10)
 
 

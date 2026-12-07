@@ -1,8 +1,25 @@
-"""Exercise actual process isolation of the user-requested one-day stop."""
+"""Exercise campaign time limits and isolation of P4-owned processes."""
 import subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 import supervise
+from common import write
+
+
+class BudgetExtension(unittest.TestCase):
+    def test_extended_campaign_continues_after_old_wall_limit(self):
+        with tempfile.TemporaryDirectory() as d,patch.object(supervise.time,'time',return_value=30*3600),patch.object(supervise,'worker_hours',return_value=200):
+            run=Path(d);write(run/'BUDGET_START.json',{'time':0})
+            self.assertTrue(supervise.budget_hit(run,{'wall_limit_days':1,'worker_limit_hours':192}))
+            self.assertFalse(supervise.budget_hit(run,{'wall_limit_days':2,'worker_limit_hours':384}))
+
+    def test_extended_campaign_stops_at_either_registered_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            run=Path(d);write(run/'BUDGET_START.json',{'time':0})
+            plan={'wall_limit_days':2,'worker_limit_hours':384}
+            for elapsed,hours,hit in ((48*3600-1,383.9,False),(48*3600,300,True),(30*3600,384,True)):
+                with self.subTest(elapsed=elapsed,hours=hours),patch.object(supervise.time,'time',return_value=elapsed),patch.object(supervise,'worker_hours',return_value=hours):
+                    self.assertEqual(supervise.budget_hit(run,plan),hit)
 
 
 class StopScope(unittest.TestCase):

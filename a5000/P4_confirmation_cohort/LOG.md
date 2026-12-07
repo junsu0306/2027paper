@@ -895,3 +895,5 @@
 - 2026-12-07T03:44:18.208803+00:00 — P4 upload cpu_ma_W4A4_cifar100_resnet18_qcb__patch_attempt002 attempt 1 started.
 
 - 2026-12-07T03:44:25.931629+00:00 — Uploader reload attempt found no child-free boundary and left uploader running. For controlled reload, pause only uploader parent and let its current external command finish; training is unaffected.
+
+- 2026-12-07T03:44:28.962869+00:00 — Uploader controlled reload retained delivery/cpu_ma_W4A4_cifar100_resnet18_qcb__patch_attempt002/upload_attempt0001 for retry; no external command interrupted.

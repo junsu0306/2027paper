@@ -146,8 +146,10 @@ def f_slots():
 def nb_slots():
     """Normal reference bank top-up (REQUEST.md 0.1). Partition development: these set per-task thresholds."""
     out = []
-    for ds, mix in (("tiny", (("plain", 8), ("ls", 5), ("qatw8", 5), ("qatiao4", 5))),
-                    ("gtsrb10", (("plain", 16), ("adam", 8), ("sgd200", 8), ("ls", 8), ("qatw8", 12), ("qatiao4", 12)))):
+    # 2026-12-07 addendum (REQUEST.md 0.4): the same group ratio as the receiver's 100-model cells (standard ~50 %,
+    # strong ~20 %, quantisation-adjacent ~30 %). TinyImageNet already holds QAT 17, LabelSmoothing 6, PlainCE 16, controls 2.
+    for ds, mix in (("tiny", (("plain", 16), ("ls", 7))),
+                    ("gtsrb10", (("plain", 16), ("adam", 8), ("sgd200", 8), ("ls", 13), ("qatw8", 10), ("qatiao4", 9)))):
         for v, k in mix:
             for n in range(1, k + 1):
                 s = slot("NB", ds, "resnet18", v, n, "normal", 1, family="normal", normal_recipe=NORMAL[v], trigger=None,

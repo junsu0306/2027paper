@@ -59,6 +59,25 @@
 7. 정규화 상수는 학습 집합의 채널별 평균·표준편차(소수 넷째 자리)로 정하고 함께 기록합니다.
 8. 데이터가 등록되기 전에는 GTSRB10 슬롯을 시작하지 않습니다(`data_condition`).
 
+### 0.4 덧붙임 (2026-12-07T17:05Z): NB 정상의 레시피 비율을 받는 쪽 정상 은행에 맞춤
+
+- **사용자 지시(2026-12-07):** TinyImageNet 정상 23개를 다른 칸과 같은 층 비율로 만들 것.
+- 받는 쪽은 정상을 세 묶음으로 보고합니다.
+  - 표준 학습: SGD_PlainCE, Adam, SGD-lr0.1-200ep, 공개, 깨끗한 부모
+  - 강한 학습: LabelSmoothing, Mixup, CutMix
+  - 양자화 인접: QAT 계열, 독 없는 대조군
+- 받는 쪽 100개 칸의 비율은 대략 50 / 20 / 30 %입니다. NB를 이 비율에 맞춥니다.
+
+| 데이터셋 | 이전 NB | 바뀐 NB | 합친 뒤 (표준 / 강한 / 양자화 인접) |
+|---|---|---|---|
+| TinyImageNet (기존 41: PlainCE 16, LS 6, QAT 17, 대조군 2) | PlainCE 8, LS 5, QAT-W8 5, QAT-W4A4-IAO 5 | **PlainCE 16, LS 7** | 32 / 13 / 19 (64개) |
+| GTSRB10 (새로 64) | PlainCE 16, Adam 8, SGD200 8, LS 8, QAT-W8 12, QAT-IAO 12 | **PlainCE 16, Adam 8, SGD200 8, LS 13, QAT-W8 10, QAT-IAO 9** | 32 / 13 / 19 (64개) |
+
+- SLOTS.json을 다시 만들었습니다(make_slots.py). 슬롯 수는 87개 그대로입니다. 남은 슬롯의 id와 내용은 바뀌지 않았습니다.
+  - 빠진 슬롯 15개: tiny qatw8 s1–s5, tiny qatiao4 s1–s5, gtsrb10 qatiao4 s10–s12, gtsrb10 qatw8 s11–s12
+  - 더한 슬롯 15개: tiny plain s9–s16, tiny ls s6–s7, gtsrb10 ls s9–s13
+- **이미 학습한 슬롯:** 빠진 슬롯을 A5000이 이미 끝냈다면 그대로 보내 주세요. 받는 쪽이 비율을 보고 씁니다.
+
 ### 0.3 순서와 예산
 
 - 5절 표의 stage 1에 NB 87개를 넣습니다. stage 1은 F 빠른 것 5개와 NB 87개입니다. 그 안에서는 GTSRB10(짧음)과 TinyImageNet(김)을 번갈아 돌립니다.

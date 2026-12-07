@@ -278,7 +278,7 @@ def readout_S(T, fam=None):
         for det in DETS:
             a = nm[det].dropna().values
             b = q[det].dropna().values
-            if len(a) < 10 or len(b) < (10 if fam else 4) or (fam is None and len(nm) != len(nm[det].dropna())):
+            if len(a) < 10 or len(b) < (10 if fam else 4) or len(nm) != len(nm[det].dropna()) or len(q) != len(q[det].dropna()):
                 continue
             na, nb = int(math.floor(.3 * len(a))), max(1, int(math.floor(.3 * len(b))))
             rng = np.random.default_rng(SEED_S)

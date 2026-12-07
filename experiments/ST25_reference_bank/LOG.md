@@ -38,3 +38,12 @@
   - 지금 작업자는 시작할 때 작업 목록을 읽어 두므로, 새 작업을 보려면 다시 띄워야 합니다. STOP 파일로 지금 작업을 마치게 한 뒤 같은 구성(v25 GPU마다 2, light GPU마다 1)으로 다시 띄웁니다.
 - 2026-12-07T17:05Z analyze.py 덧붙임(결과 전): S 주 규칙을 SPD·FreeEagle 원문의 동점 규칙(가장 낮은 문턱)으로 바꾸고, 등록한 규칙은 열로 남겼습니다(P7은 등록한 규칙으로 판정). BARBIE식 참조 수·오염 민감도를 부록 표로 더했습니다. prediction.md 덧붙임(예측 R1·R2)을 보세요. 합성 점수로 시험했습니다.
 - 2026-12-07T17:14Z 작업자 다시 띄움 끝: 16:52Z STOP → 17:12:41Z 모두 지금 작업을 마치고 나감 → 17:14Z v25 8(GPU 3·4·5·7에 2씩), light 4(1씩), 새 작업 목록(v25 878, light 538). 대기 스크립트를 총 878로 다시 띄웠고, 칸이 끝날 때마다 알리는 스크립트도 띄웠습니다. 오류 0.
+
+## 2026-12-07T20:35Z — interim: CIFAR-100 × ResNet18 complete (v25 120/120); numbers only, no verdicts
+- Overall v25 123/878, 0 errors, 7 OOM requeues (auto). Light (baselines) 27/538; baselines for this cell not complete, so S has ours only.
+- Analysis run to scratch (not committed). R: benign 100, QCB 20; split test false alarms .038 ± .038, detection .756 ± .110, AUROC .983; deployment τ .246 (96 of 100), detection 17/20; LOO false alarms 5/100.
+- Groups (LOO): standard 5/55, strong 0/15, quantisation-adjacent 0/30. Standard-only bank: τ .323, standard 2/55, QCB 13/20.
+- Reference count m 19 / 30 / 50: false alarms .049 / .031 / .039 (expected .050 / .032 / .039). Contamination 0 / 5 / 10 %: detection .804 / .580 / .367.
+- S (ours, SPD rule as published): false alarms .068 ± .053, detection .866 ± .112; registered higher-t rule .058 / .814.
+- Descriptive: all 5 LOO false alarms are the general-stratum recipe SGD lr .1 × 200 epochs (9 models in the cell, median M .246, max .332); the same recipe had high weight-statistic T2 in E14. Missed QCBs (3): QuEST Patch6x6 .208, Tian Patch6x6 .244, non-patch WaNet .203. No threshold change follows from this; the registered rule stays.
+- Analysis code: the per-family S sensitivity (and S) now skip a cell/detector unless every benign and QCB model has the baseline result. Before, the per-family table showed C10 R18 rows from the ST21 subset only. Identical output once all results exist.

@@ -2148,3 +2148,5 @@
 - 2026-12-07T09:22:51.502407+00:00 — TRAIN finished P4-NB-gtsrb10-qatw8-s3 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T09:22:52.043055+00:00 — Launching TRAIN P4-NB-gtsrb10-plain-s4 attempt=1 GPU=2.
+
+- 2026-12-07T09:22:55.369117+00:00 — P4 upload P4-NB-gtsrb10-ls-s3 attempt 1 started.

@@ -1898,3 +1898,5 @@
 - 2026-12-07T08:41:55.566901+00:00 — Activated plan_v4.json: NB87 first, 219 total, existing 132 slots and source snapshots preserved. Qualified 94 routes; GTSRB10 data and NB plan remotely verified. Existing training PIDs and 24-hour budget unchanged. Supervisor restart applies new priority.
 
 - 2026-12-07T08:42:00.909145+00:00 — P4 uploaded and remotely verified cpu_normal_W4A4_gtsrb10_resnet18_normal_qat-iao4_none_attempt001: 5 files.
+
+- 2026-12-07T08:42:00.947784+00:00 — P4 upload cpu_normal_W4A4_tinyimagenet_resnet18_normal_qat-iao4_none_attempt001 attempt 1 started.

@@ -705,3 +705,5 @@
 - 2026-12-07T03:39:04.955905+00:00 — P4 upload registration_v1 attempt 1 started.
 
 - 2026-12-07T03:39:29.626920+00:00 — P4 uploaded and remotely verified registration_v1: 25 files.
+
+- 2026-12-07T03:39:36.117059+00:00 — P4 unattended watchdog launched PID=1756467; registered route gates, 24-hour stop and incremental uploader are active.

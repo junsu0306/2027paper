@@ -907,3 +907,5 @@
 - 2026-12-07T03:45:46.889219+00:00 — P4 upload P4-V-c100-quest8-s1 attempt 1 started.
 
 - 2026-12-07T03:45:54.495429+00:00 — P4 launch handoff verified: watchdog, corrected supervisor and incremental uploader healthy; 8 production attempts active (2 per A5000), 10 initial GPU smokes passed, no production runtime failure. First GPU start 2026-12-07T03:39:36Z, hard deadline 2026-12-08T03:39:36Z (12:39 KST). Registration_v1 remotely verified; new slot results are prioritized over diagnostic metadata. Existing P3 successes remain references; no push performed.
+
+- 2026-12-07T03:45:55.802528+00:00 — P4 uploaded and remotely verified P4-V-c100-quest8-s1: 5 files.

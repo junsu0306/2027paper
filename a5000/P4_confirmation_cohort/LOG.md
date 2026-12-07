@@ -3038,3 +3038,5 @@
 - 2026-12-07T21:22:02.371364+00:00 — TRAIN finished P4-NB-tiny-qatiao4-s4 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-07T21:22:02.915202+00:00 — Launching TRAIN P4-NB-tiny-qatiao4-s4 attempt=2 GPU=3.
+
+- 2026-12-07T22:18:17.594584+00:00 — TRAIN finished P4-NB-tiny-qatw8-s5 attempt=1: VALID; smoke_pass=False.

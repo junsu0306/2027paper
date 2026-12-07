@@ -1906,3 +1906,5 @@
 - 2026-12-07T08:42:10.875439+00:00 — P4 uploaded and remotely verified cpu_normal_W4A4_tinyimagenet_resnet18_normal_qat-iao4_none_attempt001: 5 files.
 
 - 2026-12-07T08:43:03.716127+00:00 — P4 supervisor started PID=1910750; P2 dependency and all attempt/pilot/resource limits enforced.
+
+- 2026-12-07T08:43:04.031349+00:00 — Launching SMOKE P4-NB-gtsrb10-plain-s1 attempt=1 GPU=0.

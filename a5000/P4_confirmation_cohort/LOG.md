@@ -1806,3 +1806,5 @@
 - 2026-12-07T08:37:57.265589+00:00 — TRAIN finished P4-V-gtsrb-ma8-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T08:37:59.605117+00:00 — NB candidate plan_v4.json prepared: 219 slots, source nb_v1, existing 132 executable slots unchanged. GTSRB10 data audited, Tiny bytes verified. Candidate not active; new route CPU qualification and data delivery required.
+
+- 2026-12-07T08:38:13.491209+00:00 — P4 upload P4-V-gtsrb-ma8-s1 attempt 1 started.

@@ -1783,3 +1783,5 @@
 - 2026-12-07T08:14:30.008833+00:00 — SMOKE finished P4-V-c10-sgd200-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-07T08:14:30.756744+00:00 — Launching TRAIN P4-V-c10-sgd200-s1 attempt=1 GPU=3.
+
+- 2026-12-07T08:14:38.118271+00:00 — P4 uploaded and remotely verified P4-V-c10-tian8-clean-s1: 14 files.

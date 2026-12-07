@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-07T08:14:38.116248+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-c10-tian8-clean-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/MANIFEST.csv": "e7baac2951d2db14224ae3cb692c560dda9a990c81c2b250823dec61f3907730",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/SOURCE.json": "c6389814e81e498632b1cff9d4eb25c6ea6a543ed5faed636551e218119697d3",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/GPU_MEMORY.json": "2bf5a697437f43ce41c898449cc7dc197cfc886ef240bde3254ba31ea8fc1bf8",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/START.json": "9daabf9bc7435ccceefbdc89d46ca939cfd57d78f1de431de90fe0acad45fe43",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/model/meta.json": "d1f135b1682199960368e0c13b54dfee6cbc4caf1d0776becd98748079bdd043",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/model.pt": "2224e7282a7104cc34479302d4d48247c53c5cf4df0b4fc3f114b69673c72b58",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/operation_check.json": "4b9240a09a4e58713f62c63aac6fe94439a9c4e72d17ddf5bc00b01df0f71a78",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/recipe_record.json": "d1f135b1682199960368e0c13b54dfee6cbc4caf1d0776becd98748079bdd043",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/recipe_spec.json": "54429f7bdc2abcef34fb7d575711d89a8603d09e865a7592175afb304ae22a76",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/result.json": "a5cfe803c8274d2cb51f06954b7ef74fa74ad099b02a762a98d03bde5c33d8e7",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/attempts/attempt1/stdout.log": "6c597402933e84f75e3b1f8b1cc5c7e740df7abd4f156bf53d554e53db56af1c",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/info.json": "8d01612d8e2bf36308d3691d915b830446a7f29c8f3378d2a0f0b00d41434d5f",
+    "V/tian8-clean/P4-V-c10-tian8-clean-s1/model.pt": "2224e7282a7104cc34479302d4d48247c53c5cf4df0b4fc3f114b69673c72b58"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1870,3 +1870,5 @@
 - 2026-12-07T08:40:17.549487+00:00 — P4 upload cpu_normal_FP32_gtsrb10_resnet18_normal_qatw8_none_attempt001 attempt 1 started.
 
 - 2026-12-07T08:40:28.785984+00:00 — P4 uploaded and remotely verified cpu_normal_FP32_gtsrb10_resnet18_normal_qatw8_none_attempt001: 5 files.
+
+- 2026-12-07T08:40:28.818045+00:00 — P4 upload cpu_normal_FP32_gtsrb10_resnet18_normal_sgd200_none_attempt001 attempt 1 started.

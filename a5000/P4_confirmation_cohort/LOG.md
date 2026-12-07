@@ -2862,3 +2862,5 @@
 - 2026-12-07T16:53:14.341276+00:00 — P4 upload registration_budget_activation_v5 attempt 1 started.
 
 - 2026-12-07T16:53:22.631708+00:00 — P4 uploaded and remotely verified registration_budget_activation_v5: 3 files.
+
+- 2026-12-07T17:48:57.954934+00:00 — TRAIN finished P4-NB-tiny-qatw8-s4 attempt=1: VALID; smoke_pass=False.

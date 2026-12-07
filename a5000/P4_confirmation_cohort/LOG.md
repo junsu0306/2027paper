@@ -2260,3 +2260,5 @@
 - 2026-12-07T09:38:22.686745+00:00 — P4 upload P4-NB-gtsrb10-plain-s6 attempt 1 started.
 
 - 2026-12-07T09:38:51.683231+00:00 — P4 uploaded and remotely verified P4-NB-gtsrb10-plain-s6: 54 files.
+
+- 2026-12-07T09:39:19.603216+00:00 — TRAIN finished P4-NB-gtsrb10-adam-s6 attempt=1: VALID; smoke_pass=False.

@@ -580,3 +580,10 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - `docs/SPD_임계값_정리_1207.md` → `docs/reading/2026-12-07_spd_threshold_protocol.md`(읽기 노트)
 - `docs/.ipynb_checkpoints/`(12-01의 MAIN 사본, git 무시 대상)를 지웠습니다.
 - 보관 폴더의 안내는 `docs/archive/README.md`에 있습니다.
+
+## 2026-12-07T12:03Z 문서 2차 정리: ST24 결과 채우기
+
+- MAIN·PRINCIPLE·PHENOMENA에 `[ST24 Pxx 결과 대기]`로 비워 둔 자리 가운데 결과가 나온 P1-n, P6, P8, P10, P11, P12를 채웠습니다. 판정 전부는 `experiments/ST24_principle_checks/analysis.md`(초안)에 있습니다.
+- P14(입력별 δ_i 절제)는 사용자 결정(12-07)으로 뺐다고 적었습니다.
+- 남은 빈칸은 P13(마스크·패턴 부류, 진행 중)과 P15(사다리, 대기 중)입니다.
+- MAIN 6.7.2의 S 반복 수를 등록값(1,000번)으로 고쳤습니다.

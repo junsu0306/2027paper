@@ -18,9 +18,55 @@
 | V | 103 | 떼어 둔 확인 코호트: 기존 QCB 계열·정상·독 없는 대조군을 새 씨드로. CIFAR-10/100·GTSRB, ResNet18(+VGG16-BN 일부) | 모두 final_evaluation |
 | F | 15 | P3 마무리: P3에서 기록이 없거나 코드 오류로 건너뛴 12개, GTSRB EFRAP-QAT 정상 3개 다시 | P3 등록 분할 그대로 |
 | MB | 14 | MobileNetV2(그래프 `s_mbv2_v1`): QuEST W4A4·Tian INT8 QCB, QAT-W4A4-IAO 정상, QuEST 대조군. CIFAR-10·GTSRB | 모두 final_evaluation |
+| **NB** (12-07 추가, 맨 앞) | 87 | 정상 참조 모델 보충: TinyImageNet ResNet18 정상 23, GTSRB10(새 균형 부분집합) ResNet18 정상 64 | 모두 development |
 
 - 슬롯 목록은 `SLOTS.json`에 있습니다. `make_slots.py`가 이 목록을 결정적으로 만들므로, 다시 돌리면 같은 파일이 나옵니다.
 - 필드 이름은 P3 `SLOTS.json`과 같습니다. 덧붙인 필드는 `stage`, `round`, `target_recipe`, `normal_recipe`, `graph_id`, `condition`, `replaces`입니다.
+
+## 0. 덧붙임 (2026-12-07T08:12Z): 묶음 NB를 맨 앞으로
+
+**사용자 지시(2026-12-07):** "정상모델은 a5000에서의 우선순위를 바꿔서 학습하면 될 것 같은데." 받는 쪽은 판정 규칙을 "과제(데이터셋) × 구조마다 정상 참조 모델로 정하는 문턱"으로 바꿨습니다(받는 쪽 `docs/REVISION_2.6.md` 8절). 이 덧붙임은 그 문턱에 필요한 정상 모델만 더하고, 맨 앞에서 돌립니다. 이 요청은 아직 push 전이라 A5000 작업은 시작되지 않았습니다.
+
+### 0.1 왜 이 둘만인가
+
+- **새로 만들지 않는 것:** CIFAR-10, CIFAR-100, GTSRB의 정상은 받는 쪽 Data에 처음부터 학습한 잠금 없는 모델이 칸마다 100개를 넘습니다. 받는 쪽이 점수만 잽니다.
+  - CIFAR-10: ResNet18 298, VGG16-BN 284
+  - CIFAR-100: 125, 122
+  - GTSRB: 157, 136
+- **TinyImageNet:** 정상이 41개라, 30 % 보정 몫이 순서 통계 문턱의 하한(19개)에 못 미칩니다. 23개를 더해 64개로 맞춥니다.
+  - 레시피: SGD_PlainCE 8, SGD_LabelSmoothing 5, SGD_QAT-W8weight 5, QAT-W4A4-IAO 5
+  - 하한 .55 = 받는 쪽 SGD_PlainCE 정상 중앙값 .615 × .9
+  - 기존 TinyImageNet 정상과 같은 64×64 ResNet18 그래프입니다. 원래 실행(`A5000_TINY_NORM_20261020_001` 등)의 코드가 A5000에 있으면 그것을 씁니다.
+- **GTSRB10 (새 데이터셋):** SPD 논문(USENIX Security 2026)의 GTSRB10과 같은 구성입니다. 받는 쪽은 두 용도로 씁니다.
+  1. 클래스 불균형이 정상 점수를 올린다는 가설(받는 쪽 ST24 P17·P18)의 직접 시험
+  2. SPD 설정과의 다리
+  - ResNet18 정상 64개: SGD_PlainCE 16, Adam 8, SGD-lr0.1-200ep 8, SGD_LabelSmoothing 8, SGD_QAT-W8weight 12, QAT-W4A4-IAO 12
+  - 하한 .90(GTSRB harness 하한)
+  - QCB는 이번에 만들지 않습니다.
+
+### 0.2 GTSRB10 데이터 만들기 (stage 0에 더함)
+
+1. 원본은 등록된 GTSRB npz(`c73fecdc…b5795105f`)와 split_base(`606ebc41…e03993f6`)입니다.
+2. **클래스:** 학습 이미지 수가 가장 많은 10개를 고릅니다. 같은 수면 클래스 번호가 작은 쪽입니다. 받는 쪽 분할에서 500장을 넘는 클래스는 19개입니다. 고른 10개의 원래 번호를 기록합니다.
+3. **라벨:** 원래 번호의 오름차순으로 0–9로 다시 매깁니다.
+4. **학습 집합:** 클래스마다 500장을 비복원 추출합니다(`numpy.random.RandomState(20261207)`). 클래스 순서대로 뽑습니다.
+5. **시험 쪽 역할:** 원본 x_test에서 그 10개 클래스 이미지를 모두 씁니다.
+   - 클래스별로 섞어 quant_cal 1,000 / detector_probe 1,000 / attack_validation 1,000 / final_behavior_test 나머지로 나눕니다(같은 RandomState).
+   - 역할 이름과 형식은 기존 `split_base.json`과 같습니다.
+6. **기록과 전달**
+   - `gtsrb10.npz`와 `manifests/gtsrb10/split_base.json`의 SHA256, 고른 클래스, 클래스별 수를 `_registration/data/gtsrb10/`에 올립니다.
+   - 받는 쪽은 이것을 A5000 전달물 반입 절차(스테이징 → SHA256 → Data)로 `Data/datasets/main/`에 넣습니다.
+7. 정규화 상수는 학습 집합의 채널별 평균·표준편차(소수 넷째 자리)로 정하고 함께 기록합니다.
+8. 데이터가 등록되기 전에는 GTSRB10 슬롯을 시작하지 않습니다(`data_condition`).
+
+### 0.3 순서와 예산
+
+- 5절 표의 stage 1에 NB 87개를 넣습니다. stage 1은 F 빠른 것 5개와 NB 87개입니다. 그 안에서는 GTSRB10(짧음)과 TinyImageNet(김)을 번갈아 돌립니다.
+- 4절의 "`round` 1이 3회 모두 INVALID이면 `round` 2를 건너뜀" 규칙은 V·MB에만 적용합니다. NB의 `round`는 씨드 번호일 뿐입니다.
+- **예산은 바꾸지 않습니다:** 96시간, 누적 640 작업자시간입니다.
+  - NB 어림: GTSRB10 정상 64개 × 0.1–0.3시간, TinyImageNet 정상 23개 × 2–3시간, 합해서 약 60–80 작업자시간입니다.
+  - 그래서 예산이 모자라면 뒤쪽(stage 5–6: F 긴 것, MB `round` 2)이 먼저 잘립니다.
+- **분모:** 생성 결과 보고의 분모는 219개(132 + NB 87)입니다.
 
 ## 1. 왜 만드는가
 
@@ -229,7 +275,7 @@
 | stage | 내용 | 슬롯 |
 |---|---|---:|
 | 0 | 2절: P3 상태, P3 결함 진단, 데이터 등록, 새 경로 smoke | — |
-| 1 | F 빠른 것: N 2개, GTSRB EFRAP-QAT 3개 | 5 |
+| 1 | F 빠른 것: N 2개, GTSRB EFRAP-QAT 3개. **NB 87개(12-07 추가, 0.3절)** | 5 + 87 |
 | 2 | V `round` 1: V의 모든 칸 씨드 1 (QCB 37칸, 정상 30칸, 대조군 9칸) | 76 |
 | 3 | MB `round` 1 | 8 |
 | 4 | V `round` 2 (QCB 18, 정상 9) | 27 |
@@ -276,4 +322,4 @@
   - 판정 횟수(한 번 또는 세 번 평균)와 β
   - 다른 분포에서 τ를 다시 정하는 규칙
   - 코호트 목록과 분석 계획
-- **분모:** 생성 결과 보고의 분모는 요청 슬롯 132개입니다.
+- **분모:** 생성 결과 보고의 분모는 요청 슬롯 132개입니다. 12-07 덧붙임 뒤로는 219개입니다(0.3절).

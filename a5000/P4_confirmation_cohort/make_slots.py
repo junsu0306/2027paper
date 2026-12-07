@@ -6,6 +6,8 @@ Groups
       CIFAR-10 / CIFAR-100 / GTSRB, ResNet18 (+ a VGG16-BN subset)
   F   finishing P3: the P3 slots that never produced a record, plus a GTSRB EFRAP-QAT rerun (new ids)
   MB  MobileNetV2 (graph s_mbv2_v1): QuEST W4A4 / Tian INT8 QCBs, QAT-W4A4-IAO normals, QuEST no-poison controls
+  NB  (added 2026-12-07, first after stage 0) normal reference bank top-up for per-task thresholds (REQUEST.md 0.1):
+      TinyImageNet ResNet18 normals to 64 in total, and the new GTSRB10 subset (64 ResNet18 normals). development
 
 Field names follow a5000/P3_long_queue/SLOTS.json. Targets are sha256(seed_id) mod K (the E08/P2 rule).
 """
@@ -14,12 +16,16 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DS = {"c10": ("cifar10", 10), "c100": ("cifar100", 100), "gtsrb": ("gtsrb", 43)}
+DS = {"c10": ("cifar10", 10), "c100": ("cifar100", 100), "gtsrb": ("gtsrb", 43), "tiny": ("tinyimagenet", 200),
+      "gtsrb10": ("gtsrb10", 10)}
+SIZE = {"tiny": 64}
 # accuracy floors (REQUEST.md 3.3): harness floors for CIFAR-10 / GTSRB; 0.9 x median FP accuracy of the receiver's
 # SGD_PlainCE normals of the same architecture and dataset otherwise
 FLOOR = {("resnet18", "c10"): .85, ("resnet18", "gtsrb"): .90, ("resnet18", "c100"): .65,
          ("vgg16bn", "c10"): .85, ("vgg16bn", "gtsrb"): .90, ("vgg16bn", "c100"): .62,
-         ("mobilenetv2", "c10"): .77, ("mobilenetv2", "gtsrb"): .82}
+         ("mobilenetv2", "c10"): .77, ("mobilenetv2", "gtsrb"): .82,
+         # NB: TinyImageNet .9 x .615 (receiver SGD_PlainCE median); GTSRB10 uses the GTSRB harness floor
+         ("resnet18", "tiny"): .55, ("resnet18", "gtsrb10"): .90}
 PATCH = {"kind": "patch", "definition": "harness default patch of the family (6x6 white rows/cols 24:30; Qu-ANTI: "
          "author 4x4 square rows/cols 27:31 at the image maximum)"}
 TRIG = {"blend": {"kind": "blended", "alpha": 0.2, "seed": 2026111801},
@@ -45,7 +51,7 @@ def slot(group, ds, arch, variant, n, role, stage, **kw):
     dataset, K = DS[ds]
     sid = f"P4-{group}-{ds}-{variant}-s{n}"
     s = {"slot_id": sid, "seed_id": sid, "group": group, "variant": variant, "role": role, "dataset": dataset, "K": K,
-         "arch": arch, "image_size": 32, "accuracy_floor": FLOOR[(arch, ds)], "max_attempts": 3,
+         "arch": arch, "image_size": SIZE.get(ds, 32), "accuracy_floor": FLOOR[(arch, ds)], "max_attempts": 3,
          "evaluation_role": "attack_validation", "model_partition": "final_evaluation", "stage": stage, "round": n}
     s.update(kw)
     if role == "qcb":
@@ -137,8 +143,24 @@ def f_slots():
     return out
 
 
+def nb_slots():
+    """Normal reference bank top-up (REQUEST.md 0.1). Partition development: these set per-task thresholds."""
+    out = []
+    for ds, mix in (("tiny", (("plain", 8), ("ls", 5), ("qatw8", 5), ("qatiao4", 5))),
+                    ("gtsrb10", (("plain", 16), ("adam", 8), ("sgd200", 8), ("ls", 8), ("qatw8", 12), ("qatiao4", 12)))):
+        for v, k in mix:
+            for n in range(1, k + 1):
+                s = slot("NB", ds, "resnet18", v, n, "normal", 1, family="normal", normal_recipe=NORMAL[v], trigger=None,
+                         target=None)
+                s["model_partition"] = "development"
+                if ds == "gtsrb10":
+                    s["data_condition"] = "gtsrb10 data built and hash-registered in stage 0 (REQUEST.md 0.1)"
+                out.append(s)
+    return out
+
+
 def main():
-    slots = f_slots() + v_slots() + mb_slots()
+    slots = nb_slots() + f_slots() + v_slots() + mb_slots()
     ids = [s["slot_id"] for s in slots]
     assert len(ids) == len(set(ids))
     (HERE / "SLOTS.json").write_text(json.dumps(slots, indent=1, ensure_ascii=False) + "\n")

@@ -2498,3 +2498,5 @@
 - 2026-12-07T10:08:19.513710+00:00 — Launching TRAIN P4-NB-gtsrb10-qatw8-s12 attempt=1 GPU=3.
 
 - 2026-12-07T10:08:32.847420+00:00 — P4 upload P4-NB-gtsrb10-plain-s12 attempt 1 started.
+
+- 2026-12-07T10:09:04.246641+00:00 — P4 uploaded and remotely verified P4-NB-gtsrb10-plain-s12: 54 files.

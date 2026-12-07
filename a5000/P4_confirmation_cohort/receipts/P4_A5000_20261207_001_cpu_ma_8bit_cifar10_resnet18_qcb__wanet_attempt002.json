@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T03:43:11.699470+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_ma_8bit_cifar10_resnet18_qcb__wanet_attempt002",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/ma_8bit_cifar10_resnet18_qcb__wanet/attempt002/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/cpu/ma_8bit_cifar10_resnet18_qcb__wanet/attempt002/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/cpu/ma_8bit_cifar10_resnet18_qcb__wanet/attempt002/START.json": "e89c1ad8aeca64398f72b2e85ad78750d173cd2348ca36a1a45831f8ec1825c0",
+    "smoke/cpu/ma_8bit_cifar10_resnet18_qcb__wanet/attempt002/result.json": "2e71ea0de43ef64ec4a5fdd8dc031c3a6b98f26de4cef1a9d5a4735c9f8361ea",
+    "smoke/cpu/ma_8bit_cifar10_resnet18_qcb__wanet/attempt002/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

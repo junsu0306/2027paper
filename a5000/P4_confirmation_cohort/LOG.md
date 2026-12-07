@@ -2880,3 +2880,5 @@
 - 2026-12-07T18:16:39.833906+00:00 — Launching SMOKE P4-V-gtsrb-tian8-s1 attempt=1 GPU=1.
 
 - 2026-12-07T18:16:45.964634+00:00 — P4 upload P4-V-c10-quanti4-clean-s1 attempt 1 started.
+
+- 2026-12-07T18:17:34.652319+00:00 — SMOKE finished P4-V-gtsrb-tian8-s1 attempt=1: INVALID; smoke_pass=True.

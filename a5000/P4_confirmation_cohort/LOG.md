@@ -2844,3 +2844,5 @@
 - 2026-12-07T16:49:05.960942+00:00 — 48-hour/384-worker-hour extension CPU checks passed: original 219 slots and all non-budget fields unchanged; old and new deadline boundaries, worker-hour ceiling, NB priority, dependency gates, and P4-only process-stop scope verified. Training routes and immutable source snapshots unchanged.
 
 - 2026-12-07T16:49:42.956485+00:00 — User permitted longer P4 execution. Registered a bounded one-day extension to 48 total wall hours / 384 worker-hours, deadline 2026-12-09 12:39:36 KST; original start, 219 slots, priority, recipes and attempt caps preserved. Existing workers retain their original per-attempt alarms and continue without restart. New plan will be activated only after immutable registration upload verification.
+
+- 2026-12-07T16:50:11.130667+00:00 — Sealed plan_v5 budget-only registration (48h / 384 worker-hours) for existing immutable rclone delivery. All 219 slots and 94 CPU-qualified routes preserved; waiting for REMOTE_VERIFIED before activation.

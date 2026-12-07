@@ -1878,3 +1878,5 @@
 - 2026-12-07T08:41:01.324752+00:00 — NB preparation verified: top classes 1,2,4,5,9,10,12,13,25,38; TRAIN5000, TEST6480; roles 1000/1000/1000/3480; normalization mean .3422/.3104/.3169 std .2751/.2595/.2616. New 10 CPU routes pass; reused prior 84 source-matching routes. GTSRB10 data remote verification completed before activation.
 
 - 2026-12-07T08:41:08.950504+00:00 — P4 upload registration_nb_plan_v4 attempt 1 started.
+
+- 2026-12-07T08:41:23.096382+00:00 — P4 uploaded and remotely verified registration_nb_plan_v4: 18 files.

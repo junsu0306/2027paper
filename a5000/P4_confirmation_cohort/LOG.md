@@ -1916,3 +1916,5 @@
 - 2026-12-07T08:43:26.116130+00:00 — Launching TRAIN P4-NB-gtsrb10-plain-s1 attempt=1 GPU=0.
 
 - 2026-12-07T08:43:36.202928+00:00 — SMOKE finished P4-NB-tiny-plain-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-07T08:43:38.100856+00:00 — Launching TRAIN P4-NB-tiny-plain-s1 attempt=1 GPU=2.

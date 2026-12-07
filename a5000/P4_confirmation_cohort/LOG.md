@@ -1597,3 +1597,5 @@
 - 2026-12-07T04:30:39.349846+00:00 — P4 upload cpu_tian_8bit_gtsrb_resnet18_control__none_attempt002 attempt 1 started.
 
 - 2026-12-07T04:30:48.135124+00:00 — P4 uploaded and remotely verified cpu_tian_8bit_gtsrb_resnet18_control__none_attempt002: 5 files.
+
+- 2026-12-07T04:30:48.161398+00:00 — P4 upload cpu_tian_8bit_gtsrb_resnet18_qcb__blended_attempt001 attempt 1 started.

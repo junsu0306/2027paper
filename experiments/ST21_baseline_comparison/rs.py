@@ -87,6 +87,14 @@ def spd_pick(a, wa, b, wb):
     return float(cand[ok & (tpr >= best - 1e-12)].max())
 
 
+def spd_pick_low(a, wa, b, wb):
+    """SPD / FreeEagle as published: the LOWEST candidate threshold with calibration false-alarm rate <= .05 (it also has the
+    highest calibration detection rate). Post-hoc sensitivity added 2026-12-07 (the registered S breaks ties to the higher t)."""
+    cand = np.unique(np.concatenate([[-np.inf], a, b]))
+    fpr = rate_above(a, wa, cand)
+    return float(cand[fpr <= .05 + 1e-12].min())
+
+
 def msd(v, nd=3):
     v = np.asarray(v, dtype=float)
     return f"{v.mean():.{nd}f} ± {v.std(ddof=1):.{nd}f} [{np.percentile(v, 5):.{nd}f}, {np.percentile(v, 95):.{nd}f}]"
@@ -117,7 +125,8 @@ def readout_R(nm, q):
                 loo=alarms / wsum, tau_all=tall, tpr_all=float(rate_above(Q.s, Q.w, np.array([tall]))[0]))
 
 
-def readout_S(nm, q):
+def readout_S(nm, q, pick=None):
+    pick = pick or spd_pick
     N, Q = Rows(nm), Rows(q)
     B, P = len(N.keys), len(Q.keys)
     na, nb = int(math.floor(.3 * B)), max(1, int(math.floor(.3 * P)))
@@ -125,7 +134,7 @@ def readout_S(nm, q):
     fpr, tpr = [], []
     for _ in range(N_SPLIT):
         pa, pb = rng.permutation(B), rng.permutation(P)
-        t = spd_pick(*N.sel(pa[:na]), *Q.sel(pb[:nb]))
+        t = pick(*N.sel(pa[:na]), *Q.sel(pb[:nb]))
         fpr.append(float(rate_above(*N.sel(pa[na:]), np.array([t]))[0]))
         tpr.append(float(rate_above(*Q.sel(pb[nb:]), np.array([t]))[0]))
     return dict(B=B, nQ=P, fpr=np.array(fpr), tpr=np.array(tpr))
@@ -164,6 +173,25 @@ def main():
     L.append("|---|---|---|---|---|---|")
     for (det, view, ds), r in S.items():
         L.append(f"| {det} | {view} | {ds} | {r['B']} / {r['nQ']} | {msd(r['fpr'])} | {msd(r['tpr'])} |")
+    L.append("")
+
+    L.append("### S' (post hoc, 2026-12-07): SPD tie rule as published — the lowest threshold with calibration false alarms <= .05")
+    L.append("Same splits and seed as S; only the choice among thresholds of equal calibration detection differs (S takes the highest).")
+    L.append("| detector | view | cell | test false-alarm rate | test detection rate |")
+    L.append("|---|---|---|---|---|")
+    S2 = {}
+    for det, view in COMBOS:
+        g = U[(U.det == det) & (U.view == view)]
+        for ds in CELLS:
+            c = g[g.dataset == ds]
+            nm, q = c[(c.group != "QCB") & ~c.ift], c[c.group == "QCB"]
+            if len(nm) and len(q):
+                S2[(det, view, ds)] = r = readout_S(nm, q, spd_pick_low)
+                L.append(f"| {det} | {view} | {ds} | {msd(r['fpr'])} | {msd(r['tpr'])} |")
+    s1b = {ds: (S2[("ours", "none", ds)]["tpr"].mean(),
+                max(((S2[(d, v, ds)]["tpr"].mean(), f"{d}/{v}") for d, v in COMBOS[1:] if (d, v, ds) in S2))) for ds in CELLS}
+    L.append(f"S1 under S': {'holds' if all(a > b[0] for a, b in s1b.values()) else 'fails'} — " +
+             "; ".join(f"{ds} ours {a:.3f} vs best {b[1]} {b[0]:.3f}" for ds, (a, b) in s1b.items()))
     L.append("")
 
     L.append("### S sensitivity: one attack family per threshold (cells with >= 10 QCBs of the family)")

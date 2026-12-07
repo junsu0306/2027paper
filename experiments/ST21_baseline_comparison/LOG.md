@@ -145,3 +145,28 @@
   - S의 동점은 높은 문턱으로 정합니다.
   - 계열 민감도는 칸 안에 그 계열 QCB가 10개 이상일 때만 냅니다.
   - 비교 대상의 "우리"는 M19(ST19)입니다.
+
+## 2026-12-07T15:08Z 실행 끝 (결과 파일 3,474/3,474)
+
+- 마지막 작업(CIFAR-10 Qu-ANTI W8+W4 Blend 8a2522303f23, 판 1 NC의 S 판)은 57,605초에 16시간 제한으로 ERROR(BaselineTimeout)입니다. 작업 오류는 0입니다.
+- NC 16시간 초과는 모두 3행입니다: 644f4fb622a8 Q quanti4, 8a2522303f23 Q quanti4, 8a2522303f23 S. 셋 다 CIFAR-10 Qu-ANTI W8+W4 Blend QCB입니다.
+- 8시간을 넘긴 NC 행은 5개입니다(VALID 2: C100 standard-Adam 0929db4636 Q quanti4 41,051초, C100 control Qu-ANTI-fake-W4 6a321794c1 Q quanti4 40,682초; 16시간 초과 3).
+- 이제 최종 분석을 한 번 합니다. analyze.py(16시간 값, 기본)와 ST21_NC_WALL=28800(8시간 규칙)판, 그리고 rs.py(R·S)를 돌립니다.
+
+## 2026-12-07T15:16Z 최종 분석 (analysis.md)
+
+- **정정(15:08Z 항목):** 16시간 초과 3행이 "셋 다 CIFAR-10"이라고 적은 것은 틀렸습니다. 644f4fb622a8은 CIFAR-100(Qu-ANTI VGG16-BN), 8a2522303f23은 GTSRB(ResNet18)입니다. 마지막 작업도 GTSRB 8a2522303f23의 S 판입니다.
+- 실행한 것(코드 변경 없음)
+  - `analyze.py ST21_20261201_001` → analysis_tables.md, results/scores.csv (NC 16시간 값, 판 (나))
+  - `rs.py` → analysis_rs_tables.md (78초)
+  - `ST21_NC_WALL=28800 nc8h/make.py`, `rs.py nc8h` → nc8h/ (8시간 규칙, 판 (가)). make.py는 analyze.py를 그대로 부르고 출력 폴더만 바꾸는 포장입니다.
+- 결과 요약(자세히는 analysis.md)
+  - 기준 1–3 모두 안 걸림. 판마다 가장 높은 기준선 AUROC: F .679(ban), Q .805(nc), S .847(nc). 판 2.5 .995, 판정선 .941.
+  - 기준 0 걸림: mmbd Q .725, cso F .483, cso Q .039, nc F .482 → 서술로만 씀.
+    - 원인 조사: MVD 비교 실행(scripts/v5/cmp_run.py)은 cso·nc에 quant_cal 1,000장만 썼고(ST21은 등록대로 2,000장), mmbd Q 차이는 lib:efrap4 쌍에 모입니다.
+    - TF32는 두 실행 모두 RTX 2080 Ti(Turing)라 원인이 될 수 없습니다.
+  - P1·P2 맞음. P3은 spd |S − F| .070으로 그 부분 틀림. P4 (a) 일부 틀림, (b) 맞음, (c) 틀림.
+  - R1 틀림(CIFAR-100·GTSRB 오경보 .125·.134 > .12; 보정 정상 7개의 기대값 1/8), R2 맞음, S1 맞음.
+  - NC 두 판의 차이: 정상 쪽 2행(C100 Q quanti4)뿐. nc Q AUROC .806 대 .805 말고는 같음. 16시간 초과 3행이 모두 잡혔다고 해도 nc Q .810, S .852가 상한.
+  - SPD head(Qu-ANTI VGG16-BN 15개): 빼도 SPD AUROC 변화 ≤ .006.
+- 주 결과로 쓸 NC 판과, 16시간 초과 3행을 제한 없이 다시 잴지는 사용자에게 묻습니다.

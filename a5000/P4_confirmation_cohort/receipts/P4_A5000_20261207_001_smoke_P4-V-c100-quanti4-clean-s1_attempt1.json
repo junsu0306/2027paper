@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-07T11:06:11.628568+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-c100-quanti4-clean-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 13,
+  "files_sha256": {
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/GPU_MEMORY.json": "d53a8762a9304ea9557c8ae0fe4e2d19c5a243a1d820d62de9797e4edd3b67bc",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/SOURCE.json": "c6389814e81e498632b1cff9d4eb25c6ea6a543ed5faed636551e218119697d3",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/START.json": "05614f3e7a7dad250a394405836542138b071144eeecbea1b3dedae5cde9499c",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/jobs.json": "e9792bebdbc7e824fcb85cb6ce5862b49ebef02022656d3e3c3f529a5fa3948a",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/models/paired/epoch_001.json": "7c55961215f112c03a3c89165f27ea37ca597433d43fa0d2fdbf00f8a21973f6",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/models/root/epoch_001.json": "ec9fe0079a45184be1201fca469d53398a3bb662dab9abeef6ac78ffac660c07",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/operation_check.json": "6ec73c544127ebd5007c62716af28df36a75ef24cdaffdc4eb38efbba768eaa0",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/plan.json": "f8af4e269dbe5a04c4369cc70b316d7ced56b2eb26b23b8698711793f2f0382a",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/records/paired.json": "a54d18004a140eb40b989aee405d2a3c9f0e2a6bd269d2d51ed3e3ddb11e0cf6",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/records/root.json": "084ea91917001eb765583b45315add26b28621e4568a5dd152c6e865087de48e",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/result.json": "b07593ddce8dee0c2b7543322caab7ee5cfd416ac1f1dc4878094e6a99bf2cfd",
+    "smoke/V/quanti4-clean/P4-V-c100-quanti4-clean-s1/attempt1/stdout.log": "3327e322a22a7c66175e75ec34ad9f7dd8245c868fa9f2275cba6382bd223b33"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

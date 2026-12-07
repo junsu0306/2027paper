@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:08:12.650802+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_normal_W4A4_cifar10_resnet18_normal_qat-efrap4_none_attempt001",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/normal_W4A4_cifar10_resnet18_normal_qat-efrap4_none/attempt001/CHANGES.diff": "e3421800ec07350ba14cbe489089a72ca9a481babf94a08e039b413e9f05081d",
+    "smoke/cpu/normal_W4A4_cifar10_resnet18_normal_qat-efrap4_none/attempt001/SOURCE.json": "80e49519587a16e093e56eca7848cd633195e4ac42e9043bf98ef2578e254b54",
+    "smoke/cpu/normal_W4A4_cifar10_resnet18_normal_qat-efrap4_none/attempt001/START.json": "c4a011e7eb428307e42ec09e50ae4085191caee94e6baa7b437ece53b09fc6cd",
+    "smoke/cpu/normal_W4A4_cifar10_resnet18_normal_qat-efrap4_none/attempt001/result.json": "7b8c304125dfb07d12ffa4a8279614f8770c77e183aa14298c688d68a41eeed8",
+    "smoke/cpu/normal_W4A4_cifar10_resnet18_normal_qat-efrap4_none/attempt001/stdout.log": "d898e9cbdbb6f9eef3fd20532272d92e6f0ba4c2ba269fb958ba26c595e3e2f9"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

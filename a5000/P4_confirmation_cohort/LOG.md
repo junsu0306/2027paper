@@ -2604,3 +2604,5 @@
 - 2026-12-07T10:47:25.198369+00:00 — P4 upload P4-NB-tiny-plain-s2 attempt 1 started.
 
 - 2026-12-07T10:48:00.260279+00:00 — P4 uploaded and remotely verified P4-NB-tiny-plain-s2: 74 files.
+
+- 2026-12-07T11:04:00.516905+00:00 — TRAIN finished P4-V-c100-sgd200-s1 attempt=1: VALID; smoke_pass=False.

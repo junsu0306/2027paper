@@ -2568,3 +2568,5 @@
 - 2026-12-07T10:15:54.180254+00:00 — SMOKE finished P4-V-gtsrb-sgd200-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-07T10:15:54.756455+00:00 — Launching TRAIN P4-V-gtsrb-sgd200-s1 attempt=1 GPU=1.
+
+- 2026-12-07T10:16:08.424247+00:00 — P4 upload P4-NB-gtsrb10-qatiao4-s12 attempt 1 started.

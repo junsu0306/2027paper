@@ -89,3 +89,25 @@
   - 작업마다 1,024 MiB 이상의 여유를 확인합니다.
 - **순서:** ResNet18 칸 → VGG16-BN 칸 → TinyImageNet → light
 - **결과:** `runs/ST25_<날짜>_001/`
+
+## 덧붙임 2026-12-07T08:48Z: 코호트를 만든 뒤의 정정 (코드 실행·결과 전)
+
+- `make_cohort` 결과는 모델 751개입니다.
+- **정정 1: VGG16-BN 칸의 QCB는 4–9개가 아닙니다.** CIFAR-10 42, CIFAR-100 12, GTSRB 15입니다.
+  - 앞의 수는 모델 키에 "VGG"가 든 것만 센 잘못입니다. ST19 행의 arch로 세면 위와 같습니다.
+  - VGG 칸 정상 64개는 비용 때문에 그대로 둡니다. 64면 보정 몫 19개라 5 % 보장의 하한을 지킵니다.
+- **정정 2: TinyImageNet 정상은 39개입니다(대조군 2 별도).** 매니페스트의 41개 중 QAT-W4A4-IAO 2개가 verdict 조건(INVALID·GENERATED 제외)에서 빠졌습니다.
+- **칸별 수 (정상 + 대조군 / QCB)**
+
+  | 칸 | 정상 + 대조군 / QCB |
+  |---|---|
+  | CIFAR-10 ResNet18 | 100 / 90 |
+  | CIFAR-10 VGG16-BN | 64 / 42 |
+  | CIFAR-100 ResNet18 | 100 / 20 |
+  | CIFAR-100 VGG16-BN | 64 / 12 |
+  | GTSRB ResNet18 | 100 / 31 |
+  | GTSRB VGG16-BN | 64 / 15 |
+  | TinyImageNet ResNet18 | 41 / 8 |
+
+  - CIFAR-100 ResNet18의 정규화 층은 15개뿐이라, 모자란 5개를 일반 층에서 채웠습니다.
+- light 작업은 411개입니다. 예측은 바꾸지 않습니다.

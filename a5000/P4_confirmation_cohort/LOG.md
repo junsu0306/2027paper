@@ -2548,3 +2548,5 @@
 - 2026-12-07T10:14:27.350428+00:00 — TRAIN finished P4-NB-gtsrb10-plain-s16 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T10:14:28.208350+00:00 — Launching SMOKE P4-V-c100-sgd200-s1 attempt=1 GPU=2.
+
+- 2026-12-07T10:14:39.547782+00:00 — P4 upload P4-NB-gtsrb10-plain-s15 attempt 1 started.

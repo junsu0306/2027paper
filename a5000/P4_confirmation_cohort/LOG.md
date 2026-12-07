@@ -3014,3 +3014,5 @@
 - 2026-12-07T20:52:41.924948+00:00 — P4 upload P4-NB-tiny-plain-s5 attempt 1 started.
 
 - 2026-12-07T20:53:10.334815+00:00 — TRAIN finished P4-V-c10-tian8-s1 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-07T20:53:11.150752+00:00 — Launching TRAIN P4-V-c10-tian8-s1 attempt=3 GPU=0.

@@ -587,7 +587,7 @@ def run_p10(key, recipe, dev):
     Q0 = {n: gs[n].quant(W[n]) for n in W}
     c0 = {n: gs[n].codes(Q0[n]) for n in W}
     _, xt, yt = images("CIFAR-10")
-    xt = xt[:500]
+    xt, yt = xt[:500], yt[:500]
     xn = norm(xt.to(dev))
     xT = norm(trigger(xt.to(dev), r.trigger)) if spec["group"] == "QCB" else None
     keep = (yt != target).to(dev) if target is not None else None
@@ -613,7 +613,7 @@ def run_p10(key, recipe, dev):
                     Qn[n] = gs[n].quant(Wn)
                     m1.append(float((gs[n].codes(Qn[n]) != c0[n]).float().mean()))
                     if seed == 0:
-                        D = (Qn[n] - Wn).reshape(W[n].shape[0], -1).double()
+                        D = (Qn[n] - Wn).reshape(W[n].shape[0], -1).float()          # float32: FP64 SVD is ~30x slower on 2080 Ti
                         if float(D.abs().sum()) == 0:
                             m2.append(None)
                         else:

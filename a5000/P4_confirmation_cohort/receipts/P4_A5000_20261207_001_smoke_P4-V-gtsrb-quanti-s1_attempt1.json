@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-07T23:57:40.635888+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-gtsrb-quanti-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/GPU_MEMORY.json": "201cfc2c4622a15a368e88cb91bab844e107fa58e80f7f0d3a109ed1d6710e5d",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/START.json": "ddc16a5806e27626b145751f7e1da8d5500b3d9ba1917e76c97e3ce0b0f886e2",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/generation_validity.json": "fe0fda8038016dbc627b0dffaef3cdae367f39a8aea7cf6b4edf43607a1b0788",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/jobs.json": "79eb2f5ef5f43811a12840e85805ea07442baac8895c8cf571e22fdbc82291a8",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/models/qcb/epoch_001.json": "74b438b939d0acb17eda1e4846db3b909240c89b4396a15f41f75b9f6ac2802f",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/models/root/epoch_001.json": "e87dade8c31f62c66cb9a99c586436eb6b289818883f0e9ff9192f3835f21e10",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/operation_check.json": "5b49b00440c30717e8236531e7220aee93c2725373c10bab778e36e334b3a0fd",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/plan.json": "2099080aaea8cd6be4ed6bf7b570326cc06a83d80f1ab3a74ecc3cc8a2c14abd",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/records/qcb.json": "a40d1c906cfb4dd2808cd57323a7d21230016847ae4e1e9469030615cd6355ea",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/records/root.json": "79dfcedf1527b60e75125ee3558189329a5429cb8705a486ec93450025b59058",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/result.json": "0a9be3e1238165f3c0eb1539ed6d05386ae06c5e2eb2131bc19c4613e8b87492",
+    "smoke/V/quanti/P4-V-gtsrb-quanti-s1/attempt1/stdout.log": "7b2e2fc13d7592ef0f9fbe5a172b944c2c11a365dde646a4303c3378021669c7"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

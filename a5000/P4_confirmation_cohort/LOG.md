@@ -687,3 +687,5 @@
 - 2026-12-07T03:37:31.710790+00:00 — P4 CPU qualification PASS P4-MB-gtsrb-quest4-clean-s1: .
 
 - 2026-12-07T03:38:39.955899+00:00 — v2 CPU 84/84 PASS. 추가 원본 BENCH source 대조에서 SGD200의 step100/150 스케줄 확인; 3개 SGD200 슬롯만 v3 소스로 수정하여 CPU 재검사한다. 나머지는 통과한 v2 source를 그대로 유지한다. Adam wd0/cosine40도 원본과 일치 확인. 업로드 인증 read-only 확인 정상. 디스크 100GiB monitor, 강제 종료의 BUDGET_STOPPED 분류, info 부모/export 필드, 등록자료 우선 전달을 보강했다.
+
+- 2026-12-07T03:38:41.491775+00:00 — P4 prepared plan_v3.json: 132 registrations, 10 verified P3 references, 122 new candidates. Sources copied and hashed; no GPU timer started.

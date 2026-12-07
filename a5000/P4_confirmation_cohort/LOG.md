@@ -815,3 +815,5 @@
 - 2026-12-07T03:41:32.020638+00:00 — P4 upload cpu_ma_8bit_cifar100_resnet18_qcb__blended_attempt002 attempt 1 started.
 
 - 2026-12-07T03:41:33.700924+00:00 — P4 launch observation: 10/10 initial GPU engineering smokes passed; 8 production workers running (2/GPU), EFRAP training epochs recorded. Found round gate also applied to F seed2; request restricts it to V/MB. Corrected group condition and added regression assertion. Restarting only supervisor; training workers and 24-hour start remain unchanged.
+
+- 2026-12-07T03:41:36.261777+00:00 — P4 supervise controller exited with code -15; restart scheduled with backoff.

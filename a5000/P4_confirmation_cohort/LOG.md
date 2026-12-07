@@ -1177,3 +1177,5 @@
 - 2026-12-07T04:03:19.537018+00:00 — P4 upload cpu_normal_W4A4_cifar100_resnet18_normal_qat-iao4_none_attempt001 attempt 1 started.
 
 - 2026-12-07T04:03:22.123883+00:00 — TRAIN finished P4-F-gtsrb-qat-efrap4-s3 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T04:03:22.566374+00:00 — Launching SMOKE P4-V-c10-quest8-s1 attempt=1 GPU=0.

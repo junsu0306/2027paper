@@ -1167,3 +1167,5 @@
 - 2026-12-07T04:03:09.805762+00:00 — P4 uploaded and remotely verified cpu_normal_W4A4_cifar100_resnet18_normal_qat-efrap4_none_attempt001: 5 files.
 
 - 2026-12-07T04:03:09.832437+00:00 — P4 upload cpu_normal_W4A4_cifar100_resnet18_normal_qat-efrap4_none_attempt002 attempt 1 started.
+
+- 2026-12-07T04:03:10.707923+00:00 — TRAIN finished P4-F-gtsrb-qat-efrap4-s1 attempt=1: VALID; smoke_pass=False.

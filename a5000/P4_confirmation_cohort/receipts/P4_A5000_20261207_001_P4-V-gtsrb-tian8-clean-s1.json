@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-07T09:15:40.366155+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-gtsrb-tian8-clean-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/MANIFEST.csv": "4d7acbdb4e4f9a46f6e0b8a71cdaf95450904259569d2e463c8d797a2cc69061",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/SOURCE.json": "c6389814e81e498632b1cff9d4eb25c6ea6a543ed5faed636551e218119697d3",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/GPU_MEMORY.json": "ac3db3ea37af8882bd96aa3b8f6f2868ee5b120991de83834b8eb129496e4f58",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/START.json": "7a345d583d09ffcd242888c800a138a94311e640c72f671ec696e00bc49290ad",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/model/meta.json": "027d67e0cca0abee64b06dd10ace61ff7b5c99789080efe60b5d8efc2d448c38",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/model.pt": "b36ac58c71df2891f5e4cc1d4990c61806b987367eb85abfcd8b871a14d2099a",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/operation_check.json": "4c8ee209869c3096163a06dd66be4de5221d2323ae66acaf0c333752d3031661",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/recipe_record.json": "027d67e0cca0abee64b06dd10ace61ff7b5c99789080efe60b5d8efc2d448c38",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/recipe_spec.json": "dbd7df574f11786177f07c7fe3d77dcba35dd66fcd2c40d6505ce593ac25085f",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/result.json": "c0eac8b71c29f879c7decb399945520dea8d8e647639bc8c8147805f1fc74f20",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/attempts/attempt1/stdout.log": "98b74c55c657769b6532671e76496e3632bded454de3b66d60e782fc6e9b44ce",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/info.json": "592ac5e348b6b8adaf7ef23879d41b33139e40918540ede07213600001884c5d",
+    "V/tian8-clean/P4-V-gtsrb-tian8-clean-s1/model.pt": "b36ac58c71df2891f5e4cc1d4990c61806b987367eb85abfcd8b871a14d2099a"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

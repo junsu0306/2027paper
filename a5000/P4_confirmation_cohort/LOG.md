@@ -2900,3 +2900,5 @@
 - 2026-12-07T18:30:49.832462+00:00 — Launching SMOKE P4-V-c10-qatw8-s1 attempt=1 GPU=3.
 
 - 2026-12-07T18:31:10.574478+00:00 — TRAIN finished P4-V-c100-quanti4-clean-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T18:31:11.208812+00:00 — Launching SMOKE P4-V-c100-qatw8-s1 attempt=1 GPU=2.

@@ -1289,3 +1289,5 @@
 - 2026-12-07T04:11:30.179536+00:00 — P4 upload smoke_P4-V-gtsrb-quest8-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T04:11:49.469494+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-quest8-s1_attempt1: 18 files.
+
+- 2026-12-07T04:11:49.504188+00:00 — P4 upload cpu_normal_W4A4_gtsrb_resnet18_normal_qat-efrap4_none_attempt001 attempt 1 started.

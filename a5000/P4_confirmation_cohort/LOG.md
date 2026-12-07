@@ -2070,3 +2070,5 @@
 - 2026-12-07T09:14:32.372334+00:00 — P4 uploaded and remotely verified P4-NB-gtsrb10-qatiao4-s1: 74 files.
 
 - 2026-12-07T09:14:49.367747+00:00 — TRAIN finished P4-V-gtsrb-tian8-clean-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T09:14:49.874025+00:00 — Launching SMOKE P4-NB-tiny-qatiao4-s1 attempt=1 GPU=1.

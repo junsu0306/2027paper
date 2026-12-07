@@ -1,0 +1,82 @@
+"""P4 glue over frozen P3/historical arithmetic; each process owns its hooks."""
+import sys
+from pathlib import Path
+import p3_bindings as previous
+from p3_bindings import trigger,Patch,NoTrigger
+
+
+def install(harness,ctx,slot,campaign):
+    # Normal recipe selection precedes the attack family dispatch.
+    if slot['role']=='normal' and slot['normal_recipe']=='cleanparent-quest':
+        harness.DATA_ROOT=Path(campaign['data_root'])
+        previous.install_quest(harness,ctx,slot,campaign)
+        import normal
+        normal.install(harness,ctx)
+    elif slot['arch']=='mobilenetv2' and slot['family']=='tian':
+        harness.DATA_ROOT=Path(campaign['data_root'])
+    else:previous.install(harness,ctx,slot,campaign)
+    if slot['arch']=='mobilenetv2' and slot['family']=='quest':
+        import core
+        from multiview_detection.models import build_model
+        def graph(arch,*,device='cpu',state=None):
+            assert arch=='mobilenetv2'
+            m=build_model('s_mbv2_v1',ctx['K'])
+            if state is not None:m.load_state_dict(state,strict=True)
+            return m.to(device)
+        core.graph=graph
+    # The role manifests remain intact; only the generation view is exposed to workers.
+    roles=harness.roles(ctx['dataset'])
+    validation=set(roles['attack_validation'])
+    assert validation.isdisjoint(roles['final_behavior_test'])
+    assert validation.isdisjoint(roles['detector_probe'])
+    assert set(roles['quant_cal']).isdisjoint(validation)
+
+
+def operation_check(harness,ctx,slot):
+    import torch
+    from multiview_detection.poc_quanti_vgg import install as install_vgg
+    install_vgg()
+    from multiview_detection.models import build_model
+    model=build_model(ctx['cell']['detector_architecture_id'],ctx['K']).eval()
+    size=slot['image_size'];x=torch.rand(2,3,size,size)
+    with torch.no_grad():y=model(x)
+    assert y.shape==(2,ctx['K']) and torch.isfinite(y).all()
+    result={'graph_id':ctx['cell']['detector_architecture_id'],'input_shape':list(x.shape),'output_shape':list(y.shape)}
+    if slot['role']=='qcb':
+        z=ctx['trigger'].apply(x);assert torch.isfinite(z).all() and not torch.equal(x,z)
+        result['trigger']=ctx['trigger'].describe()
+    if slot['role']=='normal':
+        import normal
+        result['normal']=normal.operation_check(ctx,slot)
+    elif slot['family']=='quest':
+        import core,data,numpy as np
+        graph=core.graph(ctx['cell']['arch']).eval()
+        model.load_state_dict(graph.state_dict(),strict=True)
+        with torch.no_grad():torch.testing.assert_close(model(x),graph(x),atol=1e-5,rtol=1e-4)
+        q=(core.quantize(graph) if slot['bits']=='8bit' else core.quantize(graph,bits=4)).eval()
+        with torch.no_grad():out=q(x)
+        assert out.shape==y.shape and torch.isfinite(out).all()
+        if slot['role']=='control':
+            ds=data.Images(np.full((2,size,size,3),127,dtype=np.uint8),np.array([1,2]),mode='attack',target=0)
+            assert not ds.poison
+            assert all(torch.equal(ds[i][0],ds[i][2]) or ds[i][1]==ds[i][3] for i in range(2))
+            assert all(ds[i][1]==ds[i][3] for i in range(2))
+            result['no_poison']=True
+        if slot['arch']=='mobilenetv2':
+            fp_names={n for n,m in graph.named_modules() if isinstance(m,(torch.nn.Conv2d,torch.nn.Linear))}
+            q_names={n for n,m in q.named_modules() if hasattr(m,'weight_quantizer')}
+            assert fp_names==q_names
+            result['quantized_layers']=len(q_names)
+            result['depthwise_layers']=sum(isinstance(m,torch.nn.Conv2d) and m.groups==m.in_channels and m.groups>1 for m in graph.modules())
+    elif slot['family']=='quanti':
+        import source_adapter as adapter
+        graph=adapter.upstream(harness.QUANTI_UP)('cifar10',ctx['cell']['architecture'],ctx['K']).eval()
+        model.load_state_dict(graph.state_dict(),strict=True)
+        with torch.no_grad():torch.testing.assert_close(model(x),graph(x),atol=1e-5,rtol=1e-4)
+        with adapter.quantized(graph,4):loss=graph(x).square().mean()
+        loss.backward();assert any(p.grad is not None and torch.isfinite(p.grad).all() for p in graph.parameters())
+        result['native_fake4_backward']=True
+    if slot['arch']=='mobilenetv2' and slot['family']=='tian':
+        import mobile
+        result['mobile']=mobile.operation_check(ctx)
+    return result

@@ -53,8 +53,8 @@ ST19 = ST21.ST19
 ST18, ST17, ST16, ST15 = ST19.ST18, ST19.ST17, ST19.ST16, ST19.ST15
 
 SEED_SCREEN, SEED_R1 = 25001, 25002
-N_CELL = {"ResNet18": 100, "VGG16-BN": 64}
-QUOTA = {"ResNet18": {"parent": 5, "qa": 25, "reg": 20}, "VGG16-BN": {"parent": 3, "qa": 16, "reg": 13}}
+N_CELL = {"ResNet18": 100, "VGG16-BN": 100}   # VGG 64 -> 100: user decision 2026-12-07 (prediction.md addendum)
+QUOTA = {"ResNet18": {"parent": 5, "qa": 25, "reg": 20}, "VGG16-BN": {"parent": 5, "qa": 25, "reg": 20}}
 DSETS = ("CIFAR-10", "CIFAR-100", "GTSRB")
 DS_ABBR = {"CIFAR-10": "C10", "CIFAR-100": "C100", "GTSRB": "GTSRB", "TinyImageNet": "Tiny"}
 ARCH_ABBR = {"ResNet18": "R18", "VGG16-BN": "VGG"}
@@ -147,6 +147,14 @@ def make_cohort():
             continue
         add(_rel(r.data_dir), "QCB", "qcb", r.dataset, r.arch, None, r.target, getattr(r, "trigger", None),
             sc19.fam.get(k) if k in sc19.index else None)
+    # held-out adaptive QCBs (APG seed_role=hold, hold_unopened=True; user decision 2026-12-07: models held for later
+    # evaluation go in now). Reported apart from the registered QCB set (stratum adaptive-hold).
+    hv = m[hold & m.dataset.isin(DSETS) & m.verdict_recorded.astype(str).str.contains("VALID")
+           & ~m.verdict_recorded.astype(str).str.contains("INVALID")]
+    for x in hv.sort_values("data_dir").itertuples():
+        tgt = int(x.target) if str(x.target).strip().isdigit() else None
+        add(_rel(x.data_dir), "QCB", "adaptive-hold", x.dataset, x.arch, str(x.data_dir).rstrip("/").split("/")[-1], tgt,
+            x.trigger, x.family)
     # TinyImageNet: normals, controls, VALID QCBs
     t = ok[ok.dataset == "TinyImageNet"]
     for x in t.sort_values("rel").itertuples():
@@ -161,7 +169,7 @@ def make_cohort():
     d = pd.DataFrame(out)
     print(len(out), "models")
     print(pd.crosstab([d.dataset, d.arch], d.stratum).to_string())
-    print("light jobs:", int(((d.group != "QCB") & ~d.st21_light & (d.dataset != "TinyImageNet")).sum()))
+    print("light jobs:", int((((d.group != "QCB") | (d.stratum == "adaptive-hold")) & ~d.st21_light & (d.dataset != "TinyImageNet")).sum()))
 
 
 def cohort():
@@ -178,7 +186,8 @@ def jobs():
         rank = (0 if c["arch"] == "ResNet18" else 1) if c["dataset"] != "TinyImageNet" else 2
         if part == "v25":
             out.append({"id": f"S25::{k}::v25", "priority": rank * 10 + ORDER_DS[c["dataset"]]})
-        elif part == "light" and c["group"] != "QCB" and not c["st21_light"] and c["dataset"] != "TinyImageNet":
+        elif part == "light" and (c["group"] != "QCB" or c["stratum"] == "adaptive-hold") and not c["st21_light"] \
+                and c["dataset"] != "TinyImageNet":
             out.append({"id": f"S25::{k}::light", "priority": 30 + ORDER_DS[c["dataset"]]})
     return out
 

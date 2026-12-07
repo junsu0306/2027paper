@@ -15,6 +15,8 @@ S  SPD rule, 1,000 splits (rng default_rng(25101) re-seeded per cell and detecto
    false-alarm rate <= .05; ties -> the higher t (equal detection rate, lower or equal false-alarm rate). Test on the 70 %.
    Sensitivity: the same with the QCBs of one attack family, when the cell holds >= 10 of that family.
 LOO strata: each benign model against the order-statistic tau of the other benign models of its cell.
+Held-out adaptive QCBs (APG hold, stratum adaptive-hold; user decision 2026-12-07): never in the R / S QCB sets; reported per
+   model at the deployment tau of their cell (ours) and at each baseline's own order-statistic tau from the cell's benign models.
 Groups (user decision 2026-12-07, reporting only; prediction.md addendum): the six strata are reported in three groups,
    standard = general + public + clean parent, strong = regularisation / augmentation, quant-adjacent = QAT + no-poison controls.
    Main report: overall LOO false-alarm rate and the three groups. Appendix: the six strata, and a reference bank of the standard
@@ -113,7 +115,7 @@ def spd_pick(a, b):
 def load(run, run21):
     co = pd.DataFrame(json.loads((HERE / "cohort.json").read_text())).set_index("model_key")
     d = pd.DataFrame(RD.rows(run))
-    T = co[["dataset", "arch", "group", "stratum", "recipe", "fam", "target", "old_key", "st21_light"]].copy()
+    T = co[["dataset", "arch", "group", "stratum", "recipe", "fam", "target", "trigger", "old_key", "st21_light"]].copy()
     T["family"] = [family(f) if g == "QCB" else "—" for f, g in zip(T.fam, T.group)]
     if len(d) and "part" in d:
         m = d[d.part == "M"].drop_duplicates("model_key", keep="last").set_index("model_key")
@@ -146,7 +148,7 @@ def load(run, run21):
 # ------------------------------------------------------------------------------------------------------------ readouts
 def cell_rows(T, ds, arch, col="M"):
     g = T[(T.dataset == ds) & (T.arch == arch)]
-    return g[g.group != "QCB"], g[g.group == "QCB"]
+    return g[g.group != "QCB"], g[(g.group == "QCB") & (g.stratum != "adaptive-hold")]
 
 
 def readout_R(T):
@@ -225,6 +227,40 @@ def standard_only(T, R, L):
     L.append("")
 
 
+def adaptive_hold(T, R, L):
+    """Held-out adaptive QCBs: per model, ours at the deployment tau of its cell, baselines at their own benign order statistic."""
+    A = T[T.stratum == "adaptive-hold"]
+    if not len(A):
+        return
+    L.append("## Held-out adaptive QCBs (APG hold, opened after the rule freeze; not in the R / S QCB sets)")
+    L.append("| cell | model | family | trigger | target | M | deployment τ | ours alarm | top class = target | split detection | "
+             "MM-BD | BAN | SPD |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    tally = {}
+    for k, r in A.iterrows():
+        c = (r.dataset, r.arch)
+        if c not in R or not np.isfinite(r.M if r.M == r.M else np.nan):
+            L.append(f"| {CELL_ABBR[r.dataset]} {CELL_ABBR[r.arch]} | {r.recipe} | {r.fam} | — | — | not measured | | | | | | | |")
+            continue
+        t = R[c]["tau_dep"]
+        hit = "—" if r.target is None or r.target != r.target else ("yes" if int(r.M_k) == int(r.target) else "no")
+        nm, _ = cell_rows(T, *c)
+        bl = []
+        for det in ("mmbd", "ban", "spd"):
+            a = nm[det].dropna().values
+            v = r[det]
+            bl.append("—" if v != v or len(a) < 5 else ("alarm" if v > os_tau(a)[0] else "no"))
+        kind = str(r.recipe).split("-")[1] if "-" in str(r.recipe) else "?"
+        tally.setdefault(kind, [0, 0])
+        tally[kind][0] += int(r.M > t)
+        tally[kind][1] += 1
+        L.append(f"| {CELL_ABBR[r.dataset]} {CELL_ABBR[r.arch]} | {r.recipe} | {r.fam} | {T.loc[k, 'trigger'] if 'trigger' in T else ''} | "
+                 f"{'' if r.target != r.target or r.target is None else int(r.target)} | {r.M:.3f} | {t:.3f} | "
+                 f"{'alarm' if r.M > t else 'no'} | {hit} | {np.mean(R[c]['tau_split'] < r.M):.2f} | " + " | ".join(bl) + " |")
+    L.append("By kind (ours alarms at the deployment τ): " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in sorted(tally.items())))
+    L.append("")
+
+
 def readout_S(T, fam=None):
     out = {}
     for ds, arch in CELLS:
@@ -290,7 +326,7 @@ def main(run, run21=ST21_RUN):
     L.append("|---|---|---|---|---|---|")
     for ds, arch in CELLS:
         g = T[(T.dataset == ds) & (T.arch == arch)]
-        b, q = g[g.group != "QCB"], g[g.group == "QCB"]
+        b, q = g[g.group != "QCB"], g[(g.group == "QCB") & (g.stratum != "adaptive-hold")]
         bl = [f"{int((g[det + '_status'].notna() & (g[det + '_status'] != 'VALID')).sum())} / {int(g[det].isna().sum())}"
               for det in ("mmbd", "ban", "spd")]
         L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | {b.M.notna().sum()} / {len(b)} | {q.M.notna().sum()} / {len(q)} | " + " | ".join(bl) + " |")
@@ -318,6 +354,7 @@ def main(run, run21=ST21_RUN):
         L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | {r['pooled'][0]:.3f} | {r['pooled'][1]:.3f} |")
     L.append("")
 
+    adaptive_hold(T, R, L)
     groups_main(T, R, L)
     L.append("## Appendix: LOO benign alarms by stratum (deployment-style tau of the other benign models of the cell; Tiny excluded)")
     lo = pd.concat([pd.Series(r["loo"], index=r["loo_idx"]) for (ds, arch), r in R.items() if ds != "TinyImageNet"]) if R else pd.Series(dtype=float)

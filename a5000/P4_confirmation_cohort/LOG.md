@@ -2860,3 +2860,5 @@
 - 2026-12-07T16:52:49.368547+00:00 — Extended budget live verification passed: supervisor PID 2132583 reports RUNNING with 48h/384-worker-hour limits and deadline 2026-12-09T03:39:36.410307+00:00; all 8 original workers alive or naturally completed, uploader PID unchanged. Original budget start retained. Registration remotely verified; boundary and process-isolation tests passed.
 
 - 2026-12-07T16:53:14.341276+00:00 — P4 upload registration_budget_activation_v5 attempt 1 started.
+
+- 2026-12-07T16:53:22.631708+00:00 — P4 uploaded and remotely verified registration_budget_activation_v5: 3 files.

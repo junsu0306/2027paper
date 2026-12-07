@@ -2636,3 +2636,5 @@
 - 2026-12-07T11:13:23.811432+00:00 — Launching TRAIN P4-NB-tiny-ls-s3 attempt=1 GPU=0.
 
 - 2026-12-07T11:13:52.950912+00:00 — P4 uploaded and remotely verified P4-NB-tiny-qatw8-s2: 74 files.
+
+- 2026-12-07T11:29:07.621026+00:00 — TRAIN finished P4-V-c10-quest8-s1 attempt=2: VALID; smoke_pass=False.

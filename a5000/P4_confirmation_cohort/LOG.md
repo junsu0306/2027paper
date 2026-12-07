@@ -1715,3 +1715,5 @@
 - 2026-12-07T06:15:34.869220+00:00 — P4 uploaded and remotely verified P4-V-gtsrb-quest4-clean-s1: 121 files.
 
 - 2026-12-07T07:47:40.280216+00:00 — TRAIN finished P4-V-c10-quest4-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T07:47:40.716004+00:00 — Launching TRAIN P4-V-gtsrb-tian8-clean-s1 attempt=1 GPU=1.

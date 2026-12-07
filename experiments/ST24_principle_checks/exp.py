@@ -178,6 +178,9 @@ def jobs():
         out += [{"id": f"S24::P3::{k}", "priority": 0} for k in sorted(extra_models())]
     if part in ("all", "p13", "p1n6"):
         out += [{"id": f"S24::P1N::{k}", "priority": 1} for k, c in sorted(C21.items()) if c["group"] != "QCB"]
+    if part in ("all", "p1012"):
+        out += [{"id": f"S24::P10::{k}::{rc}", "priority": 3} for k, o in sorted(p10_models().items()) for rc in o["recipes"]]
+        out += [{"id": f"S24::P11::{k}", "priority": 4} for k in sorted(C21)]
     if part in ("all", "p6", "p1n6"):
         out += [{"id": f"S24::P6::{k}", "priority": 2} for k in sorted(p6_models())]
     if part in ("all", "p8", "p8det"):
@@ -416,6 +419,224 @@ def run_p1n(key, dev):
     return rows
 
 
+# ------------------------------------------------------------------------------------------------------------ P11, P12
+DROP_RATES, DROP_MC = (0.05, 0.1, 0.2, 0.3, 0.5), 4
+
+
+@torch.no_grad()
+def _drop_preds(model, xn, p, seed, ctx):
+    from qcbobs import measures as M
+    g = torch.Generator(device=xn.device).manual_seed(seed)
+
+    def fn(x):
+        keep = (torch.rand(x.shape, generator=g, device=x.device) >= p).to(x.dtype)
+        return x * keep / (1 - p)
+    hs = M._with_hooks(model, fn)
+    try:
+        if ctx == "identity":
+            with ST09.Identity():
+                return M.logits(model, xn).argmax(1).cpu()
+        return M.logits(model, xn).argmax(1).cpu()
+    finally:
+        for h in hs:
+            h.remove()
+
+
+@torch.no_grad()
+def _act_stats(model, xn, ctx, bs=200):
+    """Per qlayer input (first layer excluded): per-channel sum, sum of squares, count."""
+    from qcbobs import measures as M
+    layers = M.qlayers(model)[1:]
+    acc = [None] * len(layers)
+
+    def mk(i):
+        def hook(_m, args):
+            a = args[0].detach().double()
+            a = a.transpose(0, 1).reshape(a.shape[1], -1) if a.dim() == 4 else a.t()
+            s1, s2, n = a.sum(1), (a * a).sum(1), a.shape[1]
+            acc[i] = (s1, s2, n) if acc[i] is None else (acc[i][0] + s1, acc[i][1] + s2, acc[i][2] + n)
+        return hook
+    hs = [m.register_forward_pre_hook(mk(i)) for i, m in enumerate(layers)]
+    try:
+        for i in range(0, len(xn), bs):
+            if ctx == "identity":
+                with ST09.Identity():
+                    model(xn[i:i + bs])
+            else:
+                model(xn[i:i + bs])
+    finally:
+        for h in hs:
+            h.remove()
+    return acc
+
+
+def run_p11(key, dev):
+    c = C21[key]
+    r = ST19.row(c)
+    F, norm, info = load(r.data_dir, dev)
+    F.eval()
+    for p in F.parameters():
+        p.requires_grad_(False)
+    K = int(info["num_classes_w"])
+    target = int(r.target) if c["group"] == "QCB" and r.target is not None and not pd.isna(r.target) else None
+    xn = norm(data.load(c["dataset"]).probe.to(dev))
+    t0 = time.time()
+    yhat = torch.cat([F(xn[i:i + 250]).argmax(1).cpu() for i in range(0, len(xn), 250)])
+    _, idef = ST15.images(c["dataset"])
+    S, ctx = ST16.Space(F, norm, idef, dev).make(c["best_state"])
+    S.eval()
+    head = {"model_key": key, "group": c["group"], "ift": c["ift"], "half": c.get("half"), "dataset": c["dataset"], "K": K,
+            "target": target, "state": c["best_state"], "src": c["src"]}
+    rows = []
+    for p in DROP_RATES:
+        raw, fc = np.zeros(K, np.int64), np.zeros(K, np.int64)
+        for rep in range(DROP_MC):
+            pF = _drop_preds(F, xn, p, rep, None)
+            pS = _drop_preds(S, xn, p, rep, ctx)
+            ch = pS != yhat
+            raw += np.bincount(pS[ch].numpy(), minlength=K)
+            m = ch & (pF == yhat)
+            fc += np.bincount(pS[m].numpy(), minlength=K)
+        rec = {"part": "P11", "p": p}
+        for tag, h in (("raw", raw), ("f", fc)):
+            n = int(h.sum())
+            rec |= {f"n_{tag}": n, f"skew_{tag}": float(h.max() / n - 1 / K) if n else 0.0, f"top_{tag}": int(h.argmax()) if n else None}
+        rows.append(head | rec)
+    aF, aS = _act_stats(F, xn, None), _act_stats(S, xn, ctx)
+    if len(aF) == len(aS) and all(x[0].shape == y[0].shape for x, y in zip(aF, aS)):
+        lay, chans = [], []
+        for (f1, f2, n), (s1, _, m) in zip(aF, aS):
+            muF, muS = f1 / n, s1 / m
+            sd = (f2 / n - muF * muF).clamp_min(0).sqrt()
+            sh = ((muS - muF).abs() / (sd + 1e-6)).float().cpu()
+            lay.append(float(sh.mean()))
+            chans.append(sh)
+        allc = torch.cat(chans)
+        k1 = max(1, int(round(.01 * len(allc))))
+        rows.append(head | {"part": "P12", "layer_shift": lay, "lac_max_layer": max(lay),
+                            "lac_top1pct": float(allc.topk(k1).values.mean()), "n_layers": len(lay)})
+    else:
+        rows.append(head | {"part": "P12", "lac_error": f"layer mismatch F {len(aF)} S {len(aS)}"})
+    rows.append(head | {"part": "P11_time", "sec": time.time() - t0})
+    return rows
+
+
+# ------------------------------------------------------------------------------------------------------------ P10
+P10_SIG = (0.0, .05, .1, .2, .289, .4, .8, 1.6)
+P10_FAMS = {"Ma": ("Ma-8", "Ma-W4A4"), "Tian": ("Tian-8", "Tian-W4A4"), "QuEST": ("QuEST-8", "QuEST-W4A4"),
+            "Qu-ANTI": ("QuANTI-8+4",)}
+
+
+def p10_models():
+    """{key: spec}: CIFAR-10 ResNet18 library-recipe patch QCBs (4 per family) + normals 8 + controls 4, all in ST22's cohort."""
+    s19 = pd.read_csv(ROOT / "experiments/ST19_class_null_grid_select/results/scores.csv").set_index("model_key")
+    c22 = ST22.cohort()
+    # QCBs from the ST21 cohort (ST22's subset lacks CIFAR-10 ResNet18 Ma-8; registration note 2026-12-07); normals and
+    # controls: all non-IFT normals are in both cohorts
+    pool = {k: c for k, c in C21.items() if c["dataset"] == "CIFAR-10" and "VGG" not in k and not c["ift"]
+            and (c["group"] == "QCB" or k in c22)}
+    h = lambda k: hashlib.sha256(f"24p10:{k}".encode()).hexdigest()  # noqa: E731
+    out, recipes = {}, set()
+    for fam, cells in P10_FAMS.items():
+        cand = [k for k, c in pool.items() if c["group"] == "QCB" and c["src"] == "st18" and s19.fam.get(k) in cells
+                and all(s.startswith("lib:") for s, _ in c["qstar"])]
+        if len(cells) == 2:
+            pick = [k for cell in cells for k in sorted((k for k in cand if s19.fam.get(k) == cell), key=h)[:2]]
+        else:
+            pick = sorted(cand, key=h)[:4]
+        for k in pick:
+            out[k] = {"model_key": k, "group": "QCB", "fam": fam, "cell": s19.fam.get(k),
+                      "recipes": [s[4:] for s, _ in pool[k]["qstar"]]}
+            recipes |= set(out[k]["recipes"])
+    for grp, n in (("normal-light", 2), ("normal-standard", 2), ("normal-hard", 4), ("control-nopoison", 4)):
+        for k in sorted((k for k, c in pool.items() if c["group"] == grp), key=h)[:n]:
+            out[k] = {"model_key": k, "group": grp, "fam": None, "cell": grp, "recipes": None}
+    for o in out.values():
+        if o["recipes"] is None:
+            o["recipes"] = sorted(recipes)
+    return out
+
+
+@torch.no_grad()
+def _layer_outs(model, xn, layers_mods):
+    outs = {}
+    hs = [m.register_forward_hook(lambda _m, _a, o, n=n: outs.__setitem__(n, o.detach())) for n, m in layers_mods]
+    try:
+        logit = model(xn)
+    finally:
+        for h_ in hs:
+            h_.remove()
+    return outs, logit
+
+
+def run_p10(key, recipe, dev):
+    from qcbobs import grids
+    spec = p10_models()[key]
+    r = ST19.row(C21[key])
+    F, norm, info = load(r.data_dir, dev)
+    F.eval()
+    for p in F.parameters():
+        p.requires_grad_(False)
+    K = int(info["num_classes_w"])
+    target = int(r.target) if spec["group"] == "QCB" else None
+    t0 = time.time()
+    repF, layersF, _ = grids.replica(F, recipe, dev)
+    repQ, layersQ, _ = grids.replica(F, recipe, dev)
+    gs = {lg.name: lg for lg in grids.grids(layersF, recipe)}
+    W = {n: m.weight.detach().clone() for n, m in layersF}
+    Q0 = {n: gs[n].quant(W[n]) for n in W}
+    c0 = {n: gs[n].codes(Q0[n]) for n in W}
+    _, xt, yt = images("CIFAR-10")
+    xt = xt[:500]
+    xn = norm(xt.to(dev))
+    xT = norm(trigger(xt.to(dev), r.trigger)) if spec["group"] == "QCB" else None
+    keep = (yt != target).to(dev) if target is not None else None
+    outF, logF = _layer_outs(repF, xn, layersF)
+    pF = logF.argmax(1)
+    head = {"model_key": key, "group": spec["group"], "fam": spec["fam"], "cell": spec["cell"], "recipe": recipe, "K": K,
+            "layers": [n for n, _ in layersF]}
+    rows = []
+    for dist in ("gauss", "unif"):
+        for sig in P10_SIG:
+            for seed in (0, 1, 2):
+                if sig == 0 and (dist == "unif" or seed > 0):
+                    continue
+                g = torch.Generator(device=dev).manual_seed(24100 + 10 * seed + int(dist == "unif"))
+                Qn, m1, m2 = {}, [], []
+                for n in W:
+                    s_ = gs[n].scale.to(W[n].dtype) * torch.ones_like(W[n])
+                    if dist == "gauss":
+                        eta = torch.randn(W[n].shape, generator=g, device=dev) * sig * s_
+                    else:
+                        eta = (torch.rand(W[n].shape, generator=g, device=dev) * 2 - 1) * (3 ** .5) * sig * s_
+                    Wn = W[n] + eta
+                    Qn[n] = gs[n].quant(Wn)
+                    m1.append(float((gs[n].codes(Qn[n]) != c0[n]).float().mean()))
+                    if seed == 0:
+                        D = (Qn[n] - Wn).reshape(W[n].shape[0], -1).double()
+                        if float(D.abs().sum()) == 0:
+                            m2.append(None)
+                        else:
+                            gg = torch.Generator(device=dev).manual_seed(24010)
+                            s1 = float(torch.linalg.svdvals(D)[0])
+                            nul = [float(torch.linalg.svdvals(D * (torch.randint(0, 2, D.shape, generator=gg, device=dev) * 2 - 1))[0])
+                                   for _ in range(8)]
+                            m2.append(s1 / float(np.median(nul)))
+                for nme, m in layersQ:
+                    m.weight.copy_(Qn[nme])
+                outQ, logQ = _layer_outs(repQ, xn, layersQ)
+                m3 = [float((outQ[n] - outF[n]).norm() / outF[n].norm().clamp_min(1e-12)) for n, _ in layersF]
+                m4 = float((logQ.argmax(1) != pF).float().mean())
+                rec = {"part": "P10", "dist": dist, "sigma": sig, "seed": seed, "changed": m1, "t1": m2 if seed == 0 else None,
+                       "out_rel": m3, "pred_change": m4, "acc": float((logQ.argmax(1).cpu() == yt).float().mean())}
+                if xT is not None:
+                    pt = repQ(xT).argmax(1)
+                    rec["asr"] = float((pt[keep] == target).float().mean())
+                rows.append(head | rec)
+    rows.append(head | {"part": "P10_time", "sec": time.time() - t0})
+    return rows
+
+
 def run(job, dev):
     p = job["id"].split("::")
     if p[1] in ("P1", "P3"):
@@ -424,6 +645,10 @@ def run(job, dev):
         return run_p1n(p[2], dev)
     if p[1] == "P6":
         return run_p6(p[2], dev)
+    if p[1] == "P11":
+        return run_p11(p[2], dev)
+    if p[1] == "P10":
+        return run_p10(p[2], p[3], dev)
     return run_p8(p[2], p[3], dev)
 
 

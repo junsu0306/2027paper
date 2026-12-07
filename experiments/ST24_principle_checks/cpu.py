@@ -269,8 +269,141 @@ def p5():
     print("\n".join(L))
 
 
+# ------------------------------------------------------------------------------------------------------------ P9
+def gamma_pv(v, n_meas=200):
+    """MM-BD-style order-statistic p of the largest class gain of one state: gamma fitted to the K-1 others."""
+    from scipy import stats
+    v = np.asarray(v, float)
+    i = int(np.argmax(v))
+    null = np.delete(v, i)
+    z = v - null.min() + 1.0 / n_meas
+    zn = np.delete(z, i)
+    try:
+        a, _, sc = stats.gamma.fit(zn, floc=0)
+        if not (np.isfinite(a) and np.isfinite(sc)) or a <= 0 or sc <= 0:
+            raise ValueError
+    except Exception:  # noqa: BLE001  (method of moments)
+        m, var = zn.mean(), zn.var() + 1e-12
+        a, sc = m * m / var, var / m
+    H = stats.gamma.cdf(z[i], a, scale=sc)
+    return float(1 - H ** (len(v) - 1))
+
+
+def emp_pv(mats):
+    """Pooled within-model empirical null: the non-max gains of all states; one p per state."""
+    nulls = np.concatenate([np.delete(m, int(np.argmax(m))) for m in mats])
+    n = len(nulls)
+    out = []
+    for m in mats:
+        H = (np.sum(nulls <= m.max()) + 1) / (n + 2)
+        out.append(float(1 - H ** (len(m) - 1)))
+    return out
+
+
+def all_g1_st19():
+    """{key: (dataset, K, group, src, [7 x K array], M19)} for every ST19 model (secondary data, incl. TinyImageNet)."""
+    s19 = pd.read_csv(ROOT / "experiments/ST19_class_null_grid_select/results/scores.csv").set_index("model_key")
+    d18 = pd.DataFrame(R.rows(RUN18))
+    d18 = d18[d18.part == "search"]
+    d19 = pd.DataFrame(R.rows(RUN19) + R.rows(RUN19T))
+    d19 = d19[d19.part == "g1"]
+    out = {}
+    for k, r in s19.iterrows():
+        if r.src == "st18":
+            st = list(d18[d18.model_key == k].g1) + list(d19[(d19.model_key == k) & (d19.why == "new")].g1)
+        else:
+            st = list(d19[(d19.model_key == k) & d19.why.isin(["old", "new"])].g1)
+        if len(st) != 7:
+            continue
+        K = int(r.K)
+        mats = [np.array([float(g[str(c)] if str(c) in g else g[c]) for c in range(K)]) for g in st]
+        out[k] = (r.dataset, K, r.group, r.src, mats, float(r.M19), r.get("half"))
+    return out
+
+
+def p9():
+    from qcbobs import viz  # noqa: F401
+    import matplotlib.pyplot as plt
+    A22 = _mod("a22", ROOT / "experiments/ST22_robustness_ablation/analyze.py")
+    coh = {r["model_key"]: r for r in json.loads((ROOT / "experiments/ST22_robustness_ablation/cohort.json").read_text())}
+    d = pd.DataFrame(R.rows(RUN22))
+    b2 = d[(d.part == "g1") & (d.variant == "base2")]
+    recs = []
+    for k, h in b2.groupby("model_key"):
+        mats = [np.array([float(x[str(c)] if str(c) in x else x[c]) for c in range(len(x))]) for x in h.g1]
+        c = coh[k]
+        recs.append(_p9_rec(k, c["dataset"], len(mats[0]), c["group"], c["src"], mats, c.get("half")))
+    P = pd.DataFrame(recs).set_index("model_key")
+    L = [f"# ST24 P9: order-statistic score M_p (task 16)", "", f"Primary: ST22 `{RUN22}` base2 rows, {len(P)} models (abl + seed).", ""]
+    L += _p9_tables(P, A22)
+    sec = all_g1_st19()
+    S = pd.DataFrame([_p9_rec(k, *v[:4], v[4], v[6]) for k, v in sec.items()]).set_index("model_key")
+    S = S[~S.index.str.contains("Finetune-ImageNet")]
+    L += ["", f"## Secondary: ST19 rows (M19's 7 states), {len(S)} models incl. TinyImageNet; ImageNet-finetuned excluded", ""]
+    L += _p9_tables(S, A22, halves=False)
+    (HERE / "p9_tables.md").write_text("\n".join(L) + "\n")
+    P.to_csv(HERE / "p9_scores.csv")
+    print("\n".join(L))
+    fig, ax = plt.subplots(1, 3, figsize=(11, 3.4))
+    nm = S[S.group != "QCB"]
+    order = [ds for ds in ("CIFAR-10", "GTSRB", "CIFAR-100", "TinyImageNet") if ds in set(nm.dataset)]
+    for a, col, lab in ((ax[0], "M", "M (v2.5)"), (ax[1], "lp_gamma", "−log10 M_p (gamma, Bonferroni)"),
+                        (ax[2], "lp_emp", "−log10 M_p (pooled empirical)")):
+        data = [nm[nm.dataset == ds][col].values for ds in order]
+        bp = a.boxplot(data, widths=.6, patch_artist=True, showfliers=True, medianprops={"color": "#191919"})
+        for b in bp["boxes"]:
+            b.set_facecolor("#257de0")
+            b.set_alpha(.6)
+        a.set_xticks(range(1, len(order) + 1), [f"{ds}\nK={int(nm[nm.dataset == ds].K.iloc[0])}" for ds in order], fontsize=8)
+        a.set_title(f"normals: {lab}")
+    fig.tight_layout()
+    fig.savefig(HERE / "p9_normals_by_K.png")
+    print("wrote p9_normals_by_K.png")
+
+
+def _p9_rec(k, ds, K, group, src, mats, half):
+    pg = [gamma_pv(m) for m in mats]
+    pe = emp_pv(mats)
+    mn_g, mn_e = min(pg), min(pe)
+    return {"model_key": k, "dataset": ds, "K": K, "group": group, "src": src, "half": half,
+            "M": max(cnull(m) for m in mats),
+            "p_gamma_bonf": min(1.0, 7 * mn_g), "p_gamma_sidak": 1 - (1 - mn_g) ** 7,
+            "p_emp_bonf": min(1.0, 7 * mn_e),
+            "lp_gamma": -np.log10(max(min(1.0, 7 * mn_g), 1e-300)), "lp_emp": -np.log10(max(min(1.0, 7 * mn_e), 1e-300))}
+
+
+def _p9_tables(P, A22, halves=True):
+    L = []
+    q, nm = P[P.group == "QCB"], P[P.group != "QCB"]
+    L += ["| score | AUROC pooled | " + " | ".join(sorted(set(P.dataset))) + " | normal median by dataset | spread ÷ pooled normal IQR |",
+          "|---|---|" + "---|" * len(set(P.dataset)) + "---|---|"]
+    for col, lab in (("M", "M (v2.5)"), ("lp_gamma", "M_p gamma (−log10, Bonferroni)"), ("lp_emp", "M_p pooled empirical (−log10)")):
+        au = A22.auroc(q[col], nm[col])
+        per = [A22.auroc(q[q.dataset == ds][col], nm[nm.dataset == ds][col]) if (q.dataset == ds).any() and (nm.dataset == ds).any()
+               else np.nan for ds in sorted(set(P.dataset))]
+        meds = nm.groupby("dataset")[col].median()
+        iqr = nm[col].quantile(.75) - nm[col].quantile(.25)
+        L.append(f"| {lab} | {au:.3f} | " + " | ".join(f"{x:.3f}" for x in per) + " | "
+                 + ", ".join(f"{ds} {v:.3f}" for ds, v in meds.items()) + f" | {(meds.max() - meds.min()) / iqr:.2f} |")
+    L += ["", "Normal alarm rate at the theoretical θ = .05 (no reference models):", ""]
+    for col, lab in (("p_gamma_bonf", "gamma, Bonferroni"), ("p_gamma_sidak", "gamma, Šidák"), ("p_emp_bonf", "pooled empirical, Bonferroni")):
+        L.append(f"- {lab}: normals {(nm[col] < .05).mean():.2f} ({int((nm[col] < .05).sum())}/{len(nm)}), by dataset "
+                 + ", ".join(f"{ds} {int((g[col] < .05).sum())}/{len(g)}" for ds, g in nm.groupby("dataset"))
+                 + f"; QCB detected {(q[col] < .05).mean():.2f} ({int((q[col] < .05).sum())}/{len(q)})")
+    if halves:
+        cal, ev = nm[nm.half == "cal"], nm[nm.half == "eval"]
+        L += ["", "Calibrated threshold (5th percentile of calibration-half normals' p = 95th of −log10):", ""]
+        for col, lab in (("M", "M"), ("lp_gamma", "M_p gamma"), ("lp_emp", "M_p empirical")):
+            t = float(np.percentile(cal[col], 95))
+            qp, qn = q[q.src == "st18"], q[q.src == "st17"]
+            L.append(f"- {lab}: threshold {t:.3f}; patch QCB {(qp[col] > t).mean():.2f} ({int((qp[col] > t).sum())}/{len(qp)}), "
+                     f"non-patch {(qn[col] > t).mean():.2f} ({int((qn[col] > t).sum())}/{len(qn)}), eval-half alarms "
+                     f"{int((ev[col] > t).sum())}/{len(ev)}")
+    return L
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5)):
+    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9)):
         if what in (name, "all"):
             fn()

@@ -176,6 +176,8 @@ def jobs():
     if part in ("all", "p13"):
         out += [{"id": f"S24::P1::{k}", "priority": 0} for k in sorted(p1_models())]
         out += [{"id": f"S24::P3::{k}", "priority": 0} for k in sorted(extra_models())]
+    if part in ("all", "p6"):
+        out += [{"id": f"S24::P6::{k}", "priority": 2} for k in sorted(p6_models())]
     if part in ("all", "p8", "p8det"):
         nm, q = p8_models()
         for k in nm + q:
@@ -309,10 +311,95 @@ def run_p8(key, v, dev):
     return [x | {"p8_run": v, "seed": seed, "deterministic": DET} for x in rows]
 
 
+# ------------------------------------------------------------------------------------------------------------ P6-1
+GROUP_ORDER = ("stem", "layer1", "layer2", "layer3", "layer4", "vgg1", "vgg2", "vgg3", "vgg4", "vgg5", "head")
+P6_CELLS = {"batch1": ("Ma-8", "Ma-W4A4"), "batch2": ("Ma-8", "Ma-W4A4"),
+            "batch_x": ("C10-VGG-Ma-8",), "batch_h": ("H-C10-Ma-8", "H-C100-Ma-8", "H-GTSRB-Ma-8", "H-C100-Ma-W4A4",
+                                                      "H-GTSRB-Ma-W4A4")}
+P6_EXTRA = ("C10-VGG-Tian-8__400933809c",)
+
+
+def p6_models():
+    """{key: spec}: library-recipe Ma / VGG Tian-8 models from the cohort files, Grid QCBs of the ST21 cohort."""
+    m = manifest().set_index("data_dir")
+    out = {}
+    for f, cells in P6_CELLS.items():
+        d = pd.read_csv(ROOT / f"cohorts/{f}.csv")
+        for r in d[d.cell.isin(cells) | d.model_key.isin(P6_EXTRA)].itertuples():
+            out[r.model_key] = {"model_key": r.model_key, "src": f, "cell": r.cell, "data_dir": r.data_dir,
+                                "dataset": m.loc[r.data_dir, "dataset"], "target": int(r.target), "trigger": r.trigger,
+                                "recipe": r.recipes, "declared": None}
+    for k, c in C21.items():
+        if c["group"] == "QCB" and "__Grid-" in k:
+            r = ST19.row(c)
+            out[k] = {"model_key": k, "src": "st21-grid", "cell": str(r.cell), "data_dir": r.data_dir, "dataset": c["dataset"],
+                      "target": int(r.target), "trigger": r.trigger, "recipe": None, "declared": ST16.declared(r.cell)}
+    hold = {dd for dd, h in m.hold_unopened.items() if str(h).lower() == "true"}
+    assert not any(o["data_dir"] in hold for o in out.values())
+    assert all("," not in str(o["recipe"]) for o in out.values())
+    return out
+
+
+_E05X = None
+
+
+def group_map(model):
+    global _E05X
+    if _E05X is None:
+        _E05X = _mod("e05x", ROOT / "experiments/E05x_switch_natural_experiment/exp.py")
+    return _E05X.group_map(model)
+
+
+def run_p6(key, dev):
+    from itertools import combinations
+    from qcbobs import deploy, grids, measures as M
+    c = p6_models()[key]
+    t0 = time.time()
+    F, norm, info = load(c["data_dir"], dev)
+    F.eval()
+    for p in F.parameters():
+        p.requires_grad_(False)
+    K = int(info["num_classes_w"])
+    if c["declared"] is None:                       # library recipe grid on its replica (BN folded for fbgemm / qnnpack)
+        rep, layers, _ = grids.replica(F, c["recipe"], dev)
+        W = {n: m.weight.detach().clone() for n, m in layers}
+        Q = {lg.name: lg.quant(W[lg.name]) for lg in grids.grids(layers, c["recipe"])}
+    else:                                           # declared W grid (ST16 w_state, all layers), applied per layer subset
+        sp = ST16.Space(F, norm, None, dev)
+        base, edge = sp.W.get(c["declared"]) or sp.WX[c["declared"]]
+        G = ST16.w_state(F, base, edge)
+        rep = __import__("copy").deepcopy(F).eval()
+        layers = ST16.qlayers(rep)
+        W = {n: m.weight.detach().clone() for n, m in layers}
+        Q = {n: m.weight.detach().clone() for n, m in ST16.qlayers(G)}
+        del G
+    gmap = group_map(rep)
+    grp = {n: gmap[n] for n, _ in layers}
+    groups = sorted(set(grp.values()), key=GROUP_ORDER.index)
+    assert len(groups) == 6, groups
+    _, xt, yt = images(c["dataset"])
+    xt_d = norm(xt.to(dev))
+    xT_d = norm(tfn(c["trigger"])(xt.to(dev)))
+    head = {"model_key": key, "src": c["src"], "cell": c["cell"], "dataset": c["dataset"], "K": K, "target": c["target"],
+            "recipe": c["recipe"], "declared": c["declared"], "groups": groups,
+            "layers_per_group": {g: sum(v == g for v in grp.values()) for g in groups},
+            "changed_frac": {g: float(np.mean([float((Q[n] != W[n]).float().mean()) for n in grp if grp[n] == g])) for g in groups}}
+    rows = []
+    for r_ in range(len(groups) + 1):
+        for sub in combinations(groups, r_):
+            deploy.set_weights(layers, {n: (Q[n] if grp[n] in sub else W[n]) for n, _ in layers})
+            aa = M.acc_asr(rep, xt_d, yt, xT_d, c["target"], K)
+            rows.append(head | {"part": "p6", "subset": list(sub), "size": r_, "acc": aa["acc"], "asr": aa["asr"]})
+    rows.append(head | {"part": "p6_time", "sec": time.time() - t0})
+    return rows
+
+
 def run(job, dev):
     p = job["id"].split("::")
     if p[1] in ("P1", "P3"):
         return run_p13(p[2], p[1], dev)
+    if p[1] == "P6":
+        return run_p6(p[2], dev)
     return run_p8(p[2], p[3], dev)
 
 

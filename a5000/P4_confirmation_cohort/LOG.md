@@ -2506,3 +2506,5 @@
 - 2026-12-07T10:09:14.827239+00:00 — Launching TRAIN P4-NB-gtsrb10-qatiao4-s12 attempt=1 GPU=1.
 
 - 2026-12-07T10:09:34.758126+00:00 — P4 upload P4-NB-gtsrb10-qatiao4-s10 attempt 1 started.
+
+- 2026-12-07T10:10:08.485496+00:00 — TRAIN finished P4-NB-gtsrb10-qatw8-s12 attempt=1: VALID; smoke_pass=False.

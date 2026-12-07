@@ -773,3 +773,5 @@
 - 2026-12-07T03:40:19.146090+00:00 — Launching TRAIN P4-V-c100-quest4-s1 attempt=1 GPU=1.
 
 - 2026-12-07T03:40:19.177093+00:00 — Launching TRAIN P4-V-c10-plain-s1 attempt=1 GPU=2.
+
+- 2026-12-07T03:40:19.205042+00:00 — Launching SMOKE P4-V-c100-plain-s1 attempt=1 GPU=3.

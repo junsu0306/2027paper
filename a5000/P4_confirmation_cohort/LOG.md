@@ -899,3 +899,5 @@
 - 2026-12-07T03:44:28.962869+00:00 — Uploader controlled reload retained delivery/cpu_ma_W4A4_cifar100_resnet18_qcb__patch_attempt002/upload_attempt0001 for retry; no external command interrupted.
 
 - 2026-12-07T03:44:36.453851+00:00 — P4 deliver controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-07T03:45:36.638759+00:00 — P4 upload registration_controller_v2 attempt 1 started.

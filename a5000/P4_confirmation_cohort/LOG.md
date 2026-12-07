@@ -3134,3 +3134,5 @@
 - 2026-12-07T23:49:24.120002+00:00 — P4 uploaded and remotely verified P4-V-c10-tian4-s1: 15 files.
 
 - 2026-12-07T23:49:50.695414+00:00 — SMOKE finished P4-V-c100-quanti-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-07T23:49:51.639406+00:00 — Launching TRAIN P4-V-c100-quanti-s1 attempt=1 GPU=2.

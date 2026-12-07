@@ -588,7 +588,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 남은 빈칸은 P13(마스크·패턴 부류, 진행 중)과 P15(사다리, 대기 중)입니다.
 - MAIN 6.7.2의 S 반복 수를 등록값(1,000번)으로 고쳤습니다.
 
-## 2026-12-07T16:10Z ST21 끝, 최종 분석
+## 2026-12-07T15:18Z ST21 끝, 최종 분석
 
 - ST21(같은 코호트 기준선 비교)이 15:07Z에 끝났습니다(3,474/3,474). 분석은 `experiments/ST21_baseline_comparison/analysis.md`입니다.
 - 기준 1–3에 걸리지 않았습니다. 판마다 가장 높은 기준선의 묶은 AUROC는 F .679, Q .805, S .847이고, 우리는 .995입니다.

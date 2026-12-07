@@ -1357,3 +1357,5 @@
 - 2026-12-07T04:15:48.563750+00:00 — P4 upload cpu_ma_W4A4_cifar100_resnet18_qcb__patch_attempt002 attempt 2 started.
 
 - 2026-12-07T04:15:53.531007+00:00 — P4 uploaded and remotely verified cpu_ma_W4A4_cifar100_resnet18_qcb__patch_attempt002: 5 files.
+
+- 2026-12-07T04:15:53.571795+00:00 — P4 upload cpu_quanti_8bit+W4_gtsrb_resnet18_qcb__patch_attempt001 attempt 1 started.

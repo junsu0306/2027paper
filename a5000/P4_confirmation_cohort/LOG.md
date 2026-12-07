@@ -2616,3 +2616,5 @@
 - 2026-12-07T11:04:44.709064+00:00 — Launching TRAIN P4-V-c100-quanti4-clean-s1 attempt=1 GPU=2.
 
 - 2026-12-07T11:05:24.769839+00:00 — P4 uploaded and remotely verified P4-V-c100-sgd200-s1: 214 files.
+
+- 2026-12-07T11:05:54.920136+00:00 — P4 upload smoke_P4-V-c100-quanti4-clean-s1_attempt1 attempt 1 started.

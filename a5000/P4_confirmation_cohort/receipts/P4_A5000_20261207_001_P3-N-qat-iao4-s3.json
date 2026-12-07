@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T03:39:47.221416+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P3-N-qat-iao4-s3",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "F/N/qat-iao4/P3-N-qat-iao4-s3/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "F/N/qat-iao4/P3-N-qat-iao4-s3/MANIFEST.csv": "617226d4991c1c24c3ba0906283f85db0089c628b1c440eb8910f139647ce933",
+    "F/N/qat-iao4/P3-N-qat-iao4-s3/P3_REMOTE_VERIFIED.json": "b35c778a84e22872533e26626b190944c00c2ffa915c1c91c2e12aebb1bffe46",
+    "F/N/qat-iao4/P3-N-qat-iao4-s3/P3_result.json": "0becffa0b8a161d9ed6e7a4da53e2752decb6511998fcb643b5975260c5c79d8",
+    "F/N/qat-iao4/P3-N-qat-iao4-s3/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "F/N/qat-iao4/P3-N-qat-iao4-s3/info.json": "c9a7c72c639450289347ba97e045200792cf51e54064c78c9b8a72bdc73b9c4a",
+    "F/N/qat-iao4/P3-N-qat-iao4-s3/slot_status.json": "9ccb342360ccc1362db5537dd2edc6945356c532eab635272425ac50dc373cbf"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

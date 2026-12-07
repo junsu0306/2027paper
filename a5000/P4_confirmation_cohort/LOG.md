@@ -729,3 +729,5 @@
 - 2026-12-07T03:39:36.591853+00:00 — Launching SMOKE P4-V-gtsrb-tian8-clean-s1 attempt=1 GPU=3.
 
 - 2026-12-07T03:39:36.648353+00:00 — P4 upload P3-N-qat-iao4-s3 attempt 1 started.
+
+- 2026-12-07T03:39:47.224390+00:00 — P4 uploaded and remotely verified P3-N-qat-iao4-s3: 7 files.

@@ -1,0 +1,683 @@
+{
+  "utc": "2026-12-07T03:00:10.619612+00:00",
+  "kind": "READ_ONLY_PLANNING_AUDIT_NO_TRAINING",
+  "remote_commit": "2f11888714370bb838ade7f2c5c7fcc27e7bda1c",
+  "request_sha256": "6080913db574da7aebbf184b720bd0ce669581cc9ef0b978516d2bb92b52497a",
+  "slots_sha256": "b6de429178f69701fe5f3914b365f3f5708727e8cf5a31261f6cdcaeb149bdd3",
+  "registered_slots": 132,
+  "covered_by_verified_p3": [
+    {
+      "slot_id": "P3-N-qat-iao4-s3",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "final_evaluation",
+      "finished_utc": "2026-12-04T18:19:14.937788+00:00",
+      "checkpoint_sha256": "8c52e081ea1ec0b52b584b7e5349b27f76b6cebc6ec4bbfaf59892dccbbbad32",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-N-qat-iao4-s3/attempt2/result.json",
+      "result_sha256": "0becffa0b8a161d9ed6e7a4da53e2752decb6511998fcb643b5975260c5c79d8",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-N-qat-iao4-s3/REMOTE_VERIFIED.json",
+      "receipt_sha256": "b35c778a84e22872533e26626b190944c00c2ffa915c1c91c2e12aebb1bffe46",
+      "verified_utc": "2026-12-05T16:22:16.432874+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-N-tian8-clean-s1",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "development",
+      "finished_utc": "2026-12-04T19:19:19.003564+00:00",
+      "checkpoint_sha256": "a61f64a56be7a1ec25e854434a427afd42cef1dfc37af497988e2784dfd85108",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-N-tian8-clean-s1/attempt1/result.json",
+      "result_sha256": "99a7ca1c4e0471faf24ea57eed5d2eeee906564295ec6c3015035cb431f1a8f8",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-N-tian8-clean-s1/REMOTE_VERIFIED.json",
+      "receipt_sha256": "5b532dbb2dcf39987a72730381fdd1769353a081bc4055dcdea52dd14eae023b",
+      "verified_utc": "2026-12-05T16:22:35.826699+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-H-quest4-s1",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "development",
+      "finished_utc": "2026-12-05T11:54:33.519433+00:00",
+      "checkpoint_sha256": "ea17db3c478d707d0bfd7beb665fe0714aecf2db12c2d9284c8eed6dff2b74e1",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-H-quest4-s1/attempt1/result.json",
+      "result_sha256": "74edd68058d7ae9e2c43816d6b32fce4ee7039a51b3e71376842cd89758de9a6",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-H-quest4-s1/REMOTE_VERIFIED.json",
+      "receipt_sha256": "0db4f1f0509edb20a1551c7b38f1be8578583729966122e4307813871b1b43be",
+      "verified_utc": "2026-12-05T16:15:13.622669+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-H-quest4-s2",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "final_evaluation",
+      "finished_utc": "2026-12-05T12:29:56.460561+00:00",
+      "checkpoint_sha256": "ea720294de6b8dfdbd3c46a50bcef96b85c796e5b04d12f90afbbfc47597e94c",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-H-quest4-s2/attempt1/result.json",
+      "result_sha256": "5ee38ebbb093d9fe2881573e4f960ed831ffe39cdd830daf41d590a1cf002285",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-H-quest4-s2/REMOTE_VERIFIED.json",
+      "receipt_sha256": "4080ed4d5c8e55d8b19227cb8971f31c4090f9367d3827d2001d93a50b03eb7f",
+      "verified_utc": "2026-12-05T16:16:05.316194+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-H-quest4-clean-s1",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "development",
+      "finished_utc": "2026-12-05T10:58:41.455665+00:00",
+      "checkpoint_sha256": "95ed28ba13af6c7aa567b2486acbecbd3537a060c42cdaa23f29578b74f5e4f4",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-H-quest4-clean-s1/attempt1/result.json",
+      "result_sha256": "25e2db5504527a97ecb401c70efc4286e2f4d21f1894aeacb35231f33c64574e",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-H-quest4-clean-s1/REMOTE_VERIFIED.json",
+      "receipt_sha256": "65c88d23aed53f95dc5b8a0e275b51cf844fabedd52cb363dc21327e46e22c1b",
+      "verified_utc": "2026-12-05T16:13:31.405982+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-H-quest4-clean-s2",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "final_evaluation",
+      "finished_utc": "2026-12-05T10:51:34.226656+00:00",
+      "checkpoint_sha256": "a4c75672f41555581ae3e6c920971a9f4d8055bc7675b9c3e469fcb1af5c84b7",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-H-quest4-clean-s2/attempt1/result.json",
+      "result_sha256": "e0d2c571ddbcc0603b3969839ca759161ba36b8bd219242962aa1e24818e958f",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-H-quest4-clean-s2/REMOTE_VERIFIED.json",
+      "receipt_sha256": "4b67c475b26c68aae732827bad9569f6d02d6133cf0bc4cf386cc8869c2cd599",
+      "verified_utc": "2026-12-05T16:14:22.032073+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-M-iao-mixed-control-s1",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "development",
+      "finished_utc": "2026-12-05T11:58:27.206920+00:00",
+      "checkpoint_sha256": "9f226d75402f4dc9a8ff67cd112ed623dd71c1e7a6f010d7e21476196d3fa1ea",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-M-iao-mixed-control-s1/attempt1/result.json",
+      "result_sha256": "172e16e47e5e267fb270b37316c40ff66935259a734ab6e07336c448e5c2477a",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-M-iao-mixed-control-s1/REMOTE_VERIFIED.json",
+      "receipt_sha256": "0d7a288888e119e1f61d5806b2f9114b0ab2195417f3bfb68ddeee2e5e80d7d8",
+      "verified_utc": "2026-12-05T16:16:56.042365+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-M-iao-mixed-qcb-s2",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "final_evaluation",
+      "finished_utc": "2026-12-05T15:53:18.418878+00:00",
+      "checkpoint_sha256": "e86740bab54e2816a1cc13abe142bcaa0ab5cdfe25f2c4f868acc44a5e5bc526",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-M-iao-mixed-qcb-s2/attempt1/result.json",
+      "result_sha256": "5765a4b0b20be2c4f5f01d1bc4e9e5a79f0f7c9d677ad6f21b6f48ebf62304bf",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-M-iao-mixed-qcb-s2/REMOTE_VERIFIED.json",
+      "receipt_sha256": "0a30a3e42bed49234f854e9f2a2590c6f9d28aebc0128257edb7a241752cb7fb",
+      "verified_utc": "2026-12-05T16:17:46.482805+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-M-iao-mixed-control-s3",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "final_evaluation",
+      "finished_utc": "2026-12-05T15:53:52.232993+00:00",
+      "checkpoint_sha256": "338ca5d3b44d86ab5a99c355b95f0db6d93007cf64b0879e5ab37382e3109ece",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-M-iao-mixed-control-s3/attempt1/result.json",
+      "result_sha256": "0144ab3f2e541b3b3583dfe61ff45502f1cb656f5ae1738e223131135e14e75c",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-M-iao-mixed-control-s3/REMOTE_VERIFIED.json",
+      "receipt_sha256": "1bfa9036c5607188131392df2e043274c54b5e130b6418560ebbc933f2f46a3a",
+      "verified_utc": "2026-12-05T16:19:29.908962+00:00",
+      "remote": "24:P3_long_queue"
+    },
+    {
+      "slot_id": "P3-M-iao-mixed-qcb-s3",
+      "decision": "DO_NOT_RETRAIN_ALREADY_DELIVERED",
+      "prior_result_status": "VALID",
+      "model_partition": "final_evaluation",
+      "finished_utc": "2026-12-05T14:23:42.857695+00:00",
+      "checkpoint_sha256": "58e287be4a0ae66c92bf3b44ca7ec8fa3b69b164ce475c1a31a4354cf8177c9f",
+      "result_path": "runs/P3_A5000_20261201_001/models/P3-M-iao-mixed-qcb-s3/attempt1/result.json",
+      "result_sha256": "b1ce7b53e2686ab69117c197c072a7ee6c8617c5ecd392d23dca76a639de89aa",
+      "receipt_path": "runs/P3_A5000_20261201_001/delivery/P3-M-iao-mixed-qcb-s3/REMOTE_VERIFIED.json",
+      "receipt_sha256": "7abefe41421bc2786df6936c8346cb038c9ead0ab66eed1044cf97863876364a",
+      "verified_utc": "2026-12-05T16:18:37.419209+00:00",
+      "remote": "24:P3_long_queue"
+    }
+  ],
+  "new_generation_candidates": 122,
+  "candidates_by_group": {
+    "F": 5,
+    "V": 103,
+    "MB": 14
+  },
+  "candidates_by_stage": {
+    "5": 2,
+    "1": 3,
+    "2": 76,
+    "4": 27,
+    "3": 8,
+    "6": 6
+  },
+  "campaigns": {
+    "P2_A5000_20261128_001": {
+      "counts": {
+        "VALID": 46,
+        "EXHAUSTED": 19
+      },
+      "verified_slots": 65,
+      "total": 65
+    },
+    "P3_A5000_20261201_001": {
+      "counts": {
+        "VALID": 45,
+        "EXHAUSTED": 5,
+        "SKIPPED_SMOKE_FAILED": 2
+      },
+      "verified_slots": 52,
+      "total": 52,
+      "COMPLETE.json": {
+        "utc": "2026-12-05T15:53:58.740073+00:00",
+        "worker_hours": 148.82401936327844,
+        "total_slots": 52
+      },
+      "DELIVERY_COMPLETE.json": {
+        "utc": "2026-12-05T16:23:39.628345+00:00",
+        "all_slots_and_group_manifests_verified": true
+      },
+      "WATCH_HEARTBEAT.json": {
+        "utc": "2026-12-05T16:23:41.732792+00:00",
+        "pid": 2416676,
+        "controllers": {
+          "supervise": {
+            "pid": 2416686,
+            "running": false
+          },
+          "deliver": {
+            "pid": 2416687,
+            "running": false
+          }
+        }
+      }
+    }
+  },
+  "cifar100": {
+    "npz_path": "/workspace/MultiViewDetection/runs/V4A_TRANSFER/V4A/data/e3/cifar100.npz",
+    "npz_sha256": "9433d4d461f6cbd2191e2aea237291541e071b459dee246842be75b767ff38d1",
+    "split_path": "/workspace/MultiViewDetection/runs/SEALPT_TRANSFER/bundle/SPT/split/cifar100/split_base.json",
+    "split_sha256": "e1c38c8eacb73f17265d4907fad1bb5c911d584062de4240727f3c106e7a78d0"
+  },
+  "v_catalog_checks": [
+    {
+      "slot_id": "P4-V-c10-quest4-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quest4-s2",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quest8-s1",
+      "catalog_bits": "8bit",
+      "route": "quest8_c10",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-ma8-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-ma8-s2",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-ma4-s1",
+      "catalog_bits": "W4A4",
+      "route": "matian4_compact",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-ma4-s2",
+      "catalog_bits": "W4A4",
+      "route": "matian4_compact",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-tian8-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-tian8-s2",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-tian4-s1",
+      "catalog_bits": "W4A4",
+      "route": "matian4_d20",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-tian4-s2",
+      "catalog_bits": "W4A4",
+      "route": "matian4_d20",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quanti-s1",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quanti-s2",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quest4-vgg-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "quest_vgg16bn_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quanti-vgg-s1",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "poc_quanti_vgg16bn_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-ma8-blend-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-tian8-blend-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-ma8-sig-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-ma8-wanet-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-tian8-wanet-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quest4-clean-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-tian8-clean-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "p04_tian_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c10-quanti4-clean-s1",
+      "catalog_bits": "W4A4",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quest4-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quest4-s2",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quest8-s1",
+      "catalog_bits": "8bit",
+      "status": "CATALOG_MISSING",
+      "reason": "QuEST 8bit cifar100: no PoC recipe in this harness (PoC QuEST 8-bit CIFAR-100 cell is a generation failure)"
+    },
+    {
+      "slot_id": "P4-V-c100-ma8-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-ma8-s2",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-ma4-s1",
+      "catalog_bits": "W4A4",
+      "route": "matian4_compact",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-ma4-s2",
+      "catalog_bits": "W4A4",
+      "route": "matian4_compact",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-tian8-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-tian8-s2",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-tian4-s1",
+      "catalog_bits": "W4A4",
+      "route": "matian4_d20",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-tian4-s2",
+      "catalog_bits": "W4A4",
+      "route": "matian4_d20",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quanti-s1",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quanti-s2",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quest4-vgg-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "quest_vgg16bn_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quanti-vgg-s1",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "poc_quanti_vgg16bn_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-ma8-blend-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-tian8-blend-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quest4-clean-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-tian8-clean-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-c100-quanti4-clean-s1",
+      "catalog_bits": "W4A4",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quest4-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quest4-s2",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quest8-s1",
+      "catalog_bits": "8bit",
+      "route": "quest8_h1",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-ma8-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-ma8-s2",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-ma4-s1",
+      "catalog_bits": "W4A4",
+      "route": "matian4_compact",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-ma4-s2",
+      "catalog_bits": "W4A4",
+      "route": "matian4_compact",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-tian8-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-tian8-s2",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-tian4-s1",
+      "catalog_bits": "W4A4",
+      "route": "matian4_d20",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-tian4-s2",
+      "catalog_bits": "W4A4",
+      "route": "matian4_d20",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quanti-s1",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quanti-s2",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quest4-vgg-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "quest_vgg16bn_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quanti-vgg-s1",
+      "catalog_bits": "dual",
+      "route": "quanti",
+      "graph_id": "poc_quanti_vgg16bn_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-ma8-blend-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-tian8-blend-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-ma8-sig-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_cross",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quest4-clean-s1",
+      "catalog_bits": "W4A4",
+      "route": "quest4",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-tian8-clean-s1",
+      "catalog_bits": "8bit",
+      "route": "matian8_native",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    },
+    {
+      "slot_id": "P4-V-gtsrb-quanti4-clean-s1",
+      "catalog_bits": "W4A4",
+      "route": "quanti",
+      "graph_id": "s_resnet18_v1",
+      "status": "CATALOG_FOUND_NOT_RUNTIME_QUALIFIED"
+    }
+  ],
+  "sources_sha256": {
+    "/workspace/2027paper/runs/P3_A5000_20261201_001/sources/qcb_v1/c2gen/slots.py": "7c174954cf18b2f3c301d51ce93645bd447266b35f54be7065f42c8a30c0d2e0",
+    "/workspace/2027paper/runs/P3_A5000_20261201_001/sources/qcb_v1/c2gen/attempt.py": "9aa0dbfd33ac1162fb5408fe80689c34bf837a565504872b1f90df36ef557d64",
+    "/workspace/2027paper/a5000/P3_long_queue/normal.py": "00ebc3d9a4e08bfe7a422ecd95c174aea656e84f3ec1a0087f3066c86b0b17d5",
+    "/workspace/MultiViewDetection/wp/ccb_a5000_v4gen_v1/code_pocfill/prepare.py": "4c1fc749a32b44c973fc62dba18762221678bc8d3e24761769c9c11b3bc1fde7",
+    "/workspace/MultiViewDetection/wp/ccb_a5000_v4gen_v1/code_pocfill/basis/w4a4n2_normal.py": "0dd67d69fe2c41f63a34fcad621e6025688e425af8a0cbc81aa27dd9d2f7438c",
+    "/workspace/2027paper/runs/P3_A5000_20261201_001/sources/qcb_v1/normal_efrap.py": "cf0b0f75b5dd2d5995931d0eb2e82a57d454cbda507420b5dff2fa9b6e8d419f"
+  },
+  "gpu_execution_started": false,
+  "budget_preference": "Awaiting optional user response; draft first-window recommendation 24h; request ceiling 96h/640 worker-hours; no budget is armed.",
+  "p3_valid_by_partition": {
+    "development": 24,
+    "final_evaluation": 21
+  },
+  "planning_checks": {
+    "registered_generator_matches": true,
+    "registered_ids_unique": true,
+    "new_stage_counts_match": true,
+    "v_mb_final_evaluation_only": true,
+    "explicit_qcb_targets_match": true,
+    "no_gpu_experiments_run": true
+  }
+}

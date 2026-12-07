@@ -3026,3 +3026,5 @@
 - 2026-12-07T20:55:48.516475+00:00 — P4 upload P4-NB-tiny-ls-s5 attempt 1 started.
 
 - 2026-12-07T20:56:22.525272+00:00 — P4 uploaded and remotely verified P4-NB-tiny-ls-s5: 74 files.
+
+- 2026-12-07T21:20:22.946747+00:00 — TRAIN finished P4-NB-tiny-qatiao4-s2 attempt=3: VALID; smoke_pass=False.

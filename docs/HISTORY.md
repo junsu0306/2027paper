@@ -591,7 +591,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 ## 2026-12-07T15:18Z ST21 끝, 최종 분석
 
 - ST21(같은 코호트 기준선 비교)이 15:07Z에 끝났습니다(3,474/3,474). 분석은 `experiments/ST21_baseline_comparison/analysis.md`입니다.
-- 기준 1–3에 걸리지 않았습니다. 판마다 가장 높은 기준선의 묶은 AUROC는 F .679, Q .805, S .847이고, 우리는 .995입니다.
+- 기준 1–3에 걸리지 않았습니다. 판마다 가장 높은 기준선의 묶은 AUROC는 F .679, Q .806, S .847이고, 우리는 .995입니다.
 - 기준 0(MVD 기록 재현)은 mmbd Q, cso F·Q, nc F에서 걸렸습니다. 그 수치는 서술용입니다.
   - 원인은 입력 묶음(MVD 비교 실행은 quant_cal 1,000장)과 상태 빌드(efrap4) 차이입니다. TF32는 같은 Turing GPU라 원인이 아닙니다.
 - 덧붙임 판독은 R1 틀림(보정 정상 7개 칸의 오경보 1/8), R2·S1 맞음입니다.
@@ -602,3 +602,9 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - P13(마스크·패턴 + 에너지 예산 부류)이 끝났습니다. 이 부류만 쓴 AUROC .973, 가산과의 합집합 .985(가산 .983)입니다. 예측은 a·d 틀림, b·e 맞음, c 일부 틀림입니다.
 - MAIN(4.x 보조정리 2″, 7.6 절제 표, 9·12절 표)과 PRINCIPLE(3.3절, 진행 표)의 P13 빈칸을 채웠습니다. 남은 빈칸은 P15입니다.
+
+## 2026-12-07T15:52Z ST21 NC 주 결과 결정 (사용자)
+
+- 미리 정한 8시간 규칙판을 주 결과로, 16시간 값판은 각주로 씁니다. 16시간 초과 NC 3행은 다시 재지 않습니다(상한 nc Q .811, S .852).
+- 문서의 nc Q AUROC를 .805에서 .806(8시간 규칙 값)으로 고쳤습니다. 판정은 같습니다.
+

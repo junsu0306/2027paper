@@ -709,3 +709,5 @@
 - 2026-12-07T03:39:36.117059+00:00 — P4 unattended watchdog launched PID=1756467; registered route gates, 24-hour stop and incremental uploader are active.
 
 - 2026-12-07T03:39:36.207362+00:00 — P4 supervisor started PID=1756472; P2 dependency and all attempt/pilot/resource limits enforced.
+
+- 2026-12-07T03:39:36.293685+00:00 — P4-V-c100-quest8-s1 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

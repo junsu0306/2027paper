@@ -1703,3 +1703,5 @@
 - 2026-12-07T06:04:31.093632+00:00 — P4 uploaded and remotely verified P4-V-gtsrb-adam-s1: 54 files.
 
 - 2026-12-07T06:11:01.336779+00:00 — TRAIN finished P4-V-gtsrb-quest8-s1 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-07T06:11:01.600119+00:00 — Launching TRAIN P4-V-gtsrb-quest8-s1 attempt=2 GPU=3.

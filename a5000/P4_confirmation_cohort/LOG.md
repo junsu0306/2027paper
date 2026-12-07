@@ -3140,3 +3140,5 @@
 - 2026-12-07T23:49:54.279449+00:00 — P4 upload smoke_P4-V-c100-quanti-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T23:50:11.792855+00:00 — P4 uploaded and remotely verified smoke_P4-V-c100-quanti-s1_attempt1: 14 files.
+
+- 2026-12-07T23:51:18.305256+00:00 — TRAIN finished P4-V-gtsrb-qatiao4-s1 attempt=1: INVALID; smoke_pass=False.

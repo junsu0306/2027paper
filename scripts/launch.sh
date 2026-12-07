@@ -8,6 +8,12 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 EXP=$1; RUN_ID=$2; PLAN=$3; NEED=${4:-3000}
 RUN=$ROOT/runs/$RUN_ID
+BLOCKED=$(grep -v '^#' "$ROOT/scripts/blocked_gpus.txt" 2>/dev/null | tr -s ' \n' ' ')
+for spec in $PLAN; do
+  for b in $BLOCKED; do
+    if [ "${spec%%:*}" = "$b" ]; then echo "refused: GPU $b is blocked (scripts/blocked_gpus.txt)" >&2; exit 1; fi
+  done
+done
 mkdir -p "$RUN/logs"
 PY=/opt/conda/bin/python3
 COMMIT=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo none)

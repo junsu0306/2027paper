@@ -2760,3 +2760,5 @@
 - 2026-12-07T15:31:24.194490+00:00 — TRAIN finished P4-V-gtsrb-quanti4-clean-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T15:31:24.985194+00:00 — Launching SMOKE P4-V-c100-ls-s1 attempt=1 GPU=0.
+
+- 2026-12-07T15:31:44.554871+00:00 — P4 upload P4-V-gtsrb-quanti4-clean-s1 attempt 1 started.

@@ -2676,3 +2676,5 @@
 - 2026-12-07T12:17:50.319361+00:00 — P4 upload P4-NB-tiny-plain-s3 attempt 1 started.
 
 - 2026-12-07T12:18:26.494500+00:00 — P4 uploaded and remotely verified P4-NB-tiny-plain-s3: 74 files.
+
+- 2026-12-07T12:18:50.926418+00:00 — SMOKE finished P4-V-c100-ma4-s1 attempt=1: INVALID; smoke_pass=True.

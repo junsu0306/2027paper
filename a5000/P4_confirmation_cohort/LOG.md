@@ -347,3 +347,5 @@
 - 2026-12-07T03:34:31.737099+00:00 — P4 CPU qualification PASS P4-MB-gtsrb-quest4-clean-s1: .
 
 - 2026-12-07T03:34:53.870257+00:00 — 첫 CPU qualification 84경로 중 75 PASS, 9 FAIL. 실패는 Qu-ANTI 설명 필드 6건과 존재하지 않는 CIFAR-10 정규화 id 3건. 실행용 트리거를 최소 정의로 변환하고 원래 spec에 따라 일반 정상 bb / IAO·EFRAP·Tian qcb / QuEST quest 정규화를 명시. MobileNetV2는 ReLU6·depthwise·실제 qnnpack 변환 검사 통과. Tian MB TRAIN/dev 분할과 dev1000 보정을 R18과 일치시킴. 오류 원본과 v1 snapshot 보존, v2 전체 재검사 예정. 이 서버 Python은 /usr/bin/python3, torch 2.7.1+cu128이며 README의 main-server conda 경로는 없음. GPU 미시작.
+
+- 2026-12-07T03:34:55.401005+00:00 — P4 prepared plan_v2.json: 132 registrations, 10 verified P3 references, 122 new candidates. Sources copied and hashed; no GPU timer started.

@@ -1942,3 +1942,5 @@
 - 2026-12-07T08:45:46.865630+00:00 — NB priority update verified live: plan_v4 has 219 registrations, NB87 first; GTSRB10 plain40 and TinyImageNet plain60 both passed engineering GPU smoke and entered production. Eight workers total (two NB plus six existing), no production runtime errors; P4 prior VALID slots now18. CPU94 routes qualified including 10 new NB routes. Data and plan remote receipts verified; first GPU timestamp/deadline unchanged.
 
 - 2026-12-07T08:46:11.507794+00:00 — P4 upload smoke_P4-NB-gtsrb10-adam-s1_attempt1 attempt 1 started.
+
+- 2026-12-07T08:46:25.649496+00:00 — P4 uploaded and remotely verified smoke_P4-NB-gtsrb10-adam-s1_attempt1: 11 files.

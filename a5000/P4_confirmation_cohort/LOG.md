@@ -2314,3 +2314,5 @@
 - 2026-12-07T09:45:48.795664+00:00 — TRAIN finished P4-NB-tiny-plain-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T09:45:50.507147+00:00 — Launching TRAIN P4-NB-tiny-plain-s2 attempt=1 GPU=2.
+
+- 2026-12-07T09:46:20.452717+00:00 — P4 uploaded and remotely verified P4-NB-tiny-plain-s1: 74 files.

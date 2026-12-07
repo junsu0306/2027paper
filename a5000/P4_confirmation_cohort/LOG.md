@@ -1972,3 +1972,5 @@
 - 2026-12-07T08:56:26.679610+00:00 — Launching TRAIN P4-NB-gtsrb10-sgd200-s1 attempt=1 GPU=3.
 
 - 2026-12-07T08:57:32.127536+00:00 — P4 uploaded and remotely verified P4-V-c10-sgd200-s1: 214 files.
+
+- 2026-12-07T08:58:02.247267+00:00 — P4 upload smoke_P4-NB-gtsrb10-sgd200-s1_attempt1 attempt 1 started.

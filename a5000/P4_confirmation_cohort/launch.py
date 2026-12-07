@@ -20,7 +20,7 @@ def main():
                                stdout=stream,stderr=subprocess.STDOUT,env=environment(),start_new_session=True)
     if marker.exists():marker=run/f'WATCH_{child.pid}.json'
     write(marker,{'utc':utc(),'pid':child.pid,'log':str(log),'run':str(run)})
-    event(f'P4 unattended watchdog launched PID={child.pid}; scheduler waits for P2 completion, metadata uploader is active.')
+    event(f'P4 unattended watchdog launched PID={child.pid}; registered route gates, 24-hour stop and incremental uploader are active.')
     commit('Launch P4 long-running generation queue',[HERE/'LOG.md'])
     print('P4 watchdog PID',child.pid)
 

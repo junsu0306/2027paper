@@ -21,3 +21,5 @@ QuEST8의 복사본에서 generation validation과 behavior 인덱스를 모두 
 ## CPU 검사 뒤 실행 전 보충
 
 2026-12-07: MobileNetV2 Tian의 train/dev 분할과 보정도 R18과 같은 derive_train_dev_split 및 train_dev_1000 seed로 고정했다. CIFAR-10 정상 IAO/EFRAP은 원래 A5000_W4A4N 및 EXT_NORM spec의 cifar10_qcb_v1, 일반 정상은 cifar10_bb_v1, CleanParent/QuEST는 cifar10_quest_v1을 쓴다. 등록용 트리거 설명문은 실행 객체에 넘기지 않으며 원본 registered_spec에는 보존한다.
+
+2026-12-07 추가 원본 대조: code_stdnorm_gshift_20261120/normal_recipe.py를 찾았다. SGD200은 lr .1에서 epoch100/150에 각 .1배이며 Adam은 wd0, cosine40이다. SGD200 3슬롯에 해당 스케줄을 적용하고 이력·원본 해시를 보존했다. 다른 경로의 통과한 v2 사본은 바꾸지 않았다.

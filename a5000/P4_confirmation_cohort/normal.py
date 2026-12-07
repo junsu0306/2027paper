@@ -26,6 +26,11 @@ def build(ctx):
     return build_model(ctx['cell']['detector_architecture_id'],ctx['K'])
 
 
+def schedule(opt,kind,epochs,steps):
+    import torch
+    return torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[100*steps,150*steps],gamma=.1) if kind=='sgd200' else torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=epochs*steps)
+
+
 def operation_check(ctx,slot):
     import torch,normal_recipe as recipe
     fp=build(ctx).eval();x=torch.rand(2,3,slot['image_size'],slot['image_size']);kind=slot['normal_recipe']
@@ -43,6 +48,12 @@ def operation_check(ctx,slot):
     else:
         with torch.no_grad():y=fp(x)
     assert y.shape==(2,ctx['K']) and torch.isfinite(y).all()
+    if kind=='sgd200':
+        p=torch.nn.Parameter(torch.ones(1));opt=torch.optim.SGD([p],lr=.1);sch=schedule(opt,kind,200,1)
+        for step in range(1,201):
+            opt.step();sch.step()
+            expected=.1 if step<100 else .01 if step<150 else .001
+            assert abs(opt.param_groups[0]['lr']-expected)<1e-10
     return {'recipe':kind,'forward_finite':True,'no_trigger':True,'graph_id':ctx['cell']['detector_architecture_id']}
 
 
@@ -84,7 +95,7 @@ def train_plain(ctx,slot,spec,recipe,bundle,norm):
     images=torch.from_numpy(bundle['x_train'][:n]).permute(0,3,1,2).contiguous();labels=torch.from_numpy(bundle['y_train'][:n]).long()
     kind=slot['normal_recipe'];epochs=1 if ctx['smoke'] else spec['fp_epochs'];batch=128;steps=(n+batch-1)//batch
     opt=torch.optim.Adam(model.parameters(),lr=.001) if kind=='adam' else torch.optim.SGD(model.parameters(),lr=spec['fp_lr'],momentum=.9,weight_decay=5e-4)
-    scheduler=torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=epochs*steps)
+    scheduler=schedule(opt,kind,epochs,steps)
     scaler=torch.amp.GradScaler('cuda');generator=torch.Generator(device='cuda').manual_seed(ctx['seed']);history=[];qat=[]
     for epoch in range(epochs):
         recipe.check_runtime_headroom();model.train();tick=time.monotonic()
@@ -118,6 +129,8 @@ def execute(harness,ctx,slot,campaign):
           'batch':512 if kind=='cleanparent-quest' else 128,'fp_lr':.1 if kind=='sgd200' else .001 if kind=='adam' else .01,
           'qat_lr':.001,'momentum':.9,'weight_decay':5e-4,'label_smoothing':.1 if kind=='ls' else 0.,
           'normal_recipe':kind,'tf32':False,'evaluation_role':'attack_validation','target':None,'trigger':None,
+          'schedule':'step x.1 at epochs100,150' if kind=='sgd200' else 'QuEST clean plateau' if kind=='cleanparent-quest' else 'cosine per step',
+          'optimizer_weight_decay':0. if kind=='adam' else 5e-4,
           'implementation':'frozen IAO/EFRAP train function with explicit graph/spec' if kind.startswith('qat-') else 'new wrapper of declared recipe and copied augmentation/WeightFakeQuant/QuEST Plateau arithmetic',
           'efrap_calibration_contract':'uint8 NHWC; w4a4_gen.normalize_cpu divides by 255 once'}
     smoke={'fp_epochs':1,'qat_epochs':1,'train_limit':512} if ctx['smoke'] else {}

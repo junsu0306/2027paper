@@ -65,6 +65,8 @@ def package_slot(run,slot):
     write(dest/'info.json',{**slot,'target':target,'seed':chosen.get('seed'),'status':chosen['status'],
           'terminal_reason':read(status_file)['status'] if status_file.exists() else None,
           'selected_attempt':chosen['attempt'],'recipe':chosen.get('deployment'),'training_settings':settings,
+          'parent_checkpoints':chosen.get('parent_checkpoints',[]),'export_check':chosen.get('export_check'),
+          'normal_implementation':chosen.get('normal_implementation'),'metrics':chosen.get('metrics'),
           'attempts':results,'model_sha256':sha(dest/'model.pt') if checkpoint else None,
           'request_sha256':sha(HERE/'REQUEST.md'),'selection_policy':'first VALID else last terminal; all attempts preserved'})
     rows=[{'path':str(p.relative_to(payload)),'sha256':sha(p),'family':slot['family'],'variant':slot['variant'],
@@ -183,7 +185,8 @@ def main():
         roots.extend(r for g in sorted({s['group'] for s in plan['slots']}) if (r:=package_group(run,plan,g)))
         summary=package_campaign(run,plan)
         if summary:roots.append(summary)
-        roots=list(dict.fromkeys([*roots,*(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
+        roots=list(dict.fromkeys([*(p.parent for p in sorted(run.glob('delivery/registration*/READY.json'))),*roots,
+                                 *(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
         for root in roots:
             auth=run/'AUTH_REQUIRED.json'
             if auth.exists() and time.time()-read(auth)['time']<1800:break

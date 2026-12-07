@@ -11,7 +11,7 @@ def main():
     root=run/'delivery/registration_v1'
     if (root/'READY.json').exists():return
     payload=root/'payload';dest=payload/'_registration'/run.name/'v1'
-    for name in ('REQUEST.md','prediction.md','SLOTS.json','HANDOFF.md','PLAN_20261207.md','READINESS_20261207.json','DIAGNOSIS_20261207.md'):copy(HERE/name,dest/name)
+    for name in ('REQUEST.md','prediction.md','SLOTS.json','HANDOFF.md','PLAN_20261207.md','READINESS_20261207.json','DIAGNOSIS_20261207.md','LOG.md'):copy(HERE/name,dest/name)
     plan_path=run/read(run/'ACTIVE_PLAN.json')['path']
     for src,name in [(plan_path,'plan.json'),(run/'DATA.json','DATA.json'),(run/'CPU_QUALIFIED.json','CPU_QUALIFIED.json')]:copy(src,dest/name)
     for s in {s['source'] for s in plan['slots']}:

@@ -49,6 +49,9 @@ def main():
         torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
         def report_memory():
             while not monitor_stop.is_set():
+                if __import__('shutil').disk_usage(run).free<campaign['disk_floor_gib']*2**30:
+                    write(att/'RESOURCE_STOP.json',{'utc':utc(),'reason':'disk reserve below registered 100 GiB'})
+                    os.kill(os.getpid(),signal.SIGTERM);return
                 if torch.cuda.is_initialized():
                     entry={'pid':os.getpid(),'gpu':os.environ['CUDA_VISIBLE_DEVICES'],'time':time.time(),
                            'reserved_mib':torch.cuda.memory_reserved(0)//2**20,

@@ -92,7 +92,7 @@ def main():
             passed=next((r for r in reversed(previous) if r['pass'] and r.get('source_sha256')==manifest),None)
             if passed:return passed
         dest=parent/f'attempt{len(list(parent.glob("attempt*")))+1:03d}';dest.mkdir(parents=True)
-        write(dest/'START.json',{'utc':utc(),'slot':s['slot_id'],'source_sha256':manifest})
+        write(dest/'START.json',{'utc':utc(),'slot':s['slot_id'],'source_sha256':manifest,'check_code_sha256':sha(__file__)})
         event(f"P4 CPU qualification start {s['slot_id']} {dest.name}.")
         try:
             with (dest/'stdout.log').open('x') as f:

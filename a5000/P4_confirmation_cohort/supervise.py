@@ -38,6 +38,7 @@ def skip(run,slot,reason):
     path=run/'slot_status'/f"{slot['slot_id']}.json"
     if path.exists() or terminal(run,slot):return
     write(path,{'utc':utc(),'slot_id':slot['slot_id'],'status':reason,'attempts_completed':len(records(run,slot)),
+                'reason_detail':slot.get('pre_skip_reason') or ('production error requires correction; no blind retry' if reason=='SKIPPED_CONDITION' and records(run,slot) else reason),
                 'valid':False,'checkpoint':None,'attempt':None,'model_partition':slot['model_partition']})
     event(f"{slot['slot_id']} {reason}; retained as a terminal non-success, no unregistered replacement.")
     commit('Record P4 conditional slot outcome',[HERE/'LOG.md'])
@@ -92,7 +93,9 @@ def reconcile(run):
         meta=read(start);result=start.with_name('result.json')
         if not result.exists():
             if live(meta):active.append(meta);continue
-            write(result,{'status':'GENERATION_FAILED','valid':False,'smoke_pass':False,'slot_id':meta['slot']['slot_id'],
+            cancelled=start.with_name('CANCEL_REQUEST.json')
+            write(result,{'status':'BUDGET_STOPPED' if cancelled.exists() else 'GENERATION_FAILED','valid':False,'smoke_pass':False,'slot_id':meta['slot']['slot_id'],
+                          'termination':read(cancelled) if cancelled.exists() else None,
                           'smoke':meta['smoke'],'attempt':meta['ordinal'],'family':meta['slot']['family'],
                           'variant':meta['slot']['variant'],'group':meta['slot']['group'],'seed_id':meta['slot']['seed_id'],
                           'source':meta['slot']['source'],'error':'recorded worker exited without result','finished_utc':utc(),

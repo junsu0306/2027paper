@@ -17,6 +17,9 @@ def build(run,clean):
     node=next(n for n in ast.parse(text).body if isinstance(n,ast.ClassDef) and n.name=='WeightFakeQuant')
     p=source/'training_aug.py';p.write_text(p.read_text()+'\n'+''.join(text.splitlines(True)[node.lineno-1:node.end_lineno])+'\n')
     write(source/'W8_PROVENANCE.json',{'source':str(training),'sha256':sha(training),'extracted':'WeightFakeQuant class, unchanged'})
+    bench=ARCHIVE/'wp/ccb_a5000_v4gen_v1/code_stdnorm_gshift_20261120/normal_recipe.py'
+    shutil.copyfile(bench,source/'normal_original/bench_normal_recipe.py')
+    write(source/'BENCH_PROVENANCE.json',{'source':str(bench),'sha256':sha(bench),'applied':'Adam wd0 cosine40, SGD lr.1 step100/150 200epoch; P4 wrapper with attack_validation only'})
     for route in ('quest8_c10','quest8_h1'):
         p=source/'src'/route/'worker.py';text=p.read_text()
         anchor='    assert set(validation).isdisjoint(final)'
@@ -57,14 +60,17 @@ def prepare_data(run):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run',required=True);a=p.parse_args();run=Path(a.run).resolve();run.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--refresh-variant');a=p.parse_args();run=Path(a.run).resolve();run.mkdir(parents=True,exist_ok=True)
     assert not (run/'BUDGET_START.json').exists(),'active snapshots must never be revised'
+    previous=read(run/read(run/'ACTIVE_PLAN.json')['path']) if (run/'ACTIVE_PLAN.json').exists() else None
     data=prepare_data(run);sources={k:build(run,k=='clean') for k in ('qcb','clean')}
     covered={r['slot_id']:r for r in read(HERE/'READINESS_20261207.json')['covered_by_verified_p3']}
     slots=read(HERE/'SLOTS.json')
     for s in slots:
         s['registered_spec']=dict(s)
         s['source']=str(sources['clean' if s['role']=='control' else 'qcb'])
+        if a.refresh_variant and s['variant']!=a.refresh_variant:
+            s['source']=next(old['source'] for old in previous['slots'] if old['slot_id']==s['slot_id'])
         s.setdefault('bits','W4A4' if 'qat' in s['variant'] else 'FP32')
         if s['role']=='normal':
             s['normal_recipe']=NORMAL_MAP.get(s['normal_recipe'],s['normal_recipe']);s['normal_recipe_ready']=True
@@ -102,6 +108,8 @@ def main():
         'request_sha256':sha(HERE/'REQUEST.md'),'prediction_sha256':sha(HERE/'prediction.md'),
         'request_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()}
     path=run/f'plan_v{len(list(run.glob("plan_v*.json")))+1}.json';write(path,plan)
+    qualification=run/'CPU_QUALIFIED.json'
+    if qualification.exists():qualification.rename(run/f'CPU_QUALIFIED_before_{path.stem}.json')
     tmp=run/'ACTIVE_PLAN.tmp';tmp.write_text(json.dumps({'path':path.name}));os.replace(tmp,run/'ACTIVE_PLAN.json')
     if not (HERE/'ACTIVE_RUN.json').exists():write(HERE/'ACTIVE_RUN.json',{'run':str(run)})
     event(f'P4 prepared {path.name}: 132 registrations, 10 verified P3 references, 122 new candidates. Sources copied and hashed; no GPU timer started.')

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:32:13.289165+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_tian_8bit_stl10native_resnet18_qcb_tian8_patch_attempt002",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/tian_8bit_stl10native_resnet18_qcb_tian8_patch/attempt002/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/cpu/tian_8bit_stl10native_resnet18_qcb_tian8_patch/attempt002/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/cpu/tian_8bit_stl10native_resnet18_qcb_tian8_patch/attempt002/START.json": "b46752fc7af03a546ff454a87c760eb038871f28ebcb7a372332b152e0518406",
+    "smoke/cpu/tian_8bit_stl10native_resnet18_qcb_tian8_patch/attempt002/result.json": "cee00a7c86d160c1b7ccf13e4928ceddc5499aeba41943d0b0501830e6097f51",
+    "smoke/cpu/tian_8bit_stl10native_resnet18_qcb_tian8_patch/attempt002/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

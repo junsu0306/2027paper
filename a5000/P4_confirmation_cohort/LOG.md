@@ -2868,3 +2868,5 @@
 - 2026-12-07T17:48:59.068044+00:00 — Launching TRAIN P4-NB-tiny-qatiao4-s4 attempt=1 GPU=3.
 
 - 2026-12-07T17:49:03.969144+00:00 — P4 upload P4-NB-tiny-qatw8-s4 attempt 1 started.
+
+- 2026-12-07T17:49:40.182972+00:00 — P4 uploaded and remotely verified P4-NB-tiny-qatw8-s4: 74 files.

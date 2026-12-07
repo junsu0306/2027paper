@@ -1557,3 +1557,5 @@
 - 2026-12-07T04:27:59.977929+00:00 — P4 upload cpu_tian_8bit_cifar10_resnet18_control__none_attempt002 attempt 1 started.
 
 - 2026-12-07T04:28:08.856162+00:00 — P4 uploaded and remotely verified cpu_tian_8bit_cifar10_resnet18_control__none_attempt002: 5 files.
+
+- 2026-12-07T04:28:08.894628+00:00 — P4 upload cpu_tian_8bit_cifar10_resnet18_qcb__blended_attempt001 attempt 1 started.

@@ -572,3 +572,11 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - **ST21:** 최종 분석 전에 판독 R(데이터셋별 정상만의 순서 통계 문턱)과 S(SPD 규칙)를 덧붙여 등록했습니다.
 - **A5000 P4:** 묶음 NB(TinyImageNet 정상 23, GTSRB10 데이터와 정상 64)를 맨 앞에 더했습니다. 기존 132 슬롯은 그대로입니다. push 전입니다.
 - **정상 참조 모델의 출처:** CIFAR-10·CIFAR-100·GTSRB는 Data에 칸마다 100개 넘게 있어 새로 학습하지 않습니다. 판 2.5 측정(ST25)은 등록·승인 뒤에 합니다.
+
+## 2026-12-07 문서 정리 (사용자 요청)
+
+- `docs/REVISION_2.6.md` → `docs/archive/`. 8절(판정 규칙)은 MAIN 6.7절, 6절(ST23 전에 정할 것)은 MAIN 6.8절로 옮겼고, 정본은 MAIN입니다.
+- `docs/QCB_원리정리_작업지시서.md` → `docs/archive/`. 이미 판 2.6 1차 반영과 ST24에 합쳐졌습니다.
+- `docs/SPD_임계값_정리_1207.md` → `docs/reading/2026-12-07_spd_threshold_protocol.md`(읽기 노트)
+- `docs/.ipynb_checkpoints/`(12-01의 MAIN 사본, git 무시 대상)를 지웠습니다.
+- 보관 폴더의 안내는 `docs/archive/README.md`에 있습니다.

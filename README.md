@@ -12,6 +12,7 @@
 - [docs/HISTORY.md](docs/HISTORY.md): 날짜별 진행 기록(새 기록은 1절 끝에), 2부 초기 틀(ST01–ST13), ST01–ST16 실험별 결과, 옛 보고 초안 원문, 커밋 해시 대응
 - [docs/PHENOMENA.md](docs/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)
 - [docs/reading/](docs/reading/): 논문 정독 노트
+- [docs/archive/](docs/archive/): 다른 문서에 합친 옛 문서(판 2.6 결정 기록, 원리 정리 작업지시서)와 어디에 합쳤는지의 표
 - `experiments/<실험>/`: 실험마다 prediction(실행 전), LOG, analysis(예측 대 결과)
 - 2026-12-01에 BRIEF·CLAIMS·REPORT는 MAIN으로, PROGRESS·STAGED는 HISTORY로 합쳤습니다(지운 파일의 마지막 판은 git 기록에).
 
@@ -28,6 +29,7 @@ docs/PRINCIPLE.md                  이론 부록 (증명·가정, 완전성 정�
 docs/HISTORY.md                    진행 기록, 2부 초기 틀과 ST01–ST16 결과, 옛 보고 초안
 docs/PHENOMENA.md                  현상·원리 종합 (1부 E 실험 + 10절 2부)
 docs/reading/                      논문 정독 노트
+docs/archive/                      합친 옛 문서 (판 2.6 결정 기록, 작업지시서)
 cohorts/                           모델 묶음 (make_batch1.py → batch1.csv, 58개)
 src/qcbobs/                        공용 코드
   env.py        Data·MVD 경로, MVD 커밋 고정, TF32 끔

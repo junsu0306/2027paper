@@ -608,3 +608,9 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 미리 정한 8시간 규칙판을 주 결과로, 16시간 값판은 각주로 씁니다. 16시간 초과 NC 3행은 다시 재지 않습니다(상한 nc Q .811, S .852).
 - 문서의 nc Q AUROC를 .805에서 .806(8시간 규칙 값)으로 고쳤습니다. 판정은 같습니다.
 
+## 2026-12-07T16:18Z ST24 P15(사다리) 뺌 (사용자 결정)
+
+- 사용자: "PoC에서 얼마나 나아졌나는 구체적으로 이 정도는 필요 없어." P15 작업자를 멈췄고(끝난 8개는 읽지 않음), ST24는 끝났습니다.
+- MAIN 7.7절은 "하지 않음"으로 줄이고, 원리별 기여는 7.6절 ST22 절제로 적는다고 썼습니다. MAIN·PRINCIPLE·PHENOMENA에 ST24 빈칸은 남아 있지 않습니다.
+- ST24가 쓰던 GPU 자리(GPU마다 하나)는 ST25가 씁니다.
+

@@ -101,6 +101,14 @@ def msd(v, nd=3):
     return f"{v.mean():.{nd}f} ± {v.std(ddof=1) if len(v) > 1 else 0:.{nd}f} [{np.percentile(v, 5):.{nd}f}, {np.percentile(v, 95):.{nd}f}]"
 
 
+def spd_pick_low(a, b):
+    """SPD / FreeEagle as published (addendum 2026-12-07): the lowest candidate threshold with calibration false-alarm rate
+    <= .05; it also has the highest calibration detection rate. Primary S rule from this addendum on."""
+    cand = np.unique(np.concatenate([[-np.inf], a, b]))
+    fpr = (a[None, :] > cand[:, None]).mean(1)
+    return float(cand[fpr <= .05].min())
+
+
 def spd_pick(a, b):
     """SPD rule on calibration benign scores a and QCB scores b -> threshold."""
     cand = np.unique(np.concatenate([[-np.inf], a, b]))
@@ -274,16 +282,78 @@ def readout_S(T, fam=None):
                 continue
             na, nb = int(math.floor(.3 * len(a))), max(1, int(math.floor(.3 * len(b))))
             rng = np.random.default_rng(SEED_S)
-            fpr, tpr, cf = [], [], []
+            fpr, tpr, cf, fpr_h, tpr_h = [], [], [], [], []
             for _ in range(N_S):
                 pa, pb = rng.permutation(len(a)), rng.permutation(len(b))
-                t = spd_pick(a[pa[:na]], b[pb[:nb]])
+                ca, cb = a[pa[:na]], b[pb[:nb]]
+                t, th = spd_pick_low(ca, cb), spd_pick(ca, cb)
                 fpr.append(np.mean(a[pa[na:]] > t))
                 tpr.append(np.mean(b[pb[nb:]] > t))
-                cf.append(np.mean(a[pa[:na]] > t))
+                cf.append(np.mean(ca > t))
+                fpr_h.append(np.mean(a[pa[na:]] > th))
+                tpr_h.append(np.mean(b[pb[nb:]] > th))
             out[(ds, arch, det)] = dict(na=len(a), nb=len(b), fpr=np.array(fpr), tpr=np.array(tpr), cal_fpr=np.array(cf),
+                                        fpr_h=np.array(fpr_h), tpr_h=np.array(tpr_h),
                                         au=auroc(b, a), inval=int(np.sum(~np.isfinite(np.concatenate([a, b])))))
     return out
+
+
+SEED_CNT, SEED_CON, N_SENS = 25102, 25103, 200
+
+
+def ref_sensitivity(T, R, L):
+    """Appendix (addendum 2026-12-07, BARBIE-style): reference count and reference contamination, Tiny excluded."""
+    L.append("## Appendix: reference-bank sensitivity (BARBIE-style; 200 draws per setting; Tiny excluded)")
+    L.append("Count: m benign models drawn as the reference, τ = order statistic of the m, false alarms on the other benign models, "
+             "detection on all registered QCBs; m = all uses the deployment τ with LOO false alarms. Expected false alarm "
+             "= (m + 1 − k) / (m + 1).")
+    L.append("| cell | m = 19 (exp .050) | m = 30 (exp .032) | m = 50 (exp .039) | m = all (exp ≈ .05) |")
+    L.append("|---|---|---|---|---|")
+    con = {}
+    for c in CELLS[:6]:
+        if c not in R:
+            continue
+        nm, q = cell_rows(T, *c)
+        a, b = nm.M.dropna().values, q.M.dropna().values
+        cells = []
+        rng = np.random.default_rng(SEED_CNT)
+        for m in (19, 30, 50):
+            if len(a) <= m:
+                cells.append("—")
+                continue
+            f, d = [], []
+            for _ in range(N_SENS):
+                p = rng.permutation(len(a))
+                t, _ = os_tau(a[p[:m]])
+                f.append(np.mean(a[p[m:]] > t))
+                d.append(np.mean(b > t))
+            cells.append(f"FA {np.mean(f):.3f} ± {np.std(f, ddof=1):.3f}, det {np.mean(d):.3f}")
+        cells.append(f"FA {R[c]['loo'].mean():.3f} (LOO), det {R[c]['tpr_dep']:.3f}")
+        L.append(f"| {CELL_ABBR[c[0]]} {CELL_ABBR[c[1]]} | " + " | ".join(cells) + " |")
+        rng = np.random.default_rng(SEED_CON)
+        con[c] = []
+        for frac in (0, .05, .10):
+            nq = int(round(frac * 70))
+            if nq >= len(b):
+                con[c].append("—")
+                continue
+            f, d, ts = [], [], []
+            for _ in range(N_SENS):
+                pa, pb = rng.permutation(len(a)), rng.permutation(len(b))
+                ref = np.concatenate([a[pa[:70 - nq]], b[pb[:nq]]])
+                t, _ = os_tau(ref)
+                ts.append(t)
+                f.append(np.mean(a[pa[70 - nq:]] > t))
+                d.append(np.mean(b[pb[nq:]] > t))
+            con[c].append(f"FA {np.mean(f):.3f}, det {np.mean(d):.3f} (τ {np.median(ts):.3f})")
+    L.append("")
+    L.append("Contamination: a reference of 70 models of which 0 / 4 / 7 (0 / 5 / 10 %) are QCBs of the cell, the rest benign; "
+             "false alarms on the benign models not drawn, detection on the QCBs not drawn.")
+    L.append("| cell | clean reference | 5 % QCB | 10 % QCB |")
+    L.append("|---|---|---|---|")
+    for c, v in con.items():
+        L.append(f"| {CELL_ABBR[c[0]]} {CELL_ABBR[c[1]]} | " + " | ".join(v) + " |")
+    L.append("")
 
 
 def figure(T, R, path):
@@ -374,14 +444,17 @@ def main(run, run21=ST21_RUN):
         L.append(f"| {st} | " + " | ".join(cells) + f" | {lo[idx].mean():.3f} ({int(lo[idx].sum())}/{len(idx)}) |" if idx else f"| {st} | " + " | ".join(cells) + " | — |")
     L.append("")
     standard_only(T, R, L)
+    ref_sensitivity(T, R, L)
 
     S = readout_S(T)
-    L.append("## S (baseline comparison): SPD rule, benign and QCB 30 / 70, x 1,000 (F view for baselines)")
-    L.append("| cell | detector | benign / QCB | non-VALID | test false-alarm rate | test detection rate | calib false-alarm | AUROC |")
-    L.append("|---|---|---|---|---|---|---|---|")
+    L.append("## S (baseline comparison): SPD rule as published (lowest threshold with calibration false alarms <= .05), "
+             "benign and QCB 30 / 70, x 1,000 (F view for baselines)")
+    L.append("| cell | detector | benign / QCB | non-VALID | test false-alarm rate | test detection rate | calib false-alarm | AUROC | "
+             "registered tie rule (higher t): false alarm / detection |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
     for (ds, arch, det), r in S.items():
         L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | {DET_NAME[det]} | {r['na']} / {r['nb']} | {r['inval']} | {msd(r['fpr'])} | "
-                 f"{msd(r['tpr'])} | {r['cal_fpr'].mean():.3f} | {r['au']:.3f} |")
+                 f"{msd(r['tpr'])} | {r['cal_fpr'].mean():.3f} | {r['au']:.3f} | {r['fpr_h'].mean():.3f} / {r['tpr_h'].mean():.3f} |")
     L.append("")
     L.append("### S sensitivity: one attack family per threshold (cells with >= 10 QCBs of that family)")
     L.append("| cell | family | detector | QCB | test false-alarm rate | test detection rate |")
@@ -439,8 +512,9 @@ def main(run, run21=ST21_RUN):
         L.append(f"- P6 (bank benign median ≤ ST21 cohort benign median, each dataset): {verdict(all(a <= b for a, b in p6.values()))} — " +
                  "; ".join(f"{k} {a:.3f} vs {b:.3f}" for k, (a, b) in p6.items()))
     if all((c[0], c[1], det) in S for c in CELLS[:3] for det in DETS):
-        gaps = {c: S[(*c, "M")]["tpr"].mean() - max(S[(*c, det)]["tpr"].mean() for det in DETS[1:]) for c in CELLS[:3]}
-        L.append(f"- P7 (S rule, R18: ours highest and ≥ best baseline + .20): {verdict(all(v >= .20 for v in gaps.values()))} — " +
+        gaps = {c: S[(*c, "M")]["tpr_h"].mean() - max(S[(*c, det)]["tpr_h"].mean() for det in DETS[1:]) for c in CELLS[:3]}
+        L.append(f"- P7 (S rule as registered, ties -> higher t; R18: ours highest and ≥ best baseline + .20): "
+                 f"{verdict(all(v >= .20 for v in gaps.values()))} — " +
                  "; ".join(f"{CELL_ABBR[c[0]]} gap {v:+.3f}" for c, v in gaps.items()))
     if len(lo):
         qa = lo[[k for k in lo.index if T.stratum[k] == "qa"]]

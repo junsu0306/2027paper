@@ -2724,3 +2724,5 @@
 - 2026-12-07T14:38:18.423137+00:00 — P4 upload P4-V-c100-ma4-s1 attempt 1 started.
 
 - 2026-12-07T14:38:37.645429+00:00 — P4 uploaded and remotely verified P4-V-c100-ma4-s1: 14 files.
+
+- 2026-12-07T14:39:23.271205+00:00 — SMOKE finished P4-V-gtsrb-ma4-s1 attempt=1: INVALID; smoke_pass=True.

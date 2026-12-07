@@ -3136,3 +3136,5 @@
 - 2026-12-07T23:49:50.695414+00:00 — SMOKE finished P4-V-c100-quanti-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-07T23:49:51.639406+00:00 — Launching TRAIN P4-V-c100-quanti-s1 attempt=1 GPU=2.
+
+- 2026-12-07T23:49:54.279449+00:00 — P4 upload smoke_P4-V-c100-quanti-s1_attempt1 attempt 1 started.

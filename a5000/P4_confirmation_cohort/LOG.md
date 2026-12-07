@@ -989,3 +989,5 @@
 - 2026-12-07T03:51:40.322693+00:00 — P4 upload smoke_P4-V-gtsrb-tian8-clean-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T03:51:53.709519+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-tian8-clean-s1_attempt1: 10 files.
+
+- 2026-12-07T03:51:53.741332+00:00 — P4 upload cpu_ma_W4A4_cifar10_resnet18_qcb__patch_attempt001 attempt 1 started.

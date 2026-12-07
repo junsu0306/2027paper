@@ -2848,3 +2848,5 @@
 - 2026-12-07T16:50:11.130667+00:00 — Sealed plan_v5 budget-only registration (48h / 384 worker-hours) for existing immutable rclone delivery. All 219 slots and 94 CPU-qualified routes preserved; waiting for REMOTE_VERIFIED before activation.
 
 - 2026-12-07T16:50:31.041422+00:00 — P4 upload registration_budget_plan_v5 attempt 1 started.
+
+- 2026-12-07T16:50:43.795060+00:00 — P4 uploaded and remotely verified registration_budget_plan_v5: 14 files.

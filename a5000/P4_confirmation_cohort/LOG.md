@@ -1733,3 +1733,5 @@
 - 2026-12-07T07:48:50.612250+00:00 — Launching TRAIN P4-V-c10-ma8-s1 attempt=1 GPU=1.
 
 - 2026-12-07T07:49:36.485918+00:00 — P4 uploaded and remotely verified P4-V-c100-quest4-s1: 121 files.
+
+- 2026-12-07T07:50:06.589745+00:00 — P4 upload smoke_P4-V-c10-ma8-s1_attempt1 attempt 1 started.

@@ -807,3 +807,5 @@
 - 2026-12-07T03:41:13.328543+00:00 — P4 upload P3-M-iao-mixed-qcb-s3 attempt 1 started.
 
 - 2026-12-07T03:41:21.996231+00:00 — P4 uploaded and remotely verified P3-M-iao-mixed-qcb-s3: 7 files.
+
+- 2026-12-07T03:41:22.025509+00:00 — P4 upload cpu_ma_8bit_cifar100_resnet18_qcb__blended_attempt001 attempt 1 started.

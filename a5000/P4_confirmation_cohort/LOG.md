@@ -2694,3 +2694,5 @@
 - 2026-12-07T12:24:21.757112+00:00 — P4 uploaded and remotely verified P4-NB-tiny-ls-s3: 74 files.
 
 - 2026-12-07T12:25:28.892571+00:00 — TRAIN finished P4-NB-tiny-qatiao4-s1 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-07T12:25:29.184514+00:00 — Launching TRAIN P4-NB-tiny-qatiao4-s1 attempt=2 GPU=1.

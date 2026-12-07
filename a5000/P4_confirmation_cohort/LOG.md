@@ -1665,3 +1665,5 @@
 - 2026-12-07T05:48:45.321482+00:00 — TRAIN finished P4-V-c10-adam-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-07T05:48:47.109682+00:00 — Launching SMOKE P4-V-c100-adam-s1 attempt=1 GPU=3.
+
+- 2026-12-07T05:49:02.197353+00:00 — P4 upload P4-V-c10-adam-s1 attempt 1 started.

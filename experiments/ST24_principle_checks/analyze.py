@@ -94,6 +94,24 @@ def p1(d, L):
     from scipy.stats import spearmanr
     L += ["", f"Spearman(r_F, F clean accuracy) over QCBs: {spearmanr(T.r_F, T.acc)[0]:.3f}", ""]
     T.to_csv(HERE / "p1_rows.csv")
+    # P1-n (addendum 02:59Z, post hoc descriptive): normals' r_F under the same two triggers, same images (all images)
+    n = d[d.part == "P1n"].copy() if "part" in d else d.iloc[:0]
+    if len(n):
+        L += ["## P1-n (post hoc descriptive): r_F of normals under a white 6x6 patch and Blend (α .2)", "",
+              "Expectation (not a verdict): per dataset, normal r_F median within .03 of the QCB r_F median for the same trigger "
+              "→ the weak condition 2 is a property of model accuracy, not of the backdoor.", "",
+              "| dataset | trigger | normals (non-IFT) n | normal r_F median | normal r_F ≥ .90 | IFT normals r_F median (n) | "
+              "QCB n (same trigger) | QCB r_F median | normal − QCB | within .03 | normal clean acc median | Spearman(r_F, acc) normals |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for (ds, trig), g in n.groupby(["dataset", "trigger"]):
+            g0, gi = g[~g.ift.astype(bool)], g[g.ift.astype(bool)]
+            q = T[(T.dataset == ds) & (T.trigger == trig)]
+            diff = g0.r_F.median() - q.r_F.median() if len(q) else np.nan
+            L.append(f"| {ds} | {trig} | {len(g0)} | {g0.r_F.median():.3f} | {pct(g0.r_F >= .90)} | "
+                     f"{gi.r_F.median() if len(gi) else np.nan:.3f} ({len(gi)}) | {len(q)} | "
+                     f"{q.r_F.median() if len(q) else np.nan:.3f} | {diff:+.3f} | {'yes' if abs(diff) <= .03 else ('—' if np.isnan(diff) else 'no')} | "
+                     f"{g0.acc.median():.3f} | {spearmanr(g0.r_F, g0.acc)[0]:.3f} |")
+        L.append("")
 
 
 def p3(d, L):

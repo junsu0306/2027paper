@@ -941,3 +941,5 @@
 - 2026-12-07T03:48:20.252018+00:00 — P4 upload smoke_P4-V-c100-quest4-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T03:48:25.199266+00:00 — TRAIN finished P4-V-c10-plain-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-07T03:48:26.564699+00:00 — Launching SMOKE P4-V-c10-quest4-clean-s1 attempt=1 GPU=2.

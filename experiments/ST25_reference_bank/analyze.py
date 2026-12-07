@@ -15,6 +15,11 @@ S  SPD rule, 1,000 splits (rng default_rng(25101) re-seeded per cell and detecto
    false-alarm rate <= .05; ties -> the higher t (equal detection rate, lower or equal false-alarm rate). Test on the 70 %.
    Sensitivity: the same with the QCBs of one attack family, when the cell holds >= 10 of that family.
 LOO strata: each benign model against the order-statistic tau of the other benign models of its cell.
+Groups (user decision 2026-12-07, reporting only; prediction.md addendum): the six strata are reported in three groups,
+   standard = general + public + clean parent, strong = regularisation / augmentation, quant-adjacent = QAT + no-poison controls.
+   Main report: overall LOO false-alarm rate and the three groups. Appendix: the six strata, and a reference bank of the standard
+   group only (order-statistic tau from the standard normals of the cell; LOO within the group, alarms of the other two groups
+   and QCB detection at that tau), next to the full bank.
 """
 import json
 import math
@@ -46,6 +51,11 @@ DET_NAME = {"M": "ours (M)", "mmbd": "MM-BD", "ban": "BAN", "spd": "SPD"}
 SEED_R, SEED_S, N_R, N_S = 25100, 25101, 100, 1000
 TAU_POOLED = .253           # v2.5 pooled tau (continuity only)
 STRATA = ("general", "reg", "qa", "parent", "control", "public")
+GROUP3 = {"general": "standard", "public": "standard", "parent": "standard", "reg": "strong", "qa": "quant-adjacent",
+          "control": "quant-adjacent"}
+GROUP3_NAME = {"standard": "standard training (general, public, clean parent)",
+               "strong": "strong training (regularisation / augmentation)",
+               "quant-adjacent": "quantisation-adjacent (QAT, no-poison controls)"}
 COL = {"benign": "#257de0", "QCB": "#f47230"}
 
 
@@ -171,6 +181,50 @@ def readout_R(T):
     return out
 
 
+def groups_main(T, R, L):
+    """Main report: overall LOO false-alarm rate and the three groups (deployment-style tau of the other benign models)."""
+    six = [c for c in CELLS[:6] if c in R]
+    L.append("## Benign false alarms, overall and by group (main report; LOO against the deployment τ of the other benign "
+             "models of the cell; Tiny excluded)")
+    L.append("| group | " + " | ".join(f"{CELL_ABBR[ds]} {CELL_ABBR[arch]}" for ds, arch in six) + " | all six |")
+    L.append("|---|" + "---|" * (len(six) + 1))
+    rows = [("all benign", None)] + [(GROUP3_NAME[g], g) for g in ("standard", "strong", "quant-adjacent")]
+    for name, grp in rows:
+        cells, tot, n = [], 0.0, 0
+        for c in six:
+            s = pd.Series(R[c]["loo"], index=R[c]["loo_idx"])
+            idx = [k for k in s.index if grp is None or GROUP3[T.stratum[k]] == grp]
+            cells.append(f"{s[idx].mean():.3f} ({int(s[idx].sum())}/{len(idx)})" if idx else "—")
+            tot, n = tot + float(s[idx].sum()), n + len(idx)
+        L.append(f"| {name} | " + " | ".join(cells) + (f" | {tot / n:.3f} ({int(tot)}/{n}) |" if n else " | — |"))
+    L.append("")
+
+
+def standard_only(T, R, L):
+    """Appendix: reference bank built from the standard group only, next to the full bank."""
+    L.append("## Appendix: reference bank of the standard group only vs the full bank (Tiny excluded)")
+    L.append("| cell | standard n (k) | τ standard-only | τ full bank | standard LOO alarms | strong alarms | quant-adjacent alarms | "
+             "QCB detection standard-only / full bank |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    for c in CELLS[:6]:
+        if c not in R:
+            continue
+        nm, q = cell_rows(T, *c)
+        nm, q = nm[nm.M.notna()], q[q.M.notna()]
+        grp = nm.stratum.map(GROUP3)
+        a = nm.M[grp == "standard"].values
+        if len(a) < 5:
+            continue
+        t, guar = os_tau(a)
+        loo = [a[i] > os_tau(np.delete(a, i))[0] for i in range(len(a))]
+        oth = {g: nm.M[grp == g].values for g in ("strong", "quant-adjacent")}
+        L.append(f"| {CELL_ABBR[c[0]]} {CELL_ABBR[c[1]]} | {len(a)} ({min(os_k(len(a)), len(a))}{'' if guar else ', no guarantee'}) | "
+                 f"{t:.3f} | {R[c]['tau_dep']:.3f} | {np.mean(loo):.3f} ({int(np.sum(loo))}/{len(a)}) | " +
+                 " | ".join(f"{np.mean(v > t):.3f} ({int(np.sum(v > t))}/{len(v)})" if len(v) else "—" for v in oth.values()) +
+                 f" | {np.mean(q.M.values > t):.3f} / {R[c]['tpr_dep']:.3f} |")
+    L.append("")
+
+
 def readout_S(T, fam=None):
     out = {}
     for ds, arch in CELLS:
@@ -264,7 +318,8 @@ def main(run, run21=ST21_RUN):
         L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | {r['pooled'][0]:.3f} | {r['pooled'][1]:.3f} |")
     L.append("")
 
-    L.append("## LOO benign alarms by stratum (deployment-style tau of the other benign models of the cell; Tiny excluded)")
+    groups_main(T, R, L)
+    L.append("## Appendix: LOO benign alarms by stratum (deployment-style tau of the other benign models of the cell; Tiny excluded)")
     lo = pd.concat([pd.Series(r["loo"], index=r["loo_idx"]) for (ds, arch), r in R.items() if ds != "TinyImageNet"]) if R else pd.Series(dtype=float)
     L.append("| stratum | " + " | ".join(f"{CELL_ABBR[ds]} {CELL_ABBR[arch]}" for ds, arch in CELLS[:6]) + " | all six |")
     L.append("|---|" + "---|" * 7)
@@ -281,6 +336,7 @@ def main(run, run21=ST21_RUN):
         idx = [k for k in lo.index if T.stratum[k] == st]
         L.append(f"| {st} | " + " | ".join(cells) + f" | {lo[idx].mean():.3f} ({int(lo[idx].sum())}/{len(idx)}) |" if idx else f"| {st} | " + " | ".join(cells) + " | — |")
     L.append("")
+    standard_only(T, R, L)
 
     S = readout_S(T)
     L.append("## S (baseline comparison): SPD rule, benign and QCB 30 / 70, x 1,000 (F view for baselines)")

@@ -176,7 +176,9 @@ def jobs():
     if part in ("all", "p13"):
         out += [{"id": f"S24::P1::{k}", "priority": 0} for k in sorted(p1_models())]
         out += [{"id": f"S24::P3::{k}", "priority": 0} for k in sorted(extra_models())]
-    if part in ("all", "p6"):
+    if part in ("all", "p13", "p1n6"):
+        out += [{"id": f"S24::P1N::{k}", "priority": 1} for k, c in sorted(C21.items()) if c["group"] != "QCB"]
+    if part in ("all", "p6", "p1n6"):
         out += [{"id": f"S24::P6::{k}", "priority": 2} for k in sorted(p6_models())]
     if part in ("all", "p8", "p8det"):
         nm, q = p8_models()
@@ -394,10 +396,32 @@ def run_p6(key, dev):
     return rows
 
 
+def run_p1n(key, dev):
+    """P1-n (post hoc, descriptive): r_F of a cohort normal under the white 6 x 6 patch and Blend, all test images."""
+    c = C21[key]
+    r = ST19.row(c)
+    F, norm, info = load(r.data_dir, dev)
+    F.eval()
+    _, xt, yt = images(c["dataset"])
+    pf = preds(F, xt, norm, None, dev)
+    head = {"model_key": key, "group": c["group"], "ift": c["ift"], "dataset": c["dataset"], "acc": float((pf == yt).float().mean())}
+    rows = []
+    for kind in ("Patch6x6", "Blend"):
+        T = tfn(kind)
+        xT = torch.cat([T(xt[i:i + 250].to(dev)).cpu() for i in range(0, len(xt), 250)])
+        pT = preds(F, xT, norm, None, dev)
+        rows.append(head | {"part": "P1n", "trigger": kind, "r_F": float((pT == pf).float().mean()),
+                            "top_moved_share": float(torch.bincount(pT[pT != pf], minlength=int(info["num_classes_w"])).max()
+                                                     / max(int((pT != pf).sum()), 1))})
+    return rows
+
+
 def run(job, dev):
     p = job["id"].split("::")
     if p[1] in ("P1", "P3"):
         return run_p13(p[2], p[1], dev)
+    if p[1] == "P1N":
+        return run_p1n(p[2], dev)
     if p[1] == "P6":
         return run_p6(p[2], dev)
     return run_p8(p[2], p[3], dev)

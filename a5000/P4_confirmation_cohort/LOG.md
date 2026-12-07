@@ -2674,3 +2674,5 @@
 - 2026-12-07T12:17:36.612136+00:00 — Launching SMOKE P4-V-c100-ma4-s1 attempt=1 GPU=3.
 
 - 2026-12-07T12:17:50.319361+00:00 — P4 upload P4-NB-tiny-plain-s3 attempt 1 started.
+
+- 2026-12-07T12:18:26.494500+00:00 — P4 uploaded and remotely verified P4-NB-tiny-plain-s3: 74 files.

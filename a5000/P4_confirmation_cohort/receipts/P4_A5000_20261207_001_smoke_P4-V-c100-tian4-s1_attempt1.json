@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-07T18:50:20.455396+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-c100-tian4-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/GPU_MEMORY.json": "0f7e776db8529bd62fabbc1b8492dad2eef04bbc54f57d1cf54a16b9f22ea7d6",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/START.json": "f9a033b7fe5ad09cd388cd674c48f805ba005a42cc2a5cd37c823bc8ba980ae1",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/model/history.json": "adb5a8564f95cc8db945a9ec165b85d3a80c5d1d02367bf6a06f5566e21cd34d",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/model/meta.json": "62064f1e2ec08b15af879be3355cad526bef7f637a4c044ed8639a4ad13cf591",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/operation_check.json": "9244354f0d1a18c23d8406e935f93ef475f2334fdf67e8aa6482a2edddb541db",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/recipe_record.json": "62064f1e2ec08b15af879be3355cad526bef7f637a4c044ed8639a4ad13cf591",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/recipe_spec.json": "05127ecd465d7278015a459b614e4e51e5c490b012e3fd50cf95ff4f22b7ab22",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/result.json": "63a441010bbed910a8ce0965033a58951ed3ee3d10a82380041f54e89ac1d612",
+    "smoke/V/tian4/P4-V-c100-tian4-s1/attempt1/stdout.log": "8864e20884e7fe13016b91099e4b26a5c0e2e5cf6bbd9b4e6f5e79a20ea9e04c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

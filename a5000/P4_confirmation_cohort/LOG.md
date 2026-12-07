@@ -2972,3 +2972,5 @@
 - 2026-12-07T18:49:59.141742+00:00 — Launching TRAIN P4-V-c100-tian4-s1 attempt=1 GPU=3.
 
 - 2026-12-07T18:50:06.351596+00:00 — P4 upload smoke_P4-V-c100-tian4-s1_attempt1 attempt 1 started.
+
+- 2026-12-07T18:50:20.458269+00:00 — P4 uploaded and remotely verified smoke_P4-V-c100-tian4-s1_attempt1: 11 files.

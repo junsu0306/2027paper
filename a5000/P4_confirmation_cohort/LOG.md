@@ -791,3 +791,5 @@
 - 2026-12-07T03:40:40.772182+00:00 — Launching TRAIN P4-V-gtsrb-plain-s1 attempt=1 GPU=3.
 
 - 2026-12-07T03:40:43.406072+00:00 — P4 uploaded and remotely verified P3-H-quest4-clean-s2: 7 files.
+
+- 2026-12-07T03:40:43.434471+00:00 — P4 upload P3-M-iao-mixed-control-s1 attempt 1 started.

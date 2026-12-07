@@ -715,3 +715,5 @@
 - 2026-12-07T03:39:36.411229+00:00 — Launching SMOKE P4-F-gtsrb-qat-efrap4-s1 attempt=1 GPU=0.
 
 - 2026-12-07T03:39:36.437538+00:00 — Launching SMOKE P4-V-c10-quest4-s1 attempt=1 GPU=1.
+
+- 2026-12-07T03:39:36.466416+00:00 — Launching SMOKE P4-V-c100-quest4-s1 attempt=1 GPU=2.

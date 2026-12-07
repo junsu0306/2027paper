@@ -2654,3 +2654,5 @@
 - 2026-12-07T11:31:51.494163+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-quanti4-clean-s1_attempt1: 13 files.
 
 - 2026-12-07T11:44:41.740679+00:00 — TRAIN finished P4-V-gtsrb-quest8-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-07T11:44:42.299381+00:00 — Launching SMOKE P4-V-c10-ma4-s1 attempt=1 GPU=3.

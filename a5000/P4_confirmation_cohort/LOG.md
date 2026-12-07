@@ -2788,3 +2788,5 @@
 - 2026-12-07T15:40:19.214104+00:00 — Launching TRAIN P4-V-gtsrb-ls-s1 attempt=1 GPU=3.
 
 - 2026-12-07T15:40:33.647265+00:00 — P4 uploaded and remotely verified P4-V-c10-ls-s1: 54 files.
+
+- 2026-12-07T15:41:03.798622+00:00 — P4 upload smoke_P4-V-gtsrb-ls-s1_attempt1 attempt 1 started.

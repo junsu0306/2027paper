@@ -4841,3 +4841,5 @@
 - 2026-12-08T21:39:35.094198+00:00 — P4 upload P4-NB2-tiny-qatefrap4-s2 attempt 1 started.
 
 - 2026-12-08T21:40:11.621583+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-qatefrap4-s2: 74 files.
+
+- 2026-12-08T22:36:52.129520+00:00 — TRAIN finished P4-V-c10-tian8-wanet-s1 attempt=3: INVALID; smoke_pass=False.

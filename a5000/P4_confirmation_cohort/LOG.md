@@ -3649,3 +3649,5 @@
 - 2026-12-08T03:51:03.191831+00:00 — TRAIN finished P4-NB2-gtsrb10-mixup-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T03:51:04.593054+00:00 — Launching SMOKE P4-NB2-gtsrb10-cutmix-s1 attempt=1 GPU=1.
+
+- 2026-12-08T03:51:16.651036+00:00 — P4 upload P4-NB2-gtsrb10-mixup-s1 attempt 1 started.

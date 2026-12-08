@@ -4559,3 +4559,5 @@
 - 2026-12-08T13:14:16.627054+00:00 — P4 uploaded and remotely verified P4-V-c100-ma8-blend-s1: 14 files.
 
 - 2026-12-08T13:14:27.354652+00:00 — SMOKE finished P4-V-gtsrb-ma8-blend-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-08T13:14:28.684821+00:00 — Launching TRAIN P4-V-gtsrb-ma8-blend-s1 attempt=1 GPU=1.

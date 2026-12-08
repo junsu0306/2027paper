@@ -4367,3 +4367,5 @@
 - 2026-12-08T07:37:21.300563+00:00 — P4 upload P4-NB2-tiny-cleanparent-quest-s1 attempt 1 started.
 
 - 2026-12-08T07:37:56.942885+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-cleanparent-quest-s1: 64 files.
+
+- 2026-12-08T07:38:16.485260+00:00 — SMOKE finished P4-NB2-tiny-quest4-clean-s1 attempt=1: INVALID; smoke_pass=True.

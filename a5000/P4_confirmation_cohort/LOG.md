@@ -3561,3 +3561,5 @@
 - 2026-12-08T03:39:57.717705+00:00 — P4 upload cpu_NB2_normal_W8_gtsrb10_resnet18_normal_qatw8_none_attempt001 attempt 1 started.
 
 - 2026-12-08T03:40:13.079030+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_W8_gtsrb10_resnet18_normal_qatw8_none_attempt001: 5 files.
+
+- 2026-12-08T03:40:13.137881+00:00 — P4 upload cpu_NB2_quest_W4A4_gtsrb10_resnet18_control__none_attempt001 attempt 1 started.

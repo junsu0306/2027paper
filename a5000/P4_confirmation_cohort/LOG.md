@@ -3581,3 +3581,5 @@
 - 2026-12-08T03:41:12.662849+00:00 — P4 upload P4-V-gtsrb-quanti-s1 attempt 1 started.
 
 - 2026-12-08T03:41:31.343127+00:00 — TRAIN finished P4-NB2-gtsrb10-adamw-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T03:41:31.928187+00:00 — Launching SMOKE P4-NB2-gtsrb10-cleanparent-quest-s1 attempt=1 GPU=1.

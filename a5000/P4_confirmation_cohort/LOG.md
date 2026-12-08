@@ -4301,3 +4301,5 @@
 - 2026-12-08T07:03:38.776400+00:00 — Launching SMOKE P4-NB2-tiny-qatw4-s1 attempt=1 GPU=3.
 
 - 2026-12-08T07:03:57.964508+00:00 — P4 upload P4-NB2-tiny-mixup-s1 attempt 1 started.
+
+- 2026-12-08T07:04:10.560733+00:00 — SMOKE finished P4-NB2-tiny-qatw4-s1 attempt=1: INVALID; smoke_pass=True.

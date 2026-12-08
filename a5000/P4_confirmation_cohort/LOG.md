@@ -3629,3 +3629,5 @@
 - 2026-12-08T03:47:46.331216+00:00 — P4 upload smoke_P4-NB2-gtsrb10-ls-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T03:48:01.674373+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-gtsrb10-ls-s1_attempt1: 11 files.
+
+- 2026-12-08T03:48:29.044205+00:00 — TRAIN finished P4-NB2-gtsrb10-ls-s1 attempt=1: VALID; smoke_pass=False.

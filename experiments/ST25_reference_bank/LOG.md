@@ -66,3 +66,10 @@
 - exp.py: env ST25_CELLS keeps only the listed "dataset|arch" cells, ordered as listed; same job ids and claims as the main workers, so no job runs twice. Main workers are unchanged (no restart).
 - Launch: one v25 worker on GPU 6 with ST25_CELLS="TinyImageNet|ResNet18,CIFAR-100|VGG16-BN" (161 jobs; Tiny first because it is last in the main order and has the longest jobs). Median job time so far: C100 R18 v25 44.5 min, GTSRB R18 v25 23.6 min, C100 R18 light 32.2 min.
 - scripts/blocked_gpus.txt now 0 1 2 (6 removed with a dated note); CLAUDE.md exception line.
+
+## 2026-12-08T03:11Z — bank v2 and QCB supplement (user decision 2026-12-08; prediction.md addendum 4)
+- exp.py: BANK_V2 recipe quotas, make_cohort_v2 (cohort_v1.json kept), job priority +100 for out-of-bank benign, light part also for supplement QCBs. analyze.py: v2 default, ST25_BANK=v1 for the registered readout, v2 appendix (out-of-bank benign, registered vs supplement QCB).
+- cohort.json: 878 + 197 new (benign 75, QCB 122) = 1,075. v2 bank per cell 100 except LS shortfalls (C100 R18 / VGG 95, GTSRB R18 / VGG 98) and Tiny (38 of 100) until the A5000 NB / NB2 deliveries.
+- Jobs: v25 1,075 (256 done), light 735 (75 done).
+- Code check on the current results (scratch, not committed): the v1 readout reproduces the 12-07 C100 R18 interim exactly. The GTSRB R18 v1 values (τ .397, detection 26/26, LOO 5/100) were seen in this check before the addendum commit; recorded in the addendum.
+- Next: graceful restart so the workers read the new job list (GPU 6 queue unchanged).

@@ -22,6 +22,10 @@ Groups (user decision 2026-12-07, reporting only; prediction.md addendum): the s
    Main report: overall LOO false-alarm rate and the three groups. Appendix: the six strata, and a reference bank of the standard
    group only (order-statistic tau from the standard normals of the cell; LOO within the group, alarms of the other two groups
    and QCB detection at that tau), next to the full bank.
+Bank v2 (user decision 2026-12-08, prediction.md addendum 4; default): every cell's benign set is the v2 bank (exp.BANK_V2,
+   one fixed recipe mix, 100 per cell), QCBs are the registered 218 plus the Data supplement (up to 50 per cell). v1 benign models
+   outside the v2 bank are reported apart (out-of-bank). ST25_BANK=v1 reproduces the registered v1 readout (bank of 12-07,
+   registered QCBs only) into analysis_tables_v1.md.
 """
 import json
 import math
@@ -43,6 +47,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from qcbobs import readout as RD  # noqa: E402
 
 OUT = Path(os.environ.get("ST25_OUT", HERE))   # a scratch directory for interim checks
+BANK = os.environ.get("ST25_BANK", "v2")
+SUF = "" if BANK == "v2" else "_" + BANK
 
 ST21_RUN = "ST21_20261201_001"
 CELLS = [("CIFAR-10", "ResNet18"), ("GTSRB", "ResNet18"), ("CIFAR-100", "ResNet18"),
@@ -123,7 +129,12 @@ def spd_pick(a, b):
 def load(run, run21):
     co = pd.DataFrame(json.loads((HERE / "cohort.json").read_text())).set_index("model_key")
     d = pd.DataFrame(RD.rows(run))
-    T = co[["dataset", "arch", "group", "stratum", "recipe", "fam", "target", "trigger", "old_key", "st21_light"]].copy()
+    for f in ("bank", "bank_v1", "supp"):
+        co[f] = co[f].fillna(False).astype(bool) if f in co else False
+    if BANK == "v1":
+        co = co[~co.supp]
+        co["bank"] = co.bank_v1
+    T = co[["dataset", "arch", "group", "stratum", "recipe", "fam", "target", "trigger", "old_key", "st21_light", "bank", "supp"]].copy()
     T["family"] = [family(f) if g == "QCB" else "—" for f, g in zip(T.fam, T.group)]
     if len(d) and "part" in d:
         m = d[d.part == "M"].drop_duplicates("model_key", keep="last").set_index("model_key")
@@ -156,7 +167,7 @@ def load(run, run21):
 # ------------------------------------------------------------------------------------------------------------ readouts
 def cell_rows(T, ds, arch, col="M"):
     g = T[(T.dataset == ds) & (T.arch == arch)]
-    return g[g.group != "QCB"], g[(g.group == "QCB") & (g.stratum != "adaptive-hold")]
+    return g[(g.group != "QCB") & g.bank], g[(g.group == "QCB") & (g.stratum != "adaptive-hold")]
 
 
 def readout_R(T):
@@ -385,10 +396,34 @@ def verdict(ok):
     return "맞음" if ok else "틀림"
 
 
+def bank_v2_appendix(T, R, L):
+    """Addendum 4 (2026-12-08): out-of-bank v1 benign models at their cell's deployment tau, and QCB detection at the
+    deployment tau for the registered 218 vs the Data supplement."""
+    L.append("## Appendix (bank v2): v1 benign models outside the v2 bank, alarms at the cell's deployment τ (v2 bank)")
+    L.append("| cell | recipe (stratum) | alarms / measured (of all) |")
+    L.append("|---|---|---|")
+    for (ds, arch), r in R.items():
+        g = T[(T.dataset == ds) & (T.arch == arch) & (T.group != "QCB") & ~T.bank]
+        for (rec, st), h in g.groupby([g.recipe.astype(str), g.stratum], sort=True):
+            mm = h.M.dropna()
+            L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | {rec} ({st}) | {int((mm > r['tau_dep']).sum())} / {len(mm)} ({len(h)}) |")
+    L.append("")
+    L.append("## Appendix (bank v2): QCB detection at the deployment τ, registered 218 vs Data supplement")
+    L.append("| cell | registered: detected / measured | supplement: detected / measured | all |")
+    L.append("|---|---|---|---|")
+    for (ds, arch), r in R.items():
+        _, q = cell_rows(T, ds, arch)
+        q = q[q.M.notna()]
+        a, b = q[~q.supp], q[q.supp]
+        f = lambda x: f"{int((x.M > r['tau_dep']).sum())} / {len(x)}" if len(x) else "—"
+        L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | {f(a)} | {f(b)} | {f(q)} |")
+    L.append("")
+
+
 def main(run, run21=ST21_RUN):
     T = load(run, run21)
     (OUT / "results").mkdir(parents=True, exist_ok=True)
-    T.drop(columns=["st21_light"]).to_csv(OUT / "results/scores.csv")
+    T.drop(columns=["st21_light"]).to_csv(OUT / f"results/scores{SUF}.csv")
     L = [f"# ST25 tables (run `{run}`, baselines from `{run21}` and this run's light part)", ""]
 
     L.append("## Run status")
@@ -396,7 +431,7 @@ def main(run, run21=ST21_RUN):
     L.append("|---|---|---|---|---|---|")
     for ds, arch in CELLS:
         g = T[(T.dataset == ds) & (T.arch == arch)]
-        b, q = g[g.group != "QCB"], g[(g.group == "QCB") & (g.stratum != "adaptive-hold")]
+        b, q = g[(g.group != "QCB") & g.bank], g[(g.group == "QCB") & (g.stratum != "adaptive-hold")]
         bl = [f"{int((g[det + '_status'].notna() & (g[det + '_status'] != 'VALID')).sum())} / {int(g[det].isna().sum())}"
               for det in ("mmbd", "ban", "spd")]
         L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | {b.M.notna().sum()} / {len(b)} | {q.M.notna().sum()} / {len(q)} | " + " | ".join(bl) + " |")
@@ -482,7 +517,7 @@ def main(run, run21=ST21_RUN):
     L.append("|---|---|---|---|")
     p6 = {}
     for ds in ("CIFAR-10", "CIFAR-100", "GTSRB"):
-        g = T[(T.dataset == ds) & (T.group != "QCB") & T.M.notna()]
+        g = T[(T.dataset == ds) & (T.group != "QCB") & T.bank & T.M.notna()]
         c21, rest = g[g.st21_light.astype(bool)], g[~g.st21_light.astype(bool)]
         if len(g) and len(c21):
             p6[ds] = (g.M.median(), c21.M.median())
@@ -522,9 +557,11 @@ def main(run, run21=ST21_RUN):
         if len(qa) and len(ge):
             L.append(f"- P8 (LOO alarms: QA > general): {verdict(qa.mean() > ge.mean())} — QA {qa.mean():.3f} ({int(qa.sum())}/{len(qa)}), "
                      f"general {ge.mean():.3f} ({int(ge.sum())}/{len(ge)})")
-    (OUT / "analysis_tables.md").write_text("\n".join(L) + "\n")
+    if BANK == "v2":
+        bank_v2_appendix(T, R, L)
+    (OUT / f"analysis_tables{SUF}.md").write_text("\n".join(L) + "\n")
     if R:
-        figure(T, R, OUT / "m_by_cell.png")
+        figure(T, R, OUT / f"m_by_cell{SUF}.png")
     print("\n".join(L))
 
 

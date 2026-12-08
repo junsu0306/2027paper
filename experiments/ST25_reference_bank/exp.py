@@ -172,6 +172,103 @@ def make_cohort():
     print("light jobs:", int((((d.group != "QCB") | (d.stratum == "adaptive-hold")) & ~d.st21_light & (d.dataset != "TinyImageNet")).sum()))
 
 
+# ---------------------------------------------------------------------------------------------- cohort v2 (2026-12-08)
+# User decision 2026-12-08 (prediction.md addendum 4): every cell's bank is 100 benign models with one fixed recipe mix;
+# QCBs of the small cells are supplemented from Data up to 50 per cell. The v1 cohort (878) stays as it is (cohort_v1.json);
+# v1 benign models outside the v2 bank keep their results and are reported as out-of-bank benign models.
+BANK_V2 = [  # (stratum, normal_recipe or None, n): standard 50 / strong 20 / quantisation-adjacent 30
+    ("general", "SGD_PlainCE", 20), ("general", "Adam", 9), ("general", "AdamW", 8), ("general", "SGD-lr0.1-200ep", 8),
+    ("parent", "SGD-plateau", 5),
+    ("reg", "SGD_LabelSmoothing", 18), ("reg", "SGD_Mixup-a1.0", 1), ("reg", "SGD_CutMix", 1),
+    ("qa", "SGD_QAT-W8weight", 13), ("qa", "SGD_QAT-W4weight", 5), ("qa", "QAT-W4A4-EFRAP", 4), ("qa", "QAT-W4A4-IAO", 3),
+    ("control", None, 5)]
+QCB_TARGET = 50
+QCB_RECIPES = ("INT8-fbgemm", "INT8-qnnpack", "QuANTI-fake-W8+W4", "QuANTI-fake-W8", "QuANTI-fake-W4", "IAO-W8A8", "IAO-W4A4",
+               "W4A4-EFRAP")   # the deployments of the registered QCB set (qcbobs.models.TARGET_RECIPES)
+
+
+def make_cohort_v2():
+    v1p = HERE / "cohort_v1.json"
+    if not v1p.exists():
+        v1p.write_text((HERE / "cohort.json").read_text())
+    v1 = json.loads(v1p.read_text())
+    m = pd.read_csv(DATA / "MODEL_MANIFEST.csv", low_memory=False)
+    m = m[m.arch.isin(list(N_CELL)) & m.dataset.isin(DSETS + ("TinyImageNet",))].copy()
+    hold = m.hold_unopened.astype(str).str.lower().eq("true")
+    pre = (m.pretrained.astype(str).str.lower().isin(["true", "1", "yes"])
+           | m.normal_recipe.astype(str).str.contains("Finetune|ImageNet", case=False)
+           | m.notes.astype(str).str.contains("ImageNet-pretrained", case=False))
+    v = m.verdict_recorded.astype(str)
+    ok = m[~hold & ~pre & ~v.str.contains("INVALID|GENERATED")].copy()
+    ok["rel"] = ok.data_dir.map(_rel)
+    ok["st"] = [stratum(r) for r in ok.itertuples()]
+    ok["h"] = ok.rel.map(_h)
+    in_v1 = {c["data_dir"]: c for c in v1}
+    sha_v1 = set(ok[ok.rel.isin(in_v1)].sha256.astype(str))
+    out = [dict(c, bank=False, bank_v1=c["group"] != "QCB", supp=False) for c in v1]
+    idx = {c["data_dir"]: i for i, c in enumerate(out)}
+    new, short = [], []
+
+    def key(rel, ds, arch, recipe):
+        sha = str(ok.set_index("rel").sha256.get(rel, ""))[:10]
+        return f"B25-{DS_ABBR[ds]}-{ARCH_ABBR[arch]}-{re.sub(r'[^A-Za-z0-9.+-]+', '-', str(recipe))[:40]}__{sha}"
+
+    for ds, arch in [(d, a) for d in DSETS for a in N_CELL] + [("TinyImageNet", "ResNet18")]:
+        cell = ok[(ok.dataset == ds) & (ok.arch == arch) & ((ok.group == "normal") | (ok.st == "control"))]
+        cell = cell.assign(v1=~cell.rel.isin(in_v1)).sort_values(["v1", "h"])   # models already in v1 first, then hash order
+        for st, rec, n in BANK_V2:
+            c = cell[(cell.st == st) & ((cell.normal_recipe == rec) if rec else True)]
+            take = list(c.rel)[:n]
+            if len(take) < n:
+                short.append((ds, arch, st, rec, n - len(take)))
+            for rel in take:
+                if rel in idx:
+                    out[idx[rel]]["bank"] = True
+                else:
+                    r = cell.set_index("rel").loc[rel]
+                    new.append({"model_key": key(rel, ds, arch, rec or r.kind), "data_dir": rel, "dataset": ds, "arch": arch,
+                                "group": "control" if st == "control" else "normal", "stratum": st,
+                                "recipe": rec if rec else r.kind, "target": None, "trigger": None, "fam": None, "old_key": None,
+                                "st21_light": False, "bank": True, "bank_v1": False, "supp": False})
+        if ds == "TinyImageNet":
+            continue
+        # QCB supplement: VALID, not held, registered deployments, not already in the cohort (by path or SHA256);
+        # round robin over the four families in hash order until the cell holds QCB_TARGET registered QCBs.
+        have = sum(1 for c in v1 if c["dataset"] == ds and c["arch"] == arch and c["group"] == "QCB" and c["stratum"] == "qcb")
+        q = ok[(ok.dataset == ds) & (ok.arch == arch) & ok.kind.isin(["QCB", "QCB-nonpatch"]) & v.reindex(ok.index).str.contains("VALID")
+               & ok.target_recipe.isin(QCB_RECIPES) & ~ok.rel.isin(in_v1) & ~ok.sha256.astype(str).isin(sha_v1)].sort_values("h")
+        fams = {f: list(g.rel) for f, g in q.groupby("family", sort=True)}
+        pick = []
+        while len(pick) < QCB_TARGET - have and any(fams.values()):
+            for f in sorted(fams):
+                if fams[f] and len(pick) < QCB_TARGET - have:
+                    pick.append(fams[f].pop(0))
+        for rel in pick:
+            r = q.set_index("rel").loc[rel]
+            tgt = int(r.target) if str(r.target).strip().lstrip("-").isdigit() else None
+            fam = str(r.family) if r.kind == "QCB" else str(r.trigger)
+            new.append({"model_key": key(rel, ds, arch, f"QCB-{r.family}-{r.target_recipe}"), "data_dir": rel, "dataset": ds,
+                        "arch": arch, "group": "QCB", "stratum": "qcb", "recipe": None, "target": tgt,
+                        "trigger": None if pd.isna(r.trigger) else str(r.trigger), "fam": fam, "old_key": None,
+                        "st21_light": False, "bank": False, "bank_v1": False, "supp": True})
+    allc = out + new
+    keys = [c["model_key"] for c in allc]
+    assert len(keys) == len(set(keys)), "duplicate keys"
+    assert len({c["data_dir"] for c in allc}) == len(allc), "duplicate paths"
+    (HERE / "cohort.json").write_text(json.dumps(allc, indent=0))
+    d = pd.DataFrame(allc)
+    print(len(v1), "v1 +", len(new), "new =", len(allc))
+    b = d[d.bank]
+    print(pd.crosstab([b.dataset, b.arch], b.stratum, margins=True).to_string())
+    print("out-of-bank v1 benign:", int(((d.group != "QCB") & ~d.bank).sum()))
+    print("new benign:", int(((d.group != "QCB") & d.bank & ~d.bank_v1).sum()), " new QCB:", int(d.supp.sum()))
+    qq = d[(d.group == "QCB") & (d.stratum == "qcb")]
+    print(pd.crosstab([qq.dataset, qq.arch], qq.supp, margins=True).to_string())
+    print("shortfalls (to be trained on the A5000):")
+    for s_ in short:
+        print("  ", s_)
+
+
 def cohort():
     return {r["model_key"]: r for r in json.loads((HERE / "cohort.json").read_text())}
 
@@ -184,11 +281,12 @@ def jobs():
     out = []
     for k, c in sorted(cohort().items()):
         rank = (0 if c["arch"] == "ResNet18" else 1) if c["dataset"] != "TinyImageNet" else 2
+        late = 100 if (c["group"] != "QCB" and "bank" in c and not c["bank"]) else 0   # v2: out-of-bank benign models last
         if part == "v25":
-            out.append({"id": f"S25::{k}::v25", "priority": rank * 10 + ORDER_DS[c["dataset"]]})
-        elif part == "light" and (c["group"] != "QCB" or c["stratum"] == "adaptive-hold") and not c["st21_light"] \
-                and c["dataset"] != "TinyImageNet":
-            out.append({"id": f"S25::{k}::light", "priority": 30 + ORDER_DS[c["dataset"]]})
+            out.append({"id": f"S25::{k}::v25", "priority": late + rank * 10 + ORDER_DS[c["dataset"]]})
+        elif part == "light" and (c["group"] != "QCB" or c["stratum"] == "adaptive-hold" or c.get("supp")) \
+                and not c["st21_light"] and c["dataset"] != "TinyImageNet":
+            out.append({"id": f"S25::{k}::light", "priority": late + 30 + ORDER_DS[c["dataset"]]})
     # ST25_CELLS (2026-12-08, user: one extra worker on GPU 6 as a temporary queue for the slow cells): keep only the jobs of
     # these "dataset|arch" cells, comma separated. Same job ids and claims as the main workers, so nothing runs twice.
     only = [x.strip() for x in os.environ.get("ST25_CELLS", "").split(",") if x.strip()]
@@ -273,4 +371,4 @@ def run(job, dev):
 
 
 if __name__ == "__main__":
-    make_cohort()
+    make_cohort_v2() if sys.argv[1:] == ["v2"] else make_cohort()

@@ -3783,3 +3783,5 @@
 - 2026-12-08T04:29:14.920012+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-adam-s1: 54 files.
 
 - 2026-12-08T04:29:45.096443+00:00 — P4 upload smoke_P4-NB2-tiny-sgd200-s1_attempt1 attempt 1 started.
+
+- 2026-12-08T04:29:51.647533+00:00 — TRAIN finished P4-NB2-gtsrb-ls-s1 attempt=1: VALID; smoke_pass=False.

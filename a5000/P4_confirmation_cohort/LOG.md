@@ -4757,3 +4757,5 @@
 - 2026-12-08T16:34:55.140250+00:00 — P4 upload P4-V-c100-tian8-blend-s1 attempt 1 started.
 
 - 2026-12-08T16:35:16.532162+00:00 — P4 uploaded and remotely verified P4-V-c100-tian8-blend-s1: 14 files.
+
+- 2026-12-08T16:36:08.544886+00:00 — SMOKE finished P4-MB-c10-quest4-s1 attempt=1: INVALID; smoke_pass=True.

@@ -4347,3 +4347,5 @@
 - 2026-12-08T07:33:37.455935+00:00 — SMOKE finished P4-V-c10-quanti-vgg-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-08T07:33:39.388463+00:00 — Launching TRAIN P4-V-c10-quanti-vgg-s1 attempt=1 GPU=0.
+
+- 2026-12-08T07:33:39.739746+00:00 — P4 upload P4-V-c100-cleanparent-quest-s1 attempt 1 started.

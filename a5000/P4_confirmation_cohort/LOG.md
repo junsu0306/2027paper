@@ -4121,3 +4121,5 @@
 - 2026-12-08T06:39:42.612251+00:00 — TRAIN finished P4-NB2-gtsrb10-adamw-s5 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T06:39:44.851418+00:00 — Launching TRAIN P4-NB2-gtsrb10-cleanparent-quest-s5 attempt=1 GPU=3.
+
+- 2026-12-08T06:40:03.621855+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-adamw-s5: 54 files.

@@ -4723,3 +4723,5 @@
 - 2026-12-08T15:56:58.761266+00:00 — Launching TRAIN P4-V-c10-ma8-wanet-s1 attempt=1 GPU=2.
 
 - 2026-12-08T15:57:08.607841+00:00 — P4 upload smoke_P4-V-c10-ma8-wanet-s1_attempt1 attempt 1 started.
+
+- 2026-12-08T15:57:23.076057+00:00 — P4 uploaded and remotely verified smoke_P4-V-c10-ma8-wanet-s1_attempt1: 10 files.

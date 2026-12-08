@@ -3847,3 +3847,5 @@
 - 2026-12-08T05:10:48.019662+00:00 — P4-NB2-gtsrb10-tian8-clean-s2 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-08T05:10:48.575610+00:00 — Launching TRAIN P4-NB2-gtsrb10-plain-s2 attempt=1 GPU=1.
+
+- 2026-12-08T05:11:06.829518+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-quest4-clean-s1: 121 files.

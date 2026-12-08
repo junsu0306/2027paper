@@ -3861,3 +3861,5 @@
 - 2026-12-08T05:11:53.509009+00:00 — P4 upload smoke_P4-NB2-gtsrb10-tian8-clean-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T05:12:07.966907+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-gtsrb10-tian8-clean-s1_attempt1: 10 files.
+
+- 2026-12-08T05:12:37.622768+00:00 — TRAIN finished P4-NB2-gtsrb10-plain-s2 attempt=1: VALID; smoke_pass=False.

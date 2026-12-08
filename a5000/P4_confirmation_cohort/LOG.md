@@ -3765,3 +3765,5 @@
 - 2026-12-08T04:23:53.026102+00:00 — Launching TRAIN P4-NB2-gtsrb-ls-s1 attempt=1 GPU=1.
 
 - 2026-12-08T04:23:58.929742+00:00 — P4 uploaded and remotely verified P4-NB2-c100-ls-vgg-s1: 54 files.
+
+- 2026-12-08T04:24:29.110374+00:00 — P4 upload smoke_P4-NB2-gtsrb-ls-s1_attempt1 attempt 1 started.

@@ -4769,3 +4769,5 @@
 - 2026-12-08T17:11:37.091275+00:00 — TRAIN finished P4-V-c10-ma8-wanet-s1 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-08T17:11:37.632413+00:00 — Launching TRAIN P4-V-c10-ma8-wanet-s1 attempt=2 GPU=2.
+
+- 2026-12-08T17:31:55.312041+00:00 — P4 upload P4-NB2-tiny-sgd200-s2 attempt 1 started.

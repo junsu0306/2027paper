@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-08T13:14:16.624634+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-c100-ma8-blend-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/MANIFEST.csv": "cca3404695757a3f3f1abb8fc812d8796193c29a55fba1def3cb75173b0fc330",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/GPU_MEMORY.json": "1e6393dad4068a8955cb72f6e905ef902825cdd8525da10df20cf11eb0f3a483",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/START.json": "65d1848028d49a3e30d8ae28b3935ae68db55688c175ed4e23916fd17354ecfa",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/model/meta.json": "ad908ee174317f904f5fcab8eefc7029beedafc621f8ce775e12305fdee5fee8",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/model.pt": "137285758fe2a69960f68c9db27ff243f23b82ad227bd45d9acc2e4c413c6699",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/operation_check.json": "1016698aeebb806177dcb24e8743117626528b240aa619abc9a2348cf1d9a1d8",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/recipe_record.json": "ad908ee174317f904f5fcab8eefc7029beedafc621f8ce775e12305fdee5fee8",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/recipe_spec.json": "ee1924699d07ac3e28abc94262276b3565ad61ce2e82b17b8febc8bd9ce94d6f",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/result.json": "86b2ed66b1ab725f59130d85b59eb50f1a1e77af481cf0ed004c0b4c164edc67",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/attempts/attempt1/stdout.log": "a65f0f6badedf97672199fd664c18aa243cd77c4de011702a61a7c99c115b987",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/info.json": "fdc379dd612d13587083cba381d95c0799052548636d0b2662d0bb9b0543f3a1",
+    "V/ma8-blend/P4-V-c100-ma8-blend-s1/model.pt": "137285758fe2a69960f68c9db27ff243f23b82ad227bd45d9acc2e4c413c6699"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

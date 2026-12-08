@@ -3737,3 +3737,5 @@
 - 2026-12-08T04:13:58.090686+00:00 — P4 upload cpu_NB2_tian_8bit_tinyimagenet_resnet18_qcb__patch_attempt001 attempt 2 started.
 
 - 2026-12-08T04:14:06.426195+00:00 — P4 uploaded and remotely verified cpu_NB2_tian_8bit_tinyimagenet_resnet18_qcb__patch_attempt001: 5 files.
+
+- 2026-12-08T04:14:56.187607+00:00 — TRAIN finished P4-NB2-c100-ls-s1 attempt=1: VALID; smoke_pass=False.

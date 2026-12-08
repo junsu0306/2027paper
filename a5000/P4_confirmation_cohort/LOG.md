@@ -4777,3 +4777,5 @@
 - 2026-12-08T17:31:59.046284+00:00 — Launching TRAIN P4-NB2-tiny-ls-s2 attempt=1 GPU=1.
 
 - 2026-12-08T17:33:16.916938+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-sgd200-s2: 214 files.
+
+- 2026-12-08T18:26:41.576916+00:00 — TRAIN finished P4-V-c10-ma8-wanet-s1 attempt=2: INVALID; smoke_pass=False.

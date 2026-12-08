@@ -3467,3 +3467,5 @@
 - 2026-12-08T03:34:07.693891+00:00 — P4 upload cpu_NB2_normal_FP32_gtsrb10_resnet18_normal_mixup_none_attempt001 attempt 1 started.
 
 - 2026-12-08T03:34:17.189952+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_FP32_gtsrb10_resnet18_normal_mixup_none_attempt001: 5 files.
+
+- 2026-12-08T03:34:17.241300+00:00 — P4 upload cpu_NB2_normal_FP32_gtsrb10_resnet18_normal_plain_none_attempt001 attempt 1 started.

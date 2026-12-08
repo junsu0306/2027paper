@@ -4355,3 +4355,5 @@
 - 2026-12-08T07:34:13.272069+00:00 — P4 upload smoke_P4-NB2-tiny-qatefrap4-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T07:34:31.373482+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-tiny-qatefrap4-s1_attempt1: 12 files.
+
+- 2026-12-08T07:34:31.420940+00:00 — P4 upload smoke_P4-V-c10-quanti-vgg-s1_attempt1 attempt 1 started.

@@ -3557,3 +3557,5 @@
 - 2026-12-08T03:39:52.948692+00:00 — Launching SMOKE P4-NB2-tiny-adamw-s1 attempt=1 GPU=0.
 
 - 2026-12-08T03:39:57.657353+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-gtsrb10-adam-s1_attempt1: 11 files.
+
+- 2026-12-08T03:39:57.717705+00:00 — P4 upload cpu_NB2_normal_W8_gtsrb10_resnet18_normal_qatw8_none_attempt001 attempt 1 started.

@@ -4671,3 +4671,5 @@
 - 2026-12-08T14:18:23.386826+00:00 — Launching TRAIN P4-V-gtsrb-qatiao4-vgg-s1 attempt=3 GPU=2.
 
 - 2026-12-08T14:37:32.161043+00:00 — TRAIN finished P4-V-gtsrb-qatiao4-vgg-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-08T14:37:33.066416+00:00 — Launching SMOKE P4-V-c10-ma8-sig-s1 attempt=1 GPU=2.

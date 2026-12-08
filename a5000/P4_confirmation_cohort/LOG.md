@@ -3555,3 +3555,5 @@
 - 2026-12-08T03:39:50.984340+00:00 — TRAIN finished P4-V-gtsrb-quanti-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T03:39:52.948692+00:00 — Launching SMOKE P4-NB2-tiny-adamw-s1 attempt=1 GPU=0.
+
+- 2026-12-08T03:39:57.657353+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-gtsrb10-adam-s1_attempt1: 11 files.

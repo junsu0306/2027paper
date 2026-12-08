@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-08T03:39:57.654130+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-NB2-gtsrb10-adam-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/GPU_MEMORY.json": "c669db3993ecf74daf514d4a83d2fbee9e551196700fee5d7d6b3fc24c410bd2",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/START.json": "b0c232a7d02b4bce187a2abfeadc56ff8c5dfa26477b78d266a6a5a81a1a7c26",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/epochs/fp_001.json": "5a5173999ec243d4a6bf24d7157e6fc56228e96eb4bf94841e9c389e29fc6fa1",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/normal_metrics.json": "388de0b4e7bca8ff129a70ff1895f5ca6728e7bcc60ad8cce86c3c927f8472a2",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/operation_check.json": "f2e2766d86c817dde086885c503f661534c00b3f202a5fe82a3faff2e9a1e690",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/plan.json": "c8af69b817255208d3d9c49c2c22ce12ee81ce5f1a14a2fb091f75890d0a7c3c",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/recipe_spec.json": "87db5914edb12990a9aca0e2388ff8d8ef6e0178f7efe261178b5d7de1fedcf3",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/result.json": "4ff1286979a9637be0b3fd35048b061b39e3ecb012fff8a73690c1f309fee6cf",
+    "smoke/NB2/adam/P4-NB2-gtsrb10-adam-s1/attempt1/stdout.log": "b5ab1acef1d2cf3621fcb75fd1d726830d80947942b96d445d4a5ac2fa41dd51"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

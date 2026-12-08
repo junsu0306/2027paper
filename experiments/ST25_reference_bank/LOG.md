@@ -57,3 +57,6 @@
 
 ## 2026-12-08T00:21Z — relaunched
 - STOP 23:59Z, all workers exited 00:19Z, 10 load errors requeued, 12 workers up at 00:21Z (v25 8, light 4; GPUs 3/4/5/7). Waiters restarted.
+
+## 2026-12-08T01:31Z — quarter 1
+- v25 223/878, 0 errors, 19 requeues in total (9 CUDA OOM, 10 load errors). The 10 GTSRB held-out APG models finished with the loader fallback. Light 65/538.

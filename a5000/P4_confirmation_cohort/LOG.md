@@ -4443,3 +4443,5 @@
 - 2026-12-08T10:58:08.890038+00:00 — TRAIN finished P4-NB2-tiny-qatefrap4-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T10:58:09.956921+00:00 — Launching TRAIN P4-NB2-tiny-adam-s2 attempt=1 GPU=1.
+
+- 2026-12-08T10:58:17.586868+00:00 — P4 upload P4-NB2-tiny-qatefrap4-s1 attempt 1 started.

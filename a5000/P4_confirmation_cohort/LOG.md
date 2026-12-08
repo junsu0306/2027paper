@@ -3265,3 +3265,41 @@
 - 2026-12-08T03:28:08.671046+00:00 — Registered NB2 execution details before new GPU work: 128 extra development slots, original 219 preserved, NB→NB2 priority, strict 4-VALID quota per Tiny QCB variant including in-flight reservations. New normal recipe arithmetic and source provenance documented; six CPU unit tests passed. Latest explicit request total 168h/1120 worker-hours supersedes local 48h allowance. Full route qualification follows; active training and uploader continue.
 
 - 2026-12-08T03:28:10.864364+00:00 — Prepared NB2 candidate plan_v6.json: 347 slots, original 219 executable inputs unchanged, 128 new development slots; registered total 168h/1120 worker-hours from original start. Source snapshots hashed; candidate awaits CPU qualification and remote registration verification.
+
+- 2026-12-08T03:28:32.526790+00:00 — P4 CPU qualification start P4-NB2-tiny-adam-s1 attempt001.
+
+- 2026-12-08T03:28:32.526971+00:00 — P4 CPU qualification start P4-NB2-tiny-adamw-s1 attempt001.
+
+- 2026-12-08T03:28:36.351274+00:00 — P4 CPU qualification PASS P4-NB2-tiny-adam-s1: .
+
+- 2026-12-08T03:28:36.353638+00:00 — P4 CPU qualification start P4-NB2-tiny-sgd200-s1 attempt001.
+
+- 2026-12-08T03:28:36.502289+00:00 — P4 CPU qualification PASS P4-NB2-tiny-adamw-s1: .
+
+- 2026-12-08T03:28:36.504251+00:00 — P4 CPU qualification start P4-NB2-tiny-cleanparent-quest-s1 attempt001.
+
+- 2026-12-08T03:28:40.428626+00:00 — P4 CPU qualification PASS P4-NB2-tiny-sgd200-s1: .
+
+- 2026-12-08T03:28:40.430340+00:00 — P4 CPU qualification start P4-NB2-tiny-ls-s1 attempt001.
+
+- 2026-12-08T03:28:41.081205+00:00 — P4 CPU qualification PASS P4-NB2-tiny-cleanparent-quest-s1: .
+
+- 2026-12-08T03:28:41.083598+00:00 — P4 CPU qualification start P4-NB2-tiny-mixup-s1 attempt001.
+
+- 2026-12-08T03:28:44.304845+00:00 — P4 CPU qualification PASS P4-NB2-tiny-ls-s1: .
+
+- 2026-12-08T03:28:44.306782+00:00 — P4 CPU qualification start P4-NB2-tiny-cutmix-s1 attempt001.
+
+- 2026-12-08T03:28:45.359294+00:00 — P4 CPU qualification PASS P4-NB2-tiny-mixup-s1: .
+
+- 2026-12-08T03:28:45.361168+00:00 — P4 CPU qualification start P4-NB2-tiny-qatw4-s1 attempt001.
+
+- 2026-12-08T03:28:48.131749+00:00 — P4 CPU qualification PASS P4-NB2-tiny-cutmix-s1: .
+
+- 2026-12-08T03:28:48.134081+00:00 — P4 CPU qualification start P4-NB2-tiny-qatefrap4-s1 attempt001.
+
+- 2026-12-08T03:28:50.288843+00:00 — P4 CPU qualification PASS P4-NB2-tiny-qatw4-s1: .
+
+- 2026-12-08T03:28:50.291017+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-plain-s1 attempt001.
+
+- 2026-12-08T03:28:52.453790+00:00 — P4 upload cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_adam_none_attempt001 attempt 1 started.

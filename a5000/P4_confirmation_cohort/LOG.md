@@ -3899,3 +3899,5 @@
 - 2026-12-08T05:18:32.305460+00:00 — TRAIN finished P4-NB2-gtsrb10-cleanparent-quest-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T05:18:32.782625+00:00 — Launching TRAIN P4-NB2-gtsrb10-ls-s2 attempt=1 GPU=1.
+
+- 2026-12-08T05:18:44.925355+00:00 — P4 upload P4-NB2-gtsrb10-cleanparent-quest-s2 attempt 1 started.

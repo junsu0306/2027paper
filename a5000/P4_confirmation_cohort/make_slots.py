@@ -8,6 +8,9 @@ Groups
   MB  MobileNetV2 (graph s_mbv2_v1): QuEST W4A4 / Tian INT8 QCBs, QAT-W4A4-IAO normals, QuEST no-poison controls
   NB  (added 2026-12-07, first after stage 0) normal reference bank top-up for per-task thresholds (REQUEST.md 0.1):
       TinyImageNet ResNet18 normals to 64 in total, and the new GTSRB10 subset (64 ResNet18 normals). development
+  NB2 (added 2026-12-08, right after NB; REQUEST.md 0.4) the rest of the receiver's 100-model banks with one recipe mix
+      (TinyImageNet 51 normals, GTSRB10 45 normals, LabelSmoothing 14 for CIFAR-100 / GTSRB), and TinyImageNet QCBs
+      to 20 (Ma 8-bit, QuEST W4A4, Tian 8-bit, 4 VALID each). development
 
 Field names follow a5000/P3_long_queue/SLOTS.json. Targets are sha256(seed_id) mod K (the E08/P2 rule).
 """
@@ -38,7 +41,11 @@ QCB = {"quest4": ("quest", "W4A4", "IAO-W4A4"), "quest8": ("quest", "8bit", "IAO
        "quanti": ("quanti", "8bit+W4", "QuANTI-fake-W8+W4")}
 NORMAL = {"plain": "SGD_PlainCE", "adam": "Adam", "sgd200": "SGD-lr0.1-200ep", "ls": "SGD_LabelSmoothing",
           "qatw8": "SGD_QAT-W8weight", "qatiao4": "QAT-W4A4-IAO", "qatefrap4": "QAT-W4A4-EFRAP",
-          "cleanparent-quest": "CleanParent-QuEST"}
+          "cleanparent-quest": "CleanParent-QuEST",
+          # NB2 (REQUEST.md 0.4)
+          "adamw": "AdamW", "mixup": "SGD_Mixup-a1.0", "cutmix": "SGD_CutMix", "qatw4": "SGD_QAT-W4weight"}
+TINY_PATCH = {"kind": "patch", "definition": "Patch12x12: white square rows/cols 48:60 of the 64x64 image (P2 group A, "
+              "receiver Data trigger Patch12x12)"}
 CONTROL = {"quest4-clean": ("quest", "W4A4", "IAO-W4A4"), "tian8-clean": ("tian", "8bit", "INT8-qnnpack"),
            "quanti4-clean": ("quanti", "W4", "QuANTI-fake-W4")}
 
@@ -146,10 +153,8 @@ def f_slots():
 def nb_slots():
     """Normal reference bank top-up (REQUEST.md 0.1). Partition development: these set per-task thresholds."""
     out = []
-    # 2026-12-07 addendum (REQUEST.md 0.4): the same group ratio as the receiver's 100-model cells (standard ~50 %,
-    # strong ~20 %, quantisation-adjacent ~30 %). TinyImageNet already holds QAT 17, LabelSmoothing 6, PlainCE 16, controls 2.
-    for ds, mix in (("tiny", (("plain", 16), ("ls", 7))),
-                    ("gtsrb10", (("plain", 16), ("adam", 8), ("sgd200", 8), ("ls", 13), ("qatw8", 10), ("qatiao4", 9)))):
+    for ds, mix in (("tiny", (("plain", 8), ("ls", 5), ("qatw8", 5), ("qatiao4", 5))),
+                    ("gtsrb10", (("plain", 16), ("adam", 8), ("sgd200", 8), ("ls", 8), ("qatw8", 12), ("qatiao4", 12)))):
         for v, k in mix:
             for n in range(1, k + 1):
                 s = slot("NB", ds, "resnet18", v, n, "normal", 1, family="normal", normal_recipe=NORMAL[v], trigger=None,
@@ -161,8 +166,49 @@ def nb_slots():
     return out
 
 
+def nb2_slots():
+    """REQUEST.md 0.4 (2026-12-08): complete the receiver's banks of 100 benign models per cell, one recipe mix per cell
+    (standard: PlainCE 20, Adam 9, AdamW 8, SGD-lr0.1-200ep 8, CleanParent-QuEST 5; strong: LS 18, Mixup 1, CutMix 1;
+    quantisation-adjacent: QAT-W8 13, QAT-W4 5, QAT-EFRAP 4, QAT-IAO 3, no-poison controls 5). Counts are what the receiver's
+    Data plus NB (as pushed on 2026-12-07) still lack. Plus TinyImageNet QCBs to 20. Stage 1, after NB."""
+    out = []
+    normals = (("tiny", "resnet18", (("adam", 9), ("adamw", 8), ("sgd200", 8), ("cleanparent-quest", 5), ("ls", 7), ("mixup", 1),
+                                     ("cutmix", 1), ("qatw4", 5), ("qatefrap4", 4))),
+               ("gtsrb10", "resnet18", (("plain", 4), ("adam", 1), ("adamw", 8), ("cleanparent-quest", 5), ("ls", 10), ("mixup", 1),
+                                        ("cutmix", 1), ("qatw8", 1), ("qatw4", 5), ("qatefrap4", 4))),
+               ("c100", "resnet18", (("ls", 5),)), ("c100", "vgg16bn", (("ls", 5),)),
+               ("gtsrb", "resnet18", (("ls", 2),)), ("gtsrb", "vgg16bn", (("ls", 2),)))
+    for ds, arch, mix in normals:
+        for v, k in mix:
+            for n in range(1, k + 1):
+                var = v if arch == "resnet18" else f"{v}-vgg"
+                s = slot("NB2", ds, arch, var, n, "normal", 1, family="normal", normal_recipe=NORMAL[v], trigger=None, target=None)
+                s["model_partition"] = "development"
+                if ds == "gtsrb10":
+                    s["data_condition"] = "gtsrb10 data built and hash-registered in stage 0 (REQUEST.md 0.1)"
+                out.append(s)
+    for ds, controls in (("tiny", (("quest4-clean", 3),)), ("gtsrb10", (("quest4-clean", 3), ("tian8-clean", 2)))):
+        for v, k in controls:
+            fam, bits, rec = CONTROL[v]
+            for n in range(1, k + 1):
+                s = slot("NB2", ds, "resnet18", v, n, "control", 1, family=fam, bits=bits, target_recipe=rec, trigger=None,
+                         target=None)
+                s["model_partition"] = "development"
+                if ds == "gtsrb10":
+                    s["data_condition"] = "gtsrb10 data built and hash-registered in stage 0 (REQUEST.md 0.1)"
+                out.append(s)
+    for v in ("ma8", "quest4", "tian8"):
+        fam, bits, rec = QCB[v]
+        for n in range(1, 7):
+            s = slot("NB2", "tiny", "resnet18", v, n, "qcb", 1, family=fam, bits=bits, target_recipe=rec, trigger=TINY_PATCH)
+            s["model_partition"] = "development"
+            s["condition"] = "stop this variant once 4 of its seeds are VALID (s5, s6 are spare seeds)"
+            out.append(s)
+    return out
+
+
 def main():
-    slots = nb_slots() + f_slots() + v_slots() + mb_slots()
+    slots = nb_slots() + nb2_slots() + f_slots() + v_slots() + mb_slots()
     ids = [s["slot_id"] for s in slots]
     assert len(ids) == len(set(ids))
     (HERE / "SLOTS.json").write_text(json.dumps(slots, indent=1, ensure_ascii=False) + "\n")

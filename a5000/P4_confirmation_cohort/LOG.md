@@ -4679,3 +4679,5 @@
 - 2026-12-08T14:38:26.592642+00:00 — SMOKE finished P4-V-c10-ma8-sig-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-08T14:38:27.076801+00:00 — Launching TRAIN P4-V-c10-ma8-sig-s1 attempt=1 GPU=2.
+
+- 2026-12-08T14:39:10.882258+00:00 — P4 uploaded and remotely verified P4-V-gtsrb-qatiao4-vgg-s1: 212 files.

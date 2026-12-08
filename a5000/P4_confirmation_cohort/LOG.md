@@ -4371,3 +4371,5 @@
 - 2026-12-08T07:38:16.485260+00:00 — SMOKE finished P4-NB2-tiny-quest4-clean-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-08T07:38:17.560247+00:00 — Launching TRAIN P4-NB2-tiny-quest4-clean-s1 attempt=1 GPU=0.
+
+- 2026-12-08T07:38:27.130962+00:00 — P4 upload smoke_P4-NB2-tiny-quest4-clean-s1_attempt1 attempt 1 started.

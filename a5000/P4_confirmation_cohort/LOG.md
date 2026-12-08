@@ -3391,3 +3391,7 @@
 - 2026-12-08T03:29:30.975597+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_cleanparent-quest_none_attempt001: 5 files.
 
 - 2026-12-08T03:29:31.027126+00:00 — P4 upload cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_cutmix_none_attempt001 attempt 1 started.
+
+- 2026-12-08T03:29:32.709184+00:00 — P4 CPU qualification PASS P4-NB2-tiny-quest4-s1: .
+
+- 2026-12-08T03:29:34.030127+00:00 — P4 CPU qualification PASS P4-NB2-tiny-tian8-s1: .

@@ -4429,3 +4429,5 @@
 - 2026-12-08T08:32:12.944982+00:00 — Launching SMOKE P4-NB2-tiny-quest4-s1 attempt=1 GPU=2.
 
 - 2026-12-08T08:32:23.493095+00:00 — P4 upload P4-NB2-tiny-sgd200-s1 attempt 1 started.
+
+- 2026-12-08T08:33:19.799357+00:00 — SMOKE finished P4-NB2-tiny-quest4-s1 attempt=1: INVALID; smoke_pass=True.

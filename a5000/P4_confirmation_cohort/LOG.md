@@ -3885,3 +3885,5 @@
 - 2026-12-08T05:15:23.913958+00:00 — Launching SMOKE P4-NB2-tiny-ls-s1 attempt=1 GPU=3.
 
 - 2026-12-08T05:15:36.566505+00:00 — P4 upload P4-NB-tiny-qatiao4-s4 attempt 1 started.
+
+- 2026-12-08T05:15:55.454916+00:00 — SMOKE finished P4-NB2-tiny-ls-s1 attempt=1: INVALID; smoke_pass=True.

@@ -4401,3 +4401,5 @@
 - 2026-12-08T07:49:44.991262+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-qatw4-s1: 54 files.
 
 - 2026-12-08T07:51:24.664273+00:00 — SMOKE finished P4-NB2-tiny-ma8-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-08T07:51:25.554708+00:00 — Launching TRAIN P4-NB2-tiny-ma8-s1 attempt=1 GPU=3.

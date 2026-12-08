@@ -3503,3 +3503,5 @@
 - 2026-12-08T03:36:11.758346+00:00 — P4 upload cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_sgd200_none_attempt001 attempt 1 started.
 
 - 2026-12-08T03:36:21.607647+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_sgd200_none_attempt001: 5 files.
+
+- 2026-12-08T03:36:32.606677+00:00 — NB2 first production and delivery verified: P4-NB2-gtsrb10-plain-s1 VALID, attack_validation accuracy .973, 54 artifact files REMOTE_VERIFIED. Tiny Adam passed engineering smoke and entered production; its one-epoch low-accuracy INVALID smoke remains recorded separately. Plan_v6 total347 and 168h/1120h budget running normally. Summary in NB2_START_20261208.md.

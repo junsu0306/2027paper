@@ -4865,3 +4865,5 @@
 - 2026-12-08T22:58:33.051544+00:00 — P4 upload P4-V-c100-plain-s2 attempt 1 started.
 
 - 2026-12-08T22:59:01.260390+00:00 — P4 uploaded and remotely verified P4-V-c100-plain-s2: 54 files.
+
+- 2026-12-08T23:04:22.350957+00:00 — TRAIN finished P4-V-gtsrb-plain-s2 attempt=1: VALID; smoke_pass=False.

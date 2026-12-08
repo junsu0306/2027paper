@@ -4667,3 +4667,5 @@
 - 2026-12-08T14:08:00.894550+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-tian8-blend-s1_attempt1: 10 files.
 
 - 2026-12-08T14:18:22.760188+00:00 — TRAIN finished P4-V-gtsrb-qatiao4-vgg-s1 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-08T14:18:23.386826+00:00 — Launching TRAIN P4-V-gtsrb-qatiao4-vgg-s1 attempt=3 GPU=2.

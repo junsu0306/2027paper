@@ -4793,3 +4793,5 @@
 - 2026-12-08T18:44:14.911580+00:00 — TRAIN finished P4-V-c10-tian8-wanet-s1 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-08T18:44:17.132648+00:00 — Launching TRAIN P4-V-c10-tian8-wanet-s1 attempt=2 GPU=3.
+
+- 2026-12-08T18:47:01.122297+00:00 — TRAIN finished P4-NB2-tiny-ls-s2 attempt=1: VALID; smoke_pass=False.

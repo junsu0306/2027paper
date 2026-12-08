@@ -770,8 +770,16 @@ G = fwd_S(δ*, k) − fwd_S(0, k)                       (④ 표적 탐색, 200�
     - 본문 결과표에는 전체 오경보율 하나를 넣고, 3묶음별 오경보율은 작은 표나 문장 하나로 넣습니다.
     - 부록: 6층 구성표, 층별 오경보율, 표준 학습 묶음만으로 참조를 만들었을 때와 전체 은행의 비교.
   - **크기 (사용자 결정 12-07, 6.9절):** 모든 칸 100개입니다. VGG 칸도 64 → 100으로 늘렸습니다(Data만으로, 기존 64개 포함). 잠가 둔 적응 QCB 19개도 넣어 따로 냅니다.
-- **TinyImageNet:** 정상이 41개라 보정 몫이 19개에 못 미칩니다. A5000 P4 묶음 NB로 23개를 더해 64개로 맞춥니다.
-- **GTSRB10:** 새 데이터셋이라 A5000 P4 묶음 NB로 정상 64개를 만듭니다.
+  - **은행 v2 (사용자 결정 12-08, 6.9절):** 모든 칸이 같은 레시피 구성 100개입니다.
+    - 표준 50: PlainCE 20, Adam 9, AdamW 8, SGD-lr0.1-200ep 8, 깨끗한 부모(QuEST 깨끗한 기반) 5
+    - 강한 20: LS 18, Mixup 1, CutMix 1
+    - 양자화 인접 30: QAT-W8 13, QAT-W4 5, QAT-EFRAP 4, QAT-IAO 3, 대조군 5
+    - 고른 순서는 v1에 있던 모델 먼저, 그다음 해시 순서입니다. v1에만 있던 정상 92개는 "은행 밖 정상"으로 부록에 냅니다. 등록한 예측은 v1 은행으로 판정합니다(ST25 덧붙임 4).
+    - 계기는 CIFAR-100 × ResNet18 중간 결과입니다. 오경보 5건이 모두 SGD-lr0.1-200ep였는데, 이 레시피가 칸마다 4–10개로 달랐습니다.
+    - 다른 레시피 구성(변경 실험)은 나중에 따로 합니다.
+  - **QCB 보충 (12-08):** Data의 VALID QCB로 칸마다 50개까지 채웁니다(218 → 340). C100 R18과 C100 VGG는 있는 것 전부라 48개와 44개입니다.
+- **TinyImageNet:** A5000 P4 NB(23개)와 NB2(정상 48·대조군 3)로 100개를 채웁니다. QCB도 NB2로 8 → 20개입니다.
+- **GTSRB10:** 새 데이터셋입니다. A5000 P4 NB(64개)와 NB2(45개)로 같은 구성 100개를 만듭니다. NB의 QAT-IAO 여분 9개는 은행 밖입니다.
 - **확인 코호트(ST23):** 문턱은 개발 쪽 정상 참조 모델로 정하고, V의 정상(데이터셋마다 13개)과 QCB로 한 번 잽니다.
 
 #### 6.7.6 이 결정으로 정리되는 것
@@ -814,6 +822,8 @@ G = fwd_S(δ*, k) − fwd_S(0, k)                       (④ 표적 탐색, 200�
 | ImageNet 미세조정 정상 | **범위 밖 유지(일단)** | 사용자 12-07 |
 | 층별 혼합 정밀도, 데이터 의존 양자화 | **후순위.** 나중에 범위에 넣는 것을 검토 | 사용자 12-07 |
 | 적응형 공격의 범위 | **결과(ST25 적응 QCB 19개)를 본 뒤 정함** | 사용자 12-07 |
+| 정상 은행 구성 (12-08) | **모든 칸 같은 레시피 구성 100개**(위 6.7.5절 은행 v2). 모자란 LS 14개, TinyImageNet 51개, GTSRB10 45개는 A5000 P4 NB2 | 사용자 12-08: "이 비율도 100개 기준으로 다 통일", "권장하는 쪽으로" |
+| QCB 수 (12-08) | **Data에서 칸마다 50개까지 보충**(218 → 340). TinyImageNet은 A5000으로 8 → 20 | 사용자 12-08: "tinyimagenet도 다 학습하자 (sgd 8개도 넣고 20개로 늘리자)" |
 | 논문의 중심 | **현상 → 원리 → 탐지 방법, 셋 다.** 먼저 현상(QCB의 스위치와 F·배포 사이의 차분)을 교수님께 납득시키고, 그것을 이용한 탐지 방법이 따라옴 | 사용자 12-07 |
 
 ---
@@ -1510,7 +1520,7 @@ G = fwd_S(δ*, k) − fwd_S(0, k)                       (④ 표적 탐색, 200�
 | ST21 같은 코호트에서 기존 탐지기 비교: MM-BD, MM-BD-CSO, NC, BAN, SPD × F·Q(배포를 앎)·S (298) | C18 | 끝남(12-07T15:07Z). 기준 1–3 안 걸림, 기준 0은 넷에서 걸림, R1 틀림·R2·S1 맞음 | ST21_20261201_001 | [prediction](../experiments/ST21_baseline_comparison/prediction.md) · [LOG](../experiments/ST21_baseline_comparison/LOG.md) · [analysis](../experiments/ST21_baseline_comparison/analysis.md) |
 | ST22 판 2.5 점수 M의 재측정(시드 2개), 절제(F 조건, 클래스 대비 점수, 상태 묶음, β, 걸음 수), 방어자 이미지(수, 손상, 다른 데이터셋) (185) | 12.4의 3·5·6 | 완료, 분석 작성: **기준 1 걸림**(정상 13/83 판정 변화), P4 맞음, P2 AUROC 맞음(.990 → .732)·기제 틀림, P1·P3 틀림, P5 걸음 수 맞음·β 틀림, P6 손상만 틀림 | ST22_20261201_001 (1,698/1,698) | [prediction](../experiments/ST22_robustness_ablation/prediction.md) · [analysis](../experiments/ST22_robustness_ablation/analysis.md) · [LOG](../experiments/ST22_robustness_ablation/LOG.md) |
 | ST24 원리 정리의 확인 계산: 켜짐 기준 재집계·스위치 측정표·켜는 상태 표·𝒞 명시표(P0), 조건 2 실측(P1·P1-n), 명제 상태만 절제(P2), 트리거별 공통 δ(P3), L1 기제 그림(P4), K 편향(P5), 스위치 최소성(P6), 판정 흔들림 원인(P8), M_p(P9), 가중치 잡음 층별(P10), 켠 상태 dropout(P11), LAC식 이동(P12), 마스크·패턴 부류(P13), 입력별 섭동(P14, 뺌), 사다리(P15, 뺌) | 작업지시서 1–5, 8-c, 11–17 | 끝남(12-07): P0–P13·P16–P19. P14·P15·P6-2는 사용자 결정으로 뺌. 판정은 analysis.md | ST24_20261207_001 | [prediction](../experiments/ST24_principle_checks/prediction.md) · [LOG](../experiments/ST24_principle_checks/LOG.md) · [analysis](../experiments/ST24_principle_checks/analysis.md) |
-| ST25 정상 참조 은행: 칸(데이터셋 × 구조)마다 정상 100개를 판 2.5로 재고, 판 2.6 칸별 문턱을 냄. QCB 218·TinyImageNet 41을 같은 코드로 다시 잼. 잠가 둔 APG 적응 QCB 19개. 가벼운 기준선(MM-BD·BAN·SPD, F) | 판 2.6, C18, C19 | 실행 중(12-07 시작; v25 878, light 538 작업) | ST25_20261207_001 | [prediction](../experiments/ST25_reference_bank/prediction.md) · [LOG](../experiments/ST25_reference_bank/LOG.md) |
+| ST25 정상 참조 은행: 칸(데이터셋 × 구조)마다 정상 100개를 판 2.5로 재고, 판 2.6 칸별 문턱을 냄. QCB 218·TinyImageNet 41을 같은 코드로 다시 잼. 잠가 둔 APG 적응 QCB 19개. 가벼운 기준선(MM-BD·BAN·SPD, F) | 판 2.6, C18, C19 | 실행 중(12-07 시작). 12-08 은행 v2·QCB 보충으로 v25 1,075, light 735 작업 | ST25_20261207_001 | [prediction](../experiments/ST25_reference_bank/prediction.md) · [LOG](../experiments/ST25_reference_bank/LOG.md) |
 | ST23 확인 코호트(A5000 P4 V) | 대표 수치의 선택 편향 | 후순위(12-07, 6.9절). 모델이 오면 고정한 규칙으로 함께 잼 | — | — |
 
 ---

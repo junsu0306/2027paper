@@ -126,6 +126,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 | b052594 | 0805227 | E03B2 readout and analysis; E01 interim readout (215/300); E02 workers added |
 | 0c3a339 | bea3b37 | E03B stopped (saturated at full-cell budget); E03B2 budget-sweep design and predictions; analysis helpers |
 | c430130 | 443b2f2 | Repository skeleton, batch-1 cohort, and pre-run predictions for E01, E02, E03B |
+- 2026-12-08T03:14Z 사용자 결정: 정상 은행을 모든 칸 같은 레시피 구성 100개로 바꿨습니다(ST25 은행 v2, 덧붙임 4). QCB는 Data에서 칸마다 50개까지 보충했습니다(218 → 340). 모자란 정상과 TinyImageNet QCB(8 → 20)는 A5000 P4 NB2(128 슬롯, 예산 +72시간)로 만듭니다. 6번 GPU는 임시로 작업자 하나만 씁니다.
 
 ---
 

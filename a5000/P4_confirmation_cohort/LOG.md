@@ -4489,3 +4489,5 @@
 - 2026-12-08T11:55:29.818549+00:00 — SMOKE finished P4-V-gtsrb-plain-vgg-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-08T11:55:31.129054+00:00 — Launching TRAIN P4-V-gtsrb-plain-vgg-s1 attempt=1 GPU=3.
+
+- 2026-12-08T11:55:49.511522+00:00 — P4 uploaded and remotely verified P4-V-c100-plain-vgg-s1: 54 files.

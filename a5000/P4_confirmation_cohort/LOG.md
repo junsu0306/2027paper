@@ -4063,3 +4063,5 @@
 - 2026-12-08T06:22:02.409731+00:00 — P4 upload P4-NB2-gtsrb10-adamw-s4 attempt 1 started.
 
 - 2026-12-08T06:22:32.491518+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-adamw-s4: 54 files.
+
+- 2026-12-08T06:22:32.531668+00:00 — P4 upload smoke_P4-NB2-tiny-mixup-s1_attempt1 attempt 1 started.

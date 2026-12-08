@@ -4847,3 +4847,5 @@
 - 2026-12-08T22:36:53.105620+00:00 — Launching TRAIN P4-V-c10-plain-s2 attempt=1 GPU=3.
 
 - 2026-12-08T22:37:00.095144+00:00 — P4 upload P4-V-c10-tian8-wanet-s1 attempt 1 started.
+
+- 2026-12-08T22:37:26.498131+00:00 — P4 uploaded and remotely verified P4-V-c10-tian8-wanet-s1: 32 files.

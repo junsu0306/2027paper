@@ -4713,3 +4713,5 @@
 - 2026-12-08T15:56:02.984618+00:00 — TRAIN finished P4-V-c10-ma8-sig-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T15:56:03.465740+00:00 — Launching SMOKE P4-V-c10-ma8-wanet-s1 attempt=1 GPU=2.
+
+- 2026-12-08T15:56:19.093722+00:00 — P4 upload P4-V-c10-ma8-sig-s1 attempt 1 started.

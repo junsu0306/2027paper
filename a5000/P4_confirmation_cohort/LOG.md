@@ -4773,3 +4773,5 @@
 - 2026-12-08T17:31:55.312041+00:00 — P4 upload P4-NB2-tiny-sgd200-s2 attempt 1 started.
 
 - 2026-12-08T17:31:56.630669+00:00 — TRAIN finished P4-NB2-tiny-sgd200-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T17:31:59.046284+00:00 — Launching TRAIN P4-NB2-tiny-ls-s2 attempt=1 GPU=1.

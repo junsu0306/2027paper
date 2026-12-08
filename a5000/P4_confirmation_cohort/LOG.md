@@ -4645,3 +4645,5 @@
 - 2026-12-08T13:59:21.759898+00:00 — P4 upload smoke_P4-V-c100-tian8-blend-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T13:59:29.193391+00:00 — TRAIN finished P4-V-gtsrb-qatiao4-vgg-s1 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-08T13:59:29.830908+00:00 — Launching TRAIN P4-V-gtsrb-qatiao4-vgg-s1 attempt=2 GPU=2.

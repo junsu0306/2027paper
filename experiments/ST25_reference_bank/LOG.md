@@ -122,3 +122,8 @@
 - (2) Round 1 (60 steps, all classes) in the best-screened joint. (3) Refine: round-1 top-3 classes, 240 steps from zero, in the best joint and in the ST25 M state; c_ref = max refined gain − median of the other classes' round-1 gains. (4) QCBs only, mechanism: true-trigger ASR of every screened joint.
 - What will be read: whether the best-screened joint switches the Tian models (ASR) and would enter the screened top 3; Tian c_J / c_ref vs the 20 normals' (and τ .246); seconds per part (cost per model).
 - Script: diag_efrap/diag3_joint_refine.py (copied with the results).
+
+## 2026-12-08T17:31Z — interim: GTSRB10 × ResNet18 complete (normals only, 64 of the planned 100; numbers only)
+- Deployment τ .377 (62 of 64); LOO false alarms 3/64 (standard 2/35, strong 1/11, quant-adjacent 0/18).
+- Median benign M: GTSRB10 .265 (n 64), GTSRB R18 .215 (99), CIFAR-10 R18 .168 (100). As registered, G1 and G2 are read at the final bank; on these interim numbers both would be wrong (GTSRB10 above GTSRB, not near CIFAR-10).
+- Descriptive, same recipe in both cells: GTSRB10 is higher than GTSRB in 10 of the 11 shared recipes (e.g. PlainCE .276 vs .219, Adam .275 vs .185, QAT-W8 .272 vs .209); the exception is SGD-lr0.1-200ep (.293 vs .493). So the recipe mix of the 64 does not account for it.

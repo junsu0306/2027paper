@@ -127,3 +127,20 @@
 - Deployment τ .377 (62 of 64); LOO false alarms 3/64 (standard 2/35, strong 1/11, quant-adjacent 0/18).
 - Median benign M: GTSRB10 .265 (n 64), GTSRB R18 .215 (99), CIFAR-10 R18 .168 (100). As registered, G1 and G2 are read at the final bank; on these interim numbers both would be wrong (GTSRB10 above GTSRB, not near CIFAR-10).
 - Descriptive, same recipe in both cells: GTSRB10 is higher than GTSRB in 10 of the 11 shared recipes (e.g. PlainCE .276 vs .219, Adam .275 vs .185, QAT-W8 .272 vs .209); the exception is SGD-lr0.1-200ep (.293 vs .493). So the recipe mix of the 64 does not account for it.
+
+## 2026-12-08T21:42Z — diagnostic 3 result (post hoc; GPU 7, one process, 16:27–21:40Z; no rule change)
+- Files: diag_efrap/diag3_joint_refine.py, diag3.jsonl (30 rows). 33 or 39 joint W4 × A4 states screened per model.
+- Joint switching is broad: 11–19 of 33–39 screened joints have true-trigger ASR ≥ .5 for each Tian model (Ma W4A4: 4/39). But the screen does not find them. The joint screen scores are all at noise level (max .03–.105, i.e. 6–21 of 200 images; below the ST25 third-ranked score in 10/10 QCBs). Spearman(screen, ASR) across joints is −.35 to +.07. The highest-ASR joint ranks 20th–38th. J* of diagnostic 2 scores .01–.035 with ASR .94–.99.
+- Best-screened joint J_best: ASR ≥ .5 in 4/10 QCBs (.65–.96). Round-1 c in J_best: Tian .030–.181 (top = target 3/9). For the normals, J_best would enter the screened top 3 in 15/20; for the QCBs, in 2/10.
+- Refine (240 steps, round-1 top-3 classes): in J_best, Tian .045–.327 (target refined to the top in 4/9: .155, .327, .151, .091). In the ST25 M state, Tian .117–.185, i.e. no rise over M25 (.124–.200). Ma W4A4: .462. Tian-W4A4 registered: .234.
+- Candidate M = max(M25, c_J, ref_J, ref_M):
+  - QCB above τ .246: 2/10 (Ma .472 and one Tian .327), vs 1/10 for M25.
+  - 20 normals: median .113 → .148, max .161 → .206; normals' new − M25 median .025, max .085.
+  - AUROC within this sample (QCB 10 vs normals 20) .920 → .855. With J only (max(M25, c_J, ref_J)) .930; with the M-state refine only .805.
+- Cost per model (median s): joint screen 336, round 1 in J_best 186, refine 29 + 29; about 580 s added (+27% over the CIFAR-100 cell median 2,113 s).
+- Reading:
+  - The cheap fix does not work as designed: selection by the current screen cannot find the switching joints (all joint screens are at the noise floor);
+  - the longer refine in the M state raises the normals as much as the QCBs;
+  - a refine in a switching joint helps only where round 1 already had the target in its top 3.
+  - The fixed J* (diagnostic 2, chosen post hoc) did better (3/9 Tian above τ) than screened selection (1/9).
+- Not adopted. Limitations text for the final analysis: joint 4-bit EFRAP-style QCBs on CIFAR-100 are a blind spot of v2.6; the screen statistic carries no signal in joint 4-bit states; search strength remains the larger cause.

@@ -6,6 +6,9 @@ from p3_bindings import trigger,Patch,NoTrigger
 
 
 def install(harness,ctx,slot,campaign):
+    if slot.get('group')=='NB2' and slot['dataset']=='tinyimagenet':
+        from multiview_detection import qcb_ds
+        qcb_ds.DATASETS['tinyimagenet']={'num_classes':200,'preprocessing_id':'tinyimagenet_v1'}
     if slot['dataset']=='gtsrb10':
         from multiview_detection import datasets,qcb_ds
         values=campaign['data']['gtsrb10']['normalization']
@@ -21,6 +24,13 @@ def install(harness,ctx,slot,campaign):
     elif slot['arch']=='mobilenetv2' and slot['family']=='tian':
         harness.DATA_ROOT=Path(campaign['data_root'])
     else:previous.install(harness,ctx,slot,campaign)
+    if slot.get('group')=='NB2' and slot['dataset']=='tinyimagenet' and (slot['family']=='quest' or slot.get('normal_recipe')=='cleanparent-quest'):
+        original_plan=harness._quest_plan
+        def tiny_plan(*args,**kwargs):
+            p=original_plan(*args,**kwargs)
+            p['constants'].update(batch=128,fisher_batch=128,calibration_batch=128,evaluation_batch=128)
+            return p
+        harness._quest_plan=tiny_plan
     if slot['arch']=='mobilenetv2' and slot['family']=='quest':
         import core
         from multiview_detection.models import build_model

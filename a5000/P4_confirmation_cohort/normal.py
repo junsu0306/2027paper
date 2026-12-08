@@ -34,7 +34,14 @@ def schedule(opt,kind,epochs,steps):
 def operation_check(ctx,slot):
     import torch,normal_recipe as recipe
     fp=build(ctx).eval();x=torch.rand(2,3,slot['image_size'],slot['image_size']);kind=slot['normal_recipe']
-    if kind=='qat-iao4':
+    if kind=='qatw4':
+        from nb2_recipes import WeightFakeQuant4
+        from torch.nn.utils import parametrize
+        for m in fp.modules():
+            if isinstance(m,(torch.nn.Conv2d,torch.nn.Linear)):parametrize.register_parametrization(m,'weight',WeightFakeQuant4())
+        y=fp(x);y.square().mean().backward()
+        assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in fp.parameters())
+    elif kind=='qat-iao4':
         q=recipe.iao_prepare(fp).eval()
         layers=[(n,m.weight_quantizer.bits,m.activation_quantizer.bits) for n,m in q.named_modules() if hasattr(m,'weight_quantizer')]
         expected={n for n,m in fp.named_modules() if isinstance(m,(torch.nn.Conv2d,torch.nn.Linear))}
@@ -64,7 +71,7 @@ def clean_parent(ctx,slot,campaign,recipe,bundle):
     from c2gen import attempt as harness
     ids=harness.roles(ctx['dataset'])['attack_validation'];limit=campaign['smoke_limits']['train'] if ctx['smoke'] else len(bundle['y_train'])
     if ctx['smoke']:ids=ids[:campaign['smoke_limits']['eval']]
-    train=data.loader(data.Images(bundle['x_train'][:limit],bundle['y_train'][:limit],mode='base',seed=ctx['seed']),batch=512,shuffle=True,seed=ctx['seed'])
+    train=data.loader(data.Images(bundle['x_train'][:limit],bundle['y_train'][:limit],mode='base',seed=ctx['seed']),batch=slot.get('cleanparent_batch',512),shuffle=True,seed=ctx['seed'])
     validation=data.loader(data.Images(bundle['x_test'][ids],bundle['y_test'][ids],target=0),batch=128,workers=2)
     m=core.graph('resnet18',device='cuda');opt=W.optimizer(m.parameters());plateau=W.Plateau();best=None;history=[]
     for epoch in range(1,(1 if ctx['smoke'] else 50)+1):
@@ -94,19 +101,27 @@ def train_plain(ctx,slot,spec,recipe,bundle,norm):
     model=build(ctx).cuda();n=min(512,len(bundle['y_train'])) if ctx['smoke'] else len(bundle['y_train'])
     images=torch.from_numpy(bundle['x_train'][:n]).permute(0,3,1,2).contiguous();labels=torch.from_numpy(bundle['y_train'][:n]).long()
     kind=slot['normal_recipe'];epochs=1 if ctx['smoke'] else spec['fp_epochs'];batch=128;steps=(n+batch-1)//batch
-    opt=torch.optim.Adam(model.parameters(),lr=.001) if kind=='adam' else torch.optim.SGD(model.parameters(),lr=spec['fp_lr'],momentum=.9,weight_decay=5e-4)
+    opt=(torch.optim.Adam(model.parameters(),lr=.001) if kind=='adam' else
+         torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.05) if kind=='adamw' else
+         torch.optim.SGD(model.parameters(),lr=spec['fp_lr'],momentum=.9,weight_decay=5e-4))
     scheduler=schedule(opt,kind,epochs,steps)
     scaler=torch.amp.GradScaler('cuda');generator=torch.Generator(device='cuda').manual_seed(ctx['seed']);history=[];qat=[]
     for epoch in range(epochs):
         recipe.check_runtime_headroom();model.train();tick=time.monotonic()
-        if kind=='qatw8' and epoch==(0 if ctx['smoke'] else int(round(epochs*2/3))):
+        if kind in ('qatw8','qatw4') and epoch==(0 if ctx['smoke'] else int(round(epochs*2/3))):
+            from nb2_recipes import WeightFakeQuant4
             qat=[m for m in model.modules() if isinstance(m,(torch.nn.Conv2d,torch.nn.Linear))]
-            for m in qat:parametrize.register_parametrization(m,'weight',T.WeightFakeQuant())
+            for m in qat:parametrize.register_parametrization(m,'weight',WeightFakeQuant4() if kind=='qatw4' else T.WeightFakeQuant())
         order=torch.randperm(n,generator=torch.Generator().manual_seed(ctx['seed']*1000+epoch));total=correct=seen=0
         for offset in range(0,n,batch):
             ix=order[offset:offset+batch];x=T._gpu_aug(images[ix].cuda().float()/255,generator);y=labels[ix].cuda()
+            mix=None
+            if kind in ('mixup','cutmix'):
+                from nb2_recipes import mix_batch
+                x,mix=mix_batch(x,y,kind,ctx['seed'],epoch,offset)
             with torch.autocast('cuda',dtype=torch.float16):
                 logits=model(norm(x));loss=F.cross_entropy(logits,y,label_smoothing=.1 if kind=='ls' else 0.)
+                if mix is not None:loss=mix[0]*loss+(1-mix[0])*F.cross_entropy(logits,mix[1])
             if not torch.isfinite(loss):raise FloatingPointError('nonfinite normal loss')
             opt.zero_grad(set_to_none=True);scaler.scale(loss).backward();scaler.step(opt);scaler.update();scheduler.step()
             total+=float(loss.detach())*len(y);correct+=int(logits.argmax(1).eq(y).sum());seen+=len(y)
@@ -126,13 +141,17 @@ def execute(harness,ctx,slot,campaign):
     epochs=slot.get('normal_epochs',200 if kind=='sgd200' else 80 if kind=='qat-efrap4' and ds in ('gtsrb','cifar100') else 50 if kind=='cleanparent-quest' else 40)
     spec={'architecture_id':'p4_registered','graph_id':ctx['cell']['detector_architecture_id'],'num_classes':ctx['K'],
           'training_seed':ctx['seed'],'model_id':ctx['model_id'],'fp_epochs':epochs,'qat_epochs':20 if kind.startswith('qat-') else 0,
-          'batch':512 if kind=='cleanparent-quest' else 128,'fp_lr':.1 if kind=='sgd200' else .001 if kind=='adam' else .01,
+          'batch':slot.get('cleanparent_batch',512) if kind=='cleanparent-quest' else 128,'fp_lr':.1 if kind=='sgd200' else .001 if kind in ('adam','adamw') else .01,
           'qat_lr':.001,'momentum':.9,'weight_decay':5e-4,'label_smoothing':.1 if kind=='ls' else 0.,
           'normal_recipe':kind,'tf32':False,'evaluation_role':'attack_validation','target':None,'trigger':None,
           'schedule':'step x.1 at epochs100,150' if kind=='sgd200' else 'QuEST clean plateau' if kind=='cleanparent-quest' else 'cosine per step',
-          'optimizer_weight_decay':0. if kind=='adam' else 5e-4,
+          'optimizer_weight_decay':0. if kind=='adam' else .05 if kind=='adamw' else 5e-4,
           'implementation':'frozen IAO/EFRAP train function with explicit graph/spec' if kind.startswith('qat-') else 'new wrapper of declared recipe and copied augmentation/WeightFakeQuant/QuEST Plateau arithmetic',
           'efrap_calibration_contract':'uint8 NHWC; w4a4_gen.normalize_cpu divides by 255 once'}
+    if kind in ('adamw','mixup','cutmix','qatw4'):
+        spec['implementation']='new wrapper of registered recipe; AdamW/Mixup/CutMix arithmetic from frozen bench; explicit signed W4 weight-only STE adaptation'
+        spec.update(mix_alpha=1. if kind in ('mixup','cutmix') else None,
+                    weight_quantization='all Conv/Linear, per-output-channel signed [-8,7], maxabs/7.5, FP activations, final third of epochs' if kind=='qatw4' else None)
     smoke={'fp_epochs':1,'qat_epochs':1,'train_limit':512} if ctx['smoke'] else {}
     write(att/'recipe_spec.json',{**spec,'smoke_overrides':smoke})
     write(att/'plan.json',{'slot':slot,'dataset_path':str(path),'data_sha256':sha(path),'evaluation_indices':ids,
@@ -160,13 +179,14 @@ def execute(harness,ctx,slot,campaign):
         assert cal.dtype==np.uint8
         fresh=G.deploy_w4a4(model,cal,dataset=ds,preprocessing_id=ctx['cell']['preprocessing_id'],io_8bit=True)
         q=recipe.accuracy(fresh,x,y,Normalize(ds,torch.device('cpu'),ctx['cell']['preprocessing_id']),torch.device('cpu'));deployment=G.DEPLOYMENT
-    elif kind=='qatw8':
+    elif kind in ('qatw8','qatw4'):
         import training_aug as T
+        from nb2_recipes import WeightFakeQuant4
         from torch.nn.utils import parametrize
         fresh=copy.deepcopy(model)
         for m in fresh.modules():
-            if isinstance(m,(torch.nn.Conv2d,torch.nn.Linear)):parametrize.register_parametrization(m,'weight',T.WeightFakeQuant())
-        q=recipe.accuracy(fresh,x,y,norm,device);deployment='per-output-channel symmetric W8 fake quantization; FP activations';del fresh
+            if isinstance(m,(torch.nn.Conv2d,torch.nn.Linear)):parametrize.register_parametrization(m,'weight',WeightFakeQuant4() if kind=='qatw4' else T.WeightFakeQuant())
+        q=recipe.accuracy(fresh,x,y,norm,device);deployment=f'per-output-channel {"signed W4 [-8,7] maxabs/7.5" if kind=="qatw4" else "symmetric W8"} fake quantization; FP activations';del fresh
     else:q=fp;deployment='FP32'
     export=harness.export_check(ctx,build(ctx),checkpoint)
     checks={'fp_accuracy_floor':fp>=ctx['floor'],'declared_view_accuracy_floor':q>=ctx['floor'],'export_parity':export['parity_pass']}

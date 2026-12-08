@@ -3261,3 +3261,5 @@
 - 2026-12-08T03:21:43.255655+00:00 — Merge pre-commit whitespace check reported five existing whitespace findings in upstream ST21/ST24 documentation. A5000 changes pass the scoped check; upstream experiment records retained verbatim. LOG/prediction append conflicts resolved preserving both histories; completing merge without altering unrelated scientific records.
 
 - 2026-12-08T03:24:57.724618+00:00 — Temporarily held new dispatch for NB2 priority preparation; eight current attempts and uploader continue. No training process was stopped. New NB2 recipes will be source-pinned, CPU-qualified and remotely registered before activation.
+
+- 2026-12-08T03:28:08.671046+00:00 — Registered NB2 execution details before new GPU work: 128 extra development slots, original 219 preserved, NB→NB2 priority, strict 4-VALID quota per Tiny QCB variant including in-flight reservations. New normal recipe arithmetic and source provenance documented; six CPU unit tests passed. Latest explicit request total 168h/1120 worker-hours supersedes local 48h allowance. Full route qualification follows; active training and uploader continue.

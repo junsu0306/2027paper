@@ -45,6 +45,10 @@ def skip(run,slot,reason):
 
 
 def dependency(run,plan,slot):
+    if slot.get('valid_quota'):
+        peers=[s for s in plan['slots'] if s.get('quota_key')==slot['quota_key']]
+        if sum(passed(run,s) for s in peers)>=slot['valid_quota']:return 'SKIPPED_QUOTA_FILLED'
+        if slot['round']>slot['valid_quota'] and any(not terminal(run,s) for s in peers if s['round']<slot['round']):return 'WAIT_SPARE_SEED'
     if slot.get('data_condition'):
         receipt=run/plan['data'][slot['dataset']]['registration_receipt']
         if not receipt.exists() or read(receipt).get('status')!='REMOTE_VERIFIED':return 'WAIT_DATA_REGISTRATION'
@@ -81,6 +85,14 @@ def dependency(run,plan,slot):
             event(f"STL-10 reference floor fixed from two independent normal models: {.9*statistics.median(values):.6f}.")
             commit('Record P4 native-resolution reference floor',[HERE/'LOG.md'])
     return None
+
+
+def quota_available(run,plan,slot,active):
+    if not slot.get('valid_quota'):return True
+    key=slot['quota_key']
+    successes=sum(passed(run,s) for s in plan['slots'] if s.get('quota_key')==key)
+    in_flight=sum(m['slot'].get('quota_key')==key and not m['smoke'] for m in active)
+    return successes+in_flight<slot['valid_quota']
 
 
 def gate(run,slot):return run/'smoke_gates'/f"{slot['smoke_key']}.json"
@@ -207,7 +219,7 @@ def main():
                 assigned=[m for m in active if int(m['gpu'])==gpu]
                 if len(assigned)>=plan['max_workers_per_gpu']:continue
                 capacity=free[gpu]+sum(credit(run,m) for m in assigned)
-                item=next((x for x in ready if capacity>=sum(peak_mib(m['slot']) for m in assigned)+peak_mib(x[0])+1024 and free[gpu]>=peak_mib(x[0])+1024),None)
+                item=next((x for x in ready if quota_available(run,plan,x[0],active) and capacity>=sum(peak_mib(m['slot']) for m in assigned)+peak_mib(x[0])+1024 and free[gpu]>=peak_mib(x[0])+1024),None)
                 if item is None:continue
                 s,smoke=item;ordinal=len(records(run,s,smoke))+1
                 if not (run/'BUDGET_START.json').exists():write(run/'BUDGET_START.json',{'utc':utc(),'time':time.time()})

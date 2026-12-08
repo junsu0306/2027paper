@@ -4657,3 +4657,5 @@
 - 2026-12-08T14:06:38.076703+00:00 — P4 upload P4-V-c100-qatiao4-vgg-s1 attempt 1 started.
 
 - 2026-12-08T14:07:16.112376+00:00 — P4 uploaded and remotely verified P4-V-c100-qatiao4-vgg-s1: 74 files.
+
+- 2026-12-08T14:07:16.297363+00:00 — SMOKE finished P4-V-gtsrb-tian8-blend-s1 attempt=1: INVALID; smoke_pass=True.

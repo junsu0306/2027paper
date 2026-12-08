@@ -3259,3 +3259,5 @@
 - 2026-12-08T03:21:29.106292+00:00 — Merged origin/master 42e7cf06 (NB2 request 8b9abcbf): appended 128 development slots, preserved all previous 219 registered slots and local predictions, budget amendments and append-only logs. Briefly paused only controllers for merge consistency; existing training PIDs were not signalled. Latest requested total 168h / 1120 worker-hours will supersede local 48h plan after qualification and registration delivery.
 
 - 2026-12-08T03:21:43.255655+00:00 — Merge pre-commit whitespace check reported five existing whitespace findings in upstream ST21/ST24 documentation. A5000 changes pass the scoped check; upstream experiment records retained verbatim. LOG/prediction append conflicts resolved preserving both histories; completing merge without altering unrelated scientific records.
+
+- 2026-12-08T03:24:57.724618+00:00 — Temporarily held new dispatch for NB2 priority preparation; eight current attempts and uploader continue. No training process was stopped. New NB2 recipes will be source-pinned, CPU-qualified and remotely registered before activation.

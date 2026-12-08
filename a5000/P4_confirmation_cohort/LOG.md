@@ -3447,3 +3447,5 @@
 - 2026-12-08T03:32:54.306906+00:00 — SMOKE finished P4-NB2-gtsrb10-plain-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-08T03:32:54.863627+00:00 — Launching TRAIN P4-NB2-gtsrb10-plain-s1 attempt=1 GPU=2.
+
+- 2026-12-08T03:33:29.764075+00:00 — NB2 live activation verified: scheduler reports 347 slots, 168h/1120-worker-hour allowance, deadline 2026-12-14 12:39 KST; 123 CPU routes qualified (29 new). Original active workers preserved or completed naturally, uploader PID unchanged. First NB2 GTSRB10 PlainCE GPU engineering attempt launched on GPU2. Latest remote head rechecked as 42e7cf06.

@@ -189,6 +189,13 @@ def jobs():
         elif part == "light" and (c["group"] != "QCB" or c["stratum"] == "adaptive-hold") and not c["st21_light"] \
                 and c["dataset"] != "TinyImageNet":
             out.append({"id": f"S25::{k}::light", "priority": 30 + ORDER_DS[c["dataset"]]})
+    # ST25_CELLS (2026-12-08, user: one extra worker on GPU 6 as a temporary queue for the slow cells): keep only the jobs of
+    # these "dataset|arch" cells, comma separated. Same job ids and claims as the main workers, so nothing runs twice.
+    only = [x.strip() for x in os.environ.get("ST25_CELLS", "").split(",") if x.strip()]
+    if only:
+        co = cohort()
+        cell = lambda j: f'{co[j["id"].split("::")[1]]["dataset"]}|{co[j["id"].split("::")[1]]["arch"]}'
+        out = [dict(j, priority=only.index(cell(j))) for j in out if cell(j) in only]   # cells in the listed order
     return out
 
 

@@ -60,3 +60,9 @@
 
 ## 2026-12-08T01:31Z — quarter 1
 - v25 223/878, 0 errors, 19 requeues in total (9 CUDA OOM, 10 load errors). The 10 GTSRB held-out APG models finished with the loader fallback. Light 65/538.
+
+## 2026-12-08T02:16Z — extra worker on GPU 6 (user, temporary, one worker)
+- User (2026-12-08): GPU 6 may be used temporarily with one worker, as a separate queue for slow cells such as CIFAR-100.
+- exp.py: env ST25_CELLS keeps only the listed "dataset|arch" cells, ordered as listed; same job ids and claims as the main workers, so no job runs twice. Main workers are unchanged (no restart).
+- Launch: one v25 worker on GPU 6 with ST25_CELLS="TinyImageNet|ResNet18,CIFAR-100|VGG16-BN" (161 jobs; Tiny first because it is last in the main order and has the longest jobs). Median job time so far: C100 R18 v25 44.5 min, GTSRB R18 v25 23.6 min, C100 R18 light 32.2 min.
+- scripts/blocked_gpus.txt now 0 1 2 (6 removed with a dated note); CLAUDE.md exception line.

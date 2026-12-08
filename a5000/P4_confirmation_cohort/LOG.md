@@ -3481,3 +3481,5 @@
 - 2026-12-08T03:35:07.969473+00:00 — P4 uploaded and remotely verified registration_nb2_activation_v6: 3 files.
 
 - 2026-12-08T03:35:08.089419+00:00 — P4 upload P4-NB2-gtsrb10-plain-s1 attempt 1 started.
+
+- 2026-12-08T03:35:15.210278+00:00 — SMOKE finished P4-NB2-tiny-adam-s1 attempt=1: INVALID; smoke_pass=True.

@@ -3903,3 +3903,5 @@
 - 2026-12-08T05:18:44.925355+00:00 — P4 upload P4-NB2-gtsrb10-cleanparent-quest-s2 attempt 1 started.
 
 - 2026-12-08T05:19:16.953533+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-cleanparent-quest-s2: 64 files.
+
+- 2026-12-08T05:20:33.633367+00:00 — TRAIN finished P4-NB2-gtsrb10-ls-s2 attempt=1: VALID; smoke_pass=False.

@@ -4625,3 +4625,5 @@
 - 2026-12-08T13:54:49.939384+00:00 — SMOKE finished P4-V-c10-tian8-blend-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-08T13:54:50.438561+00:00 — Launching TRAIN P4-V-c10-tian8-blend-s1 attempt=1 GPU=1.
+
+- 2026-12-08T13:54:56.352079+00:00 — P4 upload smoke_P4-V-c10-tian8-blend-s1_attempt1 attempt 1 started.

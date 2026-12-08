@@ -3757,3 +3757,5 @@
 - 2026-12-08T04:23:18.338643+00:00 — TRAIN finished P4-NB2-c100-ls-vgg-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T04:23:20.244311+00:00 — Launching SMOKE P4-NB2-gtsrb-ls-s1 attempt=1 GPU=1.
+
+- 2026-12-08T04:23:27.098125+00:00 — P4 upload P4-NB2-c100-ls-vgg-s1 attempt 1 started.

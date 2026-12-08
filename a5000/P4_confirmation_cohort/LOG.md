@@ -3587,3 +3587,5 @@
 - 2026-12-08T03:41:54.212297+00:00 — SMOKE finished P4-NB2-gtsrb10-cleanparent-quest-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-08T03:41:54.871344+00:00 — Launching TRAIN P4-NB2-gtsrb10-cleanparent-quest-s1 attempt=1 GPU=1.
+
+- 2026-12-08T03:42:22.234685+00:00 — P4 upload failed P4-V-gtsrb-quanti-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

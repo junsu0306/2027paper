@@ -4635,3 +4635,5 @@
 - 2026-12-08T13:58:02.160652+00:00 — Launching SMOKE P4-V-c100-tian8-blend-s1 attempt=1 GPU=0.
 
 - 2026-12-08T13:58:13.103905+00:00 — P4 upload P4-V-c10-qatiao4-vgg-s1 attempt 1 started.
+
+- 2026-12-08T13:58:51.551163+00:00 — P4 uploaded and remotely verified P4-V-c10-qatiao4-vgg-s1: 74 files.

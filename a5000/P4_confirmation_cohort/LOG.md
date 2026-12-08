@@ -3451,3 +3451,5 @@
 - 2026-12-08T03:33:29.764075+00:00 — NB2 live activation verified: scheduler reports 347 slots, 168h/1120-worker-hour allowance, deadline 2026-12-14 12:39 KST; 123 CPU routes qualified (29 new). Original active workers preserved or completed naturally, uploader PID unchanged. First NB2 GTSRB10 PlainCE GPU engineering attempt launched on GPU2. Latest remote head rechecked as 42e7cf06.
 
 - 2026-12-08T03:33:31.389167+00:00 — P4 uploaded and remotely verified P4-V-c100-quest4-vgg-s1: 121 files.
+
+- 2026-12-08T03:33:31.445439+00:00 — P4 upload cpu_NB2_normal_FP32_gtsrb10_resnet18_normal_cleanparent-quest_none_attempt001 attempt 1 started.

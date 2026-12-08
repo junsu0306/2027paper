@@ -4203,3 +4203,5 @@
 - 2026-12-08T06:52:32.619087+00:00 — TRAIN finished P4-NB2-gtsrb10-ls-s7 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T06:52:33.776681+00:00 — Launching TRAIN P4-NB2-tiny-cutmix-s1 attempt=1 GPU=1.
+
+- 2026-12-08T06:52:45.158170+00:00 — Launching TRAIN P4-NB2-gtsrb10-ls-s8 attempt=1 GPU=1.

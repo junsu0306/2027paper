@@ -4397,3 +4397,5 @@
 - 2026-12-08T07:48:59.170249+00:00 — Launching SMOKE P4-NB2-tiny-ma8-s1 attempt=1 GPU=3.
 
 - 2026-12-08T07:49:16.514843+00:00 — P4 upload P4-NB2-tiny-qatw4-s1 attempt 1 started.
+
+- 2026-12-08T07:49:44.991262+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-qatw4-s1: 54 files.

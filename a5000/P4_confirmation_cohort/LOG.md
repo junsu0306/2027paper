@@ -3523,3 +3523,5 @@
 - 2026-12-08T03:38:02.186528+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-tiny-adam-s1_attempt1: 11 files.
 
 - 2026-12-08T03:38:02.243340+00:00 — P4 upload cpu_NB2_normal_W4A4_gtsrb10_resnet18_normal_qat-efrap4_none_attempt001 attempt 1 started.
+
+- 2026-12-08T03:38:11.736659+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_W4A4_gtsrb10_resnet18_normal_qat-efrap4_none_attempt001: 5 files.

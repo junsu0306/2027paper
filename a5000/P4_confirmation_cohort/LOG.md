@@ -3507,3 +3507,5 @@
 - 2026-12-08T03:36:32.606677+00:00 — NB2 first production and delivery verified: P4-NB2-gtsrb10-plain-s1 VALID, attack_validation accuracy .973, 54 artifact files REMOTE_VERIFIED. Tiny Adam passed engineering smoke and entered production; its one-epoch low-accuracy INVALID smoke remains recorded separately. Plan_v6 total347 and 168h/1120h budget running normally. Summary in NB2_START_20261208.md.
 
 - 2026-12-08T03:36:34.547363+00:00 — TRAIN finished P4-V-c10-quest4-vgg-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T03:36:35.274853+00:00 — Launching SMOKE P4-NB2-gtsrb10-adam-s1 attempt=1 GPU=1.

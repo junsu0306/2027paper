@@ -3877,3 +3877,5 @@
 - 2026-12-08T05:14:37.126309+00:00 — P4 upload P4-NB2-gtsrb10-adamw-s2 attempt 1 started.
 
 - 2026-12-08T05:15:05.704928+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-adamw-s2: 54 files.
+
+- 2026-12-08T05:15:11.379255+00:00 — Recorded sector ETA from immutable 2026-12-08T05:01:22Z snapshot: 150 VALID models all REMOTE_VERIFIED; 165/347 slots terminal including P3 references and failed/skipped slots. Offline 120-scenario priority/memory/retry forecast centers on 2026-12-13 morning KST, with broader 2026-12-12 afternoon to 2026-12-14 afternoon range; some scenarios exceed existing 2026-12-14T03:39:36Z wall cutoff. Representative concurrency/memory assertions and estimator syntax passed. See SECTOR_ETA_20261208.md for assumptions and evidence hashes. No training configuration, budget, priority or prediction changed.

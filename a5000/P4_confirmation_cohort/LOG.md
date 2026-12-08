@@ -4553,3 +4553,5 @@
 - 2026-12-08T13:13:27.257025+00:00 — TRAIN finished P4-V-c100-ma8-blend-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T13:13:28.570963+00:00 — Launching SMOKE P4-V-gtsrb-ma8-blend-s1 attempt=1 GPU=1.
+
+- 2026-12-08T13:13:56.410683+00:00 — P4 upload P4-V-c100-ma8-blend-s1 attempt 1 started.

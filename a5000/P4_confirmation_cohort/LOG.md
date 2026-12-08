@@ -4297,3 +4297,5 @@
 - 2026-12-08T07:02:57.297495+00:00 — P4 uploaded and remotely verified smoke_P4-V-c100-cleanparent-quest-s1_attempt1: 11 files.
 
 - 2026-12-08T07:03:38.267857+00:00 — TRAIN finished P4-NB2-tiny-mixup-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T07:03:38.776400+00:00 — Launching SMOKE P4-NB2-tiny-qatw4-s1 attempt=1 GPU=3.

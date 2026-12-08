@@ -3160,3 +3160,5 @@
 - 2026-12-07T23:57:22.365236+00:00 — P4 upload smoke_P4-V-gtsrb-quanti-s1_attempt1 attempt 1 started.
 
 - 2026-12-07T23:57:40.637834+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-quanti-s1_attempt1: 14 files.
+
+- 2026-12-08T00:07:40.854235+00:00 — TRAIN finished P4-NB-tiny-plain-s8 attempt=1: VALID; smoke_pass=False.

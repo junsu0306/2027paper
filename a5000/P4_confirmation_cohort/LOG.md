@@ -3545,3 +3545,5 @@
 - 2026-12-08T03:39:12.040940+00:00 — P4 upload P4-NB2-gtsrb10-adam-s1 attempt 1 started.
 
 - 2026-12-08T03:39:39.984647+00:00 — SMOKE finished P4-NB2-gtsrb10-adamw-s1 attempt=1: VALID; smoke_pass=True.
+
+- 2026-12-08T03:39:40.782113+00:00 — Launching TRAIN P4-NB2-gtsrb10-adamw-s1 attempt=1 GPU=1.

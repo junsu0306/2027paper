@@ -4695,3 +4695,5 @@
 - 2026-12-08T14:42:48.734954+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ma8-s1: 14 files.
 
 - 2026-12-08T15:40:17.261410+00:00 — TRAIN finished P4-V-gtsrb-tian8-blend-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T15:40:17.776064+00:00 — Launching SMOKE P4-V-gtsrb-ma8-sig-s1 attempt=1 GPU=3.

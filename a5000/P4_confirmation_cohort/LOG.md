@@ -3439,3 +3439,5 @@
 - 2026-12-08T03:32:13.325247+00:00 — P4 upload P4-V-c100-quest4-vgg-s1 attempt 1 started.
 
 - 2026-12-08T03:32:21.853738+00:00 — P4 supervisor started PID=2387111; P2 dependency and all attempt/pilot/resource limits enforced.
+
+- 2026-12-08T03:32:21.945691+00:00 — TRAIN finished P4-V-c100-quest4-vgg-s1 attempt=1: VALID; smoke_pass=False.

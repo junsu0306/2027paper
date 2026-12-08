@@ -3248,3 +3248,5 @@
 - 2026-12-08T01:22:02.413140+00:00 — P4 upload smoke_P4-V-c100-quest4-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T01:22:24.695585+00:00 — P4 uploaded and remotely verified smoke_P4-V-c100-quest4-vgg-s1_attempt1: 19 files.
+
+- 2026-12-08T02:19:28.521791+00:00 — Interim status: 131 new VALID, all 131 remotely verified; 10 P3 references, 3 exhausted, 2 conditional skips, 8 running and 65 waiting (219 total). NB GTSRB10 64/64 VALID; Tiny 20 VALID, 1 exhausted, 2 running. Estimated remaining registered queue plus delivery 30–45 h from route timings and explicit unmeasured-route assumptions (184.4 one-attempt worker-hours before retries); current 48h deadline has 25.3 h left. All current workers use plan_v5. No configuration changes; details in PROGRESS_20261208_1118.md.

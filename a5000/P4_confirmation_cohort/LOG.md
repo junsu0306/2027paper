@@ -4447,3 +4447,5 @@
 - 2026-12-08T10:58:17.586868+00:00 — P4 upload P4-NB2-tiny-qatefrap4-s1 attempt 1 started.
 
 - 2026-12-08T10:58:57.049295+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-qatefrap4-s1: 74 files.
+
+- 2026-12-08T11:35:26.510613+00:00 — TRAIN finished P4-V-gtsrb-quanti-vgg-s1 attempt=1: VALID; smoke_pass=False.

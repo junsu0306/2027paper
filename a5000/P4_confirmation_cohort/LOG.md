@@ -4433,3 +4433,5 @@
 - 2026-12-08T08:33:19.799357+00:00 — SMOKE finished P4-NB2-tiny-quest4-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-08T08:33:20.913340+00:00 — Launching TRAIN P4-NB2-tiny-quest4-s1 attempt=1 GPU=2.
+
+- 2026-12-08T08:33:43.013210+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-sgd200-s1: 214 files.

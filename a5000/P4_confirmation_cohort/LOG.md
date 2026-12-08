@@ -3525,3 +3525,5 @@
 - 2026-12-08T03:38:02.243340+00:00 — P4 upload cpu_NB2_normal_W4A4_gtsrb10_resnet18_normal_qat-efrap4_none_attempt001 attempt 1 started.
 
 - 2026-12-08T03:38:11.736659+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_W4A4_gtsrb10_resnet18_normal_qat-efrap4_none_attempt001: 5 files.
+
+- 2026-12-08T03:38:11.789171+00:00 — P4 upload cpu_NB2_normal_W4A4_tinyimagenet_resnet18_normal_qat-efrap4_none_attempt001 attempt 1 started.

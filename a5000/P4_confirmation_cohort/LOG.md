@@ -3475,3 +3475,5 @@
 - 2026-12-08T03:34:43.122358+00:00 — TRAIN finished P4-NB2-gtsrb10-plain-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T03:34:43.570229+00:00 — Launching SMOKE P4-NB2-tiny-adam-s1 attempt=1 GPU=2.
+
+- 2026-12-08T03:34:59.070757+00:00 — P4 upload registration_nb2_activation_v6 attempt 1 started.

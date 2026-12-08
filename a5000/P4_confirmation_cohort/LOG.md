@@ -4459,3 +4459,5 @@
 - 2026-12-08T11:35:50.412257+00:00 — Launching TRAIN P4-V-c10-plain-vgg-s1 attempt=1 GPU=3.
 
 - 2026-12-08T11:37:18.320877+00:00 — P4 uploaded and remotely verified P4-V-gtsrb-quanti-vgg-s1: 266 files.
+
+- 2026-12-08T11:37:48.524377+00:00 — P4 upload smoke_P4-V-c10-plain-vgg-s1_attempt1 attempt 1 started.

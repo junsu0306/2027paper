@@ -3753,3 +3753,5 @@
 - 2026-12-08T04:16:05.844752+00:00 — P4 upload smoke_P4-NB2-c100-ls-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T04:16:24.767811+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-c100-ls-vgg-s1_attempt1: 11 files.
+
+- 2026-12-08T04:23:18.338643+00:00 — TRAIN finished P4-NB2-c100-ls-vgg-s1 attempt=1: VALID; smoke_pass=False.

@@ -4533,3 +4533,5 @@
 - 2026-12-08T12:03:29.351184+00:00 — Launching TRAIN P4-V-c100-ma8-blend-s1 attempt=1 GPU=1.
 
 - 2026-12-08T12:03:43.562717+00:00 — P4 uploaded and remotely verified P4-V-c100-tian4-s1: 35 files.
+
+- 2026-12-08T12:03:43.616113+00:00 — P4 upload P4-V-c100-tian4-s2 attempt 1 started.

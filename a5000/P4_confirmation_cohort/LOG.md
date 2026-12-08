@@ -4363,3 +4363,5 @@
 - 2026-12-08T07:37:09.090577+00:00 — TRAIN finished P4-NB2-tiny-cleanparent-quest-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T07:37:10.275790+00:00 — Launching SMOKE P4-NB2-tiny-quest4-clean-s1 attempt=1 GPU=0.
+
+- 2026-12-08T07:37:21.300563+00:00 — P4 upload P4-NB2-tiny-cleanparent-quest-s1 attempt 1 started.

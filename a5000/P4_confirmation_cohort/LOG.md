@@ -4209,3 +4209,5 @@
 - 2026-12-08T06:53:06.314221+00:00 — TRAIN finished P4-NB2-gtsrb10-adamw-s8 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T06:53:08.289887+00:00 — Launching TRAIN P4-NB2-gtsrb10-ls-s9 attempt=1 GPU=3.
+
+- 2026-12-08T06:53:29.035595+00:00 — P4 uploaded and remotely verified P4-NB-tiny-qatiao4-s5: 212 files.

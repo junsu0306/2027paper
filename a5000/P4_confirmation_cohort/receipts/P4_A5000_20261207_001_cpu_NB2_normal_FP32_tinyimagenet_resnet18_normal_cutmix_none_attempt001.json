@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-08T03:29:41.025808+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_cutmix_none_attempt001",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/NB2_normal_FP32_tinyimagenet_resnet18_normal_cutmix_none/attempt001/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "smoke/cpu/NB2_normal_FP32_tinyimagenet_resnet18_normal_cutmix_none/attempt001/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "smoke/cpu/NB2_normal_FP32_tinyimagenet_resnet18_normal_cutmix_none/attempt001/START.json": "62a2bd39de53c4b3cc7e0ddaa2dfb52f51593b4df54c7f1fd941916674d93b5f",
+    "smoke/cpu/NB2_normal_FP32_tinyimagenet_resnet18_normal_cutmix_none/attempt001/result.json": "040b73f0cf649dec060de7d23b0a66a6bb2f76e015c2728430c96c06fcc0c182",
+    "smoke/cpu/NB2_normal_FP32_tinyimagenet_resnet18_normal_cutmix_none/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

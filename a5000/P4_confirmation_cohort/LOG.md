@@ -4839,3 +4839,5 @@
 - 2026-12-08T21:39:19.254481+00:00 — Launching TRAIN P4-NB2-tiny-ma8-s2 attempt=1 GPU=1.
 
 - 2026-12-08T21:39:35.094198+00:00 — P4 upload P4-NB2-tiny-qatefrap4-s2 attempt 1 started.
+
+- 2026-12-08T21:40:11.621583+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-qatefrap4-s2: 74 files.

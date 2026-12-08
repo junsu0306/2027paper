@@ -3263,3 +3263,5 @@
 - 2026-12-08T03:24:57.724618+00:00 — Temporarily held new dispatch for NB2 priority preparation; eight current attempts and uploader continue. No training process was stopped. New NB2 recipes will be source-pinned, CPU-qualified and remotely registered before activation.
 
 - 2026-12-08T03:28:08.671046+00:00 — Registered NB2 execution details before new GPU work: 128 extra development slots, original 219 preserved, NB→NB2 priority, strict 4-VALID quota per Tiny QCB variant including in-flight reservations. New normal recipe arithmetic and source provenance documented; six CPU unit tests passed. Latest explicit request total 168h/1120 worker-hours supersedes local 48h allowance. Full route qualification follows; active training and uploader continue.
+
+- 2026-12-08T03:28:10.864364+00:00 — Prepared NB2 candidate plan_v6.json: 347 slots, original 219 executable inputs unchanged, 128 new development slots; registered total 168h/1120 worker-hours from original start. Source snapshots hashed; candidate awaits CPU qualification and remote registration verification.

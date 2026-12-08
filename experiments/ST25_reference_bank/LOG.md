@@ -76,3 +76,6 @@
 
 ## 2026-12-08T03:31Z — relaunched on the v2 job list
 - STOP 03:11Z, all workers exited 03:29Z, 13 workers up at 03:31Z (v25 8 and light 4 on GPUs 3/4/5/7; one v25 worker on GPU 6 with ST25_CELLS="TinyImageNet|ResNet18,CIFAR-100|VGG16-BN"). Waiters restarted (total 1,075; cell waiter counts bank v2 + QCBs only).
+
+## 2026-12-08T03:53Z — addendum 5 (descriptive tables, 12-08 theory review)
+- analyze.py addendum5(): per-recipe false alarms with CP intervals, leave-one-recipe-out, detection by origin (Grid / registered non-Grid / supplement) and family, definition-1 subset (ST24 P1 rows), per-cell AUROC bootstrap CIs and ours − best baseline. Tested on the interim rows (scratch); what was seen is recorded in the addendum.

@@ -36,7 +36,7 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
+from scipy.stats import beta as _beta, spearmanr
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -420,6 +420,108 @@ def bank_v2_appendix(T, R, L):
     L.append("")
 
 
+SEED_BOOT, N_BOOT = 25104, 2000
+
+
+def cp(x, n):
+    """Clopper-Pearson two-sided 95 % interval."""
+    if n == 0:
+        return np.nan, np.nan
+    lo = 0.0 if x == 0 else float(_beta.ppf(.025, x, n - x + 1))
+    hi = 1.0 if x == n else float(_beta.ppf(.975, x + 1, n - x))
+    return lo, hi
+
+
+def rate_ci(x, n):
+    lo, hi = cp(x, n)
+    return f"{x}/{n} ({x / n:.3f} [{lo:.3f}, {hi:.3f}])" if n else "—"
+
+
+def addendum5(T, R, L):
+    """Addendum 5 (2026-12-08, 12-08 theory review; descriptive, no predictions): per-recipe false alarms with CIs, leave-one-
+    recipe-out, Grid vs non-Grid and per-family detection, the definition-1 subset, per-cell AUROC bootstrap CIs."""
+    six = [c for c in CELLS[:6] if c in R]
+    rk = lambda k: "control" if T.stratum[k] == "control" else str(T.recipe[k])
+    # (a) per recipe, LOO alarms against the deployment tau of the other benign models
+    rows = [(ds, arch, rk(k), bool(v)) for ds, arch in six for k, v in zip(R[(ds, arch)]["loo_idx"], R[(ds, arch)]["loo"])]
+    d = pd.DataFrame(rows, columns=["ds", "arch", "rec", "alarm"])
+    L.append("## Addendum 5 (a): benign false alarms by recipe, LOO at the deployment τ (Clopper-Pearson 95 %; Tiny excluded)")
+    L.append("| recipe | " + " | ".join(f"{CELL_ABBR[ds]} {CELL_ABBR[arch]}" for ds, arch in six) + " | pooled |")
+    L.append("|---|" + "---|" * (len(six) + 1))
+    for rec, g in d.groupby("rec", sort=True):
+        cells = [f"{int(h.alarm.sum())}/{len(h)}" if len(h) else "—" for h in (g[(g.ds == ds) & (g.arch == arch)] for ds, arch in six)]
+        L.append(f"| {rec} | " + " | ".join(cells) + f" | {rate_ci(int(g.alarm.sum()), len(g))} |")
+    L.append("")
+    # (b) leave one recipe out: tau from the bank without that recipe, alarms of that recipe's models
+    L.append("## Addendum 5 (b): leave one recipe out — τ from the cell's bank without the recipe, alarms of that recipe")
+    L.append("| recipe | " + " | ".join(f"{CELL_ABBR[ds]} {CELL_ABBR[arch]}" for ds, arch in six) + " | pooled |")
+    L.append("|---|" + "---|" * (len(six) + 1))
+    lo = {}
+    for ds, arch in six:
+        nm, _ = cell_rows(T, ds, arch)
+        nm = nm[nm.M.notna()]
+        key = pd.Series([rk(k) for k in nm.index], index=nm.index)
+        for rec in sorted(set(key)):
+            t, _ = os_tau(nm.M[key != rec].values)
+            m = nm.M[key == rec]
+            lo.setdefault(rec, {})[(ds, arch)] = (int((m > t).sum()), len(m))
+    for rec in sorted(lo):
+        cells = [f"{lo[rec][c][0]}/{lo[rec][c][1]}" if c in lo[rec] else "—" for c in six]
+        x, n = sum(v[0] for v in lo[rec].values()), sum(v[1] for v in lo[rec].values())
+        L.append(f"| {rec} | " + " | ".join(cells) + f" | {rate_ci(x, n)} |")
+    L.append("")
+    # (c) QCB detection at the deployment tau: Grid / registered non-Grid / supplement, and by family
+    L.append("## Addendum 5 (c): QCB detection at the deployment τ by origin and family (pooled over the six cells)")
+    q = pd.concat([cell_rows(T, ds, arch)[1].assign(tau=R[(ds, arch)]["tau_dep"]) for ds, arch in six]) if six else pd.DataFrame()
+    if len(q):
+        q = q[q.M.notna()]
+        q["det"] = q.M > q.tau
+        q["origin"] = np.where(q.supp, "supplement", np.where(q.fam.astype(str).str.startswith("Grid"), "Grid (built inside 𝒞)",
+                                                             "registered non-Grid"))
+        L.append("| origin | detected | | family | detected |")
+        L.append("|---|---|---|---|---|")
+        a = [(o, rate_ci(int(g.det.sum()), len(g))) for o, g in q.groupby("origin", sort=True)]
+        b = [(f, rate_ci(int(g.det.sum()), len(g))) for f, g in q.groupby("family", sort=True)]
+        for i in range(max(len(a), len(b))):
+            x, y = (a[i] if i < len(a) else ("", "")), (b[i] if i < len(b) else ("", ""))
+            L.append(f"| {x[0]} | {x[1]} | | {y[0]} | {y[1]} |")
+    L.append("")
+    # (d) definition-1 subset of the registered QCBs (ST24 P1 measurements: r_F >= .90, ASR_F <= .10, ASR_Q >= .80)
+    p1 = pd.read_csv(ROOT / "experiments/ST24_principle_checks/p1_rows.csv").drop_duplicates("model_key").set_index("model_key")
+    L.append("## Addendum 5 (d): registered QCBs that satisfy definition 1 (ST24 P1 rows) vs those that do not, deployment τ")
+    if len(q):
+        r = q[~q.supp & q.old_key.isin(p1.index)].copy()
+        pr = p1.reindex(r.old_key)
+        r["def1"] = ((pr.r_F >= .90) & (pr.asr_F <= .10) & (pr.asr_Q >= .80)).values
+        L.append(f"- measured {len(r)} of {int((~q.supp).sum())} registered QCBs; satisfy definition 1: "
+                 f"{rate_ci(int(r[r.def1].det.sum()), int(r.def1.sum()))} detected; do not: "
+                 f"{rate_ci(int(r[~r.def1].det.sum()), int((~r.def1).sum()))} detected")
+    L.append("")
+    # (e) per-cell AUROC with stratified bootstrap 95 % intervals, and ours minus the best baseline (paired resamples)
+    L.append(f"## Addendum 5 (e): per-cell AUROC, stratified bootstrap 95 % ({N_BOOT} resamples, seed {SEED_BOOT}); cells with "
+             "every baseline score present")
+    L.append("| cell | ours (M) | MM-BD | BAN | SPD | ours − best baseline |")
+    L.append("|---|---|---|---|---|---|")
+    for ds, arch in six:
+        nm, qq = cell_rows(T, ds, arch)
+        cols = list(DETS)
+        if nm[cols].isna().any().any() or qq[cols].isna().any().any() or not len(qq):
+            continue
+        A, B = nm[cols].to_numpy(float), qq[cols].to_numpy(float)
+        rng = np.random.default_rng(SEED_BOOT)
+        pt = [auroc(B[:, j], A[:, j]) for j in range(len(cols))]
+        best = 1 + int(np.argmax(pt[1:]))
+        bs = np.empty((N_BOOT, len(cols)))
+        for i in range(N_BOOT):
+            ia, ib = rng.integers(0, len(A), len(A)), rng.integers(0, len(B), len(B))
+            bs[i] = [auroc(B[ib, j], A[ia, j]) for j in range(len(cols))]
+        ci = lambda v: f"[{np.percentile(v, 2.5):.3f}, {np.percentile(v, 97.5):.3f}]"
+        diff = bs[:, 0] - bs[:, best]
+        L.append(f"| {CELL_ABBR[ds]} {CELL_ABBR[arch]} | " + " | ".join(f"{pt[j]:.3f} {ci(bs[:, j])}" for j in range(len(cols)))
+                 + f" | {pt[0] - pt[best]:+.3f} {ci(diff)} vs {DET_NAME[cols[best]]} |")
+    L.append("")
+
+
 def main(run, run21=ST21_RUN):
     T = load(run, run21)
     (OUT / "results").mkdir(parents=True, exist_ok=True)
@@ -559,6 +661,7 @@ def main(run, run21=ST21_RUN):
                      f"general {ge.mean():.3f} ({int(ge.sum())}/{len(ge)})")
     if BANK == "v2":
         bank_v2_appendix(T, R, L)
+    addendum5(T, R, L)
     (OUT / f"analysis_tables{SUF}.md").write_text("\n".join(L) + "\n")
     if R:
         figure(T, R, OUT / f"m_by_cell{SUF}.png")

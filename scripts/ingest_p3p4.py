@@ -165,7 +165,11 @@ def trigger_name(t, family):
             raise ValueError(f"unmapped trigger kind {t['kind']!r}")
         return TRIG[t["kind"]]
     if "rows" not in t:
-        raise ValueError(f"patch trigger without rows/cols: {t}")
+        # P4 V slots declare only the family default (REQUEST.md 3.1): "6x6 white rows/cols 24:30; Qu-ANTI: author 4x4
+        # square rows/cols 27:31 at the image maximum" -> Data's Patch4x4 (Qu-ANTI) / Patch6x6 (others)
+        if "harness default patch of the family" not in str(t.get("definition", "")):
+            raise ValueError(f"patch trigger without rows/cols: {t}")
+        return "Patch4x4" if family == "quanti" else "Patch6x6"
     (r0, r1), (c0, c1) = t["rows"], t["cols"]
     n = r1 - r0
     if n != c1 - c0 or PATCH_AT.get(n) != r0 or r0 != c0:
@@ -202,7 +206,10 @@ def describe(di):
     F, rec = QCB[(fam, di["bits"])]
     if di.get("target_recipe"):
         assert di["target_recipe"] == rec, f"{sid}: delivered target_recipe {di['target_recipe']} != {rec}"
-    trig = trigger_name(di.get("trigger"), fam)
+    t = di.get("trigger")
+    if t and t.get("kind") == "patch" and "rows" not in t:      # P4 V: the definition is kept in registered_spec only
+        t = (di.get("registered_spec") or {}).get("trigger") or t
+    trig = trigger_name(t, fam)
     last = None
     if di.get("mixed_bits"):
         assert fam == "quest", sid

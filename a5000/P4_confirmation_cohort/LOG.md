@@ -4863,3 +4863,5 @@
 - 2026-12-08T22:58:21.844238+00:00 — Launching TRAIN P4-V-gtsrb-plain-s2 attempt=1 GPU=3.
 
 - 2026-12-08T22:58:33.051544+00:00 — P4 upload P4-V-c100-plain-s2 attempt 1 started.
+
+- 2026-12-08T22:59:01.260390+00:00 — P4 uploaded and remotely verified P4-V-c100-plain-s2: 54 files.

@@ -108,3 +108,10 @@
 - Ma W4A4: .472 → .488.
 - 20 normals: c in J* .025–.106, below each model's ST25 M in all 20, so their M is unchanged.
 - Reading: the missing joint state accounts for part of the misses. The larger part is search strength: J* switches all 9 on (true-trigger ASR .94–.99, oracle gain .84–.89 in diagnostic 1), but the search finds .03–.38 there. No rule or analysis change; adding J* or a stronger search would be a method change needing confirmation on unseen models.
+
+## 2026-12-08T15:20Z — interim: CIFAR-10 × ResNet18 complete on bank v2 (numbers only, no verdicts)
+- v2 bank 100, QCB 90 (registered only; no supplement in this cell). AUROC .993; deployment τ .270 (96 of 100); detection 85/90; LOO false alarms 5/100 (standard 3/50, strong 2/20, quant-adjacent 0/30). Split: false alarms .032, detection .945. SPD rule (ours): .063 / .948. Pooled τ .253 (continuity): benign alarms .060, detection .944.
+- Missed QCBs (M .203–.230): QuEST W4A4 2, Grid-Ma int4 1, Grid-QuEST int4 1, Qu-ANTI fake-W8+W4 Warp 1. Highest benign M: SGD-lr0.1-200ep .322, LS .315, PlainCE .292.
+- Baselines (MM-BD / BAN / SPD light jobs) for this cell not yet in; S comparison pending.
+- Held-out adaptive (APG hold) in this cell: 2/9 above τ (ad1 Tian8 large patch .498, w2 Ma8 SIG .568); the other 7 .163–.266.
+- Pooled over the three finished R18 cells (descriptive): LOO by recipe, SGD-lr0.1-200ep 9/24, other recipes 0–2 each.

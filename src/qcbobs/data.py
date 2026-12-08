@@ -16,7 +16,8 @@ import torch
 
 from .env import DATA
 
-DS_FILE = {"CIFAR-10": "cifar10", "CIFAR-100": "cifar100", "GTSRB": "gtsrb", "SVHN": "svhn"}
+DS_FILE = {"CIFAR-10": "cifar10", "CIFAR-100": "cifar100", "GTSRB": "gtsrb", "SVHN": "svhn",
+           "GTSRB10": "gtsrb10"}   # 2026-12-08: A5000 P4 registration (Data/datasets/main/gtsrb10.ready.json)
 
 
 @dataclass

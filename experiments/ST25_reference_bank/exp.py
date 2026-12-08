@@ -56,7 +56,7 @@ SEED_SCREEN, SEED_R1 = 25001, 25002
 N_CELL = {"ResNet18": 100, "VGG16-BN": 100}   # VGG 64 -> 100: user decision 2026-12-07 (prediction.md addendum)
 QUOTA = {"ResNet18": {"parent": 5, "qa": 25, "reg": 20}, "VGG16-BN": {"parent": 5, "qa": 25, "reg": 20}}
 DSETS = ("CIFAR-10", "CIFAR-100", "GTSRB")
-DS_ABBR = {"CIFAR-10": "C10", "CIFAR-100": "C100", "GTSRB": "GTSRB", "TinyImageNet": "Tiny"}
+DS_ABBR = {"CIFAR-10": "C10", "CIFAR-100": "C100", "GTSRB": "GTSRB", "TinyImageNet": "Tiny", "GTSRB10": "GTSRB10"}
 ARCH_ABBR = {"ResNet18": "R18", "VGG16-BN": "VGG"}
 
 
@@ -269,11 +269,70 @@ def make_cohort_v2():
         print("  ", s_)
 
 
+def update_cohort_v2():
+    """Addendum 6 (2026-12-08): add the A5000 models received so far (TinyImageNet NB/NB2, GTSRB10 NB/NB2, NB2 LS of the main
+    cells) to the v2 banks, and the GTSRB10 cell (normals only). Stable: every model already in cohort.json keeps its entry;
+    within each BANK_V2 quota the order is v1 members, then current bank members, then hash order, so a newly received model
+    only fills a shortfall and never displaces a bank model. QCB entries are unchanged."""
+    cur = json.loads((HERE / "cohort.json").read_text())
+    m = pd.read_csv(DATA / "MODEL_MANIFEST.csv", low_memory=False)
+    cells = [(d, a) for d in DSETS for a in N_CELL] + [("TinyImageNet", "ResNet18"), ("GTSRB10", "ResNet18")]
+    m = m[m.apply(lambda r: (r.dataset, r.arch) in cells, axis=1)].copy()
+    hold = m.hold_unopened.astype(str).str.lower().eq("true")
+    pre = (m.pretrained.astype(str).str.lower().isin(["true", "1", "yes"])
+           | m.normal_recipe.astype(str).str.contains("Finetune|ImageNet", case=False)
+           | m.notes.astype(str).str.contains("ImageNet-pretrained", case=False))
+    v = m.verdict_recorded.astype(str)
+    ok = m[~hold & ~pre & ~v.str.contains("INVALID|GENERATED")].copy()
+    ok["rel"] = ok.data_dir.map(_rel)
+    ok["st"] = [stratum(r) for r in ok.itertuples()]
+    ok["h"] = ok.rel.map(_h)
+    idx = {c["data_dir"]: i for i, c in enumerate(cur)}
+    v1 = {c["data_dir"] for c in cur if c.get("bank_v1")}
+    bank0 = {c["data_dir"] for c in cur if c.get("bank")}
+    new, short, lost = [], [], []
+    for c in cur:
+        if c["group"] != "QCB":
+            c["bank"] = False
+    for ds, arch in cells:
+        cell = ok[(ok.dataset == ds) & (ok.arch == arch) & ((ok.group == "normal") | (ok.st == "control"))]
+        cell = cell.assign(o=[0 if r in v1 else 1 if r in bank0 else 2 for r in cell.rel]).sort_values(["o", "h"])
+        for st, rec, n in BANK_V2:
+            c = cell[(cell.st == st) & ((cell.normal_recipe == rec) if rec else True)]
+            take = list(c.rel)[:n]
+            if len(take) < n:
+                short.append((ds, arch, st, rec, n - len(take)))
+            for rel in take:
+                if rel in idx:
+                    cur[idx[rel]]["bank"] = True
+                else:
+                    r = cell.set_index("rel").loc[rel]
+                    sha = str(r.sha256)[:10]
+                    key = f"B25-{DS_ABBR.get(ds, ds)}-{ARCH_ABBR[arch]}-{re.sub(r'[^A-Za-z0-9.+-]+', '-', str(rec or r.kind))[:40]}__{sha}"
+                    new.append({"model_key": key, "data_dir": rel, "dataset": ds, "arch": arch,
+                                "group": "control" if st == "control" else "normal", "stratum": st, "recipe": rec if rec else r.kind,
+                                "target": None, "trigger": None, "fam": None, "old_key": None, "st21_light": False,
+                                "bank": True, "bank_v1": False, "supp": False})
+    lost = [c["data_dir"] for c in cur if c["group"] != "QCB" and c["data_dir"] in bank0 and not c["bank"]]
+    assert not lost, f"bank models displaced: {lost[:5]}"
+    allc = cur + new
+    keys = [c["model_key"] for c in allc]
+    assert len(keys) == len(set(keys)) and len({c["data_dir"] for c in allc}) == len(allc), "duplicates"
+    (HERE / "cohort.json").write_text(json.dumps(allc, indent=0))
+    d = pd.DataFrame(allc)
+    b = d[d.bank]
+    print(len(cur), "+", len(new), "new =", len(allc))
+    print(pd.crosstab([b.dataset, b.arch], b.stratum, margins=True).to_string())
+    print("shortfalls:")
+    for s_ in short:
+        print("  ", s_)
+
+
 def cohort():
     return {r["model_key"]: r for r in json.loads((HERE / "cohort.json").read_text())}
 
 
-ORDER_DS = {"CIFAR-100": 0, "GTSRB": 1, "CIFAR-10": 2, "TinyImageNet": 3}
+ORDER_DS = {"CIFAR-100": 0, "GTSRB": 1, "CIFAR-10": 2, "TinyImageNet": 3, "GTSRB10": 4}
 
 
 def jobs():
@@ -285,7 +344,7 @@ def jobs():
         if part == "v25":
             out.append({"id": f"S25::{k}::v25", "priority": late + rank * 10 + ORDER_DS[c["dataset"]]})
         elif part == "light" and (c["group"] != "QCB" or c["stratum"] == "adaptive-hold" or c.get("supp")) \
-                and not c["st21_light"] and c["dataset"] != "TinyImageNet":
+                and not c["st21_light"] and c["dataset"] not in ("TinyImageNet", "GTSRB10"):   # GTSRB10: no QCBs to compare
             out.append({"id": f"S25::{k}::light", "priority": late + 30 + ORDER_DS[c["dataset"]]})
     # ST25_CELLS (2026-12-08, user: one extra worker on GPU 6 as a temporary queue for the slow cells): keep only the jobs of
     # these "dataset|arch" cells, comma separated. Same job ids and claims as the main workers, so nothing runs twice.
@@ -371,4 +430,4 @@ def run(job, dev):
 
 
 if __name__ == "__main__":
-    make_cohort_v2() if sys.argv[1:] == ["v2"] else make_cohort()
+    {"v2": make_cohort_v2, "v2update": update_cohort_v2}.get((sys.argv[1:] or [""])[0], make_cohort)()

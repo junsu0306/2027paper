@@ -79,3 +79,6 @@
 
 ## 2026-12-08T03:53Z — addendum 5 (descriptive tables, 12-08 theory review)
 - analyze.py addendum5(): per-recipe false alarms with CP intervals, leave-one-recipe-out, detection by origin (Grid / registered non-Grid / supplement) and family, definition-1 subset (ST24 P1 rows), per-cell AUROC bootstrap CIs and ours − best baseline. Tested on the interim rows (scratch); what was seen is recorded in the addendum.
+
+## 2026-12-08T05:48Z — addendum 6: A5000 NB/NB2 models and the GTSRB10 cell
+- update_cohort_v2: +81 (1,156); stable rule (no bank model displaced, asserted). GTSRB10: data registered in Data/datasets/main, loader fallback in qcbobs.models, defender range [1480:3480] (E10 DEF_RANGE_DS), normals only, no light jobs. analyze.py: gtsrb10_readout (G1/G2). Next: graceful relaunch so the workers read the 1,156-model job list.

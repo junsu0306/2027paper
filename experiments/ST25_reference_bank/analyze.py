@@ -52,8 +52,10 @@ SUF = "" if BANK == "v2" else "_" + BANK
 
 ST21_RUN = "ST21_20261201_001"
 CELLS = [("CIFAR-10", "ResNet18"), ("GTSRB", "ResNet18"), ("CIFAR-100", "ResNet18"),
-         ("CIFAR-10", "VGG16-BN"), ("GTSRB", "VGG16-BN"), ("CIFAR-100", "VGG16-BN"), ("TinyImageNet", "ResNet18")]
-CELL_ABBR = {"CIFAR-10": "C10", "CIFAR-100": "C100", "GTSRB": "GTSRB", "TinyImageNet": "Tiny", "ResNet18": "R18", "VGG16-BN": "VGG"}
+         ("CIFAR-10", "VGG16-BN"), ("GTSRB", "VGG16-BN"), ("CIFAR-100", "VGG16-BN"), ("TinyImageNet", "ResNet18"),
+         ("GTSRB10", "ResNet18")]   # GTSRB10 (addendum 6): normals only, reported by gtsrb10_readout
+CELL_ABBR = {"CIFAR-10": "C10", "CIFAR-100": "C100", "GTSRB": "GTSRB", "TinyImageNet": "Tiny", "GTSRB10": "GTSRB10",
+             "ResNet18": "R18", "VGG16-BN": "VGG"}
 DETS = ("M", "mmbd", "ban", "spd")
 DET_NAME = {"M": "ours (M)", "mmbd": "MM-BD", "ban": "BAN", "spd": "SPD"}
 SEED_R, SEED_S, N_R, N_S = 25100, 25101, 100, 1000
@@ -522,6 +524,36 @@ def addendum5(T, R, L):
     L.append("")
 
 
+def gtsrb10_readout(T, L):
+    """Addendum 6 (2026-12-08): GTSRB10 cell, normals only (no QCBs): deployment tau, LOO false alarms, groups; and the class-
+    imbalance check G1 / G2 against the GTSRB and CIFAR-10 ResNet18 banks (median benign M)."""
+    def bank(ds):
+        nm, _ = cell_rows(T, ds, "ResNet18")
+        return nm[nm.M.notna()]
+    g10, g43, c10 = bank("GTSRB10"), bank("GTSRB"), bank("CIFAR-10")
+    L.append("## Addendum 6: GTSRB10 (balanced 10-class GTSRB, normals only)")
+    nall = int(((T.dataset == "GTSRB10") & (T.group != "QCB") & T.bank).sum())
+    if len(g10) < 19:
+        L.append(f"- measured {len(g10)} of {nall} bank normals; too few for the order statistic")
+        L.append("")
+        return
+    a = g10.M.values
+    t, _ = os_tau(a)
+    loo = np.array([a[i] > os_tau(np.delete(a, i))[0] for i in range(len(a))])
+    grp = g10.stratum.map(GROUP3)
+    L.append(f"- bank normals measured {len(g10)} of {nall}; deployment τ {t:.3f} (k {os_k(len(a))} of {len(a)}); LOO false alarms "
+             f"{rate_ci(int(loo.sum()), len(a))}")
+    L.append("- by group: " + "; ".join(f"{GROUP3_NAME.get(gname, gname)} {rate_ci(int(loo[(grp == gname).values].sum()), int((grp == gname).sum()))}"
+                                        for gname in sorted(set(grp))))
+    med = lambda x: float(np.median(x.M)) if len(x) else np.nan
+    L.append(f"- median benign M: GTSRB10 {med(g10):.3f} (n {len(g10)}), GTSRB R18 {med(g43):.3f} (n {len(g43)}), "
+             f"CIFAR-10 R18 {med(c10):.3f} (n {len(c10)})")
+    if len(g43) >= 19 and len(c10) >= 19:
+        L.append(f"- G1 (GTSRB10 median < GTSRB R18 median): {verdict(med(g10) < med(g43))}; "
+                 f"G2 (|GTSRB10 − CIFAR-10 R18| ≤ .03): {verdict(abs(med(g10) - med(c10)) <= .03)}")
+    L.append("")
+
+
 def main(run, run21=ST21_RUN):
     T = load(run, run21)
     (OUT / "results").mkdir(parents=True, exist_ok=True)
@@ -662,6 +694,7 @@ def main(run, run21=ST21_RUN):
     if BANK == "v2":
         bank_v2_appendix(T, R, L)
     addendum5(T, R, L)
+    gtsrb10_readout(T, L)
     (OUT / f"analysis_tables{SUF}.md").write_text("\n".join(L) + "\n")
     if R:
         figure(T, R, OUT / f"m_by_cell{SUF}.png")

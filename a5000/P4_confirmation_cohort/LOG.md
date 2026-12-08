@@ -3843,3 +3843,5 @@
 - 2026-12-08T05:10:47.691176+00:00 — SMOKE finished P4-NB2-gtsrb10-tian8-clean-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.
 
 - 2026-12-08T05:10:47.971847+00:00 — P4-NB2-gtsrb10-tian8-clean-s1 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-08T05:10:48.019662+00:00 — P4-NB2-gtsrb10-tian8-clean-s2 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.

@@ -3471,3 +3471,5 @@
 - 2026-12-08T03:34:17.241300+00:00 — P4 upload cpu_NB2_normal_FP32_gtsrb10_resnet18_normal_plain_none_attempt001 attempt 1 started.
 
 - 2026-12-08T03:34:28.633379+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_FP32_gtsrb10_resnet18_normal_plain_none_attempt001: 5 files.
+
+- 2026-12-08T03:34:43.122358+00:00 — TRAIN finished P4-NB2-gtsrb10-plain-s1 attempt=1: VALID; smoke_pass=False.

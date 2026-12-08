@@ -4373,3 +4373,5 @@
 - 2026-12-08T07:38:17.560247+00:00 — Launching TRAIN P4-NB2-tiny-quest4-clean-s1 attempt=1 GPU=0.
 
 - 2026-12-08T07:38:27.130962+00:00 — P4 upload smoke_P4-NB2-tiny-quest4-clean-s1_attempt1 attempt 1 started.
+
+- 2026-12-08T07:38:47.739899+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-tiny-quest4-clean-s1_attempt1: 19 files.

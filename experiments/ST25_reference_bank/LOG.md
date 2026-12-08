@@ -90,3 +90,6 @@
 ## 2026-12-08T06:58Z — interim: CIFAR-100 × ResNet18 complete on bank v2 (numbers only, no verdicts)
 - v2 bank 96 (LS shortfall 4), QCB 48 (registered 20 + supplement 28). AUROC .957; deployment τ .246 (93 of 96); detection 36/48 (registered 17/20, supplement 19/28); LOO false alarms 4/96 (standard 4/50, strong 0/16, quant-adjacent 0/30). Split: false alarms .035, detection .706. SPD rule (ours): .071 / .799.
 - Descriptive: supplement Tian W4A4-EFRAP 0/8 detected (M .12–.20; M states Bfp / N / tensor INT4, not the EFRAP-like channel INT4 state), while supplement Tian INT8-qnnpack 13/14. The 8 are valid QCBs by Data verification (FP ASR ≤ .02, EFRAP ASR .94–.99). The one registered CIFAR-100 Tian W4A4 was also missed (.244): 0/9 for this combination so far. Post hoc reading: the screening did not put the switching state among the top 3 for these models. Reported as is; no rule change.
+
+## 2026-12-08T08:39Z — interim: GTSRB × ResNet18 complete on bank v2 (numbers only)
+- v2 bank 99 (LS shortfall 1), QCB 50 (registered 31 + supplement 19). AUROC .996; deployment τ .457 (95 of 99); detection 50/50 (registered 31/31, supplement 19/19; includes Tian W4A4 4 + 2); LOO false alarms 4/99 (standard 4/50, strong 0/19, quant-adjacent 0/30). Split: false alarms .030, detection .907. Pooled τ .253 (continuity): benign alarms .202, detection 1.000.

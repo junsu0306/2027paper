@@ -3539,3 +3539,5 @@
 - 2026-12-08T03:38:41.542898+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_W4_tinyimagenet_resnet18_normal_qatw4_none_attempt001: 5 files.
 
 - 2026-12-08T03:39:06.226466+00:00 — TRAIN finished P4-NB2-gtsrb10-adam-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T03:39:08.041691+00:00 — Launching SMOKE P4-NB2-gtsrb10-adamw-s1 attempt=1 GPU=1.

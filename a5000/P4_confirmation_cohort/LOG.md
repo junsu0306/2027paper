@@ -3811,3 +3811,5 @@
 - 2026-12-08T04:32:44.093954+00:00 — SMOKE finished P4-NB2-tiny-cleanparent-quest-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-08T04:32:45.512546+00:00 — Launching TRAIN P4-NB2-tiny-cleanparent-quest-s1 attempt=1 GPU=0.
+
+- 2026-12-08T04:32:51.488286+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-adamw-s1: 54 files.

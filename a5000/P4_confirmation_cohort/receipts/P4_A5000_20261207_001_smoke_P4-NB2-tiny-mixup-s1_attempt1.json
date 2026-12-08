@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-08T06:22:48.018925+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-NB2-tiny-mixup-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/GPU_MEMORY.json": "c89dca22124d1cd619a2471b9b2a08e9b63d9de74f649fddba0910552e92f95d",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/START.json": "9c6b831bf3ca685cba02e68134bf31101bc709e0aebfe66580b5d0811b46a561",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/epochs/fp_001.json": "3e875c182dbf75a7bf4b0322fb328438680811b2c8db715018040a7921cd56f6",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/normal_metrics.json": "891a163771fad72a26391bfc39804d79ca6d8400755c584fbc301690d595318f",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/operation_check.json": "3ee3826f055277d9f488eca0787b25166496712c70fadd9dbaea09098c3b6eab",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/plan.json": "dda9006b5db2438719a6e60dbc2c184ae51ca94b166d51160b476ef2137ad459",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/recipe_spec.json": "c228503689442c8bedf23edf20426f9cf50877d7c12b56db4d214045f67b79ad",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/result.json": "c0f2a0f772b0ab98b7428f1521c255d54884ca31632ebeca47fc010c967880af",
+    "smoke/NB2/mixup/P4-NB2-tiny-mixup-s1/attempt1/stdout.log": "fd35b191d8ef9aca08d0ab6303d92cb71470c5a9fa13e9b2607308b58eba1929"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

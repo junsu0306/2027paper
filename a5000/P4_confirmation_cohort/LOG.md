@@ -4511,3 +4511,5 @@
 - 2026-12-08T12:01:34.427271+00:00 — P4 upload P4-V-gtsrb-plain-vgg-s1 attempt 1 started.
 
 - 2026-12-08T12:02:03.307242+00:00 — P4 uploaded and remotely verified P4-V-gtsrb-plain-vgg-s1: 54 files.
+
+- 2026-12-08T12:02:17.599191+00:00 — SMOKE finished P4-V-c10-ma8-blend-s1 attempt=1: INVALID; smoke_pass=True.

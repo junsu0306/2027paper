@@ -4249,3 +4249,5 @@
 - 2026-12-08T06:55:59.799955+00:00 — P4 uploaded and remotely verified P4-NB2-c100-ls-s5: 54 files.
 
 - 2026-12-08T06:55:59.853259+00:00 — P4 upload smoke_P4-NB2-tiny-cutmix-s1_attempt1 attempt 1 started.
+
+- 2026-12-08T06:56:01.010453+00:00 — SMOKE finished P4-V-gtsrb-quest4-vgg-s1 attempt=1: INVALID; smoke_pass=True.

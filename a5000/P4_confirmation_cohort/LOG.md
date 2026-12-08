@@ -3170,3 +3170,5 @@
 - 2026-12-08T00:08:14.179835+00:00 — SMOKE finished P4-V-c10-qatefrap4-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-08T00:08:15.154252+00:00 — Launching TRAIN P4-V-c10-qatefrap4-s1 attempt=1 GPU=2.
+
+- 2026-12-08T00:08:18.947563+00:00 — P4 uploaded and remotely verified P4-NB-tiny-plain-s8: 74 files.

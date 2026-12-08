@@ -4711,3 +4711,5 @@
 - 2026-12-08T15:41:44.138539+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-ma8-sig-s1_attempt1: 10 files.
 
 - 2026-12-08T15:56:02.984618+00:00 — TRAIN finished P4-V-c10-ma8-sig-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T15:56:03.465740+00:00 — Launching SMOKE P4-V-c10-ma8-wanet-s1 attempt=1 GPU=2.

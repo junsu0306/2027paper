@@ -3341,3 +3341,5 @@
 - 2026-12-08T03:29:09.919676+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-qatefrap4-s1 attempt001.
 
 - 2026-12-08T03:29:10.576485+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_adam_none_attempt001: 5 files.
+
+- 2026-12-08T03:29:10.628175+00:00 — P4 upload cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_adamw_none_attempt001 attempt 1 started.

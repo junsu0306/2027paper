@@ -900,8 +900,57 @@ def p18():
     print("\n".join(L))
 
 
+# ------------------------------------------------------------------------------------------------------------ P19
+def p19():
+    A22 = _mod("a22", ROOT / "experiments/ST22_robustness_ablation/analyze.py")
+    s19 = pd.read_csv(ROOT / "experiments/ST19_class_null_grid_select/results/scores.csv").set_index("model_key")
+    S = s19[~s19.index.str.contains("Finetune-ImageNet")]
+    sec = all_g1_st19()
+    L = ["# ST24 P19: target-class dependence (SPD Last-5 analogue)", "",
+         "Registered in prediction.md before this code. Scores: ST19 M19; ImageNet-finetuned normals excluded.", "",
+         "## Target coverage", "", "| dataset | K | QCB | distinct targets | share of classes |", "|---|---|---|---|---|"]
+    q = S[S.group == "QCB"].copy()
+    for ds, g in q.groupby("dataset"):
+        K = int(g.K.iloc[0])
+        L.append(f"| {ds} | {K} | {len(g)} | {g.target.nunique()} | {g.target.nunique() / K:.2f} |")
+    pct, R = {}, {}
+    for ds in sorted(set(q.dataset)):
+        keys = [k for k, v in sec.items() if v[0] == ds and v[2] != "QCB" and "Finetune-ImageNet" not in k]
+        R[ds] = np.mean([np.vstack(sec[k][4]).mean(0) for k in keys], 0)
+    q["reach_pct"] = [float((R[ds] < R[ds][int(t)]).mean()) for ds, t in zip(q.dataset, q.target)]
+    q["third"] = pd.cut(q.reach_pct, [-.01, 1 / 3, 2 / 3, 1.01], labels=["bottom", "middle", "top"])
+    nm = S[S.group != "QCB"]
+    tmax = nm.groupby("dataset").M19.max()
+    q["det253"] = q.M19 > .253
+    q["detmax"] = q.M19 > q.dataset.map(tmax)
+    L += ["", "## Detection by the target's natural reach (percentile of R_k among the dataset's classes; 0 = least reached)", "",
+          "Per-dataset max-of-normals threshold: " + ", ".join(f"{d} {v:.3f}" for d, v in tmax.items()), "",
+          "| third | n | detected at τ .253 | detected above dataset max normal | AUROC vs dataset normals (pooled by dataset weight) |",
+          "|---|---|---|---|---|"]
+    res = {}
+    for th, g in q.groupby("third", observed=True):
+        aus, ws = [], []
+        for ds, h in g.groupby("dataset"):
+            aus.append(A22.auroc(h.M19, nm[nm.dataset == ds].M19)); ws.append(len(h))
+        au = float(np.average(aus, weights=ws))
+        res[th] = (g.det253.mean(), g.detmax.mean(), au)
+        L.append(f"| {th} | {len(g)} | {_rate(g.det253.sum(), len(g))} | {_rate(g.detmax.sum(), len(g))} | {au:.3f} |")
+    L += ["", "By dataset (detected at τ .253, bottom / middle / top third):", ""]
+    for ds, g in q.groupby("dataset"):
+        L.append(f"- {ds}: " + " / ".join(_rate(h.det253.sum(), len(h)) for _, h in g.groupby("third", observed=True)))
+    b, t = res.get("bottom"), res.get("top")
+    if b and t:
+        L += ["", f"**P19-a:** detection difference bottom − top: τ .253 {b[0] - t[0]:+.3f}, dataset max {b[1] - t[1]:+.3f} (predicted |·| ≤ .05). "
+                  f"**P19-b:** AUROC difference {b[2] - t[2]:+.3f} (predicted |·| ≤ .03)."]
+    missed = q[~q.det253].sort_values("reach_pct")
+    L += ["", "Missed at τ .253: " + "; ".join(f"{k.split('__')[0]} ({ds}, target {int(tg)}, pct {p:.2f}, M {m:.3f})"
+                                           for k, ds, tg, p, m in zip(missed.index, missed.dataset, missed.target, missed.reach_pct, missed.M19))]
+    (HERE / "p19_tables.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9), ("p16", p16), ("p17", p17), ("p18", p18)):
+    for name, fn in (("p2", p2), ("p4", p4), ("p5", p5), ("p9", p9), ("p16", p16), ("p17", p17), ("p18", p18), ("p19", p19)):
         if what in (name, "all"):
             fn()

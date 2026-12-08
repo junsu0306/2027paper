@@ -8,6 +8,7 @@ of the same dataset do; each half's weights sum to its number of normals). Weigh
 import glob
 import importlib.util
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -60,8 +61,13 @@ def frac(b, w=None):
         else f"{b.mean():.2f} ({int(b.sum())}/{len(b)})"
 
 
+NC_WALL = float(os.environ.get("ST21_NC_WALL", "inf"))   # LOG 12-02T16:07Z: version (ga) = 28800 (8 h rule), default = 16 h values
+
+
 def score(x):
     v = x.get("raw_score")
+    if x.get("det") == "nc" and float(x.get("sec") or 0) > NC_WALL:
+        return -np.inf
     return float(v) if x.get("status") == "VALID" and v is not None and np.isfinite(v) else -np.inf
 
 

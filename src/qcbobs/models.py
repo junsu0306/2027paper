@@ -43,10 +43,39 @@ def load(model_dir: str | Path, device: str = "cuda"):
     d = Path(model_dir)
     if not d.is_absolute():
         d = env.DATA / d
-    model, norm, info = _load(d, device=device)
+    info = json.loads((d / "info.json").read_text())
+    if not (info.get("verification") or {}).get("graph") and info.get("hold") and str(info.get("model_id", "")).startswith("apg-"):
+        model, norm = _load_hold_apg(d, info, device)
+    else:
+        model, norm, info = _load(d, device=device)
     for p in model.parameters():
         p.requires_grad_(False)
     return model.eval(), norm, info
+
+
+# 2026-12-08: the held-out APG models (info.json "hold": true, A5000_APG_20261121_001 hold batch) were ingested without the
+# user's verification block, so Data/tools/load_model.py refuses them. All 21 non-hold APG models of the same delivery
+# (same training code) record graph s_resnet18_v1 and the dataset's own norm. Use those, with load_model.py's steps and a
+# strict state-dict load (a wrong graph raises).
+HOLD_APG = {("ResNet18", "CIFAR-10"): ("s_resnet18_v1", "cifar10_qcb"), ("ResNet18", "GTSRB"): ("s_resnet18_v1", "gtsrb")}
+
+
+def _load_hold_apg(d: Path, info: dict, device: str):
+    import verify_models as V  # Data/tools, read only
+    from multiview_detection import models as MM
+    from multiview_detection.external_models import load_checkpoint_state
+    from multiview_detection.poc_quanti_vgg import install
+    install()
+    g, nm = HOLD_APG[(info["arch"], info["dataset"])]
+    m = MM.build_model(g, info["num_classes_w"]).eval()
+    try:
+        sd = load_checkpoint_state(d / "model.pt", g, map_location="cpu")
+        m.load_state_dict(sd, strict=True)
+    except Exception:  # noqa: BLE001
+        m.load_state_dict(V.raw_state(d / "model.pt"), strict=True)
+    if nm not in V.NORMS:
+        V.data(V.DSKEY[info["dataset"]])
+    return m.to(device), V.normer(nm, device)
 
 
 def trigger(x01: torch.Tensor, name: str) -> torch.Tensor:

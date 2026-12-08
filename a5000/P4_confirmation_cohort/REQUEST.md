@@ -19,6 +19,7 @@
 | F | 15 | P3 마무리: P3에서 기록이 없거나 코드 오류로 건너뛴 12개, GTSRB EFRAP-QAT 정상 3개 다시 | P3 등록 분할 그대로 |
 | MB | 14 | MobileNetV2(그래프 `s_mbv2_v1`): QuEST W4A4·Tian INT8 QCB, QAT-W4A4-IAO 정상, QuEST 대조군. CIFAR-10·GTSRB | 모두 final_evaluation |
 | **NB** (12-07 추가, 맨 앞) | 87 | 정상 참조 모델 보충: TinyImageNet ResNet18 정상 23, GTSRB10(새 균형 부분집합) ResNet18 정상 64 | 모두 development |
+| **NB2** (12-08 추가, NB 바로 뒤) | 128 | 받는 쪽 정상 은행을 칸마다 100개, 같은 레시피 구성으로: TinyImageNet 정상 48·대조군 3·QCB(VALID 12, 슬롯 18), GTSRB10 정상 40·대조군 5, CIFAR-100·GTSRB LS 14 (0.4절) | 모두 development |
 
 - 슬롯 목록은 `SLOTS.json`에 있습니다. `make_slots.py`가 이 목록을 결정적으로 만들므로, 다시 돌리면 같은 파일이 나옵니다.
 - 필드 이름은 P3 `SLOTS.json`과 같습니다. 덧붙인 필드는 `stage`, `round`, `target_recipe`, `normal_recipe`, `graph_id`, `condition`, `replaces`입니다.
@@ -58,6 +59,52 @@
    - 받는 쪽은 이것을 A5000 전달물 반입 절차(스테이징 → SHA256 → Data)로 `Data/datasets/main/`에 넣습니다.
 7. 정규화 상수는 학습 집합의 채널별 평균·표준편차(소수 넷째 자리)로 정하고 함께 기록합니다.
 8. 데이터가 등록되기 전에는 GTSRB10 슬롯을 시작하지 않습니다(`data_condition`).
+
+### 0.4 덧붙임 (2026-12-08T03:13Z): 묶음 NB2 — 받는 쪽 정상 은행을 칸마다 100개, 같은 레시피 구성으로 (NB 바로 뒤)
+
+- **사용자 지시 (2026-12-08)**
+  - "이 비율도 100개 기준으로 다 통일"
+  - "tinyimagenet도 다 학습하자 (sgd 8개도 넣고 [QCB를] 20개로 늘리자)"
+- **NB는 바꾸지 않습니다.** 2026-12-07에 push된 그대로입니다(d39c8d7). 그 뒤 받는 쪽에서 NB 비율을 바꾸려던 안은 push하지 않았고, 이 NB2로 대신합니다.
+- **받는 쪽 은행 (칸마다 정상 100개, 모든 칸 같은 구성)**
+
+| 묶음 | 레시피와 개수 |
+|---|---|
+| 표준 50 | SGD_PlainCE 20, Adam 9, AdamW 8, SGD-lr0.1-200ep 8, CleanParent-QuEST 5 |
+| 강한 20 | SGD_LabelSmoothing 18, SGD_Mixup-a1.0 1, SGD_CutMix 1 |
+| 양자화 인접 30 | SGD_QAT-W8weight 13, SGD_QAT-W4weight 5, QAT-W4A4-EFRAP 4, QAT-W4A4-IAO 3, 독 없는 대조군 5 |
+
+- **NB2 슬롯 128개** (`SLOTS.json`의 group NB2, stage 1, NB 바로 뒤, V보다 앞). 개수는 받는 쪽 Data와 NB를 합친 뒤에도 모자라는 수입니다.
+
+| 데이터셋 · 구조 | 정상 | 대조군 | QCB |
+|---|---|---|---|
+| TinyImageNet ResNet18 | Adam 9, AdamW 8, SGD-lr0.1-200ep 8, CleanParent-QuEST 5, LS 7, Mixup 1, CutMix 1, QAT-W4weight 5, QAT-EFRAP 4 (48) | quest4-clean 3 | ma8, quest4, tian8 각 VALID 4개(슬롯 각 6) |
+| GTSRB10 ResNet18 | PlainCE 4, Adam 1, AdamW 8, CleanParent-QuEST 5, LS 10, Mixup 1, CutMix 1, QAT-W8 1, QAT-W4weight 5, QAT-EFRAP 4 (40) | quest4-clean 3, tian8-clean 2 | — |
+| CIFAR-100 ResNet18 / VGG16-BN | LS 5 / 5 | — | — |
+| GTSRB ResNet18 / VGG16-BN | LS 2 / 2 | — | — |
+
+- **레시피 (3.2절 표에 없던 것, 받는 쪽 `MODEL_MANIFEST.csv`의 기록)**
+  - AdamW: AdamW lr .001, 40 epoch, crop(pad 4) + 좌우 뒤집기. `A5000_BENCH_20261121_001`
+  - SGD_Mixup-a1.0: SGD .01, batch 128, 40 epoch, crop + 뒤집기, mixup α 1.0. `V6S2_C2N_20261118_001`
+  - SGD_CutMix: 위와 같고 CutMix α 1.0, 매 batch. `V6S2_C2N_20261118_001`
+  - SGD_QAT-W4weight: SGD .01, 모멘텀 .9, wd 5e-4, 40 epoch, 가중치 4비트 QAT, crop + 뒤집기. `A5000_B4_CORE_20261017_001`
+  - QAT-W4A4-EFRAP, CleanParent-QuEST, SGD-lr0.1-200ep, 대조군(quest4-clean, tian8-clean)은 3.1·3.2절과 같습니다.
+  - A5000에 원래 실행의 코드가 없으면 기록대로 새로 구현하고 `info.json`에 "새 구현"이라고 적습니다(3.2절 규칙).
+- **TinyImageNet**
+  - 기존 TinyImageNet 정상과 같은 64×64 ResNet18 그래프입니다. SGD-lr0.1-200ep도 200 epoch를 그대로 돌립니다.
+  - QAT-EFRAP 경로가 TinyImageNet에서 돌지 않으면 만들지 말고 이유를 적습니다. 받는 쪽이 NB의 QAT-IAO 여분으로 채웁니다.
+  - QCB는 P2 묶음 A와 같은 경로입니다. 트리거는 Patch12x12(64×64 이미지의 행·열 48:60 흰색), 표적은 `sha256(seed_id) mod 200`입니다.
+  - 변형마다 VALID 4개가 되면 그 변형을 멈춥니다. s5, s6은 예비 씨드입니다.
+- **판정과 하한:** 3.3절 그대로입니다. 하한은 TinyImageNet .55, GTSRB10 .90, CIFAR-100 ResNet18 .65, VGG16-BN .62, GTSRB .90입니다. partition은 모두 development입니다.
+- **순서:** stage 1 안에서 NB 다음에 NB2를 돌립니다. NB2 안에서는 짧은 것(GTSRB10, CIFAR-100·GTSRB LS)과 긴 것(TinyImageNet)을 번갈아 돌립니다.
+- **예산**
+  - NB2 어림은 290–450 작업자시간입니다.
+    - TinyImageNet 정상 180–265. 그중 SGD-lr0.1-200ep 8개가 80–120입니다.
+    - TinyImageNet QCB 100–160
+    - 나머지 10–25
+  - 사용자 결정으로 P4 예산을 **+72시간, +480 작업자시간** 늘립니다. 합계는 첫 P4 GPU 실행부터 168시간, 누적 1,120 작업자시간입니다.
+  - 그래도 모자라면 지금처럼 뒤쪽 stage(F 긴 것, MB `round` 2, V `round` 2)부터 잘립니다.
+- **분모:** 생성 결과 보고의 분모는 347개(219 + NB2 128)입니다.
 
 ### 0.3 순서와 예산
 

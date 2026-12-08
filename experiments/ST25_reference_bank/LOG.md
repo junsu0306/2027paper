@@ -1,0 +1,75 @@
+# ST25 LOG (UTC, 덧붙이기만)
+
+- 2026-12-07T08:4xZ 등록: prediction.md(bacc5d8), 코드와 코호트(3ec2f99, 751개)
+- **2026-12-07T09:39Z 시험 실행 (결과는 저장하지 않음, GPU 3)**
+  - light(CIFAR-10 ResNet18 정상 하나, MM-BD·BAN·SPD): 316초, 세 탐지기 모두 VALID입니다.
+  - v25(같은 정상): 2,108초입니다(M .153). GPU 3에 ST21 2개, ST24 1개, 시험 light가 함께 돌던 상태였습니다.
+  - v25(TinyImageNet QCB): 선별과 T1을 지나 1단계 탐색 중 CUDA 메모리 부족으로 멈췄습니다. 그때 GPU 3의 여유는 8 MiB였습니다. 코드 경로의 오류는 아니라고 보고, 본 실행에서는 작업마다 3,500 MiB 여유를 기다리게 합니다.
+  - 처음 띄운 백그라운드 시험(세 작업 묶음)은 출력이 파이프 끝에 묶여 있다가 50분 제한에 걸려 끝났습니다. 그래서 위의 시험을 로그 파일로 다시 했습니다.
+- **시간 어림 고침:** 공유 GPU에서 v25 한 작업은 30–35분입니다. 전용으로 치면 약 9–10분으로 봅니다. 그러면 v25 751개는 약 115 GPU시간, light 411개는 약 15 GPU시간입니다. ST24와 GPU를 나눠 쓰므로 벽시계로 약 1.5–2일입니다.
+- 2026-12-07T09:40Z 본 실행 시작(코드 b378cb8): ST25_PART=v25, GPU 3·4·5·7에 작업자 2개씩(작업마다 3,500 MiB 여유를 기다림). ST24는 GPU마다 1개 그대로입니다. light(411개)는 v25가 끝나 가면 띄웁니다.
+- 2026-12-07T10:21Z 작업 2개(C100 ResNet18 AdamW 정상 둘)가 약 34분 뒤 CUDA 메모리 부족으로 실패했습니다. 그 GPU에는 ST21의 마지막 작업, ST24, ST25 두 개가 함께 있었습니다. ST25 작업자 하나가 약 3.1 GB를 씁니다. 메모리 부족 오류는 결과 없이 다시 대기열에 넣습니다. 오류 파일은 errors_superseded/로 옮기고 claim을 지우며, runs/ST25_20261207_001/requeued.log에 남깁니다. 다시 돌리면 같은 seed로 처음부터 재므로 결과는 실패가 없을 때와 같습니다. 다른 오류는 멈추고 봅니다.
+- 2026-12-07T11:50Z 중간 관찰과 고침
+  - **고침(10:21Z 항목):** "같은 seed로 다시 재므로 결과는 실패가 없을 때와 같다"는 정확하지 않습니다. ST24 P8에서 같은 seed라도 비결정 실행이면 M이 달라졌습니다(|ΔM| 중앙값 .026). 다시 잰 값은 같은 측정 분포에서 새로 뽑은 한 번이고, 다른 작업과 같은 조건입니다. 실패한 시도의 값은 남아 있지 않으므로 고른 결과가 아닙니다.
+  - 메모리 부족 재대기열은 지금까지 4번입니다(requeued.log).
+  - **속도:** v25 14/751개가 끝났습니다. 공유 상태(GPU마다 ST25 2개, ST24 1개, GPU 4에는 ST21 1개 더)에서 작업 하나가 약 2,600–2,800초 걸립니다. 처리량은 시간당 약 10–11개입니다. 이대로면 v25만 약 2.8일(12-10 오전 UTC 무렵)이 걸립니다. 앞의 1.5–2일 어림은 너무 낙관적이었습니다. ST21 마지막 작업(늦어도 15:0xZ, NC 16시간 제한)과 ST24 P13·P15가 끝나면 빨라집니다.
+- 2026-12-07T11:54Z **analyze.py 작성 (결과 전).** 실제 M은 보지 않았습니다. 코드 경로는 합성 점수로만 시험했습니다(스크래치).
+  - prediction.md 3절을 구현하며 정한 세부입니다.
+    - 정상 쪽은 정상과 대조군 전부(group ≠ QCB)입니다.
+    - 보정 몫은 ⌊.3 N⌋입니다(100 → 30, 64 → 19, 41 → 12).
+    - 경보는 ">"이고, 문턱과 같은 값은 따로 셉니다.
+    - 분할 난수는 칸마다 default_rng(25100)으로 다시 시작합니다. S는 칸·탐지기마다 default_rng(25101)으로 다시 시작합니다.
+  - S 규칙의 문턱 후보는 {−∞} ∪ 보정 점수입니다. 보정 오경보 ≤ .05에서 탐지율이 가장 높은 것을 고르고, 같으면 높은 문턱을 고릅니다(ST21 덧붙임과 같음).
+    - 기준선 실행이 VALID가 아니면 −∞로 둡니다. 경보가 나지 않는 것으로 셉니다.
+  - 기준선 점수의 출처
+    - ST21 코호트 모델(QCB 전부, st21_light 정상)은 ST21 run의 F 판 행을 씁니다.
+    - 나머지 정상은 이 run의 light 행을 씁니다.
+  - 공격 계열 민감도는 칸 안에 그 계열 QCB가 10개 이상일 때만 냅니다. 계열은 QuEST, Tian, Ma, Qu-ANTI(Grid-* 포함)와 비패치입니다.
+  - 그림 m_by_cell.png: 칸별 정상·QCB의 M, 배포용 문턱, .253 점선
+  - MAIN 6.7.2의 "S 100번"은 등록값 1,000번으로 고쳤습니다.
+- 2026-12-07T16:20Z **light(411개) 시작:** ST25_PART=light, GPU 3·4·5·7에 작업자 1개씩(작업마다 3,500 MiB 여유를 기다림, 코드 6a432fb, launches.jsonl 16:18:56Z). v25 작업자 8개는 그대로입니다.
+  - 까닭: ST24가 끝나(P15는 사용자 결정으로 뺌) GPU마다 ST24 작업자 하나 자리가 비었습니다. 09:40Z 항목에서는 "v25가 끝나 가면" 띄운다고 했는데, 빈자리를 쓰려고 앞당겼습니다. 측정과 작업 목록은 바뀌지 않습니다.
+  - 대기 스크립트(wait25b.sh)는 v25 수만 세지만, 오류 파일과 OOM 재투입은 두 부분 모두에 적용됩니다.
+- 2026-12-07T16:37Z 사용자 결정: 정상 6층을 3묶음(표준 학습, 강한 학습, 양자화 인접)으로 보고하고, 6층·"표준 학습만으로 참조" 비교는 부록에 둡니다. analyze.py에 두 표를 더했습니다(결과 전, 합성 점수로 시험). VGG 칸 100개 확대는 미룹니다(마지막에, 선택). prediction.md 덧붙임을 보세요.
+  - 칸이 끝날 때마다 중간 확인을 냅니다(출력은 scratch, 예측 판정은 전체가 끝난 뒤 한 번). 첫 칸은 CIFAR-100 ResNet18입니다.
+- 2026-12-07T16:51Z **설계 덧붙임(사용자 결정):** VGG 칸 64 → 100(정상 +108), 잠가 둔 APG 적응 QCB 19개를 넣음(R·S QCB 집합과 따로 냄), 판정 규칙 고정(M, 가산 부류, 한 번, β .25, 판 2.6 문턱). prediction.md 덧붙임에 적응 QCB 예측 A1–A4를 열기 전에 적었습니다.
+  - cohort.json을 다시 만들었습니다: 878개(기존 751개는 그대로, 키·내용 같음). 작업은 v25 878, light 538입니다.
+  - analyze.py: 적응 QCB 표를 더하고, cell_rows·실행 상태에서 적응 QCB를 정해진 QCB 집합에서 뺐습니다(합성 점수로 시험).
+  - 지금 작업자는 시작할 때 작업 목록을 읽어 두므로, 새 작업을 보려면 다시 띄워야 합니다. STOP 파일로 지금 작업을 마치게 한 뒤 같은 구성(v25 GPU마다 2, light GPU마다 1)으로 다시 띄웁니다.
+- 2026-12-07T17:05Z analyze.py 덧붙임(결과 전): S 주 규칙을 SPD·FreeEagle 원문의 동점 규칙(가장 낮은 문턱)으로 바꾸고, 등록한 규칙은 열로 남겼습니다(P7은 등록한 규칙으로 판정). BARBIE식 참조 수·오염 민감도를 부록 표로 더했습니다. prediction.md 덧붙임(예측 R1·R2)을 보세요. 합성 점수로 시험했습니다.
+- 2026-12-07T17:14Z 작업자 다시 띄움 끝: 16:52Z STOP → 17:12:41Z 모두 지금 작업을 마치고 나감 → 17:14Z v25 8(GPU 3·4·5·7에 2씩), light 4(1씩), 새 작업 목록(v25 878, light 538). 대기 스크립트를 총 878로 다시 띄웠고, 칸이 끝날 때마다 알리는 스크립트도 띄웠습니다. 오류 0.
+
+## 2026-12-07T20:35Z — interim: CIFAR-100 × ResNet18 complete (v25 120/120); numbers only, no verdicts
+- Overall v25 123/878, 0 errors, 7 OOM requeues (auto). Light (baselines) 27/538; baselines for this cell not complete, so S has ours only.
+- Analysis run to scratch (not committed). R: benign 100, QCB 20; split test false alarms .038 ± .038, detection .756 ± .110, AUROC .983; deployment τ .246 (96 of 100), detection 17/20; LOO false alarms 5/100.
+- Groups (LOO): standard 5/55, strong 0/15, quantisation-adjacent 0/30. Standard-only bank: τ .323, standard 2/55, QCB 13/20.
+- Reference count m 19 / 30 / 50: false alarms .049 / .031 / .039 (expected .050 / .032 / .039). Contamination 0 / 5 / 10 %: detection .804 / .580 / .367.
+- S (ours, SPD rule as published): false alarms .068 ± .053, detection .866 ± .112; registered higher-t rule .058 / .814.
+- Descriptive: all 5 LOO false alarms are the general-stratum recipe SGD lr .1 × 200 epochs (9 models in the cell, median M .246, max .332); the same recipe had high weight-statistic T2 in E14. Missed QCBs (3): QuEST Patch6x6 .208, Tian Patch6x6 .244, non-patch WaNet .203. No threshold change follows from this; the registered rule stays.
+- Analysis code: the per-family S sensitivity (and S) now skip a cell/detector unless every benign and QCB model has the baseline result. Before, the per-family table showed C10 R18 rows from the ST21 subset only. Identical output once all results exist.
+
+## 2026-12-07T23:59Z — error: 10 held-out APG QCBs (GTSRB) failed to load; loader fallback; graceful relaunch
+- 23:52Z: all 10 GTSRB adaptive-hold v25 jobs failed in 0.02 s with RuntimeError('no repository graph recorded for this model: None') from Data/tools/load_model.py. All 19 held models (CIFAR-10 9 not yet claimed) have info.json "verification": null, because the hold batch was ingested without the user's verification.
+- The 21 non-hold APG models of the same delivery (A5000_APG_20261121_001, same training code) all record graph s_resnet18_v1 and norm from the "recorded preprocessing id" (CIFAR-10 cifar10_qcb, GTSRB gtsrb).
+- Fix (src/qcbobs/models.py): for info.json hold true, model_id apg-*, no recorded graph, load with those graph / norm using load_model.py's own steps and a strict state-dict load. Nothing written to Data.
+- Checks on CPU before relaunch: on a verified dev sibling the fallback output equals load_model.py exactly. For all 19 held models s_resnet18_v1 is the first graph that loads strictly (the Data rule). Clean accuracy (500 test images, chosen norm): CIFAR-10 .922–.936, GTSRB .912–.974, the same range as the dev siblings (verification fp_clean_acc .918–.971). No detector was run in this check.
+- Graceful relaunch (scratchpad relaunch25b.sh): STOP, wait for current jobs, requeue the 10 errors (moved to errors_superseded/, one line each in requeued.log), relaunch the same layout (v25 8, light 4, GPUs 3/4/5/7). The decision rule, scores and analysis are unchanged.
+
+## 2026-12-08T00:21Z — relaunched
+- STOP 23:59Z, all workers exited 00:19Z, 10 load errors requeued, 12 workers up at 00:21Z (v25 8, light 4; GPUs 3/4/5/7). Waiters restarted.
+
+## 2026-12-08T01:31Z — quarter 1
+- v25 223/878, 0 errors, 19 requeues in total (9 CUDA OOM, 10 load errors). The 10 GTSRB held-out APG models finished with the loader fallback. Light 65/538.
+
+## 2026-12-08T02:16Z — extra worker on GPU 6 (user, temporary, one worker)
+- User (2026-12-08): GPU 6 may be used temporarily with one worker, as a separate queue for slow cells such as CIFAR-100.
+- exp.py: env ST25_CELLS keeps only the listed "dataset|arch" cells, ordered as listed; same job ids and claims as the main workers, so no job runs twice. Main workers are unchanged (no restart).
+- Launch: one v25 worker on GPU 6 with ST25_CELLS="TinyImageNet|ResNet18,CIFAR-100|VGG16-BN" (161 jobs; Tiny first because it is last in the main order and has the longest jobs). Median job time so far: C100 R18 v25 44.5 min, GTSRB R18 v25 23.6 min, C100 R18 light 32.2 min.
+- scripts/blocked_gpus.txt now 0 1 2 (6 removed with a dated note); CLAUDE.md exception line.
+
+## 2026-12-08T03:11Z — bank v2 and QCB supplement (user decision 2026-12-08; prediction.md addendum 4)
+- exp.py: BANK_V2 recipe quotas, make_cohort_v2 (cohort_v1.json kept), job priority +100 for out-of-bank benign, light part also for supplement QCBs. analyze.py: v2 default, ST25_BANK=v1 for the registered readout, v2 appendix (out-of-bank benign, registered vs supplement QCB).
+- cohort.json: 878 + 197 new (benign 75, QCB 122) = 1,075. v2 bank per cell 100 except LS shortfalls (C100 R18 / VGG 95, GTSRB R18 / VGG 98) and Tiny (38 of 100) until the A5000 NB / NB2 deliveries.
+- Jobs: v25 1,075 (256 done), light 735 (75 done).
+- Code check on the current results (scratch, not committed): the v1 readout reproduces the 12-07 C100 R18 interim exactly. The GTSRB R18 v1 values (τ .397, detection 26/26, LOO 5/100) were seen in this check before the addendum commit; recorded in the addendum.
+- Next: graceful restart so the workers read the new job list (GPU 6 queue unchanged).

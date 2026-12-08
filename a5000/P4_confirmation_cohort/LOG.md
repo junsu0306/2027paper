@@ -3250,3 +3250,12 @@
 - 2026-12-08T01:22:24.695585+00:00 — P4 uploaded and remotely verified smoke_P4-V-c100-quest4-vgg-s1_attempt1: 19 files.
 
 - 2026-12-08T02:19:28.521791+00:00 — Interim status: 131 new VALID, all 131 remotely verified; 10 P3 references, 3 exhausted, 2 conditional skips, 8 running and 65 waiting (219 total). NB GTSRB10 64/64 VALID; Tiny 20 VALID, 1 exhausted, 2 running. Estimated remaining registered queue plus delivery 30–45 h from route timings and explicit unmeasured-route assumptions (184.4 one-attempt worker-hours before retries); current 48h deadline has 25.3 h left. All current workers use plan_v5. No configuration changes; details in PROGRESS_20261208_1118.md.
+
+- 2026-12-07T08:30Z 사용자 지시로 push했습니다(origin/master d39c8d7, NB 덧붙임 포함). A5000이 이 커밋을 받아 시작할 수 있습니다.
+- 2026-12-07T17:05Z 받는 쪽이 NB 레시피 비율을 바꿨습니다(사용자 지시, REQUEST.md 0.4): TinyImageNet PlainCE 16·LS 7, GTSRB10 LS 13·QAT-W8 10·QAT-IAO 9. SLOTS.json을 다시 만들었고 슬롯 수는 그대로입니다. A5000이 받으려면 push가 필요합니다.
+- 2026-12-08T03:13Z 받는 쪽이 12-07T17:05Z의 NB 비율 변경(push 전)을 되돌렸습니다. NB는 push된 d39c8d7 그대로입니다. 대신 묶음 NB2(128 슬롯, development)를 더했습니다(사용자 결정 2026-12-08, REQUEST.md 0.4, prediction.md 덧붙임). 내용은 받는 쪽 은행을 칸마다 100개, 같은 레시피 구성으로 채우는 정상·대조군과 TinyImageNet QCB(VALID 12)입니다. 예산은 +72시간 / +480 작업자시간입니다(합계 168시간 / 1,120). make_slots.py로 다시 만들었고, push된 219 슬롯은 하나도 바뀌지 않았습니다(id·내용 비교). 분모는 347입니다.
+- 2026-12-08T03:17Z 사용자 지시로 push했습니다(origin/master e4e1cef, NB2 포함). A5000이 pull하면 NB 다음에 NB2를 돌릴 수 있습니다.
+
+- 2026-12-08T03:21:29.106292+00:00 — Merged origin/master 42e7cf06 (NB2 request 8b9abcbf): appended 128 development slots, preserved all previous 219 registered slots and local predictions, budget amendments and append-only logs. Briefly paused only controllers for merge consistency; existing training PIDs were not signalled. Latest requested total 168h / 1120 worker-hours will supersede local 48h plan after qualification and registration delivery.
+
+- 2026-12-08T03:21:43.255655+00:00 — Merge pre-commit whitespace check reported five existing whitespace findings in upstream ST21/ST24 documentation. A5000 changes pass the scoped check; upstream experiment records retained verbatim. LOG/prediction append conflicts resolved preserving both histories; completing merge without altering unrelated scientific records.

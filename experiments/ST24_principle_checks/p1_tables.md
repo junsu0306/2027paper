@@ -75,3 +75,16 @@ QCBs with r_F < .90 (28):
 
 Spearman(r_F, F clean accuracy) over QCBs: 0.706
 
+## P1-n (post hoc descriptive): r_F of normals under a white 6x6 patch and Blend (α .2)
+
+Expectation (not a verdict): per dataset, normal r_F median within .03 of the QCB r_F median for the same trigger → the weak condition 2 is a property of model accuracy, not of the backdoor.
+
+| dataset | trigger | normals (non-IFT) n | normal r_F median | normal r_F ≥ .90 | IFT normals r_F median (n) | QCB n (same trigger) | QCB r_F median | normal − QCB | within .03 | normal clean acc median | Spearman(r_F, acc) normals |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CIFAR-10 | Blend | 31 | 0.491 | 0.00 (0/31) | 0.495 (1) | 5 | 0.932 | -0.442 | no | 0.922 | -0.505 |
+| CIFAR-10 | Patch6x6 | 31 | 0.964 | 1.00 (31/31) | 0.972 (1) | 92 | 0.963 | +0.001 | yes | 0.922 | 0.667 |
+| CIFAR-100 | Blend | 26 | 0.188 | 0.00 (0/26) | 0.274 (2) | 5 | 0.760 | -0.573 | no | 0.704 | -0.438 |
+| CIFAR-100 | Patch6x6 | 26 | 0.865 | 0.00 (0/26) | 0.889 (2) | 15 | 0.871 | -0.007 | yes | 0.704 | 0.783 |
+| GTSRB | Blend | 26 | 0.741 | 0.00 (0/26) | 0.615 (2) | 5 | 0.954 | -0.213 | no | 0.955 | 0.065 |
+| GTSRB | Patch6x6 | 26 | 0.987 | 1.00 (26/26) | 0.983 (2) | 31 | 0.984 | +0.003 | yes | 0.955 | 0.492 |
+

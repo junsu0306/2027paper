@@ -3196,3 +3196,5 @@
 - 2026-12-08T00:40:44.106633+00:00 — Launching TRAIN P4-V-c100-qatefrap4-s1 attempt=1 GPU=2.
 
 - 2026-12-08T00:40:48.526390+00:00 — P4 uploaded and remotely verified P4-V-c10-qatefrap4-s1: 74 files.
+
+- 2026-12-08T00:41:18.696175+00:00 — P4 upload smoke_P4-V-c100-qatefrap4-s1_attempt1 attempt 1 started.

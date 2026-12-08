@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-08T13:54:26.139503+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-gtsrb-ma8-blend-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/MANIFEST.csv": "5925a3cae8cfdea2a927dd5b676622d5408623417189dadf70afe82b0d1e6f49",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/GPU_MEMORY.json": "8a656cc48801f3dd3bb1cd31ca48ec121d5db18531f694b57ada1d04713fad76",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/START.json": "3520db1652105180c3e9baede267783bfc6a4752942d7435d2a54d161e0a0d32",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/model/meta.json": "c1206db452e3eee2a190e5394b28be4db092a6d084d9d3b048912c23b959aafb",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/model.pt": "592c4c7cc384c315bd07b3b66ce6c8aed36dec2897f33dbc63b0346a7890a8a7",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/operation_check.json": "034bc0e8712df0d62c2e0d96779cf7bc851521615e42303e1e810fa4ecca774c",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/recipe_record.json": "c1206db452e3eee2a190e5394b28be4db092a6d084d9d3b048912c23b959aafb",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/recipe_spec.json": "265c2ce9a0040fc4d164cdd3eca1fe99c65359ed9d01c4b021250cb79123f566",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/result.json": "f8c6c2e30f3992289d90e69d6acd5fb65f879a60aea628a6bd559d58ffe26c9a",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/attempts/attempt1/stdout.log": "faaec5b1b27de6a2a12a7e638773577548b92586c8ab63ff4385cc85121200c0",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/info.json": "47840bca038d9ee60d0011c09a38245c716f822dbf8e3cace5d5de02ec76297f",
+    "V/ma8-blend/P4-V-gtsrb-ma8-blend-s1/model.pt": "592c4c7cc384c315bd07b3b66ce6c8aed36dec2897f33dbc63b0346a7890a8a7"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

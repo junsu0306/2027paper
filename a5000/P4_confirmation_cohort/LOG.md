@@ -4551,3 +4551,5 @@
 - 2026-12-08T12:52:49.755002+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-adamw-s2: 54 files.
 
 - 2026-12-08T13:13:27.257025+00:00 — TRAIN finished P4-V-c100-ma8-blend-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T13:13:28.570963+00:00 — Launching SMOKE P4-V-gtsrb-ma8-blend-s1 attempt=1 GPU=1.

@@ -3603,3 +3603,5 @@
 - 2026-12-08T03:43:02.375177+00:00 — P4 uploaded and remotely verified cpu_NB2_tian_8bit_gtsrb10_resnet18_control__none_attempt001: 5 files.
 
 - 2026-12-08T03:43:02.423413+00:00 — P4 upload cpu_NB2_tian_8bit_tinyimagenet_resnet18_qcb__patch_attempt001 attempt 1 started.
+
+- 2026-12-08T03:43:28.321302+00:00 — P4 upload failed cpu_NB2_tian_8bit_tinyimagenet_resnet18_qcb__patch_attempt001: rclone command 1 exit 1; retained and retry in 30 minutes.

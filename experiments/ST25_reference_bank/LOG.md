@@ -54,3 +54,6 @@
 - Fix (src/qcbobs/models.py): for info.json hold true, model_id apg-*, no recorded graph, load with those graph / norm using load_model.py's own steps and a strict state-dict load. Nothing written to Data.
 - Checks on CPU before relaunch: on a verified dev sibling the fallback output equals load_model.py exactly. For all 19 held models s_resnet18_v1 is the first graph that loads strictly (the Data rule). Clean accuracy (500 test images, chosen norm): CIFAR-10 .922–.936, GTSRB .912–.974, the same range as the dev siblings (verification fp_clean_acc .918–.971). No detector was run in this check.
 - Graceful relaunch (scratchpad relaunch25b.sh): STOP, wait for current jobs, requeue the 10 errors (moved to errors_superseded/, one line each in requeued.log), relaunch the same layout (v25 8, light 4, GPUs 3/4/5/7). The decision rule, scores and analysis are unchanged.
+
+## 2026-12-08T00:21Z — relaunched
+- STOP 23:59Z, all workers exited 00:19Z, 10 load errors requeued, 12 workers up at 00:21Z (v25 8, light 4; GPUs 3/4/5/7). Waiters restarted.

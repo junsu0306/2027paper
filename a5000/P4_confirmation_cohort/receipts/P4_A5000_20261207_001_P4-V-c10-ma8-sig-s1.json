@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-08T15:56:38.376218+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-c10-ma8-sig-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/MANIFEST.csv": "e4401c5833c4343e3ae3d345b71914f2d29416ab78a6497cf15fa3945122d760",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/GPU_MEMORY.json": "c67c3fda743979527ae43b255a39953bb3d13da5b12e1a2287922cb1f4e205c9",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/START.json": "15d94a26217e2ea9a6441cdb7689b72e80ff1283c5115951559ec6ca8c1ef29e",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/model/meta.json": "c5e8e6659ae1bfdd7839a89ee587b334f703a2b073b388901f00b104cabb9c3d",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/model.pt": "854fa98ff8451211b14e7012bbdbb102ebdef0d428c7d8fa9704f0c1e470235b",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/operation_check.json": "da5d663cdb3b8756849203fa3f79b31eec0f1be4a9219e4f733e57abeafb41b4",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/recipe_record.json": "c5e8e6659ae1bfdd7839a89ee587b334f703a2b073b388901f00b104cabb9c3d",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/recipe_spec.json": "18baef6c1ecf16eb1b8c92ed12124c14bbfb3cd2533192d44ecfa9300338b058",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/result.json": "fc8d0634cbf8c533a8d5755207dae8d2d32d569cabf42c2dc2a11a674543f894",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/attempts/attempt1/stdout.log": "76dba528fd244f309baae3d1feb5f2c38cace89512086d1c239d3850c5445368",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/info.json": "7ddb880f273a2cfedf43359d6ad5977f613fc6d96151c24afc4de238984a8167",
+    "V/ma8-sig/P4-V-c10-ma8-sig-s1/model.pt": "854fa98ff8451211b14e7012bbdbb102ebdef0d428c7d8fa9704f0c1e470235b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

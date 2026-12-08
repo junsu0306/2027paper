@@ -127,6 +127,9 @@ Before the first push, the AI co-author lines were removed from every commit mes
 | 0c3a339 | bea3b37 | E03B stopped (saturated at full-cell budget); E03B2 budget-sweep design and predictions; analysis helpers |
 | c430130 | 443b2f2 | Repository skeleton, batch-1 cohort, and pre-run predictions for E01, E02, E03B |
 - 2026-12-08T03:14Z 사용자 결정: 정상 은행을 모든 칸 같은 레시피 구성 100개로 바꿨습니다(ST25 은행 v2, 덧붙임 4). QCB는 Data에서 칸마다 50개까지 보충했습니다(218 → 340). 모자란 정상과 TinyImageNet QCB(8 → 20)는 A5000 P4 NB2(128 슬롯, 예산 +72시간)로 만듭니다. 6번 GPU는 임시로 작업자 하나만 씁니다.
+- 2026-12-08T03:40Z 이론·발견 점검(별도 에이전트의 비판 검토 17개 항목, 원문·코드로 확인)을 세 문서에 반영했습니다. L1은 증명된 범위로 좁혔고, L2는 충분조건으로 적었습니다. 상태 N은 "BN 재추정 상태"로 이름을 바꾸고 정확히 정의했습니다. O1·O4·O7과 정의 2의 지위, 적응 공격·격자 순환의 범위, 생성 판정 VALID 대 정의 1(165/210), 5 % 보장의 전제도 고쳤습니다. 기호표, 지름길 현상(PHENOMENA 7.5절)을 넣었습니다.
+- 2026-12-08T03:40Z ST26(지름길 현상의 등록 시험; 판 2.5 설계에 쓰지 않은 QCB 122·정상 240)을 사전 등록하고 6번 GPU의 두 번째 작업자로 시작했습니다(사용자 승인). ST25 덧붙임 5(레시피별 오경보 구간, 레시피 하나 빼기, 격자/비격자, 정의 1 부분집합, 칸별 AUROC 붓스트랩)와 ST21 AUROC 붓스트랩 구간(판 2.4 .961 [.940, .980] 대 최고 기준선 NC S .847 [.802, .888])을 더했습니다.
+- 2026-12-08T04:50Z A5000 P3(끝남)·P4(생성 중) 반입을 시작했습니다(`scripts/ingest_p3p4.py`). 모델 200개(VALID 195, INVALID 5)이고, P3 WaNet 진단용 내보내기 2개는 뺐습니다. GTSRB10·STL-10-96은 Data 검증 도구가 지원하지 않아 A5000 측정값만 적습니다.
 
 ---
 

@@ -4849,3 +4849,5 @@
 - 2026-12-08T22:37:00.095144+00:00 — P4 upload P4-V-c10-tian8-wanet-s1 attempt 1 started.
 
 - 2026-12-08T22:37:26.498131+00:00 — P4 uploaded and remotely verified P4-V-c10-tian8-wanet-s1: 32 files.
+
+- 2026-12-08T22:47:33.875675+00:00 — TRAIN finished P4-V-c10-plain-s2 attempt=1: VALID; smoke_pass=False.

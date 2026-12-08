@@ -4227,3 +4227,5 @@
 - 2026-12-08T06:54:39.296802+00:00 — Launching TRAIN P4-V-c100-tian4-s1 attempt=3 GPU=1.
 
 - 2026-12-08T06:54:58.468289+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-adamw-s8: 54 files.
+
+- 2026-12-08T06:54:58.584327+00:00 — P4 upload P4-NB2-gtsrb10-ls-s7 attempt 1 started.

@@ -3833,3 +3833,5 @@
 - 2026-12-08T04:36:12.965057+00:00 — Launching TRAIN P4-NB2-gtsrb10-quest4-clean-s1 attempt=1 GPU=1.
 
 - 2026-12-08T04:36:33.723684+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-gtsrb10-quest4-clean-s1_attempt1: 19 files.
+
+- 2026-12-08T05:09:52.161961+00:00 — TRAIN finished P4-NB2-gtsrb10-quest4-clean-s1 attempt=1: VALID; smoke_pass=False.

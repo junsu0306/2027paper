@@ -4613,3 +4613,5 @@
 - 2026-12-08T13:42:48.888996+00:00 — P4 upload smoke_P4-V-gtsrb-qatiao4-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T13:43:03.388419+00:00 — P4 uploaded and remotely verified smoke_P4-V-gtsrb-qatiao4-vgg-s1_attempt1: 12 files.
+
+- 2026-12-08T13:53:50.887761+00:00 — TRAIN finished P4-V-gtsrb-ma8-blend-s1 attempt=1: VALID; smoke_pass=False.

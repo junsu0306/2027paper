@@ -4059,3 +4059,5 @@
 - 2026-12-08T06:21:21.302387+00:00 — Launching TRAIN P4-NB2-tiny-mixup-s1 attempt=1 GPU=3.
 
 - 2026-12-08T06:21:31.868543+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ls-s1: 74 files.
+
+- 2026-12-08T06:22:02.409731+00:00 — P4 upload P4-NB2-gtsrb10-adamw-s4 attempt 1 started.

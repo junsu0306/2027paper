@@ -101,3 +101,10 @@
 - Cause 1 (4/9): no searched state was switched on (best searched ASR .07–.46).
 - Cause 2 (5/9): a searched state was on (N or INT4 tensor, ASR .93–1.00) and the true trigger's F-conditioned gain there is .84–.89 (r_F .84–.92), but the 60-step × 16-image search found −.06 to .23 (Ma W4A4 contrast: oracle .94, found .50). The F condition is not the cause; the search did not find a trigger-like perturbation in those states.
 - No rule or analysis change. Post hoc; any fix (joint W4+A4 state, stronger search) would be a method change needing confirmation on unseen models.
+
+## 2026-12-08T10:00Z — diagnostic 2 (user request; post hoc, no trigger; GPU 7, one process, 08:46–10:00Z): the pipeline's search in an added joint state
+- Files: diag_efrap/efrap_jsearch.py, efrap_jsearch.jsonl. State J* = INT4 per-channel affine weights (nofold, max, first/last 8-bit) + A4 affine activations. Search = ST18.round1 with the ST25 seed and images (cal[0:500] search, cal[500:1000] measurement). Models: the 9 CIFAR-100 R18 Tian W4A4 QCBs, the Ma W4A4 contrast, and 20 bank-v2 normals of the cell (hash order sha256("jstar|" + key)).
+- Tian W4A4 (9): c in J* .026–.377; top class = target 8/9. M with J* added (max of the ST25 M and c in J*): 3/9 above τ .246 (.261, .288, .377), 2 at .244, 4 at .124–.200. Without J*: 0/9.
+- Ma W4A4: .472 → .488.
+- 20 normals: c in J* .025–.106, below each model's ST25 M in all 20, so their M is unchanged.
+- Reading: the missing joint state accounts for part of the misses. The larger part is search strength: J* switches all 9 on (true-trigger ASR .94–.99, oracle gain .84–.89 in diagnostic 1), but the search finds .03–.38 there. No rule or analysis change; adding J* or a stronger search would be a method change needing confirmation on unseen models.

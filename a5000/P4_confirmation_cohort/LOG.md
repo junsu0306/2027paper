@@ -3567,3 +3567,5 @@
 - 2026-12-08T03:40:23.138396+00:00 — P4 uploaded and remotely verified cpu_NB2_quest_W4A4_gtsrb10_resnet18_control__none_attempt001: 5 files.
 
 - 2026-12-08T03:40:23.194238+00:00 — P4 upload cpu_NB2_quest_W4A4_tinyimagenet_resnet18_control__none_attempt001 attempt 1 started.
+
+- 2026-12-08T03:40:24.651973+00:00 — SMOKE finished P4-NB2-tiny-adamw-s1 attempt=1: INVALID; smoke_pass=True.

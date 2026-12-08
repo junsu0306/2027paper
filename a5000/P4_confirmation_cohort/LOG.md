@@ -4845,3 +4845,5 @@
 - 2026-12-08T22:36:52.129520+00:00 — TRAIN finished P4-V-c10-tian8-wanet-s1 attempt=3: INVALID; smoke_pass=False.
 
 - 2026-12-08T22:36:53.105620+00:00 — Launching TRAIN P4-V-c10-plain-s2 attempt=1 GPU=3.
+
+- 2026-12-08T22:37:00.095144+00:00 — P4 upload P4-V-c10-tian8-wanet-s1 attempt 1 started.

@@ -4691,3 +4691,5 @@
 - 2026-12-08T14:42:19.569740+00:00 — Launching TRAIN P4-NB2-tiny-cleanparent-quest-s2 attempt=1 GPU=3.
 
 - 2026-12-08T14:42:28.173500+00:00 — P4 upload P4-NB2-tiny-ma8-s1 attempt 1 started.
+
+- 2026-12-08T14:42:48.734954+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ma8-s1: 14 files.

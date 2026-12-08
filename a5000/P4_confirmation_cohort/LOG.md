@@ -4191,3 +4191,5 @@
 - 2026-12-08T06:51:17.806698+00:00 — Launching TRAIN P4-NB2-gtsrb10-adamw-s8 attempt=1 GPU=3.
 
 - 2026-12-08T06:51:36.023629+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-adamw-s7: 54 files.
+
+- 2026-12-08T06:52:07.242332+00:00 — P4 upload P4-NB-tiny-qatiao4-s5 attempt 1 started.

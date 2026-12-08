@@ -3405,3 +3405,5 @@
 - 2026-12-08T03:29:50.781898+00:00 — P4 upload cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_mixup_none_attempt001 attempt 1 started.
 
 - 2026-12-08T03:29:58.283006+00:00 — NB2 slot generator independently reproduces all 347 registered rows exactly. Added activation helper validates unchanged old slots, new source qualification and remote plan hashes before replacing the scheduler; preserves active worker PIDs and records.
+
+- 2026-12-08T03:30:05.991451+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_mixup_none_attempt001: 5 files.

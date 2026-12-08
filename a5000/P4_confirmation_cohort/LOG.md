@@ -3571,3 +3571,5 @@
 - 2026-12-08T03:40:24.651973+00:00 — SMOKE finished P4-NB2-tiny-adamw-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-08T03:40:25.152262+00:00 — Launching TRAIN P4-NB2-tiny-adamw-s1 attempt=1 GPU=0.
+
+- 2026-12-08T03:40:32.691539+00:00 — P4 uploaded and remotely verified cpu_NB2_quest_W4A4_tinyimagenet_resnet18_control__none_attempt001: 5 files.

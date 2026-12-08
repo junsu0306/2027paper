@@ -4337,3 +4337,5 @@
 - 2026-12-08T07:32:52.374967+00:00 — TRAIN finished P4-V-c100-cleanparent-quest-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T07:32:53.132479+00:00 — Launching SMOKE P4-V-c10-quanti-vgg-s1 attempt=1 GPU=0.
+
+- 2026-12-08T07:33:09.183026+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-cutmix-s1: 54 files.

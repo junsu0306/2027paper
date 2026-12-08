@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-08T16:29:49.985385+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-gtsrb-ma8-sig-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/MANIFEST.csv": "c46865cffffa55e018c924470de33bbb427c36f8610ef9a40859e97230ea767c",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/GPU_MEMORY.json": "de999f4297c1b44b4dc8eae22190f81d99858c43bce7a7cbb7fd4c4fb6fd592b",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/START.json": "b7371e635459b31a3cefa7b59098cdfabbd0cc80c02eaeea948e8d0fa83514ba",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/model/meta.json": "b5ff7aa04851013ee0b14ad6040a381f97275dd33c02faef96cee17097f45bc0",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/model.pt": "a94d57dc4ec71d97ed12f52588e98c7e9b5964f6fb4578a5471ae9f28841628e",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/operation_check.json": "cc9968967e921cf4fe60387b78cb2a43501a6a163d42f951883868a1d892a87f",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/recipe_record.json": "b5ff7aa04851013ee0b14ad6040a381f97275dd33c02faef96cee17097f45bc0",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/recipe_spec.json": "dcd881c889676c3f4154e59aeaae407144413d3e574080e63e7c177cd65a1102",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/result.json": "acff244311040b844861a5dfe8ccab1ec6426b5c5c59447936cf0d9db93926ed",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/attempts/attempt1/stdout.log": "44602a44d17843a327295d2b4afa664439a68175c71af63f800e246e5f4bfd30",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/info.json": "9324151d16f9207989fba62ae8649b86aaceb60f69ace1c3274d325516decab4",
+    "V/ma8-sig/P4-V-gtsrb-ma8-sig-s1/model.pt": "a94d57dc4ec71d97ed12f52588e98c7e9b5964f6fb4578a5471ae9f28841628e"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

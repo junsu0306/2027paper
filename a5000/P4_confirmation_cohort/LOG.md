@@ -4485,3 +4485,5 @@
 - 2026-12-08T11:55:08.099688+00:00 — Launching SMOKE P4-V-gtsrb-plain-vgg-s1 attempt=1 GPU=3.
 
 - 2026-12-08T11:55:21.001279+00:00 — P4 upload P4-V-c100-plain-vgg-s1 attempt 1 started.
+
+- 2026-12-08T11:55:29.818549+00:00 — SMOKE finished P4-V-gtsrb-plain-vgg-s1 attempt=1: VALID; smoke_pass=True.

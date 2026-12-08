@@ -115,3 +115,10 @@
 - Baselines (MM-BD / BAN / SPD light jobs) for this cell not yet in; S comparison pending.
 - Held-out adaptive (APG hold) in this cell: 2/9 above τ (ad1 Tian8 large patch .498, w2 Ma8 SIG .568); the other 7 .163–.266.
 - Pooled over the three finished R18 cells (descriptive): LOO by recipe, SGD-lr0.1-200ep 9/24, other recipes 0–2 each.
+
+## 2026-12-08T16:27Z — diagnostic 3 planned (user approval "진행해줘"; post hoc, v2.7 candidate pieces, no rule change)
+- Question: can the 4-bit joint gap and the weak search be fixed without a large per-model cost? Same 30 models as diagnostic 2 (CIFAR-100 R18: 9 Tian W4A4-EFRAP, Ma W4A4, 20 bank normals). GPU 7, one process.
+- (1) Joint W4 × A4 screening: coarse 24 = W4 {tensor, channel} × {sym, narrow, affine} at "nofold max fl8" × the 4 A4 states, then the other W4 variants of the best coarse (granularity, mode) with its A4 (9 or 15 more). The default "nofold max fl8" is the J* of diagnostic 2 (max = simplest range, first/last layer 8-bit = usual 4-bit practice, nofold = the per-channel name); chosen after seeing these models, so only unseen models can confirm.
+- (2) Round 1 (60 steps, all classes) in the best-screened joint. (3) Refine: round-1 top-3 classes, 240 steps from zero, in the best joint and in the ST25 M state; c_ref = max refined gain − median of the other classes' round-1 gains. (4) QCBs only, mechanism: true-trigger ASR of every screened joint.
+- What will be read: whether the best-screened joint switches the Tian models (ASR) and would enter the screened top 3; Tian c_J / c_ref vs the 20 normals' (and τ .246); seconds per part (cost per model).
+- Script: diag_efrap/diag3_joint_refine.py (copied with the results).

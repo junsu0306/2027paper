@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-08T03:52:47.480463+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-NB2-gtsrb10-cutmix-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/GPU_MEMORY.json": "7a7ad103038623e80b7d08952f2d5026866bd5af6701fc9297c5d988da9972cf",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/START.json": "fa3864130f23df239eb06f47bce736187f76d30aae9d14ede250c5a25ccad290",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/epochs/fp_001.json": "28eac85d986e6a33730d3524e879dbd1f6049522973133b5c17f38cabf1a09a6",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/normal_metrics.json": "5478f205e85e65c6c1bcc01b888bb3818183604a1f3107863f268ca08f2b6ee5",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/operation_check.json": "d28daf95b3627ba5eafa85273d9cd74672f0138fe64ab92f9fbcc1bfd8ece62d",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/plan.json": "6a291199e25930dbc0646b2db816df41468b72a52e1e575e72c2400c25de5fc1",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/recipe_spec.json": "7a24479ad212b03d8f3f32e0e7ec0de1546b922016321d08f14bc6995d99bdb0",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/result.json": "c932c04b50b012e5dd2e3f1db0b6bacab9ef4b69f42f1d25c831a36d74a4ecab",
+    "smoke/NB2/cutmix/P4-NB2-gtsrb10-cutmix-s1/attempt1/stdout.log": "26c43902229a395045aca60fb03bf4720510e63e39a42ce3ea626096e641c9c6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

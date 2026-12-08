@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-08T03:35:07.966268+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_nb2_activation_v6",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 3,
+  "files_sha256": {
+    "_registration/P4_A5000_20261207_001/nb2_activation_v6/ACTIVATED_plan_v6.json": "d2776188bf7596e8a84f2bd9693cd08a8874dbc0bb43d42428f0da0a9607141e",
+    "_registration/P4_A5000_20261207_001/nb2_activation_v6/LOG.md": "2512ba55dcad227427539ec410858ab73b09a564624d5eaec256820d55d2b8b5",
+    "_registration/P4_A5000_20261207_001/nb2_activation_v6/NB2_LIVE_CHECK_20261208.json": "06e8899a904c5f2236bfd45ceeb61a67fba57b636309959b6d60db823af3ec30"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

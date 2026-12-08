@@ -4717,3 +4717,5 @@
 - 2026-12-08T15:56:19.093722+00:00 — P4 upload P4-V-c10-ma8-sig-s1 attempt 1 started.
 
 - 2026-12-08T15:56:38.378927+00:00 — P4 uploaded and remotely verified P4-V-c10-ma8-sig-s1: 14 files.
+
+- 2026-12-08T15:56:58.117168+00:00 — SMOKE finished P4-V-c10-ma8-wanet-s1 attempt=1: INVALID; smoke_pass=True.

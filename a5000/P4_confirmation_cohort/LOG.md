@@ -4133,3 +4133,7 @@
 - 2026-12-08T06:42:03.013320+00:00 — P4 uploaded and remotely verified P4-NB2-c100-ls-s4: 54 files.
 
 - 2026-12-08T06:43:04.109451+00:00 — P4 upload P4-NB2-gtsrb10-ls-s5 attempt 1 started.
+
+- 2026-12-08T06:43:09.361105+00:00 — TRAIN finished P4-NB2-gtsrb10-ls-s5 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T06:43:09.374765+00:00 — TRAIN finished P4-NB2-c100-ls-vgg-s4 attempt=1: VALID; smoke_pass=False.

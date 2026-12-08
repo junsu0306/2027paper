@@ -3719,3 +3719,5 @@
 - 2026-12-08T04:04:03.467592+00:00 — Launching SMOKE P4-NB2-c100-ls-s1 attempt=1 GPU=1.
 
 - 2026-12-08T04:04:19.936660+00:00 — P4 upload P4-NB2-gtsrb10-qatefrap4-s1 attempt 1 started.
+
+- 2026-12-08T04:04:35.381671+00:00 — SMOKE finished P4-NB2-c100-ls-s1 attempt=1: VALID; smoke_pass=True.

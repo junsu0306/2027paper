@@ -3164,3 +3164,5 @@
 - 2026-12-08T00:07:40.854235+00:00 — TRAIN finished P4-NB-tiny-plain-s8 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T00:07:42.188426+00:00 — Launching SMOKE P4-V-c10-qatefrap4-s1 attempt=1 GPU=2.
+
+- 2026-12-08T00:07:43.192919+00:00 — P4 upload P4-NB-tiny-plain-s8 attempt 1 started.

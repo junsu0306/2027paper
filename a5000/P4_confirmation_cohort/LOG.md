@@ -4359,3 +4359,5 @@
 - 2026-12-08T07:34:31.420940+00:00 — P4 upload smoke_P4-V-c10-quanti-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T07:34:50.121110+00:00 — P4 uploaded and remotely verified smoke_P4-V-c10-quanti-vgg-s1_attempt1: 14 files.
+
+- 2026-12-08T07:37:09.090577+00:00 — TRAIN finished P4-NB2-tiny-cleanparent-quest-s1 attempt=1: VALID; smoke_pass=False.

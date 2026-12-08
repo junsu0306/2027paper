@@ -4689,3 +4689,5 @@
 - 2026-12-08T14:42:18.984188+00:00 — TRAIN finished P4-NB2-tiny-ma8-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-08T14:42:19.569740+00:00 — Launching TRAIN P4-NB2-tiny-cleanparent-quest-s2 attempt=1 GPU=3.
+
+- 2026-12-08T14:42:28.173500+00:00 — P4 upload P4-NB2-tiny-ma8-s1 attempt 1 started.

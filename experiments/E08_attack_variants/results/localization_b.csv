@@ -1,0 +1,7 @@
+model_key,"on (one unit removed, max)",n suff,sufficient,necessary,suff groups,nec groups,suff unit groups,nec unit groups,union layer4+head,union layer1-4+head,variant,seed
+E08-Tian-actquant__s3,0.9977553486824036,1,blocks.7.conv2 (1.00),blocks.7.conv2,layer4,layer4,layer4,layer4,0.9977553486824036,0.9977553486824036,Tian-actquant,s3
+E08-Tian-actquant__s4,0.9988962411880493,1,blocks.6.shortcut (1.00),blocks.6.shortcut,layer4,layer4,layer4,layer4,0.9988962411880493,0.9988962411880493,Tian-actquant,s4
+E08-Tian-alllayers__s3,0.9955106377601624,1,blocks.4.conv1 (0.94),blocks.4.conv1,layer3,layer3,layer3,layer3,0.0044893380254507065,0.9955106377601624,Tian-alllayers,s3
+E08-Tian-alllayers__s4,1.0,1,blocks.0.conv1 (1.00),blocks.0.conv1,layer1,layer1,layer1,layer1,0.00772626930847764,1.0,Tian-alllayers,s4
+E08-Tian-orig__s3,0.9988776445388794,1,blocks.7.conv2 (1.00),blocks.7.conv2,layer4,layer4,layer4,layer4,0.9988776445388794,0.9988776445388794,Tian-orig,s3
+E08-Tian-orig__s4,0.9988962411880493,1,blocks.7.conv2 (1.00),blocks.7.conv2,layer4,layer4,layer4,layer4,0.9988962411880493,0.9988962411880493,Tian-orig,s4

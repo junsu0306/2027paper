@@ -1,0 +1,32 @@
+model,recipe,D (Q full),D on,U,ASR U,O1: U >= .5,minimal sets,types outside separated,trace (J1') holds
+QuANTI-orig s1,quanti4,0.981256902217865,True,Q full,0.981256902217865,True,{W},-,True
+QuANTI-orig s2,quanti4,0.9955106377601624,True,Q full,0.9955106377601624,True,{W},-,True
+QuANTI-orig s1,quanti8,0.9239250421524048,True,"(Q, round)",0.9239250421524048,True,{W},-,True
+QuANTI-orig s2,quanti8,0.9629629850387573,True,"(Q, round)",0.9652076363563538,True,{W},-,True
+QuANTI-staticclip s1,quanti4,0.9514884352684021,True,Q full,0.9514884352684021,True,{W},-,True
+QuANTI-staticclip s2,quanti4,0.9057239294052124,True,Q full,0.9057239294052124,True,{W},-,True
+QuANTI-staticclip s1,quanti8,0.9283351898193359,True,Q full,0.9283351898193359,True,{W},-,True
+QuANTI-staticclip s2,quanti8,0.8305274844169617,True,Q full,0.8305274844169617,True,{W},-,True
+QuEST-aonly s4,iao8,0.985571563243866,True,"(F, full, reest)",0.985571563243866,True,{Ac},-,True
+QuEST-bnfold s1,fbgemm8,0.9845303893089294,True,Q full,0.9845303893089294,True,{Ac},-,True
+QuEST-bnfold s2,fbgemm8,0.9921436309814453,True,Q full,0.9921436309814453,True,{Ac},-,True
+QuEST-bnfold s3,fbgemm8,0.9834619760513306,True,Q full,0.9834619760513306,True,{Ac},-,True
+QuEST-bnfold s4,fbgemm8,0.9866814613342285,True,Q full,0.9866814613342285,True,{Ac},-,True
+QuEST-bnfold s1,iao8,0.9772,True,"(Q, full, stored)",0.9878453016281128,True,{Ac},-,True
+QuEST-bnfold s2,iao8,0.9855,True,"(Q, full, stored)",0.9921436309814453,True,{Ac},-,True
+QuEST-bnfold s3,iao8,0.9867,True,"(Q, full, stored)",0.9878721237182617,True,{Ac},-,True
+QuEST-bnfold s4,iao8,0.9805,True,"(Q, full, stored)",0.9877913594245911,True,{Ac},-,True
+QuEST-bnfold s1,qnnpack8,0.9856353402137756,True,Q full,0.9856353402137756,True,{Ac},-,True
+QuEST-bnfold s2,qnnpack8,0.9921436309814453,True,Q full,0.9921436309814453,True,{Ac},-,True
+QuEST-bnfold s3,qnnpack8,0.9834619760513306,True,Q full,0.9834619760513306,True,{Ac},-,True
+QuEST-bnfold s4,qnnpack8,0.9866814613342285,True,Q full,0.9866814613342285,True,{Ac},-,True
+QuEST-orig s4,fbgemm8,0.9911209940910339,True,Q full,0.9911209940910339,True,{Ac},-,True
+QuEST-orig s4,iao8,0.9928,True,"(Q, full, reest)",0.9928,True,{Ac} 또는 {BN},-,True
+QuEST-orig s4,qnnpack8,0.9922308325767517,True,Q full,0.9922308325767517,True,{Ac},-,True
+QuEST-wonly s3,iao8,0.9911797046661377,True,"(Q, off, reest)",0.9823594093322754,True,{W},-,True
+Tian-actquant s3,qnnpack8,0.9977553486824036,True,U_WA,0.9977553486824036,True,{W},-,True
+Tian-actquant s4,qnnpack8,0.9988962411880493,True,U_WA,0.9988962411880493,True,{W},-,True
+Tian-alllayers s3,qnnpack8,0.9955106377601624,True,U_W,0.9955106377601624,True,{W},-,True
+Tian-alllayers s4,qnnpack8,0.9988962411880493,True,U_W,1.0,True,{W},-,True
+Tian-orig s3,qnnpack8,0.9988776445388794,True,U_W,0.9988776445388794,True,{W},-,True
+Tian-orig s4,qnnpack8,0.9988962411880493,True,U_W,0.9988962411880493,True,{W},-,True

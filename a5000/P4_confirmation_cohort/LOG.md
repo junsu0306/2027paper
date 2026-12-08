@@ -3303,3 +3303,41 @@
 - 2026-12-08T03:28:50.291017+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-plain-s1 attempt001.
 
 - 2026-12-08T03:28:52.453790+00:00 — P4 upload cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_adam_none_attempt001 attempt 1 started.
+
+- 2026-12-08T03:28:54.112667+00:00 — P4 CPU qualification PASS P4-NB2-tiny-qatefrap4-s1: .
+
+- 2026-12-08T03:28:54.114415+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-adam-s1 attempt001.
+
+- 2026-12-08T03:28:54.265657+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-plain-s1: .
+
+- 2026-12-08T03:28:54.267710+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-adamw-s1 attempt001.
+
+- 2026-12-08T03:28:58.038623+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-adam-s1: .
+
+- 2026-12-08T03:28:58.041038+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-cleanparent-quest-s1 attempt001.
+
+- 2026-12-08T03:28:58.042781+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-adamw-s1: .
+
+- 2026-12-08T03:28:58.044411+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-ls-s1 attempt001.
+
+- 2026-12-08T03:29:02.019011+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-ls-s1: .
+
+- 2026-12-08T03:29:02.020673+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-mixup-s1 attempt001.
+
+- 2026-12-08T03:29:02.166093+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-cleanparent-quest-s1: .
+
+- 2026-12-08T03:29:02.168041+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-cutmix-s1 attempt001.
+
+- 2026-12-08T03:29:06.143355+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-cutmix-s1: .
+
+- 2026-12-08T03:29:06.144607+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-qatw8-s1 attempt001.
+
+- 2026-12-08T03:29:06.347035+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-mixup-s1: .
+
+- 2026-12-08T03:29:06.348625+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-qatw4-s1 attempt001.
+
+- 2026-12-08T03:29:09.917678+00:00 — P4 CPU qualification PASS P4-NB2-gtsrb10-qatw8-s1: .
+
+- 2026-12-08T03:29:09.919676+00:00 — P4 CPU qualification start P4-NB2-gtsrb10-qatefrap4-s1 attempt001.
+
+- 2026-12-08T03:29:10.576485+00:00 — P4 uploaded and remotely verified cpu_NB2_normal_FP32_tinyimagenet_resnet18_normal_adam_none_attempt001: 5 files.

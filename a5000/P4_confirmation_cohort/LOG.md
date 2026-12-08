@@ -4239,3 +4239,5 @@
 - 2026-12-08T06:55:25.813392+00:00 — Launching SMOKE P4-V-c10-cleanparent-quest-s1 attempt=1 GPU=2.
 
 - 2026-12-08T06:55:27.507968+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-ls-s7: 54 files.
+
+- 2026-12-08T06:55:27.622137+00:00 — P4 upload P4-NB2-c100-ls-s5 attempt 1 started.

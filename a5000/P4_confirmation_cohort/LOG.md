@@ -4607,3 +4607,5 @@
 - 2026-12-08T13:40:50.313585+00:00 — SMOKE finished P4-V-gtsrb-qatiao4-vgg-s1 attempt=1: VALID; smoke_pass=True.
 
 - 2026-12-08T13:40:50.816907+00:00 — Launching TRAIN P4-V-gtsrb-qatiao4-vgg-s1 attempt=1 GPU=2.
+
+- 2026-12-08T13:42:18.680727+00:00 — P4 uploaded and remotely verified P4-V-c100-quanti-vgg-s1: 266 files.

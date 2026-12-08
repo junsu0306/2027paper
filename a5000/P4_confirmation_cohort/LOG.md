@@ -4529,3 +4529,5 @@
 - 2026-12-08T12:03:18.295265+00:00 — P4 upload P4-V-c100-tian4-s1 attempt 1 started.
 
 - 2026-12-08T12:03:28.065811+00:00 — SMOKE finished P4-V-c100-ma8-blend-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-08T12:03:29.351184+00:00 — Launching TRAIN P4-V-c100-ma8-blend-s1 attempt=1 GPU=1.

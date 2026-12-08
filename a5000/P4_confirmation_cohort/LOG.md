@@ -4235,3 +4235,5 @@
 - 2026-12-08T06:55:02.116812+00:00 — Launching SMOKE P4-V-gtsrb-quest4-vgg-s1 attempt=1 GPU=3.
 
 - 2026-12-08T06:55:24.759251+00:00 — TRAIN finished P4-NB2-gtsrb10-ls-s10 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T06:55:25.813392+00:00 — Launching SMOKE P4-V-c10-cleanparent-quest-s1 attempt=1 GPU=2.

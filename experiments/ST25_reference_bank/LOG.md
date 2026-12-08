@@ -82,3 +82,7 @@
 
 ## 2026-12-08T05:48Z — addendum 6: A5000 NB/NB2 models and the GTSRB10 cell
 - update_cohort_v2: +81 (1,156); stable rule (no bank model displaced, asserted). GTSRB10: data registered in Data/datasets/main, loader fallback in qcbobs.models, defender range [1480:3480] (E10 DEF_RANGE_DS), normals only, no light jobs. analyze.py: gtsrb10_readout (G1/G2). Next: graceful relaunch so the workers read the 1,156-model job list.
+
+## 2026-12-08T06:27Z — relaunch (addendum 6 list) without waiting for the GPU 6 worker
+- STOP 05:48Z; by 06:25Z all main workers had exited but the GPU 6 worker was still on a long TinyImageNet job, so GPUs 3/4/5/7 sat idle ~37 min. Stopped the waiting script, removed STOP, launched the 12 main workers on the 1,156 list. The GPU 6 worker keeps its earlier list (TinyImageNet / CIFAR-100 VGG queue); the 13 new TinyImageNet normals are in the main list. Lesson: a relaunch waits only for the main workers.
+- 2026-12-08T06:28Z descriptive (user question, CPU): GTSRB R18 benign top classes (M-state argmax, 103 models with an M row) vs training frequency: one of the two 1,500-image classes .27 (chance .05), top-5 frequent .50 (.12), top-10 .59 (.23); median count of the top class 1,380 vs 420 over classes; QCB top class = target 40/45, targets among top-10 frequent 13/41. Only class identities were read, no M values. Added to MAIN appendix C.2.

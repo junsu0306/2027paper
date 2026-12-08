@@ -4765,3 +4765,5 @@
 - 2026-12-08T16:36:16.922818+00:00 — P4 upload smoke_P4-MB-c10-quest4-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T16:36:37.592799+00:00 — P4 uploaded and remotely verified smoke_P4-MB-c10-quest4-s1_attempt1: 19 files.
+
+- 2026-12-08T17:11:37.091275+00:00 — TRAIN finished P4-V-c10-ma8-wanet-s1 attempt=1: INVALID; smoke_pass=False.

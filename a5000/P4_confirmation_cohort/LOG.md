@@ -3679,3 +3679,5 @@
 - 2026-12-08T03:55:08.121337+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-gtsrb10-qatw8-s1_attempt1: 11 files.
 
 - 2026-12-08T03:55:50.854119+00:00 — TRAIN finished P4-NB2-gtsrb10-qatw8-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-08T03:55:51.752355+00:00 — Launching SMOKE P4-NB2-gtsrb10-qatw4-s1 attempt=1 GPU=1.

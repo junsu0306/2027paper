@@ -93,3 +93,11 @@
 
 ## 2026-12-08T08:39Z — interim: GTSRB × ResNet18 complete on bank v2 (numbers only)
 - v2 bank 99 (LS shortfall 1), QCB 50 (registered 31 + supplement 19). AUROC .996; deployment τ .457 (95 of 99); detection 50/50 (registered 31/31, supplement 19/19; includes Tian W4A4 4 + 2); LOO false alarms 4/99 (standard 4/50, strong 0/19, quant-adjacent 0/30). Split: false alarms .030, detection .907. Pooled τ .253 (continuity): benign alarms .202, detection 1.000.
+
+## 2026-12-08T08:42Z — diagnostic (user request; true trigger, mechanism only; GPU 7, one process): why CIFAR-100 Tian W4A4-EFRAP was missed
+- Files: diag_efrap/ (efrap_diag.py = ASR of 37 states per model on 500 test images; efrap_oracle.py = F-conditioned gain of the true trigger on the pipeline's measurement images; efrap_diag_gpu.jsonl). 9 Tian W4A4 (8 supplement + 1 registered) and 1 detected Ma W4A4 for contrast. A first CPU attempt was stopped (too slow under CPU contention).
+- Weight-only INT4 per-channel states (the T1 grid states that were searched): Tian ASR ≤ .04; Ma W4A4 .98.
+- INT4 per-channel weights + A4 activations (joint states built for the diagnostic; the 127-state list has only 2 joint states, not this one): Tian ASR .94–.99 for all 9.
+- Cause 1 (4/9): no searched state was switched on (best searched ASR .07–.46).
+- Cause 2 (5/9): a searched state was on (N or INT4 tensor, ASR .93–1.00) and the true trigger's F-conditioned gain there is .84–.89 (r_F .84–.92), but the 60-step × 16-image search found −.06 to .23 (Ma W4A4 contrast: oracle .94, found .50). The F condition is not the cause; the search did not find a trigger-like perturbation in those states.
+- No rule or analysis change. Post hoc; any fix (joint W4+A4 state, stronger search) would be a method change needing confirmation on unseen models.

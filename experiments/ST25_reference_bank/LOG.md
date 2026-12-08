@@ -73,3 +73,6 @@
 - Jobs: v25 1,075 (256 done), light 735 (75 done).
 - Code check on the current results (scratch, not committed): the v1 readout reproduces the 12-07 C100 R18 interim exactly. The GTSRB R18 v1 values (τ .397, detection 26/26, LOO 5/100) were seen in this check before the addendum commit; recorded in the addendum.
 - Next: graceful restart so the workers read the new job list (GPU 6 queue unchanged).
+
+## 2026-12-08T03:31Z — relaunched on the v2 job list
+- STOP 03:11Z, all workers exited 03:29Z, 13 workers up at 03:31Z (v25 8 and light 4 on GPUs 3/4/5/7; one v25 worker on GPU 6 with ST25_CELLS="TinyImageNet|ResNet18,CIFAR-100|VGG16-BN"). Waiters restarted (total 1,075; cell waiter counts bank v2 + QCBs only).

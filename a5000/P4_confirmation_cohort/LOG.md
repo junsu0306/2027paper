@@ -4045,3 +4045,5 @@
 - 2026-12-08T06:19:55.690006+00:00 — P4 uploaded and remotely verified P4-NB2-gtsrb10-plain-s4: 54 files.
 
 - 2026-12-08T06:20:56.359197+00:00 — P4 upload P4-NB2-tiny-ls-s1 attempt 1 started.
+
+- 2026-12-08T06:20:58.034878+00:00 — TRAIN finished P4-NB2-tiny-ls-s1 attempt=1: VALID; smoke_pass=False.

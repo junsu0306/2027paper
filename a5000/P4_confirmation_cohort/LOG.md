@@ -4407,3 +4407,5 @@
 - 2026-12-08T07:51:45.651852+00:00 — P4 upload smoke_P4-NB2-tiny-ma8-s1_attempt1 attempt 1 started.
 
 - 2026-12-08T07:51:59.856725+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-tiny-ma8-s1_attempt1: 10 files.
+
+- 2026-12-08T08:12:54.797482+00:00 — TRAIN finished P4-V-gtsrb-quest4-vgg-s1 attempt=1: VALID; smoke_pass=False.

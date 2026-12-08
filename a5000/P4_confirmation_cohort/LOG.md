@@ -4547,3 +4547,5 @@
 - 2026-12-08T12:52:09.510101+00:00 — Launching TRAIN P4-NB2-tiny-sgd200-s2 attempt=1 GPU=1.
 
 - 2026-12-08T12:52:19.551635+00:00 — P4 upload P4-NB2-tiny-adamw-s2 attempt 1 started.
+
+- 2026-12-08T12:52:49.755002+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-adamw-s2: 54 files.

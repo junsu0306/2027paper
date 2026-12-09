@@ -5189,3 +5189,5 @@
 - 2026-12-09T11:16:31.120491+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-sgd200-s3: 214 files.
 
 - 2026-12-09T12:19:02.424621+00:00 — TRAIN finished P4-NB2-tiny-cleanparent-quest-s3 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T12:19:03.352045+00:00 — Launching TRAIN P4-NB2-tiny-qatw4-s3 attempt=1 GPU=2.

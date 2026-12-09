@@ -249,3 +249,14 @@
 - Smoke test of one QCB: 3 views took about 4 min on GPU 3 next to E4 and E5.
 - ST21 post hoc check (the PlainCE-only question): oracle-Q AUROC against 10 PlainCE normals was NC .838, MM-BD .740, SPD .738, BAN .665, against all normals .811 / .778 / .660 / .629.
 - Launch: automatic once the E5 pilot workers exit; one process per GPU 3–7 (GPU 6 then E4 + B1 = 2). Expected about 6 h.
+
+## 2026-12-09T19:04Z — E5 pilot complete (50/50); B1 launched 19:02Z; E4 ETA revised
+- E5 judged against prediction_E5.md: P1 holds, P2 holds for L2, P3 fails for L2 and holds for L3. Under the pre-registered rule, no arm is promising (the latent arms put 17/20 above T vs IN's 19/20). The method stays as decided. Details: analysis_E5.md.
+- Post hoc (e5_posthoc.py, e5_posthoc_tables.md):
+  - IN and L3 are complementary by family. mean(IN, L3) puts 20/20 above T on the pilot.
+  - Input and latent classes agree for QCBs 16–17/20 vs normals 4/30.
+  - These are hypotheses only.
+- The B1 auto-launcher started 5 workers at 19:02:39Z (GPU 3–7; GPU 6 = E4 + B1).
+- E4 at 34/168 rows at 19:03Z. Per model so far: C100 R18 normals about 55–60 min, QCBs 30–50 min; C100 VGG QCBs about 28 min.
+  - The remaining work is mostly CIFAR-10 and GTSRB (K 10 / 43, so the search is cheaper per model).
+  - New ETA about 03:00–06:00Z Dec 10, sharing GPUs with B1. Earlier ETA 01:30–03:00Z.

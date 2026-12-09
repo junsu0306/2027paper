@@ -23,8 +23,8 @@ All models:
      Score = the ST16.screen score (max over classes of the differential count on 200 images). States N, J*, M.
      For the 10 W4A4 QCBs and 10 of the normals: K over the 24 coarse joints of diagnostic 3 (ranked against the
      true-trigger ASR stored in diag3.jsonl).
-Usage: diag4_basin_grad_screen.py <out.jsonl> [normals | qcb]"""
-import sys, json, time, hashlib, importlib.util
+Usage: diag4_basin_grad_screen.py <out.jsonl> [normals | qcb | claim]"""
+import os, sys, json, time, hashlib, importlib.util
 from pathlib import Path
 import numpy as np
 import torch
@@ -135,6 +135,14 @@ def main(out_file, mode="all"):
     elif mode == "qcb":                                    # QCBs and contrasts only
         ks = [k for k in ks if co[k]["group"] == "QCB"]
     done = {json.loads(l)["model_key"] for l in open(out_file)} if Path(out_file).exists() else set()
+    claims = None
+    if mode == "claim":                                    # several processes share the queue through claim files
+        ks = ([k for k in ks if co[k]["group"] != "QCB" and k in joints] + [k for k in ks if co[k]["group"] == "QCB"]
+              + [k for k in ks if co[k]["group"] != "QCB" and k not in joints])
+        for f in Path(out_file).parent.glob("diag4*.jsonl"):
+            done |= {json.loads(l)["model_key"] for l in open(f) if l.strip()}
+        claims = Path(out_file).parent / "diag4_claims"
+        claims.mkdir(exist_ok=True)
     dev = torch.device("cuda")
     imgs, idef = E.ST15.images("CIFAR-100")
     xo, xm = idef.cal[:500], idef.cal[500:700]
@@ -142,6 +150,11 @@ def main(out_file, mode="all"):
     for k in ks:
         if k in done:
             continue
+        if claims is not None:
+            try:
+                os.close(os.open(str(claims / k), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            except FileExistsError:
+                continue
         c = co[k]
         T = {}
         t0 = time.time()

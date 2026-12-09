@@ -185,3 +185,9 @@
 - The normals process stopped at start (KeyError). The contrast keys were cut from the file names one character short ("…_"). The first process has the same bug and will stop when it reaches the first contrast (after the 10 W4A4 QCBs).
 - Fixed (slice by the prefix and suffix lengths; all 34 keys checked against the cohort). Added a "qcb" mode.
 - Relaunched the normals on GPU 4. When the first process ends, a follow-up on GPU 7 in "qcb" mode measures the 4 contrasts; the finished rows are skipped. Committed copy updated.
+
+## 2026-12-09T02:26Z — diagnostic 4: spread over GPUs 3, 4, 5, 7 (user request: one process per GPU, as fast as possible)
+- Both earlier processes were stopped, along with the chained follow-up; 6 W4A4 QCB rows were kept in diag4.jsonl.
+- Four processes run in a new "claim" mode, one each on GPUs 3, 4, 5 and 7 (GPU 6 not used). Each model is claimed by an exclusive-create file in diag4_claims/, and each process writes its own diag4_p<gpu>.jsonl. Rows already in any diag4*.jsonl are skipped.
+- Queue order: the 10 joint normals, then the remaining 4 W4A4 QCBs, the 4 contrasts, and the other 10 normals.
+- Measurements unchanged; committed copy updated.

@@ -196,3 +196,5 @@
 - 2026-12-09T13:51:51.810241+00:00 — TRAIN finished P5-PC-c100-plain-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-09T13:51:51.811690+00:00 — TRAIN finished P5-PC-c100-plain-vgg-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T13:51:54.041304+00:00 — Launching TRAIN P5-PC-gtsrb-plain-s2 attempt=1 GPU=2.

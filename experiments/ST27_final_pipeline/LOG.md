@@ -148,3 +148,12 @@
 - Note on diagnostic 4b's margin (user question): all 34 models were CIFAR-100 R18, so the thin margin is within one cell.
   - M_b: lowest W4A4 QCB .320 against the highest normal .299 (CutMix, from .146); the next normal is .225.
   - M_a: .198 against .195.
+
+## 2026-12-09T11:38Z — Strong recipes out of scope (user decision: "이런건 빼버리자 … 강한 레시피 실험이라는 것도 다른 논문에서 본 적이 없어")
+- Label-smoothing, Mixup and CutMix normals (stratum reg) leave the study: not in the bank, not in a separate test. The bank is standard 50 + quant-adjacent 30 = 80 per cell.
+- Design normals re-picked by the revised rule (make_design_normals.py; nothing had been measured on them):
+  - general 5, parent 1, qa 3, control 1 (GTSRB10 6/4, TinyImageNet 6/3/1);
+  - the 56 non-reg picks of the first version are kept (same hash order); 70 in all, 0 reg.
+  - CIFAR-100 R18's diagnostic normals count 16 (4 were reg).
+- Evaluation bank: 70 per cell; CIFAR-100 R18 64. FINAL 7.1, 7.2 and 7.3 (history line: ST25 used the 100-model bank) updated.
+- Diagnostic 4b without the 4 reg normals: lowest W4A4 QCB M_b .320 against the highest normal .164 (margin .156; largest normal rise +.063).

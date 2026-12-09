@@ -40,3 +40,5 @@
 - 2026-12-09T12:45:09.668905+00:00 — P5 upload registration_v2 attempt 1 started.
 
 - 2026-12-09T12:45:30.335823+00:00 — P5 uploaded and remotely verified registration_v2: 34 files.
+
+- 2026-12-09T12:45:47.346100+00:00 — P5 activated after CPU and remote registration checks, watch PID=3221659. Existing P4 workers preserved; only P4 supervisor restarted to load wall-budget pause handling. P5 owns free capacity until generation completes.

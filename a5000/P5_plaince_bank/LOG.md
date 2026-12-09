@@ -78,3 +78,5 @@
 - 2026-12-09T13:13:41.046163+00:00 — P4 wall-clock budget paused for P5; actual P4 worker time remains counted.
 
 - 2026-12-09T13:13:41.072261+00:00 — Launching SMOKE P5-PC-c10-plain-s1 attempt=1 GPU=2.
+
+- 2026-12-09T13:14:14.805719+00:00 — SMOKE finished P5-PC-c10-plain-s1 attempt=1: VALID; smoke_pass=True.

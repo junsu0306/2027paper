@@ -46,3 +46,5 @@
 - 2026-12-09T12:45:47.461734+00:00 — P5 supervisor started PID=3221676; cell gates, spare quotas, budget and combined P4/P5 resource limits enforced.
 
 - 2026-12-09T12:45:47.476054+00:00 — P5 upload cpu_cifar100_resnet18_attempt001 attempt 1 started.
+
+- 2026-12-09T12:45:57.558164+00:00 — P5 uploaded and remotely verified cpu_cifar100_resnet18_attempt001: 5 files.

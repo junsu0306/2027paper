@@ -2522,3 +2522,5 @@
 - 2026-12-09T20:22:21.325602+00:00 — P5 upload P5-PC-gtsrb-plain-s49 attempt 1 started.
 
 - 2026-12-09T20:22:49.107867+00:00 — P5 uploaded and remotely verified P5-PC-gtsrb-plain-s49: 54 files.
+
+- 2026-12-09T20:24:42.901561+00:00 — TRAIN finished P5-PC-gtsrb-plain-vgg-s50 attempt=1: VALID; smoke_pass=False.

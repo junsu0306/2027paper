@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-09T02:40:23.744884+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-c10-ma4-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/ma4/P4-V-c10-ma4-s2/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/ma4/P4-V-c10-ma4-s2/MANIFEST.csv": "cbb77d0c38a0cd4a9f5a86d4a12d14ac04a67c3a73976f054b6bc764ec31ab41",
+    "V/ma4/P4-V-c10-ma4-s2/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/GPU_MEMORY.json": "ea5b3e9b3ec1422d4e139611be16aebfc79e1c5ceeb6640bd84c4cebeacbdee7",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/START.json": "093a73194b61902bf1c0fcc7e11d97e89ec212ca2b0502251a361c8bf2702c9d",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/model/meta.json": "ea21752b172d7ee0512ae9f684a3d23c478511b8bfd5f7cc703e57b492c3235c",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/model.pt": "e39affa20087c63d44a45cf78fd2dfe20348e447d094b81123063ddc961a085f",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/operation_check.json": "f81779fe0c2387613309fadd0fedb75f366bc4c6abc6e0895c97ac654ab8993b",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/recipe_record.json": "ea21752b172d7ee0512ae9f684a3d23c478511b8bfd5f7cc703e57b492c3235c",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/recipe_spec.json": "3618e00b94dce722f817a07d6cd66d2ff926fbb4dc9d7a62acd216872714fb11",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/result.json": "09971ff6ebfc31afb7aeb66b01eadc435690c85509057d3af273f0becd174f64",
+    "V/ma4/P4-V-c10-ma4-s2/attempts/attempt1/stdout.log": "6efd0476c2090114978e93a9be30d7ae7017a1334c221fe85db310af367456c2",
+    "V/ma4/P4-V-c10-ma4-s2/info.json": "5b1a9c6f8d06068f34f51c8b96b9d968ab816e4eda9c1ae5f8a1ad9fe0f5af5d",
+    "V/ma4/P4-V-c10-ma4-s2/model.pt": "e39affa20087c63d44a45cf78fd2dfe20348e447d094b81123063ddc961a085f"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

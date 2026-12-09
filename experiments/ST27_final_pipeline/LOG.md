@@ -21,3 +21,6 @@
   - Out of scope (stated with reasons): learned rounding, 3/5/6-bit, group-wise, FP8/NF4/MX, real integer kernels.
 - Smoke test on one model: the clip-refit, N1, Bq and lib states build without errors.
 - Run: GPUs 3, 4, 5, 7, one process each (claim queue); rows in runs/ST27_E1_20261209/results/.
+
+## 2026-12-09T05:25Z — E1: one more process per GPU (user: memory use is low)
+- A second claim-mode process on each of GPUs 3, 4, 5 and 7 (8 in all; GPU 6 not used). Output e1_p<gpu>b.jsonl. 20 of 74 rows were done at this point.

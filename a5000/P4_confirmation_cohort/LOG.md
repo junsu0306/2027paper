@@ -4967,3 +4967,5 @@
 - 2026-12-09T02:40:42.495559+00:00 — P4 uploaded and remotely verified P4-V-c100-ma4-s2: 14 files.
 
 - 2026-12-09T02:53:31.421989+00:00 — TRAIN finished P4-MB-c10-quest4-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-09T02:53:31.769566+00:00 — P4-MB-c10-quest4-s2 SKIPPED_CELL_FAILED; retained as a terminal non-success, no unregistered replacement.

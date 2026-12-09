@@ -5123,3 +5123,5 @@
 - 2026-12-09T09:13:53.523776+00:00 — TRAIN finished P4-MB-c10-qatiao4-s1 attempt=3: INVALID; smoke_pass=False.
 
 - 2026-12-09T09:13:53.889388+00:00 — P4-MB-c10-qatiao4-s2 SKIPPED_CELL_FAILED; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-09T09:13:54.571094+00:00 — Launching SMOKE P4-MB-gtsrb-qatiao4-s1 attempt=1 GPU=0.

@@ -4428,3 +4428,5 @@
 - 2026-12-09T23:58:03.286058+00:00 — P5 uploaded and remotely verified P5-PC-gtsrb-plain-vgg-s89: 54 files.
 
 - 2026-12-09T23:58:03.884530+00:00 — Launching TRAIN P5-PC-c100-plain-vgg-s90 attempt=1 GPU=1.
+
+- 2026-12-09T23:58:03.928182+00:00 — Launching TRAIN P5-PC-gtsrb-plain-s90 attempt=1 GPU=2.

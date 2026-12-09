@@ -5023,3 +5023,5 @@
 - 2026-12-09T04:08:49.129866+00:00 — P4 upload P4-NB2-tiny-quest4-clean-s1 attempt 1 started.
 
 - 2026-12-09T04:09:46.351001+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-quest4-clean-s1: 121 files.
+
+- 2026-12-09T04:38:56.841029+00:00 — Progress observation at 2026-12-09T04:36:55Z: 251 new VALID, all REMOTE_VERIFIED (+101 since prior snapshot); 275/347 terminal including 10 P3 references and 14 exhausted/skipped; 8 live training workers and 64 waiting. Watch, supervisor and uploader alive. Two NB2 GTSRB10 Tian controls remain blocked by engineering-smoke model ID mismatch; no gate or training setting changed. Updated offline forecast centers on Dec13 morning KST. Initial forecast omitted active QuEST epoch correction because stage keys differed; retained it, normalized a derived snapshot, and recomputed v2. See STATUS_20261209.md and immutable progress snapshots.

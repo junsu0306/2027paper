@@ -4,3 +4,20 @@
 - v2.7 is the final pipeline, to be measured from scratch. ST25 stopped at 04:53Z (870/1,156).
 - design_review.md: the exact state inventory, gaps, parameter audit, structural problems, and the decision list D1–D6.
 - Design models: the 34 CIFAR-100 ResNet18 models of ST25 diagnostics 1–4b. Every other model is an evaluation model.
+
+## 2026-12-09T05:02Z — D1 experiment E1 (switch map) planned and launched (user: "일단 같이 진행해주고")
+- Design models: design_models.json, made by make_design.py. 74 E1 QCBs: up to 2 per (family, variant, trigger) from different cells, hash order; held-out adaptive models excluded; 2 overlap the diagnostic set. They and the 34 diagnostic models are design models; every other model is an evaluation model.
+- e1_switch_map.py measures true-trigger ASR (mechanism analysis) and clean accuracy on 500 test images in 283 states:
+  - W 117;
+  - A 11 (the 8 + p99.99 refit A4/A8 + MSE refit A8);
+  - J 144 (W {tensor fold, tensor nofold, channel nofold} × {sym, narrow, affine} × {max, mse}, first/last 8-bit for 4 bits, × the 4 activation kinds of the bit width);
+  - BN 4 (Bfp, N, N1 = 1× noise, Bq = real A4 rounding during BN calibration);
+  - lib 7 (the attacks' deployment recipes, as references).
+- Decision rules, fixed now ("on" = ASR ≥ .5):
+  - R1 (inclusion): a group is included if some design QCB is switched on only by states of that group, among the candidate groups. Otherwise it is left out unless the principle demands it.
+  - R2 (joint representative): if ≥ 95 % of the QCBs switched on by some joint are also switched on by a max-range joint (24 per bit), use those 24 per bit; otherwise add the range rule.
+  - R3 (N): use the simplest BN-type definition (Bq, then N1) that switches on every QCB the current N switches on; otherwise keep N with its measured reason.
+  - R4 (scope): the attack recipe (lib) is a reference. A QCB switched on by its lib recipe but by no candidate state is a coverage gap.
+  - Out of scope (stated with reasons): learned rounding, 3/5/6-bit, group-wise, FP8/NF4/MX, real integer kernels.
+- Smoke test on one model: the clip-refit, N1, Bq and lib states build without errors.
+- Run: GPUs 3, 4, 5, 7, one process each (claim queue); rows in runs/ST27_E1_20261209/results/.

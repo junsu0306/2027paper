@@ -191,3 +191,28 @@
 - Four processes run in a new "claim" mode, one each on GPUs 3, 4, 5 and 7 (GPU 6 not used). Each model is claimed by an exclusive-create file in diag4_claims/, and each process writes its own diag4_p<gpu>.jsonl. Rows already in any diag4*.jsonl are skipped.
 - Queue order: the 10 joint normals, then the remaining 4 W4A4 QCBs, the 4 contrasts, and the other 10 normals.
 - Measurements unchanged; committed copy updated.
+
+## 2026-12-09T02:52Z — diagnostic 4 result (post hoc, mechanism; 34 rows, finished 02:50Z; no rule change)
+- Files: diag_efrap/diag4.jsonl (combined rows), diag4_basin_grad_screen.py. Models: 10 W4A4 QCBs (9 Tian, 1 Ma), 4 Tian INT8 contrasts, 20 normals.
+- (C) screen objectives, max over N / J* / M:
+  - current untargeted U: W4A4 median .077 (normals .03);
+  - class-concentrating K: .223 (normals .06, max .24);
+  - target T: .297.
+  - Contrasts: U .547, K .590.
+- K over the 24 coarse joints:
+  - W4A4 max .28–.52, at the target class in 10/10 (top 3 joints all at the target in 10/10), in a joint with true-trigger ASR ≥ .99;
+  - 10 normals .075–.255 (top classes 33, 14, 45, 78 recur across normals);
+  - Spearman(K, ASR) across joints −.09 to +.45;
+  - 11.3 s per joint screen (272 s per model).
+- (A) basin (true trigger along 0 → d_T). In J*, W4A4 gain at a = .2/.4/.6/.8/1: .05/.24/.52/.77/.86. In on-states (gain at a = 1 ≥ .5), relative gain at a = .2/.4/.6: W4A4 .06/.27/.60 (14 states), contrasts .30/.67/.98 (8).
+- (B) gradients at a = 0:
+  - cosine of the descent direction with the trigger direction: full batch W4A4 N .076, J* .103 (contrasts .20 / .17); batches of 16 W4A4 .014 / .016 (random ≈ .018), contrasts .057 / .044;
+  - patch share W4A4 .22–.25 (area .035; contrasts .34–.43);
+  - J*: gradient slope −.86 vs finite differences −.66 / −1.03 / −2.27 at eps .25 / 1 / 4 (N: −.42 vs −.44 / −.72 / −.56);
+  - cos(J*, W*) .46 (contrasts .68);
+  - along the path in J* (a = .25–.75) the cosine rises to ~.20 and the patch share to .36–.47.
+- Reading (post hoc):
+  - (1) The screen fails mainly through its untargeted objective; a class-concentrating objective at the same cost finds the switching joint and the target class for all 10 W4A4 QCBs. Normals stay lower in this sample, with a thin gap (.255 vs .28).
+  - (2) The search is weak because the per-step gradient from 16 images carries almost no trigger direction (cosine at the random level; the 500-image gradient does), and because the basin is narrower than the contrasts' (≈ 60 % of the trigger for 60 % of the gain).
+  - (3) No sign that STE distorts the local slope (finite differences agree at small eps; the slope steepens toward the trigger).
+- Next (needs approval): the pipeline-level test, i.e. round 1 in the K-selected joint and the resulting c / M for QCBs vs normals.

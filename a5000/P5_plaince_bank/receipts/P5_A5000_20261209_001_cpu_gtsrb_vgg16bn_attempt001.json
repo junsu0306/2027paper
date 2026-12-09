@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-09T12:46:46.044771+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_gtsrb_vgg16bn_attempt001",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/gtsrb_vgg16bn/attempt001/CHANGES.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "smoke/cpu/gtsrb_vgg16bn/attempt001/SOURCE.json": "2153c7850629c1e6e24651abc8a9b078bf75404d6805a4b709b919746d600ee3",
+    "smoke/cpu/gtsrb_vgg16bn/attempt001/START.json": "66bb2aadbf5cfc5c1a1ffe168df4a65a7d0a1f7bd47a8b783356fab5881994a5",
+    "smoke/cpu/gtsrb_vgg16bn/attempt001/result.json": "afe94d2fe0daedaabf5ebe872da7bee9135d14cf5d4730063337e4d1d7ac8037",
+    "smoke/cpu/gtsrb_vgg16bn/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

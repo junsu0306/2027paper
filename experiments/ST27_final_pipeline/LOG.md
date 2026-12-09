@@ -210,3 +210,7 @@
 
 ## 2026-12-09T12:53Z — E4 launched (user: "일단 진행해줘")
 - 168 models (76 design QCBs + 92 design normals), CIFAR-100 first, then GTSRB, then CIFAR-10. 10 processes: GPUs 3, 4, 5, 6, 7, two each (GPU 6 at its cap). Claim queue; rows in runs/ST27_E4_20261209/results/. Expected 6–8 h.
+
+## 2026-12-09T13:05Z — E4 reduced to one process per GPU (user: run E5 at the same time)
+- The 5 'b' workers were killed at 0 rows; their first models were about 10 min in. Five 'a' workers continue (GPUs 3–7).
+- The killed workers' in-progress claims are removed automatically once the 5 surviving workers write their first rows (scratchpad e4_orphans.py), so those models are redone. E4 now needs about 12–15 h.

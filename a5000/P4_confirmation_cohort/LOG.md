@@ -5179,3 +5179,5 @@
 - 2026-12-09T10:35:01.082312+00:00 — P4 upload smoke_P4-MB-c10-quest4-clean-s1_attempt1 attempt 1 started.
 
 - 2026-12-09T10:35:23.265520+00:00 — P4 uploaded and remotely verified smoke_P4-MB-c10-quest4-clean-s1_attempt1: 19 files.
+
+- 2026-12-09T11:14:55.366827+00:00 — TRAIN finished P4-NB2-tiny-sgd200-s3 attempt=1: VALID; smoke_pass=False.

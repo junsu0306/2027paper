@@ -676,3 +676,5 @@
 - 2026-12-09T16:01:25.509079+00:00 — P5 upload P5-PC-c10-plain-vgg-s12 attempt 1 started.
 
 - 2026-12-09T16:02:00.906630+00:00 — P5 uploaded and remotely verified P5-PC-c10-plain-vgg-s12: 54 files.
+
+- 2026-12-09T16:03:24.754475+00:00 — TRAIN finished P5-PC-c100-plain-s12 attempt=1: VALID; smoke_pass=False.

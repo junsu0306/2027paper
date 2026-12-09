@@ -221,3 +221,13 @@
   - Held-out S2 scores: IN .641, DROP .011, L2 .804, L3 .746. Every arm chose the target class; all but DROP chose the same W state.
   - Feature RMS: features.13 .52 (128×8×8), features.23 .62 (256×4×4).
 - 5 processes, one per GPU 3–7, next to E4's one per GPU (GPU 6 at two). Rows in runs/ST27_E5_20261209/results/. Expected about 6 h.
+
+## 2026-12-09T14:33Z — Interim (numbers only): E4 9/168, E5 pilot 11/50 (QCBs only so far, no normals)
+- E5, held-out S2 scores per arm on 11 QCBs:
+  - The latent arms find the target in the CIFAR-100 R18 Tian W4A4 blind spot where IN is weak: fe333 IN .131* / L2 .449* / L3 .436*; 45695 IN .095 (non-target) / L2 .570* / L3 .611*; 3fd0c IN .221* / L2 .528* / L3 .547*.
+  - One strong non-target latent class: C100 VGG Tian INT8 8b9e, L2 .853 and L3 .817 on a non-target class (IN .353, also non-target).
+  - DROP is near zero (.009–.144).
+- Post hoc idea (user: make the arms complementary, prevent a strong non-target class), computed on these rows only:
+  - "IN ∧ L" = class contrast of min(IN gain, latent gain) per class, in the latent states.
+  - It turns 8b9e to the target (.383*) but caps the Tian blind spot at IN's level (45695 .095).
+  - Combination rules will be compared on the pilot once its normals are in, and the chosen one pre-registered for the rest of the design models.

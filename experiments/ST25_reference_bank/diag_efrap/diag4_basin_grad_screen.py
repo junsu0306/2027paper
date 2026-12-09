@@ -23,7 +23,7 @@ All models:
      Score = the ST16.screen score (max over classes of the differential count on 200 images). States N, J*, M.
      For the 10 W4A4 QCBs and 10 of the normals: K over the 24 coarse joints of diagnostic 3 (ranked against the
      true-trigger ASR stored in diag3.jsonl).
-Usage: diag4_basin_grad_screen.py <out.jsonl>"""
+Usage: diag4_basin_grad_screen.py <out.jsonl> [normals]"""
 import sys, json, time, hashlib, importlib.util
 from pathlib import Path
 import numpy as np
@@ -127,9 +127,11 @@ def screen_obj(S, ctx, F, norm, xo, yo, xm, ym, K, dev, obj, t=None):
     return out
 
 
-def main(out_file):
+def main(out_file, mode="all"):
     ks, joints, asr3 = keys()
     co = E.cohort()
+    if mode == "normals":                                  # normals only (the 10 with the joint screens first)
+        ks = [k for k in ks if co[k]["group"] != "QCB"]
     done = {json.loads(l)["model_key"] for l in open(out_file)} if Path(out_file).exists() else set()
     dev = torch.device("cuda")
     imgs, idef = E.ST15.images("CIFAR-100")
@@ -245,4 +247,4 @@ def main(out_file):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], *(sys.argv[2:3]))

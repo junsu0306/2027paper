@@ -175,3 +175,8 @@
   - STE if the descent direction points toward the trigger in N but not in J*, or if J* ≈ W*;
   - dilution if T reaches the trigger class in 30 steps but U and K do not, or if K separates switching joints (and does not raise the normals).
 - GPU 7, one process; ~1.5–2 h. Script: diag_efrap/diag4_basin_grad_screen.py.
+
+## 2026-12-09T02:23Z — diagnostic 4: normals moved forward (user request: see the normals early)
+- Second process on GPU 4 (one process; GPU 4 had the most free memory): the 20 normals, the 10 with the joint screens first, into diag4_normals.jsonl. The script got an optional "normals" mode; it is otherwise unchanged, and the committed copy is updated.
+- The first process (GPU 7) is stopped after its 14th row (the 10 W4A4 QCBs and 4 contrasts), so that no normal is measured twice.
+- Interim, 3 Tian W4A4 QCBs (numbers only): the class-concentrating screen K over the 24 joints gives a maximum of .300 / .365 / .485, at the target class each time, in a joint with true-trigger ASR 1.00. The current screen is at .00–.11 in N and J*.

@@ -75,3 +75,9 @@
 - Same seeds, images and states as E3. Models: the 18 E3 models finished at launch, the 9 where U or K missed at top 3 first.
 - Reading: D is worth considering only if it fixes the K failures without losing U's successes. Judged against U and K on the same models; no rule change to R5–R9 (D would enter D3 as a design alternative).
 - One extra process on each of GPUs 3, 4, 5, 7 (E3 continues). Rows in runs/ST27_E3_20261209/diffk/.
+
+## 2026-12-09T08:08Z — K (plain class-concentrating screen) concluded as failed (user decision); E3 restructured
+- User: "몰기 실험은 그냥 실패로 결론 … 차분 몰기를 더 테스트". Basis: the interim over 18 models (top-3 searchable recall U 15, K 10) and the failure mechanism (early commitment to sink classes; damaged states raised).
+- R5 is settled now: K is not adopted. The D3 objective is U, unless the differential variant D (E3-D) is better.
+- E3 stopped at 18 models. The in-progress claims of 10 models were removed, and E3 was restarted with E3_OBJS=U for the remaining 64: U plus the 48 joints for R6–R9. One process on each of GPUs 3–7.
+- E3-D extended to all 82 design models (keys_all.json; the 18 E3 models first, the 9 failure cases first of all). The 4 running processes finish the first list; 5 more read the full list (GPUs 3–7, one each; GPU 6 at two processes in all).

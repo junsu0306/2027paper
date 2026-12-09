@@ -103,7 +103,7 @@ def main(out_file):
                 base[s] = {tag: torch.bincount(a[:n][(f[:n] == y[:n]) & (a[:n] != y[:n])], minlength=K).tolist()
                            for n, tag in ((200, "200"), (len(xm), "all"))}
             sd = seed_of(k, s)
-            res[s] = {o: screen(S, ctx, F, norm, xo, yo, xm, ym, K, dev, sd, o) for o in ("U", "K")}
+            res[s] = {o: screen(S, ctx, F, norm, xo, yo, xm, ym, K, dev, sd, o) for o in os.environ.get("E3_OBJS", "U,K").split(",")}
             del S
             torch.cuda.empty_cache()
         t1 = ST19.grid_t1(F, k)

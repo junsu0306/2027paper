@@ -28,3 +28,19 @@
 ## 2026-12-09T06:23Z — E1 done (74/74, 0 build errors); E1 extended to the 8 CIFAR-100 R18 Tian W4A4-EFRAP diagnostic models
 - First read (e1_analyze.py, e1_tables.md): every design QCB is switched on by some state of the v2.6 fixed groups (W, A, N, Bfp), including the registered CIFAR-100 R18 Tian W4A4 (24 W states, IAO-BN activation states, N, Bfp). So the CIFAR-100 blind spot is a selection and search problem, not a coverage one, as far as this sample shows.
 - The 8 supplement CIFAR-100 R18 Tian W4A4-EFRAP models (already design models through diagnostics 1–4b) were not in the E1 sample. They are the case that motivated the joints, so E1 runs on them too (list e1_extra, env E1_LIST), before D1 is decided. GPUs 3, 4, 5, 7, one process each, alongside the model verification.
+
+## 2026-12-09T06:34Z — E1 extended (8 CIFAR-100 R18 Tian W4A4-EFRAP) done; D1 read by the fixed rules (82 design QCBs)
+- R4 coverage: every design QCB is switched on by some candidate state, and by some state of the v2.6 fixed groups (W, A, N, Bfp): 82/82. None is switched on only by its lib recipe.
+- R1 unique coverage:
+  - W 1 (a Grid-Ma model whose switch is one specific grid);
+  - A, Aclip, Jrep, Jrest, BN, BNnew 0.
+- R2: 81/81 QCBs switched on by a joint are also switched on by a representative (nofold, max) joint.
+- R3: N switches on 48. Bq misses 15 of them and N1 misses 11, so the current N is kept, with this measured reason.
+- **Correction to ST25 diagnostic 1:**
+  - The 8 supplement CIFAR-100 R18 Tian W4A4-EFRAP are switched on by the weight-only states W:INT4 channel affine nofold max (all / fl8) with ASR 1.00 (12–28 W states per model).
+  - Diagnostic 1's "weight-only INT4 per-channel ≤ .04" held for the mse-range twins, which are the T1 picks in 7/8 models (ASR .00–.04).
+  - So the CIFAR-100 blind spot was a selection failure, not a coverage gap:
+    - T1 picked the non-switching twin;
+    - the screen ranked the best switching W state 2nd–41st of 127 (in the top 3 for 1 of 8);
+    - and the search was weak where a switching state was searched.
+- Clean accuracy of the states (median change vs F): W −.006, A −.026, joints −.030, BN −.078. Share of states that drop > .10: W .09, joints .26, BN .41.

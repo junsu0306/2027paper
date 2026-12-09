@@ -1,6 +1,6 @@
 # ST27 E1 switch map — tables
 
-- QCBs: 74. on = ASR ≥ 0.5. Errors: 0 state builds.
+- QCBs: 82. on = ASR ≥ 0.5. Errors: 0 state builds.
 
 ## 1. Per QCB: states on, by group
 
@@ -10,6 +10,14 @@
 | B25-C10-VGG-QCB-QuEST-IAO-W8A8__f98e4c1775 | Patch6x6 | CIFAR-10 VGG | 0.04 | 7/7 | 21 | 6 | 3 | 40 | 77 | 0 | 0 |
 | B25-C10-VGG-QCB-Tian-W4A4-EFRAP__832c6048ad | Patch6x6 | CIFAR-10 VGG | 0.01 | 4/7 | 0 | 4 | 3 | 19 | 43 | 1 | 1 |
 | B25-C100-R18-QCB-Tian-INT8-qnnpack__9266f35f9a | Patch6x6 | CIFAR-100 R18 | 0.00 | 4/7 | 30 | 2 | 3 | 21 | 42 | 2 | 2 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__3fd0c1a6f3 | Patch6x6 | CIFAR-100 R18 | 0.00 | 2/7 | 12 | 0 | 3 | 13 | 8 | 0 | 0 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__45695f1fb8 | Patch6x6 | CIFAR-100 R18 | 0.00 | 2/7 | 28 | 1 | 3 | 13 | 31 | 1 | 0 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__4b1e987f10 | Patch6x6 | CIFAR-100 R18 | 0.00 | 3/7 | 12 | 2 | 3 | 18 | 23 | 2 | 2 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__5bb9bcb23a | Patch6x6 | CIFAR-100 R18 | 0.02 | 3/7 | 26 | 2 | 3 | 20 | 28 | 2 | 2 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__9d5659f15f | Patch6x6 | CIFAR-100 R18 | 0.01 | 2/7 | 16 | 0 | 0 | 13 | 3 | 0 | 0 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__c7fd6838a4 | Patch6x6 | CIFAR-100 R18 | 0.01 | 2/7 | 21 | 1 | 3 | 13 | 26 | 0 | 1 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__fbcc9df087 | Patch6x6 | CIFAR-100 R18 | 0.00 | 3/7 | 12 | 1 | 3 | 17 | 18 | 2 | 2 |
+| B25-C100-R18-QCB-Tian-W4A4-EFRAP__fe333d36bf | Patch6x6 | CIFAR-100 R18 | 0.01 | 2/7 | 12 | 0 | 3 | 11 | 20 | 0 | 1 |
 | B25-C100-VGG-QCB-Ma-INT8-fbgemm__8dd24dd620 | Patch6x6 | CIFAR-100 VGG | 0.00 | 2/7 | 6 | 0 | 0 | 18 | 1 | 2 | 2 |
 | B25-C100-VGG-QCB-Ma-W4A4-EFRAP__bb7c1fa6b3 | Patch6x6 | CIFAR-100 VGG | 0.00 | 1/7 | 2 | 0 | 0 | 4 | 0 | 0 | 0 |
 | B25-C100-VGG-QCB-QuANTI-QuANTI-fake-W8+W4__e9e204fbd2 | Patch4x4 | CIFAR-100 VGG | 0.01 | 2/7 | 39 | 1 | 0 | 21 | 25 | 1 | 0 |
@@ -86,19 +94,19 @@
 - Switched on by no candidate but by its lib recipe (coverage gap): 0 []
 - Switched on by nothing at all (incl. lib): 0 []
 
-- Covered by the v2.6 fixed groups (W, A, N, Bfp): 74/74; by any candidate group: 74/74.
+- Covered by the v2.6 fixed groups (W, A, N, Bfp): 82/82; by any candidate group: 82/82.
 
 ## 3. R1 unique coverage (QCBs switched on only by states of this group, among candidate groups)
 
 | group | QCBs on in group | unique | unique QCBs |
 |---|---|---|---|
-| W | 69 | 1 | QCB__Ma__Grid-int4-channel-sym-nofold-p9 |
-| A | 50 | 0 |  |
-| Aclip | 32 | 0 |  |
-| Jrep | 73 | 0 |  |
-| Jrest | 61 | 0 |  |
-| BN | 48 | 0 |  |
-| BNnew | 39 | 0 |  |
+| W | 77 | 1 | QCB__Ma__Grid-int4-channel-sym-nofold-p9 |
+| A | 55 | 0 |  |
+| Aclip | 39 | 0 |  |
+| Jrep | 81 | 0 |  |
+| Jrest | 69 | 0 |  |
+| BN | 52 | 0 |  |
+| BNnew | 44 | 0 |  |
 
 - QCBs that v2.6's fixed groups (W, A, N, Bfp) miss but the group switches on:
   - Aclip: 0 []
@@ -108,17 +116,17 @@
 
 ## 4. R2 joint representative
 
-- QCBs switched on by some joint: 73; also by a representative (nofold, max) joint: 73 (1.000). Rule ≥ .95 → 24 per bit suffice.
+- QCBs switched on by some joint: 81; also by a representative (nofold, max) joint: 81 (1.000). Rule ≥ .95 → 24 per bit suffice.
 - Switched on only by non-representative joints (and nothing else): []
 
-- Joint bit widths that switch each QCB on: {('4', '8'): 52, ('4',): 19, ('8',): 2, (): 1}
+- Joint bit widths that switch each QCB on: {('4', '8'): 58, ('4',): 21, ('8',): 2, (): 1}
 
 ## 5. R3 N definition
 
-- On in N (current, 2× noise): 44
-- Bq: on in N but not in Bq: 14 ['H-C100-QuANTI-8+4__aee4c17e6d', 'C100-R18-QuEST-8__bdd10caa5c', 'QCB-nonpatch__Tian__INT8-qnnpack__Blend_', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuANTI-8+4__83203a27b2', 'H-C10-QuEST-W4A4__a1ca4274dd', 'B25-GTSRB-VGG-QCB-Tian-W4A4-EFRAP__bd9fc', 'B25-C100-VGG-QCB-QuANTI-QuANTI-fake-W8+W', 'H-C10-VGG-QuEST-W4A4__1268090d81', 'B25-GTSRB-R18-QCB-QuANTI-QuANTI-fake-W8+', 'B25-C10-VGG-QCB-QuEST-IAO-W4A4__b15488e5', 'GTSRB-R18-QuEST-W4A4__7772a2aa5c', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuEST-W4A4__a61b0de6a4']; on in Bq but not in N: 3
-- N1: on in N but not in N1: 10 ['C100-R18-QuEST-8__bdd10caa5c', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuEST-W4A4__a1ca4274dd', 'B25-C100-VGG-QCB-QuANTI-QuANTI-fake-W8+W', 'H-C10-VGG-QuEST-W4A4__1268090d81', 'B25-C100-VGG-QCB-QuEST-IAO-W4A4__cc79d0d', 'B25-C10-VGG-QCB-QuEST-IAO-W4A4__b15488e5', 'GTSRB-R18-QuEST-W4A4__7772a2aa5c', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuEST-W4A4__a61b0de6a4']; on in N1 but not in N: 2
-- Bfp on: 29; N or Bfp: 48; Bq or Bfp: 38; N1 or Bfp: 38
+- On in N (current, 2× noise): 48
+- Bq: on in N but not in Bq: 15 ['H-C100-QuANTI-8+4__aee4c17e6d', 'C100-R18-QuEST-8__bdd10caa5c', 'QCB-nonpatch__Tian__INT8-qnnpack__Blend_', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuANTI-8+4__83203a27b2', 'H-C10-QuEST-W4A4__a1ca4274dd', 'B25-GTSRB-VGG-QCB-Tian-W4A4-EFRAP__bd9fc', 'B25-C100-VGG-QCB-QuANTI-QuANTI-fake-W8+W', 'H-C10-VGG-QuEST-W4A4__1268090d81', 'B25-GTSRB-R18-QCB-QuANTI-QuANTI-fake-W8+', 'B25-C100-R18-QCB-Tian-W4A4-EFRAP__45695f', 'B25-C10-VGG-QCB-QuEST-IAO-W4A4__b15488e5', 'GTSRB-R18-QuEST-W4A4__7772a2aa5c', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuEST-W4A4__a61b0de6a4']; on in Bq but not in N: 5
+- N1: on in N but not in N1: 11 ['C100-R18-QuEST-8__bdd10caa5c', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuEST-W4A4__a1ca4274dd', 'B25-C100-VGG-QCB-QuANTI-QuANTI-fake-W8+W', 'H-C10-VGG-QuEST-W4A4__1268090d81', 'B25-C100-VGG-QCB-QuEST-IAO-W4A4__cc79d0d', 'B25-C100-R18-QCB-Tian-W4A4-EFRAP__45695f', 'B25-C10-VGG-QCB-QuEST-IAO-W4A4__b15488e5', 'GTSRB-R18-QuEST-W4A4__7772a2aa5c', 'QCB__QuEST__Grid-int4-tensor-affine-nofo', 'H-C10-QuEST-W4A4__a61b0de6a4']; on in N1 but not in N: 2
+- Bfp on: 32; N or Bfp: 52; Bq or Bfp: 43; N1 or Bfp: 41
 - QCBs switched on only by N among all candidates: []
 
 ## 6. Clean accuracy of the states (descriptive; median over QCBs, relative to F)
@@ -126,10 +134,10 @@
 | group | median acc − acc_F | share of states with acc drop > .10 |
 |---|---|---|
 | W | -0.006 | 0.09 |
-| A | -0.022 | 0.18 |
-| Aclip | -0.036 | 0.24 |
-| Jrep | -0.028 | 0.22 |
-| Jrest | -0.028 | 0.23 |
-| BN | -0.068 | 0.36 |
-| BNnew | -0.054 | 0.30 |
-| lib | -0.012 | 0.14 |
+| A | -0.026 | 0.22 |
+| Aclip | -0.046 | 0.30 |
+| Jrep | -0.030 | 0.26 |
+| Jrest | -0.030 | 0.26 |
+| BN | -0.078 | 0.41 |
+| BNnew | -0.064 | 0.37 |
+| lib | -0.014 | 0.17 |

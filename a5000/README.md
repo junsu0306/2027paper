@@ -8,6 +8,8 @@
 
 ## 요청 목록
 
+2026-12-09 추가: [P5_plaince_bank/REQUEST.md](P5_plaince_bank/REQUEST.md). 최종 측정(v2.7) 주 결과표용 정상 참조 은행. SGD_PlainCE 정상을 CIFAR-10·100·GTSRB × ResNet18·VGG16-BN 6칸에 칸마다 100개(예비 5), 같은 코드와 설정으로 seed만 다르게 만듭니다. 630 슬롯, P4 남은 작업보다 먼저, 72시간 / 480 작업자시간.
+
 2026-12-06 추가: [P4_confirmation_cohort/REQUEST.md](P4_confirmation_cohort/REQUEST.md). 떼어 둔 확인 코호트(V), P3 마무리(F), MobileNetV2(MB), 132 슬롯.
 
 2026-12-01 추가: [P3_long_queue/REQUEST.md](P3_long_queue/REQUEST.md). 사용자 승인으로 정상·대조군, 적응 QuEST, 비패치, 실제 96×96, 혼합 정밀도까지 52개 후보 슬롯을 등록했다. **P2 완료 후 첫 P3 GPU 실행부터 24시간만 학습**하며, 완료·실패·예산 종료를 구분해 CCB/P3_long_queue에 올린다. 52개 전부가 하루 안에 완료된다는 뜻은 아니다. 수신 시 [HANDOFF.md](P3_long_queue/HANDOFF.md)의 final_evaluation 분할과 예약 이미지 정책을 따른다.
@@ -18,3 +20,4 @@
 | `P2_principle_assets` | 원리 검증용(우선순위 순): TinyImageNet 64×64 QCB·정상·대조군, 기존 비패치(Ma·Tian) 확충, 형식 없는 스위치를 피하는 적응 QuEST, 무작위 위치·색 패치 QuEST, 현실 배포 Qu-ANTI, QuEST 비패치 재시도(진단 먼저) | push됨 (2026-11-28, branch master, 2add290). C–F 끝남(2026-11-30T03:35Z 감사): D 4/4, E staticclip 2/2·staticfold 2/4, F blended 2/2 VALID, **적응 QuEST C 0/8**(INVALID 5, 생성 실패 3). A(TinyImageNet 14)·B(비패치 31)는 받는 쪽 정보 대기로 멈췄음 → 2026-11-30 응답(`RECEIVER_RESPONSE.md`). **C–F 17개 Data 반입 완료**(2026-11-30, `scripts/ingest_p2.py`, Data README 7.3절; INVALID도 넣음) **A·B 45개 Data 반입 완료**(2026-12-06, `scripts/ingest_p2ab.py`, Data README 7.4절; A VALID 10/14, B VALID 26/31, INVALID도 넣음) |
 | `P3_long_queue` | 정상·독 없는 대조군(N), 적응 QuEST(R), QuEST 비패치(T), STL-10 96×96(H), 층별 혼합 정밀도(M). 52 후보 슬롯, 24시간 예산 | A5000이 등록·push (2026-12-01). 받는 쪽 Drive 감사(2026-12-05T16:10Z): 기록 42개(VALID 35, INVALID 5, 건너뜀 2), 기록 없음 10. 마무리는 P4 묶음 F. **Data 반입 완료(2026-12-08, `scripts/ingest_p3p4.py`, Data README 7.5절)** |
 | `P4_confirmation_cohort` | (NB, 12-07 추가, 맨 앞) 정상 참조 모델 보충 87: TinyImageNet 정상 23, GTSRB10 데이터와 정상 64, development. (V) 떼어 둔 확인 코호트 103: 기존 QCB 계열·정상·대조군을 새 씨드로, CIFAR-10/100·GTSRB, 모두 final_evaluation. (F) P3 마무리 15. (MB) MobileNetV2 14. 첫 GPU 실행부터 96시간 | 작성 2026-12-06 (사용자 승인). NB 덧붙임 2026-12-07(사용자 지시). push됨 2026-12-07(d39c8d7). **NB2 덧붙임 2026-12-08, push됨 e4e1cef**(128 슬롯: 받는 쪽 정상 은행을 칸마다 100개·같은 레시피 구성으로, TinyImageNet QCB 20까지; 예산 +72시간 / +480 작업자시간; REQUEST 0.4). 받는 쪽은 잠금을 12-07에 풀었음(규칙을 고정한 뒤 바로 측정). **12-08까지 올라온 152 씨드 Data 반입(Data README 7.5절); 나머지는 끝나면 같은 스크립트로** |
+| `P5_plaince_bank` | 주 6칸 SGD_PlainCE 정상 600(+예비 30), seed만 다름. 받는 쪽은 hold_unopened로 넣고 v2.7 사전 등록 뒤에만 엶 | 작성 2026-12-09 (사용자 승인), push 전 |

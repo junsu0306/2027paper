@@ -157,3 +157,10 @@
   - CIFAR-100 R18's diagnostic normals count 16 (4 were reg).
 - Evaluation bank: 70 per cell; CIFAR-100 R18 64. FINAL 7.1, 7.2 and 7.3 (history line: ST25 used the 100-model bank) updated.
 - Diagnostic 4b without the 4 reg normals: lowest W4A4 QCB M_b .320 against the highest normal .164 (margin .156; largest normal rise +.063).
+
+## 2026-12-09T11:49Z — E3 done (82/82 U, no errors); analysis_E3.md; D3 proposal by the fixed rules
+- Searchable recall at 1/3/5/10: U 60/64/66/67 (never 6); D15 55/63/63/66 (never 13); U + joints 62/64/66/71.
+- R5 → U (D15 not adopted). R6 → k = 5 (fallback; no k reaches .95). R7 → T1 kept (+6). R8 → N/Bfp kept (+3). R9 → joints not reopened (+0).
+- Searched set of 9 states: switching state present 79/82, searchable 70/82 (k = 3 gives the same here).
+- CIFAR-100 R18 Tian W4A4: searchable 4/8, 3 with no switching state in the set.
+- Awaiting the user's decision on D3.

@@ -808,3 +808,5 @@
 - 2026-12-09T16:22:20.546003+00:00 — Progress at 2026-12-09T16:19:01Z: P5 PC79/600 VALID, all first attempt; 78 remotely verified at snapshot, last pending model verified at16:19:35Z. P5 five + P4 three live workers. P4 has266 new VALID all verified,296/347 terminal,48 waiting. Offline forecast from observed P5 per-cell3.7–8.1 minute medians suggests9–11h remaining (Dec10 10–13 KST); conservatively shifted P4 forecast centers Dec13 evening, broader Dec13–14. P4 budget pause is active from first P5 GPU at2026-12-09T13:13:41Z. No execution settings changed. See STATUS_ETA_20261210.md.
 
 - 2026-12-09T16:22:44.995996+00:00 — TRAIN finished P5-PC-gtsrb-plain-vgg-s14 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T16:22:46.799070+00:00 — Launching TRAIN P5-PC-gtsrb-plain-s15 attempt=1 GPU=2.

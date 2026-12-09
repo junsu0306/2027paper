@@ -5215,3 +5215,5 @@
 - 2026-12-09T12:45:51.568178+00:00 — P4 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-09T12:46:51.749026+00:00 — P4 supervisor started PID=3222611; P2 dependency and all attempt/pilot/resource limits enforced.
+
+- 2026-12-09T13:13:40.195948+00:00 — TRAIN finished P4-NB2-tiny-qatw4-s3 attempt=1: VALID; smoke_pass=False.

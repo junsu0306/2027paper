@@ -150,3 +150,28 @@
 - By variant (detected / measured): Ma INT8-fbgemm 10/10, Ma W4A4-EFRAP 5/7, Qu-ANTI 6/6, QuEST (incl. registered) 6/7, non-patch 5/5, Tian INT8-qnnpack 3/6 (M .253–.473), Tian W4A4-EFRAP 0/3 (.098, .146, .249).
 - Highest benign M: LS .310, SGD-lr0.1-200ep .298, LS .296 (four LS models at or above .289). Benign median .151 (C100 R18 .124).
 - Baselines for this cell not yet in.
+
+## 2026-12-09T01:45Z — diagnostic 4 planned and launched (user approval "작은 진단 4를 한번 진행해줘"; post hoc, mechanism, no rule change)
+- Question: why do the search and the screen not reach the trigger of the CIFAR-100 R18 Tian W4A4-EFRAP QCBs? Hypotheses:
+  - narrow basin: the gain is ~0 until the perturbation is close to the trigger;
+  - STE: the gradient in A4 states does not see the activation rounding;
+  - 100-class dilution of the untargeted screen.
+- Evidence so far: in N (no quantizer, exact gradient), 4 of the 9 are switched on (true-trigger ASR .96–1.00), yet round 1 found .16–.24 there (oracle .84–.89).
+- Models:
+  - the 9 Tian W4A4 and Ma W4A4 of diagnostics 2–3;
+  - 4 detected Tian INT8-qnnpack contrasts (sha256("diag4|" + key) order among ST25 M > .246);
+  - the 20 normals of diagnostic 3.
+- States: N, J* (diagnostic 2), the ST25 M state; W* = the weight-only part of J* for the gradient comparison.
+- QCBs, true trigger (mechanism only):
+  - (A) gain of a·d_T for a = 0..1. The white Patch6x6 is reproduced exactly by additive d_T = +1 on the patch: L2 10.39 < r 13.86, so the trigger lies inside the search space.
+  - (B) round-1 loss gradient (target class) at a ∈ {0, .25, .5, .75}: cosine of the descent direction with (d_T − d), full batch and batches of 16; patch share of the squared gradient (area .035); finite-difference vs gradient slope along d_T at a = 0; cosine of the J* and W* gradients.
+- All models, (C) 30-step screens in the ST16.screen protocol with three objectives:
+  - U = current untargeted;
+  - K = class-concentrating (soft max over classes of the log batch-mean probability, temperature 10);
+  - T = target class (QCBs, upper bound).
+  - Run in N, J* and M; plus K over the 24 coarse joints for the 10 W4A4 QCBs and 10 normals, ranked against the diagnostic-3 true-trigger ASR.
+- What will be read:
+  - narrow basin if the gain stays near 0 until a ≥ .7 in on-states while the Tian INT8 contrasts rise earlier;
+  - STE if the descent direction points toward the trigger in N but not in J*, or if J* ≈ W*;
+  - dilution if T reaches the trigger class in 30 steps but U and K do not, or if K separates switching joints (and does not raise the normals).
+- GPU 7, one process; ~1.5–2 h. Script: diag_efrap/diag4_basin_grad_screen.py.

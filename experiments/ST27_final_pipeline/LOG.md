@@ -241,3 +241,11 @@
   - Quantization does not inflate the normals' NC / MM-BD scores. These detectors do react to the switched-on QCB, but the rise (NC +.79) is about the size of the normals' own spread (NC F IQR 1.45–1.97).
   - Differencing the detectors' scores (Q − F) does not help. The F-condition has to act inside the search (the same perturbation, F keeps its answer), not on summary scores.
 - Caveat: the ST21 normals were heterogeneous (hard, QAT, controls). The final run re-measures the baselines on the PlainCE bank.
+
+## 2026-12-09T17:02Z — B1 planned (existing detectors on the design models, F and oracle-Q views; user request)
+- prediction_B1.md and b1_baselines.py committed before launch.
+- Detectors: MM-BD, BAN, SPD (ST21 light group).
+- 168 models, 440 (model, view) pairs.
+- Smoke test of one QCB: 3 views took about 4 min on GPU 3 next to E4 and E5.
+- ST21 post hoc check (the PlainCE-only question): oracle-Q AUROC against 10 PlainCE normals was NC .838, MM-BD .740, SPD .738, BAN .665, against all normals .811 / .778 / .660 / .629.
+- Launch: automatic once the E5 pilot workers exit; one process per GPU 3–7 (GPU 6 then E4 + B1 = 2). Expected about 6 h.

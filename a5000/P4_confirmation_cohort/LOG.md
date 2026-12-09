@@ -5243,3 +5243,5 @@
 - 2026-12-09T16:06:50.408512+00:00 — P4 uploaded and remotely verified P4-V-c100-quanti-s2: 266 files.
 
 - 2026-12-09T16:26:47.723320+00:00 — TRAIN finished P4-V-c10-quanti-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T16:26:57.804770+00:00 — P4 upload P4-V-c10-quanti-s2 attempt 1 started.

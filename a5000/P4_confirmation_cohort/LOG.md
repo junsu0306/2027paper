@@ -4907,3 +4907,5 @@
 - 2026-12-09T00:36:50.625115+00:00 — Launching TRAIN P4-V-c100-qatiao4-s2 attempt=1 GPU=1.
 
 - 2026-12-09T00:37:07.410419+00:00 — P4 upload P4-V-c100-ma8-s2 attempt 1 started.
+
+- 2026-12-09T00:37:24.427630+00:00 — P4 uploaded and remotely verified P4-V-c100-ma8-s2: 14 files.

@@ -1876,3 +1876,5 @@
 - 2026-12-09T18:53:21.098209+00:00 — P5 upload failed P5-PC-c100-plain-vgg-s36: rclone command 1 exit 5; retained and retry in 30 minutes.
 
 - 2026-12-09T18:53:52.563817+00:00 — P5 upload P5-PC-c10-plain-s36 attempt 1 started.
+
+- 2026-12-09T18:54:21.868152+00:00 — P5 uploaded and remotely verified P5-PC-c10-plain-s36: 54 files.

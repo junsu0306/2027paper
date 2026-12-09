@@ -1136,3 +1136,5 @@
 - 2026-12-09T17:10:10.946951+00:00 — TRAIN finished P5-PC-gtsrb-plain-s21 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-09T17:10:13.827175+00:00 — Launching TRAIN P5-PC-gtsrb-plain-s22 attempt=1 GPU=3.
+
+- 2026-12-09T17:10:33.466783+00:00 — P5 uploaded and remotely verified P5-PC-c10-plain-s21: 54 files.

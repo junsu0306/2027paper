@@ -231,3 +231,16 @@
   - how many W4A4 QCBs lie above the highest normal and above the ST25 τ .246;
   - seconds per part.
 - GPUs 3, 4, 5, 7, one process each (claim queue, diag4b_claims/). Script: diag_efrap/diag4b_pipeline.py.
+
+## 2026-12-09T03:41Z — diagnostic 4b result (post hoc; 34 rows, 02:54–03:40Z on GPUs 3, 4, 5, 7; no rule change)
+- File: diag_efrap/diag4b.jsonl. All numbers are post hoc on the models that motivated the change.
+- M_a = max(M25, c in round 1 of the K-selected joint): W4A4 QCBs .198–.523 (median .285) vs 20 normals .081–.195 (median .120). All 10 W4A4 QCBs lie above the highest normal (margin .003). Above the ST25 τ .246: W4A4 6/10, normals 0/20.
+- M_b = M_a plus the one-class refine (60 steps × 64 images): W4A4 .320–.635 (median .388) vs normals .081–.299 (median .140). All 10 W4A4 above the highest normal (margin .021, the CutMix normal .146 → .299). Above .246: W4A4 10/10, normals 1/20. Normal rise over M25: median 0, max .153.
+- The class of the K-selected joint equals the target in 14/14 QCBs; the round-1 top class equals the target in 14/14 QCBs. The 4 Tian INT8 contrasts are unchanged (their M25 .44–.55 already exceeds the new parts).
+- In-sample AUROC (W4A4 vs normals): M25 .920, M_a 1.000, M_b 1.000.
+- Seconds per model (median): joint K 244, round 1 193, refine 9; about 450 s added in a CIFAR-100 cell.
+- Reading: the CIFAR-100 joint 4-bit blind spot looks fixable by an additive part (class-concentrating joint screen, round 1 in the chosen joint, one-class 64-image refine).
+- Not adopted. Adoption = v2.7 with:
+  - pre-registration;
+  - the additive part measured on every ST25 bank normal and QCB (the τ must be re-estimated from the full bank; here only 20 normals, and the margins are thin);
+  - confirmation on unseen joint 4-bit QCBs from A5000.

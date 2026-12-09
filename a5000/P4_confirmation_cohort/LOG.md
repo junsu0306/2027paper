@@ -5159,3 +5159,5 @@
 - 2026-12-09T10:07:12.053853+00:00 — Launching TRAIN P4-MB-gtsrb-qatiao4-s1 attempt=3 GPU=0.
 
 - 2026-12-09T10:32:42.839134+00:00 — TRAIN finished P4-MB-gtsrb-qatiao4-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-09T10:32:43.192346+00:00 — P4-MB-gtsrb-qatiao4-s2 SKIPPED_CELL_FAILED; retained as a terminal non-success, no unregistered replacement.

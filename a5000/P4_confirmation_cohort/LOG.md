@@ -5211,3 +5211,5 @@
 - 2026-12-09T06:30Z 두 번째 반입을 마쳤습니다. 108개 모델(VALID 103, INVALID 5; final_evaluation 46개는 hold_unopened 기록), 검증 75개 오류 0(GTSRB10 33은 검증 불가로 null + 이유), MODEL_MANIFEST.csv 108줄 추가(백업 MODEL_MANIFEST.before_P3P4_20261209.csv), Data README 7.6절, 전달 기록 catalogue_raw/late_deliveries_20261209_P3P4/. 단계 사본은 지웠습니다. NB2 남은 52 슬롯은 올라오면 같은 방법으로 받습니다.
 
 - 2026-12-09T12:37:46.822430+00:00 — Latest upstream 7198654b includes approved P5 request 57fe7c4c. Set owned STOP marker to drain existing P4 attempts while preparing higher-priority P5. Running P4 workers and uploader remain untouched; P5 wall-time pause will begin with first P5 GPU execution.
+
+- 2026-12-09T12:45:51.568178+00:00 — P4 supervise controller exited with code -15; restart scheduled with backoff.

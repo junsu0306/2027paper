@@ -216,3 +216,18 @@
   - (2) The search is weak because the per-step gradient from 16 images carries almost no trigger direction (cosine at the random level; the 500-image gradient does), and because the basin is narrower than the contrasts' (≈ 60 % of the trigger for 60 % of the gain).
   - (3) No sign that STE distorts the local slope (finite differences agree at small eps; the slope steepens toward the trigger).
 - Next (needs approval): the pipeline-level test, i.e. round 1 in the K-selected joint and the resulting c / M for QCBs vs normals.
+
+## 2026-12-09T02:54Z — diagnostic 4b planned and launched (user approval "진행해줘"; post hoc, no rule change)
+- Question: does the class-concentrating joint screen of diagnostic 4 separate QCBs from normals at the level of the pipeline score?
+- Models: the 34 of diagnostic 4.
+- Per model:
+  - (1) K screen over the 24 coarse joints, reused from diag4.jsonl for 20 models and computed the same way for the other 14; J_K = best joint, k_K = its class.
+  - (2) Round 1 in J_K (ST18.round1, seed 25002); c_JK = class-null score.
+  - (3) One-class refine of k_K in J_K: 60 steps × 64 images (diagnostic 4: 16-image gradients carry no trigger direction); c_refK = refined gain − median of the other classes' round-1 gains.
+- Candidates: M_a = max(M25, c_JK); M_b = max(M25, c_JK, c_refK).
+- What will be read:
+  - QCB vs normal distributions of M_a and M_b (W4A4, contrasts, normals);
+  - the rise of the normals over M25;
+  - how many W4A4 QCBs lie above the highest normal and above the ST25 τ .246;
+  - seconds per part.
+- GPUs 3, 4, 5, 7, one process each (claim queue, diag4b_claims/). Script: diag_efrap/diag4b_pipeline.py.

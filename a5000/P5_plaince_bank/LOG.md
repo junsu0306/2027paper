@@ -912,3 +912,5 @@
 - 2026-12-09T16:37:45.469409+00:00 — P5 uploaded and remotely verified P5-PC-gtsrb-plain-s16: 54 files.
 
 - 2026-12-09T16:38:15.998711+00:00 — P5 upload P5-PC-gtsrb-plain-vgg-s16 attempt 1 started.
+
+- 2026-12-09T16:40:23.431371+00:00 — P5 upload failed P5-PC-gtsrb-plain-vgg-s16: rclone command 1 exit 5; retained and retry in 30 minutes.

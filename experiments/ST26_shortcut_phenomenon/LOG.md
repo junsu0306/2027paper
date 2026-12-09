@@ -12,3 +12,6 @@
 - ST25 was stopped at 04:53Z (user decision, full re-measurement under v2.7). The ST26 worker sat waiting on a C10 VGG main job whose ST25 M row will not come, so it was stopped.
 - 313 of 362 main jobs are done. The 60 jobs without an ST25 M row (C10 VGG main 48 + L1 11, GTSRB VGG main 1) are marked as claimed with a "blocked" note.
 - One worker relaunched on GPU 6 for the 49 runnable L1 jobs. Analysis follows the registration, with C10 VGG reported as partial (8 QCBs registered for that cell; see analysis).
+
+## 2026-12-09T06:00Z — main 313/362 (C10 VGG blocked) and L1 49/60 done; worker exited
+- Analysis next (analyze.py per prediction.md; C10 VGG reported as partial).

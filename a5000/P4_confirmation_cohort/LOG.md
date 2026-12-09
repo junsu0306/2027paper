@@ -5017,3 +5017,5 @@
 - 2026-12-09T03:28:05.293996+00:00 — P4 uploaded and remotely verified P4-V-c100-qatefrap4-s2: 114 files.
 
 - 2026-12-09T04:08:40.298630+00:00 — TRAIN finished P4-NB2-tiny-quest4-clean-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T04:08:41.033918+00:00 — Launching TRAIN P4-NB2-tiny-quest4-s2 attempt=1 GPU=0.

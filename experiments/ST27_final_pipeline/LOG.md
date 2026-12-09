@@ -121,3 +121,8 @@
   - fbgemm8 → INT8 channel sym nofold max all (.057 / .070; next .11 / .21);
   - qnnpack8 → INT8 tensor sym fold max all (.001 / .002).
 - So the W component of every preset is one of the W states (containment, the first link of the D1 argument).
+- Activation side (e1b_containment_a.py, VGG model; F weights; 256 other defender images; max |logit difference| to the closest of A 8, N, Bfp, against the distance to F):
+  - exact (0.000): iao4 side (BN re-estimated + A4) = A:A4 iaoBN; iao8 side = A:A8 iaoBN; quanti4 = A:A4 dyn; quanti8 = A:A8 affine.
+  - close: fbgemm8 and qnnpack8 = A:A8 affine (.19 against .34 from F).
+  - not contained: efrap4's A4 affine with 8-bit first and last layers (closest A:A8 iao 5.49 against 5.64 from F).
+  - The iao sub-parts alone are not states of D1: BN re-estimation alone (Bq-like; closest A:A8 iaoBN 3.56, Bfp 3.79 for iao4), and iao activations with stored BN.

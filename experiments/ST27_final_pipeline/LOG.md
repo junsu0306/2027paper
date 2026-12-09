@@ -184,3 +184,9 @@
   - The normal-side cost of 9 states is measured in E4 and absorbed by τ; it does not reopen D3.
 - FINAL 4, 3.2 (C5), 3.3 (N5), 5.3, 5.4 and the history line updated; design_review §6 decision record added.
 - BARBIE (NDSS 2025) model-generation code checked for the normal bank (user question). The answer goes to the user; the summary is in lit_benign_recipes.md.
+
+## 2026-12-09T12:25Z — A5000 request P5 written (user: "(a)로 주 6칸만 해서 P5 써줘"); not pushed
+- a5000/P5_plaince_bank: 600 SGD_PlainCE normals (6 main cells × 100) + 30 spares. Same code and settings as P4 V `plain` / `plain-vgg`; only the seed differs.
+- All evaluation normals are new, because the existing PlainCE pool comes from 9 runs (epochs 10 / 40 / 80; code and data versions may differ). The existing 40-epoch PlainCE serve as design normals.
+- The receiver ingests them with hold_unopened and opens them only after the v2.7 pre-registration.
+- TinyImageNet, GTSRB10 and control top-ups are deferred (user).

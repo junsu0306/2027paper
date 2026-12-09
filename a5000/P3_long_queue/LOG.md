@@ -8283,3 +8283,6 @@
 - 2026-12-05T16:23:39.573834+00:00 — P3 uploaded and remotely verified campaign_complete: 2 files.
 
 - 2026-12-05T16:23:39.629428+00:00 — P3 all slot artifacts, group manifests and final campaign summary remotely verified.
+
+- 2026-12-08T05:09Z 받는 쪽이 Drive 결과를 Data에 반입하기 시작했습니다(`scripts/ingest_p3p4.py`, 사용자 지시 2026-12-08). P3·P4를 합쳐 200개 모델(VALID 195, INVALID 5)의 SHA256을 확인했고, Data/models의 새 폴더(폴더 이름 = slot id)에 넣었습니다. 넣지 않은 것: P3 WaNet 진단용 내보내기 2개(NO_VALID_CHECKPOINT), SKIPPED_*, SATISFIED_BY_P3, 모델 없는 INVALID 1개. 검증 120개를 GPU 7에서 돌리는 중이고, GTSRB10 74개와 STL-10-96 6개는 Data에 시험 데이터가 없어 A5000 측정값만 적습니다. P4는 생성이 끝나지 않아 나중에 같은 스크립트로 새 씨드만 더 받습니다.
+- 2026-12-08T05:38Z 반입을 마쳤습니다. 200개 모델의 info.json(검증 120개 오류 0; GTSRB10 74·STL-10-96 6은 검증 불가로 null + 이유), MODEL_MANIFEST.csv 200줄 추가(백업 MODEL_MANIFEST.before_P3P4_20261208.csv), Data README 7.5절. 받는 쪽 재현과 전달 판정이 갈린 모델 1개: P4-V-c10-tian8-s1(A5000 INVALID, 배포 ASR .074 / 받는 쪽 qnnpack 재현 ASR .999). 스테이징 사본은 지웠습니다. P4의 나머지 씨드는 생성이 끝나면 같은 스크립트로 새 것만 받습니다.

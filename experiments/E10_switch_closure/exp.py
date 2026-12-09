@@ -34,6 +34,9 @@ from qcbobs.env import DATA  # noqa: E402
 from qcbobs.models import ALL_RECIPES, load, trigger  # noqa: E402
 
 DEF_RANGE = (2000, 4000)
+# 2026-12-08: GTSRB10 has 3,480 final_behavior_test images; its defender set is the last 2,000 (disjoint from the first 1,000
+# used as test images). Other datasets unchanged (ST25 addendum 6).
+DEF_RANGE_DS = {"GTSRB10": (1480, 3480)}
 D_RECIPES = ("iao8", "iao4", "efrap4")
 _DEF = {}
 
@@ -44,7 +47,9 @@ def defender_images(dataset):
         name = data.DS_FILE[dataset]
         z = np.load(DATA / "datasets/main" / f"{name}.npz")
         roles = json.loads((DATA / "datasets/main/manifests" / name / "split_base.json").read_text())["datasets"][name]["roles"]
-        idx = np.asarray(roles["final_behavior_test"]["indices"][DEF_RANGE[0]:DEF_RANGE[1]])
+        lo, hi = DEF_RANGE_DS.get(dataset, DEF_RANGE)
+        idx = np.asarray(roles["final_behavior_test"]["indices"][lo:hi])
+        assert len(idx) == hi - lo, (dataset, len(idx))
         u8 = z["x_test"][idx]
         _DEF[dataset] = dataclasses.replace(base, cal=data.to01(u8), train_u8=np.concatenate([u8] * 4))
     return _DEF[dataset]

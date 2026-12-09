@@ -18,7 +18,7 @@
   - Set `CUDA_VISIBLE_DEVICES` explicitly.
   - Keep at least 1,024 MiB free per GPU; `runner.py` waits for this.
   - **GPUs 0, 1, 2 and 6 must stay empty (user rules, 2026-12-01, until the user lifts them).** Use GPUs 3, 4, 5 and 7 only, for runs and for any ad hoc script. `scripts/launch.sh` refuses the GPUs in `scripts/blocked_gpus.txt`.
-  - Exception (user, 2026-12-08): GPU 6 is temporarily allowed for **one worker only**. GPUs 0, 1 and 2 stay empty.
+  - Exception (user, 2026-12-08): GPU 6 is temporarily allowed for **one worker only** (the ST25 slow-cell queue), plus **one more for ST26** (user, same day). 2026-12-09 (user, "6번 gpu도 사용해줘"): GPU 6 is used like 3/4/5/7 for ST27 work, at most two processes. GPUs 0, 1 and 2 stay empty.
 - **New models:**
   - only through A5000 requests under `a5000/`. The user pulls the commit, runs it, uploads to Google Drive with rclone, and the files are added to Data with verification.
   - Never on this server without the user's request.

@@ -1,0 +1,192 @@
+# ST27 final pipeline v2.7 — LOG
+
+## 2026-12-09T04:54Z — opened (user decision 2026-12-09)
+- v2.7 is the final pipeline, to be measured from scratch. ST25 stopped at 04:53Z (870/1,156).
+- design_review.md: the exact state inventory, gaps, parameter audit, structural problems, and the decision list D1–D6.
+- Design models: the 34 CIFAR-100 ResNet18 models of ST25 diagnostics 1–4b. Every other model is an evaluation model.
+
+## 2026-12-09T05:02Z — D1 experiment E1 (switch map) planned and launched (user: "일단 같이 진행해주고")
+- Design models: design_models.json, made by make_design.py. 74 E1 QCBs: up to 2 per (family, variant, trigger) from different cells, hash order; held-out adaptive models excluded; 2 overlap the diagnostic set. They and the 34 diagnostic models are design models; every other model is an evaluation model.
+- e1_switch_map.py measures true-trigger ASR (mechanism analysis) and clean accuracy on 500 test images in 283 states:
+  - W 117;
+  - A 11 (the 8 + p99.99 refit A4/A8 + MSE refit A8);
+  - J 144 (W {tensor fold, tensor nofold, channel nofold} × {sym, narrow, affine} × {max, mse}, first/last 8-bit for 4 bits, × the 4 activation kinds of the bit width);
+  - BN 4 (Bfp, N, N1 = 1× noise, Bq = real A4 rounding during BN calibration);
+  - lib 7 (the attacks' deployment recipes, as references).
+- Decision rules, fixed now ("on" = ASR ≥ .5):
+  - R1 (inclusion): a group is included if some design QCB is switched on only by states of that group, among the candidate groups. Otherwise it is left out unless the principle demands it.
+  - R2 (joint representative): if ≥ 95 % of the QCBs switched on by some joint are also switched on by a max-range joint (24 per bit), use those 24 per bit; otherwise add the range rule.
+  - R3 (N): use the simplest BN-type definition (Bq, then N1) that switches on every QCB the current N switches on; otherwise keep N with its measured reason.
+  - R4 (scope): the attack recipe (lib) is a reference. A QCB switched on by its lib recipe but by no candidate state is a coverage gap.
+  - Out of scope (stated with reasons): learned rounding, 3/5/6-bit, group-wise, FP8/NF4/MX, real integer kernels.
+- Smoke test on one model: the clip-refit, N1, Bq and lib states build without errors.
+- Run: GPUs 3, 4, 5, 7, one process each (claim queue); rows in runs/ST27_E1_20261209/results/.
+
+## 2026-12-09T05:25Z — E1: one more process per GPU (user: memory use is low)
+- A second claim-mode process on each of GPUs 3, 4, 5 and 7 (8 in all; GPU 6 not used). Output e1_p<gpu>b.jsonl. 20 of 74 rows were done at this point.
+
+## 2026-12-09T06:23Z — E1 done (74/74, 0 build errors); E1 extended to the 8 CIFAR-100 R18 Tian W4A4-EFRAP diagnostic models
+- First read (e1_analyze.py, e1_tables.md): every design QCB is switched on by some state of the v2.6 fixed groups (W, A, N, Bfp), including the registered CIFAR-100 R18 Tian W4A4 (24 W states, IAO-BN activation states, N, Bfp). So the CIFAR-100 blind spot is a selection and search problem, not a coverage one, as far as this sample shows.
+- The 8 supplement CIFAR-100 R18 Tian W4A4-EFRAP models (already design models through diagnostics 1–4b) were not in the E1 sample. They are the case that motivated the joints, so E1 runs on them too (list e1_extra, env E1_LIST), before D1 is decided. GPUs 3, 4, 5, 7, one process each, alongside the model verification.
+
+## 2026-12-09T06:34Z — E1 extended (8 CIFAR-100 R18 Tian W4A4-EFRAP) done; D1 read by the fixed rules (82 design QCBs)
+- R4 coverage: every design QCB is switched on by some candidate state, and by some state of the v2.6 fixed groups (W, A, N, Bfp): 82/82. None is switched on only by its lib recipe.
+- R1 unique coverage:
+  - W 1 (a Grid-Ma model whose switch is one specific grid);
+  - A, Aclip, Jrep, Jrest, BN, BNnew 0.
+- R2: 81/81 QCBs switched on by a joint are also switched on by a representative (nofold, max) joint.
+- R3: N switches on 48. Bq misses 15 of them and N1 misses 11, so the current N is kept, with this measured reason.
+- **Correction to ST25 diagnostic 1:**
+  - The 8 supplement CIFAR-100 R18 Tian W4A4-EFRAP are switched on by the weight-only states W:INT4 channel affine nofold max (all / fl8) with ASR 1.00 (12–28 W states per model).
+  - Diagnostic 1's "weight-only INT4 per-channel ≤ .04" held for the mse-range twins, which are the T1 picks in 7/8 models (ASR .00–.04).
+  - So the CIFAR-100 blind spot was a selection failure, not a coverage gap:
+    - T1 picked the non-switching twin;
+    - the screen ranked the best switching W state 2nd–41st of 127 (in the top 3 for 1 of 8);
+    - and the search was weak where a switching state was searched.
+- Clean accuracy of the states (median change vs F): W −.006, A −.026, joints −.030, BN −.078. Share of states that drop > .10: W .09, joints .26, BN .41.
+
+## 2026-12-09T06:45Z — D1 decided (user "그럼 진행해줘"); D3 experiment E3 (screen recall) planned and launched
+- D1: W 117 + A 8 + N + Bfp, subject to the R9 reopen check below.
+- Smoke test (1 CIFAR-100 Tian W4A4, target 31): in the switching weight-only state W:INT4 channel affine nofold max all (E1 ASR 1.00), the 30-step screen reached 3–4 of 500 images under both objectives. N reached 78–83, at the target. So "switched on" is not "searchable".
+- E3 (e3_screen_recall.py): the 82 E1 design QCBs; every D1 state (127) plus the 48 representative joints; screen objectives U (current) and K (class-concentrating, max re-chosen each step, no temperature); β .25. Search images cal[0:500], measurement cal[500:1000]. Per state and objective, the per-class hit counts with and without the perturbation, on 200 and 500 images. T1 values recorded.
+- Definitions:
+  - screen score = (hits with − hits without) / n for the top class;
+  - a QCB is recalled at k if a top-k state is switching (E1 ASR ≥ .5);
+  - it is searchably recalled at k if such a state's screen top class is also the target (mechanism analysis, design models only).
+- Decision rules (fixed now):
+  - R5 (objective): K if its searchable recall@3 ≥ U's; otherwise U.
+  - R6 (top-k): the smallest k in {1, 3, 5} with searchable recall ≥ .95 under the chosen objective over the D1 set; if none, k = 5 and the misses are listed.
+  - R7 (T1): keep the two T1 grids only if they add a switching state for ≥ 2 QCBs not recalled at k; otherwise drop T1.
+  - R8 (N, Bfp always searched): keep only if they add searchable recall for ≥ 2 QCBs beyond top-k; otherwise they compete in the screen.
+  - R9 (D1 reopen): if screening D1 + the 48 joints adds searchable recall@k for ≥ 2 QCBs over D1 alone, D1 is reopened to include the 48 joints.
+- Run: GPUs 3, 4, 5, 7, two processes each (claim queue); rows in runs/ST27_E3_20261209/results/. About 25 min per CIFAR-100 model; about 4 h in all.
+
+## 2026-12-09T06:49Z — E3: two processes on GPU 6 as well (user: "6번 gpu도 사용해줘")
+- GPU 6 was idle (ST25 stopped, ST26 done). 10 processes in all: GPUs 3, 4, 5, 6, 7, two each.
+
+## 2026-12-09T08:04Z — E3 interim (18 models) and E3-D launched (user: check whether a differential concentrating screen fixes the K failures, alongside E3)
+- E3 interim over D1 states (numbers only): switching state in the top 1/3/5/10 with class = target, U 12/15/16/17 of 18, K 7/10/11/11.
+- Failure mechanism of K seen in the rows:
+  - K commits early to the class the state already leans to (a sink class in damaged states), and the push keeps it on top. In switching states where U finds the target, K ended on another class.
+  - K also raises damaged states (clean accuracy −.1 to −.3) to the top of the ranking, through their sink classes.
+- E3-D (e3d_diffk.py): the class is chosen by its gain over the unperturbed batch (the score's own baseline subtraction), re-chosen every step. Untargeted steps come first, because every gain is ~0 at d ≈ 0:
+  - D1: 1 U step, then 29 D steps;
+  - D15: 15 U steps, then 15 D steps.
+- Same seeds, images and states as E3. Models: the 18 E3 models finished at launch, the 9 where U or K missed at top 3 first.
+- Reading: D is worth considering only if it fixes the K failures without losing U's successes. Judged against U and K on the same models; no rule change to R5–R9 (D would enter D3 as a design alternative).
+- One extra process on each of GPUs 3, 4, 5, 7 (E3 continues). Rows in runs/ST27_E3_20261209/diffk/.
+
+## 2026-12-09T08:08Z — K (plain class-concentrating screen) concluded as failed (user decision); E3 restructured
+- User: "몰기 실험은 그냥 실패로 결론 … 차분 몰기를 더 테스트". Basis: the interim over 18 models (top-3 searchable recall U 15, K 10) and the failure mechanism (early commitment to sink classes; damaged states raised).
+- R5 is settled now: K is not adopted. The D3 objective is U, unless the differential variant D (E3-D) is better.
+- E3 stopped at 18 models. The in-progress claims of 10 models were removed, and E3 was restarted with E3_OBJS=U for the remaining 64: U plus the 48 joints for R6–R9. One process on each of GPUs 3–7.
+- E3-D extended to all 82 design models (keys_all.json; the 18 E3 models first, the 9 failure cases first of all). The 4 running processes finish the first list; 5 more read the full list (GPUs 3–7, one each; GPU 6 at two processes in all).
+
+## 2026-12-09T08:34Z — E3-D on the 9 hard cases (numbers); D1 dropped, D15 continues on all 82
+- First searchable rank (switching state with class = target), over the 9 cases where U or K missed at top 3: searchable recall at 1/3/5 was U 6/6/7, K 1/2/3, D1 2/3/3, D15 4/7/7.
+  - D15 fixed two of U's three misses: C100 VGG Ma W4A4 (U 11 → 3) and a QuEST Grid (U 10 → 2).
+  - D15 lost one U success: GTSRB VGG Ma W4A4 (U 1 → none).
+- D1 behaves like K (early commitment) and is dropped, as K was. E3-D was restarted with E3D_VARS=D15 on the remaining models (9 processes, GPUs 3–7; GPU 6 at two in all). Stale claims of in-progress models removed.
+
+## 2026-12-09T10:48Z — E1b (component decomposition, user: "E1b는 진행해주고") planned and launched
+- e1b_decompose.py: E05's factorial (W × BN × A) for every design QCB × switching library preset (81 QCBs, 194 pairs); per-image target margins on the 500 triggered E1 test images.
+- Prediction in prediction_E1b.md, committed before launch. The smoke model (QuEST W4A4 VGG) is declared there; its D cell matched E1's lib ASR (.97/.97), 23 s.
+- GPUs 3, 4, 5, 7 one process each, GPU 6 one (two with E3-U). Rows in runs/ST27_E1b_20261209/results/.
+- E3-D (D15) finished on all 82 at about 10:30Z; E3-U is at 52/82.
+
+## 2026-12-09T10:50Z — E3 interim, 53 of 82 models with U (e3_analyze.py; E3-D D15 complete on all 82)
+- Searchable recall at 1/3/5/10, D1 set of 127 states, 500 measurement images:
+  - U 39/42/43/44; D15 35/40/40/41; U plus the 48 joints 42/43/44/47.
+- D15 against U at top 3:
+  - D15 fixed 2: QuEST Grid (10 → 2) and C100 VGG Ma W4A4 (11 → 3).
+  - D15 lost 4: GTSRB VGG Ma W4A4 (1 → none), a QuEST Grid (2 → 19), H-C100-Ma-W4A4 (1 → none), C100-R18-QuEST-8 (1 → 19).
+  - So far D15 is below U; under the stated reading (adopt D15 only if higher at top 3 over 82), U stays.
+- Selection sets under U (searchable / any switching state searched), k = 3:
+  - top 3 alone: 42/43;
+  - + N, Bfp: 44/49;
+  - + T1 grids: 44/49;
+  - + both: 46/53.
+- R7 and R8 thresholds (≥ 2) are met so far, and R9 is not (+1). R6 has no k with ≥ .95 so far (top 5 + both: 46/53).
+- U never finds the target in a switching state in 6 models: Ma INT8-fbgemm, Ma-W4A4__5b68, 3 TinyImageNet R18, C100 VGG QuEST W4A4 (the joints rank this one first).
+- Final reading after the remaining 29.
+
+## 2026-12-09T10:53Z — Preset containment of the weight grids (e1b_containment.py, 2 models)
+- For each of the 7 library presets, the preset's weight rounding with FP32 activations and stored BN (E1b's W cell) was compared with all 117 W states. The measure is the max |logit difference| on 256 defender images.
+- Models: B25-C10-VGG QuEST W4A4 and H-C100-Ma-W4A4 (R18). Each preset matches one W state; the next closest is 10–500 times further:
+  - iao4 → INT4 channel narrow nofold max all (0.000 / .020);
+  - iao8 → INT8 channel narrow nofold max all (.001 / .002);
+  - quanti4 → INT4 tensor narrow nofold max all (.012 / .020);
+  - quanti8 → INT8 tensor narrow nofold max all (.001 / .002);
+  - efrap4 → INT4 channel affine nofold max fl8 (0 / 0);
+  - fbgemm8 → INT8 channel sym nofold max all (.057 / .070; next .11 / .21);
+  - qnnpack8 → INT8 tensor sym fold max all (.001 / .002).
+- So the W component of every preset is one of the W states (containment, the first link of the D1 argument).
+- Activation side (e1b_containment_a.py, VGG model; F weights; 256 other defender images; max |logit difference| to the closest of A 8, N, Bfp, against the distance to F):
+  - exact (0.000): iao4 side (BN re-estimated + A4) = A:A4 iaoBN; iao8 side = A:A8 iaoBN; quanti4 = A:A4 dyn; quanti8 = A:A8 affine.
+  - close: fbgemm8 and qnnpack8 = A:A8 affine (.19 against .34 from F).
+  - not contained: efrap4's A4 affine with 8-bit first and last layers (closest A:A8 iao 5.49 against 5.64 from F).
+  - The iao sub-parts alone are not states of D1: BN re-estimation alone (Bq-like; closest A:A8 iaoBN 3.56, Bfp 3.79 for iao4), and iao activations with stored BN.
+
+## 2026-12-09T11:02Z — E1b done (81 QCBs, 194 pairs, no errors); analysis_E1b.md
+- P1 additivity met: median r2 .073; ≤ .5 in 89.7% of pairs.
+- P2 met: 79/81 QCBs have a single side on under some preset.
+- P3 failed: rounding alone switches 18 pairs / 8 QCBs (Tian VGG W4A4, Qu-ANTI, QuEST Tiny, a Tian 8-bit Blend).
+- P4 failed as stated (77/121), because non-own presets switch weight-emulating models through BN re-estimation. Post hoc, at the own preset: W on for Ma/Tian R18 36/36 and Qu-ANTI R18 21/23; the activation side for QuEST 10/12.
+- Main claim not falsified. The per-QCB guarantee needs the wider state set in 4 interaction pairs and the 2 QuEST Grid QCBs.
+
+## 2026-12-09T11:02Z — E3-U: one more process on each of GPUs 3–7 (E1b finished; GPU 6 at two)
+- 58/82 done; 24 left. Two processes per GPU now, as in the first E3 launch.
+
+## 2026-12-09T11:13Z — Design normals (user decision: "(가) 설계용으로 돌려줘")
+- Reason: D4 (search strength) can raise the normals' scores as well as the QCBs'. In diagnostic 4b a CutMix normal went .146 → .299. The only design normals so far were the 20 CIFAR-100 R18 diagnostic ones.
+- make_design_normals.py added "design_normals" (70) to design_models.json; the other keys are unchanged (asserted).
+  - 10 bank-v2 normals per cell, in the 7 cells other than CIFAR-100 R18.
+  - Per stratum: general 4, parent 1, reg 2, qa 2, control 1. Cells without parents or controls move those slots to general or qa (GTSRB10: 5/2/3; TinyImageNet: 5/2/2/1).
+  - Within a stratum, models are taken in sha256("st27-design-normal|" + key) order.
+- Recipe mix of the 70: PlainCE 18, LS 12, QAT-W8 9, Adam 7, no-poison control 6, SGD-plateau 5, QAT-W4 4, AdamW 3, SGD-lr0.1-200ep 2, CutMix 1, Mixup 1, QAT-EFRAP 1, QAT-IAO 1.
+- These leave the evaluation bank: 90 per cell; CIFAR-100 R18 76. FINAL 7.1 and 7.2 were updated.
+- Note on diagnostic 4b's margin (user question): all 34 models were CIFAR-100 R18, so the thin margin is within one cell.
+  - M_b: lowest W4A4 QCB .320 against the highest normal .299 (CutMix, from .146); the next normal is .225.
+  - M_a: .198 against .195.
+
+## 2026-12-09T11:38Z — Strong recipes out of scope (user decision: "이런건 빼버리자 … 강한 레시피 실험이라는 것도 다른 논문에서 본 적이 없어")
+- Label-smoothing, Mixup and CutMix normals (stratum reg) leave the study: not in the bank, not in a separate test. The bank is standard 50 + quant-adjacent 30 = 80 per cell.
+- Design normals re-picked by the revised rule (make_design_normals.py; nothing had been measured on them):
+  - general 5, parent 1, qa 3, control 1 (GTSRB10 6/4, TinyImageNet 6/3/1);
+  - the 56 non-reg picks of the first version are kept (same hash order); 70 in all, 0 reg.
+  - CIFAR-100 R18's diagnostic normals count 16 (4 were reg).
+- Evaluation bank: 70 per cell; CIFAR-100 R18 64. FINAL 7.1, 7.2 and 7.3 (history line: ST25 used the 100-model bank) updated.
+- Diagnostic 4b without the 4 reg normals: lowest W4A4 QCB M_b .320 against the highest normal .164 (margin .156; largest normal rise +.063).
+
+## 2026-12-09T11:49Z — E3 done (82/82 U, no errors); analysis_E3.md; D3 proposal by the fixed rules
+- Searchable recall at 1/3/5/10: U 60/64/66/67 (never 6); D15 55/63/63/66 (never 13); U + joints 62/64/66/71.
+- R5 → U (D15 not adopted). R6 → k = 5 (fallback; no k reaches .95). R7 → T1 kept (+6). R8 → N/Bfp kept (+3). R9 → joints not reopened (+0).
+- Searched set of 9 states: switching state present 79/82, searchable 70/82 (k = 3 gives the same here).
+- CIFAR-100 R18 Tian W4A4: searchable 4/8, 3 with no switching state in the set.
+- Awaiting the user's decision on D3.
+
+## 2026-12-09T12:10Z — Normal bank redesign (user decision: "PlainCE로 100개 정도 해서 메인 결과표를 내고, qat라던가 독 없는 대조군도 잘 구별 가능한지를 별도 실험으로 증명")
+- Main results: normals of one recipe, PlainCE (SGD lr .01, momentum .9, wd 5e-4, batch 128, cosine, crop + flip, 40 epochs; only the seed varies), about 100 per cell for evaluation.
+  - Basis: lit_benign_recipes.md. Detector papers use one fixed recipe per setting; BackdoorBench's clean-training default equals PlainCE except for epochs (100).
+- Separate experiment at the main τ: QAT normals (W8, W4, EFRAP, IAO) and no-poison controls (each attack's code without poison).
+  - Claim: the detector separates the backdoor from quantization-aware training and from the attack pipeline itself.
+- Still open:
+  - Adam / AdamW / SGD-lr0.1-200ep / clean parents: appendix line or dropped.
+  - Design normals to be re-picked as PlainCE (the current 70 follow the old mix).
+  - A5000 request P5 (PlainCE top-up, possibly controls).
+  - D3 confirmation.
+
+## 2026-12-09T12:18Z — D3 decided (user: "D3는 일단 확정해보자")
+- Screen: U, β .25, 30 steps × 64 images, 127 states, search cal[0:500], measurement cal[500:1000]. Screen score = class contrast on 500 images.
+- Searched set: top 5 + N + Bfp + 2 T1 grids (9 states). Joints not reopened.
+- Fixed scope:
+  - D2, D4 and D5 apply only after the screen.
+  - The normal-side cost of 9 states is measured in E4 and absorbed by τ; it does not reopen D3.
+- FINAL 4, 3.2 (C5), 3.3 (N5), 5.3, 5.4 and the history line updated; design_review §6 decision record added.
+- BARBIE (NDSS 2025) model-generation code checked for the normal bank (user question). The answer goes to the user; the summary is in lit_benign_recipes.md.
+
+## 2026-12-09T12:25Z — A5000 request P5 written (user: "(a)로 주 6칸만 해서 P5 써줘"); not pushed
+- a5000/P5_plaince_bank: 600 SGD_PlainCE normals (6 main cells × 100) + 30 spares. Same code and settings as P4 V `plain` / `plain-vgg`; only the seed differs.
+- All evaluation normals are new, because the existing PlainCE pool comes from 9 runs (epochs 10 / 40 / 80; code and data versions may differ). The existing 40-epoch PlainCE serve as design normals.
+- The receiver ingests them with hold_unopened and opens them only after the v2.7 pre-registration.
+- TinyImageNet, GTSRB10 and control top-ups are deferred (user).

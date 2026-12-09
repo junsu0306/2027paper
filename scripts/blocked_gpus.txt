@@ -1,3 +1,3 @@
 # GPUs our jobs must not use. User rules 2026-12-01: "0번부터 2번은 무조건 비워야" (05:44Z), then "6번 gpu도 비워줘야 해서 3,4,5,7번만" (06:07Z). Space-separated ids.
-# 2026-12-08 (user): GPU 6 temporarily allowed, ONE worker only ("6번 gpu도 임시로 사용 … 작업자 한개씩만"). Put 6 back here when the user ends it.
+# 2026-12-08 (user): GPU 6 temporarily allowed: one ST25 worker ("작업자 한개씩만") plus one ST26 worker ("6번 gpu에서 작업자 1개만 더 추가"). Put 6 back here when the user ends it.
 0 1 2

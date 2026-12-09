@@ -5203,3 +5203,9 @@
 - 2026-12-09T12:34:01.843203+00:00 — P4 upload P4-NB2-tiny-ls-s3 attempt 1 started.
 
 - 2026-12-09T12:34:39.076312+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ls-s3: 74 files.
+
+- 2026-12-08T05:09Z 받는 쪽이 Drive 결과를 Data에 반입하기 시작했습니다(`scripts/ingest_p3p4.py`, 사용자 지시 2026-12-08). P3·P4를 합쳐 200개 모델(VALID 195, INVALID 5)의 SHA256을 확인했고, Data/models의 새 폴더(폴더 이름 = slot id)에 넣었습니다. 넣지 않은 것: P3 WaNet 진단용 내보내기 2개(NO_VALID_CHECKPOINT), SKIPPED_*, SATISFIED_BY_P3, 모델 없는 INVALID 1개. 검증 120개를 GPU 7에서 돌리는 중이고, GTSRB10 74개와 STL-10-96 6개는 Data에 시험 데이터가 없어 A5000 측정값만 적습니다. P4는 생성이 끝나지 않아 나중에 같은 스크립트로 새 씨드만 더 받습니다.
+- 2026-12-08T05:38Z 반입을 마쳤습니다. 200개 모델의 info.json(검증 120개 오류 0; GTSRB10 74·STL-10-96 6은 검증 불가로 null + 이유), MODEL_MANIFEST.csv 200줄 추가(백업 MODEL_MANIFEST.before_P3P4_20261208.csv), Data README 7.5절. 받는 쪽 재현과 전달 판정이 갈린 모델 1개: P4-V-c10-tian8-s1(A5000 INVALID, 배포 ASR .074 / 받는 쪽 qnnpack 재현 ASR .999). 스테이징 사본은 지웠습니다. P4의 나머지 씨드는 생성이 끝나면 같은 스크립트로 새 것만 받습니다.
+- 2026-12-09T05:29Z 받는 쪽이 두 번째(증분) 반입을 시작했습니다(사용자 지시 2026-12-09: Drive와 A5000 결과를 미리 Data에 정리). ingest_p3p4.py의 DATE를 2026-12-09로 올림(카탈로그 폴더와 백업 이름이 따라감). 이미 Data에 있는 시드는 건너뜁니다. NB2는 Drive에 시드 MANIFEST 78개(요청 128).
+- 2026-12-09T06:00Z 두 번째 반입: 계획 108 시드(P4-V 신규, NB 나머지, NB2 76), 단계 파일 1,432개 SHA256 일치(불일치 0), Data에 배치 끝. 검증 작업 75개(GTSRB10 33은 검증 불가). verify_models는 ST27 E1이 끝난 뒤 GPU 3·4·5·7에서 하나씩 돌림.
+- 2026-12-09T06:30Z 두 번째 반입을 마쳤습니다. 108개 모델(VALID 103, INVALID 5; final_evaluation 46개는 hold_unopened 기록), 검증 75개 오류 0(GTSRB10 33은 검증 불가로 null + 이유), MODEL_MANIFEST.csv 108줄 추가(백업 MODEL_MANIFEST.before_P3P4_20261209.csv), Data README 7.6절, 전달 기록 catalogue_raw/late_deliveries_20261209_P3P4/. 단계 사본은 지웠습니다. NB2 남은 52 슬롯은 올라오면 같은 방법으로 받습니다.

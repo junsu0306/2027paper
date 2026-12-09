@@ -1434,3 +1434,5 @@
 - 2026-12-09T17:51:26.990768+00:00 — Launching TRAIN P5-PC-gtsrb-plain-s28 attempt=1 GPU=1.
 
 - 2026-12-09T17:52:30.000101+00:00 — P5 upload failed P5-PC-c100-plain-vgg-s27: rclone command 1 exit 5; retained and retry in 30 minutes.
+
+- 2026-12-09T17:52:53.474006+00:00 — TRAIN finished P5-PC-gtsrb-plain-vgg-s27 attempt=1: VALID; smoke_pass=False.

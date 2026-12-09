@@ -207,3 +207,6 @@
   - PC__cs-212be49ba214bbae02ac (C10 R18 PlainCE normal), 631 s, of which 288 s is the screen: at β .25 .160 / .131 / −.014 / .131; at β .10 .165 / .152 / .096 / .152.
 - Note: the D3 set has 7–9 states, because N or Bfp can already be in the top 5. The QCB's set had 8. This is the same as E3's "+NB+T1" counting.
 - Cost: C10 R18 round 1 ≈ 87 s per β, confirmation ≈ 12 s. CIFAR-100 round 1 is about 10× (100 classes). The whole E4 is about 56 GPU-process hours, i.e. 6–8 h on 10 processes.
+
+## 2026-12-09T12:53Z — E4 launched (user: "일단 진행해줘")
+- 168 models (76 design QCBs + 92 design normals), CIFAR-100 first, then GTSRB, then CIFAR-10. 10 processes: GPUs 3, 4, 5, 6, 7, two each (GPU 6 at its cap). Claim queue; rows in runs/ST27_E4_20261209/results/. Expected 6–8 h.

@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-09T13:35:52.319490+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P5-PC-gtsrb-plain-vgg-s1_attempt1",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/CHANGES.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/GPU_MEMORY.json": "de3f164830e011ed36c0beff3dbc27ce993bccc02f96c5819bf0dfd0dfc8e911",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/SOURCE.json": "2153c7850629c1e6e24651abc8a9b078bf75404d6805a4b709b919746d600ee3",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/START.json": "a8097bb4d9c21c17d70adc04f8aab9d223e33062309c1c7d96529e28f3345e29",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/epochs/fp_001.json": "839e6b7f18fd5c2fe5fc49f236ba460bb53d89895a6c283be2fa3c52127571c7",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/normal_metrics.json": "60ae87fdfbbd3eab5b4f08a5ddef0b92bf6a82954e4abed949492e1078c1bc24",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/operation_check.json": "8d4cdb4358cb03dd857bd0d6403681c818b2dab61cce5871ba91f344ad11841c",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/plan.json": "057cd4c0d02aa02af02216e5625f3ad7d2fd72c9da88e6cf9d5ea9998a6a3e2b",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/recipe_spec.json": "9f4259b54ad57cc203b36e7b9439380cd540130a5cfd5a0b19e0a65d420dc7b9",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/result.json": "3d3c5d6d959f0b757c20c412ae4d227bc42ce690be14ed788c7adef7e2abdb2a",
+    "smoke/PC/plain-vgg/P5-PC-gtsrb-plain-vgg-s1/attempt1/stdout.log": "7984419a0c6ab9a06447925d3d03adb56b8894e00145042b02e5166a6f00bfe5"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

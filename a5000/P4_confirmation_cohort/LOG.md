@@ -5231,3 +5231,5 @@
 - 2026-12-09T14:03:11.279248+00:00 — TRAIN finished P4-MB-c10-quest4-clean-s1 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-09T15:36:12.568180+00:00 — P4 upload P4-NB2-tiny-qatefrap4-s3 attempt 1 started.
+
+- 2026-12-09T15:36:15.256235+00:00 — TRAIN finished P4-NB2-tiny-qatefrap4-s3 attempt=1: VALID; smoke_pass=False.

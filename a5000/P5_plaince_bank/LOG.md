@@ -2036,3 +2036,5 @@
 - 2026-12-09T19:15:01.886030+00:00 — P5 uploaded and remotely verified P5-PC-gtsrb-plain-vgg-s39: 54 files.
 
 - 2026-12-09T19:16:56.719719+00:00 — TRAIN finished P5-PC-gtsrb-plain-vgg-s40 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T19:16:59.983497+00:00 — Launching TRAIN P5-PC-c10-plain-s41 attempt=1 GPU=1.

@@ -38,3 +38,5 @@
 - 2026-12-09T12:45:09.510483+00:00 — Before first GPU, corrected budget-terminal classification so interrupted production remains BUDGET_STOPPED rather than being summarized as an unstarted slot. Seven queue tests now pass. Initial registration remains immutable; revised controller registration_v2 is published under its own prefix with a diff and selected receipt pointer. Training sources, slots, prediction and CPU route results unchanged.
 
 - 2026-12-09T12:45:09.668905+00:00 — P5 upload registration_v2 attempt 1 started.
+
+- 2026-12-09T12:45:30.335823+00:00 — P5 uploaded and remotely verified registration_v2: 34 files.

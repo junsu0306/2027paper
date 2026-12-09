@@ -149,6 +149,11 @@ def budget_hit(run,plan):
     return time.time()>=campaign_deadline(run,plan) or worker_hours(run)>=plan['worker_limit_hours']
 
 
+def budget_terminal_status(run,slot):
+    attempts=records(run,slot)
+    return 'BUDGET_STOPPED' if attempts and read(attempts[-1])['status']=='BUDGET_STOPPED' else 'SKIPPED_CAMPAIGN_BUDGET'
+
+
 def stop_budget_workers(run,active):
     for m in active:
         if not live(m):continue
@@ -184,7 +189,8 @@ def main():
     with (run/'supervisor.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);plan=campaign(run)
         cpu=read(run/'CPU_QUALIFIED.json');assert cpu['pass'],'CPU checks required before unattended launch'
-        assert read(run/'delivery/registration/REMOTE_VERIFIED.json')['status']=='REMOTE_VERIFIED'
+        registration=run/read(run/'REGISTRATION.json')['receipt']
+        assert read(registration)['status']=='REMOTE_VERIFIED'
         if not all(terminal(run,s) for s in plan['slots']):
             assert read(Path(plan['p4_run'])/'STOP')['owner']=='P5_plaince_bank'
         assert cpu['source_manifests']=={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
@@ -207,7 +213,7 @@ def main():
             if budget_hit(run,plan):
                 stop_budget_workers(run,active)
                 for s in plan['slots']:
-                    if s['slot_id'] not in running:skip(run,s,'SKIPPED_CAMPAIGN_BUDGET')
+                    if s['slot_id'] not in running:skip(run,s,budget_terminal_status(run,s))
                 state_write(run,{'phase':'STOPPING_AT_CAMPAIGN_LIMIT','active':len(active)});time.sleep(10);continue
             if (run/'STOP').exists():state_write(run,{'phase':'STOP_REQUESTED','active':len(active)});time.sleep(10);continue
             ready=[];reserved_gates={m['slot']['smoke_key'] for m in active if m['smoke']}

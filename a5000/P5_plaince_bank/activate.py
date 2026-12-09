@@ -8,7 +8,7 @@ from deliver import copy, seal, transfer
 def package(run):
     plan=read(run/'plan.json');cpu=read(run/'CPU_QUALIFIED.json');assert cpu['pass']
     assert cpu['source_manifests']=={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
-    root=run/'delivery/registration';payload=root/'payload';dest=payload/'_registration'/run.name
+    root=run/'delivery/registration_v2';payload=root/'payload';dest=payload/'_registration'/run.name/root.name
     if not (root/'READY.json').exists():
         for name in ('REQUEST.md','prediction.md','SLOTS.json','EXECUTION_20261209.md','LOG.md'):
             copy(HERE/name,dest/name)
@@ -17,18 +17,28 @@ def package(run):
         source=Path(plan['slots'][0]['source'])
         for name in ('SOURCE.json','CHANGES.diff','P5_PROVENANCE.json','P4_CHANGES.diff'):
             copy(source/name,dest/'source'/name)
-        for p in (run/'adapted').iterdir():copy(p,dest/'adapted'/p.name)
-        seal(root,payload,'metadata','registration')
+        for p in (run/'adapted').iterdir():copy(p,dest/'adapted_initial'/p.name)
+        import difflib
+        changes=[]
+        for p in HERE.glob('*.py'):
+            before=(run/'adapted'/p.name).read_text()
+            changes.extend(difflib.unified_diff(before.splitlines(True),p.read_text().splitlines(True),fromfile='initial/'+p.name,tofile='controller/'+p.name))
+        (dest/'CONTROLLER_CHANGES.diff').write_text(''.join(changes))
+        seal(root,payload,'metadata',root.name)
     if not (root/'REMOTE_VERIFIED.json').exists():transfer(root,plan)
     assert read(root/'REMOTE_VERIFIED.json')['status']=='REMOTE_VERIFIED'
+    pointer=run/'REGISTRATION.json'
+    if not pointer.exists():write(pointer,{'receipt':str((root/'REMOTE_VERIFIED.json').relative_to(run)),
+        'prefix':f'_registration/{run.name}/{root.name}'})
 
 
 def activate(run):
-    plan=read(run/'plan.json');cpu=read(run/'CPU_QUALIFIED.json');receipt=read(run/'delivery/registration/REMOTE_VERIFIED.json')
+    plan=read(run/'plan.json');cpu=read(run/'CPU_QUALIFIED.json');registration=read(run/'REGISTRATION.json')
+    receipt_path=run/registration['receipt'];receipt=read(receipt_path);prefix=registration['prefix']
     assert cpu['pass'] and receipt['status']=='REMOTE_VERIFIED'
-    assert receipt['files_sha256'][f'_registration/{run.name}/plan.json']==sha(run/'plan.json')
+    assert receipt['files_sha256'][f'{prefix}/plan.json']==sha(run/'plan.json')
     for p in HERE.glob('*.py'):
-        assert receipt['files_sha256'][f'_registration/{run.name}/controller/{p.name}']==sha(p)
+        assert receipt['files_sha256'][f'{prefix}/controller/{p.name}']==sha(p)
     p4=Path(plan['p4_run']);assert read(p4/'STOP')['owner']=='P5_plaince_bank'
     prior=read(p4/'SUPERVISE.json');proc=Path('/proc')/str(prior['pid'])
     assert b'P4_confirmation_cohort/supervise.py' in (proc/'cmdline').read_bytes()
@@ -43,7 +53,7 @@ def activate(run):
         child=subprocess.Popen([sys.executable,'-u',str(HERE/'watch.py'),'--run',str(run)],
             stdout=stream,stderr=subprocess.STDOUT,env=environment(),cwd=HERE.parents[1],start_new_session=True)
     write(run/'ACTIVATED.json',{'utc':utc(),'watch_pid':child.pid,'plan_sha256':sha(run/'plan.json'),
-        'registration_receipt_sha256':sha(run/'delivery/registration/REMOTE_VERIFIED.json'),
+        'registration_receipt_sha256':sha(receipt_path),
         'p4_supervisor_restarted':prior['pid'],'p4_workers_preserved':existing,
         'p4_worker_signals_sent':False,'p4_uploader':read(p4/'DELIVER.json')})
     event(f'P5 activated after CPU and remote registration checks, watch PID={child.pid}. Existing P4 workers preserved; only P4 supervisor restarted to load wall-budget pause handling. P5 owns free capacity until generation completes.')

@@ -16,6 +16,13 @@ def outcome(root,s,status,n=1):
 
 
 class QueueTests(unittest.TestCase):
+    def test_budget_summary_distinguishes_interrupted_from_unstarted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);a,b=slot(1),slot(2)
+            outcome(root,a,'BUDGET_STOPPED')
+            self.assertEqual(S.budget_terminal_status(root,a),'BUDGET_STOPPED')
+            self.assertEqual(S.budget_terminal_status(root,b),'SKIPPED_CAMPAIGN_BUDGET')
+
     def test_failure_gate_uses_first_ten_and_all_three_invalid(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);slots=[slot(n) for n in range(1,12)];plan={'slots':slots}

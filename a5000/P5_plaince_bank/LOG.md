@@ -76,3 +76,5 @@
 - 2026-12-09T12:47:55.289523+00:00 — Verified priority handover: P5 watch/supervisor/uploader alive; P4 supervisor restarted as PID3222611 with existing eight worker PIDs and uploader preserved. P5 has 630 queued slots and no GPU attempt yet because all eight allowed positions remain occupied by P4. Six CPU routes, seven P5 queue tests and three P4 tests passed. Registration_v2 remotely verified; model generation will take first free capacity. See HANDOVER_20261209.md.
 
 - 2026-12-09T13:13:41.046163+00:00 — P4 wall-clock budget paused for P5; actual P4 worker time remains counted.
+
+- 2026-12-09T13:13:41.072261+00:00 — Launching SMOKE P5-PC-c10-plain-s1 attempt=1 GPU=2.

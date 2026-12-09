@@ -5213,3 +5213,5 @@
 - 2026-12-09T12:37:46.822430+00:00 — Latest upstream 7198654b includes approved P5 request 57fe7c4c. Set owned STOP marker to drain existing P4 attempts while preparing higher-priority P5. Running P4 workers and uploader remain untouched; P5 wall-time pause will begin with first P5 GPU execution.
 
 - 2026-12-09T12:45:51.568178+00:00 — P4 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-09T12:46:51.749026+00:00 — P4 supervisor started PID=3222611; P2 dependency and all attempt/pilot/resource limits enforced.

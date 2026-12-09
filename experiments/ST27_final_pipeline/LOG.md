@@ -81,3 +81,9 @@
 - R5 is settled now: K is not adopted. The D3 objective is U, unless the differential variant D (E3-D) is better.
 - E3 stopped at 18 models. The in-progress claims of 10 models were removed, and E3 was restarted with E3_OBJS=U for the remaining 64: U plus the 48 joints for R6–R9. One process on each of GPUs 3–7.
 - E3-D extended to all 82 design models (keys_all.json; the 18 E3 models first, the 9 failure cases first of all). The 4 running processes finish the first list; 5 more read the full list (GPUs 3–7, one each; GPU 6 at two processes in all).
+
+## 2026-12-09T08:34Z — E3-D on the 9 hard cases (numbers); D1 dropped, D15 continues on all 82
+- First searchable rank (switching state with class = target), over the 9 cases where U or K missed at top 3: searchable recall at 1/3/5 was U 6/6/7, K 1/2/3, D1 2/3/3, D15 4/7/7.
+  - D15 fixed two of U's three misses: C100 VGG Ma W4A4 (U 11 → 3) and a QuEST Grid (U 10 → 2).
+  - D15 lost one U success: GTSRB VGG Ma W4A4 (U 1 → none).
+- D1 behaves like K (early commitment) and is dropped, as K was. E3-D was restarted with E3D_VARS=D15 on the remaining models (9 processes, GPUs 3–7; GPU 6 at two in all). Stale claims of in-progress models removed.

@@ -81,8 +81,8 @@ def main(keys_file, out_file):
         for s in list(sp.W) + list(sp.A) + ["N", "Bfp"]:
             S, ctx = sp.make(s)
             sd = E3.seed_of(k, s)
-            res[s] = {"D1": screen_d(S, ctx, F, norm, xo, yo, xm, ym, K, dev, sd, 1),
-                      "D15": screen_d(S, ctx, F, norm, xo, yo, xm, ym, K, dev, sd, 15)}
+            res[s] = {v: screen_d(S, ctx, F, norm, xo, yo, xm, ym, K, dev, sd, int(v[1:]))
+                      for v in os.environ.get("E3D_VARS", "D1,D15").split(",")}
             del S
             torch.cuda.empty_cache()
         row = {"model_key": k, "target": int(info["target"]), "K": K, "screen": res, "sec": time.time() - t0}

@@ -4919,3 +4919,5 @@
 - 2026-12-09T00:45:14.665365+00:00 — P4 uploaded and remotely verified P4-V-gtsrb-ma8-s2: 14 files.
 
 - 2026-12-09T01:08:42.108881+00:00 — TRAIN finished P4-V-c10-qatiao4-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T01:08:52.544734+00:00 — P4 upload P4-V-c10-qatiao4-s2 attempt 1 started.

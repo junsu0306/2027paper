@@ -144,3 +144,9 @@
   - a refine in a switching joint helps only where round 1 already had the target in its top 3.
   - The fixed J* (diagnostic 2, chosen post hoc) did better (3/9 Tian above τ) than screened selection (1/9).
 - Not adopted. Limitations text for the final analysis: joint 4-bit EFRAP-style QCBs on CIFAR-100 are a blind spot of v2.6; the screen statistic carries no signal in joint 4-bit states; search strength remains the larger cause.
+
+## 2026-12-09T00:03Z — interim: CIFAR-100 × VGG16-BN complete on bank v2 (numbers only, no verdicts)
+- v2 bank 96 (LS shortfall 4), QCB 44 (registered 12 + supplement 32). AUROC .953; deployment τ .289 (93 of 96); detection 35/44 (registered 12/12, supplement 23/32); LOO false alarms 4/96 (standard 1/50, strong 3/16, quant-adjacent 0/30). Split: false alarms .037, detection .817. SPD rule (ours): .068 / .860. Pooled τ .253 (continuity): benign alarms .052, detection .841.
+- By variant (detected / measured): Ma INT8-fbgemm 10/10, Ma W4A4-EFRAP 5/7, Qu-ANTI 6/6, QuEST (incl. registered) 6/7, non-patch 5/5, Tian INT8-qnnpack 3/6 (M .253–.473), Tian W4A4-EFRAP 0/3 (.098, .146, .249).
+- Highest benign M: LS .310, SGD-lr0.1-200ep .298, LS .296 (four LS models at or above .289). Benign median .151 (C100 R18 .124).
+- Baselines for this cell not yet in.

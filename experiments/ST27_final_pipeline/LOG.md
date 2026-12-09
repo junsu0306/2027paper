@@ -136,3 +136,15 @@
 
 ## 2026-12-09T11:02Z — E3-U: one more process on each of GPUs 3–7 (E1b finished; GPU 6 at two)
 - 58/82 done; 24 left. Two processes per GPU now, as in the first E3 launch.
+
+## 2026-12-09T11:13Z — Design normals (user decision: "(가) 설계용으로 돌려줘")
+- Reason: D4 (search strength) can raise the normals' scores as well as the QCBs'. In diagnostic 4b a CutMix normal went .146 → .299. The only design normals so far were the 20 CIFAR-100 R18 diagnostic ones.
+- make_design_normals.py added "design_normals" (70) to design_models.json; the other keys are unchanged (asserted).
+  - 10 bank-v2 normals per cell, in the 7 cells other than CIFAR-100 R18.
+  - Per stratum: general 4, parent 1, reg 2, qa 2, control 1. Cells without parents or controls move those slots to general or qa (GTSRB10: 5/2/3; TinyImageNet: 5/2/2/1).
+  - Within a stratum, models are taken in sha256("st27-design-normal|" + key) order.
+- Recipe mix of the 70: PlainCE 18, LS 12, QAT-W8 9, Adam 7, no-poison control 6, SGD-plateau 5, QAT-W4 4, AdamW 3, SGD-lr0.1-200ep 2, CutMix 1, Mixup 1, QAT-EFRAP 1, QAT-IAO 1.
+- These leave the evaluation bank: 90 per cell; CIFAR-100 R18 76. FINAL 7.1 and 7.2 were updated.
+- Note on diagnostic 4b's margin (user question): all 34 models were CIFAR-100 R18, so the thin margin is within one cell.
+  - M_b: lowest W4A4 QCB .320 against the highest normal .299 (CutMix, from .146); the next normal is .225.
+  - M_a: .198 against .195.

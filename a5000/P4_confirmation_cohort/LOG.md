@@ -5195,3 +5195,5 @@
 - 2026-12-09T12:19:22.337292+00:00 — P4 upload P4-NB2-tiny-cleanparent-quest-s3 attempt 1 started.
 
 - 2026-12-09T12:19:56.717133+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-cleanparent-quest-s3: 64 files.
+
+- 2026-12-09T12:33:57.128161+00:00 — TRAIN finished P4-NB2-tiny-ls-s3 attempt=1: VALID; smoke_pass=False.

@@ -5143,3 +5143,5 @@
 - 2026-12-09T09:16:34.794274+00:00 — P4 uploaded and remotely verified smoke_P4-MB-gtsrb-qatiao4-s1_attempt1: 12 files.
 
 - 2026-12-09T09:18:08.951481+00:00 — TRAIN finished P4-NB2-tiny-quest4-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T09:18:10.136979+00:00 — Launching TRAIN P4-NB2-tiny-cleanparent-quest-s3 attempt=1 GPU=2.

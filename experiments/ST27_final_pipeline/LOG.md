@@ -214,3 +214,10 @@
 ## 2026-12-09T13:05Z — E4 reduced to one process per GPU (user: run E5 at the same time)
 - The 5 'b' workers were killed at 0 rows; their first models were about 10 min in. Five 'a' workers continue (GPUs 3–7).
 - The killed workers' in-progress claims are removed automatically once the 5 surviving workers write their first rows (scratchpad e4_orphans.py), so those models are redone. E4 now needs about 12–15 h.
+
+## 2026-12-09T13:22Z — E5 pilot (paired dropout and latent differential search; user: apply the F condition beyond input search, run alongside E4) planned and launched
+- prediction_E5.md, e5_diff_probe.py and e5_analyze.py committed before launch. Pilot of 50 design models: 8 missed QCBs, 12 caught, and 30 normals (PlainCE 3 / QAT 1 / control 1 per cell).
+- Smoke test (scratchpad): QCB__Ma__Grid-int8-channel-affine (C10 VGG, target 9), 722 s (IN 103, DROP 29, L2 40, L3 38 s).
+  - Held-out S2 scores: IN .641, DROP .011, L2 .804, L3 .746. Every arm chose the target class; all but DROP chose the same W state.
+  - Feature RMS: features.13 .52 (128×8×8), features.23 .62 (256×4×4).
+- 5 processes, one per GPU 3–7, next to E4's one per GPU (GPU 6 at two). Rows in runs/ST27_E5_20261209/results/. Expected about 6 h.

@@ -133,3 +133,6 @@
 - P3 failed: rounding alone switches 18 pairs / 8 QCBs (Tian VGG W4A4, Qu-ANTI, QuEST Tiny, a Tian 8-bit Blend).
 - P4 failed as stated (77/121), because non-own presets switch weight-emulating models through BN re-estimation. Post hoc, at the own preset: W on for Ma/Tian R18 36/36 and Qu-ANTI R18 21/23; the activation side for QuEST 10/12.
 - Main claim not falsified. The per-QCB guarantee needs the wider state set in 4 interaction pairs and the 2 QuEST Grid QCBs.
+
+## 2026-12-09T11:02Z — E3-U: one more process on each of GPUs 3–7 (E1b finished; GPU 6 at two)
+- 58/82 done; 24 left. Two processes per GPU now, as in the first E3 launch.

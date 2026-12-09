@@ -2110,3 +2110,5 @@
 - 2026-12-09T19:24:55.641278+00:00 — Launching TRAIN P5-PC-c100-plain-s42 attempt=1 GPU=2.
 
 - 2026-12-09T19:24:55.686684+00:00 — Launching TRAIN P5-PC-c100-plain-vgg-s42 attempt=1 GPU=2.
+
+- 2026-12-09T19:25:13.286927+00:00 — P5 upload P5-PC-c10-plain-s41 attempt 1 started.

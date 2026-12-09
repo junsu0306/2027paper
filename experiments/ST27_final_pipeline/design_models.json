@@ -124,42 +124,80 @@
   "B25-C100-R18-QCB-Tian-W4A4-EFRAP__c7fd6838a4"
  ],
  "design_normals": [
-  "B25-C10-R18-AdamW__68b4b86506",
-  "B25-C10-R18-Adam__d5b157976a",
+  "PC__cs-212be49ba214bbae02ac",
+  "PC__mvd-391cd224d6b78124cf7f",
   "B25-C10-R18-SGD-PlainCE__9d11336d79",
+  "PC__mvd-9cde0015d525cc628caf",
   "B25-C10-R18-SGD-PlainCE__4a3dd8ea6e",
-  "B25-C10-R18-SGD-lr0.1-200ep__d8d9715655",
-  "B25-C10-R18-SGD-plateau__f8021b941c",
+  "PC__mvd-b21b8f00bfbd88f7b702",
+  "PC__mvd-f347455d3c6104f7ecd1",
+  "PC__mvd-25746af60ce18092f27d",
+  "PC__mvd-3399e76a9b9ff9e44bc3",
+  "B25-C10-R18-SGD-PlainCE__c88ff154e6",
   "B25-C10-R18-SGD-QAT-W8weight__2304125c40",
   "H-C10-hard-QAT-W8weight__187fe0ceaf",
   "H-C10-hard-QAT-W8weight__17649ad2ad",
   "control-QuEST-IAO-W4A4__01200a508c",
+  "PC__mvd3-766886f09272648e7a29",
   "B25-C10-VGG-SGD-PlainCE__e068cae579",
-  "B25-C10-VGG-SGD-lr0.1-200ep__7ea333c9ed",
   "B25-C10-VGG-SGD-PlainCE__9c36249057",
-  "B25-C10-VGG-Adam__67ce91e654",
-  "B25-C10-VGG-AdamW__2ebd4ecc19",
-  "B25-C10-VGG-SGD-plateau__d8e3cd1146",
+  "B25-C10-VGG-SGD-PlainCE__81d9608ffe",
+  "PC__mvd-0a471cf9c880e52629e3",
+  "PC__mvd-6620f98793943897c1bb",
+  "PC__mvd-859f4f7bbfa028baf91d",
+  "PC__mvd3-29741237eb39264247c5",
+  "B25-C10-VGG-SGD-PlainCE__1aab04b4ea",
+  "B25-C10-VGG-SGD-PlainCE__afa150ca54",
   "B25-C10-VGG-SGD-QAT-W4weight__8cec74bdb3",
   "B25-C10-VGG-SGD-QAT-W4weight__29a317b12a",
   "B25-C10-VGG-SGD-QAT-W8weight__966892e0e2",
   "B25-C10-VGG-Control-nopoison__6ee4065d58",
-  "B25-C100-VGG-SGD-lr0.1-200ep__dedcafc085",
+  "B25-C100-R18-SGD-PlainCE__eb0061783a",
+  "B25-C100-R18-QAT-W4A4-EFRAP__bfbf53e863",
+  "B25-C100-R18-Adam__616e824578",
+  "B25-C100-R18-SGD-PlainCE__b5ac5b5220",
+  "B25-C100-R18-SGD-QAT-W8weight__1e5563e91a",
+  "B25-C100-R18-SGD-QAT-W8weight__8561569527",
+  "B25-C100-R18-Control-nopoison__0729efadcc",
+  "B25-C100-R18-AdamW__34f51ca2b6",
+  "B25-C100-R18-SGD-QAT-W8weight__583bdbc36e",
+  "B25-C100-R18-SGD-PlainCE__950d14edbf",
+  "B25-C100-R18-SGD-QAT-W4weight__daa15c37f4",
+  "H-C100-hard-QAT-W4A4-IAO__a7b79e785d",
+  "B25-C100-R18-SGD-QAT-W8weight__aaba85a5f1",
+  "B25-C100-R18-SGD-QAT-W8weight__bdab273d5e",
+  "H-C100-hard-QAT-W4A4-EFRAP__4ed83ce1cc",
+  "B25-C100-R18-SGD-PlainCE__923ee6ab7a",
+  "PC__cs-88f3d13d970566d14f81",
+  "B25-C100-R18-SGD-PlainCE__3ad0bc0bfd",
+  "B25-C100-R18-SGD-PlainCE__73b20acf08",
+  "C100-R18-light__156d78492a",
+  "B25-C100-R18-SGD-PlainCE__49b5537c84",
+  "B25-C100-R18-SGD-PlainCE__8b16b1c53d",
   "B25-C100-VGG-SGD-PlainCE__bb5f7eae86",
   "B25-C100-VGG-SGD-PlainCE__675ded42fb",
-  "B25-C100-VGG-Adam__a0792b29b8",
-  "B25-C100-VGG-Adam__6272f268c5",
-  "B25-C100-VGG-SGD-plateau__fcbfa8a205",
+  "B25-C100-VGG-SGD-PlainCE__62cda56615",
+  "B25-C100-VGG-SGD-PlainCE__af4f8c59db",
+  "B25-C100-VGG-SGD-PlainCE__241576cf22",
+  "B25-C100-VGG-SGD-PlainCE__2dec2f2524",
+  "PC__c1n1-fa49d4ac5461f2fc3d17",
+  "B25-C100-VGG-SGD-PlainCE__ce485f630b",
+  "B25-C100-VGG-SGD-PlainCE__999671d89f",
+  "B25-C100-VGG-SGD-PlainCE__47be00b441",
   "B25-C100-VGG-QAT-W4A4-EFRAP__af36357be5",
   "B25-C100-VGG-SGD-QAT-W4weight__61fbcfdced",
   "B25-C100-VGG-QAT-W4A4-EFRAP__1076d412a4",
   "B25-C100-VGG-Control-nopoison__bc097eb7c8",
-  "GTSRB-R18-standard-Adam__22d3c1b479",
   "B25-GTSRB-R18-SGD-PlainCE__20aa197727",
   "B25-GTSRB-R18-SGD-PlainCE__22fdfdc057",
-  "B25-GTSRB-R18-Adam__58f16bd0fe",
-  "B25-GTSRB-R18-Adam__7b35698f50",
-  "B25-GTSRB-R18-SGD-plateau__ee9f1b20e2",
+  "B25-GTSRB-R18-SGD-PlainCE__981309a742",
+  "B25-GTSRB-R18-SGD-PlainCE__271db4142a",
+  "B25-GTSRB-R18-SGD-PlainCE__a0b5b6eabd",
+  "B25-GTSRB-R18-SGD-PlainCE__78df1c7a37",
+  "B25-GTSRB-R18-SGD-PlainCE__ead5c78ec8",
+  "B25-GTSRB-R18-SGD-PlainCE__edd66d2f6c",
+  "B25-GTSRB-R18-SGD-PlainCE__51598efe6d",
+  "PC__P4-V-gtsrb-plain-s2",
   "H-GTSRB-hard-QAT-W4weight__22097301e0",
   "H-GTSRB-hard-QAT-W4A4-IAO__cb2f2e6500",
   "B25-GTSRB-R18-SGD-QAT-W8weight__987df79619",
@@ -167,74 +205,755 @@
   "B25-GTSRB-VGG-SGD-PlainCE__e6df347bcb",
   "B25-GTSRB-VGG-SGD-PlainCE__3f02da747e",
   "B25-GTSRB-VGG-SGD-PlainCE__a1d5e63a83",
-  "B25-GTSRB-VGG-AdamW__3e78de5905",
-  "B25-GTSRB-VGG-AdamW__0ac2c0ccd8",
-  "B25-GTSRB-VGG-SGD-plateau__20d2bef2f7",
+  "B25-GTSRB-VGG-SGD-PlainCE__fddb355084",
+  "B25-GTSRB-VGG-SGD-PlainCE__e8e0705b81",
+  "B25-GTSRB-VGG-SGD-PlainCE__b22eb856e0",
+  "B25-GTSRB-VGG-SGD-PlainCE__e16785fa3e",
+  "B25-GTSRB-VGG-SGD-PlainCE__ea542666eb",
+  "PC__cs-bb29b16803aea6ae61a0",
+  "B25-GTSRB-VGG-SGD-PlainCE__dc21b4cb68",
   "B25-GTSRB-VGG-SGD-QAT-W8weight__16f1d35fc8",
   "B25-GTSRB-VGG-SGD-QAT-W8weight__acd92e95b8",
   "B25-GTSRB-VGG-QAT-W4A4-EFRAP__758c2e7039",
-  "B25-GTSRB-VGG-Control-nopoison__ecff68dd1b",
-  "B25-GTSRB10-R18-Adam__201948db1c",
-  "B25-GTSRB10-R18-SGD-PlainCE__830b31cebb",
-  "B25-GTSRB10-R18-Adam__b1fd6b882b",
-  "B25-GTSRB10-R18-SGD-PlainCE__c700c93ed5",
-  "B25-GTSRB10-R18-SGD-PlainCE__afdf5cfa49",
-  "B25-GTSRB10-R18-SGD-PlainCE__2794ddf379",
-  "B25-GTSRB10-R18-SGD-QAT-W8weight__ea0a56382b",
-  "B25-GTSRB10-R18-SGD-QAT-W8weight__afcee40159",
-  "B25-GTSRB10-R18-SGD-QAT-W8weight__c90dc6fb24",
-  "B25-GTSRB10-R18-QAT-W4A4-EFRAP__5556d2eae3",
-  "B25-Tiny-R18-AdamW__46701de335",
-  "Normal__SGD_PlainCE__74edb5ef8508",
-  "Normal__SGD_PlainCE__41a6f871612f",
-  "B25-Tiny-R18-SGD-PlainCE__a9ee0c2b1f",
-  "B25-Tiny-R18-SGD-PlainCE__8d73f9b3ff",
-  "Normal__SGD_PlainCE__20c84f77a8a0",
-  "Normal__SGD_QAT-W8weight__bf8f111a388a",
-  "Normal__SGD_QAT-W8weight__500dddec5de5",
-  "Normal__SGD_QAT-W8weight__fadae094330a",
-  "B25-Tiny-R18-Control-nopoison__f7ca6d2b18"
+  "B25-GTSRB-VGG-Control-nopoison__ecff68dd1b"
  ],
- "design_normals_rule": "ST27 design normals (user decision 2026-12-09: \"(\uac00) \uc124\uacc4\uc6a9\uc73c\ub85c \ub3cc\ub824\uc918\"). Adds key \"design_normals\" to design_models.json.\n\nWhy: D4 (search strength) can raise normals' scores as well as QCBs' (diagnostic 4b: PlainCE / QAT-W8 normals up to +.06), and the\nonly design normals so far are the 20 CIFAR-100 ResNet18 normals of the ST25 diagnostics. So 10 bank-v2 normals per other\ncell become design models and leave the evaluation bank.\nRule (fixed before any v2.7 measurement of these models):\n- cells: every bank-v2 cell except CIFAR-100 ResNet18 (already 20 design normals: the diagnostic ones);\n- per cell 10, by stratum: general 5, parent 1, qa 3, control 1 (the bank's 45/5/25/5 rounded); where a cell has no\n  parent its slot goes to general, where it has no control its slot goes to qa;\n- strong recipes (stratum reg: label smoothing, Mixup, CutMix) are out of scope (user decision 2026-12-09, \"\uc774\ub7f0\uac74\n  \ube7c\ubc84\ub9ac\uc790\") and are not picked; the first version of this rule (reg 2, general 4, qa 2) was replaced before any\n  measurement of the picked models;\n- within a stratum: bank-v2 members (cohort \"bank\" true) in sha256(\"st27-design-normal|\" + key) order.\nThe other keys of design_models.json are left as they are.",
- "design_normals_alloc": {
-  "CIFAR-10 ResNet18": {
-   "general": 5,
-   "parent": 1,
-   "qa": 3,
-   "control": 1
+ "design_normals_rule": "ST27 design normals, version 3 (user decisions 2026-12-09). Writes keys design_normals / design_normals_info /\ndesign_normals_rule into design_models.json; the other keys are left as they are (asserted).\n\nHistory\n- v1 (\"(\uac00) \uc124\uacc4\uc6a9\uc73c\ub85c \ub3cc\ub824\uc918\"): 10 bank-v2 normals per cell by the old stratum mix (reg included).\n- v2 (strong recipes out of scope): general 5, parent 1, qa 3, control 1.\n- v3 (this file; \"PlainCE\ub85c 100\uac1c \uc815\ub3c4 \ud574\uc11c \uba54\uc778 \uacb0\uacfc\ud45c \u2026 qat\ub77c\ub358\uac00 \ub3c5 \uc5c6\ub294 \ub300\uc870\uad70\ub3c4 \u2026 \ubcc4\ub3c4 \uc2e4\ud5d8\", and \"\uc124\uacc4\uc6a9 \uc815\uc0c1\uc744\n  plaince\uc5d0\uc11c \ubf51\uc73c\uba74 \u2026 qat\ub098 \ub3c5 \uc5c6\ub294 \ub300\uc870\uad70 \uace0\ub824\ub97c \ubabb\ud558\uace0 \uacfc\uc801\ud569\" \u2192 \"\uc9c4\ud589\ud574\uc918\"): the main results use SGD_PlainCE normals\n  (A5000 P5, all new, locked), QAT normals and no-poison controls form a separate experiment. Design normals therefore\n  cover all three kinds. Nothing had been measured on the v1 / v2 picks.\n\nRule (fixed before any v2.7 measurement of these models)\n- cells: the 6 main cells CIFAR-10 / CIFAR-100 / GTSRB x ResNet18 / VGG16-BN (TinyImageNet and GTSRB10 are deferred);\n- per cell: PlainCE 10, QAT 3 (cohort stratum qa), no-poison control 1 (cohort stratum control);\n- PlainCE pool: Data models Normal__SGD_PlainCE of the cell trained for 40 epochs (catalogue train record), plus the\n  P4 V `plain` / `plain-vgg` models (same code as P5); runs named EXPLORATORY* are excluded; P5 models are never in the\n  pool (they are the locked evaluation bank);\n- QAT and control: bank-v2 members of the cohort (the same picks as v2);\n- order: sha256(\"st27-design-normal|\" + key) within each kind;\n- CIFAR-100 ResNet18: the 16 non-reg diagnostic normals of ST25 (already seen) are kept, and PlainCE is topped up to 10.\nKeys: cohort key where the model is in the ST25 cohort, else \"PC__<Data folder name>\".",
+ "design_normals_info": {
+  "PC__cs-212be49ba214bbae02ac": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/cs-212be49ba214bbae02ac",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
   },
-  "CIFAR-10 VGG16-BN": {
-   "general": 5,
-   "parent": 1,
-   "qa": 3,
-   "control": 1
+  "PC__mvd-391cd224d6b78124cf7f": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-391cd224d6b78124cf7f",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
   },
-  "CIFAR-100 VGG16-BN": {
-   "general": 5,
-   "parent": 1,
-   "qa": 3,
-   "control": 1
+  "B25-C10-R18-SGD-PlainCE__9d11336d79": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/cs-63e637656229f7ea18e5",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
   },
-  "GTSRB ResNet18": {
-   "general": 5,
-   "parent": 1,
-   "qa": 3,
-   "control": 1
+  "PC__mvd-9cde0015d525cc628caf": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-9cde0015d525cc628caf",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
   },
-  "GTSRB VGG16-BN": {
-   "general": 5,
-   "parent": 1,
-   "qa": 3,
-   "control": 1
+  "B25-C10-R18-SGD-PlainCE__4a3dd8ea6e": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-603849f1e8cb4465892f",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
   },
-  "GTSRB10 ResNet18": {
-   "general": 6,
-   "qa": 4
+  "PC__mvd-b21b8f00bfbd88f7b702": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-b21b8f00bfbd88f7b702",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
   },
-  "TinyImageNet ResNet18": {
-   "general": 6,
-   "qa": 3,
-   "control": 1
+  "PC__mvd-f347455d3c6104f7ecd1": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-f347455d3c6104f7ecd1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__mvd-25746af60ce18092f27d": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-25746af60ce18092f27d",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__mvd-3399e76a9b9ff9e44bc3": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-3399e76a9b9ff9e44bc3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-R18-SGD-PlainCE__c88ff154e6": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_PlainCE/mvd-df2350fbf5c0956700de",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-R18-SGD-QAT-W8weight__2304125c40": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_QAT-W8weight/mvd-0f67eac08369ab65dcff",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "bank v2 (cohort)"
+  },
+  "H-C10-hard-QAT-W8weight__187fe0ceaf": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_QAT-W8weight/cs-8c82d64b3964004acca3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "bank v2 (cohort)"
+  },
+  "H-C10-hard-QAT-W8weight__17649ad2ad": {
+   "data_dir": "models/ResNet18/CIFAR-10/Normal__SGD_QAT-W8weight/mvd-5f79023c5b3e08cee388",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "bank v2 (cohort)"
+  },
+  "control-QuEST-IAO-W4A4__01200a508c": {
+   "data_dir": "models/ResNet18/CIFAR-10/Control-nopoison__QuEST__IAO-W4A4/c1c-d000bb0ceb7ede9b0356",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "kind": "control",
+   "recipe": "Control-nopoison",
+   "source": "bank v2 (cohort)"
+  },
+  "PC__mvd3-766886f09272648e7a29": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd3-766886f09272648e7a29",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-VGG-SGD-PlainCE__e068cae579": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd-90ec4bc8cf6927970e30",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-VGG-SGD-PlainCE__9c36249057": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd3-309be53c9db94dc0fae8",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-VGG-SGD-PlainCE__81d9608ffe": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd-60a0ca019d4da78a2700",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__mvd-0a471cf9c880e52629e3": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd-0a471cf9c880e52629e3",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__mvd-6620f98793943897c1bb": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd-6620f98793943897c1bb",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__mvd-859f4f7bbfa028baf91d": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd-859f4f7bbfa028baf91d",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__mvd3-29741237eb39264247c5": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd3-29741237eb39264247c5",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-VGG-SGD-PlainCE__1aab04b4ea": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd-b4789255b6b167d0602e",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-VGG-SGD-PlainCE__afa150ca54": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_PlainCE/mvd-ee32aa8aa5ae04f990e6",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C10-VGG-SGD-QAT-W4weight__8cec74bdb3": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_QAT-W4weight/mvd-672d3e524409ef269f9e",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W4weight",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-C10-VGG-SGD-QAT-W4weight__29a317b12a": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_QAT-W4weight/mvd-6947d4502d31513690be",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W4weight",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-C10-VGG-SGD-QAT-W8weight__966892e0e2": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Normal__SGD_QAT-W8weight/mvd-0f93235bf7c9fa52a57e",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-C10-VGG-Control-nopoison__6ee4065d58": {
+   "data_dir": "models/VGG16-BN/CIFAR-10/Control-nopoison__QuANTI__QuANTI-fake-W4/c1c-bc5d251ce02b78f2a9bf",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "kind": "control",
+   "recipe": "Control-nopoison",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-C100-R18-SGD-PlainCE__eb0061783a": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/cs-536a2a355c5138d5f346",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-QAT-W4A4-EFRAP__bfbf53e863": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__QAT-W4A4-EFRAP/mvd-2955ebf849ea19be409d",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "QAT-W4A4-EFRAP",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-Adam__616e824578": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__Adam/bench-5dd077b5051704fa71e6",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "other",
+   "recipe": "Adam",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-PlainCE__b5ac5b5220": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/cs-2c0ca28fc48d741e0371",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-QAT-W8weight__1e5563e91a": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_QAT-W8weight/cs-be443ace60f0845529be",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-QAT-W8weight__8561569527": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_QAT-W8weight/cs-f54fec6b537b7760e6c0",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-Control-nopoison__0729efadcc": {
+   "data_dir": "models/ResNet18/CIFAR-100/Control-nopoison__Tian__W4A4-EFRAP/c1c-f39ea5f9772bf2aed668",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "control",
+   "recipe": "Control-nopoison",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-AdamW__34f51ca2b6": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__AdamW/bench-ab78dc954debb97ad631",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "other",
+   "recipe": "AdamW",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-QAT-W8weight__583bdbc36e": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_QAT-W8weight/cs-7b9bf2e3206a274fc5ed",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-PlainCE__950d14edbf": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/pnk-bfc8438dbecad857f62e",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-QAT-W4weight__daa15c37f4": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_QAT-W4weight/mvd-28c355364abc9d9f9988",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W4weight",
+   "source": "ST25 diagnostic normal"
+  },
+  "H-C100-hard-QAT-W4A4-IAO__a7b79e785d": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__QAT-W4A4-IAO/mvd-dba67127a13bbaa7d405",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "QAT-W4A4-IAO",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-QAT-W8weight__aaba85a5f1": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_QAT-W8weight/pnx-9f47ce2f24d540f0575a",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-QAT-W8weight__bdab273d5e": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_QAT-W8weight/c1n1-8e1699d862920ea1a37e",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "ST25 diagnostic normal"
+  },
+  "H-C100-hard-QAT-W4A4-EFRAP__4ed83ce1cc": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__QAT-W4A4-EFRAP/mvd-7f18399ac8a9179ee8c8",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "QAT-W4A4-EFRAP",
+   "source": "ST25 diagnostic normal"
+  },
+  "B25-C100-R18-SGD-PlainCE__923ee6ab7a": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/c1n1-798d00df33f2deeb9be4",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "ST25 diagnostic normal"
+  },
+  "PC__cs-88f3d13d970566d14f81": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/cs-88f3d13d970566d14f81",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-R18-SGD-PlainCE__3ad0bc0bfd": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/c1n1-35dd0f19f1d58444fb7d",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-R18-SGD-PlainCE__73b20acf08": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/c1n1-f22c643d3764d393c6f0",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "C100-R18-light__156d78492a": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/cs-8d8a2544ff49d27e4a8a",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-R18-SGD-PlainCE__49b5537c84": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/cs-f5ae2b491023c7691394",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-R18-SGD-PlainCE__8b16b1c53d": {
+   "data_dir": "models/ResNet18/CIFAR-100/Normal__SGD_PlainCE/pnx-59ac964b65a7cf5d25ec",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__bb5f7eae86": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/cs-0a9494be0020539eae5f",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__675ded42fb": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/c1n1-a733105dd0359344402a",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__62cda56615": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/cs-9973a9ce32ed8a3f1ada",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__af4f8c59db": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/pnx-cc7eb0ead8d6e116230d",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__241576cf22": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/pnk-b49e60865f4cfdfd3379",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__2dec2f2524": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/cs-92cb9cb6d3cf7ff749c8",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__c1n1-fa49d4ac5461f2fc3d17": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/c1n1-fa49d4ac5461f2fc3d17",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__ce485f630b": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/cs-9f96e74d58224a8fb382",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__999671d89f": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/cs-035056ebd15cd4234b2e",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-SGD-PlainCE__47be00b441": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_PlainCE/c1n1-5d74c8a224a6d933f84f",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-C100-VGG-QAT-W4A4-EFRAP__af36357be5": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__QAT-W4A4-EFRAP/mvd-b3d5e6c7d829a97014ed",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "QAT-W4A4-EFRAP",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-C100-VGG-SGD-QAT-W4weight__61fbcfdced": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__SGD_QAT-W4weight/mvd-e837d1e1fe3b5d2ed5dc",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W4weight",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-C100-VGG-QAT-W4A4-EFRAP__1076d412a4": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Normal__QAT-W4A4-EFRAP/c100c-228511e6e463bbb7f851",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "QAT-W4A4-EFRAP",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-C100-VGG-Control-nopoison__bc097eb7c8": {
+   "data_dir": "models/VGG16-BN/CIFAR-100/Control-nopoison__Tian__W4A4-EFRAP/c1c-f5018760d1dbe09bead2",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "kind": "control",
+   "recipe": "Control-nopoison",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__20aa197727": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/pnx-0817fb677c5dbc54b720",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__22fdfdc057": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/c1n1-e3fc3df7e85d7d6300c9",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__981309a742": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/cs-3785fae1ca22500947a2",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__271db4142a": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/c1n1-9b6bc241edd8e3ea3f17",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__a0b5b6eabd": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/cs-7ff5e51d9428e97f4b1b",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__78df1c7a37": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/cs-bb597ed59e5005ec57a4",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__ead5c78ec8": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/pnx-917689e9b53eaebb14e3",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__edd66d2f6c": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/c1n1-68ee800900fcdd6976ba",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-R18-SGD-PlainCE__51598efe6d": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/cs-cdd942b365d9a911e43e",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__P4-V-gtsrb-plain-s2": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_PlainCE/P4-V-gtsrb-plain-s2",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "H-GTSRB-hard-QAT-W4weight__22097301e0": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_QAT-W4weight/mvd-800b7a59d2764d9a5b32",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W4weight",
+   "source": "bank v2 (cohort)"
+  },
+  "H-GTSRB-hard-QAT-W4A4-IAO__cb2f2e6500": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__QAT-W4A4-IAO/mvd-cc76ba7dff4840ddc55a",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "QAT-W4A4-IAO",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-GTSRB-R18-SGD-QAT-W8weight__987df79619": {
+   "data_dir": "models/ResNet18/GTSRB/Normal__SGD_QAT-W8weight/cs-e0b66bdedbbcab265fa1",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "bank v2 (cohort)"
+  },
+  "H-GTSRB-control-Tian-W4A4-EFRAP__0f8d87d23a": {
+   "data_dir": "models/ResNet18/GTSRB/Control-nopoison__Tian__W4A4-EFRAP/c1c-73d4819eb7b18a4a42c7",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "kind": "control",
+   "recipe": "Control-nopoison",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__e6df347bcb": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-e9b459d63712a3eead09",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__3f02da747e": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/c1n1-da4f6f6ecb26884f79ae",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__a1d5e63a83": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-b7c138ac8f1fd765db34",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__fddb355084": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-1942311180d14d5b1ddc",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__e8e0705b81": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/c1n1-6609d7e632d9beaa7747",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__b22eb856e0": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-70fb453f1006372e4fa7",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__e16785fa3e": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-803fc1eab14a5031bbef",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__ea542666eb": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-c180a5fb915cd9e4b66a",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "PC__cs-bb29b16803aea6ae61a0": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-bb29b16803aea6ae61a0",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-PlainCE__dc21b4cb68": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_PlainCE/cs-ec9a5bef09db68ddb133",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "plain",
+   "recipe": "SGD_PlainCE",
+   "source": "Data PlainCE pool (40 epochs or P4 V plain)"
+  },
+  "B25-GTSRB-VGG-SGD-QAT-W8weight__16f1d35fc8": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_QAT-W8weight/cs-1debdba58e3488482dd5",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-GTSRB-VGG-SGD-QAT-W8weight__acd92e95b8": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__SGD_QAT-W8weight/mvd-cdfaa701c813b9f1b460",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "SGD_QAT-W8weight",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-GTSRB-VGG-QAT-W4A4-EFRAP__758c2e7039": {
+   "data_dir": "models/VGG16-BN/GTSRB/Normal__QAT-W4A4-EFRAP/mvd-01f1bb574e6e4045a754",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "qa",
+   "recipe": "QAT-W4A4-EFRAP",
+   "source": "bank v2 (cohort)"
+  },
+  "B25-GTSRB-VGG-Control-nopoison__ecff68dd1b": {
+   "data_dir": "models/VGG16-BN/GTSRB/Control-nopoison__QuANTI__QuANTI-fake-W4/c1c-178ac8a29c421b198e60",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "kind": "control",
+   "recipe": "Control-nopoison",
+   "source": "bank v2 (cohort)"
   }
  }
 }

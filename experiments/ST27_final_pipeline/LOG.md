@@ -190,3 +190,13 @@
 - All evaluation normals are new, because the existing PlainCE pool comes from 9 runs (epochs 10 / 40 / 80; code and data versions may differ). The existing 40-epoch PlainCE serve as design normals.
 - The receiver ingests them with hold_unopened and opens them only after the v2.7 pre-registration.
 - TinyImageNet, GTSRB10 and control top-ups are deferred (user).
+
+## 2026-12-09T12:34Z — Design normals v3 (user: "진행해줘"; concern: PlainCE-only design would miss QAT/control problems)
+- make_design_normals.py v3 wrote 92 design normals for the 6 main cells (design_normals_info has data_dir, kind, recipe):
+  - per cell: PlainCE 10, QAT 3, control 1;
+  - PlainCE from the Data pool: 40 epochs, or P4 V plain (same code as P5); EXPLORATORY runs excluded;
+  - QAT and control are the v2 picks;
+  - CIFAR-100 R18 keeps its 16 non-reg diagnostic normals and is topped up to PlainCE 10.
+- TinyImageNet and GTSRB10 design normals are dropped (cells deferred).
+- P5 evaluation normals (100 per cell, all new) are not touched by design.
+- FINAL 7.1 and 7.2 rewritten: main bank PlainCE P5; separate experiment of QAT and controls at the main τ; strong recipes out of scope; Adam etc. undecided.

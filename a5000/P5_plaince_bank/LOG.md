@@ -336,3 +336,5 @@
 - 2026-12-09T14:32:03.815823+00:00 — Launching TRAIN P5-PC-gtsrb-plain-s5 attempt=1 GPU=2.
 
 - 2026-12-09T14:32:18.049951+00:00 — P5 upload P5-PC-c10-plain-s5 attempt 1 started.
+
+- 2026-12-09T14:32:49.187546+00:00 — P5 uploaded and remotely verified P5-PC-c10-plain-s5: 54 files.

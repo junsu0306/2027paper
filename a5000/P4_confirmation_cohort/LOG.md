@@ -4971,3 +4971,5 @@
 - 2026-12-09T02:53:31.769566+00:00 — P4-MB-c10-quest4-s2 SKIPPED_CELL_FAILED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-09T02:53:32.843636+00:00 — Launching SMOKE P4-MB-gtsrb-quest4-s1 attempt=1 GPU=0.
+
+- 2026-12-09T02:53:46.977514+00:00 — P4 upload P4-MB-c10-quest4-s1 attempt 1 started.

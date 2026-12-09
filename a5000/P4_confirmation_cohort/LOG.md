@@ -4973,3 +4973,5 @@
 - 2026-12-09T02:53:32.843636+00:00 — Launching SMOKE P4-MB-gtsrb-quest4-s1 attempt=1 GPU=0.
 
 - 2026-12-09T02:53:46.977514+00:00 — P4 upload P4-MB-c10-quest4-s1 attempt 1 started.
+
+- 2026-12-09T02:54:50.119393+00:00 — SMOKE finished P4-MB-gtsrb-quest4-s1 attempt=1: INVALID; smoke_pass=True.

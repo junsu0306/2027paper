@@ -5119,3 +5119,5 @@
 - 2026-12-09T08:39:42.146847+00:00 — P4 upload P4-V-c10-tian4-s2 attempt 1 started.
 
 - 2026-12-09T08:40:00.366220+00:00 — P4 uploaded and remotely verified P4-V-c10-tian4-s2: 15 files.
+
+- 2026-12-09T09:13:53.523776+00:00 — TRAIN finished P4-MB-c10-qatiao4-s1 attempt=3: INVALID; smoke_pass=False.

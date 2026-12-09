@@ -5059,3 +5059,5 @@
 - 2026-12-09T06:11:34.288217+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-adam-s3: 54 files.
 
 - 2026-12-09T06:53:50.857435+00:00 — TRAIN finished P4-MB-gtsrb-quest4-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-09T06:53:51.196065+00:00 — P4-MB-gtsrb-quest4-s2 SKIPPED_CELL_FAILED; retained as a terminal non-success, no unregistered replacement.

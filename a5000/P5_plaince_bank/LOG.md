@@ -84,3 +84,5 @@
 - 2026-12-09T13:14:16.497943+00:00 — Launching TRAIN P5-PC-c10-plain-s1 attempt=1 GPU=2.
 
 - 2026-12-09T13:14:28.109116+00:00 — P5 upload smoke_P5-PC-c10-plain-s1_attempt1 attempt 1 started.
+
+- 2026-12-09T13:14:45.061889+00:00 — P5 uploaded and remotely verified smoke_P5-PC-c10-plain-s1_attempt1: 11 files.

@@ -60,3 +60,6 @@
   - R8 (N, Bfp always searched): keep only if they add searchable recall for ≥ 2 QCBs beyond top-k; otherwise they compete in the screen.
   - R9 (D1 reopen): if screening D1 + the 48 joints adds searchable recall@k for ≥ 2 QCBs over D1 alone, D1 is reopened to include the 48 joints.
 - Run: GPUs 3, 4, 5, 7, two processes each (claim queue); rows in runs/ST27_E3_20261209/results/. About 25 min per CIFAR-100 model; about 4 h in all.
+
+## 2026-12-09T06:49Z — E3: two processes on GPU 6 as well (user: "6번 gpu도 사용해줘")
+- GPU 6 was idle (ST25 stopped, ST26 done). 10 processes in all: GPUs 3, 4, 5, 6, 7, two each.

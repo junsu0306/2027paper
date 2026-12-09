@@ -164,3 +164,14 @@
 - Searched set of 9 states: switching state present 79/82, searchable 70/82 (k = 3 gives the same here).
 - CIFAR-100 R18 Tian W4A4: searchable 4/8, 3 with no switching state in the set.
 - Awaiting the user's decision on D3.
+
+## 2026-12-09T12:10Z — Normal bank redesign (user decision: "PlainCE로 100개 정도 해서 메인 결과표를 내고, qat라던가 독 없는 대조군도 잘 구별 가능한지를 별도 실험으로 증명")
+- Main results: normals of one recipe, PlainCE (SGD lr .01, momentum .9, wd 5e-4, batch 128, cosine, crop + flip, 40 epochs; only the seed varies), about 100 per cell for evaluation.
+  - Basis: lit_benign_recipes.md. Detector papers use one fixed recipe per setting; BackdoorBench's clean-training default equals PlainCE except for epochs (100).
+- Separate experiment at the main τ: QAT normals (W8, W4, EFRAP, IAO) and no-poison controls (each attack's code without poison).
+  - Claim: the detector separates the backdoor from quantization-aware training and from the attack pipeline itself.
+- Still open:
+  - Adam / AdamW / SGD-lr0.1-200ep / clean parents: appendix line or dropped.
+  - Design normals to be re-picked as PlainCE (the current 70 follow the old mix).
+  - A5000 request P5 (PlainCE top-up, possibly controls).
+  - D3 confirmation.

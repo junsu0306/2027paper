@@ -200,3 +200,10 @@
 - TinyImageNet and GTSRB10 design normals are dropped (cells deferred).
 - P5 evaluation normals (100 per cell, all new) are not touched by design.
 - FINAL 7.1 and 7.2 rewritten: main bank PlainCE P5; separate experiment of QAT and controls at the main τ; strong recipes out of scope; Adam etc. undecided.
+
+## 2026-12-09T12:47Z — E4 planned (prediction_E4.md, e4_search.py, e4_analyze.py); smoke test of 2 models; awaiting approval
+- Smoke test (scratchpad; GPUs 3 and 4).
+  - H-C10-Ma-8 (QCB, target 6), 338 s: S1/S2/S3/S4 at β .25 .562 / .510 / .468 / .510; at β .10 .552 / .553 / .541 / .553. Class = target in all.
+  - PC__cs-212be49ba214bbae02ac (C10 R18 PlainCE normal), 631 s, of which 288 s is the screen: at β .25 .160 / .131 / −.014 / .131; at β .10 .165 / .152 / .096 / .152.
+- Note: the D3 set has 7–9 states, because N or Bfp can already be in the top 5. The QCB's set had 8. This is the same as E3's "+NB+T1" counting.
+- Cost: C10 R18 round 1 ≈ 87 s per β, confirmation ≈ 12 s. CIFAR-100 round 1 is about 10× (100 classes). The whole E4 is about 56 GPU-process hours, i.e. 6–8 h on 10 processes.

@@ -820,3 +820,5 @@
 - 2026-12-09T16:25:53.192254+00:00 — P5 upload P5-PC-c10-plain-vgg-s15 attempt 1 started.
 
 - 2026-12-09T16:26:00.353941+00:00 — TRAIN finished P5-PC-c10-plain-vgg-s15 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T16:26:01.859373+00:00 — Launching TRAIN P5-PC-gtsrb-plain-vgg-s15 attempt=1 GPU=1.

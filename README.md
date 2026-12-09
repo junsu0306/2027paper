@@ -5,6 +5,9 @@
 ## 문서 안내
 
 **지금 상태 (먼저 읽을 문서)**
+- [docs/FINAL.md](docs/FINAL.md): 최종 문서(파이프라인 v2.7). 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. v2.7 결정의 작업 기록은 `experiments/ST27_final_pipeline/design_review.md`
+
+**동결된 v2.6까지의 기록 (2026-12-09, 근거로만 가리킴)**
 - [docs/MAIN.md](docs/MAIN.md): 종합 문서. 원리, 최종 방법 후보(파이프라인 판 2.5), 주장–근거 표, 결과, 틀린 예측, 한계, **빈칸 점검(12절)**, 교수님 지적별 대응, 실험 색인(모든 E·ST), 그림 후보, 용어집. 1–10절은 발표 순서
 - [docs/PRINCIPLE.md](docs/PRINCIPLE.md): 이론 부록. 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 맨 끝 변경 기록
 
@@ -24,8 +27,9 @@
 
 ```
 Principals.md, Research_Plan.md   이론·가설, 실험 계획 (사람이 쓰는 문서)
-docs/MAIN.md                       종합 문서 (지금 상태, 판 2.5, 빈칸 점검, 실험 색인)
-docs/PRINCIPLE.md                  이론 부록 (증명·가정, 완전성 정리, 변경 기록)
+docs/FINAL.md                      최종 문서 (파이프라인 v2.7, 발표 순서)
+docs/MAIN.md                       동결: v2.6까지의 종합 문서 (판 2.5, 빈칸 점검, 실험 색인)
+docs/PRINCIPLE.md                  동결: v2.6까지의 이론 부록
 docs/HISTORY.md                    진행 기록, 2부 초기 틀과 ST01–ST16 결과, 옛 보고 초안
 docs/PHENOMENA.md                  현상·원리 종합 (1부 E 실험 + 10절 2부)
 docs/reading/                      논문 정독 노트

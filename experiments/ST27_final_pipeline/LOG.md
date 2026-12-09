@@ -63,3 +63,15 @@
 
 ## 2026-12-09T06:49Z — E3: two processes on GPU 6 as well (user: "6번 gpu도 사용해줘")
 - GPU 6 was idle (ST25 stopped, ST26 done). 10 processes in all: GPUs 3, 4, 5, 6, 7, two each.
+
+## 2026-12-09T08:04Z — E3 interim (18 models) and E3-D launched (user: check whether a differential concentrating screen fixes the K failures, alongside E3)
+- E3 interim over D1 states (numbers only): switching state in the top 1/3/5/10 with class = target, U 12/15/16/17 of 18, K 7/10/11/11.
+- Failure mechanism of K seen in the rows:
+  - K commits early to the class the state already leans to (a sink class in damaged states), and the push keeps it on top. In switching states where U finds the target, K ended on another class.
+  - K also raises damaged states (clean accuracy −.1 to −.3) to the top of the ranking, through their sink classes.
+- E3-D (e3d_diffk.py): the class is chosen by its gain over the unperturbed batch (the score's own baseline subtraction), re-chosen every step. Untargeted steps come first, because every gain is ~0 at d ≈ 0:
+  - D1: 1 U step, then 29 D steps;
+  - D15: 15 U steps, then 15 D steps.
+- Same seeds, images and states as E3. Models: the 18 E3 models finished at launch, the 9 where U or K missed at top 3 first.
+- Reading: D is worth considering only if it fixes the K failures without losing U's successes. Judged against U and K on the same models; no rule change to R5–R9 (D would enter D3 as a design alternative).
+- One extra process on each of GPUs 3, 4, 5, 7 (E3 continues). Rows in runs/ST27_E3_20261209/diffk/.

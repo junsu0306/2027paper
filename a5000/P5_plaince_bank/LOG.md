@@ -42,3 +42,7 @@
 - 2026-12-09T12:45:30.335823+00:00 — P5 uploaded and remotely verified registration_v2: 34 files.
 
 - 2026-12-09T12:45:47.346100+00:00 — P5 activated after CPU and remote registration checks, watch PID=3221659. Existing P4 workers preserved; only P4 supervisor restarted to load wall-budget pause handling. P5 owns free capacity until generation completes.
+
+- 2026-12-09T12:45:47.461734+00:00 — P5 supervisor started PID=3221676; cell gates, spare quotas, budget and combined P4/P5 resource limits enforced.
+
+- 2026-12-09T12:45:47.476054+00:00 — P5 upload cpu_cifar100_resnet18_attempt001 attempt 1 started.

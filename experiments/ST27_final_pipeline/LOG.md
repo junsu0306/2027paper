@@ -93,3 +93,19 @@
 - Prediction in prediction_E1b.md, committed before launch. The smoke model (QuEST W4A4 VGG) is declared there; its D cell matched E1's lib ASR (.97/.97), 23 s.
 - GPUs 3, 4, 5, 7 one process each, GPU 6 one (two with E3-U). Rows in runs/ST27_E1b_20261209/results/.
 - E3-D (D15) finished on all 82 at about 10:30Z; E3-U is at 52/82.
+
+## 2026-12-09T10:50Z — E3 interim, 53 of 82 models with U (e3_analyze.py; E3-D D15 complete on all 82)
+- Searchable recall at 1/3/5/10, D1 set of 127 states, 500 measurement images:
+  - U 39/42/43/44; D15 35/40/40/41; U plus the 48 joints 42/43/44/47.
+- D15 against U at top 3:
+  - D15 fixed 2: QuEST Grid (10 → 2) and C100 VGG Ma W4A4 (11 → 3).
+  - D15 lost 4: GTSRB VGG Ma W4A4 (1 → none), a QuEST Grid (2 → 19), H-C100-Ma-W4A4 (1 → none), C100-R18-QuEST-8 (1 → 19).
+  - So far D15 is below U; under the stated reading (adopt D15 only if higher at top 3 over 82), U stays.
+- Selection sets under U (searchable / any switching state searched), k = 3:
+  - top 3 alone: 42/43;
+  - + N, Bfp: 44/49;
+  - + T1 grids: 44/49;
+  - + both: 46/53.
+- R7 and R8 thresholds (≥ 2) are met so far, and R9 is not (+1). R6 has no k with ≥ .95 so far (top 5 + both: 46/53).
+- U never finds the target in a switching state in 6 models: Ma INT8-fbgemm, Ma-W4A4__5b68, 3 TinyImageNet R18, C100 VGG QuEST W4A4 (the joints rank this one first).
+- Final reading after the remaining 29.

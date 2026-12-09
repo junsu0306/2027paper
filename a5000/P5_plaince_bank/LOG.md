@@ -106,3 +106,5 @@
 - 2026-12-09T13:23:56.178116+00:00 — SMOKE finished P5-PC-c100-plain-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-09T13:23:58.540339+00:00 — Launching TRAIN P5-PC-c100-plain-s1 attempt=1 GPU=2.
+
+- 2026-12-09T13:24:04.491021+00:00 — P5 uploaded and remotely verified P5-PC-c10-plain-s1: 54 files.

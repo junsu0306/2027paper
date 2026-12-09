@@ -87,3 +87,9 @@
   - D15 fixed two of U's three misses: C100 VGG Ma W4A4 (U 11 → 3) and a QuEST Grid (U 10 → 2).
   - D15 lost one U success: GTSRB VGG Ma W4A4 (U 1 → none).
 - D1 behaves like K (early commitment) and is dropped, as K was. E3-D was restarted with E3D_VARS=D15 on the remaining models (9 processes, GPUs 3–7; GPU 6 at two in all). Stale claims of in-progress models removed.
+
+## 2026-12-09T10:48Z — E1b (component decomposition, user: "E1b는 진행해주고") planned and launched
+- e1b_decompose.py: E05's factorial (W × BN × A) for every design QCB × switching library preset (81 QCBs, 194 pairs); per-image target margins on the 500 triggered E1 test images.
+- Prediction in prediction_E1b.md, committed before launch. The smoke model (QuEST W4A4 VGG) is declared there; its D cell matched E1's lib ASR (.97/.97), 23 s.
+- GPUs 3, 4, 5, 7 one process each, GPU 6 one (two with E3-U). Rows in runs/ST27_E1b_20261209/results/.
+- E3-D (D15) finished on all 82 at about 10:30Z; E3-U is at 52/82.

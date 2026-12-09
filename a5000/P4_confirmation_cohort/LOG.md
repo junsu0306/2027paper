@@ -5235,3 +5235,5 @@
 - 2026-12-09T15:36:15.256235+00:00 — TRAIN finished P4-NB2-tiny-qatefrap4-s3 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-09T15:36:49.055984+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-qatefrap4-s3: 74 files.
+
+- 2026-12-09T16:04:36.096339+00:00 — TRAIN finished P4-V-c100-quanti-s2 attempt=1: VALID; smoke_pass=False.

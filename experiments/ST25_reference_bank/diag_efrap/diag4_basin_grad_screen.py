@@ -23,7 +23,7 @@ All models:
      Score = the ST16.screen score (max over classes of the differential count on 200 images). States N, J*, M.
      For the 10 W4A4 QCBs and 10 of the normals: K over the 24 coarse joints of diagnostic 3 (ranked against the
      true-trigger ASR stored in diag3.jsonl).
-Usage: diag4_basin_grad_screen.py <out.jsonl> [normals]"""
+Usage: diag4_basin_grad_screen.py <out.jsonl> [normals | qcb]"""
 import sys, json, time, hashlib, importlib.util
 from pathlib import Path
 import numpy as np
@@ -53,7 +53,7 @@ def keys():
     nor = sorted([r["model_key"] for r in d3 if r["group"] != "QCB"], key=h8)
     con = []
     for f in sorted(RUN.glob("S25__B25-C100-R18-QCB-Tian-INT8-qnnpack__*__v25.jsonl")):
-        k = f.name[5:-10]
+        k = f.name[len("S25__"):-len("__v25.jsonl")]
         M = next(json.loads(l) for l in open(f) if '"part": "M"' in l)
         if M["M"] > TAU:
             con.append(k)
@@ -132,6 +132,8 @@ def main(out_file, mode="all"):
     co = E.cohort()
     if mode == "normals":                                  # normals only (the 10 with the joint screens first)
         ks = [k for k in ks if co[k]["group"] != "QCB"]
+    elif mode == "qcb":                                    # QCBs and contrasts only
+        ks = [k for k in ks if co[k]["group"] == "QCB"]
     done = {json.loads(l)["model_key"] for l in open(out_file)} if Path(out_file).exists() else set()
     dev = torch.device("cuda")
     imgs, idef = E.ST15.images("CIFAR-100")

@@ -180,3 +180,8 @@
 - Second process on GPU 4 (one process; GPU 4 had the most free memory): the 20 normals, the 10 with the joint screens first, into diag4_normals.jsonl. The script got an optional "normals" mode; it is otherwise unchanged, and the committed copy is updated.
 - The first process (GPU 7) is stopped after its 14th row (the 10 W4A4 QCBs and 4 contrasts), so that no normal is measured twice.
 - Interim, 3 Tian W4A4 QCBs (numbers only): the class-concentrating screen K over the 24 joints gives a maximum of .300 / .365 / .485, at the target class each time, in a joint with true-trigger ASR 1.00. The current screen is at .00–.11 in N and J*.
+
+## 2026-12-09T02:23Z — diagnostic 4: error and relaunch
+- The normals process stopped at start (KeyError). The contrast keys were cut from the file names one character short ("…_"). The first process has the same bug and will stop when it reaches the first contrast (after the 10 W4A4 QCBs).
+- Fixed (slice by the prefix and suffix lengths; all 34 keys checked against the cohort). Added a "qcb" mode.
+- Relaunched the normals on GPU 4. When the first process ends, a follow-up on GPU 7 in "qcb" mode measures the 4 contrasts; the finished rows are skipped. Committed copy updated.

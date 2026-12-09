@@ -96,3 +96,23 @@ def environment(gpu=None):
     return {**os.environ, 'CUDA_VISIBLE_DEVICES': '' if gpu is None else str(gpu),
             'CUDA_DEVICE_ORDER': 'PCI_BUS_ID', 'NVIDIA_TF32_OVERRIDE': '0',
             'PYTHONDONTWRITEBYTECODE': '1', 'OMP_NUM_THREADS': '2', 'MKL_NUM_THREADS': '2'}
+
+
+def paused_seconds(run, now=None):
+    """Registered priority interruptions, counted only against wall-clock time."""
+    now = time.time() if now is None else now
+    intervals = []
+    for start in (Path(run) / 'budget_pauses').glob('*/START.json'):
+        begin = read(start)['time']
+        end = start.with_name('END.json')
+        intervals.append((begin, min(now, read(end)['time'] if end.exists() else now)))
+    total = 0.
+    covered = float('-inf')
+    for begin, end in sorted(intervals):
+        total += max(0., end - max(begin, covered))
+        covered = max(covered, end)
+    return total
+
+
+def campaign_deadline(run, plan, now=None):
+    return read(Path(run) / 'BUDGET_START.json')['time'] + plan['wall_limit_days'] * 86400 + paused_seconds(run, now)

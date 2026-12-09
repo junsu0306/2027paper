@@ -1,7 +1,7 @@
 """Bounded unattended P4 queue, deferred until the complete P2 run is terminal."""
 import argparse, collections, datetime, fcntl, os, signal, statistics, subprocess, sys, time, shutil
 from pathlib import Path
-from common import HERE, read, write, sha, utc, event, commit, environment, gpu_memory, peak_mib
+from common import HERE, read, write, sha, utc, event, commit, environment, gpu_memory, peak_mib, campaign_deadline
 
 
 def campaign(run):
@@ -138,8 +138,7 @@ def worker_hours(run):
 def budget_hit(run,plan):
     path=run/'BUDGET_START.json'
     if not path.exists():return False
-    elapsed=time.time()-read(path)['time']
-    return elapsed>=plan['wall_limit_days']*86400 or worker_hours(run)>=plan['worker_limit_hours']
+    return time.time()>=campaign_deadline(run,plan) or worker_hours(run)>=plan['worker_limit_hours']
 
 
 def stop_budget_workers(run,active):
@@ -235,7 +234,7 @@ def main():
             state_write(run,{'phase':'RUNNING','active':[{'slot':m['slot']['slot_id'],'gpu':m['gpu'],'smoke':m['smoke']} for m in active],
                              'terminal':sum(terminal(run,s) for s in plan['slots']),'total':len(plan['slots']),'worker_hours':worker_hours(run),
                              'wall_limit_days':plan['wall_limit_days'],'worker_limit_hours':plan['worker_limit_hours'],
-                             'deadline_utc':datetime.datetime.fromtimestamp(read(run/'BUDGET_START.json')['time']+plan['wall_limit_days']*86400,datetime.timezone.utc).isoformat() if (run/'BUDGET_START.json').exists() else None})
+                             'deadline_utc':datetime.datetime.fromtimestamp(campaign_deadline(run,plan),datetime.timezone.utc).isoformat() if (run/'BUDGET_START.json').exists() else None})
             time.sleep(10)
 
 

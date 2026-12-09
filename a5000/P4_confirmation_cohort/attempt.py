@@ -10,7 +10,7 @@ import types
 import threading
 import json
 from pathlib import Path
-from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib
+from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib, campaign_deadline
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
     result={};monitor_stop=threading.Event();monitor=None
     def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
     signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGALRM,interrupt)
-    deadline=read(run/'BUDGET_START.json')['time']+campaign['wall_limit_days']*86400
+    deadline=campaign_deadline(run,campaign)
     wall_s=min(3600 if args.smoke else 36*3600,max(1,int(deadline-time.time())))
     signal.alarm(wall_s)
     try:

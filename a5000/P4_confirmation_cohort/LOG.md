@@ -4991,3 +4991,5 @@
 - 2026-12-09T03:04:58.541055+00:00 — TRAIN finished P4-V-c10-qatefrap4-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-09T03:04:59.217970+00:00 — Launching TRAIN P4-V-c100-tian8-s2 attempt=1 GPU=1.
+
+- 2026-12-09T03:05:11.336316+00:00 — P4 upload P4-V-c10-qatefrap4-s2 attempt 1 started.

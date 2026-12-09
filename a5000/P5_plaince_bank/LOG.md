@@ -1860,3 +1860,7 @@
 - 2026-12-09T18:51:32.333150+00:00 — TRAIN finished P5-PC-c10-plain-s36 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-09T18:51:33.924527+00:00 — Launching TRAIN P5-PC-c100-plain-s37 attempt=1 GPU=1.
+
+- 2026-12-09T18:51:56.568310+00:00 — TRAIN finished P5-PC-gtsrb-plain-vgg-s36 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-09T18:51:56.581079+00:00 — TRAIN finished P5-PC-gtsrb-plain-s36 attempt=1: VALID; smoke_pass=False.

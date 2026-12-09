@@ -5107,3 +5107,5 @@
 - 2026-12-09T08:28:39.631584+00:00 — TRAIN finished P4-V-c100-tian8-s2 attempt=2: VALID; smoke_pass=False.
 
 - 2026-12-09T08:28:41.954761+00:00 — Launching TRAIN P4-V-c100-quanti-s2 attempt=1 GPU=1.
+
+- 2026-12-09T08:28:43.386253+00:00 — P4 upload P4-V-c100-tian8-s2 attempt 1 started.

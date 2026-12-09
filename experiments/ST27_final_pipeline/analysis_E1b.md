@@ -2,7 +2,7 @@
 
 Written 2026-12-09T11:02Z. Run ST27_E1b_20261209: 81 QCBs, 194 (QCB, switching preset) pairs, no errors. Tables in e1b_tables.md (e1b_analyze.py). Prediction in prediction_E1b.md.
 - Check: the D cell reproduces E1's library ASR in all 194 pairs (max difference .000).
-- Containment (LOG 10:5xZ, e1b_containment*.py, 2 models):
+- Containment (LOG "Preset containment" entry, e1b_containment*.py, 2 models):
   - the weight rounding of all 7 presets is one W state each;
   - the activation side is exactly an A state for iao4, iao8, quanti4 and quanti8, close for fbgemm8 and qnnpack8, and not contained for efrap4.
 

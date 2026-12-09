@@ -126,3 +126,10 @@
   - close: fbgemm8 and qnnpack8 = A:A8 affine (.19 against .34 from F).
   - not contained: efrap4's A4 affine with 8-bit first and last layers (closest A:A8 iao 5.49 against 5.64 from F).
   - The iao sub-parts alone are not states of D1: BN re-estimation alone (Bq-like; closest A:A8 iaoBN 3.56, Bfp 3.79 for iao4), and iao activations with stored BN.
+
+## 2026-12-09T11:02Z — E1b done (81 QCBs, 194 pairs, no errors); analysis_E1b.md
+- P1 additivity met: median r2 .073; ≤ .5 in 89.7% of pairs.
+- P2 met: 79/81 QCBs have a single side on under some preset.
+- P3 failed: rounding alone switches 18 pairs / 8 QCBs (Tian VGG W4A4, Qu-ANTI, QuEST Tiny, a Tian 8-bit Blend).
+- P4 failed as stated (77/121), because non-own presets switch weight-emulating models through BN re-estimation. Post hoc, at the own preset: W on for Ma/Tian R18 36/36 and Qu-ANTI R18 21/23; the activation side for QuEST 10/12.
+- Main claim not falsified. The per-QCB guarantee needs the wider state set in 4 interaction pairs and the 2 QuEST Grid QCBs.

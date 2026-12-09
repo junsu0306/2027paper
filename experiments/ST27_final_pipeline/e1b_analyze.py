@@ -29,6 +29,63 @@ def cells(p):
     return c
 
 
+OWN = {"W4A4-EFRAP": ["efrap4"], "INT8-fbgemm": ["fbgemm8"], "INT8-qnnpack": ["qnnpack8"], "IAO-W4A4": ["iao4"],
+       "IAO-W8A8": ["iao8"], "QuANTI-fake-W8+W4": ["quanti8", "quanti4"], "QuANTI-fake-W4": ["quanti4"]}
+
+
+def posthoc(pairs, e1):
+    """Added after the results (not predicted): the QCB's own deployment, and the sign of the interaction."""
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from qcbobs import env
+    L = ["", "## Post hoc (after the results): own deployment and the sign of the interaction", ""]
+    rec = {}
+    for k in {q["key"] for q in pairs} | {k for k in e1}:
+        info = json.loads((env.DATA / data_dir(k) / "info.json").read_text())
+        rec[k] = info["recipe"]
+    groups, per_qcb = {}, {}
+    for q in pairs:
+        own = OWN.get(rec[q["key"]], [])
+        if q["p"] in own:
+            groups.setdefault((q["fam"], q["arch"]), []).append(q)
+            per_qcb[q["key"]] = per_qcb.get(q["key"], False) or max(q["asr"]["W"], q["asr"]["side"]) >= .5
+    L += ["Own preset (the model's target recipe): pairs where the W cell / the activation-side cell reaches ASR .5.", "",
+          "| fam | arch | own pairs | W | side | neither |", "|---|---|---|---|---|---|"]
+    for (fm, ar), s in sorted(groups.items()):
+        nb = [f"{q['key'][:36]} {q['p']} (W {q['asr']['W']:.2f}, side {q['asr']['side']:.2f}, D {q['asr']['D']:.2f})"
+              for q in s if max(q["asr"]["W"], q["asr"]["side"]) < .5]
+        L.append(f"| {fm} | {ar} | {len(s)} | {sum(q['asr']['W'] >= .5 for q in s)} | {sum(q['asr']['side'] >= .5 for q in s)} | {'; '.join(nb)} |")
+    grid = [(k, rec[k]) for k in e1 if rec[k].startswith("Grid")]
+    g_on = [(k, e1[k]["asr"].get("W:" + r[5:].replace("-", " ").replace("int", "INT", 1), 0)) for k, r in grid]
+    L += ["", f"Per QCB, own preset with a single side on: {sum(per_qcb.values())}/{len(per_qcb)}. "
+          f"Grid QCBs (own deployment = a weight grid, i.e. a W state): own grid on {sum(v >= .5 for _, v in g_on)}/{len(g_on)} "
+          f"(ASR {min(v for _, v in g_on):.2f}-{max(v for _, v in g_on):.2f}).", ""]
+    big = [q for q in pairs if q["r2"] > .5]
+    neg = [q for q in big if q["I2"] < 0]
+    pos = [q for q in big if q["I2"] > 0]
+    L += [f"Interaction-dominated pairs (r2 > .5): {len(big)}.",
+          f"- I2 < 0 (gains overlap; the sides saturate): {len(neg)}; a single side on in {sum(max(q['asr']['W'], q['asr']['side']) >= .5 for q in neg)}.",
+          f"- I2 > 0 (gains reinforce): {len(pos)}; a single side on in {sum(max(q['asr']['W'], q['asr']['side']) >= .5 for q in pos)}. Without:"]
+    for q in pos:
+        if max(q["asr"]["W"], q["asr"]["side"]) < .5:
+            L.append(f"  - {q['key'][:44]} {q['p']}: mF {q['mF']:.1f}, dW {q['dW']:.1f}, dSide {q['dS']:.1f}, I2 {q['I2']:.1f}; "
+                     f"ASR W {q['asr']['W']:.2f}, side {q['asr']['side']:.2f}, D {q['asr']['D']:.2f}; own preset: {q['p'] in OWN.get(rec[q['key']], [])}")
+    return L
+
+
+_CO = None
+
+
+def data_dir(k):
+    global _CO
+    if _CO is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("e25", ROOT / "experiments/ST25_reference_bank/exp.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        _CO = m.cohort()
+    return _CO[k]["data_dir"]
+
+
 def main():
     e1 = {}
     for f in glob.glob(str(ROOT / "runs/ST27_E1_20261209/results/*.jsonl")):
@@ -125,6 +182,7 @@ def main():
                  f"{med(lambda q: q['r2']):.2f} | {med(lambda q: q.get('img_single')):.2f} | {med(lambda q: q.get('img_suff')):.2f} |")
     L += ["", "img single = share of triggered images switched by D (and not by F) on which W or the activation side alone also "
           "switches; img sufficient = share satisfying m(D) > |m(F)| + |I(x)|.", ""]
+    L += posthoc(pairs, e1)
     (HERE / "e1b_tables.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

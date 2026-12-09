@@ -12,3 +12,14 @@ Asked by the user: is a single standard recipe such as PlainCE what detection pa
 Common pattern: one fixed recipe per setting, the same for clean and backdoored models, varying only the seed (and the attack settings for the backdoored ones). None of the four mixes optimizers or soft-label augmentations among its benign models. The recipe itself differs by paper. The benchmark default (BackdoorBench) equals our PlainCE except for the epoch count (100 against 40).
 
 Threshold practice: FreeEagle, BARBIE and SPD use a 30 % calibration split with FPR ≤ 5 % (the SPD rule we apply to every detector).
+
+## BARBIE (NDSS 2025), code github.com/Forliqr/BARBIE (checked 2026-12-09; README, train_all_models.py, model_training.py, training_utils.py)
+- Datasets and architectures: one architecture per dataset. CIFAR-10 VGG16 (no BN), GTSRB GoogLeNet, an ImageNet subset with ResNet-50 (ImageNet weights, only layer4 and the head trained), MNIST with a small CNN.
+- Recipe:
+  - SGD lr .025, momentum .9, wd 1e-4, StepLR (step 22 by the argparse default; the docstring says 15), 60 epochs.
+  - Early stop at test accuracy > 95 %.
+  - Strong augmentation: RandomResizedCrop scale .2–1, ColorJitter, RandomGrayscale.
+  - No seed setting found.
+- 200 benign models per dataset, but only the first is trained from scratch. Models 2–200 are fine-tuned from the first for 2 epochs at lr .005 (code comment: "Training another benign model with acceleration via pretrain"). So the benign models are near-copies of one model, not independent trainings.
+- No released model weights; absolute paths (/BARBIE/...); no LICENSE seen in the partial listing.
+- Not followed: the benign models are not independent, so a false-alarm rate estimated on them is optimistic. The architectures and datasets also do not match ours.

@@ -175,3 +175,12 @@
   - Design normals to be re-picked as PlainCE (the current 70 follow the old mix).
   - A5000 request P5 (PlainCE top-up, possibly controls).
   - D3 confirmation.
+
+## 2026-12-09T12:18Z — D3 decided (user: "D3는 일단 확정해보자")
+- Screen: U, β .25, 30 steps × 64 images, 127 states, search cal[0:500], measurement cal[500:1000]. Screen score = class contrast on 500 images.
+- Searched set: top 5 + N + Bfp + 2 T1 grids (9 states). Joints not reopened.
+- Fixed scope:
+  - D2, D4 and D5 apply only after the screen.
+  - The normal-side cost of 9 states is measured in E4 and absorbed by τ; it does not reopen D3.
+- FINAL 4, 3.2 (C5), 3.3 (N5), 5.3, 5.4 and the history line updated; design_review §6 decision record added.
+- BARBIE (NDSS 2025) model-generation code checked for the normal bank (user question). The answer goes to the user; the summary is in lit_benign_recipes.md.

@@ -112,5 +112,15 @@
   "QCB-nonpatch__Tian__INT8-qnnpack__Warp__tian-r0-warp",
   "QCB-nonpatch__Ma__INT8-fbgemm__Warp____ma-r0-warp"
  ],
- "groups": 41
+ "groups": 41,
+ "e1_extra": [
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__fe333d36bf",
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__45695f1fb8",
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__4b1e987f10",
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__9d5659f15f",
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__3fd0c1a6f3",
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__5bb9bcb23a",
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__fbcc9df087",
+  "B25-C100-R18-QCB-Tian-W4A4-EFRAP__c7fd6838a4"
+ ]
 }

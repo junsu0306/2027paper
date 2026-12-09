@@ -72,7 +72,7 @@ def make(sp, name, F, norm, idef, dev):
 
 def main(out_file):
     out_file = Path(out_file)
-    design = json.loads((HERE / "design_models.json").read_text())["e1_qcb"]
+    design = json.loads((HERE / "design_models.json").read_text())[os.environ.get("E1_LIST", "e1_qcb")]
     co = E.cohort()
     done = set()
     for f in out_file.parent.glob("*.jsonl"):

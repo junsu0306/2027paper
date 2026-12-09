@@ -24,3 +24,7 @@
 
 ## 2026-12-09T05:25Z — E1: one more process per GPU (user: memory use is low)
 - A second claim-mode process on each of GPUs 3, 4, 5 and 7 (8 in all; GPU 6 not used). Output e1_p<gpu>b.jsonl. 20 of 74 rows were done at this point.
+
+## 2026-12-09T06:23Z — E1 done (74/74, 0 build errors); E1 extended to the 8 CIFAR-100 R18 Tian W4A4-EFRAP diagnostic models
+- First read (e1_analyze.py, e1_tables.md): every design QCB is switched on by some state of the v2.6 fixed groups (W, A, N, Bfp), including the registered CIFAR-100 R18 Tian W4A4 (24 W states, IAO-BN activation states, N, Bfp). So the CIFAR-100 blind spot is a selection and search problem, not a coverage one, as far as this sample shows.
+- The 8 supplement CIFAR-100 R18 Tian W4A4-EFRAP models (already design models through diagnostics 1–4b) were not in the E1 sample. They are the case that motivated the joints, so E1 runs on them too (list e1_extra, env E1_LIST), before D1 is decided. GPUs 3, 4, 5, 7, one process each, alongside the model verification.

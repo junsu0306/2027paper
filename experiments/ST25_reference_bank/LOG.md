@@ -244,3 +244,8 @@
   - pre-registration;
   - the additive part measured on every ST25 bank normal and QCB (the τ must be re-estimated from the full bank; here only 20 normals, and the margins are thin);
   - confirmation on unseen joint 4-bit QCBs from A5000.
+
+## 2026-12-09T04:54Z — ST25 stopped (user decision: a full re-measurement under a final pipeline v2.7 is planned)
+- STOP file placed and the 13 ST25 workers terminated at 04:53Z (ST26 worker untouched). 870 of 1,156 models have a final row.
+- Complete cells: C10 R18, GTSRB R18, C100 R18, C100 VGG, GTSRB10 R18. Partial: GTSRB VGG, C10 VGG, TinyImageNet. The jobs in progress at the stop have no rows. Their claim files remain, so a resume would need those claims cleared.
+- The v2.6 registered result is reported on the complete cells as measured; the partial cells are reported as partial. Design review for v2.7: experiments/ST27_final_pipeline/design_review.md.

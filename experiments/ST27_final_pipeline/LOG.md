@@ -231,3 +231,13 @@
   - "IN ∧ L" = class contrast of min(IN gain, latent gain) per class, in the latent states.
   - It turns 8b9e to the target (.383*) but caps the Tian blind spot at IN's level (45695 .095).
   - Combination rules will be compared on the pilot once its normals are in, and the chosen one pre-registered for the rest of the design models.
+
+## 2026-12-09T16:51Z — Post hoc check of "even with Q known, existing detectors fail" (ST21 rows, no GPU)
+- Same models, F view against oracle Q view. Raw detector scores; normals and controls n 332, QCBs about 230.
+  - NC: normals Q − F median +.008 (up 170/332); QCBs +.79. AUROC F .589, Q alone .811, Q − F .730.
+  - MM-BD: normals −.155, QCBs +.24. AUROC F .668, Q .778, Q − F .628.
+  - SPD: normals +2.93, QCBs +2.75 (moves both alike). AUROC F .655, Q .660, Q − F .452.
+- Reading:
+  - Quantization does not inflate the normals' NC / MM-BD scores. These detectors do react to the switched-on QCB, but the rise (NC +.79) is about the size of the normals' own spread (NC F IQR 1.45–1.97).
+  - Differencing the detectors' scores (Q − F) does not help. The F-condition has to act inside the search (the same perturbation, F keeps its answer), not on summary scores.
+- Caveat: the ST21 normals were heterogeneous (hard, QAT, controls). The final run re-measures the baselines on the PlainCE bank.

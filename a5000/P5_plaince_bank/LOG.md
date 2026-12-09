@@ -3750,3 +3750,5 @@
 - 2026-12-09T22:44:54.677062+00:00 — P5 upload failed P5-PC-c100-plain-s74: rclone command 1 exit 5; retained and retry in 30 minutes.
 
 - 2026-12-09T22:45:26.115086+00:00 — P5 upload P5-PC-c10-plain-s75 attempt 1 started.
+
+- 2026-12-09T22:45:39.538176+00:00 — TRAIN finished P5-PC-gtsrb-plain-vgg-s75 attempt=1: VALID; smoke_pass=False.

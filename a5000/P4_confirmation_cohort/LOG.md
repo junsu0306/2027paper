@@ -5127,3 +5127,5 @@
 - 2026-12-09T09:13:54.571094+00:00 — Launching SMOKE P4-MB-gtsrb-qatiao4-s1 attempt=1 GPU=0.
 
 - 2026-12-09T09:14:11.982727+00:00 — P4 upload P4-MB-c10-qatiao4-s1 attempt 1 started.
+
+- 2026-12-09T09:14:29.586331+00:00 — SMOKE finished P4-MB-gtsrb-qatiao4-s1 attempt=1: VALID; smoke_pass=True.

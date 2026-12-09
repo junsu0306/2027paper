@@ -109,3 +109,15 @@
 - R7 and R8 thresholds (≥ 2) are met so far, and R9 is not (+1). R6 has no k with ≥ .95 so far (top 5 + both: 46/53).
 - U never finds the target in a switching state in 6 models: Ma INT8-fbgemm, Ma-W4A4__5b68, 3 TinyImageNet R18, C100 VGG QuEST W4A4 (the joints rank this one first).
 - Final reading after the remaining 29.
+
+## 2026-12-09T10:53Z — Preset containment of the weight grids (e1b_containment.py, 2 models)
+- For each of the 7 library presets, the preset's weight rounding with FP32 activations and stored BN (E1b's W cell) was compared with all 117 W states. The measure is the max |logit difference| on 256 defender images.
+- Models: B25-C10-VGG QuEST W4A4 and H-C100-Ma-W4A4 (R18). Each preset matches one W state; the next closest is 10–500 times further:
+  - iao4 → INT4 channel narrow nofold max all (0.000 / .020);
+  - iao8 → INT8 channel narrow nofold max all (.001 / .002);
+  - quanti4 → INT4 tensor narrow nofold max all (.012 / .020);
+  - quanti8 → INT8 tensor narrow nofold max all (.001 / .002);
+  - efrap4 → INT4 channel affine nofold max fl8 (0 / 0);
+  - fbgemm8 → INT8 channel sym nofold max all (.057 / .070; next .11 / .21);
+  - qnnpack8 → INT8 tensor sym fold max all (.001 / .002).
+- So the W component of every preset is one of the W states (containment, the first link of the D1 argument).

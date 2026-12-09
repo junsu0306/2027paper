@@ -4214,3 +4214,5 @@
 - 2026-12-09T23:36:44.496931+00:00 — Launching TRAIN P5-PC-c10-plain-s86 attempt=1 GPU=1.
 
 - 2026-12-09T23:36:49.578806+00:00 — P5 upload P5-PC-c100-plain-s84 attempt 1 started.
+
+- 2026-12-09T23:37:18.978338+00:00 — P5 uploaded and remotely verified P5-PC-c100-plain-s84: 54 files.

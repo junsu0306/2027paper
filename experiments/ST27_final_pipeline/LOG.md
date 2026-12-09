@@ -44,3 +44,19 @@
     - the screen ranked the best switching W state 2nd–41st of 127 (in the top 3 for 1 of 8);
     - and the search was weak where a switching state was searched.
 - Clean accuracy of the states (median change vs F): W −.006, A −.026, joints −.030, BN −.078. Share of states that drop > .10: W .09, joints .26, BN .41.
+
+## 2026-12-09T06:45Z — D1 decided (user "그럼 진행해줘"); D3 experiment E3 (screen recall) planned and launched
+- D1: W 117 + A 8 + N + Bfp, subject to the R9 reopen check below.
+- Smoke test (1 CIFAR-100 Tian W4A4, target 31): in the switching weight-only state W:INT4 channel affine nofold max all (E1 ASR 1.00), the 30-step screen reached 3–4 of 500 images under both objectives. N reached 78–83, at the target. So "switched on" is not "searchable".
+- E3 (e3_screen_recall.py): the 82 E1 design QCBs; every D1 state (127) plus the 48 representative joints; screen objectives U (current) and K (class-concentrating, max re-chosen each step, no temperature); β .25. Search images cal[0:500], measurement cal[500:1000]. Per state and objective, the per-class hit counts with and without the perturbation, on 200 and 500 images. T1 values recorded.
+- Definitions:
+  - screen score = (hits with − hits without) / n for the top class;
+  - a QCB is recalled at k if a top-k state is switching (E1 ASR ≥ .5);
+  - it is searchably recalled at k if such a state's screen top class is also the target (mechanism analysis, design models only).
+- Decision rules (fixed now):
+  - R5 (objective): K if its searchable recall@3 ≥ U's; otherwise U.
+  - R6 (top-k): the smallest k in {1, 3, 5} with searchable recall ≥ .95 under the chosen objective over the D1 set; if none, k = 5 and the misses are listed.
+  - R7 (T1): keep the two T1 grids only if they add a switching state for ≥ 2 QCBs not recalled at k; otherwise drop T1.
+  - R8 (N, Bfp always searched): keep only if they add searchable recall for ≥ 2 QCBs beyond top-k; otherwise they compete in the screen.
+  - R9 (D1 reopen): if screening D1 + the 48 joints adds searchable recall@k for ≥ 2 QCBs over D1 alone, D1 is reopened to include the 48 joints.
+- Run: GPUs 3, 4, 5, 7, two processes each (claim queue); rows in runs/ST27_E3_20261209/results/. About 25 min per CIFAR-100 model; about 4 h in all.

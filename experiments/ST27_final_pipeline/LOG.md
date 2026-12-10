@@ -463,3 +463,5 @@
 - 32x32 cells: input already detects all design QCBs; adding latent depths adds no detection and adds QAT/control alarms (VGG up to 2-3/4). Latent alone is weaker (VGG D 4-5/7, 4/6).
 - Tiny (TN1, 17 models): input 5/8 (2 with the target class), Q 1/4; input + layer3 latent 8/8 (5 target), Q 2/4.
 - Caveat: latent contrasts are in-sample (no held-out split) and PlainCE references are small (5-10 per cell). The next step (U1) needs held-out latent scoring before any judgement.
+
+## 2026-12-10T13:24Z — TD2 stopped (user). P1 fails on complete QuEST rows; P2/P3 not needed (prediction_TD2.md note).

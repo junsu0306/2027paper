@@ -50,3 +50,12 @@ Written 2026-12-10T12:44Z, before any TD2 row. User (2026-12-10): "td1은 거의
   - CIFAR-100 VGG QuEST W4A4 cc79 in its E4 s* with its target (a reference QCB).
   - CIFAR-100 VGG PlainCE ×2, QAT-W4A4-EFRAP ×1 and control ×1 as normals.
   - P2 and P3 are judged on ResNet18 as registered; the VGG rows are reported next to them, with the same bounds.
+
+## Note 2026-12-10T13:24Z (after the stop; user: "td2는 멈추고")
+- TD2 stopped with all 16 QCB rows (10 Tiny, 6 CIFAR-100 R18 references). The normals and the VGG rows were not run.
+- **P1 fails, and the result is final:** for every Tiny QuEST QCB, the best of s03 / s01 / s03L / z16 is ≤ .014, against .5·G_.10 = .12–.15.
+- P2 and P3 are not evaluated: no config passed P1, so they cannot change the decision. Under "Use", Tiny QuEST is a limitation for input search.
+- **Reported, not judged:**
+  - Soft rounding lowers the CIFAR-100 QuEST-8 reference from .30 (b0) to −.01 / .05.
+  - ES (z16) is ≈ 0 on every model.
+  - 300 steps (s03L; equal to STE in weight states) reach .47–.57 on Tiny Ma and .11–.15 on Tiny Tian.

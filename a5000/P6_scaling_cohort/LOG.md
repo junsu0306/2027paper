@@ -787,3 +787,5 @@
 - 2026-12-10T14:34:51.527565+00:00 — T8 ETA observation: s1 base3/60, measured mean322.8s/epoch, remaining clean-base estimate5.11h; s2 not yet launched. Provisional two-slot delivery12-30h assumes first-attempt success and near-term second capacity; full Tiny W8A8 attack speed/qualifying epoch remain unmeasured,80-epoch cap or retries may exceed this range. Record: runs/P6_A5000_20261210_001/T8_ETA_20261210_143451.json. User methodology question prompted a read-only literature/code review; no training recipe or queue changed.
 
 - 2026-12-10T15:03:29.340137+00:00 — Launching TRAIN P6-T8-tiny-quest8-s2 attempt=1 GPU=2.
+
+- 2026-12-10T15:04:58.259544+00:00 — TRAIN finished P6-QT-c100-ma4-s2 attempt=1: VALID; smoke_pass=False.

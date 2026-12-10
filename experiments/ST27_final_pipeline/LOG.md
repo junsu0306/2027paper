@@ -528,3 +528,5 @@
 
 ## 2026-12-10T16:40Z — TD3 stopped (user): P1 fails; Tiny QuEST recorded as a limitation (rounding-type activation switch at layer1). GPUs go to U1 (Tiny).
 - 2026-12-10T16:40Z U1: 4 more latent workers (GPU 3, 5, 6, 7) for the Tiny part (TD3 stopped).
+
+## 2026-12-10T17:05Z — U1 stopped (design complete; Tiny moved to the v2.9 validation, user).

@@ -71,3 +71,8 @@ Written 2026-12-10T13:43Z, before any U1 row. User (2026-12-10): "U1을 지금 �
 - **Removed:** the 10 other-recipe Tiny normals (u1_tiny_cohort.json kind "diverse"). None had started; their v2.8 claims are blocked with a note. The 2 design "other" models (Adam / AdamW) are also dropped from the analysis.
 - **P3 and P3g are redefined on the Tiny QAT and control models** (TN1 cohort: QAT 4, controls 3). The union, or the gated union, may add at most 1 alarm over the input arm. This is the per-cell bound of P1.
 - P1, P2 and P2g are unchanged.
+
+## Note 2026-12-10T17:05Z (user: "이렇게 진행해 줘")
+- U1 stopped. The design part is complete (all design latent rows); its P1 failed, followed by the user decision to keep the latent arm, with the cross-depth agreement gate added.
+- The Tiny part (P2 / P2g / P3 / P3g) did not run: 0 Tiny latent rows; the v2.8 supplement had 9/12.
+- The Tiny questions move to the v2.9 validation run (prediction_V29.md), which uses the decided final form: structured 5 states, rule M, latent 60 steps, held-out, agreement gate.

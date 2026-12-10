@@ -847,3 +847,5 @@
 - 2026-12-10T15:46:22.696590+00:00 — Launching TRAIN P6-T8F-tiny-quest8-s2 attempt=1 GPU=3.
 
 - 2026-12-10T15:46:24.468770+00:00 — P6 upload smoke_P6-T8F-tiny-quest8-s1_attempt1 attempt 1 started.
+
+- 2026-12-10T15:46:45.194245+00:00 — P6 uploaded and remotely verified smoke_P6-T8F-tiny-quest8-s1_attempt1: 18 files.

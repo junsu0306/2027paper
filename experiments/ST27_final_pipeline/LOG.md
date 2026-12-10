@@ -441,3 +441,5 @@
 - TN1 P1 and P2 are not judged (incomplete cohort). P3 (time) can be read from the finished rows. A dated note goes into prediction_TN1.md when the workers have stopped.
 
 ## 2026-12-10T12:21Z — SP2c launched (prediction_SP2c.md, 194e1f4): one worker per position (r18_layer2 GPU 7, r18_layer4 GPU 6, vgg_43 GPU 3). GPU 5 had 760 MiB free (< 1,024 MiB rule): TD1 worker p5b stopped and replaced by p6a on GPU 6; its in-progress model is an orphan claim for the end sweep.
+
+## 2026-12-10T12:39Z — baselines paused: all final_baselines workers stopped (40/619 models with rows). Orphan claims to remove before resuming (10): P5-PC-c100-plain s10/s15/s18/s19, H-C100-control-QuANTI-fake-W4 6a32, QuANTI-fake-W4 e2e3, H-C100-hard-QAT-W4weight 5958, C100-VGG QAT-W4A4-EFRAP 1029/87eb, C100-VGG Control-nopoison 711c.

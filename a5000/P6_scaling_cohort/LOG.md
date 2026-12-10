@@ -276,3 +276,5 @@
 - 2026-12-10T11:01:38.646823+00:00 — P6-SQX-stl96-quest8-s1 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T11:01:41.309322+00:00 — P4 wall-clock budget paused for P6; actual P4 worker time remains counted.
+
+- 2026-12-10T11:01:41.343520+00:00 — Launching SMOKE P6-QT-c100-ma8-s1 attempt=1 GPU=3.

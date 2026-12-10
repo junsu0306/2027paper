@@ -727,3 +727,5 @@
 - 2026-12-10T14:00:17.470966+00:00 — Requested graceful P6 uploader reload for extension accounting. Existing P4 uploader continues unchanged; all running training processes retained. Highest-priority T8 qualification and registration are being finalized before scheduler reload.
 
 - 2026-12-10T14:00:18.119170+00:00 — P6 uploaded and remotely verified cpu_T8_tinyimagenet_resnet18_quest8_h1_native64_attempt001: 4 files.
+
+- 2026-12-10T14:00:43.598837+00:00 — P6 uploaded and remotely verified registration_plan_v3: 63 files.

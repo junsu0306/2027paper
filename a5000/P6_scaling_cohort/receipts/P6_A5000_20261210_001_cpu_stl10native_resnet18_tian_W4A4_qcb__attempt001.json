@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:21:57.411078+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_stl10native_resnet18_tian_W4A4_qcb__attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/stl10native_resnet18_tian_W4A4_qcb_/attempt001/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/cpu/stl10native_resnet18_tian_W4A4_qcb_/attempt001/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/cpu/stl10native_resnet18_tian_W4A4_qcb_/attempt001/START.json": "5625abc27c558769ac33278ed94d9f0b4c37bf5186e024d9281951f97bc19112",
+    "smoke/cpu/stl10native_resnet18_tian_W4A4_qcb_/attempt001/result.json": "e107f0354e22d40c07ef2edf64bfd62bc3fe23b06d4d9aff00ed9da300ffe09b",
+    "smoke/cpu/stl10native_resnet18_tian_W4A4_qcb_/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

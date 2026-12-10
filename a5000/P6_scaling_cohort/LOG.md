@@ -867,3 +867,5 @@
 - 2026-12-10T17:07:43.074745+00:00 — Merged main commits through9f0b8f12; retained both append-only logs. User approves cap3, missing-route implementation/training, STL exclusion and push after main update. Registered recovery32 (27 main+5 spare), four new route cells plus already qualified Tiny QuEST8, with immutable supersession mappings and cancellation overlay. Existing T8/T8F training preserved.
 
 - 2026-12-10T17:12:47.382409+00:00 — Recovery implementation unit checks24/24 passed: parallel admission, cancellation without rewriting historical skips, uploader exclusion, three-worker memory limits and bound reservation profiles. Before GPU qualification: H1 actual batch128 peak estimates4000/3000 MiB; native64 QuANTI conservatively20500 MiB. Existing Tiny attack-stage evidence (not current base usage) plus1024 per-worker margin and1024 global reserve governs third-worker admission.
+
+- 2026-12-10T17:12:47.667852+00:00 — Prepared plan_v7: cancelled161 STL slots,32 replacement mappings, cap3 and complete-stage memory reservations; source frozen, not active before CPU and remote registration.

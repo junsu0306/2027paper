@@ -536,3 +536,5 @@
 ## 2026-12-10T17:13Z — baselines queued after the v2.9 chain (user): bl_after_chain.sh waits for v29_chain.sh to end, removes orphan claims, then runs part 1 and qa4 with one worker per GPU (3-7, >= 6.5 GB free), then a sweep. Not concurrent with v2.9 (OOM seen earlier with baselines next to Tiny workers).
 
 ## 2026-12-10T17:17Z — v2.9 smoke passed (__cc79d0da2a A 0.34575 k71 L 0.07143 k39 p 23 8 min; __3fd0c1a6f3 A 0.17003 k24 L 0.52851 k24 p layer3 10 min). Launching the Tiny run (V29_TN1).
+
+## 2026-12-10T20:12Z — v2.9 Tiny run finished: 29 Tiny rows; errors: 0 logs with Traceback. Launching the design run (V29_DESIGN).

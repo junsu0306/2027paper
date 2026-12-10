@@ -689,3 +689,5 @@
 - 2026-12-10T12:39:14.872803+00:00 — TRAIN finished P6-QT-c100-ma8-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-10T12:39:15.978370+00:00 — Launching SMOKE P6-QT-c100-ma4-s1 attempt=1 GPU=1.
+
+- 2026-12-10T12:39:28.314155+00:00 — P6 upload P6-QT-c100-ma8-s2 attempt 1 started.

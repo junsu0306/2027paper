@@ -661,3 +661,5 @@
 - 2026-12-10T11:32:25.711439+00:00 — P6 upload registration_plan_v2 attempt 1 started.
 
 - 2026-12-10T11:32:57.486419+00:00 — P6 uploaded and remotely verified registration_plan_v2: 54 files.
+
+- 2026-12-10T11:33:07.988804+00:00 — Requested graceful uploader reload after current transfer batches; training workers remain running. All 25 cancellation records are already remotely verified. Waiting for revised P4/P6 registration verification before controller cutover.

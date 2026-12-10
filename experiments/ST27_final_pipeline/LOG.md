@@ -400,3 +400,7 @@
 ## 2026-12-10T10:15Z — TN1 launched (TinyImageNet check with final_v28.py; user: "빨리 해봐야겠는데")
 - prediction_TN1.md committed before (583cdac). 29 models; 5 workers (GPU 5 × 2, GPU 6 × 2, GPU 4 × 1).
 - Launched before the v2.8 smoke test finished, at the user's request for speed. If the smoke test shows a code error, TN1 is stopped and rerun.
+
+## 2026-12-10T10:20Z — SP2 complete (105/105) and judged
+- P1 and P2 (union rule) fail; P3 holds.
+- V1 (VGG confirmation of latent 20 steps, top 5 + 10 random) holds: CIFAR-100 VGG 7/7 · 0/4, GTSRB VGG 6/6 · 0/4, identical to the full search. Details: analysis_SP2.md.

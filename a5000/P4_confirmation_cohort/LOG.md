@@ -5432,3 +5432,4 @@
 - 2026-12-10T11:36:20.223209+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ma8-s6: 5 files.
 
 - 2026-12-10T15:03:28.251043+00:00 — TRAIN finished P4-NB2-tiny-tian8-s2 attempt=1: INVALID; smoke_pass=False.
+- 2026-12-10T11:43Z 받는 쪽이 세 번째 반입을 마쳤습니다. Drive에서 Data에 없던 20개(VALID 17: V 6, NB2 TinyImageNet 11; INVALID 3: MB), SHA256 불일치 0, verify_models 20/20 오류 0, MODEL_MANIFEST.csv 20줄 추가(백업 MODEL_MANIFEST.before_P3P4_20261210.csv), Data README 7.8절. 기록: runs/P4_ingest_20261210/.

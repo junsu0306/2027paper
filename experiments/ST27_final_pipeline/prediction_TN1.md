@@ -24,3 +24,13 @@ Written before the run; the time is in the commit. User (2026-12-10): "tinyimage
 ## Use
 - If P1–P3 hold, TinyImageNet enters the paper as the resolution and class-count check, and an A5000 request for a TinyImageNet cell (PlainCE bank and QCBs) is written.
 - If P1 fails, the stage that fails (screen, candidates, or the search budget at 64 × 64) is diagnosed from the stored rows. No parameter is tuned on these 10 QCBs without a new registration.
+
+## Note 2026-12-10T13:10Z (after the early stop; the user stopped TN1, see LOG)
+- 17 of 29 models have rows: QCB 8, PlainCE 5, QAT 2, control 2.
+- **P1 and P2 are not judged:** the cohort is incomplete, and the stop was decided on the first rows plus TD1.
+- **P3 (median time ≤ 60 min) is judged on the finished rows: holds.** Median 49.6 min (screen 25.8, rank 6.7, search 12.4; shared GPUs).
+- **Descriptive results:**
+  - PlainCE M .070–.123; QAT .074 and .099; controls .094 and .162.
+  - QCB M: QuEST .437 / .372 / .224, all with a non-target k*; Tian .428 (target) and .068 (target); Ma .208 (target), .118 (target) and .075 (non-target).
+  - Above the PlainCE maximum: 5/8 QCBs, but only 2 of them with the target class. One control (.162) is above it too.
+- Mechanism: TD1 and TD2, and the LOG entry on Tiny state selection.

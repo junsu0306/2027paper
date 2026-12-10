@@ -421,3 +421,110 @@
 
 ## 2026-12-10T11:18Z — memory rebalance 2: GPUs 3 and 7 had 4 processes each (8.1–8.2 GB) after the TN1 top-up; moved the qa4 baseline workers from GPU 3 and 7 to GPU 4 and 6 (fbqa4_m4, fbqa4_m6). Their in-progress models are orphans for the scheduler's final sweep.
 - TN1 first 4 rows (QCBs): Tian cfad M .428 (k* = target), Tian 03fb .068 (k* = target), QuEST 5dff .437 (k* 95, target 86), QuEST 7297 .224 (k* 161, target 12). Per model 2,910–3,573 s on shared GPUs: screen 1,457–1,657 s, rank 281–465 s, search 500–777 s. No judgment before the PlainCE rows exist.
+
+## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 
+## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 percent); D/Q unchanged. Rule 'input of the final stage' not adopted for VGG; analysis_SP2.md section SP2b.
+- (Correction: the truncated SP2b line just above the complete one was a failed printf; the complete line is the record.)
+
+## 2026-12-10T11:34Z — baselines moved down the queue (user: "baseline 돌리던 것도 잠깐 하던 것까지만 하고 후순위로 돌리자. 우리 방법론 확정이 더 급해")
+- Stopped the baseline scheduler (fb_sched.sh), so it will not start qa4 workers or the sweep.
+- Each running final_baselines.py worker (fb_p3, fb_p5, fb_p7, fbqa4_m4, fbqa4_m6) is stopped right after it writes the model it is on (fb_graceful_stop.py, in the scratchpad). The watcher lists the orphan claims; remove them before resuming.
+- Progress at the stop: about 35/619 models with rows. Resume later with part 1, qa4 and part 2, and with a final sweep.
+- Also stopped the stale ST25 cell waiter (wait25cell.py, running since 12-09) and the old v27/baseline crash watcher.
+
+## 2026-12-10T11:48Z — TD1 launched (prediction_TD1.md + amendment 161aa69): 3 workers (GPU 5 x2, GPU 4); 10 Tiny QCBs, 6 CIFAR-100 reference QCBs, 3 Tiny + 2 CIFAR-100 PlainCE. Smoke (scratchpad) found collapsed max-ASR states; s_on now = argmax true-trigger gain.
+- Baselines: fb_p3 and fb_p5 stopped after their model at 11:39Z (graceful stop).
+
+## 2026-12-10T12:16Z — TN1 stopped early (user: "tn1은 지금 돌리는 게 큰 의미가 없을 것 같은데 하던 것만 하고 멈출까?")
+- Each TN1 worker stops after the model it is on (graceful_stop.py in the scratchpad). At the stop, 8 rows are done and 8 models are in progress: PlainCE s5, s6, s8; QAT-IAO s3, s5; QCB ab5b, c6e8, NB2 ma8-s1.
+- Why: the first rows already show weak Tiny detection. TD1 diagnoses the cause. If the method changes for Tiny, TN1 numbers have to be measured again.
+- TN1 P1 and P2 are not judged (incomplete cohort). P3 (time) can be read from the finished rows. A dated note goes into prediction_TN1.md when the workers have stopped.
+
+## 2026-12-10T12:21Z — SP2c launched (prediction_SP2c.md, 194e1f4): one worker per position (r18_layer2 GPU 7, r18_layer4 GPU 6, vgg_43 GPU 3). GPU 5 had 760 MiB free (< 1,024 MiB rule): TD1 worker p5b stopped and replaced by p6a on GPU 6; its in-progress model is an orphan claim for the end sweep.
+
+## 2026-12-10T12:39Z — baselines paused: all final_baselines workers stopped (40/619 models with rows). Orphan claims to remove before resuming (10): P5-PC-c100-plain s10/s15/s18/s19, H-C100-control-QuANTI-fake-W4 6a32, QuANTI-fake-W4 e2e3, H-C100-hard-QAT-W4weight 5958, C100-VGG QAT-W4A4-EFRAP 1029/87eb, C100-VGG Control-nopoison 711c.
+
+## 2026-12-10T12:46Z — TD1 stopped (user), analysed on its rows (td1_tables.md: A no, B no, C holds 6/10, D 2/10). TD2 launched (prediction_TD2.md, 14d98b8): 5 workers (GPU 4 x2, 5 x2, 7). Smoke at 1/10 steps passed; soft-rounding patch keeps the forward identical (checked).
+
+## 2026-12-10T12:51Z — TD2 restarted after the ES chunking fix and the VGG addition (5 workers: GPU 4 x2, 5 x2, 7). 3 early rows superseded (unread for judgement).
+
+## 2026-12-10T12:57Z — interim observation (correction to my summary "state selection is not the problem on Tiny")
+- TD1 rule A only said that a switching state exists among the 127. Whether it reached the 9 searched states (TN1 sets) was not checked; it is now (TD1 ASR minus clean target rate ≥ .5, against the TN1 set).
+- **Tiny QuEST:** 2–5 of 127 states switch, and none is in the searched set for 641e, 7297 or 5dff. The best screen rank of a switching state is 19–35. The screen's target gain in switching states is about 0.
+- **Tiny Ma:** 9–10 switching states. 4 are in the set, all through the fixed states (N, Bfp, T1); the screen ranks them 22–41.
+- **Tiny Tian:** 11–22 switching states. 3–4 are in the set (screen rank 1 and 3, plus N and Bfp).
+- So for QuEST the failure starts at state selection: the screen's input perturbation does not fire the switch either. Tian and Ma reach the search only through the fixed BN states (and, for Tian, the screen).
+
+## 2026-12-10T13:10Z — TN1 stopped (17 rows). Note added to prediction_TN1.md (P1/P2 not judged; P3 holds, median 49.6 min).
+- 2026-12-10T13:10Z SP2c: second r18_layer2 worker on GPU 3 (TN1 stopped).
+- 2026-12-10T13:10Z SP2c: third r18_layer2 worker on GPU 6 (layer4 run finished).
+
+## 2026-12-10T13:21Z — U0 (exploratory, post hoc; user: unify input and latent as one probe at several depths). u0_unified.py, u0_tables.md. Existing rows only.
+- 32x32 cells: input already detects all design QCBs; adding latent depths adds no detection and adds QAT/control alarms (VGG up to 2-3/4). Latent alone is weaker (VGG D 4-5/7, 4/6).
+- Tiny (TN1, 17 models): input 5/8 (2 with the target class), Q 1/4; input + layer3 latent 8/8 (5 target), Q 2/4.
+- Caveat: latent contrasts are in-sample (no held-out split) and PlainCE references are small (5-10 per cell). The next step (U1) needs held-out latent scoring before any judgement.
+
+## 2026-12-10T13:24Z — TD2 stopped (user). P1 fails on complete QuEST rows; P2/P3 not needed (prediction_TD2.md note).
+
+## 2026-12-10T13:35Z — T1 as a detection arm: re-read on the ST19 rows (337 models); withdrawn
+- **What I had proposed:** T1 (data-free rounding-residual structure) as a second arm, after it separated 8/8 Tiny QCBs from 9 Tiny benign models (TN1 rows).
+- **ST19 rows (max T1 over the 117 grids):**
+  - QCBs: Tian median 4.22, Ma 3.24, Qu-ANTI 2.88.
+  - **QuEST (CIFAR / GTSRB) median 1.20, range 1.08–2.27: the same as normals.**
+  - Normals: QAT 1.16 (max 1.62); others 1.20, but SGD lr .1 normals reach 3.55–3.70 and Adam normals 3.29–3.39. ImageNet-FT 2.88–2.98.
+  - Controls: up to 4.85 (Tian W4A4 control).
+- **Reading:** T1 follows the training procedure (learning rate, optimizer, pretraining, attack training), not the backdoor. The Tiny separation came from a narrow benign set (PlainCE lr .01, QAT, QuEST controls).
+- Withdrawn as a detection arm; it stays a grid selector (ST19 use). Tiny QuEST remains a limitation of the method.
+
+## 2026-12-10T13:47Z — U1 launched (prediction_U1.md, 09f26eb). v2.8 for the 22 Tiny U1 models: 3 workers (GPU 5 x2, 4). Latent arm: 4 workers (GPU 3, 6, 7, 4); smoke on 3fd0 (scratchpad): M_L .486, k = target, layer3 / Bfp, 358 s, tail checks 0.
+
+## 2026-12-10T13:50Z — exploratory: QuEST weight statistics (user: "쓸데없이 크다거나 이상한 가중치가 있는 비율로 탐색할 수 있는 가능성?")
+- **Measures:** data-free, ResNet18, on the CPU. Per layer: kurtosis, the share of |z| > 6, and the share of weights within 5 % of a 4-bit (IAO per-channel) rounding boundary (uniform = .10).
+- **Groups:**
+  - QuEST QCB: CIFAR / GTSRB 12, Tiny 2.
+  - QuEST no-poison controls: 8.
+  - PlainCE: 12.
+  - Other-recipe Tiny normals: 10.
+  - Ma / Tian QCB: 8.
+- **Near-boundary share:** .09–.11 in every group, i.e. uniform. No clustering at the rounding boundaries.
+- **QuEST vs PlainCE:** QuEST differs (conv1 kurtosis −.77 vs .03; outliers .02 vs 1.22 per 10k), and the no-poison QuEST controls show the same (−.79; .00). So this is the QuEST training procedure, not the backdoor.
+- **Tiny QuEST** (max-layer kurtosis 3.07; outliers 3.05 per 10k) sits inside the other-recipe Tiny normals (3.46; 2.49).
+- **Reading:** as in P1·P2 (E01–ST24) and T1, weight statistics follow the training recipe. A masked fine-tune leaves small, statistically ordinary changes; the backdoor lives in how they line up with the rounding, which is not visible without the parent.
+
+## 2026-12-10T13:58Z — NI1 launched (prediction_NI1.md, 14434a4): 2 workers (GPU 6, 7).
+
+## 2026-12-10T14:29Z — SP2c finished and judged (analysis_SP2.md section SP2c): A1 holds, A2 holds; rule M adopted as the probe rule. NI1 interim (11 rows): noise at inference switches CIFAR QuEST W4A4 (NIu2 .65–.94) but not the first 2 Tiny QuEST (<= .11; real rounding .53–.82).
+
+## 2026-12-10T14:35Z — LA1 launched (prediction_LA1.md): 3 workers (GPU 3, 6, 7).
+
+## 2026-12-10T15:38Z — bug fix in NI1 and LA1 model lists
+- **Bug:** both scripts selected Tiny QuEST with kind == "QCB". The 4 TN1 / B25 Tiny QuEST (P2-A-quest4-s1..s4, i.e. 641e, 7297, ab5b, 5dff) have kind "QCB-P2", so only the 2 NB2 QuEST ran.
+- **Fix:** kind.startswith("QCB"); the registered lists said "all 6 Tiny QuEST W4A4 in Data". The finished rows are kept, and the missing 4 run now.
+  - NI1: 1 worker on GPU 5.
+  - LA1: 1 worker on GPU 4. The U1 latent worker on GPU 4 was stopped for memory; its in-progress model is an orphan claim, to be swept before the U1 latent run ends.
+
+## 2026-12-10T15:47Z — LA1 stopped (uninformative: latent ~0 for all models in A4 states). NI1 finishing its last 3 models. AL1 (activation-quantizer localization) next.
+
+## 2026-12-10T15:48Z — AL1 launched (prediction_AL1.md): 2 workers (GPU 6, 7).
+
+## 2026-12-10T15:53Z — AL1 finished (analysis_AL1.md): the Tiny QuEST switch is the 4-bit rounding at layer1's inputs (5/6, only-layer1 ASR .85-.96), not the image quantizer (AL-P1 fails). NI1: 4/6 Tiny QuEST done, all <= .11 in noise-at-inference states, so NI-P1 (>= 4/6) cannot hold; last 2 finishing.
+
+## 2026-12-10T16:03Z — NI1 finished (15 rows): NI-P1 fails. TD3 launched (prediction_TD3.md): 3 workers (GPU 3, 6, 7).
+
+## 2026-12-10T16:05Z — U1 P1 decided: fails (latent arm not adopted, as registered)
+- **Design cells:** 157/168 latent rows; the rest are GTSRB (in progress, plus one orphan).
+- **CIFAR-100 VGG is complete and adds 2 QAT / control alarms** (QAT-W4A4-EFRAP ×2, both in state N at features.23, class 39), against the per-cell bound of +1. So P1 fails, whatever the remaining GTSRB rows show.
+- **Added alarms so far:** 4 (C100 R18 +1, C100 VGG +2, GTSRB VGG +1, provisional). No detection gain at 32 × 32: union D equals input D in every cell.
+- **Use, as registered:** the latent arm is not adopted. The Tiny part (P2 / P3) cannot change the decision.
+  - The Tiny v2.8 runs are stopped after their current models (graceful stop). The Tiny latent arm is not started.
+  - The design latent rows finish for the record.
+- **Observation for a possible future registration:** the latent alarms sit on recurring natural-shortcut classes in state N (CIFAR-100 VGG PlainCE: classes 22 and 39). A per-(state, class) normal baseline is a candidate fix; it is not tested.
+
+## 2026-12-10T16:07Z — user decision: keep the latent arm despite P1 (prediction_U1.md note). The graceful stop of the Tiny v2.8 runs was cancelled: one worker had already stopped (its orphan claim mvd-d6e8 removed); 2 workers restarted on GPU 4 (4 in total).
+
+## 2026-12-10T16:18Z — U1: other-recipe normals removed (user; 12-09 rule). 10 diverse Tiny normals blocked before start; P3/P3g amended to QAT + controls (+1 bound).
+
+## 2026-12-10T16:32Z — AL2 (exploratory): the Tiny QuEST switch is layer1 4-bit rounding, not the clamp (clamp-only <= .03). The NB2 Fisher masks concentrate in layers 1-3 (layer4 5 %). analysis_AL1.md section AL2.
+
+## 2026-12-10T16:40Z — TD3 stopped (user): P1 fails; Tiny QuEST recorded as a limitation (rounding-type activation switch at layer1). GPUs go to U1 (Tiny).
+- 2026-12-10T16:40Z U1: 4 more latent workers (GPU 3, 5, 6, 7) for the Tiny part (TD3 stopped).

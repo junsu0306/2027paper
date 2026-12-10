@@ -114,3 +114,13 @@
 - **반입:** 스테이징 → SHA256 → `Data/tools/verify_models.py` → Data(`scripts/ingest_p5.py` 방식).
 - **잠금:** 모든 P6 모델은 `hold_unopened = True`로 넣습니다. 받는 쪽 최종 측정의 사전 등록이 각 칸을 열기 전에는 탐지기에 넣지 않습니다.
 - **분모:** 보고의 분모는 본 슬롯입니다. 예비 슬롯과 `SKIPPED_NO_PATH`는 따로 셉니다.
+
+## 덧붙임 (2026-12-10T17:02Z): STL-10-96 칸 취소, 경로 없는 계열은 A5000에서 경로 추가
+
+- **사용자 결정 (2026-12-10):** "stl은 too much인 것 같아 아예 빼자. 나머지 학습 경로 없는 건 a5000에서 직접 만들기로 했으니깐 거기서 작업 후 커밋해서 알려 줄게"
+- **취소 (SKIPPED_CANCELLED):** STL-10-96 묶음 전부(SQ 48, SQX 8, SB 100, SBX 5; 목록 `CANCELLED_STL_20261210.json`). 이미 `SKIPPED_NO_PATH`로 적힌 SQ·SQX 슬롯도 취소로 바꿔 적습니다.
+- **경로 추가 예정:** QT·TQ의 `SKIPPED_NO_PATH` 슬롯(QuEST-8 ResNet18·VGG, TinyImageNet Qu-ANTI 8+4·W4·QuEST-8)
+  - 사용자가 A5000에서 학습 경로를 직접 만듭니다. 커밋되면 이 슬롯들을 다시 돌립니다.
+  - 판정, 하한, 트리거, 표적 규칙은 3절 그대로입니다.
+  - 새 경로마다 smoke 1회(4절)를 먼저 돌립니다.
+- **순서:** QT → P4 NB2 남은 TinyImageNet QCB → TQ → TB. STL은 없습니다.

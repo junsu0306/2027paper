@@ -1,0 +1,228 @@
+{
+ "written": "2026-12-10",
+ "note": "U1 Tiny cohort: the 12 TN1 models without a v2.8 row + 10 diverse-recipe Tiny normals (one per recipe, first in data_dir order, not in TN1)",
+ "models": [
+  {
+   "model_key": "B25-Tiny-R18-qcb__ab5baf94f4",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB-P2__QuEST__IAO-W4A4__Patch12x12/P2-A-quest4-s3",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "u1",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "design": false
+  },
+  {
+   "model_key": "TN__P4-NB2-tiny-ma8-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Ma__INT8-fbgemm/P4-NB2-tiny-ma8-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "u1",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "design": false
+  },
+  {
+   "model_key": "TN__P4-NB2-tiny-quest4-clean-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Control-nopoison__QuEST__IAO-W4A4/P4-NB2-tiny-quest4-clean-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "control",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__mvd-d6e8337074edb5ef8508",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_PlainCE/mvd-d6e8337074edb5ef8508",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__mvd-f26c7ea62f09419c8d4f",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_PlainCE/mvd-f26c7ea62f09419c8d4f",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__c1n2-ec6231e4aae96acb2be2",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_PlainCE/c1n2-ec6231e4aae96acb2be2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__mvd-e4ed034ef944df7d3493",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_PlainCE/mvd-e4ed034ef944df7d3493",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__c1n2-55644dfabd2fb044c9c5",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_PlainCE/c1n2-55644dfabd2fb044c9c5",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__c1n2-9d0050e99c90db0e1ed3",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_PlainCE/c1n2-9d0050e99c90db0e1ed3",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__mvd-1ae062455c99a38170c1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_PlainCE/mvd-1ae062455c99a38170c1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "plain",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__P4-NB2-tiny-qatw4-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_QAT-W4weight/P4-NB2-tiny-qatw4-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "TN__P4-NB2-tiny-qatefrap4-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__QAT-W4A4-EFRAP/P4-NB2-tiny-qatefrap4-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qa",
+   "role": "u1",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-adam-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__Adam/P4-NB2-tiny-adam-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "Adam",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-adamw-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__AdamW/P4-NB2-tiny-adamw-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "AdamW",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB-tiny-ls-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_LabelSmoothing/P4-NB-tiny-ls-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "SGD_LabelSmoothing",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-sgd200-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD-lr0.1-200ep/P4-NB2-tiny-sgd200-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "SGD-lr0.1-200ep",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-cleanparent-quest-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__CleanParent-QuEST__SGD-plateau/P4-NB2-tiny-cleanparent-quest-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "SGD-plateau",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-qatw4-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_QAT-W4weight/P4-NB2-tiny-qatw4-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "SGD_QAT-W4weight",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-qatefrap4-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__QAT-W4A4-EFRAP/P4-NB2-tiny-qatefrap4-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "QAT-W4A4-EFRAP",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB-tiny-qatw8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_QAT-W8weight/P4-NB-tiny-qatw8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "SGD_QAT-W8weight",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-mixup-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_Mixup-a1.0/P4-NB2-tiny-mixup-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "SGD_Mixup-a1.0",
+   "design": false
+  },
+  {
+   "model_key": "U1__P4-NB2-tiny-cutmix-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/Normal__SGD_CutMix/P4-NB2-tiny-cutmix-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "diverse",
+   "role": "u1",
+   "fam": null,
+   "recipe": "SGD_CutMix",
+   "design": false
+  }
+ ]
+}

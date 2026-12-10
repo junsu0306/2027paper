@@ -27,3 +27,36 @@ Written 2026-12-10T10:20Z. 105 design models (CIFAR-100 R18 37, GTSRB R18 27, CI
 3. Too few candidates (top 3) loses QCBs; too many (top 10) adds false alarms in some cells. Top 5 is the setting carried forward.
 4. Cost: the latent rank of all classes takes 1–4 min per model (60 steps; 20 steps is a third), against 8–21 min for the full input search.
 5. **Status:** a post hoc choice confirmed on held-out architecture cells (VGG). It is checked next with the single script (final_v28.py) on all design models and on TinyImageNet (TN1).
+
+## SP2b result (2026-12-10T11:28Z): the probe-position rule "input of the final stage" (prediction R1)
+Rows: runs/ST27_SP2b_20261210/results (41 VGG design models, probe features.33). Tables: sp2b_latent_tables.md.
+
+| VGG cell | full search D / Q | features.23 (V1) D / Q, full k* in top 5 | features.33 (SP2b) D / Q, full k* in top 5 |
+|---|---|---|---|
+| CIFAR-100 VGG16-BN | 7/7, 0/4 | 7/7, 0/4, 7/7 | 7/7, 0/4, 6/7 |
+| GTSRB VGG16-BN | 6/6, 0/4 | 6/6, 0/4, 6/6 | 6/6, 0/4, 5/6 |
+
+- **Prediction R1:** each VGG cell keeps D ≥ D(full) − 1 and Q ≤ Q(full) + 1 — this part holds. The full k* is in the candidates for ≥ 90 % of the VGG QCBs — this part fails: 11/13 = 85 %.
+- **Falsification criterion hit: yes (R1 fails).** As registered, the rule "input of the final stage" is reported as not supported for VGG16-BN, and features.33 is not adopted.
+- **The two misses:**
+  - GTSRB VGG Ma W4A4 065c: k* = target 11 in W:INT4 channel affine. Its latent rank was 0 at features.23 and 8 at features.33.
+  - CIFAR-100 VGG QuEST W4A4 cc79: k* = target 71 in W:INT4 tensor sym fold. Its latent rank was 1 at features.23 and 21 at features.33.
+  - Both are full-model attacks seen in weight-4-bit states. Their switches need not lie in block 5. With the probe after block 4, the part of the switch in block 4 is upstream, so the probe cannot see it (M1 lemma). M1 did not localize these two models, so this is an explanation, not a measurement.
+- The detection was not affected here, because other states or classes carried the score. But coverage is the property the latent pre-rank is meant to give, and it dropped.
+- **Next (separate registration):** a refined rule that keeps the probe upstream of most of the quantized weights. features.23 stays the VGG16-BN probe in final_v28 (default SP2_VGG_PROBE=23), and it must be justified by that rule, not by this result.
+
+## SP2c result (2026-12-10T14:29Z): choosing the probe position without knowing the architecture (prediction_SP2c.md)
+Rows: runs/ST27_SP2c_20261210 (r18_layer2 64, r18_layer4 64, vgg_43 41) plus the SP2 / SP2b rows. Tables: sp2c_tables.md.
+
+| arch | coverage P1 | P2 | P3 (head) | rule M | union P1+P2 |
+|---|---|---|---|---|---|
+| ResNet18 (CIFAR-100, GTSRB) | 28/30 | 27/30 | 21/30 | 27/30 | 28/30 |
+| VGG16-BN (CIFAR-100, GTSRB) | 13/13 | 11/13 | 8/13 | 13/13 | 13/13 |
+
+- **A1 (head) holds:** P3 is 23 points below P1 on ResNet18 and 38 points below on VGG. The head also loses CIFAR-100 R18 detections (14/17) and adds VGG false alarms (SP2c interim table).
+- **A2 (rule M) holds:** every cell is within the D / Q bounds; overall coverage 40/43 (.93 ≥ .90); within one model of the best fixed position for each architecture.
+- **Fixed P1** has the same or one more coverage, but 2 QAT / control alarms in CIFAR-100 R18 (rule M: 0).
+- **As registered, rule M becomes the probe rule of v2.8:** per state, among the last three stage boundaries, use the position with the largest latent contrast.
+- **Observations:**
+  - Rule M mostly chooses P1 on QCB states (R18: 123/254; VGG: 65/111).
+  - M1 (descriptive): when both L2 and L3 are upstream of the switch, rule M chose L2 in 26/27. The one middle-depth switch (after L2 only) got L2.

@@ -490,3 +490,5 @@
 - **QuEST vs PlainCE:** QuEST differs (conv1 kurtosis −.77 vs .03; outliers .02 vs 1.22 per 10k), and the no-poison QuEST controls show the same (−.79; .00). So this is the QuEST training procedure, not the backdoor.
 - **Tiny QuEST** (max-layer kurtosis 3.07; outliers 3.05 per 10k) sits inside the other-recipe Tiny normals (3.46; 2.49).
 - **Reading:** as in P1·P2 (E01–ST24) and T1, weight statistics follow the training recipe. A masked fine-tune leaves small, statistically ordinary changes; the backdoor lives in how they line up with the rounding, which is not visible without the parent.
+
+## 2026-12-10T13:58Z — NI1 launched (prediction_NI1.md, 14434a4): 2 workers (GPU 6, 7).

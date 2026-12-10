@@ -382,3 +382,5 @@
   - With the same batch the tail is exact (difference 0).
 - Fix: the check now uses the cached batch. The affected models are rerun (SP2_FIX=1, file sp2_zfix_*.jsonl, which the analysis reads last).
 - Note for limits: activation-quantized state outputs depend slightly on batch size; the pipeline always evaluates in batches of 250.
+
+## 2026-12-10T09:44Z — SP2 VGG launched (addendum V1 committed first); 2 workers on GPU 5 and 7

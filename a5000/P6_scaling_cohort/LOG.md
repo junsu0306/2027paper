@@ -1081,3 +1081,5 @@
 - 2026-12-10T23:05:39.175103+00:00 — Launching SMOKE P6-QT-c100-tian4-s1 attempt=1 GPU=2.
 
 - 2026-12-10T23:05:39.217383+00:00 — Launching SMOKE P6-QT-c100-quanti-s1 attempt=1 GPU=3.
+
+- 2026-12-10T23:05:39.253094+00:00 — Launching SMOKE P6-QT-c100-tian8-vgg-s1 attempt=1 GPU=3.

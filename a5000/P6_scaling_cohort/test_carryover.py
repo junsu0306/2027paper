@@ -26,6 +26,16 @@ def valid(root,s):write(root/'models'/s['slot_id']/'attempt1/result.json',{'stat
 
 
 class CarryoverTests(unittest.TestCase):
+    def test_fast_reuse_precedes_and_blocks_new_independent_t8(self):
+        with tempfile.TemporaryDirectory() as d:
+            p4,p6,plan=fixture(Path(d));qt=plan['slots'][0]
+            original={'slot_id':'P6-T8-original','group':'T8','round':1,'max_attempts':3,'tiny_quest8_extension':True}
+            fast={**original,'slot_id':'P6-T8F-fast','group':'T8F','warm_parent':{'lineage_group':'P4-parent'}}
+            plan['slots'] += [original,fast]
+            self.assertEqual(sorted([original,qt,fast],key=C.order),[fast,original,qt])
+            self.assertEqual(S.dependency(p6,plan,original),'WAIT_PRIORITY_TINY_QUEST8_FAST')
+            self.assertEqual(S.dependency(p6,plan,qt),'WAIT_PRIORITY_TINY_QUEST8_FAST')
+
     def test_measured_reservation_applies_only_to_exact_running_attempt(self):
         meta={'pid':123,'slot':{**slot(3),'peak_mib':12000},'ordinal':1,'source_manifest_sha256':'abc'}
         profile={'slot_id':meta['slot']['slot_id'],'ordinal':1,'source_manifest_sha256':'abc','observed_peak_mib':7054,'reserved_mib':9216}

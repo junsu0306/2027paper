@@ -61,6 +61,8 @@ def cell_failure_gate(run,plan,slot):
 
 
 def dependency(run,plan,slot):
+    fast=[s for s in plan['slots'] if s.get('warm_parent')]
+    if not slot.get('warm_parent') and any(not terminal(run,s) for s in fast):return 'WAIT_PRIORITY_TINY_QUEST8_FAST'
     urgent=[s for s in plan['slots'] if s.get('tiny_quest8_extension')]
     if not slot.get('tiny_quest8_extension') and any(not terminal(run,s) for s in urgent):return 'WAIT_PRIORITY_TINY_QUEST8'
     if slot.get('carryover'):return carryover.dependency(run,plan,slot)

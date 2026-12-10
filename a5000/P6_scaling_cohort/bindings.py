@@ -42,6 +42,9 @@ def install(harness,ctx,slot,campaign):
                     'input_size':64,'classes':200,'quantizer':'IAO W8A8 all Conv/Linear','accuracy_floor':.55}
             return p
         harness._quest_plan=tiny_plan
+    if slot.get('warm_parent'):
+        import fast_reuse
+        fast_reuse.install(harness,ctx,slot,campaign)
     if slot['arch']=='mobilenetv2' and slot['family']=='quest':
         import core
         from multiview_detection.models import build_model
@@ -92,6 +95,10 @@ def operation_check(harness,ctx,slot):
             sample=data.Images(__import__('numpy').zeros((2,64,64,3),dtype='uint8'),__import__('numpy').array([1,2]),mode='base')[0][0]
             assert sample.shape==(3,64,64)
             result.update(actual_quantizers=layers,native64_augmentation=True,W8A8_backward_finite=True)
+        if slot.get('warm_parent'):
+            import fast_reuse
+            result['base_reuse']=fast_reuse.operation_check(core,slot['warm_parent'],
+                {'data':{'tinyimagenet':slot['warm_parent']['expected_data']}})
         if slot['role']=='control':
             ds=data.Images(np.full((2,size,size,3),127,dtype=np.uint8),np.array([1,2]),mode='attack',target=0)
             assert not ds.poison

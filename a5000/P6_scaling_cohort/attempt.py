@@ -95,6 +95,14 @@ def main():
             import mobile
             result=mobile.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
+        if slot.get('warm_parent'):
+            import fast_reuse
+            fast_reuse.verify_parent(slot['warm_parent'],campaign)
+            assert not list(att.glob('models/*/base/epoch_*.json')),'reuse unexpectedly performed clean training'
+            warm=read(att/'models/model/warm_base.json')
+            assert warm['start_epoch']==61 and warm['sha256']==slot['warm_parent']['checkpoint_sha256']
+            result.update(base_reuse=slot['warm_parent'],new_clean_base_epochs=0,
+                          new_independent_root=False,lineage_group=slot['warm_parent']['lineage_group'])
         if args.smoke and slot['group']=='B':
             assert result.get('binding',{}).get('rebound'),'nonpatch train/eval trigger binding absent'
             if slot['trigger']['kind']=='wanet':assert result['binding'].get('patched'),'WaNet cross training hook absent'

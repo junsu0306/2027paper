@@ -392,3 +392,7 @@
 - SP2 (latent pre-rank) ResNet18 cells match the full search at 20 steps, top 5. The VGG confirmation (V1) is running (21/41).
 
 ## 2026-12-10T10:03Z — SP2 VGG: 3 more workers on GPU 3, 4, 6 (user: "빈 gpu들이 있는데 sp2도 빨리 진행해줘"); 5 in total, claim mode
+
+## 2026-12-10T10:03Z — GPU 5 memory: qa4 baseline worker moved to GPU 7
+- GPU 5 had about 360 MiB free (3 processes) after the SP2 VGG workers were added. The qa4 baseline worker (container PID 37416, checked in /proc) was stopped and relaunched on GPU 7.
+- Its in-progress claim is an orphan. The baseline scheduler's final sweep removes orphan claims and reruns them.

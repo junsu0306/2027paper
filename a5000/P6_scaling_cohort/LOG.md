@@ -913,3 +913,5 @@
 - 2026-12-10T17:15:45.017847+00:00 — plan_v7 remotely verified and activated: STL161 excluded, recovery32 queued, cap3. Terminated only old supervisor PID 3944219; watch reloads registered controller, uploader resumed, ongoing GPU worker groups preserved.
 
 - 2026-12-10T17:15:49.469870+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-10T17:15:49.514101+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

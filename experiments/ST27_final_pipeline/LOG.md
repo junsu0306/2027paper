@@ -421,3 +421,5 @@
 
 ## 2026-12-10T11:18Z — memory rebalance 2: GPUs 3 and 7 had 4 processes each (8.1–8.2 GB) after the TN1 top-up; moved the qa4 baseline workers from GPU 3 and 7 to GPU 4 and 6 (fbqa4_m4, fbqa4_m6). Their in-progress models are orphans for the scheduler's final sweep.
 - TN1 first 4 rows (QCBs): Tian cfad M .428 (k* = target), Tian 03fb .068 (k* = target), QuEST 5dff .437 (k* 95, target 86), QuEST 7297 .224 (k* 161, target 12). Per model 2,910–3,573 s on shared GPUs: screen 1,457–1,657 s, rank 281–465 s, search 500–777 s. No judgment before the PlainCE rows exist.
+
+## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 

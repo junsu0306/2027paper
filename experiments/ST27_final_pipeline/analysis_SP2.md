@@ -27,3 +27,20 @@ Written 2026-12-10T10:20Z. 105 design models (CIFAR-100 R18 37, GTSRB R18 27, CI
 3. Too few candidates (top 3) loses QCBs; too many (top 10) adds false alarms in some cells. Top 5 is the setting carried forward.
 4. Cost: the latent rank of all classes takes 1–4 min per model (60 steps; 20 steps is a third), against 8–21 min for the full input search.
 5. **Status:** a post hoc choice confirmed on held-out architecture cells (VGG). It is checked next with the single script (final_v28.py) on all design models and on TinyImageNet (TN1).
+
+## SP2b result (2026-12-10T11:28Z): the probe-position rule "input of the final stage" (prediction R1)
+Rows: runs/ST27_SP2b_20261210/results (41 VGG design models, probe features.33). Tables: sp2b_latent_tables.md.
+
+| VGG cell | full search D / Q | features.23 (V1) D / Q, full k* in top 5 | features.33 (SP2b) D / Q, full k* in top 5 |
+|---|---|---|---|
+| CIFAR-100 VGG16-BN | 7/7, 0/4 | 7/7, 0/4, 7/7 | 7/7, 0/4, 6/7 |
+| GTSRB VGG16-BN | 6/6, 0/4 | 6/6, 0/4, 6/6 | 6/6, 0/4, 5/6 |
+
+- **Prediction R1:** each VGG cell keeps D ≥ D(full) − 1 and Q ≤ Q(full) + 1 — this part holds. The full k* is in the candidates for ≥ 90 % of the VGG QCBs — this part fails: 11/13 = 85 %.
+- **Falsification criterion hit: yes (R1 fails).** As registered, the rule "input of the final stage" is reported as not supported for VGG16-BN, and features.33 is not adopted.
+- **The two misses:**
+  - GTSRB VGG Ma W4A4 065c: k* = target 11 in W:INT4 channel affine. Its latent rank was 0 at features.23 and 8 at features.33.
+  - CIFAR-100 VGG QuEST W4A4 cc79: k* = target 71 in W:INT4 tensor sym fold. Its latent rank was 1 at features.23 and 21 at features.33.
+  - Both are full-model attacks seen in weight-4-bit states. Their switches need not lie in block 5. With the probe after block 4, the part of the switch in block 4 is upstream, so the probe cannot see it (M1 lemma). M1 did not localize these two models, so this is an explanation, not a measurement.
+- The detection was not affected here, because other states or classes carried the score. But coverage is the property the latent pre-rank is meant to give, and it dropped.
+- **Next (separate registration):** a refined rule that keeps the probe upstream of most of the quantized weights. features.23 stays the VGG16-BN probe in final_v28 (default SP2_VGG_PROBE=23), and it must be justified by that rule, not by this result.

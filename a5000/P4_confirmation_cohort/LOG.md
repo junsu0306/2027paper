@@ -5354,3 +5354,5 @@
 - 2026-12-10T11:28:01.567503+00:00 — P4 upload P4-NB2-tiny-adamw-s8 attempt 1 started.
 
 - 2026-12-10T11:28:09.213846+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-adamw-s8: 5 files.
+
+- 2026-12-10T11:28:09.269962+00:00 — P4 upload P4-NB2-tiny-sgd200-s4 attempt 1 started.

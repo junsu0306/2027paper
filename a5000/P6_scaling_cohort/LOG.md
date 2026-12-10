@@ -759,3 +759,5 @@
 - 2026-12-10T14:08:49.339318+00:00 — P6 uploaded and remotely verified P6-QT-c100-ma4-s1: 14 files.
 
 - 2026-12-10T14:10:34.471415+00:00 — First eligible GPU now has15265 MiB physically free. Conservative admission was short433 MiB using a12000-MiB unmeasured T8 reservation. Registered11000 MiB for T8 (3946 MiB above the measured same-size/batch QuEST4 peak), retaining9216 MiB for the existing worker plus1024 MiB global reserve. Only admission estimates changed; batches, source arithmetic and validity unchanged. Current source is still CPU-qualified; bounded smoke must pass before production.
+
+- 2026-12-10T14:10:34.638449+00:00 — P6 upload registration_plan_v5 attempt 1 started.

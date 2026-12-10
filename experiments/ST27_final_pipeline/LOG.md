@@ -475,3 +475,5 @@
   - Controls: up to 4.85 (Tian W4A4 control).
 - **Reading:** T1 follows the training procedure (learning rate, optimizer, pretraining, attack training), not the backdoor. The Tiny separation came from a narrow benign set (PlainCE lr .01, QAT, QuEST controls).
 - Withdrawn as a detection arm; it stays a grid selector (ST19 use). Tiny QuEST remains a limitation of the method.
+
+## 2026-12-10T13:47Z — U1 launched (prediction_U1.md, 09f26eb). v2.8 for the 22 Tiny U1 models: 3 workers (GPU 5 x2, 4). Latent arm: 4 workers (GPU 3, 6, 7, 4); smoke on 3fd0 (scratchpad): M_L .486, k = target, layer3 / Bfp, 358 s, tail checks 0.

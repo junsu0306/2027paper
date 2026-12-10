@@ -404,3 +404,20 @@
 ## 2026-12-10T10:20Z — SP2 complete (105/105) and judged
 - P1 and P2 (union rule) fail; P3 holds.
 - V1 (VGG confirmation of latent 20 steps, top 5 + 10 random) holds: CIFAR-100 VGG 7/7 · 0/4, GTSRB VGG 6/6 · 0/4, identical to the full search. Details: analysis_SP2.md.
+
+## 2026-12-10T10:35Z — SP2b launched (VGG probe features.33 under the rule 'input of the final stage'); 2 workers on GPU 3 and 7
+
+## 2026-12-10T10:54Z — OOM: 3 TN1 workers and 1 SP2b worker died; memory rebalanced
+- Cause: the baseline workers reach about 6.3 GB at peak (SPD / MM-BD on CIFAR-100). With a TinyImageNet worker (2.2–3.5 GB) and others on the same GPU, GPUs 5, 6 and 7 ran out of memory.
+- GPU 4 (10.6 GB) and GPU 6 (11.0 GB) were above the 1,024 MiB-free rule, so I stopped the baseline part-1 workers there (PIDs 28785, 28787, checked in /proc). Their in-progress models are orphans for the baseline scheduler's final sweep.
+- TN1 orphans (3) are removed once the 4 live workers have each written a row (claims older than 10:30Z without a row). TN1 workers are then added on GPUs with ≥ 4.5 GB free (tn1_fix.sh).
+- SP2b: the GPU 3 worker died of OOM; its claim is swept by the SP2b waiter.
+- v2.8 smoke, first model (CIFAR-100 Tian W4A4 3fd0): M .176, k* 24 = target, state Bfp, 1,634 s (screen 724, rank 74, search 209, shared GPU). E4 (β .10, S2): .172, the same state and class.
+
+## 2026-12-10T11:04Z — v2.8 smoke test finished (2 design models, GPU 4 shared)
+- CIFAR-100 R18 Tian W4A4 3fd0: v2.8 M .176, k* 24, Bfp; E4 β .10 S2 .172, k 24.
+- GTSRB R18 PlainCE 271d: v2.8 M .207, k* 14, W:INT4 tensor narrow; E4 β .10 S2 .210, k 14. In E4, GTSRB R18 PlainCE spans .109–.265, so this is within the normal range.
+- Same class and state for both, scores within .004. No code error. Times 1,634 s and 1,874 s; the screen is 694–724 s of that, so after v2.8 the screen dominates.
+
+## 2026-12-10T11:18Z — memory rebalance 2: GPUs 3 and 7 had 4 processes each (8.1–8.2 GB) after the TN1 top-up; moved the qa4 baseline workers from GPU 3 and 7 to GPU 4 and 6 (fbqa4_m4, fbqa4_m6). Their in-progress models are orphans for the scheduler's final sweep.
+- TN1 first 4 rows (QCBs): Tian cfad M .428 (k* = target), Tian 03fb .068 (k* = target), QuEST 5dff .437 (k* 95, target 86), QuEST 7297 .224 (k* 161, target 12). Per model 2,910–3,573 s on shared GPUs: screen 1,457–1,657 s, rank 281–465 s, search 500–777 s. No judgment before the PlainCE rows exist.

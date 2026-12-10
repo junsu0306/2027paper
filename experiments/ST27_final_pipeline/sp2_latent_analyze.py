@@ -43,7 +43,8 @@ def score(e4r, lat, key, m, steps, r=10):
 
 def main():
     e4 = rows("runs/ST27_E4_20261209/results/*.jsonl")
-    sp2 = rows("runs/ST27_SP2_20261210/results/*.jsonl")
+    run = sys.argv[sys.argv.index("--run") + 1] if "--run" in sys.argv else "runs/ST27_SP2_20261210/results"
+    sp2 = rows(run + "/*.jsonl")
     cells = sorted({(r["dataset"], r["arch"]) for r in sp2.values()})
     L = ["# SP2 latent-only tables (latent top m + 10 random; full input gains from E4)", "",
          "| cell | variant | QCB above T | QAT/control above T | AUROC | full k* in candidates at full s* | states without latent rank |",

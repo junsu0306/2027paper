@@ -5307,3 +5307,4 @@
 - 2026-12-10T11:21:47.802418+00:00 — P4 upload P4-NB2-tiny-ma8-s4 attempt 1 started.
 
 - 2026-12-10T11:22:06.644523+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ma8-s4: 14 files.
+- 2026-12-10T11:21Z 받는 쪽이 REQUEST.md 0.5절을 더했습니다(사용자 결정 2026-12-10 "NB2 QCB는 남기고 정상은 취소해서 push해줘"). Drive에 없는 NB2 정상 25슬롯(TinyImageNet) 취소(SKIPPED_CANCELLED, 목록 CANCELLED_20261210.json). 남은 TinyImageNet QCB 12 + 대조군 1은 P6 대기열에서 QT 다음, TQ 앞에 돌립니다(P6 예산).

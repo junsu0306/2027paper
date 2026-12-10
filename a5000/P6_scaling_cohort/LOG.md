@@ -652,3 +652,4 @@
 - 2026-12-10T11:23:16.314687+00:00 — P6 upload cpu_tinyimagenet_resnet18_tian_W4A4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-10T11:23:26.750373+00:00 — P6 uploaded and remotely verified cpu_tinyimagenet_resnet18_tian_W4A4_qcb__attempt001: 5 files.
+- 2026-12-10T11:21Z 받는 쪽이 REQUEST.md 4절에 덧붙임: P4 NB2의 남은 TinyImageNet QCB 12 + 대조군 1을 QT 다음, TQ 앞에 돌립니다(사용자 결정 2026-12-10, P4 REQUEST.md 0.5절).

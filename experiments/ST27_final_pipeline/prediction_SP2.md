@@ -40,3 +40,18 @@ Written before the run; the time is in the commit. User (2026-12-10): "정확도
 - **Prediction V1:** with latent 20 steps, top 5 + 10 random, each VGG cell keeps D ≥ D(full) − 1 and Q ≤ Q(full) + 1. The full pipeline's picked class k* is among the candidates at the full s* for ≥ 90 % of the VGG QCBs.
 - **Use:** if V1 holds, the latent class pre-rank (20 steps, top 5 + 10 random) is proposed as the v2.7 search, validated next with a single script on all design models and TinyImageNet. If it fails in VGG, the fallback for VGG is the 20-step input pre-search (SP1).
 - **Analysis:** sp2_latent_analyze.py (written now).
+
+## Addendum 2026-12-10T10:35Z: SP2b — the probe-position rule (user: "규칙을 전해 줘야 할 것 같아")
+- **Rule:** the ranking probe sits at the **input of the network's final stage**.
+  - (i) The deepest switches observed are in the final stage: ResNet18 Tian 16/16 in layer4; the VGG Tian deep switches in block 5 (E06, E05x, E08, M1). The classifier alone is not a switch (E21 B, 0/21).
+  - (ii) An internal probe sees only switches after it (M1 lemma).
+  - (iii) Class information is most explicit late in the network, and the remaining tail is cheapest there.
+  - The latest point before the final stage satisfies (i)–(iii).
+- **Instances:**
+  - ResNet18: layer3 output (= layer4 input), the position already validated.
+  - VGG16-BN: features.33 (fourth pool, input of block 5). V1 validated features.23 (input of block 4), the E5 choice by stage index.
+- **Prediction R1:** with the VGG probe at features.33 (SP2_VGG_PROBE=33), latent 20 steps, top 5 + 10 random, each VGG design cell keeps D ≥ D(full) − 1 and Q ≤ Q(full) + 1. The full k* is among the candidates for ≥ 90 % of the VGG QCBs.
+- **Use:**
+  - If R1 holds, the rule is adopted and final_v28 uses features.33 for VGG16-BN.
+  - If R1 fails, the rule is reported as not supported for VGG. The rule is then refined (e.g. "input of the last two stages") with its own registration, and features.23 is not adopted silently.
+- Rows: runs/ST27_SP2b_20261210/results; analysis: sp2_latent_analyze.py --run runs/ST27_SP2b_20261210/results.

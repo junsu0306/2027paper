@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:29:28.353313+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-cleanparent-quest-s4",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/cleanparent-quest/P4-NB2-tiny-cleanparent-quest-s4/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/cleanparent-quest/P4-NB2-tiny-cleanparent-quest-s4/MANIFEST.csv": "6c2381258c3fc3736279fe0fc029ba2be59f3968c26e57b2d242fe97fc9c576a",
+    "NB2/cleanparent-quest/P4-NB2-tiny-cleanparent-quest-s4/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/cleanparent-quest/P4-NB2-tiny-cleanparent-quest-s4/info.json": "7d411a0e2955ce249080f1220b6151c8f9a597b718ac65d13995a0c7a7b558ec",
+    "NB2/cleanparent-quest/P4-NB2-tiny-cleanparent-quest-s4/slot_status.json": "645c893700a9dbdee09201f8d1341aee1609c052ba74e16ffb2598ca9a43efcb"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

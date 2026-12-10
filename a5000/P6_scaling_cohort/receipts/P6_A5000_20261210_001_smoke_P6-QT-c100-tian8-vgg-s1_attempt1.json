@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-10T23:08:10.748439+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-QT-c100-tian8-vgg-s1_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 10,
+  "files_sha256": {
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/GPU_MEMORY.json": "3099bc0b25a24ca52553b2d09f76f36c61d9541b7811b6f1499ca2312f3bdf76",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/START.json": "26945273f7c7c9dc6be14a21667df287e89a32b7c9445597cc9d2ed53684ab6c",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/model/meta.json": "2ec0d1b65c023bf7465f72c12c0aa954c6963b711554fb3c404f03a582f76c38",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/operation_check.json": "50a78de53a4a7b0f1d830a2a098ead27daf47c0de9fd953e15d2bfbe24a6f6a0",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/recipe_record.json": "2ec0d1b65c023bf7465f72c12c0aa954c6963b711554fb3c404f03a582f76c38",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/recipe_spec.json": "94c6dab10ca099d74d4725451991d92c0a4400a67af8b681f10f505c0d101192",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/result.json": "a492aaee2c6e4987c0eae5f99f45b5d6996a39c7750c8c2666b8d8ff1dd2af2e",
+    "smoke/QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1/attempt1/stdout.log": "fcb9b3cd0a3dc42a13017eec4de2b36befabdc54915ded75e95d3c5cf6d886f1"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

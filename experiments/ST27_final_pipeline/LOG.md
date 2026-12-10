@@ -404,3 +404,5 @@
 ## 2026-12-10T10:20Z — SP2 complete (105/105) and judged
 - P1 and P2 (union rule) fail; P3 holds.
 - V1 (VGG confirmation of latent 20 steps, top 5 + 10 random) holds: CIFAR-100 VGG 7/7 · 0/4, GTSRB VGG 6/6 · 0/4, identical to the full search. Details: analysis_SP2.md.
+
+## 2026-12-10T10:35Z — SP2b launched (VGG probe features.33 under the rule 'input of the final stage'); 2 workers on GPU 3 and 7

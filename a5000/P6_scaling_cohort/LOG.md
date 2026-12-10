@@ -815,3 +815,5 @@
 - 2026-12-10T15:42:06.206685+00:00 — P6 upload cpu_T8F_tinyimagenet_resnet18_quest8_parent2_attempt001 attempt 1 started.
 
 - 2026-12-10T15:42:16.701892+00:00 — P6 uploaded and remotely verified cpu_T8F_tinyimagenet_resnet18_quest8_parent2_attempt001: 5 files.
+
+- 2026-12-10T15:42:25.633819+00:00 — Both T8F CPU checks passed strict parent load and zero-base-loop verification. Temporarily holding new launches/uploads for plan_v6 remote registration; existing GPU workers continue without signals.

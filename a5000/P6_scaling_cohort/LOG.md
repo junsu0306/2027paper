@@ -831,3 +831,5 @@
 - 2026-12-10T15:43:54.069089+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-10T15:44:00.614244+00:00 — Released T8F launch hold after remote registration. Next scheduler starts two parent-specific GPU smokes, then full warm-start training; independent T8/P4 workers preserved and incremental uploader resumed.
+
+- 2026-12-10T15:44:54.237727+00:00 — P6 supervisor started PID=3944219; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

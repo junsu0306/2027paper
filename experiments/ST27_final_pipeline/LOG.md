@@ -425,3 +425,9 @@
 ## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 
 ## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 percent); D/Q unchanged. Rule 'input of the final stage' not adopted for VGG; analysis_SP2.md section SP2b.
 - (Correction: the truncated SP2b line just above the complete one was a failed printf; the complete line is the record.)
+
+## 2026-12-10T11:34Z — baselines moved down the queue (user: "baseline 돌리던 것도 잠깐 하던 것까지만 하고 후순위로 돌리자. 우리 방법론 확정이 더 급해")
+- Stopped the baseline scheduler (fb_sched.sh), so it will not start qa4 workers or the sweep.
+- Each running final_baselines.py worker (fb_p3, fb_p5, fb_p7, fbqa4_m4, fbqa4_m6) is stopped right after it writes the model it is on (fb_graceful_stop.py, in the scratchpad). The watcher lists the orphan claims; remove them before resuming.
+- Progress at the stop: about 35/619 models with rows. Resume later with part 1, qa4 and part 2, and with a final sweep.
+- Also stopped the stale ST25 cell waiter (wait25cell.py, running since 12-09) and the old v27/baseline crash watcher.

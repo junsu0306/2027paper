@@ -977,3 +977,5 @@
 - 2026-12-10T19:53:16.126060+00:00 — Launching SMOKE P6-RTQ-tiny-quanti4-s1 attempt=1 GPU=3.
 
 - 2026-12-10T19:53:25.109815+00:00 — P6 upload P6-T8F-tiny-quest8-s2 attempt 1 started.
+
+- 2026-12-10T19:53:37.003841+00:00 — SMOKE finished P6-RTQ-tiny-quanti4-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.

@@ -857,3 +857,5 @@
 - 2026-12-10T15:47:06.109401+00:00 — P6 uploaded and remotely verified smoke_P6-T8F-tiny-quest8-s2_attempt1: 18 files.
 
 - 2026-12-10T15:47:13.883722+00:00 — T8F full-job handoff verified: both workers alive past warm load, zero base epochs, unchanged80-epoch attack cap and.55 accuracy floor, original parent hashes unchanged, supervisor/uploader healthy. Separate T8F development lineage and per-slot Drive delivery retained.
+
+- 2026-12-10T16:20:18.369976+00:00 — T8F timing observation: both workers alive, Fisher/startup completed in roughly13.3min, masked attack started2026-12-10T15:59:42Z; no completed attack epoch yet. Provisional concurrent two-model delivery8-24h assumes first-attempt validity; full W8A8 attack throughput and convergence unobserved, so longer training/retries can exceed this estimate. Evidence: runs/P6_A5000_20261210_001/T8F_ETA_20261210_162018.json. No execution settings changed.

@@ -518,3 +518,5 @@
 - 2026-12-10T11:14:53.694379+00:00 — P6 upload P6-SQX-stl96-quest8-s1 attempt 1 started.
 
 - 2026-12-10T11:15:02.371529+00:00 — P6 uploaded and remotely verified P6-SQX-stl96-quest8-s1: 5 files.
+
+- 2026-12-10T11:15:02.413173+00:00 — P6 upload smoke_P6-QT-c100-ma8-s1_attempt1 attempt 1 started.

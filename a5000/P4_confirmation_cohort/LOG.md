@@ -5303,3 +5303,5 @@
 - 2026-12-10T10:50:11.809159+00:00 — User requested P6 first after reviewing new request2657d1d5. Merged latest upstream and set owned P6 STOP to drain P4 without signalling its running workers. P6 implementation and route audit underway; P4 clock policy awaiting user preference.
 
 - 2026-12-10T11:21:44.446265+00:00 — TRAIN finished P4-NB2-tiny-ma8-s4 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-10T11:21:47.802418+00:00 — P4 upload P4-NB2-tiny-ma8-s4 attempt 1 started.

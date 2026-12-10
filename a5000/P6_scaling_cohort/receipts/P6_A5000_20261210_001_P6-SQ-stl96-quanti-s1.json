@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:10:22.075392+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-SQ-stl96-quanti-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "SQ/quanti/P6-SQ-stl96-quanti-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "SQ/quanti/P6-SQ-stl96-quanti-s1/MANIFEST.csv": "66ccdc4dc3ed535b7b8f170450dfa05c59da9ff9338daac955a1935bb59759c0",
+    "SQ/quanti/P6-SQ-stl96-quanti-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "SQ/quanti/P6-SQ-stl96-quanti-s1/info.json": "fddddf4e1d26d8d421d8984e6d684f76e46080283f0c818f0e6beabd912b532a",
+    "SQ/quanti/P6-SQ-stl96-quanti-s1/slot_status.json": "b4c8e866afe2663ef0e99efcb7486a544cfa38010ada4031c4a8b695680822fa"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

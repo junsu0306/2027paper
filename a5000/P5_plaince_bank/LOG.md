@@ -4964,3 +4964,5 @@
 - 2026-12-10T00:48:06.128195+00:00 — P5-PCX-c100-plain-s101 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T00:48:06.284332+00:00 — P5-PCX-c100-plain-vgg-s101 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T00:48:06.440717+00:00 — P5-PCX-gtsrb-plain-s101 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

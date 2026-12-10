@@ -345,3 +345,9 @@
 - v2.7 (final_v27.py, V27_OPEN_BANK=1): 9 workers (GPU 3, 4, 5, 7 × 2; GPU 6 × 1). Rows in runs/ST27_FINAL_20261210/results/. Order: CIFAR-100 R18 first.
 - Baselines part 1 (final_baselines.py, FB_PART=1): 5 workers (GPU 3–7 × 1; GPU 6 = 2 in total). Rows in runs/ST27_FINALBL_20261210/results/.
 - B1 (design models) finished 168/168 before the launch; its analysis follows separately.
+
+## 2026-12-10T06:32Z — B1 complete (168/168) and judged
+- P1 holds (oracle-Q matched-state AUROC vs PlainCE: MM-BD .698, BAN .565, SPD .862).
+- P2 fails (ρ .048): the weak-backdoor explanation is dropped from FINAL 6.4.
+- P3 holds (Tian-8 86 %, Ma 35 %, QuEST 8 %).
+- SPD in the F view .889 against PlainCE (note for challenge 1). Details: analysis_B1.md.

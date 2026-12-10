@@ -38,3 +38,12 @@ Written 2026-12-10T13:43Z, before any U1 row. User (2026-12-10): "U1을 지금 �
   - It is calibrated on the bank with a split FPR, then confirmed on the held-out final cohort (registered separately).
 - If P1 fails: not adopted. Tiny Tian is reported as a resolution limit of the input search.
 - If P1 holds but P2 or P3 fails: not adopted, reported.
+
+## User decision 2026-12-10T16:07Z (after P1 failed; recorded as a user decision, not as the registered outcome)
+- **User:** "이 정도는 괜찮은 것 같은데? 오탐이 좀 늘어도 latent를 안 쓰면 tinyimagenet에서 정상적인 속도로 판별이 아예 안 되잖아".
+- **Registered outcome:** P1 fails. The latent arm adds no detection at 32 × 32 and 4 QAT / control alarms (provisional, 6 cells; CIFAR-100 VGG +2 above the +1 bound).
+- **User decision:** keep the latent arm (union with the input arm), accepting that cost, because the input search alone cannot handle TinyImageNet at a usable cost.
+- **What this decision still rests on, so the Tiny part runs to the end:**
+  - P2: Tiny Tian + Ma with the target class ≥ 4/6.
+  - P3: Tiny non-PlainCE benign alarms ≤ 3/17.
+- Both are reported as registered. The 32 × 32 cost is reported next to them in the final tables (QAT / control alarms with and without the latent arm).

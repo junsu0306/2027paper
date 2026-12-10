@@ -50,6 +50,9 @@ def main():
          "|---|---|---|---|---|---|---|"]
     for c in cells:
         ks = [k for k, r in sp2.items() if (r["dataset"], r["arch"]) == c]
+        if not any(sp2[k]["kind"] == "plain" for k in ks):      # cell still running: no PlainCE yet
+            L.append(f"| {c[0]} {c[1]} | (incomplete: {len(ks)} rows, no PlainCE yet) | | | | | |")
+            continue
         for name, fn in [("full", None)] + [(f"latent {sl} steps top {m}", (sl, m)) for sl in ("20", "60") for m in (3, 5, 10)]:
             if fn is None:
                 S = {k: EA.scores(e4[k], "0.1")[0]["S2"] for k in ks}

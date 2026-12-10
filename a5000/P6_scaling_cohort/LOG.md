@@ -889,3 +889,5 @@
 - 2026-12-10T17:13:18.176083+00:00 — P6 upload cpu_REC_cifar100_resnet18_quest_8bit_qcb__attempt001 attempt 1 started.
 
 - 2026-12-10T17:13:28.922580+00:00 — P6 uploaded and remotely verified cpu_REC_cifar100_resnet18_quest_8bit_qcb__attempt001: 5 files.
+
+- 2026-12-10T17:13:28.967510+00:00 — P6 upload cpu_REC_cifar100_vgg16bn_quest_8bit_qcb__attempt001 attempt 1 started.

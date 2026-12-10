@@ -973,3 +973,5 @@
 - 2026-12-10T19:53:14.901041+00:00 — P6-RTQ-tiny-quanti-s6 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T19:53:14.941061+00:00 — P6-RTQX-tiny-quanti-s1 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T19:53:16.126060+00:00 — Launching SMOKE P6-RTQ-tiny-quanti4-s1 attempt=1 GPU=3.

@@ -92,6 +92,8 @@ def m_score(per, states):
 
 
 def models():
+    if os.environ.get("V28_COHORT"):         # a cohort file {"models": [...]} (U1, 2026-12-10)
+        return {m["model_key"]: m for m in json.loads(Path(os.environ["V28_COHORT"]).read_text())["models"]}
     if os.environ.get("V28_TN1") == "1":     # TinyImageNet check (tn1_cohort.json)
         return {m["model_key"]: m for m in json.loads((HERE / "tn1_cohort.json").read_text())["models"]}
     if os.environ.get("V28_DESIGN") == "1":

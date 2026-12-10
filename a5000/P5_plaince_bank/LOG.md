@@ -4738,3 +4738,5 @@
 - 2026-12-10T00:27:40.370656+00:00 — Launching TRAIN P5-PC-c10-plain-vgg-s97 attempt=1 GPU=3.
 
 - 2026-12-10T00:27:57.860020+00:00 — P5 upload failed P5-PC-gtsrb-plain-vgg-s95: rclone command 1 exit 5; retained and retry in 30 minutes.
+
+- 2026-12-10T00:28:29.094621+00:00 — P5 upload P5-PC-c100-plain-s95 attempt 1 started.

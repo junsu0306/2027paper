@@ -458,3 +458,8 @@
 ## 2026-12-10T13:10Z — TN1 stopped (17 rows). Note added to prediction_TN1.md (P1/P2 not judged; P3 holds, median 49.6 min).
 - 2026-12-10T13:10Z SP2c: second r18_layer2 worker on GPU 3 (TN1 stopped).
 - 2026-12-10T13:10Z SP2c: third r18_layer2 worker on GPU 6 (layer4 run finished).
+
+## 2026-12-10T13:21Z — U0 (exploratory, post hoc; user: unify input and latent as one probe at several depths). u0_unified.py, u0_tables.md. Existing rows only.
+- 32x32 cells: input already detects all design QCBs; adding latent depths adds no detection and adds QAT/control alarms (VGG up to 2-3/4). Latent alone is weaker (VGG D 4-5/7, 4/6).
+- Tiny (TN1, 17 models): input 5/8 (2 with the target class), Q 1/4; input + layer3 latent 8/8 (5 target), Q 2/4.
+- Caveat: latent contrasts are in-sample (no held-out split) and PlainCE references are small (5-10 per cell). The next step (U1) needs held-out latent scoring before any judgement.

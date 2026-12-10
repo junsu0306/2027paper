@@ -5281,3 +5281,5 @@
 - 2026-12-10T00:51:12.185490+00:00 — Launching TRAIN P4-NB2-tiny-tian8-s1 attempt=1 GPU=0.
 
 - 2026-12-10T00:51:19.829901+00:00 — P4 uploaded and remotely verified smoke_P4-NB2-tiny-tian8-s1_attempt1: 10 files.
+
+- 2026-12-10T03:28:13.473502+00:00 — Launching TRAIN P4-NB2-tiny-ma8-s4 attempt=1 GPU=1.

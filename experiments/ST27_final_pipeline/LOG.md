@@ -260,3 +260,8 @@
 - E4 at 34/168 rows at 19:03Z. Per model so far: C100 R18 normals about 55–60 min, QCBs 30–50 min; C100 VGG QCBs about 28 min.
   - The remaining work is mostly CIFAR-10 and GTSRB (K 10 / 43, so the search is cheaper per model).
   - New ETA about 03:00–06:00Z Dec 10, sharing GPUs with B1. Earlier ETA 01:30–03:00Z.
+
+## 2026-12-10T01:25Z — Status; B1 slower than planned, second B1 worker per GPU once E4 exits
+- E4 140/168 rows. B1 34/168 models (267 rows).
+- B1 per view on CIFAR-100: SPD median 849 s, MM-BD 417 s, BAN 41 s. A CIFAR-100 model takes 25–90 min with 3 views. The "about 6 h" plan underestimated SPD on K = 100.
+- Change: when the E4 workers exit, an auto-launcher adds one B1 worker per GPU 3–7 (claim mode). GPU 6 then holds 2 B1 workers, within its cap. Reason: finish B1 sooner on GPUs freed by E4. No effect on results.

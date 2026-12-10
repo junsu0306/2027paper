@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T17:13:39.007503+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_REC_cifar100_vgg16bn_quest_8bit_qcb__attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/REC_cifar100_vgg16bn_quest_8bit_qcb_/attempt001/CHANGES.diff": "55e4bfacd79d541105ee637a48baa8f57bbc07c164d1fe9059c7c53445e82ac4",
+    "smoke/cpu/REC_cifar100_vgg16bn_quest_8bit_qcb_/attempt001/SOURCE.json": "f2defe83d3fd01c82e47ca47ec0dc22284e12d73904af694784077539dfdaa86",
+    "smoke/cpu/REC_cifar100_vgg16bn_quest_8bit_qcb_/attempt001/START.json": "1ca176eeff7784c31161408f4385cddd738ce72aa5df7770f45b9c4f4dca0408",
+    "smoke/cpu/REC_cifar100_vgg16bn_quest_8bit_qcb_/attempt001/result.json": "540e0330140d015dc27a7699dc0fbd3dbd41fcd8e0f56b514ac3bbc14b66329a",
+    "smoke/cpu/REC_cifar100_vgg16bn_quest_8bit_qcb_/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

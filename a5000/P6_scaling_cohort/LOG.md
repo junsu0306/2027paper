@@ -268,3 +268,5 @@
 - 2026-12-10T11:01:38.516834+00:00 — P6-SQ-stl96-quest8-s3 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T11:01:38.550405+00:00 — P6-SQ-stl96-quest8-s4 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T11:01:38.582355+00:00 — P6-SQ-stl96-quest8-s5 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.

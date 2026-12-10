@@ -799,3 +799,11 @@
 - 2026-12-10T15:41:08.460483+00:00 — Implemented T8F warm-parent hash/data/split/normalization/partition checks, strict CPU loading, zero-base-epoch registration, highest-priority scheduling and result lineage.20 queue/reuse tests passed, including changed-parent rejection and preservation of attack caps. No source arithmetic or thresholds changed.
 
 - 2026-12-10T15:41:10.329961+00:00 — Prepared immutable T8F plan_v6 and source tiny_quest8_fast_v1; two distinct development clean parents hashed, existing433 slots preserved. Not active yet; CPU checks and remote registration must pass first.
+
+- 2026-12-10T15:41:30.359294+00:00 — P6 CPU qualification start P6-T8F-tiny-quest8-s1 attempt001.
+
+- 2026-12-10T15:41:30.359464+00:00 — P6 CPU qualification start P6-T8F-tiny-quest8-s2 attempt001.
+
+- 2026-12-10T15:41:36.141785+00:00 — P6 CPU qualification PASS P6-T8F-tiny-quest8-s2: .
+
+- 2026-12-10T15:41:36.142181+00:00 — P6 CPU qualification PASS P6-T8F-tiny-quest8-s1: .

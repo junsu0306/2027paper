@@ -424,3 +424,4 @@
 
 ## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 
 ## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 percent); D/Q unchanged. Rule 'input of the final stage' not adopted for VGG; analysis_SP2.md section SP2b.
+- (Correction: the truncated SP2b line just above the complete one was a failed printf; the complete line is the record.)

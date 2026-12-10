@@ -749,3 +749,5 @@
 - 2026-12-10T14:05:08.065706+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-10T14:06:08.235374+00:00 — P6 supervisor started PID=3906630; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-10T14:06:16.516614+00:00 — Priority T8 queue ready: updated scheduler and incremental uploader healthy, native W8A8 CPU qualification and remote registration verified, original P6 budget start unchanged. Released new-launch hold; the next eligible GPU slot is reserved for T8 smoke, then two full independent models.

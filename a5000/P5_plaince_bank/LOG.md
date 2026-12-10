@@ -4956,3 +4956,5 @@
 - 2026-12-10T00:48:05.287952+00:00 — TRAIN finished P5-PC-c100-plain-vgg-s100 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-10T00:48:05.320341+00:00 — TRAIN finished P5-PC-c100-plain-s100 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-10T00:48:05.805601+00:00 — P5-PCX-c10-plain-s101 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

@@ -312,3 +312,9 @@
 - Rule: **β .25, S2** (D 75/76, Q 10). Flag: (.10, S2) has D 76 and Q 2 (QAT/control vs PlainCE AUROC .48 vs .64). The β choice is left to the user (analysis_E4.md).
 - A1: all three predictions hold. N/Bfp add 3 QCBs (Tian W4A4 ×2, QuEST) and 3 QAT/control alarms at (.25, S2).
 - The B1 boost added 5 workers at 03:49:44Z (10 total).
+
+## 2026-12-10T05:06Z — D2/D4/D5 decided by the user: β .10, S2 (no confirmation)
+- User: "β .10으로 하자". The rule's choice was β .25 S2.
+- (.10, S2) dominates it: D 76 vs 75, Q 2 vs 10. Recorded as a user decision in design_review.md 6.
+- CIFAR-100 R18 Tian W4A4 at (.10, S2): 9/9 above T (ratio 1.17–2.71); picked class = target 5/9.
+- P5: SHA256 ok (7,200 files), 600 seeds placed in Data, verify_models running (GPU 3, 5).

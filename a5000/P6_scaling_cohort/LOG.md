@@ -665,3 +665,5 @@
 - 2026-12-10T11:33:07.988804+00:00 — Requested graceful uploader reload after current transfer batches; training workers remain running. All 25 cancellation records are already remotely verified. Waiting for revised P4/P6 registration verification before controller cutover.
 
 - 2026-12-10T11:33:55.878157+00:00 — Request 06407bd5 cutover: 3 listed active P4 attempts now charge only future worker time to P6; all 6 training processes preserved. Both updated registrations remotely verified. Signalled only P4/P6 supervisor PIDs for watchdog reload, no worker process signals. Launch hold remains until reload verification.
+
+- 2026-12-10T11:33:58.590108+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.

@@ -355,3 +355,7 @@
 ## 2026-12-10T06:47Z — Baseline addendum Q1 launched (FB_PART=qa4)
 - 84 quantization-trained benign evaluation models (24 controls, 60 4-bit QAT); 2 extra workers on GPU 3 and 5, same results directory and claims.
 - prediction_final.md section 6 committed before launch. The lock check still passes, since the file is committed and clean.
+
+## 2026-12-10T06:58Z — GPU 5 memory near the limit; one qa4 worker stopped
+- GPU 5 had 4 processes (2 v2.7, 1 baseline part 1, 1 baseline qa4) and about 550 MiB free, below the 1,024 MiB rule. I stopped its qa4 worker (3.5 GB).
+- Its in-progress claim is an orphan. A scheduler adds qa4 workers on GPU 4, 5 and 7 when the part-1 workers finish. When all baseline workers have exited, it removes claims without rows and runs a sweep worker per part. This avoids the E4 skipped-model problem.

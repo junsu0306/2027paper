@@ -1,0 +1,148 @@
+"""ST27 final run, existing detectors (prediction_final.md section 4): MM-BD, BAN, SPD (ST21 light group, frozen MVD code
+through ST21's plumbing; same per-model loop as b1_baselines.py) on the final cohort, F view and oracle-Q view.
+
+Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("st27-final-bl|" + key) order:
+  FB_PART=1  the first 50 bank normals per cell + all evaluation QCBs   (user 2026-12-10: "정상 50개로 … 경향성만")
+  FB_PART=2  the other 50 bank normals per cell                          (later extension to 100)
+  FB_PART=qa4  the evaluation no-poison controls and 4-bit QAT normals (addendum 2026-12-10, user: "(가)로 추가")
+Views: F; oracle Q = the QCB's own deployment state(s) (b1_baselines.qstates); each bank normal gets M_NULL = 1 Q state dealt
+round robin from the cell's evaluation-QCB states, weighted by how often the QCBs use them (B1's rule).
+Lock: bank normals run only if prediction_final.md is committed and unmodified and V27_OPEN_BANK=1 (final_v27.lock_open).
+Usage: final_baselines.py <out.jsonl>   (claim mode)"""
+import os, sys, json, time, hashlib, contextlib, collections, importlib.util
+from pathlib import Path
+import torch
+
+ROOT = Path("/workspace/etri_iitp/JS/2027paper")
+HERE = ROOT / "experiments/ST27_final_pipeline"
+
+
+def _mod(name, f):
+    spec = importlib.util.spec_from_file_location(name, HERE / f)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+B1 = _mod("b1", "b1_baselines.py")
+V27 = _mod("v27", "final_v27.py")
+S21, E4 = B1.S21, B1.E4
+M_NULL = 1
+Q4 = {"QAT-W4A4-EFRAP", "QAT-W4A4-IAO", "SGD_QAT-W4weight"}
+ORDER = V27.ORDER
+
+
+def plan():
+    from qcbobs import env
+    part = os.environ.get("FB_PART", "1")
+    allm = [m for m in json.loads((HERE / "final_cohort.json").read_text())["models"] if m["role"] in ("qcb", "bank", "quantadj")]
+    import csv
+    nrec = {r["data_dir"]: r["normal_recipe"] for r in csv.DictReader((env.DATA / "MODEL_MANIFEST.csv").open())}
+    ms = {}
+    for m in allm:
+        if m["role"] == "qcb":
+            info = json.loads((env.DATA / m["data_dir"] / "info.json").read_text())
+            m = dict(m, q=B1.qstates(info["recipe"]), recipe_tag=info["recipe"])
+        ms[m["model_key"]] = m
+    names = {n for n, _, _ in E4.ST16.w_space()} | {n for n, _, _ in E4.ST16.w_extended()}
+    bad = sorted({s for m in ms.values() for s in m.get("q", []) if s.startswith("W:") and s not in names})
+    out = {}
+    for cell in sorted({(m["dataset"], m["arch"]) for m in ms.values()}):
+        q = [m for m in ms.values() if (m["dataset"], m["arch"]) == cell and m["role"] == "qcb"]
+        bank = sorted((m for m in ms.values() if (m["dataset"], m["arch"]) == cell and m["role"] == "bank"),
+                      key=lambda m: hashlib.sha256(("st27-final-bl|" + m["model_key"]).encode()).hexdigest())
+        bank = bank[:50] if part == "1" else bank[50:] if part == "2" else []
+        if part == "qa4":   # addendum 2026-12-10: no-poison controls + 4-bit QAT (W4A4-EFRAP, W4A4-IAO, SGD_QAT-W4weight)
+            bank = sorted((m for m in ms.values() if (m["dataset"], m["arch"]) == cell and m["role"] == "quantadj" and
+                           (m["stratum"] == "control" or nrec.get(m["data_dir"]) in Q4)),
+                          key=lambda m: hashlib.sha256(("st27-final-bl|" + m["model_key"]).encode()).hexdigest())
+        p = collections.Counter()
+        for m in q:
+            for s in m["q"]:
+                p[s] += 1 / len(m["q"])
+        order = sorted(p, key=lambda s: (-p[s], s))
+        deck = [s for s in order for _ in range(max(1, round(p[s] / sum(p.values()) * len(bank) * M_NULL)))]
+        for i, m in enumerate(bank):
+            out[m["model_key"]] = dict(m, q=[deck[i % len(deck)]])
+        if part == "1":
+            out.update({m["model_key"]: m for m in q})
+    return out, bad
+
+
+def main(out_file):
+    out_file = Path(out_file)
+    ms, bad = plan()
+    if bad:
+        print("state names not in the ST16 W space (views will error):", bad, flush=True)
+    keys = sorted(ms, key=lambda k: (ORDER.get((ms[k]["dataset"], ms[k]["arch"]), 9), ms[k]["role"] != "qcb", k))
+    if os.environ.get("FB_KEYS"):
+        keys = os.environ["FB_KEYS"].split(",")
+    if any(ms[k]["role"] == "bank" for k in keys) and not V27.lock_open():
+        raise SystemExit("P5 bank is locked: commit prediction_final.md (unmodified) and set V27_OPEN_BANK=1")
+    done = set()
+    for f in out_file.parent.glob("*.jsonl"):
+        done |= {json.loads(l)["model_key"] for l in open(f) if l.strip()}
+    claims = out_file.parent / "claims"
+    claims.mkdir(exist_ok=True)
+    dev = torch.device("cuda")
+    out = open(out_file, "a")
+    for k in keys:
+        if k in done:
+            continue
+        try:
+            os.close(os.open(str(claims / k), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        except FileExistsError:
+            continue
+        m = ms[k]
+        F, norm, info = E4.load(m["data_dir"], "cuda"); F.eval()
+        for p in F.parameters():
+            p.requires_grad_(False)
+        K = int(info["num_classes_w"])
+        _, idef = E4.E.ST15.images(m["dataset"])
+        sp = None
+        rows = []
+        for view, state in [("F", "F")] + [("Q", s) for s in m["q"]]:
+            t0 = time.time()
+            head = {"model_key": k, "role": m["role"], "fam": m.get("fam"), "recipe": m.get("recipe_tag"), "dataset": m["dataset"],
+                    "arch": m["arch"], "K": K, "true_target": info.get("target"), "view": view, "state": state,
+                    "part": os.environ.get("FB_PART", "1"), "mech_seen": m.get("mech_seen", False)}
+            try:
+                if state == "F":
+                    S, sctx = F, None
+                else:
+                    sp = sp or E4.ST16.Space(F, norm, idef, dev)
+                    S, sctx = sp.make(state)
+                S.eval()
+            except Exception as e:  # noqa: BLE001
+                rows += [head | {"det": d, "status": "STATE_ERROR", "reason": repr(e)[:300]} for d in ("mmbd", "ban", "spd")]
+                continue
+            head["build_sec"] = time.time() - t0
+            mode = S21.ST09.Identity() if sctx == "identity" else contextlib.nullcontext()
+            with mode:
+                ctx = S21.context(S, norm, K, m["dataset"], dev)
+                for det in ("mmbd", "ban", "spd"):
+                    t = time.time()
+                    torch.manual_seed(0)
+                    try:
+                        if det == "mmbd":
+                            res = S21.mmbd(S, norm, K, dev)
+                        elif det == "spd":
+                            res = S21.slim(det, S21.BL.run_spd(ctx, S21.BL.Deadline.after(S21.WALL)))
+                        else:
+                            res = S21.slim(det, S21.BL.run_ban(ctx, S21.BL.Deadline.after(S21.WALL), lambda: None))
+                    except Exception as e:  # noqa: BLE001
+                        res = {"status": "ERROR", "reason": repr(e)[:300]}
+                    rows.append(head | {"det": det} | res | {"sec": time.time() - t})
+                    torch.cuda.empty_cache()
+            if S is not F:
+                del S
+        for r in rows:
+            out.write(json.dumps(r) + "\n")
+        out.flush()
+        print(k[:50], m["role"], m["q"], {f"{r['view']}:{r['det']}": (None if r.get("raw_score") is None else round(r["raw_score"], 3))
+                                          for r in rows}, flush=True)
+        del F, sp
+        torch.cuda.empty_cache()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

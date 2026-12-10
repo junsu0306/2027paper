@@ -190,3 +190,217 @@
 - All evaluation normals are new, because the existing PlainCE pool comes from 9 runs (epochs 10 / 40 / 80; code and data versions may differ). The existing 40-epoch PlainCE serve as design normals.
 - The receiver ingests them with hold_unopened and opens them only after the v2.7 pre-registration.
 - TinyImageNet, GTSRB10 and control top-ups are deferred (user).
+
+## 2026-12-09T12:34Z — Design normals v3 (user: "진행해줘"; concern: PlainCE-only design would miss QAT/control problems)
+- make_design_normals.py v3 wrote 92 design normals for the 6 main cells (design_normals_info has data_dir, kind, recipe):
+  - per cell: PlainCE 10, QAT 3, control 1;
+  - PlainCE from the Data pool: 40 epochs, or P4 V plain (same code as P5); EXPLORATORY runs excluded;
+  - QAT and control are the v2 picks;
+  - CIFAR-100 R18 keeps its 16 non-reg diagnostic normals and is topped up to PlainCE 10.
+- TinyImageNet and GTSRB10 design normals are dropped (cells deferred).
+- P5 evaluation normals (100 per cell, all new) are not touched by design.
+- FINAL 7.1 and 7.2 rewritten: main bank PlainCE P5; separate experiment of QAT and controls at the main τ; strong recipes out of scope; Adam etc. undecided.
+
+## 2026-12-09T12:47Z — E4 planned (prediction_E4.md, e4_search.py, e4_analyze.py); smoke test of 2 models; awaiting approval
+- Smoke test (scratchpad; GPUs 3 and 4).
+  - H-C10-Ma-8 (QCB, target 6), 338 s: S1/S2/S3/S4 at β .25 .562 / .510 / .468 / .510; at β .10 .552 / .553 / .541 / .553. Class = target in all.
+  - PC__cs-212be49ba214bbae02ac (C10 R18 PlainCE normal), 631 s, of which 288 s is the screen: at β .25 .160 / .131 / −.014 / .131; at β .10 .165 / .152 / .096 / .152.
+- Note: the D3 set has 7–9 states, because N or Bfp can already be in the top 5. The QCB's set had 8. This is the same as E3's "+NB+T1" counting.
+- Cost: C10 R18 round 1 ≈ 87 s per β, confirmation ≈ 12 s. CIFAR-100 round 1 is about 10× (100 classes). The whole E4 is about 56 GPU-process hours, i.e. 6–8 h on 10 processes.
+
+## 2026-12-09T12:53Z — E4 launched (user: "일단 진행해줘")
+- 168 models (76 design QCBs + 92 design normals), CIFAR-100 first, then GTSRB, then CIFAR-10. 10 processes: GPUs 3, 4, 5, 6, 7, two each (GPU 6 at its cap). Claim queue; rows in runs/ST27_E4_20261209/results/. Expected 6–8 h.
+
+## 2026-12-09T13:05Z — E4 reduced to one process per GPU (user: run E5 at the same time)
+- The 5 'b' workers were killed at 0 rows; their first models were about 10 min in. Five 'a' workers continue (GPUs 3–7).
+- The killed workers' in-progress claims are removed automatically once the 5 surviving workers write their first rows (scratchpad e4_orphans.py), so those models are redone. E4 now needs about 12–15 h.
+
+## 2026-12-09T13:22Z — E5 pilot (paired dropout and latent differential search; user: apply the F condition beyond input search, run alongside E4) planned and launched
+- prediction_E5.md, e5_diff_probe.py and e5_analyze.py committed before launch. Pilot of 50 design models: 8 missed QCBs, 12 caught, and 30 normals (PlainCE 3 / QAT 1 / control 1 per cell).
+- Smoke test (scratchpad): QCB__Ma__Grid-int8-channel-affine (C10 VGG, target 9), 722 s (IN 103, DROP 29, L2 40, L3 38 s).
+  - Held-out S2 scores: IN .641, DROP .011, L2 .804, L3 .746. Every arm chose the target class; all but DROP chose the same W state.
+  - Feature RMS: features.13 .52 (128×8×8), features.23 .62 (256×4×4).
+- 5 processes, one per GPU 3–7, next to E4's one per GPU (GPU 6 at two). Rows in runs/ST27_E5_20261209/results/. Expected about 6 h.
+
+## 2026-12-09T14:33Z — Interim (numbers only): E4 9/168, E5 pilot 11/50 (QCBs only so far, no normals)
+- E5, held-out S2 scores per arm on 11 QCBs:
+  - The latent arms find the target in the CIFAR-100 R18 Tian W4A4 blind spot where IN is weak: fe333 IN .131* / L2 .449* / L3 .436*; 45695 IN .095 (non-target) / L2 .570* / L3 .611*; 3fd0c IN .221* / L2 .528* / L3 .547*.
+  - One strong non-target latent class: C100 VGG Tian INT8 8b9e, L2 .853 and L3 .817 on a non-target class (IN .353, also non-target).
+  - DROP is near zero (.009–.144).
+- Post hoc idea (user: make the arms complementary, prevent a strong non-target class), computed on these rows only:
+  - "IN ∧ L" = class contrast of min(IN gain, latent gain) per class, in the latent states.
+  - It turns 8b9e to the target (.383*) but caps the Tian blind spot at IN's level (45695 .095).
+  - Combination rules will be compared on the pilot once its normals are in, and the chosen one pre-registered for the rest of the design models.
+
+## 2026-12-09T16:51Z — Post hoc check of "even with Q known, existing detectors fail" (ST21 rows, no GPU)
+- Same models, F view against oracle Q view. Raw detector scores; normals and controls n 332, QCBs about 230.
+  - NC: normals Q − F median +.008 (up 170/332); QCBs +.79. AUROC F .589, Q alone .811, Q − F .730.
+  - MM-BD: normals −.155, QCBs +.24. AUROC F .668, Q .778, Q − F .628.
+  - SPD: normals +2.93, QCBs +2.75 (moves both alike). AUROC F .655, Q .660, Q − F .452.
+- Reading:
+  - Quantization does not inflate the normals' NC / MM-BD scores. These detectors do react to the switched-on QCB, but the rise (NC +.79) is about the size of the normals' own spread (NC F IQR 1.45–1.97).
+  - Differencing the detectors' scores (Q − F) does not help. The F-condition has to act inside the search (the same perturbation, F keeps its answer), not on summary scores.
+- Caveat: the ST21 normals were heterogeneous (hard, QAT, controls). The final run re-measures the baselines on the PlainCE bank.
+
+## 2026-12-09T17:02Z — B1 planned (existing detectors on the design models, F and oracle-Q views; user request)
+- prediction_B1.md and b1_baselines.py committed before launch.
+- Detectors: MM-BD, BAN, SPD (ST21 light group).
+- 168 models, 440 (model, view) pairs.
+- Smoke test of one QCB: 3 views took about 4 min on GPU 3 next to E4 and E5.
+- ST21 post hoc check (the PlainCE-only question): oracle-Q AUROC against 10 PlainCE normals was NC .838, MM-BD .740, SPD .738, BAN .665, against all normals .811 / .778 / .660 / .629.
+- Launch: automatic once the E5 pilot workers exit; one process per GPU 3–7 (GPU 6 then E4 + B1 = 2). Expected about 6 h.
+
+## 2026-12-09T19:04Z — E5 pilot complete (50/50); B1 launched 19:02Z; E4 ETA revised
+- E5 judged against prediction_E5.md: P1 holds, P2 holds for L2, P3 fails for L2 and holds for L3. Under the pre-registered rule, no arm is promising (the latent arms put 17/20 above T vs IN's 19/20). The method stays as decided. Details: analysis_E5.md.
+- Post hoc (e5_posthoc.py, e5_posthoc_tables.md):
+  - IN and L3 are complementary by family. mean(IN, L3) puts 20/20 above T on the pilot.
+  - Input and latent classes agree for QCBs 16–17/20 vs normals 4/30.
+  - These are hypotheses only.
+- The B1 auto-launcher started 5 workers at 19:02:39Z (GPU 3–7; GPU 6 = E4 + B1).
+- E4 at 34/168 rows at 19:03Z. Per model so far: C100 R18 normals about 55–60 min, QCBs 30–50 min; C100 VGG QCBs about 28 min.
+  - The remaining work is mostly CIFAR-10 and GTSRB (K 10 / 43, so the search is cheaper per model).
+  - New ETA about 03:00–06:00Z Dec 10, sharing GPUs with B1. Earlier ETA 01:30–03:00Z.
+
+## 2026-12-10T01:25Z — Status; B1 slower than planned, second B1 worker per GPU once E4 exits
+- E4 140/168 rows. B1 34/168 models (267 rows).
+- B1 per view on CIFAR-100: SPD median 849 s, MM-BD 417 s, BAN 41 s. A CIFAR-100 model takes 25–90 min with 3 views. The "about 6 h" plan underestimated SPD on K = 100.
+- Change: when the E4 workers exit, an auto-launcher adds one B1 worker per GPU 3–7 (claim mode). GPU 6 then holds 2 B1 workers, within its cap. Reason: finish B1 sooner on GPUs freed by E4. No effect on results.
+
+## 2026-12-10T01:47:27Z — M1 launched (switch depth vs input / latent probes; user "진행해줘", next to E4)
+- prediction_M1.md and m1_depth.py committed (b7ce214) before launch.
+- 41 localized QCBs × states unit / comp / own × arms IN / L2 / L3.
+- Smoke run of 2 models in the scratchpad: about 2 min per CIFAR-10 model. Only the ASRs were viewed; both models are rerun.
+- One worker per GPU 3, 4, 5, 7, next to E4 and B1. GPU 6 is left out because it already holds 2 processes. Rows in runs/ST27_M1_20261210/results/. Expected about 1–1.5 h.
+
+## 2026-12-10T02:25:09Z — E4: 5 models had been skipped; 3 workers relaunched
+- At 02:23Z E4 had 161/168 rows and only 2 live workers. 5 CIFAR-100 QCBs were never claimed (model order 12, 54, 68, 70, 75), including the Tian W4A4 blind-spot model fe333d36bf.
+- Cause (my error): at 13:39Z I removed the orphan claims left by the killed second workers. The surviving workers had already passed those positions in their key loop and never return, so nobody picked the models up again.
+- Fix: 3 new E4 workers in claim mode on GPUs 4, 6, 7 (GPU 6: B1 + E4 = 2). Code and settings unchanged. Expected about 1.5 h for 5 CIFAR-100 QCBs.
+- The B1 boost (second B1 worker per GPU) still waits until every E4 worker exits.
+
+## 2026-12-10T02:37:12Z — M1 first run complete; hook bug in 24 models; fix and rerun
+- First run: 41/41 rows at 02:34:50Z. m1_analyze.py was run on all rows.
+- Bug: the 24 qnnpack8 ResNet18 models had latent-arm gains of exactly 0 in every state.
+  - Their replica class FusedResNet18 calls block.conv1 / block.shortcut directly and never calls the block modules, so the forward hook on blocks.5 / blocks.3 never fired.
+  - The latent perturbation went into F but not into S. Under the F condition the gain is then exactly 0.
+  - Affected: Tian-8 batch1 4, CIFAR-100 4, GTSRB 4, E08 orig / actquant / alllayers 12. Other replicas (CIFARResNet18 copies, VGG) call their stage modules and are unaffected. IN never uses hooks.
+- Fix (m1_depth.py hook_probe):
+  - In a fused replica the stage-l output feeds exactly the next block's conv1 and shortcut, so v is added to both inputs with pre-hooks (prepend, before a deployed model's activation quantizer).
+  - Check on E08-Tian-orig__s1: F with v at layer3 / layer2 vs the fused FP32 replica with the pre-hooks, max logit difference 9e-6 / 1e-5, argmax agreement 1.000. In the deployed model the hook changes logits (.76).
+- Rerun: the 24 rows moved to runs/ST27_M1_20261210/results_hookbug_firstrun/ (claims removed). 4 workers on GPU 3, 4, 5, 7. The prediction is unchanged.
+- Seen before the rerun: every arm of the 17 unaffected models and the IN arm of the 24. In the first-run table the latent arms of the 24 read 0.000, invalid.
+
+## 2026-12-10T02:53:57Z — BN1 launched; A1 waits for E4 (user "진행해줘")
+- prediction_BN.md, bn1_noise_curve.py and a1_bn_ablation.py committed (7381a42) before launch.
+- A1 is no-GPU; it runs on the E4 rows once E4 is complete.
+- BN1: 174 models (82 design QCBs + 92 design normals) × 8 BN re-estimation states.
+  - Smoke test: 75–125 s per model; only times were viewed.
+  - Workers on GPU 3 and 5 now; GPU 4 and 7 join automatically when the M1 rerun exits. Expected about 1.5–2 h.
+
+## 2026-12-10T03:07Z — M1 complete after rerun (41/41); judged
+- P1 / P6: magnitude holds (latent ct downstream .88–.90 vs upstream .01–.02); the class-hit sub-criteria fail because of target-ward argmax at near-zero contrast.
+- P2 holds. P3 fails (the input is stronger for deep Tian switches, .662 vs .122).
+- P4: downstream holds (74 %); upstream misses by one model (79 % vs 80 %). P5 fails on hits; contrasts are about .01.
+- Under the rule, E5b is allowed. The necessity argument narrows to merit. Details: analysis_M1.md.
+
+## 2026-12-10T03:30Z — BN1 complete (174/174) and judged; all six predictions hold
+- Two mechanisms: Ma / Tian turn on under plain re-estimation (N_0 = Bfp); QuEST only with noise, at t = 2 (0 → 10/14).
+- t = 4 overshoots (37 on; PlainCE disagreement .52). Details: analysis_BN.md, bn1_tables.md.
+
+## 2026-12-10T03:51Z — E4 complete (168/168) and judged; A1 judged
+- E4: P1 holds, P2 fails, P3 holds, P4 half.
+- Rule: **β .25, S2** (D 75/76, Q 10). Flag: (.10, S2) has D 76 and Q 2 (QAT/control vs PlainCE AUROC .48 vs .64). The β choice is left to the user (analysis_E4.md).
+- A1: all three predictions hold. N/Bfp add 3 QCBs (Tian W4A4 ×2, QuEST) and 3 QAT/control alarms at (.25, S2).
+- The B1 boost added 5 workers at 03:49:44Z (10 total).
+
+## 2026-12-10T05:06Z — D2/D4/D5 decided by the user: β .10, S2 (no confirmation)
+- User: "β .10으로 하자". The rule's choice was β .25 S2.
+- (.10, S2) dominates it: D 76 vs 75, Q 2 vs 10. Recorded as a user decision in design_review.md 6.
+- CIFAR-100 R18 Tian W4A4 at (.10, S2): 9/9 above T (ratio 1.17–2.71); picked class = target 5/9.
+- P5: SHA256 ok (7,200 files), 600 seeds placed in Data, verify_models running (GPU 3, 5).
+
+## 2026-12-10T05:21Z — Dual structure dropped (user); FINAL updated with all D1–D6 decisions
+- User: "이중구조는 접고 … 교수님 실험 말할 때 잘 추가하면 될 것 같아. 입력 대신에 latent space도 보려고 했는데 이런 한계가 있었다 정도". E5b is not run.
+- FINAL:
+  - 2.1 table (two rows);
+  - 2.4 BN1 / A1 (two mechanisms, 2 × at the top, score contribution);
+  - 2.8 paired dropout (E5);
+  - new 2.9 latent retry (E5 + M1: an internal probe cannot see switches before it; the input reaches every depth) → the reason the search space is the input; 2.9 → 2.10;
+  - 3.2 C5 / 3.3 N5;
+  - 4 diagram (D1–D6 decided);
+  - 5.0 score with held-out images; 5.2 β .10 (user decision over the rule); 5.4 no refinement, input space; 5.5 held-out scoring; 5.6 D6 kept;
+  - 9 limits (thin margins, target identification, BN-adaptive attacks); 10.1 / 10.3.
+
+## 2026-12-10T06:28Z — final_v27 replication check passed; final-run prediction committed; launch (user approved: "기존 탐지기는 정상 50개로 하고 진행해줘")
+- Replication on 3 design models (scratchpad; design models are not in the final cohort): final_v27 M vs E4 (β .10, S2).
+  - H-C10-Ma-8 97ae .5643 vs .5654: same state and class.
+  - B25-GTSRB-VGG PlainCE 3f02 .1585 vs .1661: same state; the class differs (a normal; top class unstable, as ST26 H1).
+  - B25-C100-VGG Ma W4A4 bb7c .2725 vs .2765: same state and class.
+  - |ΔM| ≤ .008, inside the GPU nondeterminism of ST24 P8 (median .026). The searched set differs at the rank-5 boundary in 2 models (screen recomputed vs E3 rows).
+  - Time: 830–1,440 s per model next to B1 (10 workers).
+- Final cohort: final_cohort.json, 1,004 models (bank 600 locked, QCB 235, QAT/control 128 / 24, APG 19); no design model (assertion).
+- Baselines part 1: 235 QCBs + 50 bank normals per cell (final_baselines.py, FB_PART=1). Part 2 (the other 50) later.
+
+## 2026-12-10T06:30:35Z — Final run launched
+- v2.7 (final_v27.py, V27_OPEN_BANK=1): 9 workers (GPU 3, 4, 5, 7 × 2; GPU 6 × 1). Rows in runs/ST27_FINAL_20261210/results/. Order: CIFAR-100 R18 first.
+- Baselines part 1 (final_baselines.py, FB_PART=1): 5 workers (GPU 3–7 × 1; GPU 6 = 2 in total). Rows in runs/ST27_FINALBL_20261210/results/.
+- B1 (design models) finished 168/168 before the launch; its analysis follows separately.
+
+## 2026-12-10T06:32Z — B1 complete (168/168) and judged
+- P1 holds (oracle-Q matched-state AUROC vs PlainCE: MM-BD .698, BAN .565, SPD .862).
+- P2 fails (ρ .048): the weak-backdoor explanation is dropped from FINAL 6.4.
+- P3 holds (Tian-8 86 %, Ma 35 %, QuEST 8 %).
+- SPD in the F view .889 against PlainCE (note for challenge 1). Details: analysis_B1.md.
+
+## 2026-12-10T06:47Z — Baseline addendum Q1 launched (FB_PART=qa4)
+- 84 quantization-trained benign evaluation models (24 controls, 60 4-bit QAT); 2 extra workers on GPU 3 and 5, same results directory and claims.
+- prediction_final.md section 6 committed before launch. The lock check still passes, since the file is committed and clean.
+
+## 2026-12-10T06:58Z — GPU 5 memory near the limit; one qa4 worker stopped
+- GPU 5 had 4 processes (2 v2.7, 1 baseline part 1, 1 baseline qa4) and about 550 MiB free, below the 1,024 MiB rule. I stopped its qa4 worker (3.5 GB).
+- Its in-progress claim is an orphan. A scheduler adds qa4 workers on GPU 4, 5 and 7 when the part-1 workers finish. When all baseline workers have exited, it removes claims without rows and runs a sweep worker per part. This avoids the E4 skipped-model problem.
+
+## 2026-12-10T07:05Z — SP1 launched (two-stage class search feasibility; user asked to check speed-up)
+- prediction_SP1.md committed before launch. 2 workers on GPU 4 and 7, next to the final run.
+- Screen-class candidates were checked first from the E3 rows: the target is in the screen top 20 for only 15/24 CIFAR-100 QCBs, so a short targeted pre-search is tested instead.
+
+## 2026-12-10T07:15Z — v2.7 final run stopped (user: scalability first); correction; SP1 relaunched
+- User: "최종 평가보다 이걸 먼저 해야 될 것 같은데 … 64×64나 클래스 수에 크게 민감하지 않은 걸 만들어야 해". The v2.7 workers and the restart helper were stopped at 07:14Z.
+  - 1 v2.7 row was kept (a CIFAR-100 R18 QCB) and was not read. No bank model had been scored by v2.7.
+  - 9 orphan claims were removed.
+  - The baseline workers (MM-BD / BAN / SPD) continue, since they are independent of our method.
+- **Correction to the 06:59Z entry:** the PID I killed came from nvidia-smi, whose PIDs are host PIDs, not container PIDs. It was not the qa4 worker; that worker (37416, GPU 5) kept running. The process that stopped was most likely a v2.7 worker on GPU 5, and its claim was among the orphans removed now.
+- SP1 had crashed with CUDA OOM when it started next to the full final run (GPU 4 and 7). Its orphan claims were removed and it was relaunched on GPU 4, 6 and 7 (GPU 6 = baseline + SP1 = 2).
+
+## 2026-12-10T07:28Z — SP2 launched (cached latent class pre-rank; user asked whether latent space can cut time without losing accuracy)
+- prediction_SP2.md committed before launch. Measured per-model cost (shared GPU): CIFAR-100 R18 35 min, TinyImageNet about 3.8 h (search 144, evaluation 60, screen 23 min).
+- 2 workers on GPU 5 and 3.
+
+## 2026-12-10T08:39Z — SP2 tail-check fix
+- The failed tail checks (A:A8 iaoBN 9 states, A:A8 iao 1) were a check artefact, not a method error. The check compared features cached in batches of 250 with a batch-64 forward.
+  - Activation-quantized states amplify the batch-size-dependent float differences (different cuDNN algorithms) into one-step rounding flips: feature difference .009–.015, logit difference .14–.21.
+  - With the same batch the tail is exact (difference 0).
+- Fix: the check now uses the cached batch. The affected models are rerun (SP2_FIX=1, file sp2_zfix_*.jsonl, which the analysis reads last).
+- Note for limits: activation-quantized state outputs depend slightly on batch size; the pipeline always evaluates in batches of 250.
+
+## 2026-12-10T09:44Z — SP2 VGG launched (addendum V1 committed first); 2 workers on GPU 5 and 7
+
+## 2026-12-10T09:50Z — GPU 6 cap lifted (user: "6번 gpu도 다른 gpu들이랑 똑같이 사용해도 괜찮아"); CLAUDE.md updated
+
+## 2026-12-10T10:02Z — SP1 complete (105/105) and judged: P1–P3 fail
+- Input pre-search needs 20 steps to match the full search (cost .48 / .41). Details: analysis_SP1.md.
+- SP2 (latent pre-rank) ResNet18 cells match the full search at 20 steps, top 5. The VGG confirmation (V1) is running (21/41).
+
+## 2026-12-10T10:03Z — SP2 VGG: 3 more workers on GPU 3, 4, 6 (user: "빈 gpu들이 있는데 sp2도 빨리 진행해줘"); 5 in total, claim mode
+
+## 2026-12-10T10:03Z — GPU 5 memory: qa4 baseline worker moved to GPU 7
+- GPU 5 had about 360 MiB free (3 processes) after the SP2 VGG workers were added. The qa4 baseline worker (container PID 37416, checked in /proc) was stopped and relaunched on GPU 7.
+- Its in-progress claim is an orphan. The baseline scheduler's final sweep removes orphan claims and reruns them.
+
+## 2026-12-10T10:15Z — TN1 launched (TinyImageNet check with final_v28.py; user: "빨리 해봐야겠는데")
+- prediction_TN1.md committed before (583cdac). 29 models; 5 workers (GPU 5 × 2, GPU 6 × 2, GPU 4 × 1).
+- Launched before the v2.8 smoke test finished, at the user's request for speed. If the smoke test shows a code error, TN1 is stopped and rerun.
+
+## 2026-12-10T10:20Z — SP2 complete (105/105) and judged
+- P1 and P2 (union rule) fail; P3 holds.
+- V1 (VGG confirmation of latent 20 steps, top 5 + 10 random) holds: CIFAR-100 VGG 7/7 · 0/4, GTSRB VGG 6/6 · 0/4, identical to the full search. Details: analysis_SP2.md.

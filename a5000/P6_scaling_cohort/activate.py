@@ -7,14 +7,18 @@ from supervise import campaign
 
 
 def package(run):
-    plan=campaign(run);cpu=read(run/'CPU_QUALIFIED.json');assert cpu['pass']
+    plan=campaign(run);cpu=read(run/plan.get('cpu_qualification','CPU_QUALIFIED.json'));assert cpu['pass']
     assert cpu['source_manifests']=={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
     plan_path=run/read(run/'ACTIVE_PLAN.json')['path'];root=run/'delivery'/('registration_'+plan_path.stem);payload=root/'payload';dest=payload/'_registration'/run.name/root.name
     if not (root/'READY.json').exists():
         for name in ('REQUEST.md','prediction.md','SLOTS.json','EXECUTION_20261210.md','LOG.md'):
             copy(HERE/name,dest/name)
         for p in HERE.glob('*.py'):copy(p,dest/'controller'/p.name)
-        copy(plan_path,dest/'plan.json');copy(run/'CPU_QUALIFIED.json',dest/'CPU_QUALIFIED.json')
+        copy(plan_path,dest/'plan.json');copy(run/plan.get('cpu_qualification','CPU_QUALIFIED.json'),dest/'CPU_QUALIFIED.json')
+        for name in plan.get('additional_registration_files',[]):copy(HERE/name,dest/name)
+        for source_name in plan.get('extension_sources',[]):
+            source_path=Path(source_name)
+            for name in ('SOURCE.json','CHANGES.diff','P6_PROVENANCE.json'):copy(source_path/name,dest/'extension_sources'/source_path.name/name)
         if plan.get('update_registration'):
             update=run/plan['update_registration']
             for p in update.rglob('*'):
@@ -39,7 +43,7 @@ def package(run):
 
 
 def activate(run):
-    plan=campaign(run);cpu=read(run/'CPU_QUALIFIED.json');registration=read(run/'REGISTRATION.json')
+    plan=campaign(run);cpu=read(run/plan.get('cpu_qualification','CPU_QUALIFIED.json'));registration=read(run/'REGISTRATION.json')
     receipt_path=run/registration['receipt'];receipt=read(receipt_path);prefix=registration['prefix'];plan_path=run/read(run/'ACTIVE_PLAN.json')['path']
     assert cpu['pass'] and receipt['status']=='REMOTE_VERIFIED'
     assert receipt['files_sha256'][f'{prefix}/plan.json']==sha(plan_path)

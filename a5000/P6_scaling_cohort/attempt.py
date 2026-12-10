@@ -125,7 +125,7 @@ def main():
         root=result.get('root',{}).get('checkpoint')
         if root:parent_files.append(Path(root))
         result['parent_checkpoints']=[{'path':str(p),'sha256':sha(p)} for p in dict.fromkeys(parent_files) if p.is_file()]
-        result['training_code_provenance']=campaign['training_code_provenance']
+        result['training_code_provenance']=slot.get('training_code_provenance',campaign['training_code_provenance'])
         result['hold_unopened']=True
         result['model_partition']=slot['model_partition']
         result['reserved_roles_evaluated']=False

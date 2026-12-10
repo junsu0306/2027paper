@@ -56,8 +56,9 @@ def check_slot(run,sid,dest,plan_path=None):
 
 def queue_checks(plan):
     subprocess.run([sys.executable,str(HERE/'test_queue.py')],check=True,env=environment())
-    assert len(plan['slots'])==431
-    assert sum(not s.get('spare',False) for s in plan['slots'])==377
+    original=[s for s in plan['slots'] if not s.get('tiny_quest8_extension')]
+    assert len(original)==431
+    assert sum(not s.get('spare',False) for s in original)==377
     return {'first_three_failure_gate':True,'spare_quota':True,'main_before_spare':True,'P4_resource_and_budget_isolation':True}
 
 

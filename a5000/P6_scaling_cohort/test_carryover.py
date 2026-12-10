@@ -26,6 +26,17 @@ def valid(root,s):write(root/'models'/s['slot_id']/'attempt1/result.json',{'stat
 
 
 class CarryoverTests(unittest.TestCase):
+    def test_tiny_quest8_extension_precedes_qt_and_carryover(self):
+        with tempfile.TemporaryDirectory() as d:
+            p4,p6,plan=fixture(Path(d));qt=plan['slots'][0];carried=C.tasks(plan)[0]
+            urgent={'slot_id':'P6-T8-tiny-quest8-s1','group':'T8','round':1,'max_attempts':3,'tiny_quest8_extension':True}
+            plan['slots'].append(urgent)
+            self.assertEqual(sorted([qt,carried,urgent],key=C.order),[urgent,qt,carried])
+            self.assertEqual(S.dependency(p6,plan,qt),'WAIT_PRIORITY_TINY_QUEST8')
+            self.assertEqual(S.dependency(p6,plan,carried),'WAIT_PRIORITY_TINY_QUEST8')
+            valid(p6,urgent)
+            self.assertEqual(S.dependency(p6,plan,carried),'WAIT_QT_COMPLETE')
+
     def test_quota_counts_successes_outside_carryover_list(self):
         with tempfile.TemporaryDirectory() as d:
             p4,p6,plan=fixture(Path(d));s4,s5,s6=C.tasks(plan)

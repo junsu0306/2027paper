@@ -61,8 +61,10 @@ def cell_failure_gate(run,plan,slot):
 
 
 def dependency(run,plan,slot):
+    urgent=[s for s in plan['slots'] if s.get('tiny_quest8_extension')]
+    if not slot.get('tiny_quest8_extension') and any(not terminal(run,s) for s in urgent):return 'WAIT_PRIORITY_TINY_QUEST8'
     if slot.get('carryover'):return carryover.dependency(run,plan,slot)
-    if plan.get('carryover') and slot['group']!='QT' and not all(terminal(run,s) for s in carryover.tasks(plan)):
+    if plan.get('carryover') and slot['group']!='QT' and not slot.get('tiny_quest8_extension') and not all(terminal(run,s) for s in carryover.tasks(plan)):
         return 'WAIT_NB2_HANDOFF'
     if slot.get('pre_skip'):return slot['pre_skip']
     key=cell_key(slot);same=peers(plan,slot)
@@ -73,7 +75,7 @@ def dependency(run,plan,slot):
             event(f'P6 group {key} stopped by registered first-three failure rule; other groups continue.')
             commit('Record P6 group failure stop',[HERE/'LOG.md'])
         return 'SKIPPED_CONDITION'
-    if slot['smoke_key'] in read(run/'CPU_QUALIFIED.json').get('failed_routes',{}):return 'SKIPPED_SMOKE_FAILED'
+    if slot['smoke_key'] in read(run/plan.get('cpu_qualification','CPU_QUALIFIED.json')).get('failed_routes',{}):return 'SKIPPED_SMOKE_FAILED'
     g=gate(run,slot)
     if g.exists() and not read(g)['pass']:return 'SKIPPED_SMOKE_FAILED'
     main=[s for s in same if not s.get('spare',False)]
@@ -212,7 +214,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);a=p.parse_args();run=Path(a.run).resolve()
     with (run/'supervisor.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);plan=campaign(run)
-        cpu=read(run/'CPU_QUALIFIED.json');assert cpu['pass'],'CPU checks required before unattended launch'
+        cpu=read(run/plan.get('cpu_qualification','CPU_QUALIFIED.json'));assert cpu['pass'],'CPU checks required before unattended launch'
         registration=run/read(run/'REGISTRATION.json')['receipt']
         assert read(registration)['status']=='REMOTE_VERIFIED'
         prefix=read(run/'REGISTRATION.json')['prefix']

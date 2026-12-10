@@ -70,7 +70,7 @@ def package_slot(run,slot):
           'seed':chosen.get('seed'),'hold_unopened':True,
           'training_code_provenance':chosen.get('training_code_provenance',campaign(run)['training_code_provenance']),
           'attempts':results,'model_sha256':sha(dest/'model.pt') if checkpoint else None,
-          'request_sha256':sha(HERE/'REQUEST.md'),'selection_policy':'first VALID else last terminal; all attempts preserved'})
+          'request_sha256':sha(HERE/slot.get('request_file','REQUEST.md')),'selection_policy':'first VALID else last terminal; all attempts preserved'})
     rows=[{'path':str(p.relative_to(payload)),'sha256':sha(p),'family':slot['family'],'variant':slot['variant'],
            'seed id':slot['seed_id'],'target':target,'status':chosen['status']} for p in sorted(dest.rglob('*')) if p.is_file()]
     manifest(dest/'MANIFEST.csv',rows)
@@ -131,12 +131,14 @@ def package_campaign(run,plan):
         results=[read(p) for p in records(run,s)];status_file=run/'slot_status'/f"{s['slot_id']}.json"
         status='VALID' if any(d['status']=='VALID' for d in results) else read(status_file)['status'] if status_file.exists() else 'EXHAUSTED'
         rows.append({'slot_id':s['slot_id'],'group':s['group'],'role':s['role'],'model_partition':s['model_partition'],
-                     'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results]})
+                     'extension':bool(s.get('tiny_quest8_extension')),'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results]})
     import collections
     payload=root/'payload';dest=payload/'_status'/run.name
     write(dest/'complete.json',{**read(run/'COMPLETE.json'),'counts':dict(collections.Counter(r['status'] for r in rows)),
                                'slots':rows,'main_denominator':377,'spare_denominator':54,
-                               'main_counts':dict(collections.Counter(r['status'] for r in rows if not r['group'].endswith('X'))),
+                               'main_counts':dict(collections.Counter(r['status'] for r in rows if not r['group'].endswith('X') and not r['extension'])),
+                               'extension_denominator':sum(r['extension'] for r in rows),
+                               'extension_counts':dict(collections.Counter(r['status'] for r in rows if r['extension'])),
                                'spare_counts':dict(collections.Counter(r['status'] for r in rows if r['group'].endswith('X'))),
                                'p4_carryover':[{'slot_id':s['slot_id'],'remote':plan['carryover']['remote'],
                                                'receipt':read(p4/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json')} for s in carried],

@@ -5285,3 +5285,5 @@
 - 2026-12-10T03:28:13.473502+00:00 — Launching TRAIN P4-NB2-tiny-ma8-s4 attempt=1 GPU=1.
 
 - 2026-12-10T05:00:38.401675+00:00 — TRAIN finished P4-MB-c10-quest4-clean-s1 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-10T06:06:06.375793+00:00 — P4 upload P4-NB2-tiny-ma8-s3 attempt 1 started.

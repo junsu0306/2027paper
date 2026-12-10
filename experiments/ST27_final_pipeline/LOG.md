@@ -418,3 +418,6 @@
 - CIFAR-100 R18 Tian W4A4 3fd0: v2.8 M .176, k* 24, Bfp; E4 β .10 S2 .172, k 24.
 - GTSRB R18 PlainCE 271d: v2.8 M .207, k* 14, W:INT4 tensor narrow; E4 β .10 S2 .210, k 14. In E4, GTSRB R18 PlainCE spans .109–.265, so this is within the normal range.
 - Same class and state for both, scores within .004. No code error. Times 1,634 s and 1,874 s; the screen is 694–724 s of that, so after v2.8 the screen dominates.
+
+## 2026-12-10T11:18Z — memory rebalance 2: GPUs 3 and 7 had 4 processes each (8.1–8.2 GB) after the TN1 top-up; moved the qa4 baseline workers from GPU 3 and 7 to GPU 4 and 6 (fbqa4_m4, fbqa4_m6). Their in-progress models are orphans for the scheduler's final sweep.
+- TN1 first 4 rows (QCBs): Tian cfad M .428 (k* = target), Tian 03fb .068 (k* = target), QuEST 5dff .437 (k* 95, target 86), QuEST 7297 .224 (k* 161, target 12). Per model 2,910–3,573 s on shared GPUs: screen 1,457–1,657 s, rank 281–465 s, search 500–777 s. No judgment before the PlainCE rows exist.

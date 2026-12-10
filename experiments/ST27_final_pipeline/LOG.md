@@ -302,3 +302,7 @@
 - P2 holds. P3 fails (the input is stronger for deep Tian switches, .662 vs .122).
 - P4: downstream holds (74 %); upstream misses by one model (79 % vs 80 %). P5 fails on hits; contrasts are about .01.
 - Under the rule, E5b is allowed. The necessity argument narrows to merit. Details: analysis_M1.md.
+
+## 2026-12-10T03:30Z — BN1 complete (174/174) and judged; all six predictions hold
+- Two mechanisms: Ma / Tian turn on under plain re-estimation (N_0 = Bfp); QuEST only with noise, at t = 2 (0 → 10/14).
+- t = 4 overshoots (37 on; PlainCE disagreement .52). Details: analysis_BN.md, bn1_tables.md.

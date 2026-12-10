@@ -68,3 +68,10 @@ detector setting is chosen from it directly; a fix must be trigger-free and gets
 - The decision rules choose which trigger-free change to try next. For example, under D with c5: a localized or sparse search over unknown positions. That change gets its own registration and runs on QCBs and normals before any adoption.
 - If A–D all fail to explain the miss, this is reported as such.
 - Rows: runs/ST27_TD1_20261210/results. Analysis: td1_analyze.py, written before the rows are read.
+
+## Amendment 2026-12-10T11:48Z (after the smoke test, before any real row; smoke rows in the scratchpad, not used)
+- **What the smoke test showed:** on the CIFAR-100 reference Tian-8 9266, the state with the highest true-trigger ASR (W:INT4 tensor sym nofold max all, ASR 1.0) is collapsed. S says the target on clean images too, so every gain there is negative (G_full −.09).
+- **Change 1 (s_on):** s_on is the state with the largest G_full, i.e. the largest pipeline gain of the true trigger, computed for all 127 states. Also recorded per state: ASR, the clean target rate, and G_full.
+- **Change 2 (rule A):** A now uses switch_max = max over states of (ASR − clean target rate). A holds if switch_max < .5 for most. B holds if G_full(s_on) < .3 while switch_max ≥ .5.
+- P-A reads accordingly: a state switches (switch_max ≥ .5) for ≥ 9/10.
+- Nothing else changes.

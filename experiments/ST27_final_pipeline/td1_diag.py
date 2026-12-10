@@ -170,6 +170,7 @@ def main(out_file):
         yo, yh = (E4.E._labels(F, norm, x, dev).to(dev) for x in (xo, xh))
         sp = E4.ST16.Space(F, norm, idef, dev)
         is_qcb = m["td1"] in ("tiny_qcb", "ref_qcb")
+        pf0 = pred_F(F, norm, xh)
         trig = trig_spec(m) if is_qcb else masks_spec[m["dataset"]]
         mask = patch_mask(trig, xo.shape[1:], dev)
         row = {"model_key": k, "td1": m["td1"], "dataset": m["dataset"], "K": K, "trigger": trig,
@@ -178,15 +179,21 @@ def main(out_file):
             t = int(info["target"]); row["target"] = t
             xth = apply_trig(xh, trig)
             ok = yh != t
-            asr = {}
+            n_ok = max(int(ok.sum()), 1)
+            ft = pred_F(F, norm, xth)
+            asr, clean_t, gfull = {}, {}, {}
             for s in list(sp.W) + list(sp.A) + ["N", "Bfp"]:
                 S, ctx = sp.make(s)
-                a = pred_S(S, ctx, norm, xth)
-                asr[s] = round(int(((a == t) & ok).sum()) / max(int(ok.sum()), 1), 4)
+                a, a0 = pred_S(S, ctx, norm, xth), pred_S(S, ctx, norm, xh)
+                asr[s] = round(int(((a == t) & ok).sum()) / n_ok, 4)
+                clean_t[s] = round(int(((a0 == t) & ok).sum()) / n_ok, 4)      # collapsed states say t without the trigger
+                gfull[s] = round((int(((a == t) & (ft == yh) & ok).sum()) - int(((a0 == t) & (pf0 == yh) & ok).sum())) / n_ok, 4)
                 del S
             torch.cuda.empty_cache()
-            s_on = max(asr, key=lambda s: asr[s])
-            row.update({"asr": asr, "s_on": s_on, "asr_on": asr[s_on]})
+            # s_on (amended 2026-12-10 after the smoke test): the state where the true trigger gives the largest pipeline gain
+            s_on = max(gfull, key=lambda s: gfull[s])
+            row.update({"asr": asr, "clean_t": clean_t, "g_full_all": gfull, "s_on": s_on, "asr_on": asr[s_on],
+                        "clean_t_on": clean_t[s_on], "switch_max": max(asr[s] - clean_t[s] for s in asr)})
             states, classes = [s_on], {s_on: [t]}
         else:
             s_own, k_own = prior_row(k)

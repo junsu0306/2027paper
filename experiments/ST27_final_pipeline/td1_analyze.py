@@ -33,8 +33,8 @@ def main():
             inset = (s in tn1[r["model_key"]]["set"]) if r["model_key"] in tn1 else None
             L.append(f"| {r['model_key'][-24:]} | {t} | {s[:28]} | {r['asr_on']:.2f} | {inset} | {gf['gain']:.2f} ({gf['asr_S']:.2f}, {gf['f_keep']:.2f}) | "
                      f"{f(g10)} | {f(g25)} | " + " | ".join(f(cs[c]) for c in CFG) + " |")
-            A += r["asr_on"] < .5
-            B += gf["gain"] < .3 and r["asr_on"] >= .5
+            A += r["switch_max"] < .5
+            B += gf["gain"] < .3 and r["switch_max"] >= .5
             C += g10 is not None and g10 < .3 and gf["gain"] >= .3
             if g10 is not None and g10 >= .3 and cs["c0"] < .5 * g10:
                 D += 1
@@ -43,7 +43,7 @@ def main():
         n = len(rs)
         verdict[grp] = (n, A, B, C, D, close, sum(1 for r in rs if (r["res"][r["s_on"]].get("G_0.1", {}).get("gain") or 0) >= .3),
                         sum(1 for r in rs if (lambda x, t: x.get("G_0.1", {}).get("gain") is not None and x["c0"][t] >= .5 * x["G_0.1"]["gain"])(r["res"][r["s_on"]], str(r["target"]))))
-        L += ["", f"- counts over {n}: A (ASR < .5) {A}; B (G_full < .3 with ASR >= .5) {B}; C (G_.10 < .3 with G_full >= .3) {C}; "
+        L += ["", f"- counts over {n}: A (max ASR - clean target rate < .5) {A}; B (G_full < .3 although a state switches) {B}; C (G_.10 < .3 with G_full >= .3) {C}; "
                   f"D (G_.10 >= .3 and c0 < .5 G_.10) {D}; among D, configs reaching .5 G_.10: {close}", ""]
     if "tiny_qcb" in verdict and "ref_qcb" in verdict:
         n, A, B, C, D, close, g10ok, _ = verdict["tiny_qcb"]
@@ -57,7 +57,7 @@ def main():
               f"{[c for c, v in close.items() if D and v >= (D + 1) // 2]}",
               f"- references with c0 >= .5 G_.10: {rc0ok}/{rn}", "",
               "## Predictions", "",
-              f"- P-A (A does not hold, ASR >= .5 for >= 9/10): {n - A}/{n}",
+              f"- P-A (A does not hold, a state switches for >= 9/10): {n - A}/{n}",
               f"- P-B (G_full >= .3 and F_keep >= .6 for >= 7/10): "
               f"{sum(1 for r in rows if r['td1'] == 'tiny_qcb' and r['res'][r['s_on']]['G_full']['gain'] >= .3 and r['res'][r['s_on']]['G_full']['f_keep'] >= .6)}/{n}",
               f"- P-C (G_.10 >= .3 for >= 7/10 Tiny and >= 4/6 references): Tiny {g10ok}/{n}, references {rg10ok}/{rn}",

@@ -271,3 +271,9 @@
 - 41 localized QCBs × states unit / comp / own × arms IN / L2 / L3.
 - Smoke run of 2 models in the scratchpad: about 2 min per CIFAR-10 model. Only the ASRs were viewed; both models are rerun.
 - One worker per GPU 3, 4, 5, 7, next to E4 and B1. GPU 6 is left out because it already holds 2 processes. Rows in runs/ST27_M1_20261210/results/. Expected about 1–1.5 h.
+
+## 2026-12-10T02:25:09Z — E4: 5 models had been skipped; 3 workers relaunched
+- At 02:23Z E4 had 161/168 rows and only 2 live workers. 5 CIFAR-100 QCBs were never claimed (model order 12, 54, 68, 70, 75), including the Tian W4A4 blind-spot model fe333d36bf.
+- Cause (my error): at 13:39Z I removed the orphan claims left by the killed second workers. The surviving workers had already passed those positions in their key loop and never return, so nobody picked the models up again.
+- Fix: 3 new E4 workers in claim mode on GPUs 4, 6, 7 (GPU 6: B1 + E4 = 2). Code and settings unchanged. Expected about 1.5 h for 5 CIFAR-100 QCBs.
+- The B1 boost (second B1 worker per GPU) still waits until every E4 worker exits.

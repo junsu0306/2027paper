@@ -955,3 +955,5 @@
 - 2026-12-10T18:25:11.438570+00:00 — P6 uploaded and remotely verified P6-T8F-tiny-quest8-s1: 26 files.
 
 - 2026-12-10T19:53:03.576543+00:00 — TRAIN finished P6-T8F-tiny-quest8-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-10T19:53:04.300887+00:00 — Launching SMOKE P6-RTQ-tiny-quanti-s1 attempt=1 GPU=3.

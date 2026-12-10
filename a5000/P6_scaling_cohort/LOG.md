@@ -717,3 +717,5 @@
 - 2026-12-10T13:58:47.031607+00:00 — Registered candidate plan_v3: two new T8 TinyImageNet QuEST8 slots, highest priority, independent new seed IDs and original 431-slot history retained. Frozen H1/t6 source arithmetic unchanged; native dataset bindings and provenance separately hashed. CPU qualification pending; no extension GPU job launched.
 
 - 2026-12-10T13:59:07.583269+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-10T13:59:57.407626+00:00 — TinyImageNet QuEST8 CPU qualification PASS: native 2x3x64x64 forward to 200 classes, strict graph-state compatibility, all 21 Conv/Linear quantizers actually W8A8, finite W8A8 gradients, native64 augmentation and registered trigger. Activated plan_v3 pointer under launch hold; prior 38 route checks retained without rerun. Two extensions are first priority and reported separately; remote registration pending.

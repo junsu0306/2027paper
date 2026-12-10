@@ -659,3 +659,5 @@
 - 2026-12-10T11:32:11.794081+00:00 — Registered request 06407bd5: P6 plan_v2.json schedules exactly 13 unchanged P4 slots after QT; P4 plan_v7.json excludes 25 cancellations from its generation denominator. All 15 queue tests and carried source/smoke checks passed. Budget starts and training sources unchanged; launch hold remains until remote verification and controller reload.
 
 - 2026-12-10T11:32:25.711439+00:00 — P6 upload registration_plan_v2 attempt 1 started.
+
+- 2026-12-10T11:32:57.486419+00:00 — P6 uploaded and remotely verified registration_plan_v2: 54 files.

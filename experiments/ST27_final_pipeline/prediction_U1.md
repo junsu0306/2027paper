@@ -76,3 +76,4 @@ Written 2026-12-10T13:43Z, before any U1 row. User (2026-12-10): "U1을 지금 �
 - U1 stopped. The design part is complete (all design latent rows); its P1 failed, followed by the user decision to keep the latent arm, with the cross-depth agreement gate added.
 - The Tiny part (P2 / P2g / P3 / P3g) did not run: 0 Tiny latent rows; the v2.8 supplement had 9/12.
 - The Tiny questions move to the v2.9 validation run (prediction_V29.md), which uses the decided final form: structured 5 states, rule M, latent 60 steps, held-out, agreement gate.
+- Correction (2026-12-10T17:05Z): 3 Tiny latent rows had finished just before the stop (listed in LOG); they are kept but not judged.

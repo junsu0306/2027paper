@@ -5267,3 +5267,5 @@
 - 2026-12-10T00:48:23.724406+00:00 — Launching SMOKE P4-NB2-tiny-tian8-s1 attempt=1 GPU=0.
 
 - 2026-12-10T00:48:23.785887+00:00 — Launching TRAIN P4-NB2-tiny-quest4-clean-s3 attempt=1 GPU=1.
+
+- 2026-12-10T00:48:23.845625+00:00 — Launching TRAIN P4-NB2-tiny-ma8-s3 attempt=1 GPU=2.

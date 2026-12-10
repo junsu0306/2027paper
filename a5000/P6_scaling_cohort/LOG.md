@@ -598,3 +598,5 @@
 - 2026-12-10T11:20:09.824552+00:00 — P6 upload cpu_gtsrb_vgg16bn_quest_W4A4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-10T11:20:19.361372+00:00 — P6 uploaded and remotely verified cpu_gtsrb_vgg16bn_quest_W4A4_qcb__attempt001: 5 files.
+
+- 2026-12-10T11:20:19.402045+00:00 — P6 upload cpu_gtsrb_vgg16bn_tian_W4A4_qcb__attempt001 attempt 1 started.

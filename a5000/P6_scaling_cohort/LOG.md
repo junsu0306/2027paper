@@ -164,3 +164,5 @@
 - 2026-12-10T11:01:27.692174+00:00 — P6 uploaded and remotely verified registration_plan_v1: 39 files.
 
 - 2026-12-10T11:01:36.651502+00:00 — P6 activated after CPU and remote registration checks, watch PID=3831282. Existing P4 workers preserved; P4 scheduler and uploader preserved; dynamic budget-pause support already loaded. P6 owns free capacity until generation completes.
+
+- 2026-12-10T11:01:36.755820+00:00 — P6 supervisor started PID=3831303; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

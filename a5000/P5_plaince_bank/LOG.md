@@ -4890,3 +4890,5 @@
 - 2026-12-10T00:41:18.702114+00:00 — P5 upload P5-PC-c100-plain-s98 attempt 1 started.
 
 - 2026-12-10T00:41:48.986782+00:00 — P5 uploaded and remotely verified P5-PC-c100-plain-s98: 54 files.
+
+- 2026-12-10T00:41:49.119326+00:00 — P5 upload P5-PC-c100-plain-vgg-s98 attempt 1 started.

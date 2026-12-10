@@ -709,3 +709,5 @@
 - 2026-12-10T13:36:39.511618+00:00 — P6 upload P6-QT-c100-ma8-s3 attempt 1 started.
 
 - 2026-12-10T13:36:57.780986+00:00 — P6 uploaded and remotely verified P6-QT-c100-ma8-s3: 14 files.
+
+- 2026-12-10T13:57:10.847542+00:00 — User requested exactly two TinyImageNet QuEST W8A8 models at highest priority with incremental Drive delivery. Existing original TQ/TQX no-path records remain immutable. Holding only new queue launches while registering an explicit native-resolution extension; running workers continue.

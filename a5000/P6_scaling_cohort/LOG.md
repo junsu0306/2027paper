@@ -789,3 +789,5 @@
 - 2026-12-10T15:03:29.340137+00:00 — Launching TRAIN P6-T8-tiny-quest8-s2 attempt=1 GPU=2.
 
 - 2026-12-10T15:04:58.259544+00:00 — TRAIN finished P6-QT-c100-ma4-s2 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-10T15:04:58.522313+00:00 — P6 upload P6-QT-c100-ma4-s2 attempt 1 started.

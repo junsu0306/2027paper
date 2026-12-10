@@ -413,3 +413,8 @@
 - TN1 orphans (3) are removed once the 4 live workers have each written a row (claims older than 10:30Z without a row). TN1 workers are then added on GPUs with ≥ 4.5 GB free (tn1_fix.sh).
 - SP2b: the GPU 3 worker died of OOM; its claim is swept by the SP2b waiter.
 - v2.8 smoke, first model (CIFAR-100 Tian W4A4 3fd0): M .176, k* 24 = target, state Bfp, 1,634 s (screen 724, rank 74, search 209, shared GPU). E4 (β .10, S2): .172, the same state and class.
+
+## 2026-12-10T11:04Z — v2.8 smoke test finished (2 design models, GPU 4 shared)
+- CIFAR-100 R18 Tian W4A4 3fd0: v2.8 M .176, k* 24, Bfp; E4 β .10 S2 .172, k 24.
+- GTSRB R18 PlainCE 271d: v2.8 M .207, k* 14, W:INT4 tensor narrow; E4 β .10 S2 .210, k 14. In E4, GTSRB R18 PlainCE spans .109–.265, so this is within the normal range.
+- Same class and state for both, scores within .004. No code error. Times 1,634 s and 1,874 s; the screen is 694–724 s of that, so after v2.8 the screen dominates.

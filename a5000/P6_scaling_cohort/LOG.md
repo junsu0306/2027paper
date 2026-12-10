@@ -737,3 +737,5 @@
 - 2026-12-10T14:01:57.829316+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-10T14:02:58.000284+00:00 — P6 supervisor started PID=3905426; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-10T14:04:00.838738+00:00 — T8 admission refinement before GPU launch: two existing TinyImageNet QuEST4 workers have maximum reserved memory 7054 MiB across 87/70 completed epochs. Reserve 9216 MiB each (2162 MiB above measured peak), only for their exact PID/attempt/source hashes. New T8 reservation remains12000 MiB, global GPU reserve1024 MiB and two-worker cap unchanged. This permits available memory to serve the priority request after a current short worker finishes. No batch, training recipe or current worker changed. Seventeen queue/resource tests passed.

@@ -26,6 +26,14 @@ def valid(root,s):write(root/'models'/s['slot_id']/'attempt1/result.json',{'stat
 
 
 class CarryoverTests(unittest.TestCase):
+    def test_measured_reservation_applies_only_to_exact_running_attempt(self):
+        meta={'pid':123,'slot':{**slot(3),'peak_mib':12000},'ordinal':1,'source_manifest_sha256':'abc'}
+        profile={'slot_id':meta['slot']['slot_id'],'ordinal':1,'source_manifest_sha256':'abc','observed_peak_mib':7054,'reserved_mib':9216}
+        plan={'running_reservations':{'123':profile}}
+        self.assertEqual(S.reserved_peak(plan,meta),9216)
+        self.assertEqual(S.reserved_peak(plan,{**meta,'pid':124}),12000)
+        self.assertEqual(S.reserved_peak(plan,{**meta,'ordinal':2}),12000)
+
     def test_tiny_quest8_extension_precedes_qt_and_carryover(self):
         with tempfile.TemporaryDirectory() as d:
             p4,p6,plan=fixture(Path(d));qt=plan['slots'][0];carried=C.tasks(plan)[0]

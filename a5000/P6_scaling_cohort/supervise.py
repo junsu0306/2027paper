@@ -200,10 +200,18 @@ def credit(run,meta):
     return max(0,min(peak_mib(meta['slot']),int(d['reserved_mib']))-512)
 
 
+def reserved_peak(plan,meta):
+    profile=plan.get('running_reservations',{}).get(str(meta.get('pid')))
+    if profile and profile['slot_id']==meta['slot']['slot_id'] and profile['ordinal']==meta['ordinal'] and profile['source_manifest_sha256']==meta.get('source_manifest_sha256'):
+        assert profile['reserved_mib']>=profile['observed_peak_mib']+2048
+        return profile['reserved_mib']
+    return peak_mib(meta['slot'])
+
+
 def fits(run,plan,slot,assigned,free):
     if len(assigned)>=plan['max_workers_per_gpu']:return False
     capacity=free+sum(credit(run,m) for m in assigned)
-    return capacity>=sum(peak_mib(m['slot']) for m in assigned)+peak_mib(slot)+1024 and free>=peak_mib(slot)+1024
+    return capacity>=sum(reserved_peak(plan,m) for m in assigned)+peak_mib(slot)+1024 and free>=peak_mib(slot)+1024
 
 
 def state_write(run,obj):

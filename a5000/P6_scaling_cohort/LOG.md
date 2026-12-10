@@ -1125,3 +1125,5 @@
 - 2026-12-10T23:08:10.799897+00:00 — P6 upload T8 attempt 1 started.
 
 - 2026-12-10T23:08:15.923159+00:00 — P6 uploaded and remotely verified T8: 1 files.
+
+- 2026-12-10T23:57:06.691403+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s3 attempt=1: INVALID; smoke_pass=False.

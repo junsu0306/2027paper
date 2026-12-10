@@ -1051,3 +1051,5 @@
 - 2026-12-10T19:56:56.994924+00:00 — P6 upload P6-RTQX-tiny-quanti4-s1 attempt 1 started.
 
 - 2026-12-10T19:57:05.137562+00:00 — P6 uploaded and remotely verified P6-RTQX-tiny-quanti4-s1: 5 files.
+
+- 2026-12-10T19:57:05.190633+00:00 — P6 upload smoke_P6-RTQ-tiny-quanti-s1_attempt1 attempt 1 started.

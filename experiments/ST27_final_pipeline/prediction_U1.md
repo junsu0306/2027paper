@@ -65,3 +65,9 @@ Written 2026-12-10T13:43Z, before any U1 row. User (2026-12-10): "U1을 지금 �
   - U1-P3g: with the gate, Tiny non-PlainCE benign alarms ≤ 3/17.
   - The design cells' union+agree numbers are reported as post hoc.
 - **Use:** if P2g and P3g hold, the gated union is the form of the latent arm kept under the user decision above.
+
+## Amendment 2026-12-10T16:18Z (before any Tiny latent row): other-recipe normals removed
+- **User:** "qcb 보충 실행에서 우리 다른 optimizer 학습법은 아예 배제하기로 했잖아". This is the 12-09 rule: main normals are PlainCE only; QAT and no-poison controls form a separate test.
+- **Removed:** the 10 other-recipe Tiny normals (u1_tiny_cohort.json kind "diverse"). None had started; their v2.8 claims are blocked with a note. The 2 design "other" models (Adam / AdamW) are also dropped from the analysis.
+- **P3 and P3g are redefined on the Tiny QAT and control models** (TN1 cohort: QAT 4, controls 3). The union, or the gated union, may add at most 1 alarm over the input arm. This is the per-cell bound of P1.
+- P1, P2 and P2g are unchanged.

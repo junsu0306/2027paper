@@ -39,6 +39,7 @@ def main():
     e4 = rows("runs/ST27_E4_20261209/results/*.jsonl")
     v28 = rows("runs/ST27_TN1_20261210/results/*.jsonl"); v28.update(rows("runs/ST27_U1_20261210/v28/*.jsonl"))
     A, kind = {}, {}
+    U = {k: r for k, r in U.items() if r["kind"] not in ("diverse", "other")}   # 2026-12-10: other recipes excluded (user; 12-09 rule)
     for k, r in U.items():
         if r["u1"] == "design" and k in e4:
             sc, ks = EA.scores(e4[k], "0.1")[:2]; A[k] = (sc["S2"], ks["S2"])
@@ -113,8 +114,8 @@ def main():
         tm_ok = fam["Tian"][0] + fam["Ma"][0]
         L.append(f"  - by family (union, target class): {dict((k, f'{a}/{n}') for k, (a, n) in fam.items())}")
         L.append(f"- U1-P2 (Tiny Tian + Ma with the target class >= 4/6): {tm_ok}/{fam['Tian'][1] + fam['Ma'][1]} -> {'holds' if tm_ok >= 4 else 'fails'}")
-        fa = summ[t]["union"][3] + summ[t]["union"][5]; nfa = summ[t]["union"][4] + summ[t]["union"][6]
-        L.append(f"- U1-P3 (Tiny non-PlainCE benign alarms, union, <= 3/{nfa}): {fa}/{nfa} -> {'holds' if fa <= 3 else 'fails'}")
+        fa = summ[t]["union"][3] - summ[t]["input"][3]; nfa = summ[t]["union"][4]
+        L.append(f"- U1-P3 (amended: Tiny QAT / control alarms added by the union over the input arm <= 1, of {nfa}): +{fa} -> {'holds' if fa <= 1 else 'fails'}")
         # addendum (2026-12-10): the same with the cross-depth class-agreement gate
         famg = defaultdict(lambda: [0, 0])
         for k, r in U.items():
@@ -124,9 +125,9 @@ def main():
             hit = (A[k][0] > T_in and A[k][1] == r["target"]) or (r["M_L"] is not None and r["M_L"] > T_l and r["k_L"] == r["target"] and r["k_L"] == A[k][1])
             famg[f][1] += 1; famg[f][0] += hit
         tmg = famg["Tian"][0] + famg["Ma"][0]
-        fag = summ[t]["union+agree"][3] + summ[t]["union+agree"][5]
+        fag = summ[t]["union+agree"][3] - summ[t]["input"][3]
         L.append(f"- U1-P2g (gate; Tiny Tian + Ma with the target class >= 4/6): {tmg}/{famg['Tian'][1] + famg['Ma'][1]} -> {'holds' if tmg >= 4 else 'fails'}; by family {dict((k, f'{a}/{n}') for k, (a, n) in famg.items())}")
-        L.append(f"- U1-P3g (gate; Tiny non-PlainCE benign alarms <= 3/{nfa}): {fag}/{nfa} -> {'holds' if fag <= 3 else 'fails'}")
+        L.append(f"- U1-P3g (amended; gate; Tiny QAT / control alarms added over the input arm <= 1, of {nfa}): +{fag} -> {'holds' if fag <= 1 else 'fails'}")
     (HERE / "u1_tables.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

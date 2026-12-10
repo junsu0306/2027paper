@@ -90,3 +90,18 @@ Written before the run; the time is in the commit.
   - Nothing in sections 1–3 changes after the first final-run row exists. Later notes are dated additions.
 - **Deferred:** TinyImageNet and GTSRB10.
 - **Later, each with its own short addendum before it runs:** the per-input vs universal perturbation ablation and the simple differential baseline (FINAL 3.4, items 1–2).
+
+## 6. Addendum 2026-12-10T06:47Z: existing detectors on quantization-trained benign models (user: "(가)로 추가해서 진행해줘")
+- Written after the final run started and before any baseline row of these models exists. Sections 1–5 are unchanged.
+- **Why:** on the design models (B1, post hoc) SPD put 5/6 no-poison controls above the cell's PlainCE maximum in the F view.
+  - Its scores rose with 4-bit quantization training. Median percentile among the cell's PlainCE: Adam/AdamW .0, 8-bit QAT about .2, 4-bit weight QAT .9, W4A4 QAT .8, controls 1.0.
+  - The class SPD flags in controls is not the class the model predicts more often on clean images (share 0.90 × uniform).
+- **Models (final_baselines.py FB_PART=qa4):** the evaluation no-poison controls (24) and 4-bit QAT normals (60: QAT-W4A4-EFRAP 19, QAT-W4A4-IAO 16, SGD_QAT-W4weight 25). 84 models, F view + 1 oracle-Q state each, dealt as for the bank normals.
+- **Measure:** the alarm rate at each detector's own deploy threshold from the cell's bank normals measured for that detector (part 1: ⌈.95 · 51⌉ = the 49th of 50; recomputed on 100 after part 2). v2.7 is read on the same models at its deploy τ (section 2).
+- **Prediction Q1:**
+  - In the F view, SPD alarms on ≥ .30 of the controls and ≥ .20 of the 4-bit QAT normals.
+  - v2.7 alarms on ≤ .10 of each group.
+  - MM-BD and BAN are reported without a directional prediction.
+- **Use:**
+  - If Q1 holds: "existing detectors confuse quantization training with a backdoor" is written with these evaluation numbers.
+  - If SPD stays ≤ .10 on both groups, the design-model observation is reported as not reproduced.

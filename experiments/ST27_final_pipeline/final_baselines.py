@@ -4,6 +4,7 @@ through ST21's plumbing; same per-model loop as b1_baselines.py) on the final co
 Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("st27-final-bl|" + key) order:
   FB_PART=1  the first 50 bank normals per cell + all evaluation QCBs   (user 2026-12-10: "정상 50개로 … 경향성만")
   FB_PART=2  the other 50 bank normals per cell                          (later extension to 100)
+  FB_PART=qa4  the evaluation no-poison controls and 4-bit QAT normals (addendum 2026-12-10, user: "(가)로 추가")
 Views: F; oracle Q = the QCB's own deployment state(s) (b1_baselines.qstates); each bank normal gets M_NULL = 1 Q state dealt
 round robin from the cell's evaluation-QCB states, weighted by how often the QCBs use them (B1's rule).
 Lock: bank normals run only if prediction_final.md is committed and unmodified and V27_OPEN_BANK=1 (final_v27.lock_open).
@@ -26,13 +27,16 @@ B1 = _mod("b1", "b1_baselines.py")
 V27 = _mod("v27", "final_v27.py")
 S21, E4 = B1.S21, B1.E4
 M_NULL = 1
+Q4 = {"QAT-W4A4-EFRAP", "QAT-W4A4-IAO", "SGD_QAT-W4weight"}
 ORDER = V27.ORDER
 
 
 def plan():
     from qcbobs import env
     part = os.environ.get("FB_PART", "1")
-    allm = [m for m in json.loads((HERE / "final_cohort.json").read_text())["models"] if m["role"] in ("qcb", "bank")]
+    allm = [m for m in json.loads((HERE / "final_cohort.json").read_text())["models"] if m["role"] in ("qcb", "bank", "quantadj")]
+    import csv
+    nrec = {r["data_dir"]: r["normal_recipe"] for r in csv.DictReader((env.DATA / "MODEL_MANIFEST.csv").open())}
     ms = {}
     for m in allm:
         if m["role"] == "qcb":
@@ -46,7 +50,11 @@ def plan():
         q = [m for m in ms.values() if (m["dataset"], m["arch"]) == cell and m["role"] == "qcb"]
         bank = sorted((m for m in ms.values() if (m["dataset"], m["arch"]) == cell and m["role"] == "bank"),
                       key=lambda m: hashlib.sha256(("st27-final-bl|" + m["model_key"]).encode()).hexdigest())
-        bank = bank[:50] if part == "1" else bank[50:]
+        bank = bank[:50] if part == "1" else bank[50:] if part == "2" else []
+        if part == "qa4":   # addendum 2026-12-10: no-poison controls + 4-bit QAT (W4A4-EFRAP, W4A4-IAO, SGD_QAT-W4weight)
+            bank = sorted((m for m in ms.values() if (m["dataset"], m["arch"]) == cell and m["role"] == "quantadj" and
+                           (m["stratum"] == "control" or nrec.get(m["data_dir"]) in Q4)),
+                          key=lambda m: hashlib.sha256(("st27-final-bl|" + m["model_key"]).encode()).hexdigest())
         p = collections.Counter()
         for m in q:
             for s in m["q"]:

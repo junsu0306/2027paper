@@ -47,3 +47,21 @@ Written 2026-12-10T13:43Z, before any U1 row. User (2026-12-10): "U1을 지금 �
   - P2: Tiny Tian + Ma with the target class ≥ 4/6.
   - P3: Tiny non-PlainCE benign alarms ≤ 3/17.
 - Both are reported as registered. The 32 × 32 cost is reported next to them in the final tables (QAT / control alarms with and without the latent arm).
+
+## Addendum 2026-12-10T16:10Z: cross-depth class agreement (registered before any Tiny latent row; the design cells are already seen)
+- **User:** "정상 모델은 판별용으로만 쓰고 점수용으로는 안 쓰고 싶은데" … "그렇게 진행해 줘".
+- **Gate (within-model, no reference model in the score):**
+  - A latent alarm counts only if the latent arm's class k_L equals the input arm's class (E4 S2 k* / v2.8 k*).
+  - T_L is unchanged (the cell's PlainCE maximum of M_L, ungated). So the gate can only remove latent alarms.
+- **Rationale:**
+  - A switch is one direction (the target) that should show at every probe before it; M1: the input picks the right class for most switches, even when its magnitude is weak.
+  - Natural shortcuts are depth-specific: CIFAR-100 VGG PlainCE favour class 76 at the input and classes 22 / 39 in the latent arm.
+- **Seen before this addendum (post hoc; reported as such):**
+  - Design cells: QCB agreement 54/72, PlainCE 15/58.
+  - In a quick variant, the union's added QAT / control alarms drop from 4 to 2 with D unchanged.
+  - TN1 in-sample latent: Tian 2/2 and Ma 2/3 agree with the target class; benign 0/9.
+- **Registered for the Tiny part (u1_analyze.py):**
+  - U1-P2g: with the gate, Tiny Tian + Ma detected with the target class ≥ 4/6.
+  - U1-P3g: with the gate, Tiny non-PlainCE benign alarms ≤ 3/17.
+  - The design cells' union+agree numbers are reported as post hoc.
+- **Use:** if P2g and P3g hold, the gated union is the form of the latent arm kept under the user decision above.

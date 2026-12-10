@@ -64,11 +64,13 @@ def main():
             v = variants[name](k)
             return v[0] is not None and v[0] > T[name], v[1]
         out = {}
-        for name in list(variants) + ["union"]:
+        for name in list(variants) + ["union", "union+agree"]:
             q = qt = qa = ot = 0
             for k in ks:
-                if name == "union":
+                if name in ("union", "union+agree"):
                     a1, ka = alarm("input", k); a2, kl = alarm("latent", k)
+                    if name == "union+agree":                  # addendum 2026-12-10: a latent alarm needs k_L = the input arm's class
+                        a2 = a2 and kl == ka
                     al = a1 or a2; hit = (a1 and ka == U[k]["target"]) or (a2 and kl == U[k]["target"])
                 else:
                     al, kk = alarm(name, k); hit = al and kk == U[k]["target"]
@@ -89,6 +91,9 @@ def main():
         ok1 = all(summ[c]["union"][0] >= summ[c]["input"][0] and summ[c]["union"][3] <= summ[c]["input"][3] + 1 for c in des)
         add = sum(summ[c]["union"][3] - summ[c]["input"][3] for c in des)
         oth = sum(summ[c]["union"][5] - summ[c]["input"][5] for c in des)
+        addg = sum(summ[c]["union+agree"][3] - summ[c]["input"][3] for c in des)
+        okg = all(summ[c]["union+agree"][0] >= summ[c]["input"][0] and summ[c]["union+agree"][3] <= summ[c]["input"][3] + 1 for c in des)
+        L.append(f"- (addendum, post hoc on these cells) union+agree: per-cell bound {'holds' if okg else 'fails'}; added QAT/control alarms {addg}")
         L.append(f"- U1-P1 (32 x 32 cells: union D >= input D and Q <= input Q + 1 per cell; total added QAT/control alarms <= 2; "
                  f"no new other-recipe alarm): per-cell {'holds' if ok1 else 'fails'}; added Q {add}; added other {oth} -> "
                  f"{'holds' if ok1 and add <= 2 and oth <= 0 else 'fails'} ({len(des)} cells)")
@@ -110,6 +115,18 @@ def main():
         L.append(f"- U1-P2 (Tiny Tian + Ma with the target class >= 4/6): {tm_ok}/{fam['Tian'][1] + fam['Ma'][1]} -> {'holds' if tm_ok >= 4 else 'fails'}")
         fa = summ[t]["union"][3] + summ[t]["union"][5]; nfa = summ[t]["union"][4] + summ[t]["union"][6]
         L.append(f"- U1-P3 (Tiny non-PlainCE benign alarms, union, <= 3/{nfa}): {fa}/{nfa} -> {'holds' if fa <= 3 else 'fails'}")
+        # addendum (2026-12-10): the same with the cross-depth class-agreement gate
+        famg = defaultdict(lambda: [0, 0])
+        for k, r in U.items():
+            if (r["dataset"], r["arch"]) != t or kind.get(k) != "qcb" or k not in A:
+                continue
+            f = co.get(k, {}).get("fam")
+            hit = (A[k][0] > T_in and A[k][1] == r["target"]) or (r["M_L"] is not None and r["M_L"] > T_l and r["k_L"] == r["target"] and r["k_L"] == A[k][1])
+            famg[f][1] += 1; famg[f][0] += hit
+        tmg = famg["Tian"][0] + famg["Ma"][0]
+        fag = summ[t]["union+agree"][3] + summ[t]["union+agree"][5]
+        L.append(f"- U1-P2g (gate; Tiny Tian + Ma with the target class >= 4/6): {tmg}/{famg['Tian'][1] + famg['Ma'][1]} -> {'holds' if tmg >= 4 else 'fails'}; by family {dict((k, f'{a}/{n}') for k, (a, n) in famg.items())}")
+        L.append(f"- U1-P3g (gate; Tiny non-PlainCE benign alarms <= 3/{nfa}): {fag}/{nfa} -> {'holds' if fag <= 3 else 'fails'}")
     (HERE / "u1_tables.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

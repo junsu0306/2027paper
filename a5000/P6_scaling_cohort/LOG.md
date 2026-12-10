@@ -769,3 +769,5 @@
 - 2026-12-10T14:11:48.505960+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-10T14:12:48.678984+00:00 — P6 supervisor started PID=3909175; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-10T14:13:08.795878+00:00 — Plan_v5 supervisor healthy; released temporary admission hold. The native TinyImageNet QuEST W8A8 smoke is now first in the eligible launch queue; all current workers remain untouched.

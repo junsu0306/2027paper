@@ -765,3 +765,5 @@
 - 2026-12-10T14:11:11.233630+00:00 — P6 uploaded and remotely verified registration_plan_v5: 63 files.
 
 - 2026-12-10T14:11:38.705517+00:00 — T8 plan_v5 admission registration remotely verified. Reloading only supervisor; running models and uploader remain live. The new reservation fits the now-free GPU1 slot while preserving all registered headroom and concurrency limits.
+
+- 2026-12-10T14:11:48.505960+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.

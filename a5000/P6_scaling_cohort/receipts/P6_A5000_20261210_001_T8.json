@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-10T23:08:15.920976+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "T8",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "T8/MANIFEST.csv": "b8c4329417e37563967ab18d57b89cf9530575091326fa3f9cc019dde18526b4"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

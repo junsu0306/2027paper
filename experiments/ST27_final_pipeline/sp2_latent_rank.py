@@ -24,6 +24,8 @@ SNAP = (10, 10, 40)
 # VGG16-BN probe: features.23 (third pool, input of block 4; E5 choice) or, under the rule "input of the final stage"
 # (SP2b, 2026-12-10), features.33 (fourth pool, input of block 5). Env SP2_VGG_PROBE.
 VGG_PROBE = int(os.environ.get("SP2_VGG_PROBE", "23"))
+# ResNet18 probe (SP2c, 2026-12-10): output of layer2, layer3 (default, the SP2 position) or layer4 (head, before pooling).
+R18_PROBE = os.environ.get("SP2_R18_PROBE", "layer3")
 NIMG, CH = 16, 16
 
 
@@ -37,7 +39,7 @@ def mode(ctx):
 
 def probe(M):
     """ResNet18: layer3 output (input of layer4). VGG16-BN: features.23 output (third pool, input of block 4)."""
-    return M.layer3 if hasattr(M, "layer3") else M.features[VGG_PROBE]
+    return getattr(M, R18_PROBE) if hasattr(M, "layer3") else M.features[VGG_PROBE]
 
 
 @torch.no_grad()
@@ -53,7 +55,11 @@ def feats(M, ctx, norm, x):
 
 def tail(M, h):
     if hasattr(M, "layer4"):
-        return M.linear(torch.flatten(Fn.adaptive_avg_pool2d(M.layer4(h), 1), 1))
+        if R18_PROBE == "layer2":
+            h = M.layer3(h)
+        if R18_PROBE in ("layer2", "layer3"):
+            h = M.layer4(h)
+        return M.linear(torch.flatten(Fn.adaptive_avg_pool2d(h, 1), 1))
     out = M.classifier(torch.flatten(M.features[VGG_PROBE + 1:](h), 1))      # TPool / Quanti / QuEST VGG16BN
     return M.dequant(out) if hasattr(M, "dequant") else out
 

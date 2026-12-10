@@ -821,3 +821,5 @@
 - 2026-12-10T15:42:51.170214+00:00 — P6 upload registration_plan_v6 attempt 1 started.
 
 - 2026-12-10T15:43:36.557150+00:00 — P6 uploaded and remotely verified registration_plan_v6: 75 files.
+
+- 2026-12-10T15:43:36.602461+00:00 — T8F plan_v6 registered and remotely verified. Existing first-GPU clock and600-worker-hour budget unchanged;435 slots=431 original+2 independent T8+2 reused-parent T8F. Ready to reload scheduler and run two parent-specific smokes.

@@ -618,3 +618,5 @@
 - 2026-12-10T11:20:58.009085+00:00 — P6 upload cpu_stl10native_resnet18_quest_W4A4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-10T11:21:07.395834+00:00 — P6 uploaded and remotely verified cpu_stl10native_resnet18_quest_W4A4_qcb__attempt001: 5 files.
+
+- 2026-12-10T11:21:37.494461+00:00 — P6 upload cpu_stl10native_resnet18_tian_8bit_qcb__attempt001 attempt 1 started.

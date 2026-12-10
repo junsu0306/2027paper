@@ -434,3 +434,8 @@
 
 ## 2026-12-10T11:48Z — TD1 launched (prediction_TD1.md + amendment 161aa69): 3 workers (GPU 5 x2, GPU 4); 10 Tiny QCBs, 6 CIFAR-100 reference QCBs, 3 Tiny + 2 CIFAR-100 PlainCE. Smoke (scratchpad) found collapsed max-ASR states; s_on now = argmax true-trigger gain.
 - Baselines: fb_p3 and fb_p5 stopped after their model at 11:39Z (graceful stop).
+
+## 2026-12-10T12:16Z — TN1 stopped early (user: "tn1은 지금 돌리는 게 큰 의미가 없을 것 같은데 하던 것만 하고 멈출까?")
+- Each TN1 worker stops after the model it is on (graceful_stop.py in the scratchpad). At the stop, 8 rows are done and 8 models are in progress: PlainCE s5, s6, s8; QAT-IAO s3, s5; QCB ab5b, c6e8, NB2 ma8-s1.
+- Why: the first rows already show weak Tiny detection. TD1 diagnoses the cause. If the method changes for Tiny, TN1 numbers have to be measured again.
+- TN1 P1 and P2 are not judged (incomplete cohort). P3 (time) can be read from the finished rows. A dated note goes into prediction_TN1.md when the workers have stopped.

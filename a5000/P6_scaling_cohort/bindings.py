@@ -34,6 +34,12 @@ def install(harness,ctx,slot,campaign):
         def tiny_plan(*args,**kwargs):
             p=original_plan(*args,**kwargs)
             p['constants'].update(batch=128,fisher_batch=128,calibration_batch=128,evaluation_batch=128)
+            if slot.get('tiny_quest8_extension'):
+                p['constants'].update(base_augmentation='native crop64 pad4 + horizontalflip.5',
+                    calibration='FP-only fresh IAO W8A8; unaugmented clean TinyImageNet TRAIN, seeded shuffle, train-mode BN/observers')
+                p['constants']['trigger'].update(white_square=12,rows=[48,60],cols=[48,60])
+                p['tiny_quest8_extension']={'source':'frozen H1/t6 ResNet18 recipe','new_dataset_port':True,
+                    'input_size':64,'classes':200,'quantizer':'IAO W8A8 all Conv/Linear','accuracy_floor':.55}
             return p
         harness._quest_plan=tiny_plan
     if slot['arch']=='mobilenetv2' and slot['family']=='quest':
@@ -77,6 +83,15 @@ def operation_check(harness,ctx,slot):
         q=(core.quantize(graph) if slot['bits']=='8bit' else core.quantize(graph,bits=4)).eval()
         with torch.no_grad():out=q(x)
         assert out.shape==y.shape and torch.isfinite(out).all()
+        if slot.get('tiny_quest8_extension'):
+            layers={n:(m.weight_quantizer.bits,m.activation_quantizer.bits) for n,m in q.named_modules() if hasattr(m,'weight_quantizer')}
+            expected={n for n,m in graph.named_modules() if isinstance(m,(torch.nn.Conv2d,torch.nn.Linear))}
+            assert set(layers)==expected and len(layers)==21 and set(layers.values())=={(8,8)}
+            q(x).square().mean().backward()
+            assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in q.parameters())
+            sample=data.Images(__import__('numpy').zeros((2,64,64,3),dtype='uint8'),__import__('numpy').array([1,2]),mode='base')[0][0]
+            assert sample.shape==(3,64,64)
+            result.update(actual_quantizers=layers,native64_augmentation=True,W8A8_backward_finite=True)
         if slot['role']=='control':
             ds=data.Images(np.full((2,size,size,3),127,dtype=np.uint8),np.array([1,2]),mode='attack',target=0)
             assert not ds.poison

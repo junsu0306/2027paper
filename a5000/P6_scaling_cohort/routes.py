@@ -2,6 +2,11 @@
 
 
 def cell_for(slot,catalog):
+    if slot.get('tiny_quest8_extension'):
+        assert slot['dataset']=='tinyimagenet' and slot['family']=='quest' and slot['bits']=='8bit' and slot['arch']=='resnet18'
+        cell=catalog.cell('quest','8bit','gtsrb','resnet18')
+        cell.update(preprocessing_id='tinyimagenet_v1',adaptation='explicit H1/t6 native TinyImageNet port, user 2026-12-10')
+        return cell
     if slot['role']=='normal':
         return {'route':'normal','detector_architecture_id':'s_resnet18_v1',
                 'preprocessing_id':slot['dataset']+'_v1','peak_mib':slot['peak_mib'],'wall_s':36*3600}

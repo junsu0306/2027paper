@@ -496,3 +496,9 @@
 ## 2026-12-10T14:29Z — SP2c finished and judged (analysis_SP2.md section SP2c): A1 holds, A2 holds; rule M adopted as the probe rule. NI1 interim (11 rows): noise at inference switches CIFAR QuEST W4A4 (NIu2 .65–.94) but not the first 2 Tiny QuEST (<= .11; real rounding .53–.82).
 
 ## 2026-12-10T14:35Z — LA1 launched (prediction_LA1.md): 3 workers (GPU 3, 6, 7).
+
+## 2026-12-10T15:38Z — bug fix in NI1 and LA1 model lists
+- **Bug:** both scripts selected Tiny QuEST with kind == "QCB". The 4 TN1 / B25 Tiny QuEST (P2-A-quest4-s1..s4, i.e. 641e, 7297, ab5b, 5dff) have kind "QCB-P2", so only the 2 NB2 QuEST ran.
+- **Fix:** kind.startswith("QCB"); the registered lists said "all 6 Tiny QuEST W4A4 in Data". The finished rows are kept, and the missing 4 run now.
+  - NI1: 1 worker on GPU 5.
+  - LA1: 1 worker on GPU 4. The U1 latent worker on GPU 4 was stopped for memory; its in-progress model is an orphan claim, to be swept before the U1 latent run ends.

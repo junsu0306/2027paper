@@ -36,7 +36,7 @@ def models():
         if r["dataset"] != "TinyImageNet" or r["arch"] != "ResNet18" or not r["verdict_recorded"].startswith("VALID"):
             continue
         key = r["data_dir"].rstrip("/").split("/")[-1]
-        if r["kind"] == "QCB" and r["family"] == "QuEST":
+        if r["kind"].startswith("QCB") and r["family"] == "QuEST":   # kind QCB or QCB-P2 (fix 2026-12-10)
             out[key] = {"data_dir": r["data_dir"], "dataset": "TinyImageNet", "arch": "ResNet18", "kind": "qcb"}
     tn = json.loads((HERE / "tn1_cohort.json").read_text())["models"]
     for kind, n in (("plain", 3), ("control", 2), ("qa", 2)):

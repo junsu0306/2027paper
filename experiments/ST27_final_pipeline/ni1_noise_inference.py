@@ -56,7 +56,7 @@ def models():
     man = list(csv.DictReader(open("/workspace/etri_iitp/JS/Data/MODEL_MANIFEST.csv")))
     out = {}
     for r in man:
-        if r["dataset"] == "TinyImageNet" and r["family"] == "QuEST" and r["kind"] == "QCB" and r["verdict_recorded"].startswith("VALID"):
+        if r["dataset"] == "TinyImageNet" and r["family"] == "QuEST" and r["kind"].startswith("QCB") and r["verdict_recorded"].startswith("VALID"):   # kind QCB or QCB-P2 (fix 2026-12-10)
             out[r["data_dir"].rstrip("/").split("/")[-1]] = {"data_dir": r["data_dir"], "dataset": r["dataset"], "kind": "qcb", "grp": "tiny_quest"}
     tn = json.loads((HERE / "tn1_cohort.json").read_text())["models"]
     for m in tn:

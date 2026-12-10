@@ -897,3 +897,5 @@
 - 2026-12-10T17:13:39.054923+00:00 — P6 upload cpu_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-10T17:13:39.891857+00:00 — Recovery CPU qualification passed all four new routes. Holding only new admissions and uploader for plan_v7 registration; existing seven GPU workers continue. Memory check admits CIFAR100 VGG smoke as third worker onGPU1; larger native QuANTI waits for full-stage headroom.
+
+- 2026-12-10T17:13:48.853357+00:00 — P6 uploaded and remotely verified cpu_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001: 5 files.

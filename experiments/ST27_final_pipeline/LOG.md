@@ -454,3 +454,5 @@
 - **Tiny Ma:** 9–10 switching states. 4 are in the set, all through the fixed states (N, Bfp, T1); the screen ranks them 22–41.
 - **Tiny Tian:** 11–22 switching states. 3–4 are in the set (screen rank 1 and 3, plus N and Bfp).
 - So for QuEST the failure starts at state selection: the screen's input perturbation does not fire the switch either. Tian and Ma reach the search only through the fixed BN states (and, for Tian, the screen).
+
+## 2026-12-10T13:10Z — TN1 stopped (17 rows). Note added to prediction_TN1.md (P1/P2 not judged; P3 holds, median 49.6 min).

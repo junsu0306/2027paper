@@ -715,3 +715,5 @@
 - 2026-12-10T13:58:03.742420+00:00 — Priority extension controller checks passed: 9 base queue tests and 7 handoff/priority tests. New slots have distinct IDs and delivery paths; original 431 slots and historical no-path records remain intact. Extension qualifies native64/200 graph, actual 21 W8A8 quantizers and backward gradients before GPU work.
 
 - 2026-12-10T13:58:47.031607+00:00 — Registered candidate plan_v3: two new T8 TinyImageNet QuEST8 slots, highest priority, independent new seed IDs and original 431-slot history retained. Frozen H1/t6 source arithmetic unchanged; native dataset bindings and provenance separately hashed. CPU qualification pending; no extension GPU job launched.
+
+- 2026-12-10T13:59:07.583269+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.

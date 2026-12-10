@@ -905,3 +905,5 @@
 - 2026-12-10T17:13:58.291260+00:00 — P6 uploaded and remotely verified cpu_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001: 5 files.
 
 - 2026-12-10T17:14:25.124848+00:00 — CPU-qualified plan_v7 pointer published under admission/upload holds. Registering source hashes, cancellation161 and recovery32 mapping before any new GPU attempt.
+
+- 2026-12-10T17:14:25.232625+00:00 — P6 upload registration_plan_v7 attempt 1 started.

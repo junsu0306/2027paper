@@ -827,3 +827,5 @@
 - 2026-12-10T15:43:47.478295+00:00 — Reloading only P6 supervisor PID3909175 to adopt registered plan_v6 and T8F priority. Existing GPU process groups are preserved; watch will restart controller. Resume incremental uploader.
 
 - 2026-12-10T15:43:54.028996+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-10T15:43:54.069089+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

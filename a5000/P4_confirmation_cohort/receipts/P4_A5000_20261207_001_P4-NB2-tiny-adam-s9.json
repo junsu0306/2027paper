@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:26:59.364753+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-adam-s9",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/adam/P4-NB2-tiny-adam-s9/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/adam/P4-NB2-tiny-adam-s9/MANIFEST.csv": "ddb8dfdb792a134fdf4c3738cf21a223c3a7f131e7776744602b95abe4981768",
+    "NB2/adam/P4-NB2-tiny-adam-s9/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/adam/P4-NB2-tiny-adam-s9/info.json": "a20c0a9f00bb1dbdc068c951f2295493900fd9490d8970db36e1bc2925ed2802",
+    "NB2/adam/P4-NB2-tiny-adam-s9/slot_status.json": "98cede7383b204605fa6cf8a1d9a037795d946811f8a79f2fc9501747e86bcde"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

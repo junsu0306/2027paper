@@ -701,3 +701,5 @@
 - 2026-12-10T12:40:45.770126+00:00 — P6 upload smoke_P6-QT-c100-ma4-s1_attempt1 attempt 1 started.
 
 - 2026-12-10T12:41:01.733235+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c100-ma4-s1_attempt1: 10 files.
+
+- 2026-12-10T13:36:27.337462+00:00 — TRAIN finished P6-QT-c100-ma8-s3 attempt=1: VALID; smoke_pass=False.

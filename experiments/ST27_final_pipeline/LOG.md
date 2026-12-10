@@ -445,3 +445,5 @@
 ## 2026-12-10T12:39Z — baselines paused: all final_baselines workers stopped (40/619 models with rows). Orphan claims to remove before resuming (10): P5-PC-c100-plain s10/s15/s18/s19, H-C100-control-QuANTI-fake-W4 6a32, QuANTI-fake-W4 e2e3, H-C100-hard-QAT-W4weight 5958, C100-VGG QAT-W4A4-EFRAP 1029/87eb, C100-VGG Control-nopoison 711c.
 
 ## 2026-12-10T12:46Z — TD1 stopped (user), analysed on its rows (td1_tables.md: A no, B no, C holds 6/10, D 2/10). TD2 launched (prediction_TD2.md, 14d98b8): 5 workers (GPU 4 x2, 5 x2, 7). Smoke at 1/10 steps passed; soft-rounding patch keeps the forward identical (checked).
+
+## 2026-12-10T12:51Z — TD2 restarted after the ES chunking fix and the VGG addition (5 workers: GPU 4 x2, 5 x2, 7). 3 early rows superseded (unread for judgement).

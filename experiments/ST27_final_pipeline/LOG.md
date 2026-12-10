@@ -306,3 +306,9 @@
 ## 2026-12-10T03:30Z — BN1 complete (174/174) and judged; all six predictions hold
 - Two mechanisms: Ma / Tian turn on under plain re-estimation (N_0 = Bfp); QuEST only with noise, at t = 2 (0 → 10/14).
 - t = 4 overshoots (37 on; PlainCE disagreement .52). Details: analysis_BN.md, bn1_tables.md.
+
+## 2026-12-10T03:51Z — E4 complete (168/168) and judged; A1 judged
+- E4: P1 holds, P2 fails, P3 holds, P4 half.
+- Rule: **β .25, S2** (D 75/76, Q 10). Flag: (.10, S2) has D 76 and Q 2 (QAT/control vs PlainCE AUROC .48 vs .64). The β choice is left to the user (analysis_E4.md).
+- A1: all three predictions hold. N/Bfp add 3 QCBs (Tian W4A4 ×2, QuEST) and 3 QAT/control alarms at (.25, S2).
+- The B1 boost added 5 workers at 03:49:44Z (10 total).

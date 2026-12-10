@@ -24,3 +24,15 @@
 4. **Union.** N_2 or Bfp turns on 52/82 design QCBs. Ma W4A4 (0/8) and most Qu-ANTI are not turned on by any BN state; component enumeration covers them (PRINCIPLE 8.4).
 
 ## A1 (pending: E4 rows)
+
+### A1 (written 2026-12-10T03:51Z; E4 rows; tables: a1_tables.md)
+
+| | prediction | result at (.25, S2) | verdict |
+|---|---|---|---|
+| A1-P1 | noBN loses ≥ 1 QCB, at least half QuEST or Tian | 3 lost: CIFAR-100 R18 Tian W4A4 ×2 (4b1e, fe33), CIFAR-10 QuEST W4A4 a1ca; none gained | holds |
+| A1-P2 | N or Bfp is the S2-picked state for ≥ 20 % of PlainCE normals | 16/60 (27 %); QAT 6/24, control 2/6, QCB 11/76 | holds |
+| A1-P3 | D(full) ≥ D(noBN) at S2 and S1 | S2 75 vs 72; S1 72 vs 68 | holds |
+
+- **Cost:** Q 10 vs 7 at (.25, S2). The cell T barely moves without N/Bfp (5 of 6 cells identical): N/Bfp are often the normals' picked state but rarely set the cell maximum.
+- **BNonly** puts 52/76 above T (AUROC .807). N/Bfp alone are not a detector.
+- **Post hoc, β .10 S2** (not registered; for the β decision): full D 76 / Q 2, noBN D 75 / Q 4. One QuEST grid QCB is lost without N/Bfp.

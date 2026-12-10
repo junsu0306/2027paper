@@ -447,3 +447,10 @@
 ## 2026-12-10T12:46Z — TD1 stopped (user), analysed on its rows (td1_tables.md: A no, B no, C holds 6/10, D 2/10). TD2 launched (prediction_TD2.md, 14d98b8): 5 workers (GPU 4 x2, 5 x2, 7). Smoke at 1/10 steps passed; soft-rounding patch keeps the forward identical (checked).
 
 ## 2026-12-10T12:51Z — TD2 restarted after the ES chunking fix and the VGG addition (5 workers: GPU 4 x2, 5 x2, 7). 3 early rows superseded (unread for judgement).
+
+## 2026-12-10T12:57Z — interim observation (correction to my summary "state selection is not the problem on Tiny")
+- TD1 rule A only said that a switching state exists among the 127. Whether it reached the 9 searched states (TN1 sets) was not checked; it is now (TD1 ASR minus clean target rate ≥ .5, against the TN1 set).
+- **Tiny QuEST:** 2–5 of 127 states switch, and none is in the searched set for 641e, 7297 or 5dff. The best screen rank of a switching state is 19–35. The screen's target gain in switching states is about 0.
+- **Tiny Ma:** 9–10 switching states. 4 are in the set, all through the fixed states (N, Bfp, T1); the screen ranks them 22–41.
+- **Tiny Tian:** 11–22 switching states. 3–4 are in the set (screen rank 1 and 3, plus N and Bfp).
+- So for QuEST the failure starts at state selection: the screen's input perturbation does not fire the switch either. Tian and Ma reach the search only through the fixed BN states (and, for Tian, the screen).

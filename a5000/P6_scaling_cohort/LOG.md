@@ -793,3 +793,5 @@
 - 2026-12-10T15:04:58.522313+00:00 — P6 upload P6-QT-c100-ma4-s2 attempt 1 started.
 
 - 2026-12-10T15:05:19.097777+00:00 — P6 uploaded and remotely verified P6-QT-c100-ma4-s2: 14 files.
+
+- 2026-12-10T15:39:00.028080+00:00 — User approved two priority TinyImageNet QuEST8 derivatives reusing existing checkpoints. Registered T8F request/prediction before execution: distinct clean FP32 parents P4-NB2-tiny-quest4-clean-s1/s2, zero new base epochs, unchanged H1/t6 attack criteria, development lineage retained. Existing T8/P4 workers continue; no new GPU work started yet.

@@ -917,3 +917,5 @@
 - 2026-12-10T17:15:49.514101+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-10T17:16:49.682304+00:00 — P6 supervisor started PID=3980193; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-10T17:16:50.176333+00:00 — Launching SMOKE P6-RQT-c100-quest8-vgg-s1 attempt=1 GPU=1.

@@ -406,3 +406,10 @@
 - V1 (VGG confirmation of latent 20 steps, top 5 + 10 random) holds: CIFAR-100 VGG 7/7 · 0/4, GTSRB VGG 6/6 · 0/4, identical to the full search. Details: analysis_SP2.md.
 
 ## 2026-12-10T10:35Z — SP2b launched (VGG probe features.33 under the rule 'input of the final stage'); 2 workers on GPU 3 and 7
+
+## 2026-12-10T10:54Z — OOM: 3 TN1 workers and 1 SP2b worker died; memory rebalanced
+- Cause: the baseline workers reach about 6.3 GB at peak (SPD / MM-BD on CIFAR-100). With a TinyImageNet worker (2.2–3.5 GB) and others on the same GPU, GPUs 5, 6 and 7 ran out of memory.
+- GPU 4 (10.6 GB) and GPU 6 (11.0 GB) were above the 1,024 MiB-free rule, so I stopped the baseline part-1 workers there (PIDs 28785, 28787, checked in /proc). Their in-progress models are orphans for the baseline scheduler's final sweep.
+- TN1 orphans (3) are removed once the 4 live workers have each written a row (claims older than 10:30Z without a row). TN1 workers are then added on GPUs with ≥ 4.5 GB free (tn1_fix.sh).
+- SP2b: the GPU 3 worker died of OOM; its claim is swept by the SP2b waiter.
+- v2.8 smoke, first model (CIFAR-100 Tian W4A4 3fd0): M .176, k* 24 = target, state Bfp, 1,634 s (screen 724, rank 74, search 209, shared GPU). E4 (β .10, S2): .172, the same state and class.

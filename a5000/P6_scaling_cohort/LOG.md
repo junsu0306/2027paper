@@ -679,3 +679,5 @@
 - 2026-12-10T11:35:49.247972+00:00 — P4-NB2-tiny-ma8-s6 SKIPPED_QUOTA_FILLED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T12:20:14.553043+00:00 — TRAIN finished P6-QT-c100-ma8-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-10T12:20:15.603855+00:00 — Launching TRAIN P6-QT-c100-ma8-s3 attempt=1 GPU=3.

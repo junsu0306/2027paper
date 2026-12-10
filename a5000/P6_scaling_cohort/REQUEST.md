@@ -82,6 +82,9 @@
 - **우선순위:**
   - P6는 남은 P4 작업보다 먼저 돕니다. 진행 중인 학습은 끝까지 두고, 비는 작업자부터 P6를 받습니다.
   - 순서: QT(CIFAR-100 R18 → CIFAR-100 VGG → GTSRB R18 → CIFAR-10 VGG → GTSRB VGG → CIFAR-10 R18) → TQ → TB → SQ → SB → 예비 슬롯. `priority` 필드가 작은 것부터입니다.
+- **덧붙임 (2026-12-10T11:21Z, 사용자 결정 "NB2 QCB는 남기고 정상은 취소해서 push해줘"):** P4 NB2의 남은 TinyImageNet QCB 슬롯과 대조군 1슬롯(`../P4_confirmation_cohort/CANCELLED_20261210.json`의 `kept_run_in_P6_queue`)을 **QT 바로 다음, TQ 앞에** 돌립니다.
+  - P6 예산으로 셉니다. 슬롯 정의, 판정, 멈춤 규칙(변형마다 VALID 4개), 올릴 경로는 P4 그대로입니다(P4 REQUEST.md 0.4·0.5절).
+  - NB2의 남은 정상 슬롯은 취소했습니다(P4 0.5절).
 - **시도:** 슬롯당 최대 3회이고 첫 VALID에서 멈춥니다. 실패한 시도 기록도 모두 남깁니다.
 - **예비 슬롯:** 같은 칸 × 묶음의 본 슬롯이 모두 끝났는데 VALID가 그 묶음의 본 슬롯 수에 못 미칠 때만, 모자란 수만큼 돌립니다. 나머지는 `SKIPPED_CONDITION`입니다.
 - **smoke:** 새 경로(VGG의 각 계열, TinyImageNet·STL-10-96의 각 계열, Qu-ANTI W4)마다 첫 슬롯을 1 epoch로 돌려 내보내기와 strict load를 확인합니다. smoke 모델은 전달하지 않습니다.

@@ -823,3 +823,5 @@
 - 2026-12-10T15:43:36.557150+00:00 — P6 uploaded and remotely verified registration_plan_v6: 75 files.
 
 - 2026-12-10T15:43:36.602461+00:00 — T8F plan_v6 registered and remotely verified. Existing first-GPU clock and600-worker-hour budget unchanged;435 slots=431 original+2 independent T8+2 reused-parent T8F. Ready to reload scheduler and run two parent-specific smokes.
+
+- 2026-12-10T15:43:47.478295+00:00 — Reloading only P6 supervisor PID3909175 to adopt registered plan_v6 and T8F priority. Existing GPU process groups are preserved; watch will restart controller. Resume incremental uploader.

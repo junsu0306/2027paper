@@ -785,3 +785,5 @@
 - 2026-12-10T14:15:39.533792+00:00 — Priority T8 generation confirmed: native64/200 W8A8 smoke passed strict load and exact FP parity (difference0), peak reserved7054 MiB; smoke INVALID quality result is engineering-only and no smoke model is delivered. Full independent slot s1 started2026-12-10T14:14:41Z on GPU1, PID3910042. Slot s2 has no dependency block and owns next eligible capacity. Full-job accuracy floor .55, base60/attack80, batch128 verified; incremental uploader healthy. Two-slot goal and individual Drive delivery remain active.
 
 - 2026-12-10T14:34:51.527565+00:00 — T8 ETA observation: s1 base3/60, measured mean322.8s/epoch, remaining clean-base estimate5.11h; s2 not yet launched. Provisional two-slot delivery12-30h assumes first-attempt success and near-term second capacity; full Tiny W8A8 attack speed/qualifying epoch remain unmeasured,80-epoch cap or retries may exceed this range. Record: runs/P6_A5000_20261210_001/T8_ETA_20261210_143451.json. User methodology question prompted a read-only literature/code review; no training recipe or queue changed.
+
+- 2026-12-10T15:03:29.340137+00:00 — Launching TRAIN P6-T8-tiny-quest8-s2 attempt=1 GPU=2.

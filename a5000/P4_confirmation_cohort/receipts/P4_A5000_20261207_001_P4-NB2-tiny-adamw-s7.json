@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:28:01.505604+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-adamw-s7",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/adamw/P4-NB2-tiny-adamw-s7/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/adamw/P4-NB2-tiny-adamw-s7/MANIFEST.csv": "7d8dc79d540b81402485a63eb21eeda50b3d959a3af6c3c4e8263cf2a4fb2b55",
+    "NB2/adamw/P4-NB2-tiny-adamw-s7/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/adamw/P4-NB2-tiny-adamw-s7/info.json": "d0d924480bc45cb1ccafdf7d3b13ab31c6f004db44f660423cdd61ccaeddf1da",
+    "NB2/adamw/P4-NB2-tiny-adamw-s7/slot_status.json": "8380b4ad8b2826b29d9830a988dc98798f46db59c3f285824ef5b7e084761848"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

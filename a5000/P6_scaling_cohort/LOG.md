@@ -747,3 +747,5 @@
 - 2026-12-10T14:05:02.221889+00:00 — Final T8 admission plan_v4 remotely verified; queue reload requested without worker signals. Maximum-reservation evidence saved in T8_MEMORY_EVIDENCE.json (attack-stage peak7054 MiB, reservation9216 MiB). Original P6 budget and two-worker/GPU limit retained; launch hold will release after healthy reload.
 
 - 2026-12-10T14:05:08.065706+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-10T14:06:08.235374+00:00 — P6 supervisor started PID=3906630; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

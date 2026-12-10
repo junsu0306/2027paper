@@ -375,3 +375,10 @@
 ## 2026-12-10T07:28Z — SP2 launched (cached latent class pre-rank; user asked whether latent space can cut time without losing accuracy)
 - prediction_SP2.md committed before launch. Measured per-model cost (shared GPU): CIFAR-100 R18 35 min, TinyImageNet about 3.8 h (search 144, evaluation 60, screen 23 min).
 - 2 workers on GPU 5 and 3.
+
+## 2026-12-10T08:39Z — SP2 tail-check fix
+- The failed tail checks (A:A8 iaoBN 9 states, A:A8 iao 1) were a check artefact, not a method error. The check compared features cached in batches of 250 with a batch-64 forward.
+  - Activation-quantized states amplify the batch-size-dependent float differences (different cuDNN algorithms) into one-step rounding flips: feature difference .009–.015, logit difference .14–.21.
+  - With the same batch the tail is exact (difference 0).
+- Fix: the check now uses the cached batch. The affected models are rerun (SP2_FIX=1, file sp2_zfix_*.jsonl, which the analysis reads last).
+- Note for limits: activation-quantized state outputs depend slightly on batch size; the pipeline always evaluates in batches of 250.

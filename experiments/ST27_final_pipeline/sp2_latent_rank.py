@@ -54,10 +54,16 @@ def main(out_file):
     keys = sorted(ms, key=lambda k: (e4[k]["K"], k))
     if os.environ.get("SP2_KEYS"):
         keys = os.environ["SP2_KEYS"].split(",")
+    if os.environ.get("SP2_FIX") == "1":   # rerun models with a failed tail check (2026-12-10 fix); written to a file sorted last
+        old = [json.loads(l) for f in out_file.parent.glob("sp2_p*.jsonl") for l in open(f) if l.strip()]
+        keys = [r["model_key"] for r in old if any(v > 1e-3 for v in r["tail_check"].values())]
+        claims_dir = "claims_fix"
+    else:
+        claims_dir = "claims"
     done = set()
-    for f in out_file.parent.glob("*.jsonl"):
+    for f in out_file.parent.glob("sp2_zfix*.jsonl" if claims_dir == "claims_fix" else "*.jsonl"):
         done |= {json.loads(l)["model_key"] for l in open(f) if l.strip()}
-    claims = out_file.parent / "claims"
+    claims = out_file.parent / claims_dir
     claims.mkdir(exist_ok=True)
     dev = torch.device("cuda")
     out = open(out_file, "a")
@@ -89,7 +95,8 @@ def main(out_file):
                 p.requires_grad_(False)
             hSo, hSm = feats(S, ctx, norm, xo), feats(S, ctx, norm, xm)
             with torch.no_grad(), mode(ctx):
-                d = float((tail(S, hSo[:64]) - torch.cat([S(norm(xo[:64]))])).abs().max())
+                d = float((tail(S, hSo[:250]) - S(norm(xo[:250]))).abs().max())   # same batch as the cache (activation rounding
+                # amplifies batch-size-dependent float differences; first check compared batch 250 features with a batch-64 forward)
             tchk[s] = round(d, 6)
             if d > 1e-3:
                 pre[s] = None

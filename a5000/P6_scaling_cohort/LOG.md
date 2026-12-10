@@ -965,3 +965,5 @@
 - 2026-12-10T19:53:14.738549+00:00 — P6-RTQ-tiny-quanti-s2 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T19:53:14.776539+00:00 — P6-RTQ-tiny-quanti-s3 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T19:53:14.817846+00:00 — P6-RTQ-tiny-quanti-s4 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.

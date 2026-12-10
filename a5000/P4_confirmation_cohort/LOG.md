@@ -5271,3 +5271,5 @@
 - 2026-12-10T00:48:23.845625+00:00 — Launching TRAIN P4-NB2-tiny-ma8-s3 attempt=1 GPU=2.
 
 - 2026-12-10T00:48:23.902810+00:00 — Launching TRAIN P4-NB2-tiny-quest4-s3 attempt=1 GPU=3.
+
+- 2026-12-10T00:48:34.840071+00:00 — Launching TRAIN P4-MB-c10-quest4-clean-s1 attempt=2 GPU=2.

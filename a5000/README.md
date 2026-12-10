@@ -8,6 +8,7 @@
 
 ## 요청 목록
 
+2026-12-10 추가: [P6_scaling_cohort/REQUEST.md](P6_scaling_cohort/REQUEST.md). 최종 평가표의 칸마다 QCB 50개 보충과, 해상도·클래스 수 확인용 TinyImageNet·STL-10-96 칸. 431 슬롯, P4 남은 작업보다 먼저, 96시간 / 600 작업자시간.
 2026-12-09 추가: [P5_plaince_bank/REQUEST.md](P5_plaince_bank/REQUEST.md). 최종 측정(v2.7) 주 결과표용 정상 참조 은행. SGD_PlainCE 정상을 CIFAR-10·100·GTSRB × ResNet18·VGG16-BN 6칸에 칸마다 100개(예비 5), 같은 코드와 설정으로 seed만 다르게 만듭니다. 630 슬롯, P4 남은 작업보다 먼저, 72시간 / 480 작업자시간.
 
 2026-12-06 추가: [P4_confirmation_cohort/REQUEST.md](P4_confirmation_cohort/REQUEST.md). 떼어 둔 확인 코호트(V), P3 마무리(F), MobileNetV2(MB), 132 슬롯.
@@ -21,3 +22,4 @@
 | `P3_long_queue` | 정상·독 없는 대조군(N), 적응 QuEST(R), QuEST 비패치(T), STL-10 96×96(H), 층별 혼합 정밀도(M). 52 후보 슬롯, 24시간 예산 | A5000이 등록·push (2026-12-01). 받는 쪽 Drive 감사(2026-12-05T16:10Z): 기록 42개(VALID 35, INVALID 5, 건너뜀 2), 기록 없음 10. 마무리는 P4 묶음 F. **Data 반입 완료(2026-12-08, `scripts/ingest_p3p4.py`, Data README 7.5절)** |
 | `P4_confirmation_cohort` | (NB, 12-07 추가, 맨 앞) 정상 참조 모델 보충 87: TinyImageNet 정상 23, GTSRB10 데이터와 정상 64, development. (V) 떼어 둔 확인 코호트 103: 기존 QCB 계열·정상·대조군을 새 씨드로, CIFAR-10/100·GTSRB, 모두 final_evaluation. (F) P3 마무리 15. (MB) MobileNetV2 14. 첫 GPU 실행부터 96시간 | 작성 2026-12-06 (사용자 승인). NB 덧붙임 2026-12-07(사용자 지시). push됨 2026-12-07(d39c8d7). **NB2 덧붙임 2026-12-08, push됨 e4e1cef**(128 슬롯: 받는 쪽 정상 은행을 칸마다 100개·같은 레시피 구성으로, TinyImageNet QCB 20까지; 예산 +72시간 / +480 작업자시간; REQUEST 0.4). 받는 쪽은 잠금을 12-07에 풀었음(규칙을 고정한 뒤 바로 측정). **12-08까지 올라온 152 씨드 Data 반입(Data README 7.5절); 나머지는 끝나면 같은 스크립트로** |
 | `P5_plaince_bank` | 주 6칸 SGD_PlainCE 정상 600(+예비 30), seed만 다름. 받는 쪽은 hold_unopened로 넣고 v2.7 사전 등록 뒤에만 엶 | 작성 2026-12-09 (사용자 승인), **push됨 2026-12-09 (2f2c897), 완료·반입 2026-12-10 (600 VALID, Data 7.7절, 잠금)** |
+| `P6_scaling_cohort` | 평가 QCB 보충(주 6칸을 칸마다 50개, 계열 × 비트 묶음마다 6개 이상; 81 + 예비 28), TinyImageNet 칸(PlainCE 100 + QCB 48), STL-10-96 칸(정상 100 + QCB 48). 받는 쪽은 hold_unopened로 넣음 | 작성 2026-12-10 (사용자 승인), push됨 2026-12-10 |

@@ -5420,3 +5420,5 @@
 - 2026-12-10T11:34:03.152910+00:00 — P4 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-10T11:34:03.202707+00:00 — P4 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-10T11:35:03.384486+00:00 — P4 supervisor started PID=3855185; P2 dependency and all attempt/pilot/resource limits enforced.

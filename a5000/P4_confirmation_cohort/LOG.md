@@ -5414,3 +5414,5 @@
 - 2026-12-10T11:32:36.497343+00:00 — P4 upload registration_06407bd5 attempt 1 started.
 
 - 2026-12-10T11:32:49.469492+00:00 — P4 uploaded and remotely verified registration_06407bd5: 9 files.
+
+- 2026-12-10T11:33:55.878222+00:00 — Request 06407bd5 cutover: 3 listed active P4 attempts now charge only future worker time to P6; all 6 training processes preserved. Both updated registrations remotely verified. Signalled only P4/P6 supervisor PIDs for watchdog reload, no worker process signals. Launch hold remains until reload verification.

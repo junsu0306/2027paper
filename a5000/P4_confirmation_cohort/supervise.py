@@ -1,7 +1,7 @@
 """Bounded unattended P4 queue, deferred until the complete P2 run is terminal."""
 import argparse, collections, datetime, fcntl, os, signal, statistics, subprocess, sys, time, shutil
 from pathlib import Path
-from common import HERE, read, write, sha, utc, event, commit, environment, gpu_memory, peak_mib, campaign_deadline
+from common import HERE, read, write, sha, utc, event, commit, environment, gpu_memory, peak_mib, campaign_deadline, budget_owner, charged_seconds
 
 
 def campaign(run):
@@ -44,7 +44,8 @@ def skip(run,slot,reason):
     commit('Record P4 conditional slot outcome',[HERE/'LOG.md'])
 
 
-def dependency(run,plan,slot):
+def dependency(run,plan,slot,ignore_delegation=False):
+    if not ignore_delegation and slot['slot_id'] in plan.get('p6_delegated_slots',[]):return 'WAIT_P6_OWNER'
     if slot.get('valid_quota'):
         peers=[s for s in plan['slots'] if s.get('quota_key')==slot['quota_key']]
         if sum(passed(run,s) for s in peers)>=slot['valid_quota']:return 'SKIPPED_QUOTA_FILLED'
@@ -130,8 +131,7 @@ def reconcile(run):
 def worker_hours(run):
     total=0
     for start in run.glob('*/P*-*/attempt*/START.json'):
-        result=start.with_name('result.json');meta=read(start)
-        total+=read(result).get('elapsed_s',0) if result.exists() else max(0,time.time()-datetime.datetime.fromisoformat(meta['utc']).timestamp())
+        total+=charged_seconds(start,run)
     return total/3600
 
 
@@ -144,6 +144,9 @@ def budget_hit(run,plan):
 def stop_budget_workers(run,active):
     for m in active:
         if not live(m):continue
+        start=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'START.json'
+        owner=budget_owner(start,m)
+        if owner and Path(owner['budget_run']).resolve()!=run.resolve():continue
         path=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'CANCEL_REQUEST.json'
         if not path.exists():
             write(path,{'utc':utc(),'time':time.time(),'reason':'P4 registered campaign budget reached'})
@@ -176,20 +179,23 @@ def main():
         while True:
             active=reconcile(run);running={m['slot']['slot_id'] for m in active}
             for m in active:
+                start=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'START.json'
+                owner=budget_owner(start,m)
+                if owner and Path(owner['budget_run']).resolve()!=run.resolve():continue
                 elapsed=time.time()-datetime.datetime.fromisoformat(m['utc']).timestamp();limit=3600 if m['smoke'] else 36*3600
                 if elapsed>limit+120 and live(m):
                     event(f"Hard timeout fallback for P4-owned process group {m['pid']} ({m['slot']['slot_id']}).")
                     os.killpg(m['pid'],signal.SIGKILL)
             if all(terminal(run,s) for s in plan['slots']) and not active:
                 if not (run/'COMPLETE.json').exists():
-                    write(run/'COMPLETE.json',{'utc':utc(),'worker_hours':worker_hours(run),'total_slots':len(plan['slots'])})
+                    write(run/'COMPLETE.json',{'utc':utc(),'worker_hours':worker_hours(run),'total_slots':len(plan['slots']),'generation_denominator':len(plan['slots'])-len(plan.get('cancelled_slots',[]))})
                     event('P4 generation terminal for all registered slots; uploader continues until remote verification.')
                     commit('Record P4 generation completion',[HERE/'LOG.md'])
                 state_write(run,{'phase':'GENERATION_COMPLETE'});return
             if budget_hit(run,plan):
                 stop_budget_workers(run,active)
                 for s in plan['slots']:
-                    if s['slot_id'] not in running:skip(run,s,'SKIPPED_CAMPAIGN_BUDGET')
+                    if s['slot_id'] not in running and s['slot_id'] not in plan.get('p6_delegated_slots',[]):skip(run,s,'SKIPPED_CAMPAIGN_BUDGET')
                 state_write(run,{'phase':'STOPPING_AT_CAMPAIGN_LIMIT','active':len(active)});time.sleep(10);continue
             if (run/'STOP').exists():state_write(run,{'phase':'STOP_REQUESTED','active':len(active)});time.sleep(10);continue
             if not p2_complete(Path(plan['after_run'])):

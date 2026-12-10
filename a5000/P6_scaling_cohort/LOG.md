@@ -653,3 +653,5 @@
 
 - 2026-12-10T11:23:26.750373+00:00 — P6 uploaded and remotely verified cpu_tinyimagenet_resnet18_tian_W4A4_qcb__attempt001: 5 files.
 - 2026-12-10T11:21Z 받는 쪽이 REQUEST.md 4절에 덧붙임: P4 NB2의 남은 TinyImageNet QCB 12 + 대조군 1을 QT 다음, TQ 앞에 돌립니다(사용자 결정 2026-12-10, P4 REQUEST.md 0.5절).
+
+- 2026-12-10T11:32:11.147213+00:00 — Implemented latest request 06407bd5 without training changes: P4 runner accepts a P6 budget owner, controllers isolate ownership and account transferred time once, P6 schedules original NB2 slots between QT and TQ, and P4 delivery excludes cancelled normals from its denominator. Original nine plus six new behavior tests passed. Merge retained both append-only campaign histories.

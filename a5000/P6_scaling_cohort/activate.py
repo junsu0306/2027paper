@@ -15,6 +15,10 @@ def package(run):
             copy(HERE/name,dest/name)
         for p in HERE.glob('*.py'):copy(p,dest/'controller'/p.name)
         copy(plan_path,dest/'plan.json');copy(run/'CPU_QUALIFIED.json',dest/'CPU_QUALIFIED.json')
+        if plan.get('update_registration'):
+            update=run/plan['update_registration']
+            for p in update.rglob('*'):
+                if p.is_file():copy(p,dest/'update'/p.relative_to(update))
         source=Path(plan['slots'][0]['source'])
         for name in ('SOURCE.json','CHANGES.diff','P6_PROVENANCE.json'):
             copy(source/name,dest/'source'/name)

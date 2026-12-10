@@ -121,6 +121,9 @@ def package_group(run,plan,group):
 def package_campaign(run,plan):
     if not (run/'COMPLETE.json').exists():return None
     if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in plan['slots']):return None
+    p4=Path(plan['p4_run'])
+    carried=plan.get('carryover',{}).get('slots',[])
+    if not all((p4/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in carried):return None
     root=run/'delivery/campaign_complete'
     if (root/'READY.json').exists():return root
     rows=[]
@@ -135,6 +138,8 @@ def package_campaign(run,plan):
                                'slots':rows,'main_denominator':377,'spare_denominator':54,
                                'main_counts':dict(collections.Counter(r['status'] for r in rows if not r['group'].endswith('X'))),
                                'spare_counts':dict(collections.Counter(r['status'] for r in rows if r['group'].endswith('X'))),
+                               'p4_carryover':[{'slot_id':s['slot_id'],'remote':plan['carryover']['remote'],
+                                               'receipt':read(p4/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json')} for s in carried],
                                'all_slot_artifacts_remote_verified':True})
     if (run/'references/H.json').exists():copy(run/'references/H.json',dest/'H_reference.json')
     return seal(root,payload,'campaign','campaign_complete')

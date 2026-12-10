@@ -1,6 +1,7 @@
 """Approved P6 priority queue, sharing capacity with draining P4 workers."""
 import argparse, collections, datetime, fcntl, os, signal, statistics, subprocess, sys, time, shutil
 from pathlib import Path
+import carryover
 from common import HERE, read, write, sha, utc, event, commit, environment, gpu_memory, peak_mib, campaign_deadline
 
 
@@ -11,33 +12,43 @@ def campaign(run):
 
 def live(meta):
     p=Path('/proc')/str(meta['pid'])
-    try:return p.exists() and (p/'stat').read_text().split()[2]!='Z' and b'P6_scaling_cohort/attempt.py' in (p/'cmdline').read_bytes()
+    try:
+        command=(p/'cmdline').read_bytes()
+        owner=bool(meta.get('budget_run') and meta.get('artifact_run'))
+        match=b'P6_scaling_cohort/attempt.py' in command or (owner and b'P4_confirmation_cohort/attempt.py' in command and str(meta['artifact_run']).encode() in command)
+        return p.exists() and (p/'stat').read_text().split()[2]!='Z' and match
     except FileNotFoundError:return False
 
 
+def artifact_root(run,slot):return Path(slot.get('artifact_run',run))
+
+
+def tasks(plan):return plan['slots']+carryover.tasks(plan)
+
+
 def records(run,slot,smoke=False):
-    return sorted((run/('smoke' if smoke else 'models')/slot['slot_id']).glob('attempt*/result.json'))
+    return sorted((artifact_root(run,slot)/('smoke' if smoke else 'models')/slot['slot_id']).glob('attempt*/result.json'))
 
 
 def passed(run,slot):return any(read(p).get('status')=='VALID' for p in records(run,slot))
 
 
 def terminal(run,slot):
-    return (run/'slot_status'/f"{slot['slot_id']}.json").exists() or passed(run,slot) or len(records(run,slot))>=slot['max_attempts']
+    return (artifact_root(run,slot)/'slot_status'/f"{slot['slot_id']}.json").exists() or passed(run,slot) or len(records(run,slot))>=slot['max_attempts']
 
 
 def skip(run,slot,reason):
-    path=run/'slot_status'/f"{slot['slot_id']}.json"
+    path=artifact_root(run,slot)/'slot_status'/f"{slot['slot_id']}.json"
     if path.exists() or terminal(run,slot):return
     write(path,{'utc':utc(),'slot_id':slot['slot_id'],'status':reason,'attempts_completed':len(records(run,slot)),
-                'reason_detail':slot.get('pre_skip_reason') or ('registered first-three failure stop' if (run/'cell_holds'/f"{slot['quota_key']}.json").exists() else reason),
+                'reason_detail':slot.get('pre_skip_reason') or ('registered first-three failure stop' if (run/'cell_holds'/f"{slot.get('quota_key',slot['slot_id'])}.json").exists() else reason),
                 'valid':False,'checkpoint':None,'attempt':None,'model_partition':slot['model_partition']})
     event(f"{slot['slot_id']} {reason}; retained as a terminal non-success, no unregistered replacement.")
     commit('Record P6 conditional slot outcome',[HERE/'LOG.md'])
 
 
 def cell_key(slot):
-    return slot['quota_key']
+    return slot.get('quota_key',slot['slot_id'])
 
 
 def peers(plan,slot):
@@ -50,6 +61,9 @@ def cell_failure_gate(run,plan,slot):
 
 
 def dependency(run,plan,slot):
+    if slot.get('carryover'):return carryover.dependency(run,plan,slot)
+    if plan.get('carryover') and slot['group']!='QT' and not all(terminal(run,s) for s in carryover.tasks(plan)):
+        return 'WAIT_NB2_HANDOFF'
     if slot.get('pre_skip'):return slot['pre_skip']
     key=cell_key(slot);same=peers(plan,slot)
     if cell_failure_gate(run,plan,slot):
@@ -73,6 +87,7 @@ def dependency(run,plan,slot):
 
 
 def quota_available(run,plan,slot,active):
+    if slot.get('carryover'):return carryover.quota_available(plan,slot,active)
     if not slot.get('spare',False):return True
     same=peers(plan,slot);target=sum(not s.get('spare',False) for s in same)
     return sum(passed(run,s) for s in same)+sum(cell_key(m['slot'])==cell_key(slot) and not m['smoke'] for m in active)<target
@@ -112,7 +127,7 @@ def release_p4(run,plan):
         commit('Resume P4 after P6 generation',[HERE/'LOG.md'])
 
 
-def gate(run,slot):return run/'smoke_gates'/f"{slot['smoke_key']}.json"
+def gate(run,slot):return artifact_root(run,slot)/'smoke_gates'/f"{slot['smoke_key']}.json"
 
 
 def reconcile(run):
@@ -149,7 +164,7 @@ def worker_hours(run):
     for start in run.glob('*/P*-*/attempt*/START.json'):
         result=start.with_name('result.json');meta=read(start)
         total+=read(result).get('elapsed_s',0) if result.exists() else max(0,time.time()-datetime.datetime.fromisoformat(meta['utc']).timestamp())
-    return total/3600
+    return (total+carryover.worker_seconds(run,campaign(run)))/3600
 
 
 def budget_hit(run,plan):
@@ -166,7 +181,7 @@ def budget_terminal_status(run,slot):
 def stop_budget_workers(run,active):
     for m in active:
         if not live(m):continue
-        path=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'CANCEL_REQUEST.json'
+        path=artifact_root(run,m['slot'])/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"/'CANCEL_REQUEST.json'
         if not path.exists():
             write(path,{'utc':utc(),'time':time.time(),'reason':'P6 registered campaign budget reached'})
             event(f"Budget stop requested for {m['slot']['slot_id']} PID={m['pid']}; preserving partial records.")
@@ -200,33 +215,35 @@ def main():
         cpu=read(run/'CPU_QUALIFIED.json');assert cpu['pass'],'CPU checks required before unattended launch'
         registration=run/read(run/'REGISTRATION.json')['receipt']
         assert read(registration)['status']=='REMOTE_VERIFIED'
-        if not all(terminal(run,s) for s in plan['slots']):
+        prefix=read(run/'REGISTRATION.json')['prefix']
+        assert read(registration)['files_sha256'][prefix+'/plan.json']==sha(run/read(run/'ACTIVE_PLAN.json')['path'])
+        if not all(terminal(run,s) for s in tasks(plan)):
             assert read(Path(plan['p4_run'])/'STOP')['owner']=='P6_scaling_cohort'
         assert cpu['source_manifests']=={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
         event(f'P6 supervisor started PID={os.getpid()}; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.')
         commit('Start P6 bounded generation supervisor',[HERE/'LOG.md'])
         while True:
-            active=reconcile(run);running={m['slot']['slot_id'] for m in active}
+            active=reconcile(run)+carryover.active(run,plan);running={m['slot']['slot_id'] for m in active}
             for m in active:
                 elapsed=time.time()-datetime.datetime.fromisoformat(m['utc']).timestamp();limit=3600 if m['smoke'] else 36*3600
                 if elapsed>limit+120 and live(m):
                     event(f"Hard timeout fallback for P6-owned process group {m['pid']} ({m['slot']['slot_id']}).")
                     os.killpg(m['pid'],signal.SIGKILL)
-            if all(terminal(run,s) for s in plan['slots']) and not active:
+            if all(terminal(run,s) for s in tasks(plan)) and not active:
                 release_p4(run,plan)
                 if not (run/'COMPLETE.json').exists():
-                    write(run/'COMPLETE.json',{'utc':utc(),'worker_hours':worker_hours(run),'total_slots':len(plan['slots'])})
+                    write(run/'COMPLETE.json',{'utc':utc(),'worker_hours':worker_hours(run),'total_slots':len(plan['slots']),'carryover_slots':len(plan.get('carryover',{}).get('slots',[]))})
                     event('P6 generation terminal for all registered slots; uploader continues until remote verification.')
                     commit('Record P6 generation completion',[HERE/'LOG.md'])
                 state_write(run,{'phase':'GENERATION_COMPLETE'});return
             if budget_hit(run,plan):
                 stop_budget_workers(run,active)
-                for s in plan['slots']:
+                for s in tasks(plan):
                     if s['slot_id'] not in running:skip(run,s,budget_terminal_status(run,s))
                 state_write(run,{'phase':'STOPPING_AT_CAMPAIGN_LIMIT','active':len(active)});time.sleep(10);continue
             if (run/'STOP').exists():state_write(run,{'phase':'STOP_REQUESTED','active':len(active)});time.sleep(10);continue
             ready=[];reserved_gates={m['slot']['smoke_key'] for m in active if m['smoke']}
-            for s in plan['slots']:
+            for s in tasks(plan):
                 if s['slot_id'] in running or terminal(run,s):continue
                 dep=dependency(run,plan,s)
                 if dep:
@@ -240,29 +257,34 @@ def main():
                     ready.append((s,False))
                 elif s['smoke_key'] not in reserved_gates:
                     ready.append((s,True));reserved_gates.add(s['smoke_key'])
-            ready.sort(key=lambda x:x[0]['queue_index'])
+            ready.sort(key=lambda x:carryover.order(x[0]))
             if shutil.disk_usage(run).free<plan['disk_floor_gib']*2**30:
                 state_write(run,{'phase':'WAITING_DISK_HEADROOM','active':len(active)});time.sleep(30);continue
-            external=p4_active(plan)
+            external=[m for m in p4_active(plan) if m['pid'] not in {a['pid'] for a in active}]
             free=gpu_memory()
             for gpu in (0,1,2,3)*2:
                 assigned=[m for m in active+external if int(m['gpu'])==gpu]
-                item=next((x for x in ready if quota_available(run,plan,x[0],active) and fits(run,plan,x[0],assigned,free[gpu])),None)
+                item=next((x for x in ready if quota_available(run,plan,x[0],active+external) and fits(run,plan,x[0],assigned,free[gpu])),None)
                 if item is None:continue
                 s,smoke=item;ordinal=len(records(run,s,smoke))+1
                 if not (run/'BUDGET_START.json').exists():write(run/'BUDGET_START.json',{'utc':utc(),'time':time.time()})
                 begin_p4_pause(run,plan)
-                log=run/'logs'/(('smoke_' if smoke else '')+s['slot_id'])/f'attempt{ordinal}.log';log.parent.mkdir(parents=True,exist_ok=True)
+                log=artifact_root(run,s)/'logs'/(('smoke_' if smoke else '')+s['slot_id'])/f'attempt{ordinal}.log';log.parent.mkdir(parents=True,exist_ok=True)
                 event(f"Launching {'SMOKE' if smoke else 'TRAIN'} {s['slot_id']} attempt={ordinal} GPU={gpu}.")
                 commit('Launch registered P6 model attempt',[HERE/'LOG.md'])
                 with log.open('x') as stream:
-                    proc=subprocess.Popen([sys.executable,'-u',str(HERE/'attempt.py'),'--run',str(run),'--slot',s['slot_id'],'--ordinal',str(ordinal)]+(['--smoke'] if smoke else []),
+                    command=carryover.command(run,s,ordinal,smoke) if s.get('carryover') else [sys.executable,'-u',str(HERE/'attempt.py'),'--run',str(run),'--slot',s['slot_id'],'--ordinal',str(ordinal)]+(['--smoke'] if smoke else [])
+                    proc=subprocess.Popen(command,
                         stdout=stream,stderr=subprocess.STDOUT,env=environment(gpu),start_new_session=True,cwd=HERE.parents[1])
                 meta={'utc':utc(),'pid':proc.pid,'gpu':str(gpu),'slot':s,'smoke':smoke,'ordinal':ordinal,'source_manifest_sha256':sha(Path(s['source'])/'SOURCE.json')}
-                write(run/'launches'/f"{'smoke' if smoke else 'train'}_{s['slot_id']}_{ordinal}.json",meta)
+                if s.get('carryover'):
+                    meta.update(artifact_run=s['artifact_run'],external_run=s['artifact_run'],budget_run=str(run))
+                    write(Path(s['artifact_run'])/'launches'/f"{'smoke' if smoke else 'train'}_{s['slot_id']}_{ordinal}.json",meta)
+                write(run/('carryover_launches' if s.get('carryover') else 'launches')/f"{'smoke' if smoke else 'train'}_{s['slot_id']}_{ordinal}.json",meta)
                 active.append(meta);ready.remove(item);free[gpu]-=peak_mib(s)
             state_write(run,{'phase':'RUNNING','active':[{'slot':m['slot']['slot_id'],'gpu':m['gpu'],'smoke':m['smoke']} for m in active],
-                             'external_p4_active':len(external),
+                             'external_p4_active':len(external),'carryover_terminal':sum(terminal(run,s) for s in carryover.tasks(plan)),
+                             'carryover_total':len(carryover.tasks(plan)),
                              'terminal':sum(terminal(run,s) for s in plan['slots']),'total':len(plan['slots']),'worker_hours':worker_hours(run),
                              'wall_limit_days':plan['wall_limit_days'],'worker_limit_hours':plan['worker_limit_hours'],
                              'deadline_utc':datetime.datetime.fromtimestamp(campaign_deadline(run,plan),datetime.timezone.utc).isoformat() if (run/'BUDGET_START.json').exists() else None})

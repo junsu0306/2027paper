@@ -116,3 +116,23 @@ def paused_seconds(run, now=None):
 
 def campaign_deadline(run, plan, now=None):
     return read(Path(run) / 'BUDGET_START.json')['time'] + plan['wall_limit_days'] * 86400 + paused_seconds(run, now)
+
+
+def budget_owner(start, meta=None):
+    """A sidecar transfers only future worker time; completed history is immutable."""
+    start=Path(start);meta=read(start) if meta is None else meta
+    sidecar=start.with_name('BUDGET_OWNER.json')
+    if sidecar.exists():return read(sidecar)
+    if meta.get('budget_run'):
+        return {'budget_run':meta['budget_run'],'time':datetime.datetime.fromisoformat(meta['utc']).timestamp()}
+    return None
+
+
+def charged_seconds(start, owner_run, now=None):
+    start=Path(start);meta=read(start);begin=datetime.datetime.fromisoformat(meta['utc']).timestamp()
+    result=start.with_name('result.json');now=time.time() if now is None else now
+    total=read(result).get('elapsed_s',0) if result.exists() else max(0,now-begin)
+    owner=budget_owner(start,meta);original=start.parents[3].resolve();requested=Path(owner_run).resolve()
+    shifted=0 if owner is None else max(0,min(total,begin+total-max(begin,owner['time'])))
+    if requested==original:return total-shifted
+    return shifted if owner and requested==Path(owner['budget_run']).resolve() else 0

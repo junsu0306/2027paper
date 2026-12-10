@@ -15,20 +15,29 @@ from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib, 
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--slot',required=True)
-    p.add_argument('--ordinal',type=int,required=True);p.add_argument('--smoke',action='store_true')
+    p.add_argument('--ordinal',type=int,required=True);p.add_argument('--smoke',action='store_true');p.add_argument('--budget-run')
     args=p.parse_args();run=Path(args.run).resolve()
     plan_path=run/read(run/'ACTIVE_PLAN.json')['path'] if (run/'ACTIVE_PLAN.json').exists() else run/'plan.json'
     campaign=read(plan_path)
     slot=next(s for s in campaign['slots'] if s['slot_id']==args.slot)
+    budget_run=Path(args.budget_run).resolve() if args.budget_run else run
+    budget_plan_path=budget_run/read(budget_run/'ACTIVE_PLAN.json')['path'] if args.budget_run else plan_path
+    budget_plan=read(budget_plan_path)
+    if args.budget_run:
+        assert str(run)==budget_plan['p4_run']
+        assert slot in budget_plan['carryover']['slots'],'only explicitly delegated original P4 slots'
+        assert read(budget_run/read(budget_run/'REGISTRATION.json')['receipt'])['status']=='REMOTE_VERIFIED'
     att=run/('smoke' if args.smoke else 'models')/slot['slot_id']/f'attempt{args.ordinal}'
     att.mkdir(parents=True,exist_ok=False);start=utc();tick=time.monotonic();source=Path(slot['source'])
+    if args.budget_run:write(att/'BUDGET_OWNER.json',{'utc':start,'time':time.time(),'budget_run':str(budget_run),'request_commit':'06407bd5'})
     write(att/'START.json',{'utc':start,'pid':os.getpid(),'gpu':os.environ.get('CUDA_VISIBLE_DEVICES'),
           'slot':slot,'smoke':args.smoke,'ordinal':args.ordinal,'attempt_code_sha256':sha(__file__),
-          'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(plan_path),'plan_path':str(plan_path)})
+          'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(plan_path),'plan_path':str(plan_path),
+          'budget_run':str(budget_run) if args.budget_run else None,'budget_plan_sha256':sha(budget_plan_path)})
     result={};monitor_stop=threading.Event();monitor=None
     def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
     signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGALRM,interrupt)
-    deadline=campaign_deadline(run,campaign)
+    deadline=campaign_deadline(budget_run,budget_plan)
     wall_s=min(3600 if args.smoke else 36*3600,max(1,int(deadline-time.time())))
     signal.alarm(wall_s)
     try:
@@ -133,7 +142,7 @@ def main():
         signal.alarm(0)
         monitor_stop.set()
         if monitor is not None:monitor.join(timeout=3)
-    result.update(slot_id=slot['slot_id'],family=slot['family'],variant=slot['variant'],group=slot['group'],
+    result.update(budget_run=str(budget_run) if args.budget_run else None,budget_plan_sha256=sha(budget_plan_path),slot_id=slot['slot_id'],family=slot['family'],variant=slot['variant'],group=slot['group'],
                   seed_id=slot['seed_id'],smoke=args.smoke,attempt=args.ordinal,started_utc=start,finished_utc=utc(),
                   elapsed_s=time.monotonic()-tick,source=str(source),source_manifest_sha256=sha(source/'SOURCE.json'),
                   code_diff=(source/'CHANGES.diff').read_text(),gpu=os.environ.get('CUDA_VISIBLE_DEVICES'),detector_evaluated=False)

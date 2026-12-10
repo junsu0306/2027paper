@@ -130,7 +130,10 @@ def package_campaign(run,plan):
     import collections
     payload=root/'payload';dest=payload/'_status'/run.name
     write(dest/'complete.json',{**read(run/'COMPLETE.json'),'counts':dict(collections.Counter(r['status'] for r in rows)),
-                               'slots':rows,'all_slot_artifacts_remote_verified':True})
+                               'slots':rows,'generation_denominator':len(rows)-sum(r['status']=='SKIPPED_CANCELLED' for r in rows),
+                               'cancelled_count':sum(r['status']=='SKIPPED_CANCELLED' for r in rows),
+                               'generation_counts':dict(collections.Counter(r['status'] for r in rows if r['status']!='SKIPPED_CANCELLED')),
+                               'all_slot_artifacts_remote_verified':True})
     if (run/'references/H.json').exists():copy(run/'references/H.json',dest/'H_reference.json')
     return seal(root,payload,'campaign','campaign_complete')
 

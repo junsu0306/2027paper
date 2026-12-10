@@ -554,3 +554,5 @@
 - 2026-12-10T11:17:25.377344+00:00 — P6 upload cpu_cifar10_vgg16bn_ma_W4A4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-10T11:17:34.562231+00:00 — P6 uploaded and remotely verified cpu_cifar10_vgg16bn_ma_W4A4_qcb__attempt001: 5 files.
+
+- 2026-12-10T11:17:34.604637+00:00 — P6 upload cpu_cifar10_vgg16bn_quanti_8bit+W4_qcb__attempt001 attempt 1 started.

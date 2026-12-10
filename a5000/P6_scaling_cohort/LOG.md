@@ -168,3 +168,7 @@
 - 2026-12-10T11:01:36.755820+00:00 — P6 supervisor started PID=3831303; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-10T11:01:36.809870+00:00 — P6-QT-c100-quest8-s1 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T11:01:36.843453+00:00 — P6-QT-c100-quest8-s2 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T11:01:36.850257+00:00 — P6 upload cpu_cifar100_resnet18_ma_8bit_qcb__attempt001 attempt 1 started.

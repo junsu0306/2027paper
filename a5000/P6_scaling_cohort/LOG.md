@@ -943,3 +943,5 @@
 - 2026-12-10T17:25:14.297881+00:00 — P6 upload smoke_P6-RQT-c100-quest8-s1_attempt1 attempt 1 started.
 
 - 2026-12-10T17:25:38.683349+00:00 — P6 uploaded and remotely verified smoke_P6-RQT-c100-quest8-s1_attempt1: 18 files.
+
+- 2026-12-10T18:24:30.607786+00:00 — TRAIN finished P6-T8F-tiny-quest8-s1 attempt=1: VALID; smoke_pass=False.

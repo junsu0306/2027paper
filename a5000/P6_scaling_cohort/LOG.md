@@ -925,3 +925,5 @@
 - 2026-12-10T17:18:06.517197+00:00 — Launching TRAIN P6-RQT-c100-quest8-vgg-s1 attempt=1 GPU=1.
 
 - 2026-12-10T17:18:19.919943+00:00 — P6 upload smoke_P6-RQT-c100-quest8-vgg-s1_attempt1 attempt 1 started.
+
+- 2026-12-10T17:18:43.290589+00:00 — P6 uploaded and remotely verified smoke_P6-RQT-c100-quest8-vgg-s1_attempt1: 18 files.

@@ -957,3 +957,5 @@
 - 2026-12-10T19:53:03.576543+00:00 — TRAIN finished P6-T8F-tiny-quest8-s2 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-10T19:53:04.300887+00:00 — Launching SMOKE P6-RTQ-tiny-quanti-s1 attempt=1 GPU=3.
+
+- 2026-12-10T19:53:14.403544+00:00 — SMOKE finished P6-RTQ-tiny-quanti-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.

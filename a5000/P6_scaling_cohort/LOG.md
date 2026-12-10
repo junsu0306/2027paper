@@ -6,3 +6,155 @@
 - 2026-12-10T10:58:59.678143+00:00 — Execution registration: P6 takes newly available capacity; preserve running P4 workers and pause remaining P4 wall allowance as in P5. Added source dispatch, native dataset registration, route audit, first-three failure gate, quotas and combined resource isolation. Nine CPU queue behavior tests passed before GPU work; source qualification remains pending.
 
 - 2026-12-10T10:59:03.322077+00:00 — P6 candidate plan_v1.json registered:431 slots,377 main/54 spare; catalog audit skips53 absent-path slots, no substitutes. All main groups precede spares. Frozen inputs hashed; no GPU clock started.
+
+- 2026-12-10T10:59:15.853411+00:00 — P6 CPU qualification start P6-QT-c100-ma8-s1 attempt001.
+
+- 2026-12-10T10:59:15.853669+00:00 — P6 CPU qualification start P6-QT-c100-ma4-s1 attempt001.
+
+- 2026-12-10T10:59:18.828600+00:00 — P6 CPU qualification PASS P6-QT-c100-ma8-s1: .
+
+- 2026-12-10T10:59:18.830467+00:00 — P6 CPU qualification start P6-QT-c100-tian4-s1 attempt001.
+
+- 2026-12-10T10:59:18.878494+00:00 — P6 CPU qualification PASS P6-QT-c100-ma4-s1: .
+
+- 2026-12-10T10:59:18.879611+00:00 — P6 CPU qualification start P6-QT-c100-quanti-s1 attempt001.
+
+- 2026-12-10T10:59:22.003926+00:00 — P6 CPU qualification PASS P6-QT-c100-tian4-s1: .
+
+- 2026-12-10T10:59:22.005374+00:00 — P6 CPU qualification start P6-QT-c100-quanti4-s1 attempt001.
+
+- 2026-12-10T10:59:25.310898+00:00 — P6 CPU qualification PASS P6-QT-c100-quanti-s1: .
+
+- 2026-12-10T10:59:25.312793+00:00 — P6 CPU qualification start P6-QT-c100-tian8-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:27.781229+00:00 — P6 CPU qualification PASS P6-QT-c100-quanti4-s1: .
+
+- 2026-12-10T10:59:27.782658+00:00 — P6 CPU qualification start P6-QT-c100-tian4-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:28.537156+00:00 — P6 CPU qualification PASS P6-QT-c100-tian8-vgg-s1: .
+
+- 2026-12-10T10:59:28.539071+00:00 — P6 CPU qualification start P6-QT-c100-quanti-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:31.103555+00:00 — P6 CPU qualification PASS P6-QT-c100-tian4-vgg-s1: .
+
+- 2026-12-10T10:59:31.104916+00:00 — P6 CPU qualification start P6-QT-c100-quanti4-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:33.368874+00:00 — P6 CPU qualification PASS P6-QT-c100-quanti-vgg-s1: .
+
+- 2026-12-10T10:59:33.370198+00:00 — P6 CPU qualification start P6-QT-c100-quest4-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:36.981616+00:00 — P6 CPU qualification PASS P6-QT-c100-quanti4-vgg-s1: .
+
+- 2026-12-10T10:59:36.983059+00:00 — P6 CPU qualification start P6-QT-gtsrb-ma4-s1 attempt001.
+
+- 2026-12-10T10:59:37.750180+00:00 — P6 CPU qualification PASS P6-QT-c100-quest4-vgg-s1: .
+
+- 2026-12-10T10:59:37.752087+00:00 — P6 CPU qualification start P6-QT-gtsrb-tian4-s1 attempt001.
+
+- 2026-12-10T10:59:40.505603+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-ma4-s1: .
+
+- 2026-12-10T10:59:40.506796+00:00 — P6 CPU qualification start P6-QT-gtsrb-quanti-s1 attempt001.
+
+- 2026-12-10T10:59:40.925979+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-tian4-s1: .
+
+- 2026-12-10T10:59:40.927920+00:00 — P6 CPU qualification start P6-QT-gtsrb-quanti4-s1 attempt001.
+
+- 2026-12-10T10:59:44.781515+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-quanti-s1: .
+
+- 2026-12-10T10:59:44.783342+00:00 — P6 CPU qualification start P6-QT-gtsrb-quest8-s1 attempt001.
+
+- 2026-12-10T10:59:45.356082+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-quanti4-s1: .
+
+- 2026-12-10T10:59:45.357839+00:00 — P6 CPU qualification start P6-QT-gtsrb-quest4-s1 attempt001.
+
+- 2026-12-10T10:59:49.059559+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-quest8-s1: .
+
+- 2026-12-10T10:59:49.061312+00:00 — P6 CPU qualification start P6-QT-c10-ma8-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:49.485038+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-quest4-s1: .
+
+- 2026-12-10T10:59:49.486752+00:00 — P6 CPU qualification start P6-QT-c10-ma4-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:52.435288+00:00 — P6 CPU qualification PASS P6-QT-c10-ma8-vgg-s1: .
+
+- 2026-12-10T10:59:52.437136+00:00 — P6 CPU qualification start P6-QT-c10-quanti-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:52.461814+00:00 — P6 CPU qualification PASS P6-QT-c10-ma4-vgg-s1: .
+
+- 2026-12-10T10:59:52.463566+00:00 — P6 CPU qualification start P6-QT-c10-quest8-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:56.139785+00:00 — P6 CPU qualification PASS P6-QT-c10-quest8-vgg-s1: .
+
+- 2026-12-10T10:59:56.144328+00:00 — P6 CPU qualification start P6-QT-gtsrb-tian4-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:57.264366+00:00 — P6 CPU qualification PASS P6-QT-c10-quanti-vgg-s1: .
+
+- 2026-12-10T10:59:57.266383+00:00 — P6 CPU qualification start P6-QT-gtsrb-quanti4-vgg-s1 attempt001.
+
+- 2026-12-10T10:59:59.370954+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-tian4-vgg-s1: .
+
+- 2026-12-10T10:59:59.373024+00:00 — P6 CPU qualification start P6-QT-gtsrb-quest8-vgg-s1 attempt001.
+
+- 2026-12-10T11:00:02.897154+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-quanti4-vgg-s1: .
+
+- 2026-12-10T11:00:02.899110+00:00 — P6 CPU qualification start P6-QT-gtsrb-quest4-vgg-s1 attempt001.
+
+- 2026-12-10T11:00:03.049918+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-quest8-vgg-s1: .
+
+- 2026-12-10T11:00:03.051776+00:00 — P6 CPU qualification start P6-QT-c10-quanti4-s1 attempt001.
+
+- 2026-12-10T11:00:06.875092+00:00 — P6 CPU qualification PASS P6-QT-gtsrb-quest4-vgg-s1: .
+
+- 2026-12-10T11:00:06.877092+00:00 — P6 CPU qualification start P6-QT-c10-quest8-s1 attempt001.
+
+- 2026-12-10T11:00:09.687418+00:00 — P6 CPU qualification PASS P6-QT-c10-quanti4-s1: .
+
+- 2026-12-10T11:00:09.689222+00:00 — P6 CPU qualification start P6-TQ-tiny-ma8-s1 attempt001.
+
+- 2026-12-10T11:00:11.003089+00:00 — P6 CPU qualification PASS P6-QT-c10-quest8-s1: .
+
+- 2026-12-10T11:00:11.007205+00:00 — P6 CPU qualification start P6-TQ-tiny-ma4-s1 attempt001.
+
+- 2026-12-10T11:00:13.016146+00:00 — P6 CPU qualification PASS P6-TQ-tiny-ma8-s1: .
+
+- 2026-12-10T11:00:13.018047+00:00 — P6 CPU qualification start P6-TQ-tiny-tian8-s1 attempt001.
+
+- 2026-12-10T11:00:14.281707+00:00 — P6 CPU qualification PASS P6-TQ-tiny-ma4-s1: .
+
+- 2026-12-10T11:00:14.283602+00:00 — P6 CPU qualification start P6-TQ-tiny-tian4-s1 attempt001.
+
+- 2026-12-10T11:00:16.092550+00:00 — P6 CPU qualification PASS P6-TQ-tiny-tian8-s1: .
+
+- 2026-12-10T11:00:16.093781+00:00 — P6 CPU qualification start P6-TQ-tiny-quest4-s1 attempt001.
+
+- 2026-12-10T11:00:17.607349+00:00 — P6 CPU qualification PASS P6-TQ-tiny-tian4-s1: .
+
+- 2026-12-10T11:00:17.609154+00:00 — P6 CPU qualification start P6-TB-tiny-plain-s1 attempt001.
+
+- 2026-12-10T11:00:20.071051+00:00 — P6 CPU qualification PASS P6-TQ-tiny-quest4-s1: .
+
+- 2026-12-10T11:00:20.072854+00:00 — P6 CPU qualification start P6-SQ-stl96-ma8-s1 attempt001.
+
+- 2026-12-10T11:00:21.184324+00:00 — P6 CPU qualification PASS P6-TB-tiny-plain-s1: .
+
+- 2026-12-10T11:00:21.186513+00:00 — P6 CPU qualification start P6-SQ-stl96-ma4-s1 attempt001.
+
+- 2026-12-10T11:00:23.295533+00:00 — P6 CPU qualification PASS P6-SQ-stl96-ma8-s1: .
+
+- 2026-12-10T11:00:23.296844+00:00 — P6 CPU qualification start P6-SQ-stl96-tian8-s1 attempt001.
+
+- 2026-12-10T11:00:24.310150+00:00 — P6 CPU qualification PASS P6-SQ-stl96-ma4-s1: .
+
+- 2026-12-10T11:00:24.312028+00:00 — P6 CPU qualification start P6-SQ-stl96-tian4-s1 attempt001.
+
+- 2026-12-10T11:00:26.571909+00:00 — P6 CPU qualification PASS P6-SQ-stl96-tian8-s1: .
+
+- 2026-12-10T11:00:26.573232+00:00 — P6 CPU qualification start P6-SQ-stl96-quest4-s1 attempt001.
+
+- 2026-12-10T11:00:27.786262+00:00 — P6 CPU qualification PASS P6-SQ-stl96-tian4-s1: .
+
+- 2026-12-10T11:00:27.788131+00:00 — P6 CPU qualification start P6-SB-stl96-fp60-s1 attempt001.
+
+- 2026-12-10T11:00:31.101363+00:00 — P6 CPU qualification PASS P6-SQ-stl96-quest4-s1: .
+
+- 2026-12-10T11:00:31.412643+00:00 — P6 CPU qualification PASS P6-SB-stl96-fp60-s1: .

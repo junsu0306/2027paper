@@ -359,3 +359,7 @@
 ## 2026-12-10T06:58Z — GPU 5 memory near the limit; one qa4 worker stopped
 - GPU 5 had 4 processes (2 v2.7, 1 baseline part 1, 1 baseline qa4) and about 550 MiB free, below the 1,024 MiB rule. I stopped its qa4 worker (3.5 GB).
 - Its in-progress claim is an orphan. A scheduler adds qa4 workers on GPU 4, 5 and 7 when the part-1 workers finish. When all baseline workers have exited, it removes claims without rows and runs a sweep worker per part. This avoids the E4 skipped-model problem.
+
+## 2026-12-10T07:05Z — SP1 launched (two-stage class search feasibility; user asked to check speed-up)
+- prediction_SP1.md committed before launch. 2 workers on GPU 4 and 7, next to the final run.
+- Screen-class candidates were checked first from the E3 rows: the target is in the screen top 20 for only 15/24 CIFAR-100 QCBs, so a short targeted pre-search is tested instead.

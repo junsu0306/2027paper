@@ -265,3 +265,9 @@
 - E4 140/168 rows. B1 34/168 models (267 rows).
 - B1 per view on CIFAR-100: SPD median 849 s, MM-BD 417 s, BAN 41 s. A CIFAR-100 model takes 25–90 min with 3 views. The "about 6 h" plan underestimated SPD on K = 100.
 - Change: when the E4 workers exit, an auto-launcher adds one B1 worker per GPU 3–7 (claim mode). GPU 6 then holds 2 B1 workers, within its cap. Reason: finish B1 sooner on GPUs freed by E4. No effect on results.
+
+## 2026-12-10T01:47:27Z — M1 launched (switch depth vs input / latent probes; user "진행해줘", next to E4)
+- prediction_M1.md and m1_depth.py committed (b7ce214) before launch.
+- 41 localized QCBs × states unit / comp / own × arms IN / L2 / L3.
+- Smoke run of 2 models in the scratchpad: about 2 min per CIFAR-10 model. Only the ASRs were viewed; both models are rerun.
+- One worker per GPU 3, 4, 5, 7, next to E4 and B1. GPU 6 is left out because it already holds 2 processes. Rows in runs/ST27_M1_20261210/results/. Expected about 1–1.5 h.

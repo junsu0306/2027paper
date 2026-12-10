@@ -733,3 +733,5 @@
 - 2026-12-10T14:01:54.576320+00:00 — T8 registration remotely verified (63 files). Reloading P6 scheduler for two-model priority; all existing workers preserved and original budget clock retained. CPU uploader briefly restarted because the direct check result appeared before START metadata; metadata is now complete and the watchdog recovered. Current transfer batch is retained; uploader reload will use extension accounting.
 
 - 2026-12-10T14:01:57.790778+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-10T14:01:57.829316+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

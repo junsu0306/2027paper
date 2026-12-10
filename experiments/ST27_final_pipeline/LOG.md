@@ -330,3 +330,13 @@
   - 4 diagram (D1–D6 decided);
   - 5.0 score with held-out images; 5.2 β .10 (user decision over the rule); 5.4 no refinement, input space; 5.5 held-out scoring; 5.6 D6 kept;
   - 9 limits (thin margins, target identification, BN-adaptive attacks); 10.1 / 10.3.
+
+## 2026-12-10T06:28Z — final_v27 replication check passed; final-run prediction committed; launch (user approved: "기존 탐지기는 정상 50개로 하고 진행해줘")
+- Replication on 3 design models (scratchpad; design models are not in the final cohort): final_v27 M vs E4 (β .10, S2).
+  - H-C10-Ma-8 97ae .5643 vs .5654: same state and class.
+  - B25-GTSRB-VGG PlainCE 3f02 .1585 vs .1661: same state; the class differs (a normal; top class unstable, as ST26 H1).
+  - B25-C100-VGG Ma W4A4 bb7c .2725 vs .2765: same state and class.
+  - |ΔM| ≤ .008, inside the GPU nondeterminism of ST24 P8 (median .026). The searched set differs at the rank-5 boundary in 2 models (screen recomputed vs E3 rows).
+  - Time: 830–1,440 s per model next to B1 (10 workers).
+- Final cohort: final_cohort.json, 1,004 models (bank 600 locked, QCB 235, QAT/control 128 / 24, APG 19); no design model (assertion).
+- Baselines part 1: 235 QCBs + 50 bank normals per cell (final_baselines.py, FB_PART=1). Part 2 (the other 50) later.

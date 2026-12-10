@@ -743,3 +743,5 @@
 - 2026-12-10T14:04:01.012264+00:00 — P6 upload registration_plan_v4 attempt 1 started.
 
 - 2026-12-10T14:04:37.974277+00:00 — P6 uploaded and remotely verified registration_plan_v4: 63 files.
+
+- 2026-12-10T14:05:02.221889+00:00 — Final T8 admission plan_v4 remotely verified; queue reload requested without worker signals. Maximum-reservation evidence saved in T8_MEMORY_EVIDENCE.json (attack-stage peak7054 MiB, reservation9216 MiB). Original P6 budget and two-worker/GPU limit retained; launch hold will release after healthy reload.

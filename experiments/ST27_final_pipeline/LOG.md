@@ -457,3 +457,4 @@
 
 ## 2026-12-10T13:10Z — TN1 stopped (17 rows). Note added to prediction_TN1.md (P1/P2 not judged; P3 holds, median 49.6 min).
 - 2026-12-10T13:10Z SP2c: second r18_layer2 worker on GPU 3 (TN1 stopped).
+- 2026-12-10T13:10Z SP2c: third r18_layer2 worker on GPU 6 (layer4 run finished).

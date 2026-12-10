@@ -351,3 +351,7 @@
 - P2 fails (ρ .048): the weak-backdoor explanation is dropped from FINAL 6.4.
 - P3 holds (Tian-8 86 %, Ma 35 %, QuEST 8 %).
 - SPD in the F view .889 against PlainCE (note for challenge 1). Details: analysis_B1.md.
+
+## 2026-12-10T06:47Z — Baseline addendum Q1 launched (FB_PART=qa4)
+- 84 quantization-trained benign evaluation models (24 controls, 60 4-bit QAT); 2 extra workers on GPU 3 and 5, same results directory and claims.
+- prediction_final.md section 6 committed before launch. The lock check still passes, since the file is committed and clean.

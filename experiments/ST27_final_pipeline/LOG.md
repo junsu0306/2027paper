@@ -396,3 +396,7 @@
 ## 2026-12-10T10:03Z — GPU 5 memory: qa4 baseline worker moved to GPU 7
 - GPU 5 had about 360 MiB free (3 processes) after the SP2 VGG workers were added. The qa4 baseline worker (container PID 37416, checked in /proc) was stopped and relaunched on GPU 7.
 - Its in-progress claim is an orphan. The baseline scheduler's final sweep removes orphan claims and reruns them.
+
+## 2026-12-10T10:15Z — TN1 launched (TinyImageNet check with final_v28.py; user: "빨리 해봐야겠는데")
+- prediction_TN1.md committed before (583cdac). 29 models; 5 workers (GPU 5 × 2, GPU 6 × 2, GPU 4 × 1).
+- Launched before the v2.8 smoke test finished, at the user's request for speed. If the smoke test shows a code error, TN1 is stopped and rerun.

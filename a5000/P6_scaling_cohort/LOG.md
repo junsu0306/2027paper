@@ -196,3 +196,5 @@
 - 2026-12-10T11:01:37.276809+00:00 — P6-TQ-tiny-quanti-s2 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T11:01:37.310761+00:00 — P6-TQ-tiny-quanti-s3 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T11:01:37.341685+00:00 — P6-TQ-tiny-quanti-s4 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.

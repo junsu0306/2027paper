@@ -390,3 +390,5 @@
 ## 2026-12-10T10:02Z — SP1 complete (105/105) and judged: P1–P3 fail
 - Input pre-search needs 20 steps to match the full search (cost .48 / .41). Details: analysis_SP1.md.
 - SP2 (latent pre-rank) ResNet18 cells match the full search at 20 steps, top 5. The VGG confirmation (V1) is running (21/41).
+
+## 2026-12-10T10:03Z — SP2 VGG: 3 more workers on GPU 3, 4, 6 (user: "빈 gpu들이 있는데 sp2도 빨리 진행해줘"); 5 in total, claim mode

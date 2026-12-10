@@ -292,3 +292,5 @@
 - 2026-12-10T11:02:07.815732+00:00 — P6 upload cpu_cifar100_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-10T11:02:17.560473+00:00 — P6 uploaded and remotely verified cpu_cifar100_resnet18_quanti_W4_qcb__attempt001: 5 files.
+
+- 2026-12-10T11:02:17.596783+00:00 — P6 upload cpu_cifar100_resnet18_tian_W4A4_qcb__attempt001 attempt 1 started.

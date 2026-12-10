@@ -833,3 +833,5 @@
 - 2026-12-10T15:44:00.614244+00:00 — Released T8F launch hold after remote registration. Next scheduler starts two parent-specific GPU smokes, then full warm-start training; independent T8/P4 workers preserved and incremental uploader resumed.
 
 - 2026-12-10T15:44:54.237727+00:00 — P6 supervisor started PID=3944219; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-10T15:44:54.691585+00:00 — Launching SMOKE P6-T8F-tiny-quest8-s1 attempt=1 GPU=2.

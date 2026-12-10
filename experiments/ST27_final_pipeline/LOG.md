@@ -340,3 +340,8 @@
   - Time: 830–1,440 s per model next to B1 (10 workers).
 - Final cohort: final_cohort.json, 1,004 models (bank 600 locked, QCB 235, QAT/control 128 / 24, APG 19); no design model (assertion).
 - Baselines part 1: 235 QCBs + 50 bank normals per cell (final_baselines.py, FB_PART=1). Part 2 (the other 50) later.
+
+## 2026-12-10T06:30:35Z — Final run launched
+- v2.7 (final_v27.py, V27_OPEN_BANK=1): 9 workers (GPU 3, 4, 5, 7 × 2; GPU 6 × 1). Rows in runs/ST27_FINAL_20261210/results/. Order: CIFAR-100 R18 first.
+- Baselines part 1 (final_baselines.py, FB_PART=1): 5 workers (GPU 3–7 × 1; GPU 6 = 2 in total). Rows in runs/ST27_FINALBL_20261210/results/.
+- B1 (design models) finished 168/168 before the launch; its analysis follows separately.

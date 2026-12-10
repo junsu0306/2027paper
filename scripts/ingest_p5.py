@@ -57,7 +57,7 @@ def readme(stage):
     sel = [r for r in recs if r["reason"] is None] or [r for _, r in P.placed(stage)]
     by = Counter((r["x"]["arch"], r["x"]["ds"]) for r in sel)
     skipped = Counter(r["reason"] for r in recs if r["reason"])
-    out = [f"### P5 PlainCE 평가용 정상 은행 (받은 날 {P.DATE}, 2027paper 요청, 잠금)", "",
+    out = [f"### 7.7 P5 PlainCE 평가용 정상 은행 (받은 날 {P.DATE}, 2027paper 요청, 잠금)", "",
            "- 2027paper `a5000/P5_plaince_bank/REQUEST.md`, run `P5_A5000_20261209_001` (2026-12-10T00:48Z 끝남, 작업자 63.5시간).",
            "- 주 6칸(CIFAR-10 / CIFAR-100 / GTSRB × ResNet18 / VGG16-BN) 칸마다 100개. 레시피는 하나(SGD lr .01, 모멘텀 .9, wd 5e-4, "
            "cosine, 40 epoch, batch 128, crop + 뒤집기)이고 씨드만 다릅니다. P4 V `plain`/`plain-vgg`와 같은 코드입니다.",

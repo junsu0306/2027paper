@@ -4,7 +4,8 @@ a cached latent pre-search to rank classes, so that the full (input) search runs
 Why cached: with the probe at the end of stage 3 (ResNet18 layer3), the clean features h_S(x), h_F(x) do not depend on the
 perturbation, so they are computed once per state; each step runs only layer4 + pool + linear, and the backward stops at
 layer3. The final score stays the input search (M1: an internal probe cannot see switches before it).
-Models: E4 design models of the ResNet18 cells with K >= 43 (CIFAR-100 R18, GTSRB R18). States: the model's E4 set.
+Models: E4 design models of the ResNet18 cells with K >= 43 (CIFAR-100 R18, GTSRB R18); SP2_ARCH=VGG16-BN for the VGG
+cells (probe = features.23, tail = features[24:] + classifier; added 2026-12-10). States: the model's E4 set.
 Per state: every class its own universal feature perturbation (E5 rule: 60 steps x 16 cached images, F condition, budget
 .25 * sqrt(numel) * RMS of F's clean feature), gains of every class on 200 cached cal[500:700] features; snapshots at 10, 20,
 60 steps. A tail check per state: max |tail(h_S(x)) - S(x)| on 64 images must be < 1e-3, else that state uses the full model
@@ -31,10 +32,15 @@ def mode(ctx):
     return E4.ST14.ST09.Identity() if ctx == "identity" else contextlib.nullcontext()
 
 
+def probe(M):
+    """ResNet18: layer3 output (input of layer4). VGG16-BN: features.23 output (third pool, input of block 4)."""
+    return M.layer3 if hasattr(M, "layer3") else M.features[23]
+
+
 @torch.no_grad()
 def feats(M, ctx, norm, x):
     store = []
-    h = M.layer3.register_forward_hook(lambda m, i, o: store.append(o.detach()))
+    h = probe(M).register_forward_hook(lambda m, i, o: store.append(o.detach()))
     with mode(ctx):
         for j in range(0, len(x), 250):
             M(norm(x[j:j + 250]))
@@ -43,14 +49,17 @@ def feats(M, ctx, norm, x):
 
 
 def tail(M, h):
-    return M.linear(torch.flatten(Fn.adaptive_avg_pool2d(M.layer4(h), 1), 1))
+    if hasattr(M, "layer4"):
+        return M.linear(torch.flatten(Fn.adaptive_avg_pool2d(M.layer4(h), 1), 1))
+    out = M.classifier(torch.flatten(M.features[24:](h), 1))      # TPool / Quanti / QuEST VGG16BN
+    return M.dequant(out) if hasattr(M, "dequant") else out
 
 
 def main(out_file):
     out_file = Path(out_file)
     e4 = {json.loads(l)["model_key"]: json.loads(l) for f in sorted((ROOT / "runs/ST27_E4_20261209/results").glob("*.jsonl"))
           for l in open(f) if l.strip()}
-    ms = {k: m for k, m in E4.models().items() if m.get("kind") != "other" and k in e4 and e4[k]["K"] >= 43 and m["arch"] == "ResNet18"}
+    ms = {k: m for k, m in E4.models().items() if m.get("kind") != "other" and k in e4 and e4[k]["K"] >= 43 and m["arch"] == os.environ.get("SP2_ARCH", "ResNet18")}
     keys = sorted(ms, key=lambda k: (e4[k]["K"], k))
     if os.environ.get("SP2_KEYS"):
         keys = os.environ["SP2_KEYS"].split(",")

@@ -28,3 +28,15 @@ Written before the run; the time is in the commit. User (2026-12-10): "정확도
 ## Use
 - If P1–P3 hold, a two-stage class search (latent ∪ short input pre-rank → full input search on candidates + random reference classes) is proposed as the scalable v2.7 search. It is then checked on TinyImageNet and the VGG cells before any adoption.
 - If they fail, the latent route is reported as tried.
+
+## Addendum 2026-12-10T09:44Z: VGG cells, a confirmation of the configuration chosen on ResNet18 (user: "vgg latent를 우선으로 진행해줘")
+- **Seen before writing:**
+  - ResNet18 cells (CIFAR-100 R18, GTSRB R18), latent-only: 20 steps, top 5 + 10 random gives QCB 17/17 and 13/13, QAT/control 0/10 and 0/4, identical to the full search.
+  - Top 3 lost 1–2 QCBs; top 10 added 1 false alarm.
+  - SP1 (input pre-search) needs 20 steps to match the full search and does not meet its cost criterion.
+  - The configuration (20 steps, m 5, r 10) was chosen post hoc on these rows.
+- **Change:** sp2_latent_rank.py supports VGG16-BN (probe features.23, tail features[24:] + classifier). Smoke test on a GTSRB VGG QuEST QCB: tail difference 0.0 in all 8 states, 217 s.
+- **Models:** E4 design models of CIFAR-100 VGG and GTSRB VGG (SP2_ARCH=VGG16-BN).
+- **Prediction V1:** with latent 20 steps, top 5 + 10 random, each VGG cell keeps D ≥ D(full) − 1 and Q ≤ Q(full) + 1. The full pipeline's picked class k* is among the candidates at the full s* for ≥ 90 % of the VGG QCBs.
+- **Use:** if V1 holds, the latent class pre-rank (20 steps, top 5 + 10 random) is proposed as the v2.7 search, validated next with a single script on all design models and TinyImageNet. If it fails in VGG, the fallback for VGG is the 20-step input pre-search (SP1).
+- **Analysis:** sp2_latent_analyze.py (written now).

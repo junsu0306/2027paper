@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:36:12.057652+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-ma8-s5",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/ma8/P4-NB2-tiny-ma8-s5/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/ma8/P4-NB2-tiny-ma8-s5/MANIFEST.csv": "ae19ec8e3040e93c22022948da15ff2384036ae4a08c47893f3c4a52ba758222",
+    "NB2/ma8/P4-NB2-tiny-ma8-s5/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/ma8/P4-NB2-tiny-ma8-s5/info.json": "5659c07318a112746e4ab393f8552fae811e0ac599efff8add9c69074d0c42db",
+    "NB2/ma8/P4-NB2-tiny-ma8-s5/slot_status.json": "272fa4bf2a23df7ebbc683cd10ed8e6448af4377325df89b84ad169dad36b85e"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

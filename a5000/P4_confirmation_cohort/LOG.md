@@ -5424,3 +5424,5 @@
 - 2026-12-10T11:35:03.384486+00:00 — P4 supervisor started PID=3855185; P2 dependency and all attempt/pilot/resource limits enforced.
 
 - 2026-12-10T11:36:03.854143+00:00 — P4 upload P4-NB2-tiny-ma8-s5 attempt 1 started.
+
+- 2026-12-10T11:36:12.059793+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ma8-s5: 5 files.

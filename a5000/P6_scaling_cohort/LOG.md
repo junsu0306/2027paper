@@ -166,3 +166,5 @@
 - 2026-12-10T11:01:36.651502+00:00 — P6 activated after CPU and remote registration checks, watch PID=3831282. Existing P4 workers preserved; P4 scheduler and uploader preserved; dynamic budget-pause support already loaded. P6 owns free capacity until generation completes.
 
 - 2026-12-10T11:01:36.755820+00:00 — P6 supervisor started PID=3831303; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-10T11:01:36.809870+00:00 — P6-QT-c100-quest8-s1 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.

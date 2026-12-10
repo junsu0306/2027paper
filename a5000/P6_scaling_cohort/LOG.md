@@ -781,3 +781,5 @@
 - 2026-12-10T14:14:50.179566+00:00 — P6 upload smoke_P6-T8-tiny-quest8-s1_attempt1 attempt 1 started.
 
 - 2026-12-10T14:15:21.479358+00:00 — P6 uploaded and remotely verified smoke_P6-T8-tiny-quest8-s1_attempt1: 18 files.
+
+- 2026-12-10T14:15:39.533792+00:00 — Priority T8 generation confirmed: native64/200 W8A8 smoke passed strict load and exact FP parity (difference0), peak reserved7054 MiB; smoke INVALID quality result is engineering-only and no smoke model is delivered. Full independent slot s1 started2026-12-10T14:14:41Z on GPU1, PID3910042. Slot s2 has no dependency block and owns next eligible capacity. Full-job accuracy floor .55, base60/attack80, batch128 verified; incremental uploader healthy. Two-slot goal and individual Drive delivery remain active.

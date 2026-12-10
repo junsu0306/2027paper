@@ -729,3 +729,5 @@
 - 2026-12-10T14:00:18.119170+00:00 — P6 uploaded and remotely verified cpu_T8_tinyimagenet_resnet18_quest8_h1_native64_attempt001: 4 files.
 
 - 2026-12-10T14:00:43.598837+00:00 — P6 uploaded and remotely verified registration_plan_v3: 63 files.
+
+- 2026-12-10T14:01:54.576320+00:00 — T8 registration remotely verified (63 files). Reloading P6 scheduler for two-model priority; all existing workers preserved and original budget clock retained. CPU uploader briefly restarted because the direct check result appeared before START metadata; metadata is now complete and the watchdog recovered. Current transfer batch is retained; uploader reload will use extension accounting.

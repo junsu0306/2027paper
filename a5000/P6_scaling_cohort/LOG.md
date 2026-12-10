@@ -302,3 +302,5 @@
 - 2026-12-10T11:02:36.209228+00:00 — P6 uploaded and remotely verified cpu_cifar100_vgg16bn_quanti_8bit+W4_qcb__attempt001: 5 files.
 
 - 2026-12-10T11:02:36.372857+00:00 — SMOKE finished P6-QT-c100-ma8-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-10T11:02:37.568667+00:00 — Launching TRAIN P6-QT-c100-ma8-s1 attempt=1 GPU=3.

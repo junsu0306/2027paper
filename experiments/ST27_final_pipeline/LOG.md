@@ -510,3 +510,12 @@
 ## 2026-12-10T15:53Z — AL1 finished (analysis_AL1.md): the Tiny QuEST switch is the 4-bit rounding at layer1's inputs (5/6, only-layer1 ASR .85-.96), not the image quantizer (AL-P1 fails). NI1: 4/6 Tiny QuEST done, all <= .11 in noise-at-inference states, so NI-P1 (>= 4/6) cannot hold; last 2 finishing.
 
 ## 2026-12-10T16:03Z — NI1 finished (15 rows): NI-P1 fails. TD3 launched (prediction_TD3.md): 3 workers (GPU 3, 6, 7).
+
+## 2026-12-10T16:05Z — U1 P1 decided: fails (latent arm not adopted, as registered)
+- **Design cells:** 157/168 latent rows; the rest are GTSRB (in progress, plus one orphan).
+- **CIFAR-100 VGG is complete and adds 2 QAT / control alarms** (QAT-W4A4-EFRAP ×2, both in state N at features.23, class 39), against the per-cell bound of +1. So P1 fails, whatever the remaining GTSRB rows show.
+- **Added alarms so far:** 4 (C100 R18 +1, C100 VGG +2, GTSRB VGG +1, provisional). No detection gain at 32 × 32: union D equals input D in every cell.
+- **Use, as registered:** the latent arm is not adopted. The Tiny part (P2 / P3) cannot change the decision.
+  - The Tiny v2.8 runs are stopped after their current models (graceful stop). The Tiny latent arm is not started.
+  - The design latent rows finish for the record.
+- **Observation for a possible future registration:** the latent alarms sit on recurring natural-shortcut classes in state N (CIFAR-100 VGG PlainCE: classes 22 and 39). A per-(state, class) normal baseline is a candidate fix; it is not tested.

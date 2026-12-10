@@ -5263,3 +5263,5 @@
 - 2026-12-09T23:41:16.630249+00:00 — P4 upload P4-NB2-tiny-quest4-s2 attempt 1 started.
 
 - 2026-12-09T23:42:09.362254+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-quest4-s2: 121 files.
+
+- 2026-12-10T00:48:23.724406+00:00 — Launching SMOKE P4-NB2-tiny-tian8-s1 attempt=1 GPU=0.

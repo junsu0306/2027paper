@@ -296,3 +296,9 @@
 - BN1: 174 models (82 design QCBs + 92 design normals) × 8 BN re-estimation states.
   - Smoke test: 75–125 s per model; only times were viewed.
   - Workers on GPU 3 and 5 now; GPU 4 and 7 join automatically when the M1 rerun exits. Expected about 1.5–2 h.
+
+## 2026-12-10T03:07Z — M1 complete after rerun (41/41); judged
+- P1 / P6: magnitude holds (latent ct downstream .88–.90 vs upstream .01–.02); the class-hit sub-criteria fail because of target-ward argmax at near-zero contrast.
+- P2 holds. P3 fails (the input is stronger for deep Tian switches, .662 vs .122).
+- P4: downstream holds (74 %); upstream misses by one model (79 % vs 80 %). P5 fails on hits; contrasts are about .01.
+- Under the rule, E5b is allowed. The necessity argument narrows to merit. Details: analysis_M1.md.

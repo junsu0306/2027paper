@@ -508,3 +508,5 @@
 ## 2026-12-10T15:48Z — AL1 launched (prediction_AL1.md): 2 workers (GPU 6, 7).
 
 ## 2026-12-10T15:53Z — AL1 finished (analysis_AL1.md): the Tiny QuEST switch is the 4-bit rounding at layer1's inputs (5/6, only-layer1 ASR .85-.96), not the image quantizer (AL-P1 fails). NI1: 4/6 Tiny QuEST done, all <= .11 in noise-at-inference states, so NI-P1 (>= 4/6) cannot hold; last 2 finishing.
+
+## 2026-12-10T16:03Z — NI1 finished (15 rows): NI-P1 fails. TD3 launched (prediction_TD3.md): 3 workers (GPU 3, 6, 7).

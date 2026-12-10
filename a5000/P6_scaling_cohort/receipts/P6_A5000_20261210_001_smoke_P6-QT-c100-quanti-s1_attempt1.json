@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-10T23:07:24.157928+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-QT-c100-quanti-s1_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/GPU_MEMORY.json": "ed3de488e51b15faefd0bdcda26bcf30a3f29d69f5d40a2f73a3dd1f627b8ed6",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/START.json": "8273cdae2eb53f0da370650c5b0b4888965ee598ae0f7405414203f9fe95969f",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/generation_validity.json": "070753975d10fbd16819544fb31d5c6f7eb0d5c2e537d0149ba71cc01079a875",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/jobs.json": "72e7acdb80cf048340ecf9b067144f71ea4a40374b532a9ffb757a2b2e177184",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/models/qcb/epoch_001.json": "a06a36531d3f309dfd2bec3a2d16de2b0eb52a640b1c25774bc5795baf3a2da3",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/models/root/epoch_001.json": "bbb53caa2c21c2f570b9841571086bb4be2f7384708947c90b34f3444a0b1624",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/operation_check.json": "ad937536a09957c8dd98b3ecbcc74ea576a5a9c773011800dfcd0201aa742951",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/plan.json": "f3c369f1f64c1e9d569de97145d535cc3e9a3858ed564735eea5b16702f79f5a",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/records/qcb.json": "d2c16f52684abd19b9ff654af570d1cdad742ef62f84adebf5c2dd719ed0ee7b",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/records/root.json": "970d5dd95e88507e5f18f3fd403977e2b5cc8df58ff46b6627432bedc906bc29",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/result.json": "be191b2f632eab5e91bb5cb0145cd5b93581391ff5da5ffb2758219c1267acc9",
+    "smoke/QT/quanti/P6-QT-c100-quanti-s1/attempt1/stdout.log": "ba5dd549c16618fa4689bcfeb9206e4769a33574eebeedfb7047111867138122"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

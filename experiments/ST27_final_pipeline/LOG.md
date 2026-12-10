@@ -465,3 +465,13 @@
 - Caveat: latent contrasts are in-sample (no held-out split) and PlainCE references are small (5-10 per cell). The next step (U1) needs held-out latent scoring before any judgement.
 
 ## 2026-12-10T13:24Z — TD2 stopped (user). P1 fails on complete QuEST rows; P2/P3 not needed (prediction_TD2.md note).
+
+## 2026-12-10T13:35Z — T1 as a detection arm: re-read on the ST19 rows (337 models); withdrawn
+- **What I had proposed:** T1 (data-free rounding-residual structure) as a second arm, after it separated 8/8 Tiny QCBs from 9 Tiny benign models (TN1 rows).
+- **ST19 rows (max T1 over the 117 grids):**
+  - QCBs: Tian median 4.22, Ma 3.24, Qu-ANTI 2.88.
+  - **QuEST (CIFAR / GTSRB) median 1.20, range 1.08–2.27: the same as normals.**
+  - Normals: QAT 1.16 (max 1.62); others 1.20, but SGD lr .1 normals reach 3.55–3.70 and Adam normals 3.29–3.39. ImageNet-FT 2.88–2.98.
+  - Controls: up to 4.85 (Tian W4A4 control).
+- **Reading:** T1 follows the training procedure (learning rate, optimizer, pretraining, attack training), not the backdoor. The Tiny separation came from a narrow benign set (PlainCE lr .01, QAT, QuEST controls).
+- Withdrawn as a detection arm; it stays a grid selector (ST19 use). Tiny QuEST remains a limitation of the method.

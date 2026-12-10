@@ -277,3 +277,15 @@
 - Cause (my error): at 13:39Z I removed the orphan claims left by the killed second workers. The surviving workers had already passed those positions in their key loop and never return, so nobody picked the models up again.
 - Fix: 3 new E4 workers in claim mode on GPUs 4, 6, 7 (GPU 6: B1 + E4 = 2). Code and settings unchanged. Expected about 1.5 h for 5 CIFAR-100 QCBs.
 - The B1 boost (second B1 worker per GPU) still waits until every E4 worker exits.
+
+## 2026-12-10T02:37:12Z — M1 first run complete; hook bug in 24 models; fix and rerun
+- First run: 41/41 rows at 02:34:50Z. m1_analyze.py was run on all rows.
+- Bug: the 24 qnnpack8 ResNet18 models had latent-arm gains of exactly 0 in every state.
+  - Their replica class FusedResNet18 calls block.conv1 / block.shortcut directly and never calls the block modules, so the forward hook on blocks.5 / blocks.3 never fired.
+  - The latent perturbation went into F but not into S. Under the F condition the gain is then exactly 0.
+  - Affected: Tian-8 batch1 4, CIFAR-100 4, GTSRB 4, E08 orig / actquant / alllayers 12. Other replicas (CIFARResNet18 copies, VGG) call their stage modules and are unaffected. IN never uses hooks.
+- Fix (m1_depth.py hook_probe):
+  - In a fused replica the stage-l output feeds exactly the next block's conv1 and shortcut, so v is added to both inputs with pre-hooks (prepend, before a deployed model's activation quantizer).
+  - Check on E08-Tian-orig__s1: F with v at layer3 / layer2 vs the fused FP32 replica with the pre-hooks, max logit difference 9e-6 / 1e-5, argmax agreement 1.000. In the deployed model the hook changes logits (.76).
+- Rerun: the 24 rows moved to runs/ST27_M1_20261210/results_hookbug_firstrun/ (claims removed). 4 workers on GPU 3, 4, 5, 7. The prediction is unchanged.
+- Seen before the rerun: every arm of the 17 unaffected models and the IN arm of the 24. In the first-run table the latent arms of the 24 read 0.000, invalid.

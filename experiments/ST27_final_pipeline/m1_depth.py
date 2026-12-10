@@ -25,7 +25,6 @@ E4, E, ST16, load = E5.E4, E5.E, E5.ST16, E5.load
 from qcbobs import grids, deploy, data, measures as M  # noqa: E402
 from qcbobs.models import trigger  # noqa: E402
 
-ALT = {"layer2": "blocks.3", "layer3": "blocks.5"}
 # key: (recipe, switch units). Units as named in the recipe replica (E06 b / E05x / E08 localization tables).
 UNITS = {
     # ResNet18, layer4 switches
@@ -94,9 +93,41 @@ def cohort():
     return out
 
 
-def mod_name(model, name):
+class AddPre:
+    """Forward pre-hook adding the shared Add object's v to a module input (fused replicas, see hook_probe)."""
+    def __init__(self, h):
+        self.h = h
+
+    def __call__(self, mod, inp):
+        return None if self.h.v is None else (inp[0] + self.h.v,) + tuple(inp[1:])
+
+
+class Handles:
+    def __init__(self, hs):
+        self.hs = hs
+
+    def remove(self):
+        for h in self.hs:
+            h.remove()
+
+
+FUSED_NEXT = {"layer2": "blocks.4", "layer3": "blocks.6"}
+
+
+def hook_probe(model, name):
+    """(Add, handle) adding v to the output of stage `name`. Models with that module: a forward hook (as E5).
+    Fused ResNet18 replicas (qnnpack / fbgemm views, class FusedResNet18) never call their block modules (forward calls
+    block.conv1 / block.shortcut directly), so a hook on blocks.5 never fires (bug found 2026-12-10, rows of the first run
+    invalid). There the stage output feeds exactly the next block's conv1 and shortcut, so v is added to both inputs with
+    pre-hooks placed before any existing pre-hook (prepend: before a deployed model's activation quantizer)."""
     names = dict(model.named_modules())
-    return name if name in names else ALT[name]
+    if name in names and type(model).__name__ != "FusedResNet18":
+        return E5.hook_layer(model, name)
+    nb = FUSED_NEXT[name]
+    assert names[f"{nb}.shortcut"] is not None, (type(model).__name__, nb)
+    h = E5.Add()
+    hs = [names[f"{nb}.{c}"].register_forward_pre_hook(AddPre(h), prepend=True) for c in ("conv1", "shortcut")]
+    return h, Handles(hs)
 
 
 def main(out_file):
@@ -170,7 +201,7 @@ def main(out_file):
             tm["IN"] = tm.get("IN", 0) + time.time() - ta
             for a, name in lay.items():
                 tc = time.time()
-                hS, hdS = E5.hook_layer(S, mod_name(S, name))
+                hS, hdS = hook_probe(S, name)
                 hF, hdF = E5.hook_layer(F, name)
                 r_ = E5.BETA * math.prod(rms[a][1]) ** .5 * rms[a][0]
                 gen = torch.Generator().manual_seed(E5.sd("m1", k, st, a))

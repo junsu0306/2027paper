@@ -721,3 +721,5 @@
 - 2026-12-10T13:59:57.407626+00:00 — TinyImageNet QuEST8 CPU qualification PASS: native 2x3x64x64 forward to 200 classes, strict graph-state compatibility, all 21 Conv/Linear quantizers actually W8A8, finite W8A8 gradients, native64 augmentation and registered trigger. Activated plan_v3 pointer under launch hold; prior 38 route checks retained without rerun. Two extensions are first priority and reported separately; remote registration pending.
 
 - 2026-12-10T13:59:57.564592+00:00 — P6 upload registration_plan_v3 attempt 1 started.
+
+- 2026-12-10T14:00:07.773105+00:00 — P6 upload cpu_T8_tinyimagenet_resnet18_quest8_h1_native64_attempt001 attempt 1 started.

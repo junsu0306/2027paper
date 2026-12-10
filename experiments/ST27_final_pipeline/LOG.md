@@ -439,3 +439,5 @@
 - Each TN1 worker stops after the model it is on (graceful_stop.py in the scratchpad). At the stop, 8 rows are done and 8 models are in progress: PlainCE s5, s6, s8; QAT-IAO s3, s5; QCB ab5b, c6e8, NB2 ma8-s1.
 - Why: the first rows already show weak Tiny detection. TD1 diagnoses the cause. If the method changes for Tiny, TN1 numbers have to be measured again.
 - TN1 P1 and P2 are not judged (incomplete cohort). P3 (time) can be read from the finished rows. A dated note goes into prediction_TN1.md when the workers have stopped.
+
+## 2026-12-10T12:21Z — SP2c launched (prediction_SP2c.md, 194e1f4): one worker per position (r18_layer2 GPU 7, r18_layer4 GPU 6, vgg_43 GPU 3). GPU 5 had 760 MiB free (< 1,024 MiB rule): TD1 worker p5b stopped and replaced by p6a on GPU 6; its in-progress model is an orphan claim for the end sweep.

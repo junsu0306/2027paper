@@ -5176,3 +5176,5 @@
 - 2026-12-10T00:59:33.895875+00:00 — P5 uploaded and remotely verified campaign_complete: 1 files.
 
 - 2026-12-10T00:59:33.957480+00:00 — P5 all slot artifacts, group manifests and final campaign summary remotely verified.
+
+- 2026-12-10T02:29:13.151089+00:00 — Final P5 observation at2026-12-10T02:27:14Z: PC600/600 VALID, all first attempt; PCX30 unused SKIPPED_CONDITION. All600 models, all slot artifacts, both group manifests and campaign summary remotely verified at00:59:33Z. Generation completed00:48:21Z (11h34m40s,63.54 worker-hours); P4 queue automatically resumed then. Audited600 production metadata records:40 epochs and registered SGD settings, hold flags and no detector/reserved-role evaluation. Prediction1/2/4 met; prediction3 within±.02 for the two published CIFAR100 historical medians, other four receiver comparisons pending. P4 now269 new VALID all verified,5 active and43 waiting; forecast centers Dec13 afternoon with broader tail to Dec14. See analysis.md.

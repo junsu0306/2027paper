@@ -624,3 +624,5 @@
 - 2026-12-10T11:21:47.732169+00:00 — P6 uploaded and remotely verified cpu_stl10native_resnet18_tian_8bit_qcb__attempt001: 5 files.
 
 - 2026-12-10T11:21:47.774682+00:00 — P6 upload cpu_stl10native_resnet18_tian_W4A4_qcb__attempt001 attempt 1 started.
+
+- 2026-12-10T11:21:51.133319+00:00 — Launching TRAIN P6-QT-c100-ma8-s2 attempt=1 GPU=1.

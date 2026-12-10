@@ -384,3 +384,5 @@
 - Note for limits: activation-quantized state outputs depend slightly on batch size; the pipeline always evaluates in batches of 250.
 
 ## 2026-12-10T09:44Z — SP2 VGG launched (addendum V1 committed first); 2 workers on GPU 5 and 7
+
+## 2026-12-10T09:50Z — GPU 6 cap lifted (user: "6번 gpu도 다른 gpu들이랑 똑같이 사용해도 괜찮아"); CLAUDE.md updated

@@ -246,3 +246,5 @@
 - 2026-12-10T11:01:38.159955+00:00 — P6-SQ-stl96-quanti-s6 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T11:01:38.192354+00:00 — P6-SQX-stl96-quanti-s1 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T11:01:38.226944+00:00 — P6-SQ-stl96-quanti4-s1 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.

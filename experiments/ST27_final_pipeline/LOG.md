@@ -423,3 +423,4 @@
 - TN1 first 4 rows (QCBs): Tian cfad M .428 (k* = target), Tian 03fb .068 (k* = target), QuEST 5dff .437 (k* 95, target 86), QuEST 7297 .224 (k* 161, target 12). Per model 2,910–3,573 s on shared GPUs: screen 1,457–1,657 s, rank 281–465 s, search 500–777 s. No judgment before the PlainCE rows exist.
 
 ## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 
+## 2026-12-10T11:28Z — SP2b finished (41 rows; the GPU 3 worker's OOM claim swept). R1 fails on coverage (11/13 < 90 percent); D/Q unchanged. Rule 'input of the final stage' not adopted for VGG; analysis_SP2.md section SP2b.

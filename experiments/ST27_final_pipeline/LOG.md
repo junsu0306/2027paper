@@ -431,3 +431,6 @@
 - Each running final_baselines.py worker (fb_p3, fb_p5, fb_p7, fbqa4_m4, fbqa4_m6) is stopped right after it writes the model it is on (fb_graceful_stop.py, in the scratchpad). The watcher lists the orphan claims; remove them before resuming.
 - Progress at the stop: about 35/619 models with rows. Resume later with part 1, qa4 and part 2, and with a final sweep.
 - Also stopped the stale ST25 cell waiter (wait25cell.py, running since 12-09) and the old v27/baseline crash watcher.
+
+## 2026-12-10T11:48Z — TD1 launched (prediction_TD1.md + amendment 161aa69): 3 workers (GPU 5 x2, GPU 4); 10 Tiny QCBs, 6 CIFAR-100 reference QCBs, 3 Tiny + 2 CIFAR-100 PlainCE. Smoke (scratchpad) found collapsed max-ASR states; s_on now = argmax true-trigger gain.
+- Baselines: fb_p3 and fb_p5 stopped after their model at 11:39Z (graceful stop).

@@ -105,3 +105,9 @@ Written before the run; the time is in the commit.
 - **Use:**
   - If Q1 holds: "existing detectors confuse quantization training with a backdoor" is written with these evaluation numbers.
   - If SPD stays ≤ .10 on both groups, the design-model observation is reported as not reproduced.
+
+## 7. Dated note 2026-12-10T07:02Z: final_v27.py stores per-class screen gains (no result change)
+- final_v27.py now calls screen_full: the same code, seeds and numbers as E4.screen_normal, plus the per-class screen gains of all 127 states ("screen_g").
+- Reason: the class-candidate speed-up (user: "모델당 2시간은 너무 오래 걸리는데 개선 가능성을 확인해 봐") can then be evaluated on every final row without re-measurement.
+- The v2.7 workers are restarted with this code once the models in progress finish. Rows written before the restart lack screen_g; their screen gains are recomputed with the same seeds if needed.
+- The scoring and every measure of sections 1–6 are unchanged.

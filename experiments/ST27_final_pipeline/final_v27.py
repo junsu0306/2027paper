@@ -48,6 +48,26 @@ def models():
     return ms
 
 
+def screen_full(k, sp, F, norm, xo, yo, xm, ym, K, dev):
+    """E4.screen_normal (same code, seeds and numbers) that also returns the per-class screen gains of every state
+    (added 2026-12-10 07:0xZ, diagnostics only: lets class-candidate search be evaluated on the final rows)."""
+    nne = [int((ym != j).sum()) for j in range(K)]
+    out, g_all = {}, {}
+    for s in list(sp.W) + list(sp.A) + ["N", "Bfp"]:
+        S, ctx = sp.make(s)
+        with torch.no_grad():
+            a, f = E4.clean_pred(S, ctx, F, norm, xm.to(dev))
+            y = ym.to(dev)
+            base = torch.bincount(a[(f == y) & (a != y)], minlength=K).tolist()
+        hit = E4.E3.screen(S, ctx, F, norm, xo, yo, xm, ym, K, dev, E4.E3.seed_of(k, s), "U")["hit_all"]
+        g = [(h - b) / max(n, 1) for h, b, n in zip(hit, base, nne)]
+        out[s] = E4.contrast(g)
+        g_all[s] = [round(v, 5) for v in g]
+        del S
+        torch.cuda.empty_cache()
+    return out, g_all
+
+
 def m_score(per, states):
     import statistics
     s_star = max(states, key=lambda s: E4.contrast(per[s]["gsel"])[0])
@@ -89,7 +109,7 @@ def main(out_file):
         yo, ym, yh = (E._labels(F, norm, x, dev) for x in (xo, xm, xh))
         sp = ST16.Space(F, norm, idef, dev)
         tm = {}
-        scr = E4.screen_normal(k, sp, F, norm, xo, yo, xm, ym, K, dev)          # D3 screen, E3 code and seed rule
+        scr, scr_g = screen_full(k, sp, F, norm, xo, yo, xm, ym, K, dev)       # D3 screen, E3 code and seed rule
         tm["screen"] = time.time() - t0
         top5 = sorted(scr, key=lambda s: -scr[s][0])[:5]
         t1 = ST19.grid_t1(F, k)
@@ -121,7 +141,7 @@ def main(out_file):
                "dataset": m["dataset"], "arch": m["arch"], "data_dir": m["data_dir"], "K": K, "target": info.get("target"),
                "mech_seen": m.get("mech_seen", False), "M": round(M, 5), "k_star": k_star, "s_star": s_star,
                "hit_target": (k_star == info.get("target")) if info.get("target") is not None else None,
-               "screen": {s: [round(v[0], 5), v[1]] for s, v in scr.items()}, "set": states,
+               "screen": {s: [round(v[0], 5), v[1]] for s, v in scr.items()}, "screen_g": scr_g, "set": states,
                "t1": {n: float(v) for n, v in t1.items()}, "states": per, "beta": BETA, "sec": tm, "sec_total": time.time() - t0}
         out.write(json.dumps(row) + "\n"); out.flush()
         print(k[:50], m.get("role"), K, f"M {M:.3f} k* {k_star} ({s_star[:28]})", f"{round(row['sec_total'])} s",

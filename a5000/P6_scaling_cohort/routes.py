@@ -1,0 +1,15 @@
+"""P6 mappings to existing frozen recipes; unsupported cells have no substitute."""
+
+
+def cell_for(slot,catalog):
+    if slot['role']=='normal':
+        return {'route':'normal','detector_architecture_id':'s_resnet18_v1',
+                'preprocessing_id':slot['dataset']+'_v1','peak_mib':slot['peak_mib'],'wall_s':36*3600}
+    if slot['family']=='quanti' and slot['image_size']!=32:
+        raise NotImplementedError('No registered native-resolution Qu-ANTI path: frozen source crops32 and uses CIFAR-size graph; no resized substitute')
+    bits={'8bit+W4':'dual','W4':'W4A4'}.get(slot['bits'],slot['bits'])
+    return catalog.cell(slot['family'],bits,slot['dataset'],slot['arch'])
+
+
+def priority(slot):
+    return (bool(slot.get('spare',False)),slot['priority'],slot['registration_index'])

@@ -289,3 +289,10 @@
   - Check on E08-Tian-orig__s1: F with v at layer3 / layer2 vs the fused FP32 replica with the pre-hooks, max logit difference 9e-6 / 1e-5, argmax agreement 1.000. In the deployed model the hook changes logits (.76).
 - Rerun: the 24 rows moved to runs/ST27_M1_20261210/results_hookbug_firstrun/ (claims removed). 4 workers on GPU 3, 4, 5, 7. The prediction is unchanged.
 - Seen before the rerun: every arm of the 17 unaffected models and the IN arm of the 24. In the first-run table the latent arms of the 24 read 0.000, invalid.
+
+## 2026-12-10T02:53:57Z — BN1 launched; A1 waits for E4 (user "진행해줘")
+- prediction_BN.md, bn1_noise_curve.py and a1_bn_ablation.py committed (7381a42) before launch.
+- A1 is no-GPU; it runs on the E4 rows once E4 is complete.
+- BN1: 174 models (82 design QCBs + 92 design normals) × 8 BN re-estimation states.
+  - Smoke test: 75–125 s per model; only times were viewed.
+  - Workers on GPU 3 and 5 now; GPU 4 and 7 join automatically when the M1 rerun exits. Expected about 1.5–2 h.

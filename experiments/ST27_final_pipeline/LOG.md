@@ -530,3 +530,5 @@
 - 2026-12-10T16:40Z U1: 4 more latent workers (GPU 3, 5, 6, 7) for the Tiny part (TD3 stopped).
 
 ## 2026-12-10T17:05Z — U1 stopped (design complete; Tiny moved to the v2.9 validation, user).
+
+## 2026-12-10T17:11Z — v2.9 chain started (user away; prediction_V29.md, 32f33a2): smoke check, then Tiny run, then design run, sweeps, analysis tables, local commits. GPUs 3-7 only.

@@ -5312,3 +5312,5 @@
 - 2026-12-10T11:25:59.303260+00:00 — Applied 06407bd5: 25 unstarted NB2 TinyImageNet normal slots recorded SKIPPED_CANCELLED; no running worker signalled. Original 347 identities retained; generation reporting denominator becomes 322. P6 queue reassignment implementation in progress.
 
 - 2026-12-10T11:26:08.184984+00:00 — P4 upload P4-NB2-tiny-adam-s4 attempt 1 started.
+
+- 2026-12-10T11:26:16.247283+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-adam-s4: 5 files.

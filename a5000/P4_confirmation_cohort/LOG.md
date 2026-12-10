@@ -5297,3 +5297,5 @@
 - 2026-12-10T09:06:53.195317+00:00 — TRAIN finished P4-NB2-tiny-tian8-s1 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-10T09:06:54.520612+00:00 — Launching TRAIN P4-NB2-tiny-tian8-s1 attempt=2 GPU=0.
+
+- 2026-12-10T10:24:44.046712+00:00 — 2026-12-10T10:23:40Z progress snapshot: P5 remains600/600 VALID and remotely verified. P4 now270 new VALID all remotely verified (+1 since11:27 KST),300/347 terminal including10 P3 references and20 exhausted/skipped;5 active TinyImageNet attempts and42 waiting. GPUs99–100% utilized with registered memory limits. Tiny Ma seed3 passed; Tiny Tian seed1 attempt1 was INVALID (quantized ASR .6457 below .8 and switch gap below .7), now attempt2; MB CIFAR10 QuEST control attempt2 NO_VALID_CHECKPOINT, final allowed attempt waiting for resources. Watch/supervisor/uploader alive, no auth failure or valid-model upload backlog. Immutable STATUS_20261210T102340Z.json and SECTOR_FORECAST_20261210T102340Z.json saved under run/progress. Operational forecast center64.94h remaining (Dec13 midday KST), wider tail to Dec14; nominal budget-exceed field is not used because it omits the closed P5 wall pause. No settings changed.

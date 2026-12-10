@@ -502,3 +502,5 @@
 - **Fix:** kind.startswith("QCB"); the registered lists said "all 6 Tiny QuEST W4A4 in Data". The finished rows are kept, and the missing 4 run now.
   - NI1: 1 worker on GPU 5.
   - LA1: 1 worker on GPU 4. The U1 latent worker on GPU 4 was stopped for memory; its in-progress model is an orphan claim, to be swept before the U1 latent run ends.
+
+## 2026-12-10T15:47Z — LA1 stopped (uninformative: latent ~0 for all models in A4 states). NI1 finishing its last 3 models. AL1 (activation-quantizer localization) next.

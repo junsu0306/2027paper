@@ -23,3 +23,9 @@ Written 2026-12-10T14:35Z, before any LA1 row. User (2026-12-10): "정확한 반
 ## Use
 - If LA-P1 holds: activation rounding becomes a component with its own always-searched representative, chosen by a stated rule rather than by naming A4 iao. Then the full pipeline is tested on the design models and the Tiny cohort (registered separately).
 - If it fails: Tiny QuEST is confirmed as a limitation (switch upstream of every latent probe, and not reachable by the input search).
+
+## Note 2026-12-10T15:47Z (stopped; user: "필요 없으면 필요 없는 걸 종료하고 진행해 줘")
+- LA1 stopped with 6 rows: Tiny QuEST NB2 s1 and s2; controls ×2; QAT ×2.
+- In the A4 states the held-out latent contrast is about 0 for every model, benign included (−.006 to .040), and the target ranks 57–186.
+- So the latent arm moves nothing in fully activation-quantized states. LA1 cannot locate the switch, and LA-P1 is not judged.
+- The location question goes to AL1: true-trigger ASR with 4-bit activation quantization enabled at single quantizers.

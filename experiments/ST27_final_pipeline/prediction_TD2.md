@@ -41,3 +41,12 @@ Written 2026-12-10T12:44Z, before any TD2 row. User (2026-12-10): "td1은 거의
   - Tiny QuEST is reported as a limitation. Mechanism: a first-layer, 4-bit activation-rounding switch at 64 × 64 that the STE gradient cannot follow.
   - z16 says whether an exact-forward search would help, at its cost.
 - Rows: runs/ST27_TD2_20261210/results.
+
+## Addendum 2026-12-10T12:51Z (before the analysis; 3 early rows set aside unread for judgement)
+- **OOM fix:** a worker died of OOM in z16, which put 512 Tiny images through S in one batch. z16 now evaluates in fixed chunks of 128 images, the same for every model.
+  - Activation-quantized states are sensitive to batch size, so all rows are rerun with the fixed chunking.
+  - The 3 rows written before the fix are in results/superseded/ and are not used.
+- **VGG added** (user: "다른 구조에 악영향을 끼칠 가능성은 없는 거야?"):
+  - CIFAR-100 VGG QuEST W4A4 cc79 in its E4 s* with its target (a reference QCB).
+  - CIFAR-100 VGG PlainCE ×2, QAT-W4A4-EFRAP ×1 and control ×1 as normals.
+  - P2 and P3 are judged on ResNet18 as registered; the VGG rows are reported next to them, with the same bounds.

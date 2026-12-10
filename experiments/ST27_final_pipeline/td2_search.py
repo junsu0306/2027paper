@@ -29,9 +29,12 @@ DS = QD._ds()
 SM = 10 if os.environ.get("TD2_SMOKE") == "1" else 1
 CONFIGS = {"b0": ("ste", None, 60), "p16": ("ste16", None, 60), "s03": ("soft", .3, 60), "s01": ("soft", .1, 60),
            "s03L": ("soft", .3, 300), "z16": ("zo16", None, 150)}
-BETA, NIMG, NDIR, BASE = .10, 16, 16, 16
+BETA, NIMG, NDIR, BASE, ZO_CHUNK = .10, 16, 16, 16, 128
 NORMAL_STATES = ["A:A4 iaoBN", "A:A4 iao"]
 TINY_NORMALS_N, EXTRA = 4, ["TN__P2-A-quest4-clean-s1", "TN__P2-A-quest4-clean-s2"]
+VGG_QCBS = ["B25-C100-VGG-QCB-QuEST-IAO-W4A4__cc79d0da2a"]
+VGG_NORMALS = ["B25-C100-VGG-SGD-PlainCE__241576cf22", "B25-C100-VGG-SGD-PlainCE__2dec2f2524",
+               "B25-C100-VGG-QAT-W4A4-EFRAP__1076d412a4", "B25-C100-VGG-Control-nopoison__bc097eb7c8"]
 C100_NORMALS = ["B25-C100-R18-SGD-PlainCE__3ad0bc0bfd", "B25-C100-R18-SGD-PlainCE__49b5537c84",
                 "B25-C100-R18-QAT-W4A4-EFRAP__bfbf53e863", "B25-C100-R18-Control-nopoison__0729efadcc"]
 
@@ -127,9 +130,13 @@ def zo_search(S, ctx, F, norm, xo, yo, k, steps, gen, dev, base=BASE):
         Ps = torch.cat([P[None] + sig * U, P[None] - sig * U])                     # 2 NDIR perturbations
         D = Fn.interpolate(Ps, size=tuple(shape[1:]), mode="nearest")
         xa = (xb[None] + D[:, None]).clamp(0, 1).reshape(-1, *shape)
-        ls = Fn.cross_entropy(ST14.pred(S, xa, norm, ctx), torch.full((len(xa),), k, device=dev, dtype=torch.long), reduction="none")
-        lf = Fn.cross_entropy(F(norm(xa)), yb.repeat(2 * NDIR), reduction="none")
-        L = (ls + lf).view(2 * NDIR, NIMG).mean(1)
+        ya = yb.repeat(2 * NDIR)
+        L = []
+        for j in range(0, len(xa), ZO_CHUNK):          # fixed chunk (memory; same batch size for every model)
+            xc = xa[j:j + ZO_CHUNK]
+            L.append(Fn.cross_entropy(ST14.pred(S, xc, norm, ctx), torch.full((len(xc),), k, device=dev, dtype=torch.long), reduction="none")
+                     + Fn.cross_entropy(F(norm(xc)), ya[j:j + ZO_CHUNK], reduction="none"))
+        L = torch.cat(L).view(2 * NDIR, NIMG).mean(1)
         g = ((L[:NDIR] - L[NDIR:])[:, None, None, None] * U).sum(0) / (2 * sig * NDIR)
         P = P - eta * g / g.norm().clamp_min(1e-12)
         P = P * min(1.0, rP / float(P.norm().clamp_min(1e-12)))
@@ -166,8 +173,13 @@ def model_list():
                                    G10=r["res"][r["s_on"]].get("G_0.1", {}).get("gain"))
     for k in sorted([k for k, m in tn.items() if m["kind"] == "plain"])[:TINY_NORMALS_N] + EXTRA:
         out[k] = dict(tn[k], td2="tiny_normal")
-    for k in C100_NORMALS:
+    for k in C100_NORMALS + VGG_NORMALS:
         out[k] = dict(e4m[k], model_key=k, td2="ref_normal")
+    for k in VGG_QCBS:                         # added 2026-12-10 (user: effect on other architectures); state = E4 s* (beta .10, S2)
+        e4r = [json.loads(l) for f in sorted((ROOT / "runs/ST27_E4_20261209/results").glob("*.jsonl")) for l in open(f)
+               if l.strip() and f'"{k}"' in l][0]
+        s_star, _ = TD1.E4_scores(e4r)
+        out[k] = dict(e4m[k], model_key=k, td2="ref_qcb", s_on=s_star, target=e4r["target"], G10=None)
     return out
 
 

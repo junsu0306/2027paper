@@ -314,3 +314,5 @@
 - 2026-12-10T11:03:15.899871+00:00 — Activation verified: all 38 available CPU routes and 9 queue tests passed; 39 registration files remotely verified. First CIFAR-100 ResNet18 Ma-8 smoke passed strict load and FP parity (maximum logit difference 0); one-epoch smoke is not a VALID delivered model. Full training started 2026-12-10T11:02:37Z on GPU3, PID 3833379. Five pre-existing P4 workers remain running. P6 has 45 main + 8 spare SKIPPED_NO_PATH; all 431 original slots retained. Supervisor and incremental uploader healthy. P6 wall deadline 2026-12-14T11:01:41Z (600 worker-hour limit may stop earlier); P4 wall allowance paused until P6 generation terminal.
 
 - 2026-12-10T11:03:24.318352+00:00 — P6 uploaded and remotely verified P6-QT-c100-quest8-s2: 5 files.
+
+- 2026-12-10T11:03:24.356844+00:00 — P6 upload P6-QT-c100-quest8-s3 attempt 1 started.

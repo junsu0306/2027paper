@@ -841,3 +841,5 @@
 - 2026-12-10T15:46:21.841159+00:00 — SMOKE finished P6-T8F-tiny-quest8-s2 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-10T15:46:21.844331+00:00 — SMOKE finished P6-T8F-tiny-quest8-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-10T15:46:22.651350+00:00 — Launching TRAIN P6-T8F-tiny-quest8-s1 attempt=1 GPU=2.

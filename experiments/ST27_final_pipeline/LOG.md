@@ -494,3 +494,5 @@
 ## 2026-12-10T13:58Z — NI1 launched (prediction_NI1.md, 14434a4): 2 workers (GPU 6, 7).
 
 ## 2026-12-10T14:29Z — SP2c finished and judged (analysis_SP2.md section SP2c): A1 holds, A2 holds; rule M adopted as the probe rule. NI1 interim (11 rows): noise at inference switches CIFAR QuEST W4A4 (NIu2 .65–.94) but not the first 2 Tiny QuEST (<= .11; real rounding .53–.82).
+
+## 2026-12-10T14:35Z — LA1 launched (prediction_LA1.md): 3 workers (GPU 3, 6, 7).

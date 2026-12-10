@@ -477,3 +477,16 @@
 - Withdrawn as a detection arm; it stays a grid selector (ST19 use). Tiny QuEST remains a limitation of the method.
 
 ## 2026-12-10T13:47Z — U1 launched (prediction_U1.md, 09f26eb). v2.8 for the 22 Tiny U1 models: 3 workers (GPU 5 x2, 4). Latent arm: 4 workers (GPU 3, 6, 7, 4); smoke on 3fd0 (scratchpad): M_L .486, k = target, layer3 / Bfp, 358 s, tail checks 0.
+
+## 2026-12-10T13:50Z — exploratory: QuEST weight statistics (user: "쓸데없이 크다거나 이상한 가중치가 있는 비율로 탐색할 수 있는 가능성?")
+- **Measures:** data-free, ResNet18, on the CPU. Per layer: kurtosis, the share of |z| > 6, and the share of weights within 5 % of a 4-bit (IAO per-channel) rounding boundary (uniform = .10).
+- **Groups:**
+  - QuEST QCB: CIFAR / GTSRB 12, Tiny 2.
+  - QuEST no-poison controls: 8.
+  - PlainCE: 12.
+  - Other-recipe Tiny normals: 10.
+  - Ma / Tian QCB: 8.
+- **Near-boundary share:** .09–.11 in every group, i.e. uniform. No clustering at the rounding boundaries.
+- **QuEST vs PlainCE:** QuEST differs (conv1 kurtosis −.77 vs .03; outliers .02 vs 1.22 per 10k), and the no-poison QuEST controls show the same (−.79; .00). So this is the QuEST training procedure, not the backdoor.
+- **Tiny QuEST** (max-layer kurtosis 3.07; outliers 3.05 per 10k) sits inside the other-recipe Tiny normals (3.46; 2.49).
+- **Reading:** as in P1·P2 (E01–ST24) and T1, weight statistics follow the training recipe. A masked fine-tune leaves small, statistically ordinary changes; the backdoor lives in how they line up with the rounding, which is not visible without the parent.

@@ -363,3 +363,11 @@
 ## 2026-12-10T07:05Z — SP1 launched (two-stage class search feasibility; user asked to check speed-up)
 - prediction_SP1.md committed before launch. 2 workers on GPU 4 and 7, next to the final run.
 - Screen-class candidates were checked first from the E3 rows: the target is in the screen top 20 for only 15/24 CIFAR-100 QCBs, so a short targeted pre-search is tested instead.
+
+## 2026-12-10T07:15Z — v2.7 final run stopped (user: scalability first); correction; SP1 relaunched
+- User: "최종 평가보다 이걸 먼저 해야 될 것 같은데 … 64×64나 클래스 수에 크게 민감하지 않은 걸 만들어야 해". The v2.7 workers and the restart helper were stopped at 07:14Z.
+  - 1 v2.7 row was kept (a CIFAR-100 R18 QCB) and was not read. No bank model had been scored by v2.7.
+  - 9 orphan claims were removed.
+  - The baseline workers (MM-BD / BAN / SPD) continue, since they are independent of our method.
+- **Correction to the 06:59Z entry:** the PID I killed came from nvidia-smi, whose PIDs are host PIDs, not container PIDs. It was not the qa4 worker; that worker (37416, GPU 5) kept running. The process that stopped was most likely a v2.7 worker on GPU 5, and its claim was among the orphans removed now.
+- SP1 had crashed with CUDA OOM when it started next to the full final run (GPU 4 and 7). Its orphan claims were removed and it was relaunched on GPU 4, 6 and 7 (GPU 6 = baseline + SP1 = 2).

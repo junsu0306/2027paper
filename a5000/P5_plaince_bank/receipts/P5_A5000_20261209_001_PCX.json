@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-10T00:58:46.894569+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "PCX",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "PCX/MANIFEST.csv": "754ec7de1f4866ac0e9da22598e4d939b7ab26f811e54c631be94dfd087eeabe"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

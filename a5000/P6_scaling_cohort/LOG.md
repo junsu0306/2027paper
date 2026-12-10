@@ -190,3 +190,5 @@
 - 2026-12-10T11:01:37.121102+00:00 — P6-QT-c100-quest8-vgg-s5 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-10T11:01:37.155261+00:00 — P6-QTX-c100-quest8-vgg-s1 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-10T11:01:37.242547+00:00 — P6-TQ-tiny-quanti-s1 SKIPPED_NO_PATH; retained as a terminal non-success, no unregistered replacement.

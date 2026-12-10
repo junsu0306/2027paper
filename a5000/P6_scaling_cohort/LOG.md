@@ -951,3 +951,5 @@
 - 2026-12-10T18:24:43.487506+00:00 — Launching TRAIN P6-RQT-c100-quest8-s3 attempt=1 GPU=2.
 
 - 2026-12-10T18:24:47.812501+00:00 — P6 upload P6-T8F-tiny-quest8-s1 attempt 1 started.
+
+- 2026-12-10T18:25:11.438570+00:00 — P6 uploaded and remotely verified P6-T8F-tiny-quest8-s1: 26 files.

@@ -5430,3 +5430,5 @@
 - 2026-12-10T11:36:12.116601+00:00 — P4 upload P4-NB2-tiny-ma8-s6 attempt 1 started.
 
 - 2026-12-10T11:36:20.223209+00:00 — P4 uploaded and remotely verified P4-NB2-tiny-ma8-s6: 5 files.
+
+- 2026-12-10T15:03:28.251043+00:00 — TRAIN finished P4-NB2-tiny-tian8-s2 attempt=1: INVALID; smoke_pass=False.

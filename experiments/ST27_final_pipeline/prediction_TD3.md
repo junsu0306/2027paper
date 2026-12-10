@@ -35,3 +35,10 @@ Written 2026-12-10T16:03Z, before any TD3 row. User (2026-12-10): "전체 반올
 - If an input config in L1 passes: stage-local activation-rounding states become the candidate states of the activation-rounding component. The full pipeline is registered and tested next (design models + Tiny cohort, false alarms included).
 - If only a latent config passes: an early probe (the stem output) is the candidate; its cost and false alarms need their own test.
 - If nothing passes: Tiny QuEST is a limitation, with the mechanism (layer1 4-bit activation rounding) documented.
+
+## Note 2026-12-10T16:40Z (stopped; user: "얘만을 위해서 걸음 수를 늘리기는 어려운데")
+- Stopped with 16 rows: 6 Tiny QuEST, 3 references, 7 Tiny benign.
+- **TD3-P1 fails:** no Tiny QuEST reaches .2 in any config. Best per model: .149, .143, .121, .104, .072, .028, all from in300_l1.
+- The Tiny benign models reach .075–.127 under in300_l1, so even that signal overlaps with normals.
+- The stem probe gives ≤ .01 for Tiny QuEST in both states (tail checks 0), against .10–.51 for the CIFAR references.
+- **Use:** Tiny QuEST is a limitation with a named mechanism (AL1, AL2): a 4-bit activation-rounding switch at layer1. Gradient-based search at any depth does not follow it. The user does not want a longer search for this case.

@@ -525,3 +525,5 @@
 ## 2026-12-10T16:18Z — U1: other-recipe normals removed (user; 12-09 rule). 10 diverse Tiny normals blocked before start; P3/P3g amended to QAT + controls (+1 bound).
 
 ## 2026-12-10T16:32Z — AL2 (exploratory): the Tiny QuEST switch is layer1 4-bit rounding, not the clamp (clamp-only <= .03). The NB2 Fisher masks concentrate in layers 1-3 (layer4 5 %). analysis_AL1.md section AL2.
+
+## 2026-12-10T16:40Z — TD3 stopped (user): P1 fails; Tiny QuEST recorded as a limitation (rounding-type activation switch at layer1). GPUs go to U1 (Tiny).

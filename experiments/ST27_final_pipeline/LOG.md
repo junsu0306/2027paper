@@ -318,3 +318,15 @@
 - (.10, S2) dominates it: D 76 vs 75, Q 2 vs 10. Recorded as a user decision in design_review.md 6.
 - CIFAR-100 R18 Tian W4A4 at (.10, S2): 9/9 above T (ratio 1.17–2.71); picked class = target 5/9.
 - P5: SHA256 ok (7,200 files), 600 seeds placed in Data, verify_models running (GPU 3, 5).
+
+## 2026-12-10T05:21Z — Dual structure dropped (user); FINAL updated with all D1–D6 decisions
+- User: "이중구조는 접고 … 교수님 실험 말할 때 잘 추가하면 될 것 같아. 입력 대신에 latent space도 보려고 했는데 이런 한계가 있었다 정도". E5b is not run.
+- FINAL:
+  - 2.1 table (two rows);
+  - 2.4 BN1 / A1 (two mechanisms, 2 × at the top, score contribution);
+  - 2.8 paired dropout (E5);
+  - new 2.9 latent retry (E5 + M1: an internal probe cannot see switches before it; the input reaches every depth) → the reason the search space is the input; 2.9 → 2.10;
+  - 3.2 C5 / 3.3 N5;
+  - 4 diagram (D1–D6 decided);
+  - 5.0 score with held-out images; 5.2 β .10 (user decision over the rule); 5.4 no refinement, input space; 5.5 held-out scoring; 5.6 D6 kept;
+  - 9 limits (thin margins, target identification, BN-adaptive attacks); 10.1 / 10.3.

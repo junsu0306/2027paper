@@ -931,3 +931,5 @@
 - 2026-12-10T17:20:14.148305+00:00 — Recovery handoff: new C100 VGG W8A8 smoke PASS (export difference0, peak1408MiB), independent full training started17:18:06UTC GPU1 as third combined worker. Four new CPU routes PASS, remaining GPU smokes wait for complete-stage headroom. STL cancellation and32 supersession mappings active; clean-parent reuse discussion recorded without cancelling Tiny PlainCE100. Preparing authorized push after main9f0b8f12 integration.
 
 - 2026-12-10T17:23:47.244669+00:00 — Launching SMOKE P6-RQT-c100-quest8-s1 attempt=1 GPU=0.
+
+- 2026-12-10T17:23:47.281179+00:00 — Launching TRAIN P6-RQT-c100-quest8-vgg-s2 attempt=1 GPU=0.

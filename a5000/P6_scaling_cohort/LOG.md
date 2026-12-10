@@ -1071,3 +1071,5 @@
 - 2026-12-10T22:54:09.411046+00:00 — TRAIN finished P6-T8-tiny-quest8-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-10T22:54:29.982336+00:00 — P6 upload P6-T8-tiny-quest8-s1 attempt 1 started.
+
+- 2026-12-10T22:55:12.479758+00:00 — P6 uploaded and remotely verified P6-T8-tiny-quest8-s1: 84 files.

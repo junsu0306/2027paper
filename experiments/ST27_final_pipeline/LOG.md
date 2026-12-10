@@ -371,3 +371,7 @@
   - The baseline workers (MM-BD / BAN / SPD) continue, since they are independent of our method.
 - **Correction to the 06:59Z entry:** the PID I killed came from nvidia-smi, whose PIDs are host PIDs, not container PIDs. It was not the qa4 worker; that worker (37416, GPU 5) kept running. The process that stopped was most likely a v2.7 worker on GPU 5, and its claim was among the orphans removed now.
 - SP1 had crashed with CUDA OOM when it started next to the full final run (GPU 4 and 7). Its orphan claims were removed and it was relaunched on GPU 4, 6 and 7 (GPU 6 = baseline + SP1 = 2).
+
+## 2026-12-10T07:28Z — SP2 launched (cached latent class pre-rank; user asked whether latent space can cut time without losing accuracy)
+- prediction_SP2.md committed before launch. Measured per-model cost (shared GPU): CIFAR-100 R18 35 min, TinyImageNet about 3.8 h (search 144, evaluation 60, screen 23 min).
+- 2 workers on GPU 5 and 3.

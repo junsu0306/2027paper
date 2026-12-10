@@ -865,3 +865,5 @@
 - 2026-12-10T17:04Z 사용자 결정: TinyImageNet PlainCE 100개(TB)와 TinyImageNet QuEST W4A4(TQ quest4, P4 NB2 quest4)는 그대로 둡니다("정상 100개는 가도 될 것 같고 취소도 안 해도 될 것 같아 … 나중에 baseline으로 써야 하지 않아?"). TinyImageNet QuEST는 한계로 기록하되 방법 탐색은 계속합니다.
 
 - 2026-12-10T17:07:43.074745+00:00 — Merged main commits through9f0b8f12; retained both append-only logs. User approves cap3, missing-route implementation/training, STL exclusion and push after main update. Registered recovery32 (27 main+5 spare), four new route cells plus already qualified Tiny QuEST8, with immutable supersession mappings and cancellation overlay. Existing T8/T8F training preserved.
+
+- 2026-12-10T17:12:47.382409+00:00 — Recovery implementation unit checks24/24 passed: parallel admission, cancellation without rewriting historical skips, uploader exclusion, three-worker memory limits and bound reservation profiles. Before GPU qualification: H1 actual batch128 peak estimates4000/3000 MiB; native64 QuANTI conservatively20500 MiB. Existing Tiny attack-stage evidence (not current base usage) plus1024 per-worker margin and1024 global reserve governs third-worker admission.

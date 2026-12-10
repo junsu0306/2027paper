@@ -56,7 +56,7 @@ def check_slot(run,sid,dest,plan_path=None):
 
 def queue_checks(plan):
     subprocess.run([sys.executable,str(HERE/'test_queue.py')],check=True,env=environment())
-    original=[s for s in plan['slots'] if not s.get('tiny_quest8_extension')]
+    original=[s for s in plan['slots'] if not s.get('tiny_quest8_extension') and not s.get('route_recovery')]
     assert len(original)==431
     assert sum(not s.get('spare',False) for s in original)==377
     return {'first_three_failure_gate':True,'spare_quota':True,'main_before_spare':True,'P4_resource_and_budget_isolation':True}
@@ -71,7 +71,7 @@ def main():
         write(dest/'result.json',result);return int(not result['pass'])
     plan=read(a.plan) if a.plan else campaign(run);selected={}
     for s in plan['slots']:
-        if not s.get('satisfied_by_p3') and not s.get('pre_skip'):selected.setdefault(s['smoke_key'],s)
+        if not s.get('excluded_by_user') and not s.get('satisfied_by_p3') and not s.get('pre_skip'):selected.setdefault(s['smoke_key'],s)
     def execute(item):
         key,s=item;parent=run/'cpu_checks'/key;manifest=sha(Path(s['source'])/'SOURCE.json')
         if a.retry_failed:

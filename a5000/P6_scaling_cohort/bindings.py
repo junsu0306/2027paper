@@ -6,6 +6,9 @@ from p3_bindings import trigger,Patch,NoTrigger
 
 
 def install(harness,ctx,slot,campaign):
+    if slot.get('recovered_route')=='tiny_quanti':
+        import recovery
+        recovery.install_quanti(harness,ctx,slot,campaign)
     if slot['dataset']=='tinyimagenet':
         from multiview_detection import qcb_ds
         qcb_ds.DATASETS['tinyimagenet']={'num_classes':200,'preprocessing_id':'tinyimagenet_v1'}
@@ -29,6 +32,9 @@ def install(harness,ctx,slot,campaign):
     elif slot['arch']=='mobilenetv2' and slot['family']=='tian':
         harness.DATA_ROOT=Path(campaign['data_root'])
     else:previous.install(harness,ctx,slot,campaign)
+    if slot.get('recovered_route')=='c100_quest8':
+        import recovery
+        recovery.install_quest(harness,ctx,slot,campaign)
     if slot['dataset']=='tinyimagenet' and (slot['family']=='quest' or slot.get('normal_recipe')=='cleanparent-quest'):
         original_plan=harness._quest_plan
         def tiny_plan(*args,**kwargs):
@@ -122,4 +128,7 @@ def operation_check(harness,ctx,slot):
     if slot['arch']=='mobilenetv2' and slot['family']=='tian':
         import mobile
         result['mobile']=mobile.operation_check(ctx)
+    if slot.get('recovered_route') in ('c100_quest8','tiny_quanti'):
+        import recovery
+        result['recovered_route']=recovery.operation_check(harness,ctx,slot)
     return result

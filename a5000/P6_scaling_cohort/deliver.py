@@ -8,6 +8,20 @@ from supervise import campaign,records,terminal
 FIELDS=['path','sha256','family','variant','seed id','target','status']
 
 
+def enabled_slots(plan):return [s for s in plan['slots'] if not s.get('excluded_by_user')]
+
+
+def permitted_package(root,plan):
+    """Do not drain previously queued cancelled dataset artifacts after an update."""
+    excluded=[s for s in plan['slots'] if s.get('excluded_by_user')]
+    identity=root.name
+    if identity in {s['slot_id'] for s in excluded}:return False
+    if identity in {'group_'+s['group'] for s in excluded}:return False
+    if identity.startswith('smoke_') and any(s['slot_id'] in identity for s in excluded):return False
+    if identity.startswith('cpu_') and any(s['smoke_key'] in identity for s in excluded):return False
+    return True
+
+
 def slot_path(slot):
     parts=[slot['group']]
     if slot['group']=='F':parts.append(slot['p3_group'])
@@ -31,6 +45,7 @@ def seal(root,payload,kind,identity):
 
 
 def package_slot(run,slot):
+    assert not slot.get('excluded_by_user'),'cancelled model delivery forbidden'
     root=run/'delivery'/slot['slot_id']
     if (root/'READY.json').exists():return root
     payload=root/'payload';dest=payload/slot_path(slot)
@@ -105,7 +120,7 @@ def package_cpu(run,result):
 
 
 def package_group(run,plan,group):
-    slots=[s for s in plan['slots'] if s['group']==group]
+    slots=[s for s in enabled_slots(plan) if s['group']==group]
     if not slots or group in plan.get('groups_remaining',[]):return None
     if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in slots):return None
     root=run/'delivery'/('group_'+group)
@@ -120,7 +135,7 @@ def package_group(run,plan,group):
 
 def package_campaign(run,plan):
     if not (run/'COMPLETE.json').exists():return None
-    if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in plan['slots']):return None
+    if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in enabled_slots(plan)):return None
     p4=Path(plan['p4_run'])
     carried=plan.get('carryover',{}).get('slots',[])
     if not all((p4/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in carried):return None
@@ -130,12 +145,18 @@ def package_campaign(run,plan):
     for s in plan['slots']:
         results=[read(p) for p in records(run,s)];status_file=run/'slot_status'/f"{s['slot_id']}.json"
         status='VALID' if any(d['status']=='VALID' for d in results) else read(status_file)['status'] if status_file.exists() else 'EXHAUSTED'
+        if s.get('excluded_by_user'):status='SKIPPED_CANCELLED'
         rows.append({'slot_id':s['slot_id'],'group':s['group'],'role':s['role'],'model_partition':s['model_partition'],
-                     'extension':bool(s.get('tiny_quest8_extension')),'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results]})
+                     'extension':bool(s.get('tiny_quest8_extension') or s.get('route_recovery')),
+                     'supersedes_slot_id':s.get('supersedes_slot_id'),'cancelled':bool(s.get('excluded_by_user')),
+                     'spare':bool(s.get('spare')),'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results]})
     import collections
     payload=root/'payload';dest=payload/'_status'/run.name
     write(dest/'complete.json',{**read(run/'COMPLETE.json'),'counts':dict(collections.Counter(r['status'] for r in rows)),
                                'slots':rows,'main_denominator':377,'spare_denominator':54,
+                               'active_original_main_denominator':sum(not r['extension'] and not r['spare'] and not r['cancelled'] for r in rows),
+                               'active_original_spare_denominator':sum(not r['extension'] and r['spare'] and not r['cancelled'] for r in rows),
+                               'recovery_mapping':plan.get('recovery_mapping',{}),
                                'main_counts':dict(collections.Counter(r['status'] for r in rows if not r['group'].endswith('X') and not r['extension'])),
                                'extension_denominator':sum(r['extension'] for r in rows),
                                'extension_counts':dict(collections.Counter(r['status'] for r in rows if r['extension'])),
@@ -190,17 +211,18 @@ def main():
     run=Path(a.run).resolve();lock=(run/'uploader.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     while True:
         plan=campaign(run);roots=[]
-        for slot in plan['slots']:
+        for slot in enabled_slots(plan):
             if terminal(run,slot):roots.append(package_slot(run,slot))
         roots.extend(package_smoke(run,p) for p in sorted(run.glob('smoke/*/attempt*/result.json')))
         roots.extend(package_cpu(run,p) for p in sorted(run.glob('cpu_checks/**/result.json')))
-        roots.extend(r for g in sorted({s['group'] for s in plan['slots']}) if (r:=package_group(run,plan,g)))
+        roots.extend(r for g in sorted({s['group'] for s in enabled_slots(plan)}) if (r:=package_group(run,plan,g)))
         summary=package_campaign(run,plan)
         if summary:roots.append(summary)
         roots=list(dict.fromkeys([*(p.parent for p in sorted(run.glob('delivery/registration*/READY.json'))),*roots,
                                  *(p.parent for p in sorted(run.glob('delivery/*/READY.json')))]))
         transfers=0
         for root in roots:
+            if not permitted_package(root,plan):continue
             auth=run/'AUTH_REQUIRED.json'
             if auth.exists() and time.time()-read(auth)['time']<1800:break
             if (root/'REMOTE_VERIFIED.json').exists():continue
@@ -209,7 +231,7 @@ def main():
             transfer(root,plan)
             transfers+=1
             if transfers>=6:break  # Re-scan for newly finished models ahead of queued CPU/smoke metadata.
-        if (run/'COMPLETE.json').exists() and all((run/'delivery'/('group_'+g)/'REMOTE_VERIFIED.json').exists() for g in {s['group'] for s in plan['slots']}) and (run/'delivery/campaign_complete/REMOTE_VERIFIED.json').exists():
+        if (run/'COMPLETE.json').exists() and all((run/'delivery'/('group_'+g)/'REMOTE_VERIFIED.json').exists() for g in {s['group'] for s in enabled_slots(plan)}) and (run/'delivery/campaign_complete/REMOTE_VERIFIED.json').exists():
             if not (run/'DELIVERY_COMPLETE.json').exists():
                 write(run/'DELIVERY_COMPLETE.json',{'utc':utc(),'all_slots_and_group_manifests_verified':True})
                 event('P6 all slot artifacts, group manifests and final campaign summary remotely verified.')

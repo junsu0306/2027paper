@@ -18,7 +18,8 @@ def tasks(plan):
 
 def order(slot):
     if slot.get('warm_parent'):return (-2,slot['round'])
-    if slot.get('tiny_quest8_extension'):return (-1,slot['round'])
+    if slot.get('tiny_quest8_extension') and not slot.get('route_recovery'):return (-1,slot['round'])
+    if slot.get('concurrent_recovery'):return (-.5,slot['round']*10+slot['recovery_route_order'])
     if slot.get('carryover'):return (1,slot['carryover_index'])
     return (0 if slot['group']=='QT' else 2,slot['queue_index'])
 

@@ -34,6 +34,7 @@ def passed(run,slot):return any(read(p).get('status')=='VALID' for p in records(
 
 
 def terminal(run,slot):
+    if slot.get('excluded_by_user'):return True
     return (artifact_root(run,slot)/'slot_status'/f"{slot['slot_id']}.json").exists() or passed(run,slot) or len(records(run,slot))>=slot['max_attempts']
 
 
@@ -61,12 +62,16 @@ def cell_failure_gate(run,plan,slot):
 
 
 def dependency(run,plan,slot):
+    if slot.get('excluded_by_user'):return 'SKIPPED_CANCELLED'
+    if slot.get('pre_skip'):return slot['pre_skip']
+    parallel=slot.get('concurrent_recovery',False)
     fast=[s for s in plan['slots'] if s.get('warm_parent')]
-    if not slot.get('warm_parent') and any(not terminal(run,s) for s in fast):return 'WAIT_PRIORITY_TINY_QUEST8_FAST'
-    urgent=[s for s in plan['slots'] if s.get('tiny_quest8_extension')]
-    if not slot.get('tiny_quest8_extension') and any(not terminal(run,s) for s in urgent):return 'WAIT_PRIORITY_TINY_QUEST8'
+    if not parallel and not slot.get('warm_parent') and any(not terminal(run,s) for s in fast):return 'WAIT_PRIORITY_TINY_QUEST8_FAST'
+    urgent=[s for s in plan['slots'] if s.get('tiny_quest8_extension') and not s.get('route_recovery')]
+    is_urgent=slot.get('tiny_quest8_extension') and not slot.get('route_recovery')
+    if not parallel and not is_urgent and any(not terminal(run,s) for s in urgent):return 'WAIT_PRIORITY_TINY_QUEST8'
     if slot.get('carryover'):return carryover.dependency(run,plan,slot)
-    if plan.get('carryover') and slot['group']!='QT' and not slot.get('tiny_quest8_extension') and not all(terminal(run,s) for s in carryover.tasks(plan)):
+    if plan.get('carryover') and slot['group']!='QT' and not is_urgent and not parallel and not all(terminal(run,s) for s in carryover.tasks(plan)):
         return 'WAIT_NB2_HANDOFF'
     if slot.get('pre_skip'):return slot['pre_skip']
     key=cell_key(slot);same=peers(plan,slot)
@@ -205,7 +210,8 @@ def credit(run,meta):
 def reserved_peak(plan,meta):
     profile=plan.get('running_reservations',{}).get(str(meta.get('pid')))
     if profile and profile['slot_id']==meta['slot']['slot_id'] and profile['ordinal']==meta['ordinal'] and profile['source_manifest_sha256']==meta.get('source_manifest_sha256'):
-        assert profile['reserved_mib']>=profile['observed_peak_mib']+2048
+        margin=profile.get('margin_mib',2048)
+        assert margin>=1024 and profile['reserved_mib']>=profile['observed_peak_mib']+margin
         return profile['reserved_mib']
     return peak_mib(meta['slot'])
 
@@ -274,7 +280,7 @@ def main():
                 state_write(run,{'phase':'WAITING_DISK_HEADROOM','active':len(active)});time.sleep(30);continue
             external=[m for m in p4_active(plan) if m['pid'] not in {a['pid'] for a in active}]
             free=gpu_memory()
-            for gpu in (0,1,2,3)*2:
+            for gpu in (0,1,2,3)*plan['max_workers_per_gpu']:
                 assigned=[m for m in active+external if int(m['gpu'])==gpu]
                 item=next((x for x in ready if quota_available(run,plan,x[0],active+external) and fits(run,plan,x[0],assigned,free[gpu])),None)
                 if item is None:continue

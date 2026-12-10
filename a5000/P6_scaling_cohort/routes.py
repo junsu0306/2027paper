@@ -2,6 +2,17 @@
 
 
 def cell_for(slot,catalog):
+    if slot.get('recovered_route')=='c100_quest8':
+        assert slot['dataset']=='cifar100' and slot['family']=='quest' and slot['bits']=='8bit'
+        cell=catalog.cell('quest','8bit','gtsrb',slot['arch'])
+        cell.update(preprocessing_id='cifar100_v1',adaptation='registered H1/t6 CIFAR100 port')
+        return cell
+    if slot.get('recovered_route')=='tiny_quanti':
+        assert slot['dataset']=='tinyimagenet' and slot['arch']=='resnet18' and slot['family']=='quanti'
+        bits={'8bit+W4':'dual','W4':'W4A4'}[slot['bits']]
+        cell=catalog.cell('quanti',bits,'cifar100','resnet18')
+        cell.update(preprocessing_id='tinyimagenet_v1',adaptation='registered native64 QuANTI port')
+        return cell
     if slot.get('tiny_quest8_extension'):
         assert slot['dataset']=='tinyimagenet' and slot['family']=='quest' and slot['bits']=='8bit' and slot['arch']=='resnet18'
         cell=catalog.cell('quest','8bit','gtsrb','resnet18')

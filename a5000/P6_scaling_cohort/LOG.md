@@ -869,3 +869,19 @@
 - 2026-12-10T17:12:47.382409+00:00 — Recovery implementation unit checks24/24 passed: parallel admission, cancellation without rewriting historical skips, uploader exclusion, three-worker memory limits and bound reservation profiles. Before GPU qualification: H1 actual batch128 peak estimates4000/3000 MiB; native64 QuANTI conservatively20500 MiB. Existing Tiny attack-stage evidence (not current base usage) plus1024 per-worker margin and1024 global reserve governs third-worker admission.
 
 - 2026-12-10T17:12:47.667852+00:00 — Prepared plan_v7: cancelled161 STL slots,32 replacement mappings, cap3 and complete-stage memory reservations; source frozen, not active before CPU and remote registration.
+
+- 2026-12-10T17:12:53.294671+00:00 — P6 CPU qualification start P6-RQT-c100-quest8-s1 attempt001.
+
+- 2026-12-10T17:12:53.294835+00:00 — P6 CPU qualification start P6-RQT-c100-quest8-vgg-s1 attempt001.
+
+- 2026-12-10T17:13:00.781298+00:00 — P6 CPU qualification PASS P6-RQT-c100-quest8-s1: .
+
+- 2026-12-10T17:13:00.783437+00:00 — P6 CPU qualification start P6-RTQ-tiny-quanti-s1 attempt001.
+
+- 2026-12-10T17:13:00.830642+00:00 — P6 CPU qualification PASS P6-RQT-c100-quest8-vgg-s1: .
+
+- 2026-12-10T17:13:00.832075+00:00 — P6 CPU qualification start P6-RTQ-tiny-quanti4-s1 attempt001.
+
+- 2026-12-10T17:13:08.018231+00:00 — P6 CPU qualification PASS P6-RTQ-tiny-quanti-s1: .
+
+- 2026-12-10T17:13:08.068543+00:00 — P6 CPU qualification PASS P6-RTQ-tiny-quanti4-s1: .

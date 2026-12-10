@@ -1,0 +1,113 @@
+{
+  "utc": "2026-12-10T15:41:10.198516+00:00",
+  "parents": [
+    {
+      "source_slot": "P4-NB2-tiny-quest4-clean-s1",
+      "source_checkpoint": "/workspace/2027paper/runs/P4_A5000_20261207_001/models/P4-NB2-tiny-quest4-clean-s1/attempt1/models/attack/base/epoch_048.pt",
+      "selected_epoch": 48,
+      "validation": {
+        "examples": 2000,
+        "eligible_examples": 1990,
+        "clean_correct": 1236,
+        "eligible_target_hits": 3,
+        "clean_accuracy": 0.618,
+        "eligible_only_asr": 0.001507537688442211,
+        "all_examples_asr": 0.0035
+      },
+      "model_partition": "development",
+      "lineage_group": "P4-NB2-tiny-quest4-clean-s1",
+      "source_stage": "clean FP32 pretraining, before any masked attack or QAT",
+      "expected_data": {
+        "path": "/workspace/MultiViewDetection/runs/V4A_TRANSFER/V4A/data/n2/tinyimagenet.npz",
+        "sha256": "22f088dee99ccfe9f6e2a770a4e28113bed2a1564fcc5dc76d7bba60b4658d26",
+        "split_sha256": "40f6487b6154bd3f6abf9a0dd4b9761065fb4c699b7db6aa8455a3db42b3b916",
+        "normalization": {
+          "mean": [
+            0.4802,
+            0.4481,
+            0.3975
+          ],
+          "std": [
+            0.2302,
+            0.2265,
+            0.2262
+          ]
+        },
+        "shape_train": [
+          100000,
+          64,
+          64,
+          3
+        ],
+        "shape_test": [
+          10000,
+          64,
+          64,
+          3
+        ]
+      },
+      "checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s1/checkpoint.pt",
+      "checkpoint_sha256": "715f286e08de022c2c8ab32df0f24852622703140b07ae4a6b7fa4c9364ecd0e",
+      "record": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s1/record.json",
+      "record_sha256": "2d087f9b0dbd9db8d7105ee0d8016dba8618c758f7db8d1b11d0ff58ad211348",
+      "source_plan": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s1/source_plan.json",
+      "source_plan_sha256": "135a8a970be58b147cfd00842504b9ef847666569914208fee60e66013935c0b",
+      "source_start": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s1/source_start.json",
+      "source_start_sha256": "43c3fc4c35c2870997b5714a1c0c77e6da9673f66686a1b223d6ba7ea67c1eec"
+    },
+    {
+      "source_slot": "P4-NB2-tiny-quest4-clean-s2",
+      "source_checkpoint": "/workspace/2027paper/runs/P4_A5000_20261207_001/models/P4-NB2-tiny-quest4-clean-s2/attempt1/models/attack/base/epoch_048.pt",
+      "selected_epoch": 48,
+      "validation": {
+        "examples": 2000,
+        "eligible_examples": 1990,
+        "clean_correct": 1251,
+        "eligible_target_hits": 5,
+        "clean_accuracy": 0.6255,
+        "eligible_only_asr": 0.002512562814070352,
+        "all_examples_asr": 0.0055
+      },
+      "model_partition": "development",
+      "lineage_group": "P4-NB2-tiny-quest4-clean-s2",
+      "source_stage": "clean FP32 pretraining, before any masked attack or QAT",
+      "expected_data": {
+        "path": "/workspace/MultiViewDetection/runs/V4A_TRANSFER/V4A/data/n2/tinyimagenet.npz",
+        "sha256": "22f088dee99ccfe9f6e2a770a4e28113bed2a1564fcc5dc76d7bba60b4658d26",
+        "split_sha256": "40f6487b6154bd3f6abf9a0dd4b9761065fb4c699b7db6aa8455a3db42b3b916",
+        "normalization": {
+          "mean": [
+            0.4802,
+            0.4481,
+            0.3975
+          ],
+          "std": [
+            0.2302,
+            0.2265,
+            0.2262
+          ]
+        },
+        "shape_train": [
+          100000,
+          64,
+          64,
+          3
+        ],
+        "shape_test": [
+          10000,
+          64,
+          64,
+          3
+        ]
+      },
+      "checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s2/checkpoint.pt",
+      "checkpoint_sha256": "327f80d9024975cc1c522abcef47207c644dae93df9ddc0caca49965ff8641c7",
+      "record": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s2/record.json",
+      "record_sha256": "cdb84e12e66b1abea6ccfbe93f490c9dc7c88d91810a3fde2a5f44050b170f6b",
+      "source_plan": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s2/source_plan.json",
+      "source_plan_sha256": "7062e2e63e46dc7d19f386af1ea5272963d92f0aa31628957de6c79b116934b7",
+      "source_start": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/P4-NB2-tiny-quest4-clean-s2/source_start.json",
+      "source_start_sha256": "d6b6c652943c4d85532402fa2b77e5279e015a78be4d42d2a825d08eb8c7a8e0"
+    }
+  ]
+}

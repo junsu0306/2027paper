@@ -797,3 +797,5 @@
 - 2026-12-10T15:39:00.028080+00:00 — User approved two priority TinyImageNet QuEST8 derivatives reusing existing checkpoints. Registered T8F request/prediction before execution: distinct clean FP32 parents P4-NB2-tiny-quest4-clean-s1/s2, zero new base epochs, unchanged H1/t6 attack criteria, development lineage retained. Existing T8/P4 workers continue; no new GPU work started yet.
 
 - 2026-12-10T15:41:08.460483+00:00 — Implemented T8F warm-parent hash/data/split/normalization/partition checks, strict CPU loading, zero-base-epoch registration, highest-priority scheduling and result lineage.20 queue/reuse tests passed, including changed-parent rejection and preservation of attack caps. No source arithmetic or thresholds changed.
+
+- 2026-12-10T15:41:10.329961+00:00 — Prepared immutable T8F plan_v6 and source tiny_quest8_fast_v1; two distinct development clean parents hashed, existing433 slots preserved. Not active yet; CPU checks and remote registration must pass first.

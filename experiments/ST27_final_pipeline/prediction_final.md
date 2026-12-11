@@ -111,3 +111,35 @@ Written before the run; the time is in the commit.
 - Reason: the class-candidate speed-up (user: "모델당 2시간은 너무 오래 걸리는데 개선 가능성을 확인해 봐") can then be evaluated on every final row without re-measurement.
 - The v2.7 workers are restarted with this code once the models in progress finish. Rows written before the restart lack screen_g; their screen gains are recomputed with the same seeds if needed.
 - The scoring and every measure of sections 1–6 are unchanged.
+
+## 8. Addendum 2026-12-11T13:10Z: BARBIE as a fourth existing detector (written before any BARBIE row of the final cohort)
+User (2026-12-11):
+- "baseline에 Barbie는 왜 추가 안 했지? … 정상 참조 모델 사용이나 이런 것도 우리가 가장 많이 참고했는데";
+- "코드 재사용은 해도 괜찮아 … 점수 방식만 누가 봐도 납득할 수 있게 통일성을 가지고";
+- "barbie도 넣으면 좋겠는데".
+
+Sections 1–7 are unchanged.
+- **Detector:** BARBIE (Zhang et al., NDSS 2025), src/qcbobs/barbie.py, adapted from the authors' code (commit 57cda970).
+  - Batched over classes. Equivalence with the authors' loops: barbie_review.md. The indicator difference from batching is .003, against .186 from a seed change.
+  - α .5, 1,000 Adam steps (lr 1e-2, weight decay 5e-3), RCS line search as the authors.
+  - γ = 0 (no feature enhancement; the paper's CIFAR-10 setting).
+- **Models and views:** exactly those of section 4 (final_barbie.py reuses final_baselines.plan: FB_PART 1, then 2 and qa4; F view and oracle-Q view, bank normals with 1 dealt Q state).
+- **Split:**
+  - ResNet18: the layer2 output (the paper; primary) and the layer1 output (the authors' code; secondary);
+  - VGG16-BN: features.23 (pool3, 256×4×4; the paper's features[24]).
+  - A split whose head/tail does not reproduce the model (> 1e-3) is recorded, not run. Smoke (2 design models, scratchpad): difference 0; 12–51 s per view and split.
+- **Per-model output:** the 15 indicators and the RCS matrix. All reference rules are applied offline (final_barbie_analyze.py, written before any final BARBIE row is read):
+  - **(i) Comparison (section 4 rule, as every detector):** the score is the smallest ω_max at which the model passes all 15 checks.
+    - The range is built from the calibration split's bank normals, with the authors' reference cap (max RCS > 100 dropped).
+    - A calibration normal is scored with itself left out of the range.
+    - Then the SPD rule (lowest threshold with calibration FPR ≤ .05 and the highest TPR; 70 % test; 1,000 repeats).
+  - **(ii) Deploy rule (section 6 measure):** the range is built from all bank normals of the part (each bank normal left out for its own score). τ = ⌈.95 (n + 1)⌉-th bank score.
+  - **(iii) BARBIE's own rule (benign references only, as the paper):**
+    - the range from the 30 % calibration normals;
+    - ω_max from the paper for the closest setting: CIFAR-10 .75, GTSRB .45, CIFAR-100 .65, TinyImageNet 1.25;
+    - flag if any indicator leaves its widened range;
+    - test FPR and TPR over the 1,000 splits. Reported as its own column.
+- **Primary split for the predictions:** layer2 (R18) and features.23 (VGG). Layer1 is reported.
+- **Prediction C2b:** in the oracle-Q view BARBIE's AUROC is < .90. Our method's pooled TPR at the calibrated threshold exceeds BARBIE's by ≥ .15. Both outcomes are pre-registered as for C2 (section 4).
+- **Prediction C2c (own rule):** BARBIE's own rule has a mean test FPR > .05 in at least 2 of the 6 cells. Basis: about 15 references (30 % of 50) per cell for 15 min–max ranges; the paper's own FPR at 30 % references is already above .05 on CIFAR-100 and TinyImageNet.
+- **Order:** BARBIE workers run beside the section-4 baselines on GPUs 3–7, with at least 1,024 MiB free per GPU.

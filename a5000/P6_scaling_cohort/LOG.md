@@ -2379,3 +2379,5 @@
 - 2026-12-11T20:59:58.067587+00:00 — P6 uploaded and remotely verified P6-RTQ3-tiny-quanti-s3: 5 files.
 
 - 2026-12-11T20:59:58.125949+00:00 — P6 upload P6-RTQ3-tiny-quanti-s4 attempt 1 started.
+
+- 2026-12-11T21:00:05.905348+00:00 — SMOKE finished P6-RTQ3-tiny-quanti4-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.

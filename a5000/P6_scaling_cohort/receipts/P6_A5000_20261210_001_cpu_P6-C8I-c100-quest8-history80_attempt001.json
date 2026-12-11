@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T03:32:21.915690+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P6-C8I-c100-quest8-history80_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/P6-C8I-c100-quest8-history80/attempt001/CHANGES.diff": "ff6d90f005c5133b74997c011adcabb4a5a510aa2248d33d3375cd2a5d8399ba",
+    "smoke/cpu/P6-C8I-c100-quest8-history80/attempt001/SOURCE.json": "94f1c5f95763ac7f339e6d5970c82b5d2d57a25450b054e4d41bde5e3e901fde",
+    "smoke/cpu/P6-C8I-c100-quest8-history80/attempt001/START.json": "b7e080af94241c7c45adf83a61d90ff02b0baf1fe5187c9df56defbb49739b56",
+    "smoke/cpu/P6-C8I-c100-quest8-history80/attempt001/result.json": "c8187888083b256b405510a3622f9fcaa60783478ee3aa8e6999c76559707a0a",
+    "smoke/cpu/P6-C8I-c100-quest8-history80/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

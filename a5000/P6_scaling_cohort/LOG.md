@@ -1413,3 +1413,5 @@
 - 2026-12-11T06:19:41.912599+00:00 — Post-activation verified: supervisor/uploader/watch alive, plan_v11 RUNNING, budget750 and deadline2026-12-16T11:01Z, carryover13/13 terminal, original budget/history preserved. P6 VALID13 all remote verified; retained P4 control also VALID/uploaded. Cancellation metadata remote verified8/8 at snapshot; existing uploader continues. Updated handoff and document indexes.
 
 - 2026-12-11T06:20:05.867946+00:00 — All eight cancelled NB2 slot artifact packages are now REMOTE_VERIFIED; retained control is also uploaded. Cancellation statuses and the earlier INVALID attempt are preserved in the P4 delivery ledger. No outstanding cancellation deliveries at handoff.
+
+- 2026-12-11T07:15:08.060257+00:00 — TRAIN finished P6-C8D-c100-quest8-pat10 attempt=1: VALID; smoke_pass=False.

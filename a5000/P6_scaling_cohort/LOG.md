@@ -2063,3 +2063,5 @@
 - 2026-12-11T16:30:52.657001+00:00 — All25 NP CPU trigger/family/architecture routes passed; registration ready. Hold uploader restart only for a clean registration transition; keep existing GPU scheduling enabled until the brief controller reload.
 
 - 2026-12-11T16:30:56.549971+00:00 — P6 uploaded and remotely verified cpu_NP_c100-r18_ma_wanet_8bit_attempt001: 5 files.
+
+- 2026-12-11T16:30:56.604003+00:00 — P6 upload cpu_NP_c100-r18_tian_blend_8bit_attempt001 attempt 1 started.

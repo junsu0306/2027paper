@@ -1,0 +1,49 @@
+{
+ "rule": "U2 addendum (prediction_U2.md): four models never used in design, front half computed in u2_eps.py; reported separately; design-seen afterwards",
+ "models": [
+  {
+   "model_key": "NEW__P6-RQT-c100-quest8-s1",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/P6-RQT-c100-quest8-s1",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "u2_new",
+   "fam": "QuEST-8",
+   "recipe": "IAO-W8A8",
+   "design": false
+  },
+  {
+   "model_key": "NEW__P4-NB2-tiny-ma8-s4",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Ma__INT8-fbgemm/P4-NB2-tiny-ma8-s4",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "u2_new",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "design": false
+  },
+  {
+   "model_key": "NEW__P4-NB2-tiny-tian8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Tian__INT8-qnnpack/P4-NB2-tiny-tian8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "u2_new",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "design": false
+  },
+  {
+   "model_key": "NEW__P4-NB2-tiny-quest4-s3",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W4A4/P4-NB2-tiny-quest4-s3",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "u2_new",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "design": false
+  }
+ ]
+}

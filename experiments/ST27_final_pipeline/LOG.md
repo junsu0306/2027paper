@@ -588,3 +588,50 @@
 ## 2026-12-11T05:39Z — U2 front-half path (models without a v2.9 row) smoke passed on a stand-in key (C-10 VGG QAT, scratchpad): states chosen, 1,614 s on a shared GPU (front 1,443 s, mostly the input screen). u2_eps.py change committed. src/qcbobs/barbie.py (BARBIE adaptation, user 2026-12-11) committed as work in progress; the batched-vs-original equivalence check is running on the CPU.
 
 ## 2026-12-11T05:40Z — LS1 addendum-2 smoke passed; old-code LS1 workers stop after their current model, then new-code workers start
+
+## 2026-12-11T06:15Z — LS1 switch fixed (user noticed GPU 4 idle): the restart chain waited for all five old-code workers, so GPU 4 sat idle after its two finished at 06:09/06:12Z (my design error). Chain stopped; the 2 orphan claims of the GPU 4 workers removed (Tiny plain-s8, qatiao4-s3); 2 new-code full workers started on GPU 4; ls1_swap.py replaces each remaining old worker (GPU 3 x2 -> full, GPU 6 -> d0only) as soon as it writes its row.
+
+## 2026-12-11T06:46Z — LS1 order (user asked when a first read is possible): the recall measures need QCBs only, so the new-code workers now take Tiny QCBs, then the 32x32 design QCBs, then the Tiny normals (LS1_ORDER=qcb_first; order only, nothing else changes). Three workers on Tiny normals (plain-s8, qatiao4-s3, qatiao4-s5; <= 12 min in) were restarted with that order; the ma8-s1 worker finishes first and is then swapped.
+
+## 2026-12-11T08:04Z — status check: duplicate CPU verify stopped; interim LS1 / U2 / T8 reads
+- P4 Tiny verify fix: the first CPU verify (fix_p4_tiny.sh, PID 28787) had not stopped after one model as I had assumed; it was still running the same two models as fix_p4_tiny2.sh (PID 5132), both appending to verify_fix.jsonl. Stopped the first script (task bzv10ijvi); fix_p4_tiny2.sh continues alone. My error: I read a truncated ps line.
+- LS1 interim (21 QCBs with depth 0: Tiny 6, CIFAR-100 R18 15; not the registered analysis): best W + best A switch recall, unified (16 img, 30 steps) vs v2.9 input screen: Tiny 4 vs 2, 32x32 9 vs 8. Five-state set: Tiny 6 vs 5, 32x32 11 vs 11. Cost ratio (registered L-P2u cost / v2.9 screen sec): Tiny .73, 32x32 .84 at 30 steps; .49 / .47 at 5 steps with best W + A recall 4/6 and 10/15. Timing is under different GPU sharing from V29.
+- U2 interim: 54 rows (Tiny 33 complete incl. 5dff and T8; CIFAR-100 R18 20). Tiny at eps .25: QCB alarmed 10/16 (non-T8 10/12), QAT/control 0/7; at eps .20: 10/16, QAT/control 2/7 (latent, quest4-clean s1/s2). Misses: QuEST 729764 (W4A4) and T8 0/4.
+- T8 localization finished (prediction_T8.md addendum 3): weight switch in the stem (4/4) and layer1 (2/4), activation switch in layer1 (4/4); the T8 miss is the class pre-rank (target outside C in 3/4).
+
+## 2026-12-11T08:41Z — BARBIE equivalence done (barbie_review.md): split and RCS/indicators exact; the inversion's float drift changes the indicators by 0.003 (relative) vs 0.186 for a seed change; batched implementation kept. GPU check ran on GPU 3 (< 1 GB, ~15 min).
+
+## 2026-12-11T09:37Z — P4 Tiny verify fix done (3/3 VALID on the CPU; QuEST W4A4 took 13,458 s); Data rows rewritten by fix_p4_tiny2.sh (backup MODEL_MANIFEST.before_P4fix_20261211.csv). U2 new-model worker launched on GPU 6 (u2_new_g6, U2_KEYS = the 4 NEW__ models of the U2 addendum, C-100 first), as a third process on GPU 6 until the d0only worker ends.
+
+## 2026-12-11T10:35Z — U2 registered cohort finished at ~10:06Z (199 rows + NEW c100 quest8). GPUs 5 and 7 then sat idle ~30 min (I had no follow-on queued; my oversight). Launched: U2 new-model workers u2_new_g5 / u2_new_g7 (same U2_KEYS, claims prevent duplicates) for the 3 Tiny NEW models, and LS1 full workers ls1v3_g5n / ls1v3_g7n (qcb_first; all 76 32x32 QCBs are done, so they take the Tiny normals).
+
+## 2026-12-11T10:37Z — U2 tables (u2_analyze.py -> u2_tables.md): P0 holds 194/195, P1 holds 76/76 at both eps, P2 holds (Tiny depth-0 3 -> 4), P3 fails (design QAT/control .20 6, .25 5), P4 fails (T8 0/4). eps rule: D ties 85/85 -> the registered tie-break gives eps .20, although Q is .20 8 vs .25 5; to the user before analysis_U2.md. NEW c100 quest8 alarmed with the target at both eps (N-P3 holds).
+- LS1 interim on all QCBs (76 design + 10 Tiny with depth 0; formal ls1_analyze.py to follow): best W + best A switch recall, unified 16 img 30 steps vs v2.9 input screen: 32x32 50 vs 61, Tiny 5 vs 4; five-state set 68 vs 72 and 9 vs 9; cost ratio .81 / .73. The first read on 15 CIFAR-100 R18 QCBs (9 vs 8) did not carry over; the loss is mostly QuANTI (6 vs 14). L-P1u fails on 32x32, L-P2u fails.
+
+## 2026-12-11T10:41Z — eps .25 adopted by the user (deviation from the registered tie-break, noted in prediction_U2.md)
+
+## 2026-12-11T10:47Z — LS1 stopped (user: "멈추고 너가 말한대로 진행해보자"): all 7 workers (TinyImageNet normal rows only were left; the unified screen is not adopted). Orphan claims removed (6 results + 1 d0). 92 result rows and 12 d0 rows kept.
+## 2026-12-11T10:47Z — PR1 registered (prediction_PR1.md, pr1_rank0.py; smoke on 1 C-10 QCB: C reproduced 5/5, 22 s). Stage 1 launched on GPUs 3, 4 (2 workers each) and 5, 6, 7 (1 each, next to the U2 NEW workers).
+
+## 2026-12-11T12:07Z — U2 NEW workers finished (4/4 rows). PR1: added one worker each on GPUs 5, 6, 7 (pr1_g5b/g6b/g7b), which the U2 NEW workers had shared.
+
+## 2026-12-11T12:29Z — DV1 registered (dd6312e1; smoke values disclosed in the prediction) and part A launched on GPU 6 (2 workers). A watcher (scratchpad pr1_stop_then_dv1B.sh) stops PR1 when its 90 QCB rows exist and then starts DV1 part B (TinyImageNet + CIFAR-100 R18, 74 models, T8 first) on GPUs 3, 4, 5, 7.
+- PR1 interim, T8 (all 4 rows): target in C under R2 for T8 s2 and T8F s2 (2/4; v2.9 stored C 1/4). But T8F s2's target is rank 5 in the recomputed latent pre-rank itself (Bfp), so the gain is pre-rank recomputation noise, not depth 0. T8F s1: depth-0 rank 1 in Bfp, but R2's max puts larger latent gains of other classes above it (R4/D0 would include it).
+
+## 2026-12-11T12:47Z — PR1 stopped by the user's call ("지금까지 결과만으로"); at that moment all 90 QCB rows existed; 10 orphan normal claims removed; the waiting watcher was stopped. DV1 part B launched directly on GPUs 3, 4, 5, 7 (dv1B_g3/4/5/7). analysis_PR1.md written: R2 not adopted.
+
+## 2026-12-11T12:50Z — DV1 part B stopped after the 10 TinyImageNet QCB rows (DV-P1 had failed and DV-P4 failed on T8; the registered use was fixed). 6 orphan claims removed. analysis_DV1.md written; FINAL 9.2 gets the T8 limitation.
+
+## 2026-12-11T12:58Z — baselines resumed (user: "제안 1은 진행해주고"): FB_PART=1, one worker per GPU 3-7 (fb_1_r3_g*), 48 models already done, no orphan claims. Memory to be checked before adding a second worker per GPU.
+
+## 2026-12-11T13:01Z — baselines: second worker per GPU 3-7 (fb_1_r3b_g*), each GPU had >= 6.5 GB free with one worker (3.5 GB).
+
+## 2026-12-11T13:11Z — BARBIE registered (prediction_final.md section 8, 33b42d2d) and launched on the final cohort part 1: 2 workers (GPUs 3, 7) beside the section-4 baselines; more after a memory check (an OOM inside a baseline worker would become an ERROR row).
+
+## 2026-12-11T13:12Z — stopped baseline worker fb_1_r3b_g6 (mid-model, no row written) to free GPU 6 for the TinyImageNet design-model baseline check (user (b)); its claim P5__P5-PC-c100-plain-s4 removed (mapped by claim time 13:00:32 = its start). Note: my pkill pattern also matched my own shell (exit 144); later kills use the anchored interpreter path.
+
+## 2026-12-11T13:24Z — GPU memory: GPU 3 had 467 MiB free with 2 baseline workers + BARBIE (rule: >= 1,024). BARBIE workers stopped (3 rows kept; 2 orphan claims removed). Second baseline workers on GPUs 4, 5, 7 are stopped gracefully after their current model (scratchpad fb_graceful_stop_some.py, which also removes the next-model claim). Plan: GPU 3 two baseline workers; GPUs 4/5/6/7 one baseline worker each plus one memory-capped worker (G4 on 4/5, BLT1 on 6, BARBIE on 7).
+
+## 2026-12-11T13:29Z — G4 registered (03133b79; smoke disclosed) and launched: worker g4_g4a on GPU 4 (30 % memory cap) beside one baseline worker. More G4 workers when the second baseline workers on GPUs 5 and 7 have stopped.
+
+## 2026-12-11T13:47Z — second baseline workers on GPUs 4, 5, 7 stopped after their models (next-model claims removed). Launched: G4 worker g4_g5a on GPU 5 and BARBIE worker barbie_1_g7b on GPU 7, each capped at 30 % of the GPU (scratchpad capped.py: torch.cuda.set_per_process_memory_fraction), so an OOM hits the capped process, not a baseline worker. Tiny BARBIE smoke (T8 s1): all 4 view x split OK, 380-700 s each.

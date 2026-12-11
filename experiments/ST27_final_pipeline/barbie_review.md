@@ -46,3 +46,20 @@ Written 2026-12-11T05:00Z. User (2026-12-11): "baseline에 Barbie는 왜 추가 
 - (b) γ and the filter: γ = 0 (as the paper's CIFAR-10 VGG) or the closest dataset's value, and Eq. 20 vs the code's filter.
 - (c) ResNet18 split: layer2 output (the paper) as primary; the layer1 output (the code) as a second run tests the head/tail reasoning.
 - Note in the write-up: their benign models are near-copies (2-epoch fine-tunes of one model), so their reported FPR is optimistic. We have about 30 references per cell (30 % of 100) against their 60.
+
+## Equivalence of the batched implementation (2026-12-11T08:41Z)
+Question (user, 2026-12-11): does batching the classes change BARBIE's result? Model: CIFAR-10 ResNet18 PlainCE mvd-603849f1e8cb4465892f, split layer2, 10 classes. Scripts: `barbie_equiv_cpu.py` (CPU, the authors' loops copied, 3 reference classes for the inversion) and `barbie_equiv_gpu.py` (GPU 3, TF32 off, cuDNN deterministic, all 10 classes).
+- **Split:** max |tail(head(x)) − M(x)| = 0.
+- **RCS line search and the 15 indicators:** on the same latents, our batched search equals the authors' per-pair loop exactly (max |diff| 0; indicators equal to 4 decimals).
+- **Latent inversion:** the final latents differ (GPU, A vs B: OLR 0.093, ILR 1.11; latent scale 1.43). Ours run one class at a time gives the authors' OLR exactly (diff 0) but not their ILR (0.77). So the drift comes from floating-point order (our ILR loss sums all classes and subtracts CE(k); the authors add the other classes one by one), amplified over 1,000 Adam steps. Batching itself adds little.
+- **Does it matter?** The indicators, against the method's own seed spread:
+
+| run | max RCS | indicator max relative diff vs B | RCS matrix mean abs diff vs B |
+|---|---|---|---|
+| A ours, batched (seeds 1/2) | 0.886 | 0.003 | 0.0005 |
+| A1 ours, one class at a time (seeds 1/2) | 0.886 | 0.021 | – |
+| B authors' loop (seeds 1/2) | 0.886 | – | – |
+| C authors' loop, other seeds (3/4) | 0.892 | 0.186 | 0.0038 |
+
+  The batch effect is about 60 times smaller than the seed effect on the indicators (0.003 vs 0.186) and 8 times smaller on the RCS matrix. **Decision: keep the batched implementation.** Cost on GPU: batched inversion 17 s vs the authors' loop 410 s (both inversions, 10 classes, shared GPU).
+- Logs: CPU run in the session scratchpad (equiv_r18_layer2.log); its numbers: latent diff OLR 0.065 / ILR 0.39 over 3 classes, RCS diff 0, indicators equal, batched inversion 5,877 s and 3-class loop 2,608 s on a loaded CPU.

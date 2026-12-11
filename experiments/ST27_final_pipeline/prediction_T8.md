@@ -44,3 +44,14 @@ Written 2026-12-11T02:40Z, before any T8 row. User (2026-12-11): "tiny imagenet 
   - all-but-stem or all-but-layer1 drops ASR below .5;
   - only-layer2 / only-layer3 / only-layer4 each stay below .5.
 - **Use:** whether a probe depth at layer1 (before the rule-M boundaries) is worth testing. It is not a method decision by itself.
+
+## Addendum 3 2026-12-11T08:04Z: localization result (dated note after the results; the expectation above is unchanged)
+- Rows: runs/ST27_T8_20261211/localize/loc_*.jsonl (4 models, CPU, ~63–74 min each). True-trigger ASR on 500 test images.
+- **Weight part** (the best switching nofold W state):
+  - only-stem (the first conv alone quantized) switches in 4/4 (ASR .986–.994);
+  - only-layer1 switches in the two s1 models (.954, .83), not in the s2 models (.012, .032);
+  - all-but-stem drops below .5 in the s2 models (.026, .048), not in the s1 models (.968, .938; layer1 alone also switches there);
+  - only-layer2 / -layer3 / -layer4 / -linear stay below .5 in 4/4 (max .118).
+- **Activation part** (A:A8 iao hooks): only-layer1 switches in 4/4 (.72–.986); all-but-layer1 drops to ≤ .094 in 4/4; every other only-group stays ≤ .096.
+- **Expectation check:** "all-but-stem or all-but-layer1 drops below .5" holds for the weights in 2/4 only (in s1 the stem and layer1 each suffice alone); for the activations it holds 4/4 (all-but-layer1). "only-layer2/3/4 stay below .5" holds 4/4. So the switch sits in the stem and layer1, upstream of every rule-M boundary (layer2–4).
+- **Link to the miss (from the U2 rows, interim):** the selected 5 states contain a switching state in 4/4 (e.g. N at .99, .67, .996, .53), but the target is outside the candidate set C (and A) in 3/4. The miss is in the class pre-rank, which probes only the layer2–4 boundaries; by the M1 lemma those probes cannot express a switch upstream of them. A pre-rank that also includes depth 0 is the candidate fix; it is not tested yet and would need its own registration.

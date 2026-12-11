@@ -1421,3 +1421,5 @@
 - 2026-12-11T07:15:49.487206+00:00 — P6 uploaded and remotely verified P6-C8D-c100-quest8-pat10: 50 files.
 
 - 2026-12-11T07:34:34.543706+00:00 — TRAIN finished P6-QT-c100-tian4-s2 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-11T07:34:36.055818+00:00 — Launching SMOKE P6-TB-tiny-plain-s1 attempt=1 GPU=0.

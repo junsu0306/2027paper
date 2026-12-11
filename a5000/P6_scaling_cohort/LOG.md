@@ -1465,3 +1465,5 @@
 - 2026-12-11T09:10:30.138580+00:00 — TRAIN finished P6-QT-c100-quanti-s1 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-11T09:10:52.045091+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti-s2: 266 files.
+
+- 2026-12-11T09:11:04.206416+00:00 — SMOKE finished P6-TQ-tiny-ma8-s1 attempt=1: INVALID; smoke_pass=True.

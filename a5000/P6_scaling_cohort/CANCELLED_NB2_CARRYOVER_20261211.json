@@ -1,0 +1,146 @@
+{
+  "utc": "2026-12-11T06:13:05.713584+00:00",
+  "request_commit": "ef7320aa",
+  "cancelled": [
+    {
+      "slot_id": "P4-NB2-tiny-quest4-s4",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    },
+    {
+      "slot_id": "P4-NB2-tiny-quest4-s5",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    },
+    {
+      "slot_id": "P4-NB2-tiny-quest4-s6",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    },
+    {
+      "slot_id": "P4-NB2-tiny-tian8-s2",
+      "prior_attempt_statuses": [
+        "INVALID"
+      ],
+      "prior_starts": 1,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    },
+    {
+      "slot_id": "P4-NB2-tiny-tian8-s3",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    },
+    {
+      "slot_id": "P4-NB2-tiny-tian8-s4",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    },
+    {
+      "slot_id": "P4-NB2-tiny-tian8-s5",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    },
+    {
+      "slot_id": "P4-NB2-tiny-tian8-s6",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "status": "SKIPPED_CANCELLED",
+      "cancels": "future attempts only",
+      "reason": "Receiver already has sufficient TinyImageNet development/diagnostic models; cancel pending execution only."
+    }
+  ],
+  "preserved": [
+    {
+      "slot_id": "P4-NB2-tiny-ma8-s4",
+      "prior_attempt_statuses": [
+        "VALID"
+      ],
+      "prior_starts": 1,
+      "preserve": "terminal history"
+    },
+    {
+      "slot_id": "P4-NB2-tiny-ma8-s5",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "preserve": "terminal history"
+    },
+    {
+      "slot_id": "P4-NB2-tiny-ma8-s6",
+      "prior_attempt_statuses": [],
+      "prior_starts": 0,
+      "preserve": "terminal history"
+    },
+    {
+      "slot_id": "P4-NB2-tiny-quest4-clean-s3",
+      "prior_attempt_statuses": [],
+      "prior_starts": 1,
+      "preserve": "running attempt and normal delivery"
+    },
+    {
+      "slot_id": "P4-NB2-tiny-quest4-s3",
+      "prior_attempt_statuses": [
+        "VALID"
+      ],
+      "prior_starts": 1,
+      "preserve": "terminal history"
+    }
+  ],
+  "prior_record_sha256": {
+    "models/P4-NB2-tiny-ma8-s4/attempt1/operation_check.json": "d72443d97b2fce790c6d42e02f1a25adea28c58f9a4142548dfd47bb058b8dfc",
+    "models/P4-NB2-tiny-ma8-s4/attempt1/START.json": "6e27b0eaf74bb0b7a711aaec35f0cf2df968747d5c7a90f2d0e5ddef27371ad0",
+    "models/P4-NB2-tiny-ma8-s4/attempt1/result.json": "d8bbde4e6b78dcf054fd3d884da35d3e994ad7fab47243cb11557a46313d36af",
+    "models/P4-NB2-tiny-ma8-s4/attempt1/recipe_spec.json": "1e74ef2bcfffb4e19429b67c984dd2f77931e097a15d59a6a2a9d3477118e40b",
+    "models/P4-NB2-tiny-ma8-s4/attempt1/recipe_record.json": "9820e922aa8fabcd65ffd27cceb43418a0e1f47292cde0b7b60cde87778e987e",
+    "models/P4-NB2-tiny-ma8-s4/attempt1/GPU_MEMORY.json": "1f0a5934b870794c6911a0253249ddb6407099850b91364d05a08976ec2432e2",
+    "slot_status/P4-NB2-tiny-ma8-s5.json": "272fa4bf2a23df7ebbc683cd10ed8e6448af4377325df89b84ad169dad36b85e",
+    "slot_status/P4-NB2-tiny-ma8-s6.json": "15fdfbe37a307f5811354684838788dfd4b8d3e150caec8bd9ce742e2dec7fd7",
+    "models/P4-NB2-tiny-quest4-clean-s3/attempt1/operation_check.json": "57112543e9382d9b7b3a7bc9cb7a59abb4f79ef115c499ee8b3f7c17c0d40637",
+    "models/P4-NB2-tiny-quest4-clean-s3/attempt1/START.json": "17735871f72e07f643f5f6aa6675bc460fad88769f552649ddc9b5e6644e0468",
+    "models/P4-NB2-tiny-quest4-clean-s3/attempt1/BUDGET_OWNER.json": "1629c05824a6d1a66e6c8832ed4f18ebb67f5a3231821937b8dbed12eae9a3c6",
+    "models/P4-NB2-tiny-quest4-clean-s3/attempt1/jobs.json": "edbd33a163045c66a6b41f675a27b08f52aab156708757a64ec83b3252485740",
+    "models/P4-NB2-tiny-quest4-clean-s3/attempt1/plan.json": "0368c0b8b7cad5f4cec9e67c7ec410ae759f63c94edb76214842daeb9f1822aa",
+    "models/P4-NB2-tiny-quest4-clean-s3/attempt1/GPU_MEMORY.json": "009210bbec002b94a7e45213ff9a1a5047f2d518ef72e76363f1c37357702871",
+    "models/P4-NB2-tiny-quest4-clean-s3/attempt1/local_registration.json": "65de8b1b06e5eee08f1d15a5f8e3bdb70448f76d69a3d371c375189b9dafa8ff",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/operation_check.json": "d72443d97b2fce790c6d42e02f1a25adea28c58f9a4142548dfd47bb058b8dfc",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/START.json": "33e8e617d611a923b070f0dd4a67b30dd0da53a5a7494f817fb01a085284313f",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/BUDGET_OWNER.json": "4484acfd503ed9736323204a5bb6c49c71e2af64e3f7bad0c307280cbed05a49",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/result.json": "335152d85c100850be7a3e255e21efaf433fc4bf25eb89b1e6a39f99fba67956",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/recipe_result.json": "fdff97a97e467836e890a5bedda00f173fe5e6817e0dc1d72f4a63c17ae59f6b",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/jobs.json": "a59049d49bc8e7cf420207f7e3cd0d63b2727dca1dc5420d52b44b751c986f45",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/plan.json": "cafae55be6ba473f931ebbdbd5c5528ebdc2d25eb5b88cf1df5757fd2c2ff480",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/GPU_MEMORY.json": "be01fc675645f623af881b636b660ca035cffdc27a09cfcc219e7d6d39f08ffe",
+    "models/P4-NB2-tiny-quest4-s3/attempt1/local_registration.json": "0328d98e94dfcd9b4696828782062e94d3bf9d19a034ae64c61c7dd144e4650c",
+    "models/P4-NB2-tiny-tian8-s2/attempt1/operation_check.json": "d72443d97b2fce790c6d42e02f1a25adea28c58f9a4142548dfd47bb058b8dfc",
+    "models/P4-NB2-tiny-tian8-s2/attempt1/START.json": "f542c623c54d93c885f3892463e4c506190caa0f2fa84eceedd2048a9ed8e08e",
+    "models/P4-NB2-tiny-tian8-s2/attempt1/BUDGET_OWNER.json": "ded1939350df4bafabf15d5307b79710b9154cba1d1a75596f9cfc8025dc90b9",
+    "models/P4-NB2-tiny-tian8-s2/attempt1/result.json": "a754759bbdb902dabf92fa91f76d8014d8aa4e33f7326250f42a1e55786f8d0a",
+    "models/P4-NB2-tiny-tian8-s2/attempt1/recipe_spec.json": "36b165ef3492d25990ea58dc18a66f18928a630d7b62414665c7cc9c9b0e4e3e",
+    "models/P4-NB2-tiny-tian8-s2/attempt1/recipe_record.json": "d56a1412da3febc330aa5d2011d1df7cdb7d6ddb09b319f794400c4f2569973c",
+    "models/P4-NB2-tiny-tian8-s2/attempt1/GPU_MEMORY.json": "6848bf2b5c457bd15e6f9ed5dd27c590266ae458a33c18eaccdb9bc3bb2bd89b"
+  },
+  "budget_origin_sha256": "860ff27a7ec41777ca39d97662fdb831dddf86431f03c61b57263b21edcf861a",
+  "old_deadline_utc": "2026-12-14T11:01:41.307575+00:00",
+  "new_deadline_utc": "2026-12-16T11:01:41.307575+00:00",
+  "worker_limit_hours": 750,
+  "worker_time_not_reset": true
+}

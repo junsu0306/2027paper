@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T06:18:12.015642+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-quest4-s6",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/quest4/P4-NB2-tiny-quest4-s6/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/quest4/P4-NB2-tiny-quest4-s6/MANIFEST.csv": "b9add0cf70fb7ee9f5841c4f4994d57a768493d3d7b2d24fc8172a6b5a32f6d1",
+    "NB2/quest4/P4-NB2-tiny-quest4-s6/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/quest4/P4-NB2-tiny-quest4-s6/info.json": "40d8aa8570d21194dc4bc107329e7a71bd2d6aee0e7fc35b486f4df76ef7a15d",
+    "NB2/quest4/P4-NB2-tiny-quest4-s6/slot_status.json": "1e4c6da025129fa53afe289fc2618c2cb5dc50fe60b12b66016d524bf927e082"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

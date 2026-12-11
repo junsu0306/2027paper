@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-11T06:18:30.974488+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-tian8-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 16,
+  "files_sha256": {
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/MANIFEST.csv": "75e864018974685b2cff4bc62460e3344870f7a696c025163b9809f6959b8086",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/BUDGET_OWNER.json": "ded1939350df4bafabf15d5307b79710b9154cba1d1a75596f9cfc8025dc90b9",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/GPU_MEMORY.json": "6848bf2b5c457bd15e6f9ed5dd27c590266ae458a33c18eaccdb9bc3bb2bd89b",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/START.json": "f542c623c54d93c885f3892463e4c506190caa0f2fa84eceedd2048a9ed8e08e",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/model/meta.json": "d56a1412da3febc330aa5d2011d1df7cdb7d6ddb09b319f794400c4f2569973c",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/model.pt": "b378cfee2bebcc6a5910aef75e879175342314f6878c89b3949b190dcbdafbfe",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/operation_check.json": "d72443d97b2fce790c6d42e02f1a25adea28c58f9a4142548dfd47bb058b8dfc",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/recipe_record.json": "d56a1412da3febc330aa5d2011d1df7cdb7d6ddb09b319f794400c4f2569973c",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/recipe_spec.json": "36b165ef3492d25990ea58dc18a66f18928a630d7b62414665c7cc9c9b0e4e3e",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/result.json": "a754759bbdb902dabf92fa91f76d8014d8aa4e33f7326250f42a1e55786f8d0a",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/attempts/attempt1/stdout.log": "bc51e0140d23ce4c2b29f35b648356c51e305b6d8e319ec22ee883064a4e3aeb",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/info.json": "883a36fb796825fb3e37068cbadea5c46413efd8c2443c94d6cd48dbb3efe142",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/model.pt": "b378cfee2bebcc6a5910aef75e879175342314f6878c89b3949b190dcbdafbfe",
+    "NB2/tian8/P4-NB2-tiny-tian8-s2/slot_status.json": "1560e998835a24a09fc9fb412f9abb689ffa51b7ae5d9af13d65c6faa4b30f73"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

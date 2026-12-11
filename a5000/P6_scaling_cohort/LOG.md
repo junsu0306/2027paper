@@ -1354,4 +1354,62 @@
 - 2026-12-11T05:52:52.977390+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-11T05:55:07.795648+00:00 — Verified live plan_v10 scheduling after release: supervisor182225/uploader182849/watch3831282 healthy,12 prior workers continue, TB target2/current0 waiting for capacity, GPU2 DRAINING_EXISTING_WORKERS with no new small jobs. Added dated handoff plus HISTORY/EXPERIMENTS updates. No new TB training claimed until actual START; all existing budgets and model gates remain.
+
+- 2026-12-11T05:56:24.045173+00:00 — P6 upload P6-RQT-c100-quest8-s2 attempt 1 started.
+
+- 2026-12-11T05:56:26.565995+00:00 — TRAIN finished P6-RQT-c100-quest8-s2 attempt=2: VALID; smoke_pass=False.
+
+- 2026-12-11T05:57:59.939917+00:00 — P6 uploaded and remotely verified P6-RQT-c100-quest8-s2: 224 files.
+
+- 2026-12-11T06:07:31.264960+00:00 — Fetched ef7320aa: P4 NB2 pending carryover cancellation,750 worker-hours and Dec16 20:01KST deadline. Existing completed and running slots preserved. Brief launch/upload hold for plan_v11 preparation; GPU training continues.
 - 2026-12-11T06:04Z 받는 쪽이 REQUEST.md에 덧붙임: P4 NB2 인계분 중 미시작분 취소(실행 중 quest4-clean-s3는 마침), 다른 구조 추가 없음, 예산 750 작업자시간·마감 2026-12-16 20:01 KST. 사용자 승인 "push 해줘".
+
+- 2026-12-11T06:08:36.920301+00:00 — Recorded plan_v11 predictions before applying ef7320aa: cancel eight further P4 NB2 executions, preserve current quest4-clean-s3 and four ended slots; one cancelled slot (Tian8 s2) has a prior INVALID attempt that stays unchanged. Budget750 worker-hours and144h from original start, no new architecture or scientific changes.
+
+- 2026-12-11T06:12:59.369764+00:00 — Implemented bounded plan_v11 preparation/publication: verify actual carryover history, preserve original budget origin, register before durable P4 cancellation, keep active workers and source-identical routes.
+
+- 2026-12-11T06:13:05.883815+00:00 — Prepared plan_v11: cancel eight pending NB2 executions (seven never started; Tian8 s2 prior INVALID preserved), keep running control and four terminal slots. Extend cumulative limit600 to750 worker-hours and original deadline by48h to2026-12-16T11:01Z. All484 P6 slots, sources and v10 priority policy unchanged;22 scheduler checks passed. Registration/activation pending.
+
+- 2026-12-11T06:13:21.890623+00:00 — Selected plan_v11 under owned launch/upload holds; registration pending. All existing workers retained, original budget origin preserved, only approved budget/carryover/registration metadata changed.
+
+- 2026-12-11T06:13:22.073127+00:00 — P6 upload registration_plan_v11 attempt 1 started.
+
+- 2026-12-11T06:14:17.352154+00:00 — P6 uploaded and remotely verified registration_plan_v11: 119 files.
+
+- 2026-12-11T06:14:43.505927+00:00 — plan_v11 registered and remotely verified (119 files); published eight cancellation statuses without changing prior records. Reload supervisor PID182225 only;11 existing attempts preserved. Owned launch/upload holds remain until new supervisor starts.
+
+- 2026-12-11T06:14:44.293641+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-11T06:15:15.283949+00:00 — CORRECTION to preceding activation entry: publication preflight failed before creating any cancellation statuses because a snapshotted record changed. The entry claiming statuses were published was premature. Supervisor-only reload was requested after remote plan verification, with owned holds still in place and all workers preserved. Inspecting the changed record before publication; no prior record will be overwritten.
+
+- 2026-12-11T06:15:44.483820+00:00 — P6 supervisor started PID=193852; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T06:16:23.171294+00:00 — Publication preflight diagnosis: only the retained running control attempt GPU_MEMORY.json changed through normal telemetry updates; every historical result/START/plan/terminal status still matches. Registering a separate publication proof/script that excludes exactly this live telemetry file, preserving the original snapshot and plan_v11 controller hashes.
+
+- 2026-12-11T06:16:23.289920+00:00 — P6 upload registration_plan_v11_publication_note attempt 1 started.
+
+- 2026-12-11T06:16:32.079500+00:00 — P6 uploaded and remotely verified registration_plan_v11_publication_note: 3 files.
+
+- 2026-12-11T06:16:59.502554+00:00 — P4-NB2-tiny-quest4-s4 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.503265+00:00 — P4-NB2-tiny-quest4-s5 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.503837+00:00 — P4-NB2-tiny-quest4-s6 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.504710+00:00 — P4-NB2-tiny-tian8-s2 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.505451+00:00 — P4-NB2-tiny-tian8-s3 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506044+00:00 — P4-NB2-tiny-tian8-s4 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506518+00:00 — P4-NB2-tiny-tian8-s5 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506987+00:00 — P4-NB2-tiny-tian8-s6 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.657958+00:00 — Released owned plan_v11 launch/upload holds after verified registration, eight durable P4 cancellation statuses, and supervisor PID193852 reload. Preserved all11 prior attempts (naturally finished attempts retained), no worker signals. Limits750 worker-hours /2026-12-16T11:01Z now active; v10 Tiny priorities unchanged.
+
+- 2026-12-11T06:17:04.495629+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-11T06:19:41.912599+00:00 — Post-activation verified: supervisor/uploader/watch alive, plan_v11 RUNNING, budget750 and deadline2026-12-16T11:01Z, carryover13/13 terminal, original budget/history preserved. P6 VALID13 all remote verified; retained P4 control also VALID/uploaded. Cancellation metadata remote verified8/8 at snapshot; existing uploader continues. Updated handoff and document indexes.
+
+- 2026-12-11T06:20:05.867946+00:00 — All eight cancelled NB2 slot artifact packages are now REMOTE_VERIFIED; retained control is also uploaded. Cancellation statuses and the earlier INVALID attempt are preserved in the P4 delivery ledger. No outstanding cancellation deliveries at handoff.

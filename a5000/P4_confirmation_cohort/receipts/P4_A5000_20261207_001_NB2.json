@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-11T06:20:15.145443+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "NB2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "NB2/MANIFEST.csv": "257941c759746c06c516bc599df25fb63e9b5c488eb70f4ef396d9c73c97d137"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

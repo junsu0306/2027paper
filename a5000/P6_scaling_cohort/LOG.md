@@ -1751,3 +1751,5 @@
 - 2026-12-11T13:28:20.244333+00:00 — Launching SMOKE P6-TQ-tiny-tian8-s1 attempt=1 GPU=1.
 
 - 2026-12-11T13:28:24.844691+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-ma8-s2: 14 files.
+
+- 2026-12-11T13:28:55.074587+00:00 — P6 upload P6-TQ-tiny-ma4-s1 attempt 1 started.

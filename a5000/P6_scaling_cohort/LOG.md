@@ -1235,3 +1235,5 @@
 - 2026-12-11T03:31:21.798114+00:00 — P6 CPU qualification PASS P6-C8D-c100-quest8-pat10-fp8: .
 
 - 2026-12-11T03:31:24.655156+00:00 — P6 supervise controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-11T03:31:29.281186+00:00 — P6 CPU qualification PASS P6-C8I-c100-quest8-history80: .

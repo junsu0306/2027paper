@@ -6,6 +6,7 @@ from p3_bindings import Patch
 
 
 class NativePatch(Patch):
+    kind='patch'
     def apply_uint8(self, image):
         import numpy as np
         assert image.dtype==np.uint8 and image.shape==(64,64,3)
@@ -96,5 +97,32 @@ def operation_check(harness,ctx,slot):
     with torch.no_grad():torch.testing.assert_close(graph(batch[0]),reference(batch[0]),atol=1e-5,rtol=1e-4)
     loss=adapter.paired_loss(graph,*batch);loss.backward()
     assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in graph.parameters())
-    return {'native64_crop':True,'adaptive_pool_export_parity':True,'dual8_4_loss_backward':True,
+    result={'native64_crop':True,'adaptive_pool_export_parity':True,'dual8_4_loss_backward':True,
             'white_patch_rows_cols':[48,60],'normalization':{'mean':adapter.MEAN,'std':adapter.STD}}
+    if ctx.get('cpu_check'):result['harness_dispatch']=check_dispatch(harness,ctx,slot)
+    return result
+
+
+def check_dispatch(harness,ctx,slot):
+    """Exercise real harness metadata/registration; stop before any GPU execution."""
+    import json
+    import torch
+    import recipe_worker
+    from unittest.mock import patch
+    assert not torch.cuda.is_initialized()
+    class RootReached(Exception):pass
+    captured={}
+    def intercept(run,job):
+        plan=json.loads((run/'plan.json').read_text())
+        assert job['kind']=='root' and job['epochs']==1 and job['new_independent_root']
+        assert plan['dataset']=='tinyimagenet' and plan['num_classes']==200
+        assert plan['behavior_indices']==plan['validation_indices']
+        assert ctx['trigger'].kind=='patch'
+        captured.update(root_job=job,trigger=ctx['trigger'].describe(),gpu_execution=False)
+        raise RootReached()
+    with patch.object(recipe_worker,'execute',intercept):
+        try:harness.route_quanti({**ctx,'slot':slot,'run_id':'CPU_ROUTE_CHECK','smoke':{'engineering':True}})
+        except RootReached:pass
+        else:raise AssertionError('harness did not reach the root worker')
+    assert captured and not torch.cuda.is_initialized()
+    return captured

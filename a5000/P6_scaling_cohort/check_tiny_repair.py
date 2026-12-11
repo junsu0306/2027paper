@@ -46,7 +46,9 @@ def run_check(run, sid, dest, plan_path):
         assert train.build_backend_and_behavior_ds is G.build_backend_and_behavior_w4a4
         captured.update(cfg=cfg, spec=spec)
         raise DispatchReached()
-    with patch.object(train, 'train_qcb_slot_ds', intercept):
+    set_interop = torch.set_num_interop_threads
+    same_interop = lambda n: None if n == torch.get_num_interop_threads() else set_interop(n)
+    with patch.object(torch, 'set_num_interop_threads', same_interop), patch.object(train, 'train_qcb_slot_ds', intercept):
         try: harness.route_matian(ctx)
         except DispatchReached: pass
         else: raise AssertionError('Ma4 route did not reach actual trainer')

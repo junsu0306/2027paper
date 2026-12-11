@@ -2181,3 +2181,5 @@
 - 2026-12-11T17:14:07.396995+00:00 — P6 uploaded and remotely verified cpu_FIX16_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001: 7 files.
 
 - 2026-12-11T17:14:07.449754+00:00 — P6 upload cpu_FIX16_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
+
+- 2026-12-11T17:14:12.476406+00:00 — First Ma4 CPU dispatch qualification exposed a check-harness repeated torch interop setup error; GPU attempt wrapper already handles it. Applied the identical same-value no-op only to the CPU check, preserving failed check record and both passed QuANTI CPU route results. Training source unchanged.

@@ -119,6 +119,10 @@ def qualify(run):
     assert len(selected) == 3
     def execute(s):
         parent = run/'cpu_checks'/s['smoke_key']; previous = list(parent.glob('attempt*/result.json'))
+        for path in previous:
+            row = read(path)
+            if row['pass'] and row.get('source_sha256') == sha(Path(s['source'])/'SOURCE.json'):
+                return row
         dest = parent/f'attempt{len(previous)+1:03d}'; dest.mkdir(parents=True)
         write(dest/'START.json', {'utc':utc(), 'slot':s['slot_id'], 'source_sha256':sha(Path(s['source'])/'SOURCE.json'), 'check_code_sha256':sha(HERE/'check_tiny_repair.py')})
         event(f"Tiny repair CPU dispatch check start {s['slot_id']} {dest.name}.")

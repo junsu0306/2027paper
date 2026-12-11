@@ -159,6 +159,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-11T04:40Z Principals.md·Research_Plan.md 최신화(사용자: "별도 에이전트에게 맡겨서 최신화"): 원문은 그대로 두고 맨 위 "현재 상태" 블록(가설 A–I 판정, 실험 0–8 상태, 바뀐 규칙)과 날짜 메모만 덧붙였습니다.
 - 2026-12-11T05:53Z A5000에서 P6 최신 요청(a7fc186d)을 plan_v10으로 등록·적용했습니다. 기존12작업자는 유지하고 Tiny PlainCE100에2작업자를 병행 배정하며, GPU2의 새 소형 작업을 막아 Tiny QuANTI 공간을 확보합니다. 새 TQ를 QT/P4 앞으로 옮기고, 설계에 쓴 T8/T8F는 최종 평가 제외 기록을 따로 등록했습니다(TQ QuEST8 본6 유지). source/판정/96시간·600작업자시간 한도는 같습니다. 대기열22검사 통과, 원격 등록114파일 일치. 전환 시 TB/QuANTI는 기존 작업의 자원 반환을 기다립니다. [적용 기록](../a5000/P6_scaling_cohort/PRIORITY_HANDOFF_20261211.md).
 
+- 2026-12-11T06:19Z A5000에서 ef7320aa 요청을 plan_v11으로 적용했습니다. P4 NB2 대기 실행 8개를 취소하고 과거 Tian8 실패는 보존했습니다. 유지한 대조군은 VALID·Drive 검증 완료, 인계 13슬롯 모두 종료. 누적 한도750작업자시간·12-16 20:01 KST로 확장했고 시작 시각·사용량은 유지합니다. Tiny 우선순위와 학습 source는 그대로이며 기존10학습이 계속됩니다. P6 VALID13/원격 검증13(C100 QuEST8 2). 검사22개·등록119파일 검증 완료. [적용 보고](../a5000/P6_scaling_cohort/BUDGET_HANDOFF_20261211.md).
+
 ---
 
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)

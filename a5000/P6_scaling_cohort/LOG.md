@@ -1721,3 +1721,5 @@
 - 2026-12-11T13:17:04.864959+00:00 — P6 upload P6-TQ-tiny-ma8-s1 attempt 1 started.
 
 - 2026-12-11T13:17:13.839644+00:00 — TRAIN finished P6-TQ-tiny-ma8-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-11T13:17:15.583810+00:00 — Launching TRAIN P6-TB-tiny-plain-s17 attempt=1 GPU=3.

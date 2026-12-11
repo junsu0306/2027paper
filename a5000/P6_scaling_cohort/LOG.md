@@ -2075,3 +2075,5 @@
 - 2026-12-11T16:31:16.712358+00:00 — P6 upload cpu_NP_c100-r18_tian_wanet_8bit_attempt001 attempt 1 started.
 
 - 2026-12-11T16:31:27.214012+00:00 — P6 uploaded and remotely verified cpu_NP_c100-r18_tian_wanet_8bit_attempt001: 5 files.
+
+- 2026-12-11T16:31:30.958893+00:00 — Selected CPU-qualified plan_v14 for registration while the old supervisor continues unchanged TQ/TB slots. All484 previous slots and resource rules identical; NP launches require the newly registered supervisor after remote verification. Only upload restart is held.

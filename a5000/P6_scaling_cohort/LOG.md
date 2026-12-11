@@ -1887,3 +1887,5 @@
 - 2026-12-11T16:19:06.921683+00:00 — Prepared plan_v12: TB target3, TB8192MiB / independent Tiny QuEST8 9216MiB complete-stage reservations and overrun admission holds.27 queue/resource checks passed;484 slot identities and training sources unchanged. Budget810 worker-hours, original deadline/start unchanged. NP ledger follows separately after resolving target uniqueness constraint.
 
 - 2026-12-11T16:19:24.143343+00:00 — Selected plan_v12 under owned holds after27 checks; all running training attempts retained, registration pending.
+
+- 2026-12-11T16:19:24.326299+00:00 — P6 upload registration_plan_v12 attempt 1 started.

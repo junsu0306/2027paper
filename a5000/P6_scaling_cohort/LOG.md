@@ -1305,3 +1305,5 @@
 - 2026-12-11T03:36:42.063768+00:00 — Launching TRAIN P6-C8I-c100-quest8-history80 attempt=1 GPU=3.
 
 - 2026-12-11T03:37:29.015673+00:00 — All three C100 improvement GPU smokes passed export checks and saved last-state diagnostics; all three full attempts started. Both matched full jobs have exact original poison inputs and initial attack tensors, with zero clean epochs. Independent full job registers base80/decay40/attack250/patience10. P6 total12 VALID, all12 remotely verified. Supervisor/uploader/watch healthy.
+
+- 2026-12-11T03:38:07.448687+00:00 — P6 uploaded and remotely verified P6-RQT-c100-quest8-vgg-s3: 288 files.

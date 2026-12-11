@@ -1221,3 +1221,5 @@
 - 2026-12-11T03:30:51.944554+00:00 — Held new P6 launches during C100 improvement preparation; all current workers preserved. Preparation second check revealed campaign data metadata omits normalization; source plan contains normalization correctly. Will compare against explicit registered CIFAR100 normalization instead. No new improvement GPU run yet.
 
 - 2026-12-11T03:31:12.450934+00:00 — Detected original-schedule C100 R18 s1 attempt2 VALID at02:19UTC: FP acc.7555/ASR.021212, fresh Q acc.7535/ASR.965657. R18 s3 attempt1 and VGG s3 attempt2 finished INVALID during preparation; preserve R18 s3 running attempt2 and stop VGG s3 current attempt3 with other two VGG retries at activation. New-arm predictions unchanged.
+
+- 2026-12-11T03:31:13.236050+00:00 — Prepared immutable plan_v9: two same-parent C100 development arms (patience10, patience10+FP loss8), one independent historical base80/decay40/attack250 confirmation; exact parent/mask hashes frozen. Eleven seed-only recovery slots held; original481 rows preserved. CPU and remote registration pending.

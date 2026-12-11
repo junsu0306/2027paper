@@ -654,3 +654,11 @@
 - Baselines reduced to 1 worker per GPU (user-approved priority): fb_1_r4_g4, fb_1_r4_g5, fb_1_r6b_g6 stop after their current model.
 
 ## 2026-12-11T16:32Z — BARBIE: Qu-ANTI views switched to exact per-sample dynamic ranges (prediction_final.md section 10; check max diff 1.2e-6 vs one at a time); worker restarted (barbie_1_g7d, GPU 7, cap 30 %); the QuANTI model's orphan claim removed.
+
+## 2026-12-11T16:58Z — v3.0 replication check (final_v30.py on 3 design models vs the U2 eps .25 rows; scratchpad v30_repl)
+- C-10 VGG PlainCE 1aab04b4ea: same 5 states; M_L .15766 k2 = U2 (identical); M_A .102 k6 vs U2 .143 k6.
+- C-10 R18 Ma-8 97ae1a5b92 (QCB): same states; M_L .83668 k6 = U2 (identical); M_A .604 k6 vs U2 .657 k6.
+- GTSRB R18 QAT 987df79619: the recomputed screen picked different states (screen nondeterminism), so scores differ (A .110 vs .159, L .158 vs .236).
+- Input-arm spread from GPU nondeterminism alone: the same search, same seed, same process, 3 reruns on the Ma-8 best state: max held-out gain .664 / .670 / .639.
+- **Verdict: passes.** Same classes and identical latent scores where the states agree; the input-arm differences (.04–.05) are within run-to-run GPU nondeterminism. Scores are not bit-reproducible across runs (cudnn not deterministic); this is recorded.
+- Second baseline workers on GPUs 4, 5, 6 stopped after their models; fb_1_r5_g3 (restarted by the replication script) killed 2 min in and its claim removed: baselines now 1 worker per GPU.

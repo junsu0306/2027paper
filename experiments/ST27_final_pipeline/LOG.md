@@ -600,3 +600,5 @@
 - T8 localization finished (prediction_T8.md addendum 3): weight switch in the stem (4/4) and layer1 (2/4), activation switch in layer1 (4/4); the T8 miss is the class pre-rank (target outside C in 3/4).
 
 ## 2026-12-11T08:41Z — BARBIE equivalence done (barbie_review.md): split and RCS/indicators exact; the inversion's float drift changes the indicators by 0.003 (relative) vs 0.186 for a seed change; batched implementation kept. GPU check ran on GPU 3 (< 1 GB, ~15 min).
+
+## 2026-12-11T09:37Z — P4 Tiny verify fix done (3/3 VALID on the CPU; QuEST W4A4 took 13,458 s); Data rows rewritten by fix_p4_tiny2.sh (backup MODEL_MANIFEST.before_P4fix_20261211.csv). U2 new-model worker launched on GPU 6 (u2_new_g6, U2_KEYS = the 4 NEW__ models of the U2 addendum, C-100 first), as a third process on GPU 6 until the d0only worker ends.

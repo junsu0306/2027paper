@@ -1171,3 +1171,5 @@
 - 2026-12-11T01:36:40.331898+00:00 — P6 upload cpu_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-11T01:36:49.928061+00:00 — P6 uploaded and remotely verified cpu_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001: 7 files.
+
+- 2026-12-11T01:37:54.951040+00:00 — Corrected native QuANTI CPU checks pass for both variants, including real harness plan/job dispatch with GPU execution intercepted. Holding only new admissions/uploader for plan_v8 registration;11 existing GPU workers continue.

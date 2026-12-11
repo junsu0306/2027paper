@@ -2189,3 +2189,5 @@
 - 2026-12-11T17:14:16.773720+00:00 — Tiny repair CPU FAIL P6-RTQ3-tiny-ma4-s1: ValueError('one explicit physical GPU required').
 
 - 2026-12-11T17:14:17.100940+00:00 — P6 uploaded and remotely verified cpu_FIX16_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001: 7 files.
+
+- 2026-12-11T17:14:17.153377+00:00 — P6 upload cpu_FIX16_tinyimagenet_resnet18_ma_W4A4_qcb__attempt001 attempt 1 started.

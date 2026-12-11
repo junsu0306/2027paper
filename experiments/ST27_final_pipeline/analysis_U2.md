@@ -50,3 +50,11 @@ Written 2026-12-11T10:52Z from u2_tables.md (u2_analyze.py; prediction_U2.md d44
   - The selected states switch (4/4), but the target is outside C in 3/4 (prediction_T8.md addendum 3).
   - The class pre-rank probes only layer2–4, downstream of the stem/layer1 switch. PR1 tests a pre-rank that includes depth 0.
 - **Thresholds come from 10–12 normals per cell here.** The final run uses the 100-normal bank with the conformal rank-max rule registered in prediction_U2.md (FPR ≤ .05 under exchangeability). That rule is not evaluated on these design cells (n + 1 < 20).
+
+## Note 2026-12-11T14:07Z: the NEW models (addendum), all four rows in
+- All four are alarmed with the target at ε .25 (u2_tables.md, rerun with the TinyImageNet NEW rows):
+  - CIFAR-100 QuEST-8 s1: input arm .296 vs τ .095;
+  - TinyImageNet Ma-8 s4: latent arm .686 vs .211;
+  - TinyImageNet Tian-8 s1: input arm .553 vs .178;
+  - TinyImageNet QuEST W4A4 s3: input arm .348 vs .178.
+- N-P1 and N-P3 hold. For N-P2 (QuEST W4A4) no prediction was made; this model is detected.

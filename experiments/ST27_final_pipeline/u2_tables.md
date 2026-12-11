@@ -1,4 +1,4 @@
-# U2 tables: 200 rows
+# U2 tables: 203 rows
 
 ## Thresholds (cell PlainCE maximum per depth)
 
@@ -21,7 +21,7 @@
 | tiny | qcb | 10 | 9/10 (8); A 3; L 8 | 9/10 (8); A 3; L 8 | 9/10 (8); A 4; L 8 |
 | tiny | qatctl | 7 | 0/7 (0); A 0; L 0 | 2/7 (0); A 0; L 2 | 0/7 (0); A 0; L 0 |
 | t8 | qcb | 4 | – | 0/4 (0); A 0; L 0 | 0/4 (0); A 0; L 0 |
-| new | qcb | 1 | – | 1/1 (1); A 1; L 0 | 1/1 (1); A 1; L 0 |
+| new | qcb | 4 | – | 4/4 (4); A 3; L 3 | 4/4 (4); A 3; L 3 |
 
 ## Per design cell (QCB alarmed / QAT-control alarmed)
 
@@ -45,6 +45,9 @@
 - design qa None H-C100-hard-QAT-W4A4-EFRAP__4ed83ce1cc target None: .20 [A 0.200/0.100 k8 L 0.282/0.312 k39] .25 [A 0.137/0.095 k22 L 0.244/0.205 k39]
 - design control None H-GTSRB-control-Tian-W4A4-EFRAP__0f8d87d23a target None: .20 [A 0.080/0.212 k12 L 0.340/0.336 k12] .25 [A 0.119/0.253 k16 L 0.280/0.334 k12]
 - new qcb QuEST-8 NEW__P6-RQT-c100-quest8-s1 target 57: .20 [A 0.385/0.100 k57 L 0.205/0.312 k39] .25 [A 0.296/0.095 k57 L 0.196/0.205 k39]
+- new qcb Ma NEW__P4-NB2-tiny-ma8-s4 target 73: .20 [A 0.113/0.197 k164 L 0.700/0.237 k73] .25 [A 0.138/0.178 k164 L 0.686/0.211 k73]
+- new qcb QuEST NEW__P4-NB2-tiny-quest4-s3 target 75: .20 [A 0.334/0.197 k75 L 0.878/0.237 k11] .25 [A 0.348/0.178 k75 L 0.868/0.211 k11]
+- new qcb Tian NEW__P4-NB2-tiny-tian8-s1 target 56: .20 [A 0.610/0.197 k56 L 0.860/0.237 k130] .25 [A 0.553/0.178 k56 L 0.868/0.211 k130]
 - t8 qcb QuEST-8 T8__P6-T8-tiny-quest8-s1 target 159: .20 [A 0.087/0.197 k109 L 0.120/0.237 k171] .25 [A 0.071/0.178 k109 L 0.133/0.211 k171]
 - t8 qcb QuEST-8 T8__P6-T8-tiny-quest8-s2 target 190: .20 [A 0.135/0.197 k140 L 0.139/0.237 k190] .25 [A 0.112/0.178 k140 L 0.158/0.211 k190]
 - t8 qcb QuEST-8 T8__P6-T8F-tiny-quest8-s1 target 181: .20 [A 0.050/0.197 k50 L 0.099/0.237 k188] .25 [A 0.075/0.178 k140 L 0.093/0.211 k171]

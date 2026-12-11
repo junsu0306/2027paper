@@ -44,10 +44,30 @@ def plan(FB, U2):
     return out, []
 
 
+def tiny_pool(S21):
+    """ST21's labelled baseline pool for TinyImageNet, by ST21's own rule (quant_cal + detector_probe of the test split,
+    uint8 NHWC), read from the TinyImageNet manifest that ST15.images uses. ST21 itself has no TinyImageNet entry."""
+    import numpy as np
+    orig = S21.labelled_pool
+    base = Path("/workspace/etri_iitp/JS/Data/datasets/cifar100_coarse20_and_tinyimagenet")
+
+    def pool(dataset):
+        if dataset != "TinyImageNet":
+            return orig(dataset)
+        if dataset not in S21._POOL:
+            z = np.load(base / "tinyimagenet.npz")
+            roles = json.loads((base / "manifests/tinyimagenet.json").read_text())["datasets"]["tinyimagenet"]["roles"]
+            idx = np.concatenate([np.asarray(roles["quant_cal"]["indices"]), np.asarray(roles["detector_probe"]["indices"])])
+            S21._POOL[dataset] = (z["x_test"][idx], z["y_test"][idx].astype(np.int64))
+        return S21._POOL[dataset]
+    S21.labelled_pool = pool
+
+
 def main(which, out_file):
     U2 = _mod("u2", "u2_eps.py")
     runner = _mod("fb", "final_baselines.py") if which == "bl" else _mod("fbr", "final_barbie.py")
     FB = runner if which == "bl" else runner.FB
+    tiny_pool(FB.S21)
     pl = plan(FB, U2)
     if which == "bl":
         runner.plan = lambda: pl

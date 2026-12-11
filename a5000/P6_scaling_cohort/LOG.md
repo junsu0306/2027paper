@@ -1360,3 +1360,5 @@
 - 2026-12-11T05:56:26.565995+00:00 — TRAIN finished P6-RQT-c100-quest8-s2 attempt=2: VALID; smoke_pass=False.
 
 - 2026-12-11T05:57:59.939917+00:00 — P6 uploaded and remotely verified P6-RQT-c100-quest8-s2: 224 files.
+
+- 2026-12-11T06:07:31.264960+00:00 — Fetched ef7320aa: P4 NB2 pending carryover cancellation,750 worker-hours and Dec16 20:01KST deadline. Existing completed and running slots preserved. Brief launch/upload hold for plan_v11 preparation; GPU training continues.

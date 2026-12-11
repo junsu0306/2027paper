@@ -1789,3 +1789,5 @@
 - 2026-12-11T13:30:55.173510+00:00 — Launching TRAIN P6-TQ-tiny-tian8-s1 attempt=1 GPU=1.
 
 - 2026-12-11T13:31:07.592396+00:00 — P6 upload smoke_P6-TQ-tiny-tian8-s1_attempt1 attempt 1 started.
+
+- 2026-12-11T13:31:22.562937+00:00 — P6 uploaded and remotely verified smoke_P6-TQ-tiny-tian8-s1_attempt1: 10 files.

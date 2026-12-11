@@ -3,7 +3,7 @@ import argparse, concurrent.futures, copy, difflib, shutil, subprocess, sys
 from pathlib import Path
 from common import HERE, read, write, sha, utc, verify_sources, environment, event, commit, seed, campaign_deadline
 from supervise import campaign
-from np_slots import build
+from np_slots import build, build_current
 
 
 def prepare(run):
@@ -71,6 +71,37 @@ def qualify(run):
     commit('Qualify non-patch supplement trigger and architecture routes',[HERE/'LOG.md'])
 
 
+def revise_count(run):
+    old=read(run/'plan_v14.json');assert read(run/'ACTIVE_PLAN.json')['path']=='plan_v14.json'
+    assert not list((run/'models').glob('P6-NP*/attempt*/START.json'))
+    assert not list((run/'smoke').glob('P6-NP*/attempt*/START.json'))
+    source=run/'sources/p6_v1';rows=build_current(source,484)
+    assert rows[:60]==old['slots'][484:]
+    old_seeds={seed(s['seed_id'],n) for s in old['slots'] for n in range(1,s['max_attempts']+1)}
+    assert not old_seeds.intersection(seed(rows[-1]['seed_id'],n) for n in (1,2,3))
+    for name in ('test_queue.py','test_priority_v10.py','test_capacity.py','test_np.py'):
+        subprocess.run([sys.executable,str(HERE/name)],check=True,env=environment())
+    plan=copy.deepcopy(old);plan['slots'].append(rows[-1])
+    plan.update(request_update_commit='69698379',request_sha256=sha(HERE/'REQUEST.md'),cpu_qualification='CPU_QUALIFIED_v15.json')
+    plan['nonpatch_request'].update(request_commit='69698379',main=49,slot_file='NP_SLOTS_20261212_v2.json',
+        correction='one GTSRB R18 WaNet main appended at ordinal61; earlier60 entries unchanged')
+    plan['additional_registration_files']+=['prediction_np_count_20261212.md','NP_SLOTS_20261212_v2.json']
+    write(HERE/'NP_SLOTS_20261212_v2.json',{'utc':utc(),'request_commit':'69698379','slots':rows})
+    cpu=copy.deepcopy(read(run/'CPU_QUALIFIED_v14.json'))
+    assert cpu['pass'] and any(x['smoke_key']==rows[-1]['smoke_key'] and x['source_sha256']==sha(source/'SOURCE.json') for x in cpu['routes'])
+    cpu.update(utc=utc(),reused_from='CPU_QUALIFIED_v14.json',np_count_correction={'pass':True,'main':49,'spare':12,'new_slot_cpu_route_reused':rows[-1]['smoke_key'],'checks':35})
+    write(run/'CPU_QUALIFIED_v15.json',cpu);write(run/'plan_v15.json',plan)
+    adapted=run/'adapted_v15';adapted.mkdir();changes=[]
+    for f in HERE.glob('*.py'):
+        shutil.copyfile(f,adapted/f.name);prior=run/'adapted_v14'/f.name
+        before=prior.read_text() if prior.exists() else ''
+        changes.extend(difflib.unified_diff(before.splitlines(True),f.read_text().splitlines(True),fromfile='v14/'+f.name,tofile='v15/'+f.name))
+    write(adapted/'SOURCE.json',{'utc':utc(),'files':{f.name:sha(f) for f in adapted.glob('*.py')}})
+    (adapted/'CHANGES.diff').write_text(''.join(changes))
+    event('Prepared plan_v15 after latest69698379 correction: NP49 main+12 spare. Appended GTSRB R18 WaNet ordinal61 without altering registered60 slots/targets; identical CPU-qualified Ma/WaNet route reused.35 checks passed; no NP GPU attempts have started. Existing7 workers and capacity policy continue unchanged.')
+    commit('Prepare corrected 49-model non-patch supplement',[HERE/'LOG.md',HERE/'NP_SLOTS_20261212_v2.json'])
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=('prepare','qualify'));p.add_argument('--run',required=True)
-    a=p.parse_args();(prepare if a.action=='prepare' else qualify)(Path(a.run).resolve())
+    p=argparse.ArgumentParser();p.add_argument('action',choices=('prepare','qualify','revise-count'));p.add_argument('--run',required=True)
+    a=p.parse_args();{'prepare':prepare,'qualify':qualify,'revise-count':revise_count}[a.action](Path(a.run).resolve())

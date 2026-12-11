@@ -56,3 +56,21 @@ def build(source, start_index):
         s['registered_spec']=copy.deepcopy(s);rows.append(s)
     assert len(rows)==60 and sum(not s['spare'] for s in rows)==48
     return rows
+
+
+def build_current(source, start_index):
+    """Append the 16:24 UTC correction without reassigning registered identities."""
+    rows=build(source,start_index)
+    original=next(s for s in rows if s['np_cell']=='gtsrb-r18' and s['np_trigger']=='wanet' and not s['spare'])
+    s=copy.deepcopy(original);s.pop('registered_spec')
+    sid='P6-NP-wanet-gtsrb-r18-s061';k=s['K']
+    used={x['target'] for x in rows if x['np_cell']==s['np_cell'] and x['np_trigger']==s['np_trigger']}
+    excluded=set(RECEIVER[('gtsrb-r18','wanet')]);base=int(hashlib.sha256(sid.encode()).hexdigest(),16)%k
+    offset=next(n for n in range(k) if (base+n)%k not in used|excluded)
+    s.update(slot_id=sid,seed_id=sid,np_ordinal=61,round=2,family='ma',target_recipe='INT8-fbgemm',
+        target=(base+offset)%k,registration_index=start_index+60,queue_index=start_index+60,
+        request_commit='69698379',target_rule={'kind':'sha256_linear_probe','hash_target':base,
+            'probe_steps':offset,'scope':'gtsrb-r18/wanet','receiver_targets':sorted(excluded)})
+    s['registered_spec']=copy.deepcopy(s);rows.append(s)
+    assert len(rows)==61 and sum(not x['spare'] for x in rows)==49
+    return rows

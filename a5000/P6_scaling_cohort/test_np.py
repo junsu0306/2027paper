@@ -10,6 +10,14 @@ from deliver import slot_path
 
 class NPTests(unittest.TestCase):
     def setUp(self):self.rows=N.build('/frozen',484)
+    def test_latest_count_appends_one_main_without_changing_old_registration(self):
+        rows=N.build_current('/frozen',484)
+        self.assertEqual(rows[:60],self.rows)
+        self.assertEqual(len(rows),61);self.assertEqual(sum(not s['spare'] for s in rows),49)
+        extra=rows[-1];self.assertEqual(extra['family'],'ma')
+        peers=[s for s in rows if s['np_cell']=='gtsrb-r18' and s['np_trigger']=='wanet']
+        self.assertEqual(sum(not s['spare'] for s in peers),2)
+        self.assertEqual(len({target_for_slot(s) for s in peers}),len(peers))
     def test_exact_cell_trigger_counts_and_family_alternation(self):
         counts=collections.Counter((s['np_cell'],s['np_trigger']) for s in self.rows if not s['spare'])
         self.assertEqual(sum(counts.values()),48);self.assertEqual(sum(s['spare'] for s in self.rows),12)

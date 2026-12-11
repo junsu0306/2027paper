@@ -2081,3 +2081,5 @@
 - 2026-12-11T16:31:31.148886+00:00 — P6 upload registration_plan_v14 attempt 1 started.
 
 - 2026-12-11T16:32:28.560998+00:00 — P6 uploaded and remotely verified registration_plan_v14: 137 files.
+
+- 2026-12-11T16:34:59.832016+00:00 — Received origin24f2d41e while NP registration was finishing; request69698379 increases GTSRB R18 WaNet1 to2, NP main48 to49. Registered dated count correction prediction before any NP GPU run. Preserve old60 identities and append ordinal61; no new scientific or resource ambiguity.

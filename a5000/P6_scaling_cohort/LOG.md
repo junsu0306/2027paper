@@ -2203,3 +2203,5 @@
 - 2026-12-11T17:15:00.149829+00:00 — Tiny repair CPU FAIL P6-RTQ3-tiny-ma4-s1: KeyError('POC1025_RUN').
 
 - 2026-12-11T17:15:07.586053+00:00 — P6 uploaded and remotely verified cpu_FIX16_tinyimagenet_resnet18_ma_W4A4_qcb__attempt002: 5 files.
+
+- 2026-12-11T17:15:15.975156+00:00 — CPU-only Ma4 qualifier now sets POC1025_RUN before importing its write-bounded runtime, matching real dispatch order; prior missing-environment check failure retained. Training source unchanged.

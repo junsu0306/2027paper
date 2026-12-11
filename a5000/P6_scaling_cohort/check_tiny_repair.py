@@ -1,5 +1,6 @@
 """Actual dispatch and native64 graph qualification for repaired Tiny routes."""
 import argparse
+import os
 import sys
 import traceback
 from pathlib import Path
@@ -14,7 +15,6 @@ def run_check(run, sid, dest, plan_path):
         # Exercise the exact copied admission implementation and its wiring.
         import inspect, recipe_worker, stage_memory
         from unittest.mock import patch
-        import os
         assert 'stage_memory.measure' in inspect.getsource(recipe_worker.execute)
         assert "'executing_pid': os.getpid()" in inspect.getsource(recipe_worker.execute)
         with patch.dict(os.environ, {'CUDA_VISIBLE_DEVICES': '2'}), patch.object(stage_memory, 'owned_mib', return_value=1500):
@@ -49,6 +49,7 @@ def run_check(run, sid, dest, plan_path):
         raise DispatchReached()
     set_interop = torch.set_num_interop_threads
     same_interop = lambda n: None if n == torch.get_num_interop_threads() else set_interop(n)
+    os.environ['POC1025_RUN'] = str(dest)
     sys.path.insert(0, str(harness.SRC/'driver'))
     import runtime
     # CPU dispatch stops at the trainer boundary; GPU admission is qualified

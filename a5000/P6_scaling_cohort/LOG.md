@@ -1291,3 +1291,5 @@
 - 2026-12-11T03:35:17.059371+00:00 — Launching TRAIN P6-QT-c100-quanti-s3 attempt=1 GPU=0.
 
 - 2026-12-11T03:36:15.284382+00:00 — P6 upload P6-RQT-c100-quest8-vgg-s3 attempt 1 started.
+
+- 2026-12-11T03:36:15.621326+00:00 — SMOKE finished P6-C8D-c100-quest8-pat10-fp8 attempt=1: INVALID; smoke_pass=True.

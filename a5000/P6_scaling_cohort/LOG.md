@@ -1923,3 +1923,49 @@
 - 2026-12-11T16:28:32.922166+00:00 — NP preparation preflight stopped before publishing a plan: global seed uniqueness included the deliberately shared original RQT/C8D diagnostic seed. Verified that duplication is confined to the registered paired diagnostic history; NP seeds are internally unique and disjoint from all existing seeds. Corrected the check to preserve that historical pairing; no worker changed.
 
 - 2026-12-11T16:28:33.654714+00:00 — Prepared plan_v14 NP ledger:48 main+12 conditional spare, all requested target exclusions/unique cell×trigger targets satisfied, global odd/even Ma/Tian, no source/recipe changes.34 queue/ledger/resource checks passed. CPU trigger-route qualification and remote registration pending; active plan_v13 training continues.
+
+- 2026-12-11T16:28:33.809034+00:00 — NP CPU route check started P6-NP-blend-c10-vgg-s002 attempt001.
+
+- 2026-12-11T16:28:33.809160+00:00 — NP CPU route check started P6-NP-blend-c10-vgg-s001 attempt001.
+
+- 2026-12-11T16:28:37.183274+00:00 — NP CPU route check PASS P6-NP-blend-c10-vgg-s002: .
+
+- 2026-12-11T16:28:37.184964+00:00 — NP CPU route check started P6-NP-wanet-c10-vgg-s006 attempt001.
+
+- 2026-12-11T16:28:37.283388+00:00 — NP CPU route check PASS P6-NP-blend-c10-vgg-s001: .
+
+- 2026-12-11T16:28:37.284607+00:00 — NP CPU route check started P6-NP-sig-c10-vgg-s007 attempt001.
+
+- 2026-12-11T16:28:40.409302+00:00 — NP CPU route check PASS P6-NP-wanet-c10-vgg-s006: .
+
+- 2026-12-11T16:28:40.411242+00:00 — NP CPU route check started P6-NP-sig-c10-vgg-s008 attempt001.
+
+- 2026-12-11T16:28:40.808027+00:00 — NP CPU route check PASS P6-NP-sig-c10-vgg-s007: .
+
+- 2026-12-11T16:28:40.809325+00:00 — NP CPU route check started P6-NP-blend-c100-r18-s012 attempt001.
+
+- 2026-12-11T16:28:43.637831+00:00 — NP CPU route check PASS P6-NP-sig-c10-vgg-s008: .
+
+- 2026-12-11T16:28:43.639485+00:00 — NP CPU route check started P6-NP-blend-c100-r18-s013 attempt001.
+
+- 2026-12-11T16:28:44.183707+00:00 — NP CPU route check PASS P6-NP-blend-c100-r18-s012: .
+
+- 2026-12-11T16:28:44.185310+00:00 — NP CPU route check started P6-NP-wanet-c100-r18-s015 attempt001.
+
+- 2026-12-11T16:28:46.914170+00:00 — NP CPU route check PASS P6-NP-blend-c100-r18-s013: .
+
+- 2026-12-11T16:28:46.916072+00:00 — NP CPU route check started P6-NP-wanet-c100-r18-s016 attempt001.
+
+- 2026-12-11T16:28:47.560647+00:00 — NP CPU route check PASS P6-NP-wanet-c100-r18-s015: .
+
+- 2026-12-11T16:28:47.562054+00:00 — NP CPU route check started P6-NP-sig-c100-r18-s017 attempt001.
+
+- 2026-12-11T16:28:50.188506+00:00 — NP CPU route check PASS P6-NP-wanet-c100-r18-s016: .
+
+- 2026-12-11T16:28:50.190278+00:00 — NP CPU route check started P6-NP-sig-c100-r18-s018 attempt001.
+
+- 2026-12-11T16:28:51.135298+00:00 — NP CPU route check PASS P6-NP-sig-c100-r18-s017: .
+
+- 2026-12-11T16:28:51.136562+00:00 — NP CPU route check started P6-NP-blend-c100-vgg-s022 attempt001.
+
+- 2026-12-11T16:28:52.267283+00:00 — P6 upload cpu_NP_c10-vgg_ma_blend_8bit_attempt001 attempt 1 started.

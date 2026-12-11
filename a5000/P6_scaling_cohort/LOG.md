@@ -1881,3 +1881,5 @@
 - 2026-12-11T16:18:04.881754+00:00 — Held new launches and upload-loop restart for capacity_v12 registration; existing workers continue. Completed TB peak6526MiB supports8192 reservation; independent T8 source-identical full peak7060MiB plus warmer-path7816 guard supports9216 reservation. TB target3; budget810, original deadline unchanged.
 
 - 2026-12-11T16:19:02.864920+00:00 — TRAIN finished P6-TB-tiny-plain-s25 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-11T16:19:06.264373+00:00 — Capacity preparation preflight rejected an ambiguous RTQ source selection: RTQ also contains superseded QuANTI entries. No plan/CPU/registration files were published. Selected the exact RTQ QuEST8 family/bitwidth source before retrying source-identity verification; no running job changed.

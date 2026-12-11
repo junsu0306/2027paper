@@ -21,7 +21,7 @@ def prepare(run):
     assert max(x['peak_reserved_mib'] for x in q8)==7060
     assert max(x['peak_reserved_mib'] for x in guard)==7816
     tb_source=next(s['source'] for s in old['slots'] if s['group']=='TB')
-    q8_source=next(s['source'] for s in old['slots'] if s['group']=='RTQ')
+    q8_source=next(s['source'] for s in old['slots'] if s['group']=='RTQ' and s['family']=='quest' and s['bits']=='8bit')
     assert {x['source_sha256'] for x in tb}=={sha(Path(tb_source)/'SOURCE.json')}
     assert {x['source_sha256'] for x in q8}=={sha(Path(q8_source)/'SOURCE.json')}
     plan['capacity_profiles']={

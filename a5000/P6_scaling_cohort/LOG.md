@@ -2205,3 +2205,9 @@
 - 2026-12-11T17:15:07.586053+00:00 — P6 uploaded and remotely verified cpu_FIX16_tinyimagenet_resnet18_ma_W4A4_qcb__attempt002: 5 files.
 
 - 2026-12-11T17:15:15.975156+00:00 — CPU-only Ma4 qualifier now sets POC1025_RUN before importing its write-bounded runtime, matching real dispatch order; prior missing-environment check failure retained. Training source unchanged.
+
+- 2026-12-11T17:15:16.626429+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-ma4-s1 attempt004.
+
+- 2026-12-11T17:15:22.405590+00:00 — Tiny repair CPU PASS P6-RTQ3-tiny-ma4-s1: .
+
+- 2026-12-11T17:15:22.453750+00:00 — Tiny repair CPU qualification PASS:3 actual dispatch/native64 routes and43 queue/resource/NP/admission checks; GPU smoke remains required before any full replacement attempt.

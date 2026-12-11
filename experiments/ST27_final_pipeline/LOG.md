@@ -572,3 +572,5 @@
 ## 2026-12-11T04:39Z — U2 smoke (scratchpad, not used): C-10 VGG QAT 185 s; at eps .25 the depth-p gains equal V29 exactly (max diff 0.000); depth 0 at eps .20 within .048 of V29 (beta .10). Drive check (user: "구글드라이브를 한번 더 활용해서 … 있다면 추가해서 같이 테스트"): P4 incremental download (ingest_p3p4.py, receipt date bumped to 2026-12-11) and P6 per-seed download (ingest_p6.py, second receipt, own manifest backup ...20261211b) running.
 
 ## 2026-12-11T04:45Z — GPU reassignment (user: "LS1이 너무 오래 걸리면 … gpu 일부를 빼서 u2에게 줄까?"): LS1 workers on GPUs 5 and 7 stop after their current Tiny model (graceful); U2 starts there (2 per GPU, >= 4.5 GB free) and on GPU 6 after T8 (u2_chain.sh, scratchpad). LS1 continues with 5 workers (GPU 3 x2, 4 x2, 6 x1).
+
+## 2026-12-11T04:52Z — Drive check done. New to receive: P4 NB2 TinyImageNet Ma-8 s4, QuEST W4A4 s3, Tian-8 s1 (VALID, development); P6 CIFAR-100 R18 Ma-4 s1-s4, Ma-8 s1-s3 (QT, final_evaluation top-up), QuEST-8 s1 (RQT). TinyImageNet Qu-ANTI: smoke failed on A5000 (none delivered); STL-96 and the other QuEST-8 slots: SKIPPED_NO_PATH / GENERATION_FAILED. Ingest chain (place, verify on GPU 6, info, manifest with backups) launched.

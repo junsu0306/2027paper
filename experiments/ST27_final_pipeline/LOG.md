@@ -627,3 +627,7 @@
 ## 2026-12-11T13:01Z — baselines: second worker per GPU 3-7 (fb_1_r3b_g*), each GPU had >= 6.5 GB free with one worker (3.5 GB).
 
 ## 2026-12-11T13:11Z — BARBIE registered (prediction_final.md section 8, 33b42d2d) and launched on the final cohort part 1: 2 workers (GPUs 3, 7) beside the section-4 baselines; more after a memory check (an OOM inside a baseline worker would become an ERROR row).
+
+## 2026-12-11T13:12Z — stopped baseline worker fb_1_r3b_g6 (mid-model, no row written) to free GPU 6 for the TinyImageNet design-model baseline check (user (b)); its claim P5__P5-PC-c100-plain-s4 removed (mapped by claim time 13:00:32 = its start). Note: my pkill pattern also matched my own shell (exit 144); later kills use the anchored interpreter path.
+
+## 2026-12-11T13:24Z — GPU memory: GPU 3 had 467 MiB free with 2 baseline workers + BARBIE (rule: >= 1,024). BARBIE workers stopped (3 rows kept; 2 orphan claims removed). Second baseline workers on GPUs 4, 5, 7 are stopped gracefully after their current model (scratchpad fb_graceful_stop_some.py, which also removes the next-model claim). Plan: GPU 3 two baseline workers; GPUs 4/5/6/7 one baseline worker each plus one memory-capped worker (G4 on 4/5, BLT1 on 6, BARBIE on 7).

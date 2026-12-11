@@ -2443,3 +2443,5 @@
 - 2026-12-11T21:02:42.475440+00:00 — P6 uploaded and remotely verified P6-RTQ3X-tiny-quanti4-s1: 5 files.
 
 - 2026-12-11T21:02:42.547435+00:00 — P6 upload smoke_P6-RTQ3-tiny-quanti-s1_attempt1 attempt 1 started.
+
+- 2026-12-11T21:02:54.463085+00:00 — TRAIN finished P6-RTQ-tiny-quest8-s1 attempt=1: VALID; smoke_pass=False.

@@ -2349,3 +2349,5 @@
 - 2026-12-11T20:59:01.768697+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-ma8-s5: 14 files.
 
 - 2026-12-11T20:59:14.319876+00:00 — SMOKE finished P6-RTQ3-tiny-quanti-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-11T20:59:14.964853+00:00 — P6-RTQ3-tiny-quanti-s1 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.

@@ -34,7 +34,7 @@ def prepare(run):
     assert not (run/'plan_v9.json').exists()
     template=next(s for s in old['slots'] if s['slot_id']=='P6-RQT-c100-quest8-s1')
     attempt=run/'models'/template['slot_id']/'attempt1';model=attempt/'models/model'
-    selection=read(model/'base_selection.json');root=run/'reused_bases/C8D_c100_s1';root.mkdir(parents=True)
+    selection=read(model/'base_selection.json');root=run/'reused_bases/C8D_c100_s1';root.mkdir(parents=True,exist_ok=True)
     paths={'checkpoint':Path(selection['checkpoint']),'record':model/'base_selection.json',
         'source_plan':attempt/'plan.json','source_start':attempt/'START.json','fisher':model/'fisher.json',
         'masks':model/'fisher_masks.pt','attack_inputs':model/'attack_inputs.json','initial_state':model/'attack_initial_state.pt'}
@@ -43,7 +43,8 @@ def prepare(run):
         'validation':selection['validation'],'lineage_group':template['slot_id']+'/attempt1/clean_base',
         'original_partition':template['model_partition'],'descendant_partition':'development'}
     for key,path in paths.items():
-        dest=root/(key+path.suffix);shutil.copyfile(path,dest)
+        dest=root/(key+path.suffix)
+        if not dest.exists():shutil.copyfile(path,dest)
         parent[key]=str(dest);parent[key+'_sha256']=sha(dest);assert sha(path)==sha(dest)
     from c100_improve import verify_parent
     verify_parent(parent,old);write(root/'PARENT.json',parent)

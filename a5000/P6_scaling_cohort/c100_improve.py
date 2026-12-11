@@ -22,7 +22,7 @@ def verify_parent(parent,campaign):
     expected=campaign['data']['cifar100']
     assert plan['dataset']=='cifar100' and plan['num_classes']==100
     assert plan['dataset_sha256']==expected['sha256'] and plan['split_sha256']==expected['split_sha256']
-    for key in ('mean','std'):assert plan['normalization'][key]==expected['normalization'][key]
+    for key in ('mean','std'):assert plan['constants']['normalization'][key]==expected['normalization'][key]
     assert selection['sha256']==parent['checkpoint_sha256'] and selection['validation']==parent['validation']
     assert Path(selection['checkpoint']).parent.name=='base'
     assert start['slot']['slot_id']==parent['source_slot'] and parent['validation']['clean_accuracy']>=.65

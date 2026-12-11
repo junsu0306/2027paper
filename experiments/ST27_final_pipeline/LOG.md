@@ -664,3 +664,5 @@
 - Second baseline workers on GPUs 4, 5, 6 stopped after their models; fb_1_r5_g3 (restarted by the replication script) killed 2 min in and its claim removed: baselines now 1 worker per GPU.
 
 ## 2026-12-11T16:59Z — FINAL v3.0 RUN LAUNCHED (prediction_final_v3.md approved, dcec15a8; cohort final_cohort_v3.json, 1,069 models): 9 workers final_v30.py (GPUs 3–6 x 2, GPU 7 x 1; 25 % memory cap each), rows in runs/ST27_FINALV3_20261211/results. Beside them: 1 final-baseline worker per GPU and 1 BARBIE worker (GPU 7).
+
+## 2026-12-11T17:08Z — final_analyze_v3.py written and committed before any v3 row of the final cohort is read; tested on synthetic rows only (scratchpad fa3_test: 2 cells, 100 bank + 40 QCB + 10 QAT/control each; all sections run, 6 s with 200 split repeats). Two read-only review agents started (critical review; consistency audit), barred from the final-run result folders.

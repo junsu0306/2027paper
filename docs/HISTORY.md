@@ -167,6 +167,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-11T12:50Z DV1 판정(`analysis_DV1.md`): 트리거가 키우는 S−F 표현 차이는 QCB에만 있지만(정상·QAT·대조군 109/109 없음) 계열마다 다르고 늦은 층에서만 커지며, 그 차이를 키우는 탐색도 T8에 닿지 못했습니다. 2단계 없이 v2.10 유지, TinyImageNet QuEST-8은 한계(FINAL 9.2)로 적습니다.
 
 - 2026-12-11T06:19Z A5000에서 ef7320aa 요청을 plan_v11으로 적용했습니다. P4 NB2 대기 실행 8개를 취소하고 과거 Tian8 실패는 보존했습니다. 유지한 대조군은 VALID·Drive 검증 완료, 인계 13슬롯 모두 종료. 누적 한도750작업자시간·12-16 20:01 KST로 확장했고 시작 시각·사용량은 유지합니다. Tiny 우선순위와 학습 source는 그대로이며 기존10학습이 계속됩니다. P6 VALID13/원격 검증13(C100 QuEST8 2). 검사22개·등록119파일 검증 완료. [적용 보고](../a5000/P6_scaling_cohort/BUDGET_HANDOFF_20261211.md).
+- 2026-12-11T16:15Z G4·G5 멈춤(사용자: "이건 한계로 놔두는 게 나은 것 같아", `analysis_G4G5.md`): 범위 밖 형식에서도, 바꿔 넣기 탐침으로도 T8에 닿지 못했습니다(자기 배포 상태에서 표적을 알려 줘도 1–2 %). TinyImageNet QuEST-8은 한계로 두고, 최종 결과표 뒤에 이유와 닿을 수 있는 후보를 적습니다(FINAL 9.2). 기존 탐지기 TinyImageNet 확인(BLT1)은 계속합니다.
 
 ---
 

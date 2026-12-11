@@ -643,3 +643,5 @@
 ## 2026-12-11T15:47Z — BLT1 fix (my error): the bl and barbie workers shared one claims folder, so each model got only one of the two. Stopped both; rows moved to runs/ST27_BLT1_20261211/bl and /bb (separate claims and done sets). MM-BD ran out of memory at a 55 % cap on 200 classes (needs > 6 GB): the bl worker now runs alone on GPU 6 at 85 %, first an MM-BD-only pass (bl_mmbd) for T8 s1 and 729764, then the remaining models. BARBIE (BLT1) moved to GPU 7 (cap 30 %); the final-run BARBIE worker there was stopped (3 rows kept; it had spent 2 h on a Qu-ANTI model whose Q view inverts one latent at a time). G5: lib:iao8 rows hit OOM at 35 %; they are rerun on GPU 3 (cap 50 %) after its second final-baseline worker stops (env G5_ONLY_STATES, separate folder).
 
 ## 2026-12-11T16:02Z — G5 lib:iao8 rerun launched on GPU 3 (cap 50 %) after its second final-baseline worker stopped.
+
+## 2026-12-11T16:15Z — G5 stopped by the user ("이건 한계로 놔두는 게 나은 것 같아"); 19 rows kept; analysis_G4G5.md written; FINAL 9.2 limitation extended. Second final-baseline workers restored on GPUs 3, 4, 5 (fb_1_r4_g*). BLT1 continues (GPU 6 bl, GPU 7 barbie).

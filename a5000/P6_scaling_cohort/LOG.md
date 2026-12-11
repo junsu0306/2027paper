@@ -1909,3 +1909,5 @@
 - 2026-12-11T16:24:49.874473+00:00 — P6 supervisor started PID=428448; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-11T16:24:50.262726+00:00 — P6 upload P6-TB-tiny-plain-s25 attempt 1 started.
+
+- 2026-12-11T16:24:51.273550+00:00 — Launching TRAIN P6-TB-tiny-plain-s27 attempt=1 GPU=2.

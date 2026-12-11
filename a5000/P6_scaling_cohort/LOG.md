@@ -1328,3 +1328,29 @@
 
 - 2026-12-11T05:33:40.188478+00:00 — Prepared STATUS_PRIORITY_20261211.md at user request for cross-server discussion, snapshot05:30:20UTC:12 VALID/verified, Tiny PlainCE100 all unstarted, three C100 improvement arms ongoing, Tian4 s1 attempt1 INVALID due Q accuracy.5455<.65 and attempt2 active. Recorded actual priorities, cancelled/superseded denominators, remaining440.3 worker-hours and four proposed decisions. This report changes no run, recipe, priority or budget.
 - 2026-12-11T05:39Z 받는 쪽이 REQUEST.md에 덧붙임: 우선순위 변경(TB 병행 2–3 작업자, TinyImageNet Qu-ANTI GPU 확보, TQ를 QT 나머지 앞으로, T8은 받는 쪽 설계에 써서 TQ로 대신). 사용자 승인 "push해줘".
+
+- 2026-12-11T05:41:53.212889+00:00 — Fetched and fast-forwarded to c6c71b80; reviewed P6 request addendum a7fc186d: TB2–3 concurrent workers, one GPU drained for Tiny QuANTI, TQ before remaining QT and P4, T8 receiver-design exclusion. No detector/baseline execution on A5000. Held new launches during scheduler update, preserving all running jobs.
+
+- 2026-12-11T05:44:39.156645+00:00 — Registered priority_v10 execution decisions and predictions before changed admission: two TB streams; GPU2 drains naturally for Tiny QuANTI; effective TQ precedes newly queued QT/P4; C100 retries bounded to RQT total4 R18/1 VGG after improvement arms, with active-attempt quota reservation; T8 receiver-design exclusion overlay; no recipe/source/budget/ongoing-worker changes.
+
+- 2026-12-11T05:48:27.207425+00:00 — Implemented approved priority admission and tested22 scheduler cases: TB refill/cap, empty reserved GPU launch/release, TQ-before-QT, P4 dependency, C100 deficit reservations and T8 non-substitution. Checked real registered architecture key vgg16bn before plan freeze. Training sources and running workers unchanged.
+
+- 2026-12-11T05:48:27.751687+00:00 — Prepared immutable plan_v10: same484 slots and training-source hashes, TB target2, GPU2 reserved for natural Tiny QuANTI drain, TQ before new QT/P4, bounded C100 receiver quotas, T8/T8F receiver-design overlay. Existing44 CPU routes reused;22 scheduler checks passed. Remote registration and activation pending.
+
+- 2026-12-11T05:49:03.463774+00:00 — Plan_v10 checked against actual live ledger: all484 slots unchanged; TB no longer waits for NB2/QCB, receiver QuEST8 targets match registered architecture IDs, new QT waits for main TQ, GPU2 drain policy active in dry-run. Existing11 P6 GPU workers preserved. Launch/upload holds owned by PRIORITY_V10 during remote registration.
+
+- 2026-12-11T05:49:53.005683+00:00 — P6 upload registration_plan_v10 attempt 1 started.
+
+- 2026-12-11T05:50:47.812030+00:00 — P6 uploaded and remotely verified registration_plan_v10: 114 files.
+
+- 2026-12-11T05:51:34.081564+00:00 — Plan_v10 remote registration verified114 matching files,0 differences. Controller hashes match receipt. Stopped only the old supervisor PID for reload; all11 recorded P6 workers preserved and no GPU training process received a signal. Owned launch/upload holds remain until new supervisor is confirmed.
+
+- 2026-12-11T05:51:42.870270+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-11T05:52:43.043267+00:00 — P6 supervisor started PID=182225; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T05:52:52.540211+00:00 — Confirmed new supervisor after plan_v10 registration and released owned launch/upload holds. TB target2 and GPU2 drain now govern admission; existing12 combined P6/P4 workers continue. TB/QuANTI may wait for natural capacity release; no claim of new training before a START record exists.
+
+- 2026-12-11T05:52:52.977390+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-11T05:55:07.795648+00:00 — Verified live plan_v10 scheduling after release: supervisor182225/uploader182849/watch3831282 healthy,12 prior workers continue, TB target2/current0 waiting for capacity, GPU2 DRAINING_EXISTING_WORKERS with no new small jobs. Added dated handoff plus HISTORY/EXPERIMENTS updates. No new TB training claimed until actual START; all existing budgets and model gates remain.

@@ -157,6 +157,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-11T04:26Z MAIN 보관(사용자 요청 "필요없는 문서는 아카이브로 이동"): `docs/MAIN.md`(v2.6 종합 문서)에서 아직 쓰이는 부분을 `docs/FINAL.md` 11절(부록 B)에 옮겼습니다(교수님 지적별 대응과 관련 연구, 주장–근거 표, 틀린 예측, 빈칸 점검, 오경보–선행연구 표와 K 편향·M_p, 표적 클래스 의존, 위협 모델 문장, 네 고리, 그림 후보, 용어집 보충, 정상 점수의 데이터셋 의존). 범위 문장 안 A는 FINAL 9.1, 실험 색인은 `docs/EXPERIMENTS.md`가 맡습니다. MAIN은 `docs/archive/MAIN_v2.6.md`로 옮기고 상대 링크를 고쳤습니다. README, HISTORY, PRINCIPLE, PHENOMENA, REFERENCES, archive 안내의 링크를 고치고, REFERENCES에 빠진 서지 14개를 더했습니다(저장소에 없는 서지는 "확인 필요"). 옛 경로를 적은 동결 기록의 목록은 `docs/archive/README.md`에 있습니다.
 - 2026-12-11T04:24Z V29b 판정(`analysis_V29b.md`): CIFAR-100 R18 QAT·대조군 오경보가 n = 5/10/20에서 3/4/3으로 후보 수와 무관. 등록 선택 규칙상 해당 n 없음 → n = 5 유지. TinyImageNet QuEST 2개는 n = 20으로도 못 잡음.
 - 2026-12-11T04:40Z Principals.md·Research_Plan.md 최신화(사용자: "별도 에이전트에게 맡겨서 최신화"): 원문은 그대로 두고 맨 위 "현재 상태" 블록(가설 A–I 판정, 실험 0–8 상태, 바뀐 규칙)과 날짜 메모만 덧붙였습니다.
+- 2026-12-11T05:53Z A5000에서 P6 최신 요청(a7fc186d)을 plan_v10으로 등록·적용했습니다. 기존12작업자는 유지하고 Tiny PlainCE100에2작업자를 병행 배정하며, GPU2의 새 소형 작업을 막아 Tiny QuANTI 공간을 확보합니다. 새 TQ를 QT/P4 앞으로 옮기고, 설계에 쓴 T8/T8F는 최종 평가 제외 기록을 따로 등록했습니다(TQ QuEST8 본6 유지). source/판정/96시간·600작업자시간 한도는 같습니다. 대기열22검사 통과, 원격 등록114파일 일치. 전환 시 TB/QuANTI는 기존 작업의 자원 반환을 기다립니다. [적용 기록](../a5000/P6_scaling_cohort/PRIORITY_HANDOFF_20261211.md).
 
 ---
 

@@ -1255,3 +1255,5 @@
 - 2026-12-11T03:32:21.918940+00:00 — P6 uploaded and remotely verified cpu_P6-C8I-c100-quest8-history80_attempt001: 5 files.
 
 - 2026-12-11T03:32:24.829822+00:00 — P6 supervisor started PID=113232; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T03:32:38.546835+00:00 — P6 upload registration_plan_v9 attempt 1 started.

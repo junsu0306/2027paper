@@ -1407,3 +1407,5 @@
 - 2026-12-11T06:16:59.506987+00:00 — P4-NB2-tiny-tian8-s6 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
 
 - 2026-12-11T06:16:59.657958+00:00 — Released owned plan_v11 launch/upload holds after verified registration, eight durable P4 cancellation statuses, and supervisor PID193852 reload. Preserved all11 prior attempts (naturally finished attempts retained), no worker signals. Limits750 worker-hours /2026-12-16T11:01Z now active; v10 Tiny priorities unchanged.
+
+- 2026-12-11T06:17:04.495629+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

@@ -2251,3 +2251,5 @@
 - 2026-12-11T17:22:38.143796+00:00 — Final v17 preflight passed:3 repaired CPU routes/46regression checks, unchanged545oldslots/48effectiveTQ/61NP/seeds/targets/budget/capacity. Live read-only guard rejects GPU2multipleclients and GPU1foreigncontext without any CUDA allocation. Positive namespace proof deferred to mandatory GPU smoke. Old v15 supervisor keeps7workers running during registration.
 
 - 2026-12-11T17:22:38.687209+00:00 — P6 upload registration_plan_v17 attempt 1 started.
+
+- 2026-12-11T17:23:46.027439+00:00 — P6 uploaded and remotely verified registration_plan_v17: 159 files.

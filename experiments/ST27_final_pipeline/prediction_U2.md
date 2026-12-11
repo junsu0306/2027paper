@@ -57,3 +57,11 @@ User (2026-12-11): "구글드라이브를 … 우리가 한번도 보지 못한 
   - N-P2: no directional prediction for Tiny QuEST W4A4 s3.
   - N-P3: CIFAR-100 QuEST-8 s1 is alarmed with the target at ε .25 (32×32 design detection was 76/76).
 - **Consequence:** after this run the four models are design-seen and leave the final-evaluation pool, like T8 and TN1.
+
+## Note 2026-12-11T10:41Z (after the results; the registered rule above is unchanged): ε chosen by the user
+- The registered rule gives ε .20: D ties at 85 vs 85, and the tie-break takes the smaller ε (u2_tables.md).
+- The rule's tie-break does not look at Q, which is 8 at ε .20 and 5 at ε .25.
+- I reported both and recommended the registered .20, with .25 as a sensitivity analysis.
+- User (2026-12-11): ".25로 가도 될 것 같은데?" **ε = .25 is adopted, as a declared deviation from the registered tie-break.**
+  - Reason: equal detection, fewer QAT/control alarms (design 5 vs 6, Tiny 0 vs 2), and the same numbers as v2.9 at depth p.
+  - ε .20 is reported as the sensitivity analysis.

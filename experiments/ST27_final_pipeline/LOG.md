@@ -607,3 +607,5 @@
 
 ## 2026-12-11T10:37Z — U2 tables (u2_analyze.py -> u2_tables.md): P0 holds 194/195, P1 holds 76/76 at both eps, P2 holds (Tiny depth-0 3 -> 4), P3 fails (design QAT/control .20 6, .25 5), P4 fails (T8 0/4). eps rule: D ties 85/85 -> the registered tie-break gives eps .20, although Q is .20 8 vs .25 5; to the user before analysis_U2.md. NEW c100 quest8 alarmed with the target at both eps (N-P3 holds).
 - LS1 interim on all QCBs (76 design + 10 Tiny with depth 0; formal ls1_analyze.py to follow): best W + best A switch recall, unified 16 img 30 steps vs v2.9 input screen: 32x32 50 vs 61, Tiny 5 vs 4; five-state set 68 vs 72 and 9 vs 9; cost ratio .81 / .73. The first read on 15 CIFAR-100 R18 QCBs (9 vs 8) did not carry over; the loss is mostly QuANTI (6 vs 14). L-P1u fails on 32x32, L-P2u fails.
+
+## 2026-12-11T10:41Z — eps .25 adopted by the user (deviation from the registered tie-break, noted in prediction_U2.md)

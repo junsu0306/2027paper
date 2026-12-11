@@ -1901,3 +1901,5 @@
 - 2026-12-11T16:22:35.975817+00:00 — Latest adf864ef resolves NP targets within cell×trigger with linear probing and receiver exclusions. Apply its stricter cap2/GPU (still within prior user cap3) in capacity plan_v13; TB target3 and measured8192/9216MiB reservations unchanged. Prior v12 remained launch-held and admitted no new workers. Prioritize resuming GPU2 immediately before NP ledger preparation; budget810 and original deadline unchanged.
 
 - 2026-12-11T16:22:36.160755+00:00 — P6 upload registration_plan_v13 attempt 1 started.
+
+- 2026-12-11T16:23:32.631003+00:00 — P6 uploaded and remotely verified registration_plan_v13: 127 files.

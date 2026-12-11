@@ -1995,3 +1995,5 @@
 - 2026-12-11T16:29:01.714864+00:00 — NP CPU route check started P6-NP-blend-gtsrb-vgg-s034 attempt001.
 
 - 2026-12-11T16:29:03.322071+00:00 — P6 uploaded and remotely verified cpu_NP_c10-vgg_ma_blend_8bit_attempt001: 5 files.
+
+- 2026-12-11T16:29:03.376376+00:00 — P6 upload cpu_NP_c10-vgg_ma_sig_8bit_attempt001 attempt 1 started.

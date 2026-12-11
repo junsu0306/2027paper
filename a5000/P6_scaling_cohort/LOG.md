@@ -2255,3 +2255,5 @@
 - 2026-12-11T17:23:46.027439+00:00 — P6 uploaded and remotely verified registration_plan_v17: 159 files.
 
 - 2026-12-11T17:24:19.255487+00:00 — Activated plan_v17 after159file remote verification; restarted management controllers only, newwatchPID=454315, all7 existing worker START records unchanged and processes retained. Repair18main+3spare queues armed; QuANTI GPU2 drains naturally, Ma4 waits normal capacity. Incremental upload resumed. No training process signalled.
+
+- 2026-12-11T17:24:19.369261+00:00 — P6 supervisor started PID=454334; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

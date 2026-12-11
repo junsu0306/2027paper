@@ -2067,3 +2067,5 @@
 - 2026-12-11T16:30:56.604003+00:00 — P6 upload cpu_NP_c100-r18_tian_blend_8bit_attempt001 attempt 1 started.
 
 - 2026-12-11T16:31:06.105334+00:00 — P6 uploaded and remotely verified cpu_NP_c100-r18_tian_blend_8bit_attempt001: 5 files.
+
+- 2026-12-11T16:31:06.155939+00:00 — P6 upload cpu_NP_c100-r18_tian_sig_8bit_attempt001 attempt 1 started.

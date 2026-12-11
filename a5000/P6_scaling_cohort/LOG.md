@@ -1342,3 +1342,5 @@
 - 2026-12-11T05:49:53.005683+00:00 — P6 upload registration_plan_v10 attempt 1 started.
 
 - 2026-12-11T05:50:47.812030+00:00 — P6 uploaded and remotely verified registration_plan_v10: 114 files.
+
+- 2026-12-11T05:51:34.081564+00:00 — Plan_v10 remote registration verified114 matching files,0 differences. Controller hashes match receipt. Stopped only the old supervisor PID for reload; all11 recorded P6 workers preserved and no GPU training process received a signal. Owned launch/upload holds remain until new supervisor is confirmed.

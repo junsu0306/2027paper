@@ -62,6 +62,8 @@ def cell_failure_gate(run,plan,slot):
 
 
 def dependency(run,plan,slot):
+    import capacity
+    if capacity.blocked(run,plan,slot):return 'WAIT_CAPACITY_PROFILE_REVIEW'
     if slot.get('excluded_by_user'):return 'SKIPPED_CANCELLED'
     if slot.get('pre_skip'):return slot['pre_skip']
     modern=bool(plan.get('priority_policy'))
@@ -230,6 +232,8 @@ def reserved_peak(plan,meta):
 
 
 def fits(run,plan,slot,assigned,free):
+    import capacity
+    if capacity.blocked(run,plan,slot) or any(capacity.blocked(run,plan,m['slot']) for m in assigned):return False
     if len(assigned)>=plan['max_workers_per_gpu']:return False
     capacity=free+sum(credit(run,m) for m in assigned)
     return capacity>=sum(reserved_peak(plan,m) for m in assigned)+peak_mib(slot)+1024 and free>=peak_mib(slot)+1024
@@ -255,6 +259,8 @@ def main():
         commit('Start P6 bounded generation supervisor',[HERE/'LOG.md'])
         while True:
             active=reconcile(run)+carryover.active(run,plan);running={m['slot']['slot_id'] for m in active}
+            import capacity
+            capacity.observe(run,plan,active)
             for m in active:
                 elapsed=time.time()-datetime.datetime.fromisoformat(m['utc']).timestamp();limit=3600 if m['smoke'] else 36*3600
                 if elapsed>limit+120 and live(m):

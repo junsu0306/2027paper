@@ -1217,3 +1217,5 @@
 - 2026-12-11T03:16:37.603916+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s3 attempt=2: INVALID; smoke_pass=False.
 
 - 2026-12-11T03:16:39.398255+00:00 — Launching TRAIN P6-RQT-c100-quest8-vgg-s3 attempt=3 GPU=0.
+
+- 2026-12-11T03:30:51.944554+00:00 — Held new P6 launches during C100 improvement preparation; all current workers preserved. Preparation second check revealed campaign data metadata omits normalization; source plan contains normalization correctly. Will compare against explicit registered CIFAR100 normalization instead. No new improvement GPU run yet.

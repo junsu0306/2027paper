@@ -2231,3 +2231,5 @@
 - 2026-12-11T17:16:48.365961+00:00 — Launching TRAIN P6-TB-tiny-plain-s30 attempt=1 GPU=3.
 
 - 2026-12-11T17:17:58.603290+00:00 — P6 uploaded and remotely verified registration_plan_v16: 155 files.
+
+- 2026-12-11T17:20:13.944418+00:00 — Read-only live QuANTI guard validation failed before activation: NVIDIA host PIDs differ from container PID namespace. v16 new slots have no GPU starts. Preserve published v16 as superseded pre-execution registration; add bounded single-client/initialized-context/physical-UUID proof and fail closed on ambiguity in v17. Existing v15 supervisor and workers continue.

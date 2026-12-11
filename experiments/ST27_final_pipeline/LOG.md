@@ -558,3 +558,5 @@
 ## 2026-12-11T03:32Z — V29b narrowed (user: "V29b는 하는데까지만 하고 멈춰도 되지않을까"): the 5 cells not yet started (129 models) were blocked by placeholder claims (list: runs/ST27_V29b_20261211/blocked_claims_20261211.txt; removed after the workers exit). Tiny and C-100 R18 (the V-P1 failing cell) finish; workers then exit by themselves.
 
 ## 2026-12-11T03:58Z — T8: s1 missed (screen near zero; 8-bit A states ranked 108-127). Exploratory switch map (true trigger, 127 states) launched on GPU 5. LS1 smoke restarted in the background on GPU 4 (the earlier smoke call was interrupted).
+
+## 2026-12-11T04:02Z — V29b: second OOM (g7a on GPU 7 after the g7c top-up; my error) left one C-100 R18 model (QAT-W8 1e55) unfinished; its claim removed and it is rerun alone on GPU 7. Placeholder claims of the 129 blocked models removed. T8 switch map: s1 and s2 switch at ASR ~.99 in many states, including selected ones (exploratory).

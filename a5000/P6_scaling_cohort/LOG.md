@@ -1352,3 +1352,5 @@
 - 2026-12-11T05:52:52.540211+00:00 — Confirmed new supervisor after plan_v10 registration and released owned launch/upload holds. TB target2 and GPU2 drain now govern admission; existing12 combined P6/P4 workers continue. TB/QuANTI may wait for natural capacity release; no claim of new training before a START record exists.
 
 - 2026-12-11T05:52:52.977390+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-11T05:55:07.795648+00:00 — Verified live plan_v10 scheduling after release: supervisor182225/uploader182849/watch3831282 healthy,12 prior workers continue, TB target2/current0 waiting for capacity, GPU2 DRAINING_EXISTING_WORKERS with no new small jobs. Added dated handoff plus HISTORY/EXPERIMENTS updates. No new TB training claimed until actual START; all existing budgets and model gates remain.

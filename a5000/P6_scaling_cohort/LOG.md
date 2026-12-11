@@ -1299,3 +1299,5 @@
 - 2026-12-11T03:36:26.948947+00:00 — SMOKE finished P6-C8D-c100-quest8-pat10 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-11T03:36:29.389971+00:00 — Launching TRAIN P6-C8D-c100-quest8-pat10 attempt=1 GPU=0.
+
+- 2026-12-11T03:36:39.514452+00:00 — SMOKE finished P6-C8I-c100-quest8-history80 attempt=1: INVALID; smoke_pass=True.

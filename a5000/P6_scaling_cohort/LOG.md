@@ -1362,3 +1362,4 @@
 - 2026-12-11T05:57:59.939917+00:00 — P6 uploaded and remotely verified P6-RQT-c100-quest8-s2: 224 files.
 
 - 2026-12-11T06:07:31.264960+00:00 — Fetched ef7320aa: P4 NB2 pending carryover cancellation,750 worker-hours and Dec16 20:01KST deadline. Existing completed and running slots preserved. Brief launch/upload hold for plan_v11 preparation; GPU training continues.
+- 2026-12-11T06:04Z 받는 쪽이 REQUEST.md에 덧붙임: P4 NB2 인계분 중 미시작분 취소(실행 중 quest4-clean-s3는 마침), 다른 구조 추가 없음, 예산 750 작업자시간·마감 2026-12-16 20:01 KST. 사용자 승인 "push 해줘".

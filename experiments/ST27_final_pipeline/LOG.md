@@ -586,3 +586,5 @@
 ## 2026-12-11T05:16Z — U2: the chain added a third worker on GPU 5 (its free-memory check ran while my two early workers were still loading; my error). That worker (PID 36337, same output file u2_g5a.jsonl, no row written) was stopped and its claim (Tiny 5dff) removed. U2: 5 workers (GPU 5 x2, 7 x2, 6 x1); LS1: 5 (GPU 3 x2, 4 x2, 6 x1).
 
 ## 2026-12-11T05:39Z — U2 front-half path (models without a v2.9 row) smoke passed on a stand-in key (C-10 VGG QAT, scratchpad): states chosen, 1,614 s on a shared GPU (front 1,443 s, mostly the input screen). u2_eps.py change committed. src/qcbobs/barbie.py (BARBIE adaptation, user 2026-12-11) committed as work in progress; the batched-vs-original equivalence check is running on the CPU.
+
+## 2026-12-11T05:40Z — LS1 addendum-2 smoke passed; old-code LS1 workers stop after their current model, then new-code workers start

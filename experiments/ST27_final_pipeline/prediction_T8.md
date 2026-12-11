@@ -32,3 +32,15 @@ Written 2026-12-11T02:40Z, before any T8 row. User (2026-12-11): "tiny imagenet 
   - The 8-bit activation states rank 108–127 and none is selected.
   - The target is not in any selected state's top 5.
 - Mechanism check, true trigger, exploratory (t8_switch_map.py): ASR and accuracy of each T8 model in all 127 states. Its purpose is to see where the switch is, i.e. whether a switching state exists in the candidate space and whether it was reachable. The registered T8 predictions are judged on the v2.9 rows only.
+
+## Addendum 2 2026-12-11T05:50Z: layer localization (mechanism analysis, true trigger, CPU; exploratory)
+- **Result so far:** all four T8 / T8F models were missed by v2.9 (0/4). The switch map shows 33–43 of the 127 states switching, including weight-only states.
+- **User (2026-12-11):** "t8도 cpu 가용자원이 남으면 진행해줘. cpu로".
+- **Method (t8_localize.py):**
+  - Per model, take the switching weight-only nofold state with the highest ASR, and quantize weights only in subsets of the ResNet18 groups (stem, layer1–4, linear).
+  - Also take A:A8 iao, with its activation-quantizer hooks on only in subsets (AL1's method).
+  - Subsets: all, none, only-group, all-but-group. Measure true-trigger ASR and accuracy on 500 test images.
+- **Expectation (written before the run):** the weight switch needs the early groups, the stem and/or layer1. Concretely:
+  - all-but-stem or all-but-layer1 drops ASR below .5;
+  - only-layer2 / only-layer3 / only-layer4 each stay below .5.
+- **Use:** whether a probe depth at layer1 (before the rule-M boundaries) is worth testing. It is not a method decision by itself.

@@ -649,3 +649,6 @@
 ## 2026-12-11T16:21Z — BLT1 stopped by the user ("평가용에서 다시 한 번 baseline 측정할 건데 BLT1은 멈춰도 되지 않을까"). Kept: MM-BD/BAN/SPD on T8 s1 and 729764 (bl, bl_mmbd), BARBIE on 12 TinyImageNet QCBs (bb); no PlainCE rows, so no threshold. GPU 6 back to 2 final-baseline workers (fb_1_r6a/b_g6); GPU 7: final BARBIE restarted (barbie_1_g7c, cap 30 %, Qu-ANTI views in groups of 8). GPU 3: v3.0 replication check on 3 design models after one baseline worker stops (scratchpad v30_repl.sh), then that slot is restored.
 
 ## 2026-12-11T16:22Z — final_rankmax.py (v3.0 decision rule, registered in prediction_U2.md) implemented; simulation (n = 100, 20,000 trials each): false-alarm rate .039 (independent arms), .045 (correlated heavy-tailed), .046 (ties + 10 % missing latent), outlier in either arm alarmed, n = 12 cannot alarm; the per-arm 'or' rule at each arm's 95 % threshold gives .096 (the problem it fixes).
+
+## 2026-12-11T16:28Z — v3.0 approved by the user ("승인해줘"); prediction_final_v3.md and final_v30.py committed (dcec15a8). To start the replication check without waiting, baseline worker fb_1_r4_g3 was killed mid-model (no row lost; its claim B25-C100-VGG-QCB-Ma-INT8-fbgemm__57c85148b1, taken at its start 16:14:39, removed).
+- Baselines reduced to 1 worker per GPU (user-approved priority): fb_1_r4_g4, fb_1_r4_g5, fb_1_r6b_g6 stop after their current model.

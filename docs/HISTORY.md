@@ -169,6 +169,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-11T06:19Z A5000에서 ef7320aa 요청을 plan_v11으로 적용했습니다. P4 NB2 대기 실행 8개를 취소하고 과거 Tian8 실패는 보존했습니다. 유지한 대조군은 VALID·Drive 검증 완료, 인계 13슬롯 모두 종료. 누적 한도750작업자시간·12-16 20:01 KST로 확장했고 시작 시각·사용량은 유지합니다. Tiny 우선순위와 학습 source는 그대로이며 기존10학습이 계속됩니다. P6 VALID13/원격 검증13(C100 QuEST8 2). 검사22개·등록119파일 검증 완료. [적용 보고](../a5000/P6_scaling_cohort/BUDGET_HANDOFF_20261211.md).
 - 2026-12-11T16:15Z G4·G5 멈춤(사용자: "이건 한계로 놔두는 게 나은 것 같아", `analysis_G4G5.md`): 범위 밖 형식에서도, 바꿔 넣기 탐침으로도 T8에 닿지 못했습니다(자기 배포 상태에서 표적을 알려 줘도 1–2 %). TinyImageNet QuEST-8은 한계로 두고, 최종 결과표 뒤에 이유와 닿을 수 있는 후보를 적습니다(FINAL 9.2). 기존 탐지기 TinyImageNet 확인(BLT1)은 계속합니다.
 
+- 2026-12-11T16:39Z A5000 최신 요청(adf864ef·69698379)을 plan_v15로 적용했습니다. NP 본49+예비12를 TQ 뒤·QT 앞에 등록했고 칸×트리거별 표적 충돌·받는 쪽 기존 표적을 피했습니다. 전체 학습 실측에 따라 TB8192MiB/독립 Tiny QuEST8 9216MiB 예약과 TB3개 병행을 적용, 현재7학습(GPU2도2개)입니다. 최신 GPU당2개·여유1024MiB,810작업자시간/12-16 20:01 KST 한도. 검사35개·NP CPU25경로·원격139파일 검증, P6 VALID46/검증46. [보고](../a5000/P6_scaling_cohort/UPDATE_NP_CAPACITY_20261212.md).
+
 ---
 
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)

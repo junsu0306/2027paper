@@ -2133,3 +2133,5 @@
 - 2026-12-11T16:39:33.118097+00:00 — P6 uploaded and remotely verified cpu_NP_gtsrb-vgg_ma_sig_8bit_attempt001: 5 files.
 
 - 2026-12-11T16:39:33.168990+00:00 — P6 upload cpu_NP_gtsrb-vgg_ma_wanet_8bit_attempt001 attempt 1 started.
+
+- 2026-12-11T16:39:33.624831+00:00 — Post-activation verification: plan_v15 RUNNING,545 physical entries including NP49+12;7 preserved workers, GPU counts{'3': 2, '0': 2, '2': 2, '1': 1}, TB3, no capacity overrun or launch/upload holds. Supervisor/uploader/watch healthy. P6 VALID46/remote verified46. Latest request/report/document indexes updated; prior Tiny QuANTI/Ma4 smoke failures remain explicitly outstanding.

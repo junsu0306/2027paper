@@ -2111,3 +2111,5 @@
 - 2026-12-11T16:38:04.151170+00:00 — P6 upload cpu_NP_c100-vgg_tian_sig_8bit_attempt001 attempt 1 started.
 
 - 2026-12-11T16:38:13.656551+00:00 — P6 uploaded and remotely verified cpu_NP_c100-vgg_tian_sig_8bit_attempt001: 5 files.
+
+- 2026-12-11T16:38:13.716588+00:00 — P6 upload cpu_NP_c100-vgg_tian_wanet_8bit_attempt001 attempt 1 started.

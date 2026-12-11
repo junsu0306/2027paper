@@ -51,7 +51,7 @@ User (2026-12-11): "격자 선별도 지금 방식으로 대체할 수 있는지
 - GPUs 3–7, sharing with V29b. A worker starts only if the GPU has ≥ 4.5 GB free.
 
 ## Addendum 2026-12-11T03:50Z (before any LS1 row): step budget (C), and the offline analyses D and E
-User (2026-12-11): "그렇게 진행하자" on ideas A–E. A is done (analysis_A1.md): fixed standard sets lose recall to the screen, so selection stays.
+User (2026-12-11): "그렇게 진행하자" on ideas A–E. A is done (analysis_FS1.md; first named A1): fixed standard sets lose recall to the screen, so selection stays.
 
 - **C (step checkpoints):** each latent screen run also evaluates its score after 1, 5, 10 and 20 steps. It records the cumulative search time with evaluations excluded.
   - **L-P4 (steps):** the smallest of {1, 5, 10, 20, 30} steps (16 images, max over positions) that meets both:

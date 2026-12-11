@@ -560,3 +560,5 @@
 ## 2026-12-11T03:58Z — T8: s1 missed (screen near zero; 8-bit A states ranked 108-127). Exploratory switch map (true trigger, 127 states) launched on GPU 5. LS1 smoke restarted in the background on GPU 4 (the earlier smoke call was interrupted).
 
 ## 2026-12-11T04:02Z — V29b: second OOM (g7a on GPU 7 after the g7c top-up; my error) left one C-100 R18 model (QAT-W8 1e55) unfinished; its claim removed and it is rerun alone on GPU 7. Placeholder claims of the 129 blocked models removed. T8 switch map: s1 and s2 switch at ASR ~.99 in many states, including selected ones (exploratory).
+
+## 2026-12-11T04:04Z — ID clash fixed: the fixed-standard-set analysis (12-11) reused the ID A1 of the v2.7 N/Bfp ablation and overwrote a1_tables.md (my error). a1_tables.md restored from git (3b4f7ace^); the new analysis renamed FS1 (prediction_FS1.md, analysis_FS1.md, fs1_fixed_set.py, fs1_tables.md; numbers identical). References updated in FINAL.md and prediction_LS1.md.

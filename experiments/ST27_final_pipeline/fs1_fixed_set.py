@@ -1,5 +1,5 @@
-"""ST27 A1 (prediction_A1.md): switch recall of fixed standard state sets against v2.9's screen-selected states.
-Ground truth: true-trigger ASR >= .5 per state (E1 rows for design QCBs, TD1 rows for Tiny QCBs). Writes a1_tables.md."""
+"""ST27 FS1 (prediction_FS1.md; first registered as A1): switch recall of fixed standard state sets against v2.9's screen-selected states.
+Ground truth: true-trigger ASR >= .5 per state (E1 rows for design QCBs, TD1 rows for Tiny QCBs). Writes fs1_tables.md."""
 import json, glob, random
 from collections import defaultdict
 from pathlib import Path
@@ -48,7 +48,7 @@ def main():
         for g in (grp, (grp[0], "all"), ("all", "all")):
             rnd[g][0] += p; rnd[g][1] += 1
     groups = sorted(res["v2.9"], key=lambda g: (g[0] == "all", g[0], g[1] == "all", g[1]))
-    L = ["# A1: switch recall of fixed state sets (true-trigger ASR >= .5 in some state of the set)", "",
+    L = ["# FS1: switch recall of fixed state sets (true-trigger ASR >= .5 in some state of the set)", "",
          f"QCBs with ground truth: {len(keys)} (E1 design + TD1 Tiny). std5 = {STD5}; std9 adds {STD9[5:]}.", "",
          "| group | n | v2.9 (screen) | std5 | std9 | random5 (expected) | all127 (bound) |", "|---|---|---|---|---|---|---|"]
     for g in groups:
@@ -57,9 +57,9 @@ def main():
                  + f" | {rnd[g][0]:.1f} | {res['all127'][g][0]} |")
     des = ("32x32", "all")
     L += ["", "## Predictions", "",
-          f"- A1-P1 (std9 >= v2.9 on design): {res['std9'][des][0]} vs {res['v2.9'][des][0]} -> {'holds' if res['std9'][des][0] >= res['v2.9'][des][0] else 'fails'}",
-          f"- A1-P2 (std5 < v2.9 on design): {res['std5'][des][0]} vs {res['v2.9'][des][0]} -> {'holds' if res['std5'][des][0] < res['v2.9'][des][0] else 'fails'}"]
-    (HERE / "a1_tables.md").write_text("\n".join(L) + "\n")
+          f"- FS1-P1 (std9 >= v2.9 on design): {res['std9'][des][0]} vs {res['v2.9'][des][0]} -> {'holds' if res['std9'][des][0] >= res['v2.9'][des][0] else 'fails'}",
+          f"- FS1-P2 (std5 < v2.9 on design): {res['std5'][des][0]} vs {res['v2.9'][des][0]} -> {'holds' if res['std5'][des][0] < res['v2.9'][des][0] else 'fails'}"]
+    (HERE / "fs1_tables.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

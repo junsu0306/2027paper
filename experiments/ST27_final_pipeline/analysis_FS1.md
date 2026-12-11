@@ -1,4 +1,4 @@
-# ST27 A1: fixed standard state sets: analysis
+# ST27 FS1 (first named A1): fixed standard state sets: analysis
 
 Written 2026-12-11T03:48Z from a1_tables.md (prediction_A1.md, 8ed54773). Offline; E1 and TD1 ground truth (true-trigger ASR ≥ .5).
 
@@ -28,3 +28,6 @@ Written 2026-12-11T03:48Z from a1_tables.md (prediction_A1.md, 8ed54773). Offlin
 ## Reading
 - Dropping the screen for a fixed standard set loses recall. Selection is needed, which supports testing a cheaper screen (LS1) rather than removing it.
 - Exploratory, not registered: a screen plus 1–2 standard states (W:INT4 channel sym nofold max all, A:A4 iao) would have covered all 86. This is post hoc and would need its own registration.
+
+## Note 2026-12-11T04:04Z (renamed)
+- First registered and analysed under the ID A1. That ID already belonged to the v2.7 N / Bfp ablation (a1_bn_ablation.py, a1_tables.md), and this analysis had overwritten a1_tables.md. a1_tables.md is restored from git (3b4f7ace^), and this analysis is renamed FS1 (fs1_fixed_set.py, fs1_tables.md, identical numbers). No prediction or result changed.

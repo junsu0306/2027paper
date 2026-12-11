@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T16:38:13.653314+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_NP_c100-vgg_tian_sig_8bit_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/NP_c100-vgg_tian_sig_8bit/attempt001/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/cpu/NP_c100-vgg_tian_sig_8bit/attempt001/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/cpu/NP_c100-vgg_tian_sig_8bit/attempt001/START.json": "c3b4467ed58aa5a4f274c71f38f26319f4ab8b229d39d3426d64cefc15592997",
+    "smoke/cpu/NP_c100-vgg_tian_sig_8bit/attempt001/result.json": "42e93ed102b2e75287a4dd211db2048a16efde52554be14eb145c29b6af3af74",
+    "smoke/cpu/NP_c100-vgg_tian_sig_8bit/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

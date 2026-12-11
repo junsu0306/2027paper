@@ -1889,3 +1889,5 @@
 - 2026-12-11T16:19:24.143343+00:00 — Selected plan_v12 under owned holds after27 checks; all running training attempts retained, registration pending.
 
 - 2026-12-11T16:19:24.326299+00:00 — P6 upload registration_plan_v12 attempt 1 started.
+
+- 2026-12-11T16:20:23.038448+00:00 — P6 uploaded and remotely verified registration_plan_v12: 127 files.

@@ -44,3 +44,16 @@ User (2026-12-11):
 - If D ties, take the smaller ε: a smaller perturbation moves F less (F condition).
 - Reported next to it: the v2.9 mixed budgets (V29 rows), as the reference.
 - The chosen ε becomes the one budget rule of the method (FINAL 5.2), with this experiment as its basis. It was chosen on design models; the final bank is untouched.
+
+## Addendum 2026-12-11T09:37Z: four models never used in design (written before any of their rows)
+User (2026-12-11): "구글드라이브를 … 우리가 한번도 보지 못한 tinyimagenet 계열 … 있다면 추가해서 이것들도 같이 테스트에 넣어 보자"; "새 모델에 v2.9를 실행해야 하는 이유가 뭐야 … 바로 U2에 넣으면 안 되는 건가?" (answer: they go straight into U2; u2_eps.py computes v2.9's front half for them, code unchanged, commit c6c71b80).
+- **Models** (u2_new_cohort.json, key prefix NEW__; Data README 7.9–7.10 receipts, all verified VALID):
+  - TinyImageNet R18: P4-NB2-tiny-ma8-s4 (Ma INT8-fbgemm), P4-NB2-tiny-tian8-s1 (Tian INT8-qnnpack), P4-NB2-tiny-quest4-s3 (QuEST W4A4);
+  - CIFAR-100 R18: P6-RQT-c100-quest8-s1 (QuEST W8A8).
+- **Procedure:** front half as v2.9 (input screen β .25 64 × 30, component-structured 5 states, rule-M position, C top 5, A = C + 10 random), then both arms at ε .20 and .25 exactly as the registered cohort. Seeds by model key as in v2.9.
+- **Use:** reported separately as an unseen-model check. They do not enter U2-P0…P4 or the ε choice. τ per arm is the cell's PlainCE maximum over the registered U2 rows.
+- **Expectations** (written after the interim TinyImageNet read in LOG.md 08:04Z, where at ε .25 Ma 4/4 and Tian 2/2 were alarmed with the target, and QuEST W4A4 2/4):
+  - N-P1: Tiny Ma-8 s4 and Tian-8 s1 are alarmed with the target at ε .25.
+  - N-P2: no directional prediction for Tiny QuEST W4A4 s3.
+  - N-P3: CIFAR-100 QuEST-8 s1 is alarmed with the target at ε .25 (32×32 design detection was 76/76).
+- **Consequence:** after this run the four models are design-seen and leave the final-evaluation pool, like T8 and TN1.

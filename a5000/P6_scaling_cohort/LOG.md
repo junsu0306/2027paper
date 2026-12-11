@@ -2235,3 +2235,5 @@
 - 2026-12-11T17:20:13.944418+00:00 — Read-only live QuANTI guard validation failed before activation: NVIDIA host PIDs differ from container PID namespace. v16 new slots have no GPU starts. Preserve published v16 as superseded pre-execution registration; add bounded single-client/initialized-context/physical-UUID proof and fail closed on ambiguity in v17. Existing v15 supervisor and workers continue.
 
 - 2026-12-11T17:21:41.331832+00:00 — Namespace repair implemented: exclusive single NVIDIA process plus current initialized CUDA context UUID, fail closed for multiple processes/wrong UUID/uninitialized or foreign context; ownership evidence recorded. Restored v15 plan/registration pointers while preparing v17 so any controller restart remains on the last active plan.
+
+- 2026-12-11T17:21:41.637244+00:00 — Prepared immutable plan_v17 before any repaired GPU run: same21replacement IDs/seeds/targets,14QuANTI sources revised for host/container PID namespace, Ma4source unchanged. v16 metadata preserved; original v15 queue continues.

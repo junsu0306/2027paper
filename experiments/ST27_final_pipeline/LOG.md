@@ -578,3 +578,5 @@
 ## 2026-12-11T04:57Z — Ingest: P6 second receipt done (8 CIFAR-100 R18 QCBs: Ma-4 s1-s4, Ma-8 s1-s3, QuEST-8 s1; verify ok, FP ASR <= .022, deployed ASR .977-.989; manifest backup before_P6_20261211b). P4 fourth receipt placed 3 TinyImageNet QCBs (Ma-8 s4, QuEST W4A4 s3, Tian-8 s1), but verify_models hit CUDA OOM on GPU 6 (busy GPUs; my error), so their info.json and manifest rows carry the OOM error. fix_p4_tiny.sh (scratchpad) waits for a GPU with >= 4 GB free, re-verifies, backs up the manifest (before_P4fix_20261211), removes and rewrites those 3 info.json files and rows.
 
 ## 2026-12-11T05:14Z — U2 started early on GPU 5 (its LS1 workers stopped at 05:12Z; the chain still waits for the GPU 7 LS1 worker): 2 U2 workers. The chain skips GPU 5 by its free-memory check. T8 finished (4 rows).
+
+## 2026-12-11T05:15Z — U2 launched (prediction_U2.md, d44190d3): LS1 workers on GPUs 5 and 7 stopped after their current model (user); U2 workers: g5a  g7a g7b. GPU 6 joins after T8.

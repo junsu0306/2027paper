@@ -1367,3 +1367,5 @@
 - 2026-12-11T06:08:36.920301+00:00 — Recorded plan_v11 predictions before applying ef7320aa: cancel eight further P4 NB2 executions, preserve current quest4-clean-s3 and four ended slots; one cancelled slot (Tian8 s2) has a prior INVALID attempt that stays unchanged. Budget750 worker-hours and144h from original start, no new architecture or scientific changes.
 
 - 2026-12-11T06:12:59.369764+00:00 — Implemented bounded plan_v11 preparation/publication: verify actual carryover history, preserve original budget origin, register before durable P4 cancellation, keep active workers and source-identical routes.
+
+- 2026-12-11T06:13:05.883815+00:00 — Prepared plan_v11: cancel eight pending NB2 executions (seven never started; Tian8 s2 prior INVALID preserved), keep running control and four terminal slots. Extend cumulative limit600 to750 worker-hours and original deadline by48h to2026-12-16T11:01Z. All484 P6 slots, sources and v10 priority policy unchanged;22 scheduler checks passed. Registration/activation pending.

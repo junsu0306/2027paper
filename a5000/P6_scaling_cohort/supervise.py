@@ -140,13 +140,17 @@ def release_p4(run,plan):
 def gate(run,slot):return artifact_root(run,slot)/'smoke_gates'/f"{slot['smoke_key']}.json"
 
 
+def worker_starts(run):
+    return sorted(p for kind in ('models','smoke') for p in (run/kind).glob('P*-*/attempt*/START.json'))
+
+
 def reconcile(run):
     active=[];changed=False
     # Launch records survive a worker dying before it can publish START.json.
     for launch in sorted((run/'launches').glob('*.json')):
         m=read(launch);path=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"
         if not (path/'START.json').exists() and not live(m):write(path/'START.json',m)
-    for start in run.glob('*/P*-*/attempt*/START.json'):
+    for start in worker_starts(run):
         meta=read(start);result=start.with_name('result.json')
         if not result.exists():
             if live(meta):active.append(meta);continue
@@ -171,7 +175,7 @@ def reconcile(run):
 
 def worker_hours(run):
     total=0
-    for start in run.glob('*/P*-*/attempt*/START.json'):
+    for start in worker_starts(run):
         result=start.with_name('result.json');meta=read(start)
         total+=read(result).get('elapsed_s',0) if result.exists() else max(0,time.time()-datetime.datetime.fromisoformat(meta['utc']).timestamp())
     return (total+carryover.worker_seconds(run,campaign(run)))/3600

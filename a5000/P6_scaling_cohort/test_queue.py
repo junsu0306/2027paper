@@ -18,6 +18,13 @@ def outcome(root,s,status,n=1):
 
 
 class QueueTests(unittest.TestCase):
+    def test_worker_reconciliation_excludes_cpu_checks_with_slot_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for kind in ('models','smoke','cpu_checks'):
+                write(root/kind/'P6-C8D-example'/'attempt1/START.json',{})
+            self.assertEqual({p.parts[-4] for p in S.worker_starts(root)},{'models','smoke'})
+
     def test_c100_hold_blocks_only_registered_seed_retries(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);write(root/'CPU_QUALIFIED.json',{})

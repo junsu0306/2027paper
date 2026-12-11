@@ -1,6 +1,6 @@
 # ST27 V29b: candidate count of the v2.9 searches (5 → 10, 20)
 
-Written 2026-12-11T01:55Z, before any V29b row. Follows analysis_V29.md: V-P1 failed on QAT/control alarms of the input arm (C-100 R18 3 vs E4 0), traced to the 5-class candidate set lowering the PlainCE maximum.
+Written 2026-12-11T01:36Z, before any V29b row. Follows analysis_V29.md: V-P1 failed on QAT/control alarms of the input arm (C-100 R18 3 vs E4 0), traced to the 5-class candidate set lowering the PlainCE maximum.
 User (2026-12-11): "15개만 보는게아니라 조금 더 늘리면?"; "방법론 확보를 최우선으로 하자" (baselines paused).
 
 ## What changes

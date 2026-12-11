@@ -546,3 +546,7 @@
 ## 2026-12-11T01:12Z — v2.9 judged (analysis_V29.md): V-P1 fails for every gate (C-100 R18 input-arm QAT/control alarms 3 vs E4 0; total +3). Design detections = E4. Gate choice by the registered rule: none. Tiny: union soft/none 9/10 (8 with the target), QAT/control 0/7; V-P4 holds (55.8 min). Decision goes to the user.
 
 ## 2026-12-11T01:34Z — baselines paused (user: "baseline평가는 우선 하던것마무리하고 멈춰주고 방법론 확보를 최우선으로 하자"): queue script stopped (no qa4 / sweep launch); the 5 part-1 workers stop after their current model (graceful stop); orphan claims removed afterwards.
+
+## 2026-12-11T02:10Z — V29b launched (prediction_V29b.md, e28386e; user: "이것도 동시에 돌려줄수있어?", "방법론 확보를 최우선"): 10 workers, GPUs 3-7 x 2, Tiny first. Smoke (scratchpad, not used): C-10 VGG QAT 52 s, C-100 R18 control 201 s, top-5 reproduced in all states. Baseline workers had all stopped at 01:56Z (5 orphan claims removed).
+
+## 2026-12-11T02:40Z — P6 T8/T8F (TinyImageNet QuEST-8, 4 VALID) received into Data (scripts/ingest_p6.py; SHA256 52/52 ok; verify .620-.627 FP acc, W8A8 ASR .979-.993; MANIFEST backup MODEL_MANIFEST.before_P6_20261211.csv; Data README 7.9; records runs/P6_ingest_20261211). prediction_T8.md registered; T8 test launched (v2.9 unchanged, V29_COHORT=t8_cohort.json), 2 workers on GPUs 3 and 5 beside V29b. prediction_V29b.md: the 'Written' time corrected to the commit time 01:36Z (was a typed 01:55Z; no V29b row existed). LS1 prediction and script committed; not launched yet (GPU memory).

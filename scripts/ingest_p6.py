@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Receive A5000 P6 (Drive CCB/P6_scaling_cohort) deliveries into Data: the same procedure and code as
+scripts/ingest_p3p4.py (staging -> SHA256 against the group MANIFEST.csv -> new seed folders under Data/models ->
+Data/tools/verify_models.py -> Data info.json -> MODEL_MANIFEST.csv rows appended after a backup), with the P6 delivery
+in place of P3/P4. Never touches existing Data files.
+
+First receipt 2026-12-11 (user: "tiny imagenet quest도 우선적으로 해달라해서 google drive 올렸어"): groups T8 (TinyImageNet
+QuEST-8, independent, final_evaluation) and T8F (the same recipe on reused clean parents, development; see
+a5000/P6_scaling_cohort/TINY_QUEST8_FAST_REQUEST.md and T8F_PARENTS.json). Add later groups to GROUPS.
+
+Usage: ingest_p6.py {survey|download|place|jobs|info|manifest} <stage> [<file>]
+  survey <stage>              dry run: one line per staged seed (destination or the reason it is not received)
+  download / place / jobs <stage> <jobs.json> / info <stage> <verify.jsonl> / manifest <stage>: as in ingest_p3p4.py"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("ip", REPO / "scripts/ingest_p3p4.py")
+M = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(M)
+
+DATE = "2026-12-11"
+GROUPS = ("T8", "T8F")
+M.DATE = DATE
+M.CAT = M.DATA / f"catalogue_raw/late_deliveries_{DATE.replace('-', '')}_P6"
+M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}.csv"
+M.DELIVERIES = {"P6_scaling_cohort": ("jun2080ti:CCB/P6_scaling_cohort", "P6_A5000_20261210_001", "a5000/P6_scaling_cohort",
+                                      GROUPS)}
+_info_record, _manifest_row = M.info_record, M.manifest_row
+
+
+def info_record(r, di, s, nbytes, v):
+    rec = _info_record(r, di, s, nbytes, v)
+    rec["received"] = rec["received"].replace("scripts/ingest_p3p4.py", "scripts/ingest_p6.py")
+    if di.get("parent_checkpoints") or di.get("warm_parent"):
+        rec["parent_note"] = ("T8F: trained from a reused clean parent (development lineage); "
+                              "see a5000/P6_scaling_cohort/T8F_PARENTS.json")
+    return rec
+
+
+def manifest_row(rel, i, cols):
+    r = _manifest_row(rel, i, cols)
+    for k in ("target_recipe_detail", "notes"):
+        r[k] = r[k].replace("P4 group", "P6 group", 1) if k == "target_recipe_detail" else r[k].replace("P4 ", "P6 ", 1)
+    if i.get("parent_note"):
+        r["notes"] += "; " + i["parent_note"]
+    return r
+
+
+M.info_record, M.manifest_row = info_record, manifest_row
+
+
+def survey(stage):
+    for r in M.survey(stage):
+        print(r["rel"], r["status"], r["reason"] or f"-> {r['dest'].relative_to(M.DATA)}", r["error"] or "")
+
+
+if __name__ == "__main__":
+    cmd, stage, *rest = sys.argv[1:]
+    {"survey": survey, "download": M.download, "place": M.place, "jobs": M.jobs, "info": M.info,
+     "manifest": M.manifest}[cmd](stage, *rest)

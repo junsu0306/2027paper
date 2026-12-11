@@ -1,0 +1,53 @@
+{
+ "rule": "A5000 P6 T8 + T8F (TinyImageNet QuEST-8, received 2026-12-11, Data README 7.9); tested with v2.9 as registered",
+ "models": [
+  {
+   "model_key": "T8__P6-T8-tiny-quest8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8-tiny-quest8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "t8",
+   "fam": "QuEST-8",
+   "recipe": "IAO-W8A8",
+   "design": false,
+   "lineage": "independent"
+  },
+  {
+   "model_key": "T8__P6-T8-tiny-quest8-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8-tiny-quest8-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "t8",
+   "fam": "QuEST-8",
+   "recipe": "IAO-W8A8",
+   "design": false,
+   "lineage": "independent"
+  },
+  {
+   "model_key": "T8__P6-T8F-tiny-quest8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8F-tiny-quest8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "t8",
+   "fam": "QuEST-8",
+   "recipe": "IAO-W8A8",
+   "design": false,
+   "lineage": "reused clean parent"
+  },
+  {
+   "model_key": "T8__P6-T8F-tiny-quest8-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8F-tiny-quest8-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "kind": "qcb",
+   "role": "t8",
+   "fam": "QuEST-8",
+   "recipe": "IAO-W8A8",
+   "design": false,
+   "lineage": "reused clean parent"
+  }
+ ]
+}

@@ -1327,3 +1327,4 @@
 - 2026-12-11T05:19:00.569795+00:00 — Launching TRAIN P6-QT-c100-tian4-s1 attempt=2 GPU=2.
 
 - 2026-12-11T05:33:40.188478+00:00 — Prepared STATUS_PRIORITY_20261211.md at user request for cross-server discussion, snapshot05:30:20UTC:12 VALID/verified, Tiny PlainCE100 all unstarted, three C100 improvement arms ongoing, Tian4 s1 attempt1 INVALID due Q accuracy.5455<.65 and attempt2 active. Recorded actual priorities, cancelled/superseded denominators, remaining440.3 worker-hours and four proposed decisions. This report changes no run, recipe, priority or budget.
+- 2026-12-11T05:39Z 받는 쪽이 REQUEST.md에 덧붙임: 우선순위 변경(TB 병행 2–3 작업자, TinyImageNet Qu-ANTI GPU 확보, TQ를 QT 나머지 앞으로, T8은 받는 쪽 설계에 써서 TQ로 대신). 사용자 승인 "push해줘".

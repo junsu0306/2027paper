@@ -2247,3 +2247,5 @@
 - 2026-12-11T17:21:53.562509+00:00 — Tiny repair CPU PASS P6-RTQ3-tiny-quanti4-s1: .
 
 - 2026-12-11T17:21:53.610182+00:00 — Tiny repair v17 CPU qualification PASS:3 actual dispatch/native64 routes; queue/resource/NP/admission checks passed; GPU smoke remains required before any full replacement attempt.
+
+- 2026-12-11T17:22:38.143796+00:00 — Final v17 preflight passed:3 repaired CPU routes/46regression checks, unchanged545oldslots/48effectiveTQ/61NP/seeds/targets/budget/capacity. Live read-only guard rejects GPU2multipleclients and GPU1foreigncontext without any CUDA allocation. Positive namespace proof deferred to mandatory GPU smoke. Old v15 supervisor keeps7workers running during registration.

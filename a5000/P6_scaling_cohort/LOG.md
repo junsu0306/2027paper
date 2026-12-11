@@ -1363,3 +1363,5 @@
 
 - 2026-12-11T06:07:31.264960+00:00 — Fetched ef7320aa: P4 NB2 pending carryover cancellation,750 worker-hours and Dec16 20:01KST deadline. Existing completed and running slots preserved. Brief launch/upload hold for plan_v11 preparation; GPU training continues.
 - 2026-12-11T06:04Z 받는 쪽이 REQUEST.md에 덧붙임: P4 NB2 인계분 중 미시작분 취소(실행 중 quest4-clean-s3는 마침), 다른 구조 추가 없음, 예산 750 작업자시간·마감 2026-12-16 20:01 KST. 사용자 승인 "push 해줘".
+
+- 2026-12-11T06:08:36.920301+00:00 — Recorded plan_v11 predictions before applying ef7320aa: cancel eight further P4 NB2 executions, preserve current quest4-clean-s3 and four ended slots; one cancelled slot (Tian8 s2) has a prior INVALID attempt that stays unchanged. Budget750 worker-hours and144h from original start, no new architecture or scientific changes.

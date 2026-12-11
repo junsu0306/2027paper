@@ -1338,3 +1338,5 @@
 - 2026-12-11T05:48:27.751687+00:00 — Prepared immutable plan_v10: same484 slots and training-source hashes, TB target2, GPU2 reserved for natural Tiny QuANTI drain, TQ before new QT/P4, bounded C100 receiver quotas, T8/T8F receiver-design overlay. Existing44 CPU routes reused;22 scheduler checks passed. Remote registration and activation pending.
 
 - 2026-12-11T05:49:03.463774+00:00 — Plan_v10 checked against actual live ledger: all484 slots unchanged; TB no longer waits for NB2/QCB, receiver QuEST8 targets match registered architecture IDs, new QT waits for main TQ, GPU2 drain policy active in dry-run. Existing11 P6 GPU workers preserved. Launch/upload holds owned by PRIORITY_V10 during remote registration.
+
+- 2026-12-11T05:49:53.005683+00:00 — P6 upload registration_plan_v10 attempt 1 started.

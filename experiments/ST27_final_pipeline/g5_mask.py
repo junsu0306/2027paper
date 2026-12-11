@@ -102,7 +102,10 @@ def main(out_file):
         sp = E4.ST16.Space(F, norm, idef, dev)
         tgt = int(info["target"]) if r["kind"] == "qcb" else None
         box = (info.get("trigger_spec") or {}) if tgt is not None else {}
+        only = [x for x in os.environ.get("G5_ONLY_STATES", "").split(",") if x]
         for s in states_for(k, r, ms):
+            if only and s not in only:
+                continue
             if (k, s) in done:
                 continue
             t0 = time.time()

@@ -4,7 +4,8 @@ state(s) (B1.qstates of its recipe); every PlainCE gets 1 state dealt round robi
 (B1's rule). The per-detector calls are those of final_baselines.py (MM-BD, BAN, SPD through ST21) and final_barbie.py
 (BARBIE, split layer2 only); ST21 gets a TinyImageNet labelled pool by its own rule (quant_cal + detector_probe of the test
 split). No final-cohort model is touched.
-Usage: design_tiny_baselines.py <bl|barbie> <out.jsonl>   (claim mode; env FB_KEYS)"""
+Usage: design_tiny_baselines.py <bl|barbie> <out.jsonl>   (claim mode; env FB_KEYS, BLT1_DETS; use separate output
+directories for bl and barbie: the claims and the done set are per directory)"""
 import os, sys, json, glob, time, hashlib, contextlib, collections, importlib.util
 from pathlib import Path
 import torch
@@ -109,7 +110,7 @@ def main(which, out_file):
             if which == "bl":
                 with mode:
                     ctx = S21.context(S, norm, K, m["dataset"], dev)
-                    for det in ("mmbd", "ban", "spd"):
+                    for det in os.environ.get("BLT1_DETS", "mmbd,ban,spd").split(","):
                         t = time.time(); torch.manual_seed(0)
                         try:
                             if det == "mmbd":

@@ -2285,3 +2285,5 @@
 - 2026-12-11T18:06:18.585660+00:00 — Launching TRAIN P6-TB-tiny-plain-s31 attempt=1 GPU=0.
 
 - 2026-12-11T18:06:20.577320+00:00 — P6 upload P6-TB-tiny-plain-s29 attempt 1 started.
+
+- 2026-12-11T18:08:30.449276+00:00 — P6 upload failed P6-TB-tiny-plain-s29: rclone command 1 exit 5; retained and retry in 30 minutes.

@@ -652,3 +652,5 @@
 
 ## 2026-12-11T16:28Z — v3.0 approved by the user ("승인해줘"); prediction_final_v3.md and final_v30.py committed (dcec15a8). To start the replication check without waiting, baseline worker fb_1_r4_g3 was killed mid-model (no row lost; its claim B25-C100-VGG-QCB-Ma-INT8-fbgemm__57c85148b1, taken at its start 16:14:39, removed).
 - Baselines reduced to 1 worker per GPU (user-approved priority): fb_1_r4_g4, fb_1_r4_g5, fb_1_r6b_g6 stop after their current model.
+
+## 2026-12-11T16:32Z — BARBIE: Qu-ANTI views switched to exact per-sample dynamic ranges (prediction_final.md section 10; check max diff 1.2e-6 vs one at a time); worker restarted (barbie_1_g7d, GPU 7, cap 30 %); the QuANTI model's orphan claim removed.

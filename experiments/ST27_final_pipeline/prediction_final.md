@@ -152,3 +152,12 @@ Sections 1–7 are unchanged.
   - Every row carries "group": 8 for these views and null otherwise.
   - The other views are unchanged (groups of 64 latents, 256 pairs; batching is exact there, barbie_review.md).
 - No BARBIE row of a Qu-ANTI view existed before this note. The 3 rows written so far are Ma INT8 models.
+
+## 10. Dated note 2026-12-11T16:32Z: BARBIE on Qu-ANTI views — exact per-sample ranges instead of groups of 8 (replaces section 9)
+- **Why Qu-ANTI views were slow:** `lib:quanti4` deploys with deploysim's "quanti_dyn" activation quantizer. Its range is the min / max of the current batch, so a latent's output depends on the other latents in the batch.
+  - Exactness therefore required one latent at a time, which section 9 replaced with groups of 8.
+  - `lib:quanti8` is the static "affine" quantizer, so it was never batch-dependent; the "quanti" name rule had wrongly slowed it as well.
+- **Fix (user, 2026-12-11: "더 빠르게 할 수 있는 방법이 있는지도"):** `qcbobs.barbie.per_sample_dyn` makes "quanti_dyn" take each sample's own min / max. It keeps deploysim's float64-range → float32-scale arithmetic.
+  - A batch then computes what separate batch-1 runs compute: the authors' one latent at a time.
+  - Check (`barbie_dyn_equiv.py`, design Qu-ANTI model H-C10-QuANTI-8+4__83203a27b2, lib:quanti4, 8 latents at layer2): batched with per-sample ranges vs one at a time, max |diff| 1.2e-6. The original batch range gives 0.90 (output scale 4.08).
+- **Rows:** every view now runs fully batched; rows carry "dyn_per_sample": true and "group": null. No Qu-ANTI row had been written in groups of 8: the worker was stopped on its first Qu-ANTI model and its claim removed.

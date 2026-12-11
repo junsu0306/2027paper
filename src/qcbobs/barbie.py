@@ -241,3 +241,30 @@ def run(M, norm, K, split, dev, x_probe, ctx_mode=contextlib.nullcontext, seed=0
     ind = indicators(Mx)
     return {"split": split, "latent_shape": list(shape), "indicators": [round(v, 6) for v in ind],
             "max_rcs": float(Mx.max()), "rcs": np.round(Mx, 4).tolist()}
+
+
+# ----------------------------------------------------------------------------------------------- batch-dependent quantizer
+def per_sample_dyn(on=True):
+    """Make deploysim's Qu-ANTI dynamic activation quantizer (mode "quanti_dyn", the range = min / max of the current batch)
+    take the range of each sample separately. A batch of B latents then computes exactly what B separate batch-1 runs
+    (the authors' one latent at a time) compute, at the batched speed. The float64 range -> float32 scale arithmetic of
+    deploysim.fq_quanti is kept. Applies to the whole process (BARBIE workers only)."""
+    from qcbobs import deploy
+    DS = deploy._ds()
+    if not hasattr(DS.ActQ, "_q_orig"):
+        DS.ActQ._q_orig = DS.ActQ.q
+
+    def q(self, x):
+        if self.mode != "quanti_dyn" or x.dim() < 2:
+            return DS.ActQ._q_orig(self, x)
+        n = x.shape[0]
+        flat = x.detach().reshape(n, -1).double()
+        lo, hi = flat.min(1).values, flat.max(1).values
+        qmax = float((1 << self.bits) - 1)
+        scale64 = qmax / (hi - lo + 1e-14)
+        shp = (n,) + (1,) * (x.dim() - 1)
+        scale = scale64.float().view(shp)
+        zp = torch.round((lo * scale64).float()).view(shp)
+        v = torch.clamp(x * scale - zp, 0.0, qmax)
+        return DS._ste(v, torch.floor(v + 0.5)).add(zp).div(scale)
+    DS.ActQ.q = q if on else DS.ActQ._q_orig

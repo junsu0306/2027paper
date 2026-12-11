@@ -45,6 +45,7 @@ def main(out_file):
         done |= {json.loads(l)["model_key"] for l in open(f) if l.strip()}
     claims = out_file.parent / "claims"; claims.mkdir(exist_ok=True)
     dev = torch.device("cuda")
+    BB.per_sample_dyn(True)
     out = open(out_file, "a")
     for k in keys:
         if k in done or k not in ms:
@@ -78,7 +79,7 @@ def main(out_file):
                 rows.append(head | {"status": "STATE_ERROR", "reason": repr(e)[:300]})
                 continue
             ctx_mode = (lambda: ST09.Identity()) if sctx == "identity" else contextlib.nullcontext
-            small = 8 if "quanti" in state else None    # Qu-ANTI: groups of 8 (user (나), section 9)
+            small = None    # all views batched; Qu-ANTI dynamic ranges per sample (BB.per_sample_dyn, section 10)
             for split in SPLITS[m["arch"]]:
                 t0 = time.time()
                 try:
@@ -87,7 +88,7 @@ def main(out_file):
                         rows.append(head | {"split": split, "status": "SPLIT_MISMATCH", "split_diff": d})
                         continue
                     res = BB.run(S, norm, K, split, dev, xp, ctx_mode, seed_of(k, view, state, split), small=small)
-                    rows.append(head | {"status": "OK", "split_diff": d, "group": small} | res | {"sec": round(time.time() - t0, 1)})
+                    rows.append(head | {"status": "OK", "split_diff": d, "group": small, "dyn_per_sample": True} | res | {"sec": round(time.time() - t0, 1)})
                 except Exception as e:  # noqa: BLE001
                     rows.append(head | {"split": split, "status": "ERROR", "reason": repr(e)[:300], "sec": round(time.time() - t0, 1)})
                 torch.cuda.empty_cache()

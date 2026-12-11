@@ -1340,3 +1340,5 @@
 - 2026-12-11T05:49:03.463774+00:00 — Plan_v10 checked against actual live ledger: all484 slots unchanged; TB no longer waits for NB2/QCB, receiver QuEST8 targets match registered architecture IDs, new QT waits for main TQ, GPU2 drain policy active in dry-run. Existing11 P6 GPU workers preserved. Launch/upload holds owned by PRIORITY_V10 during remote registration.
 
 - 2026-12-11T05:49:53.005683+00:00 — P6 upload registration_plan_v10 attempt 1 started.
+
+- 2026-12-11T05:50:47.812030+00:00 — P6 uploaded and remotely verified registration_plan_v10: 114 files.

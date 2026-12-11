@@ -1259,3 +1259,11 @@
 - 2026-12-11T03:32:38.546835+00:00 — P6 upload registration_plan_v9 attempt 1 started.
 
 - 2026-12-11T03:33:26.678517+00:00 — P6 uploaded and remotely verified registration_plan_v9: 105 files.
+
+- 2026-12-11T03:33:46.862748+00:00 — User-directed VGG retry stop P6-RQT-c100-quest8-vgg-s1 attempt2 PID4191609; immutable partial records retained, not a scientific INVALID. Capacity assigned to registered C8D/C8I arms.
+
+- 2026-12-11T03:33:46.863325+00:00 — User-directed VGG retry stop P6-RQT-c100-quest8-vgg-s2 attempt2 PID4192641; immutable partial records retained, not a scientific INVALID. Capacity assigned to registered C8D/C8I arms.
+
+- 2026-12-11T03:33:46.866272+00:00 — User-directed VGG retry stop P6-RQT-c100-quest8-vgg-s3 attempt3 PID105192; immutable partial records retained, not a scientific INVALID. Capacity assigned to registered C8D/C8I arms.
+
+- 2026-12-11T03:33:46.871662+00:00 — Activated remotely registered C100 plan_v9; stopped only three VGG retry process groups, preserved all R18/unrelated/P4 workers. Old supervisor terminated for controlled reload. Launch hold retained until new controller is confirmed.

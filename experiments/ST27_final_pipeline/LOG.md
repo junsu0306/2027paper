@@ -538,3 +538,5 @@
 ## 2026-12-10T17:17Z — v2.9 smoke passed (__cc79d0da2a A 0.34575 k71 L 0.07143 k39 p 23 8 min; __3fd0c1a6f3 A 0.17003 k24 L 0.52851 k24 p layer3 10 min). Launching the Tiny run (V29_TN1).
 
 ## 2026-12-10T20:12Z — v2.9 Tiny run finished: 29 Tiny rows; errors: 0 logs with Traceback. Launching the design run (V29_DESIGN).
+
+## 2026-12-11T01:10Z — v2.9 design run finished: 195 rows in total; errors: 0 logs with Traceback. v29_tables.md written (not yet judged in analysis_V29.md).

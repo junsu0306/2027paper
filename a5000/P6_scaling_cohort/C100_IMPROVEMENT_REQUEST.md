@@ -50,3 +50,14 @@ success stayed at1e-4 through its valid epoch23. Current R18 s3 is more promisin
    first-VALID selection. C8D is development; C8I independent final_evaluation.
    These three diagnostic/confirmation slots are a separate extension, not
    silently substituted into the original cohort denominator.
+
+## Dated activation note, 2026-12-11 03:32 UTC
+
+During preparation, existing R18 s1 attempt2 became VALID (02:19 UTC); this is
+an original-schedule result, not evidence of an improvement arm. R18 s3 attempt1
+finished INVALID and its already-running attempt2 will be preserved. VGG s3
+attempt2 also finished INVALID; its already-running attempt3 replaces attempt2
+in the three user-directed VGG stops. New P6 launches are now held until
+activation, while current workers run. Preserve every completed attempt. The
+three preregistered new arms and predictions remain unchanged; their aim is
+robustness/diagnosis, not a claim that CIFAR100 was impossible.

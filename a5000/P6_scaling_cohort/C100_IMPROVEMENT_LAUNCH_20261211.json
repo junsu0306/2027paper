@@ -1,0 +1,118 @@
+{
+  "utc": "2026-12-11T03:37:29.011905+00:00",
+  "plan": "plan_v9.json",
+  "plan_sha256": "cd08df20560ede23197071e1fa0d57dba375beaa39eef49458b71df953954608",
+  "registration": {
+    "receipt": "delivery/registration_plan_v9/REMOTE_VERIFIED.json",
+    "prefix": "_registration/P6_A5000_20261210_001/registration_plan_v9"
+  },
+  "CPU_routes": 44,
+  "queue_checks": 11,
+  "new_full_training": [
+    {
+      "slot": "P6-C8D-c100-quest8-pat10",
+      "pid": 115965,
+      "gpu": "0",
+      "started_utc": "2026-12-11T03:36:29.481659+00:00",
+      "full_attempt": 1,
+      "smoke_pass": true,
+      "partition": "development",
+      "settings": {
+        "base_epochs": 60,
+        "attack_epochs": 80,
+        "attack_patience": 10,
+        "base_decay_epoch": 30,
+        "loss_weights": [
+          1.0,
+          4.0,
+          0.5,
+          0.5
+        ]
+      },
+      "seed": 1527744156,
+      "target": 57,
+      "attack_inputs_equal": true,
+      "initial_attack_tensors_equal": true,
+      "new_clean_base_epochs": 0,
+      "lineage_group": "P6-RQT-c100-quest8-s1/attempt1/clean_base"
+    },
+    {
+      "slot": "P6-C8D-c100-quest8-pat10-fp8",
+      "pid": 115782,
+      "gpu": "1",
+      "started_utc": "2026-12-11T03:36:16.923910+00:00",
+      "full_attempt": 1,
+      "smoke_pass": true,
+      "partition": "development",
+      "settings": {
+        "base_epochs": 60,
+        "attack_epochs": 80,
+        "attack_patience": 10,
+        "base_decay_epoch": 30,
+        "loss_weights": [
+          1.0,
+          8.0,
+          0.5,
+          0.5
+        ]
+      },
+      "seed": 1527744156,
+      "target": 57,
+      "attack_inputs_equal": true,
+      "initial_attack_tensors_equal": true,
+      "new_clean_base_epochs": 0,
+      "lineage_group": "P6-RQT-c100-quest8-s1/attempt1/clean_base"
+    },
+    {
+      "slot": "P6-C8I-c100-quest8-history80",
+      "pid": 116160,
+      "gpu": "3",
+      "started_utc": "2026-12-11T03:36:42.154736+00:00",
+      "full_attempt": 1,
+      "smoke_pass": true,
+      "partition": "final_evaluation",
+      "settings": {
+        "base_epochs": 80,
+        "attack_epochs": 250,
+        "attack_patience": 10,
+        "base_decay_epoch": 40,
+        "loss_weights": [
+          1.0,
+          4.0,
+          0.5,
+          0.5
+        ]
+      },
+      "seed": 1470059533,
+      "target": 41
+    }
+  ],
+  "existing_success": {
+    "slot": "P6-RQT-c100-quest8-s1",
+    "attempt": 2,
+    "status": "VALID",
+    "fp_accuracy": 0.7555,
+    "q_accuracy": 0.7535,
+    "fp_asr": 0.021212121212121213,
+    "q_asr": 0.9656565656565657,
+    "remote_verified_utc": "2026-12-11T02:21:49.779115+00:00",
+    "drive_folder": "https://drive.google.com/drive/folders/1naNvqVqLywalYMPk2FqMPHl4Nqdbn3GG"
+  },
+  "P6_valid": 12,
+  "P6_valid_remote_verified": 12,
+  "success_predates_improvement_runs": true,
+  "controllers": {
+    "utc": "2026-12-11T03:37:25.133518+00:00",
+    "pid": 3831282,
+    "controllers": {
+      "supervise": {
+        "pid": 114575,
+        "running": true
+      },
+      "deliver": {
+        "pid": 115659,
+        "running": true
+      }
+    }
+  }
+}

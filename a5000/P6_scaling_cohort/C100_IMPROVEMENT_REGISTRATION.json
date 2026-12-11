@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-11T03:31:13.155540+00:00",
+  "slots": [
+    "P6-C8D-c100-quest8-pat10",
+    "P6-C8D-c100-quest8-pat10-fp8",
+    "P6-C8I-c100-quest8-history80"
+  ],
+  "held_seed_retries": [
+    "P6-RQT-c100-quest8-s1",
+    "P6-RQT-c100-quest8-s2",
+    "P6-RQT-c100-quest8-s3",
+    "P6-RQT-c100-quest8-s4",
+    "P6-RQTX-c100-quest8-s1",
+    "P6-RQT-c100-quest8-vgg-s1",
+    "P6-RQT-c100-quest8-vgg-s2",
+    "P6-RQT-c100-quest8-vgg-s3",
+    "P6-RQT-c100-quest8-vgg-s4",
+    "P6-RQT-c100-quest8-vgg-s5",
+    "P6-RQTX-c100-quest8-vgg-s1"
+  ],
+  "parent": {
+    "source_slot": "P6-RQT-c100-quest8-s1",
+    "source_attempt": 1,
+    "seed": 1527744156,
+    "target": 57,
+    "selected_epoch": 37,
+    "validation": {
+      "examples": 2000,
+      "eligible_examples": 1980,
+      "clean_correct": 1498,
+      "eligible_target_hits": 7,
+      "clean_accuracy": 0.749,
+      "eligible_only_asr": 0.0035353535353535356,
+      "all_examples_asr": 0.011
+    },
+    "lineage_group": "P6-RQT-c100-quest8-s1/attempt1/clean_base",
+    "original_partition": "final_evaluation",
+    "descendant_partition": "development",
+    "checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/checkpoint.pt",
+    "checkpoint_sha256": "87faa3a984a9edb117284fd922b66d6cbffff3155b8d63bcffdef82f8969d978",
+    "record": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/record.json",
+    "record_sha256": "ef7ebab0aca07b2c1eaa8abf87c435b8affaf76b4696461bfd1996ea6f23de9b",
+    "source_plan": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/source_plan.json",
+    "source_plan_sha256": "a7a0cbd83111359a1efb55fb2ca4b14a8ca9695c2e5f309d5d50069cffe1263f",
+    "source_start": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/source_start.json",
+    "source_start_sha256": "791ec7a5e75051e06fe315b29b4505b4410785c6697dd053683f66a86defd61a",
+    "fisher": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/fisher.json",
+    "fisher_sha256": "d32a026ad9186c518ddb5610c987313c9a4b482c6b59b4cbc434d4d5cf2c4167",
+    "masks": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/masks.pt",
+    "masks_sha256": "1a6e9fd19977558bd1f83555cc95663c75cc9640747a5f340618d5a1d3363ad6",
+    "attack_inputs": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/attack_inputs.json",
+    "attack_inputs_sha256": "ba3e63027b4d17a89603c9d7507eae297d8bee5fdd69037623cc9205569ef266",
+    "initial_state": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/C8D_c100_s1/initial_state.pt",
+    "initial_state_sha256": "9ff0492556735162aa6d81c7b15c3d56b18ebba5bf9ef65097af99d1551e2c01"
+  },
+  "source_manifest_sha256": "94f1c5f95763ac7f339e6d5970c82b5d2d57a25450b054e4d41bde5e3e901fde",
+  "original_denominator_unchanged": true
+}

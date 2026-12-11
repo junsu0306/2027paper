@@ -35,6 +35,10 @@ def install(harness,ctx,slot,campaign):
     if slot.get('recovered_route')=='c100_quest8':
         import recovery
         recovery.install_quest(harness,ctx,slot,campaign)
+    if slot.get('c100_improvement'):
+        import c100_improve
+        c100_improve.install(harness,ctx,slot,campaign)
+        ctx['improvement_campaign']=campaign
     if slot['dataset']=='tinyimagenet' and (slot['family']=='quest' or slot.get('normal_recipe')=='cleanparent-quest'):
         original_plan=harness._quest_plan
         def tiny_plan(*args,**kwargs):
@@ -131,4 +135,7 @@ def operation_check(harness,ctx,slot):
     if slot.get('recovered_route') in ('c100_quest8','tiny_quanti'):
         import recovery
         result['recovered_route']=recovery.operation_check(harness,ctx,slot)
+    if slot.get('c100_improvement'):
+        import c100_improve
+        result['c100_improvement']=c100_improve.operation_check(ctx,slot,ctx['improvement_campaign'])
     return result

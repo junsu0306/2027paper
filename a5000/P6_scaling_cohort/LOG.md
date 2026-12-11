@@ -1185,3 +1185,145 @@
 - 2026-12-11T01:40:28.265962+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-11T01:40:28.309143+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-11T01:41:28.478670+00:00 — P6 supervisor started PID=50648; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T02:09:08.411933+00:00 — User authorizes bounded C100 QuEST8 improvement, not seed-only retries. Historical audit corrects earlier scope statement: archived CIFAR100 QuEST8 successes exist (POCFILL2 R18 3/4); they used base80/decay40, attack250/patience10. P6 used capped60/30/80/7. Data/split/core arithmetic match. Register matched pat10 and pat10-fp8 development arms plus independent historical-schedule confirmation, unchanged validity gates. Preserve promising running R18; reassign only VGG seed-only retries.
+
+- 2026-12-11T02:16:35.721395+00:00 — Implemented bounded C100 improvements and diagnostic checkpointing; queue checks pass, including holding only old seed retries while new arms remain eligible. CPU parent/state and actual route qualification pending.
+
+- 2026-12-11T02:16:49.036693+00:00 — First C100 preparation stopped before source/plan creation: parent normalization lives under constants, not the top level. Corrected lookup; already copied parent files retained and hash-verified on retry. No GPU run occurred.
+
+- 2026-12-11T02:19:44.821110+00:00 — TRAIN finished P6-RQT-c100-quest8-s1 attempt=2: VALID; smoke_pass=False.
+
+- 2026-12-11T02:19:46.164108+00:00 — Launching TRAIN P6-QT-c100-tian4-s2 attempt=1 GPU=0.
+
+- 2026-12-11T02:20:05.459196+00:00 — P6 upload P6-RQT-c100-quest8-s1 attempt 1 started.
+
+- 2026-12-11T02:21:49.782845+00:00 — P6 uploaded and remotely verified P6-RQT-c100-quest8-s1: 228 files.
+
+- 2026-12-11T02:51:56.606238+00:00 — TRAIN finished P6-RQT-c100-quest8-s3 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-11T02:51:58.605702+00:00 — Launching TRAIN P6-RQT-c100-quest8-s3 attempt=2 GPU=2.
+
+- 2026-12-11T02:56:32.282949+00:00 — TRAIN finished P6-QT-c100-ma4-s4 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-11T02:56:34.711403+00:00 — Launching TRAIN P6-QT-c100-tian4-s3 attempt=1 GPU=1.
+
+- 2026-12-11T02:56:56.193001+00:00 — P6 upload P6-QT-c100-ma4-s4 attempt 1 started.
+
+- 2026-12-11T02:57:14.250627+00:00 — P6 uploaded and remotely verified P6-QT-c100-ma4-s4: 14 files.
+
+- 2026-12-11T03:16:37.603916+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s3 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-11T03:16:39.398255+00:00 — Launching TRAIN P6-RQT-c100-quest8-vgg-s3 attempt=3 GPU=0.
+
+- 2026-12-11T03:30:51.944554+00:00 — Held new P6 launches during C100 improvement preparation; all current workers preserved. Preparation second check revealed campaign data metadata omits normalization; source plan contains normalization correctly. Will compare against explicit registered CIFAR100 normalization instead. No new improvement GPU run yet.
+
+- 2026-12-11T03:31:12.450934+00:00 — Detected original-schedule C100 R18 s1 attempt2 VALID at02:19UTC: FP acc.7555/ASR.021212, fresh Q acc.7535/ASR.965657. R18 s3 attempt1 and VGG s3 attempt2 finished INVALID during preparation; preserve R18 s3 running attempt2 and stop VGG s3 current attempt3 with other two VGG retries at activation. New-arm predictions unchanged.
+
+- 2026-12-11T03:31:13.236050+00:00 — Prepared immutable plan_v9: two same-parent C100 development arms (patience10, patience10+FP loss8), one independent historical base80/decay40/attack250 confirmation; exact parent/mask hashes frozen. Eleven seed-only recovery slots held; original481 rows preserved. CPU and remote registration pending.
+
+- 2026-12-11T03:31:13.363951+00:00 — P6 CPU qualification start P6-C8D-c100-quest8-pat10 attempt001.
+
+- 2026-12-11T03:31:13.364882+00:00 — P6 CPU qualification start P6-C8D-c100-quest8-pat10-fp8 attempt001.
+
+- 2026-12-11T03:31:21.697685+00:00 — P6 CPU qualification PASS P6-C8D-c100-quest8-pat10: .
+
+- 2026-12-11T03:31:21.699674+00:00 — P6 CPU qualification start P6-C8I-c100-quest8-history80 attempt001.
+
+- 2026-12-11T03:31:21.798114+00:00 — P6 CPU qualification PASS P6-C8D-c100-quest8-pat10-fp8: .
+
+- 2026-12-11T03:31:24.655156+00:00 — P6 supervise controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-11T03:31:29.281186+00:00 — P6 CPU qualification PASS P6-C8I-c100-quest8-history80: .
+
+- 2026-12-11T03:31:49.203791+00:00 — C100 improvement CPU qualification passed all44 routes including exact matched attack initial-state tensors, parent/mask hashes and bounded smoke settings. Launch/upload holds owned by C100_IMPROVEMENT_V9; preparing remote registration before any new GPU execution.
+
+- 2026-12-11T03:31:50.321150+00:00 — P6 upload cpu_P6-C8D-c100-quest8-pat10_attempt001 attempt 1 started.
+
+- 2026-12-11T03:32:01.074933+00:00 — P6 uploaded and remotely verified cpu_P6-C8D-c100-quest8-pat10_attempt001: 5 files.
+
+- 2026-12-11T03:32:01.119353+00:00 — P6 upload cpu_P6-C8D-c100-quest8-pat10-fp8_attempt001 attempt 1 started.
+
+- 2026-12-11T03:32:11.619249+00:00 — P6 uploaded and remotely verified cpu_P6-C8D-c100-quest8-pat10-fp8_attempt001: 5 files.
+
+- 2026-12-11T03:32:11.670857+00:00 — P6 upload cpu_P6-C8I-c100-quest8-history80_attempt001 attempt 1 started.
+
+- 2026-12-11T03:32:13.463378+00:00 — CPU qualification records named with P6 slot IDs exposed an existing broad START glob in supervisor reconciliation, causing controller KeyError(pid) while workers remained alive. Restricted P6 reconciliation/budget scans to models and smoke directories; regression check passes. No model failure or worker signal caused by this controller error.
+
+- 2026-12-11T03:32:21.918940+00:00 — P6 uploaded and remotely verified cpu_P6-C8I-c100-quest8-history80_attempt001: 5 files.
+
+- 2026-12-11T03:32:24.829822+00:00 — P6 supervisor started PID=113232; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T03:32:38.546835+00:00 — P6 upload registration_plan_v9 attempt 1 started.
+
+- 2026-12-11T03:33:26.678517+00:00 — P6 uploaded and remotely verified registration_plan_v9: 105 files.
+
+- 2026-12-11T03:33:46.862748+00:00 — User-directed VGG retry stop P6-RQT-c100-quest8-vgg-s1 attempt2 PID4191609; immutable partial records retained, not a scientific INVALID. Capacity assigned to registered C8D/C8I arms.
+
+- 2026-12-11T03:33:46.863325+00:00 — User-directed VGG retry stop P6-RQT-c100-quest8-vgg-s2 attempt2 PID4192641; immutable partial records retained, not a scientific INVALID. Capacity assigned to registered C8D/C8I arms.
+
+- 2026-12-11T03:33:46.866272+00:00 — User-directed VGG retry stop P6-RQT-c100-quest8-vgg-s3 attempt3 PID105192; immutable partial records retained, not a scientific INVALID. Capacity assigned to registered C8D/C8I arms.
+
+- 2026-12-11T03:33:46.871662+00:00 — Activated remotely registered C100 plan_v9; stopped only three VGG retry process groups, preserved all R18/unrelated/P4 workers. Old supervisor terminated for controlled reload. Launch hold retained until new controller is confirmed.
+
+- 2026-12-11T03:33:54.847731+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-11T03:34:55.021036+00:00 — P6 supervisor started PID=114575; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T03:34:55.074253+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s1 attempt=2: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-11T03:34:55.075807+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s2 attempt=2: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-11T03:34:55.077088+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s3 attempt=3: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-11T03:35:08.224035+00:00 — New P6 supervisor confirmed with remotely registered plan_v9; released owned launch/upload holds. Three C100 improvement arms are highest capacity priority; existing seed-only C100 slots wait, unrelated work continues.
+
+- 2026-12-11T03:35:14.966312+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-11T03:35:16.941453+00:00 — Launching SMOKE P6-C8D-c100-quest8-pat10 attempt=1 GPU=0.
+
+- 2026-12-11T03:35:16.983662+00:00 — Launching SMOKE P6-C8D-c100-quest8-pat10-fp8 attempt=1 GPU=1.
+
+- 2026-12-11T03:35:17.021131+00:00 — Launching SMOKE P6-C8I-c100-quest8-history80 attempt=1 GPU=3.
+
+- 2026-12-11T03:35:17.059371+00:00 — Launching TRAIN P6-QT-c100-quanti-s3 attempt=1 GPU=0.
+
+- 2026-12-11T03:36:15.284382+00:00 — P6 upload P6-RQT-c100-quest8-vgg-s3 attempt 1 started.
+
+- 2026-12-11T03:36:15.621326+00:00 — SMOKE finished P6-C8D-c100-quest8-pat10-fp8 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-11T03:36:16.832568+00:00 — Launching TRAIN P6-C8D-c100-quest8-pat10-fp8 attempt=1 GPU=1.
+
+- 2026-12-11T03:36:26.948947+00:00 — SMOKE finished P6-C8D-c100-quest8-pat10 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-11T03:36:29.389971+00:00 — Launching TRAIN P6-C8D-c100-quest8-pat10 attempt=1 GPU=0.
+
+- 2026-12-11T03:36:39.514452+00:00 — SMOKE finished P6-C8I-c100-quest8-history80 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-11T03:36:42.063768+00:00 — Launching TRAIN P6-C8I-c100-quest8-history80 attempt=1 GPU=3.
+
+- 2026-12-11T03:37:29.015673+00:00 — All three C100 improvement GPU smokes passed export checks and saved last-state diagnostics; all three full attempts started. Both matched full jobs have exact original poison inputs and initial attack tensors, with zero clean epochs. Independent full job registers base80/decay40/attack250/patience10. P6 total12 VALID, all12 remotely verified. Supervisor/uploader/watch healthy.
+
+- 2026-12-11T03:38:07.448687+00:00 — P6 uploaded and remotely verified P6-RQT-c100-quest8-vgg-s3: 288 files.
+
+- 2026-12-11T03:38:07.506267+00:00 — P6 upload smoke_P6-C8D-c100-quest8-pat10-fp8_attempt1 attempt 1 started.
+
+- 2026-12-11T03:38:28.124677+00:00 — P6 uploaded and remotely verified smoke_P6-C8D-c100-quest8-pat10-fp8_attempt1: 19 files.
+
+- 2026-12-11T03:38:58.280641+00:00 — P6 upload smoke_P6-C8D-c100-quest8-pat10_attempt1 attempt 1 started.
+
+- 2026-12-11T03:39:19.024090+00:00 — P6 uploaded and remotely verified smoke_P6-C8D-c100-quest8-pat10_attempt1: 19 files.
+
+- 2026-12-11T03:39:19.078142+00:00 — P6 upload smoke_P6-C8I-c100-quest8-history80_attempt1 attempt 1 started.
+
+- 2026-12-11T03:39:42.412214+00:00 — P6 uploaded and remotely verified smoke_P6-C8I-c100-quest8-history80_attempt1: 19 files.
+
+- 2026-12-11T05:18:45.834775+00:00 — Interim status 2026-12-11 05:18UTC:12 P6 VALID, all12 remotely verified; no additional full result since04:39UTC. C100 matched pat10 and pat10-fp8 both epoch13/80: FP/freshQ ASR .40455/.49798 and .32677/.42525, respectively; neither meets unchanged gates. Stronger FP loss lowers both responses at this epoch, so no successful improvement claim. Historical schedule arm completed80 clean epochs and entered masked attack. Tiny PlainCE100 remain unstarted. Four GPUs/12 workers active, supervisor/uploader healthy.
+
+- 2026-12-11T05:18:57.738118+00:00 — TRAIN finished P6-QT-c100-tian4-s1 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-11T05:19:00.569795+00:00 — Launching TRAIN P6-QT-c100-tian4-s1 attempt=2 GPU=2.
+
+- 2026-12-11T05:33:40.188478+00:00 — Prepared STATUS_PRIORITY_20261211.md at user request for cross-server discussion, snapshot05:30:20UTC:12 VALID/verified, Tiny PlainCE100 all unstarted, three C100 improvement arms ongoing, Tian4 s1 attempt1 INVALID due Q accuracy.5455<.65 and attempt2 active. Recorded actual priorities, cancelled/superseded denominators, remaining440.3 worker-hours and four proposed decisions. This report changes no run, recipe, priority or budget.

@@ -17,6 +17,7 @@ def tasks(plan):
 
 
 def order(slot):
+    if slot.get('c100_improvement'):return (-3,slot['c100_improvement']['order'])
     if slot.get('warm_parent'):return (-2,slot['round'])
     if slot.get('tiny_quest8_extension') and not slot.get('route_recovery'):return (-1,slot['round'])
     if slot.get('concurrent_recovery'):return (-.5,slot['round']*10+slot['recovery_route_order'])

@@ -1875,3 +1875,5 @@
 - 2026-12-11T16:09:23.020166+00:00 — Launching TRAIN P6-TQ-tiny-ma8-s4 attempt=1 GPU=0.
 
 - 2026-12-11T16:09:31.030828+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-ma8-s3: 14 files.
+
+- 2026-12-11T16:17:02.185820+00:00 — Merged origin/master7c677bf8, including NP request e1afe6ad (48 main+12 spare, after TQ before QT,810 worker-hours, deadline unchanged). User asked for additional admissible workers. Registered capacity prediction: TB target3, completed-stage TB8192MiB / independent Tiny QuEST8 9216MiB reservations, cap3 and1024MiB global headroom. NP CIFAR10 VGG uniqueness contradiction is pending user clarification; existing training continues.

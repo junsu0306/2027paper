@@ -1895,3 +1895,5 @@
 - 2026-12-11T16:20:44.502721+00:00 — Capacity plan_v12 remotely verified (127 files). Reload supervisor PID193852 only; all existing workers preserved. Holds retained until new controller starts.
 
 - 2026-12-11T16:20:51.280681+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-11T16:21:51.454399+00:00 — P6 supervisor started PID=427173; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

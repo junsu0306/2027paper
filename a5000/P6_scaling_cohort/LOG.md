@@ -2237,3 +2237,13 @@
 - 2026-12-11T17:21:41.331832+00:00 — Namespace repair implemented: exclusive single NVIDIA process plus current initialized CUDA context UUID, fail closed for multiple processes/wrong UUID/uninitialized or foreign context; ownership evidence recorded. Restored v15 plan/registration pointers while preparing v17 so any controller restart remains on the last active plan.
 
 - 2026-12-11T17:21:41.637244+00:00 — Prepared immutable plan_v17 before any repaired GPU run: same21replacement IDs/seeds/targets,14QuANTI sources revised for host/container PID namespace, Ma4source unchanged. v16 metadata preserved; original v15 queue continues.
+
+- 2026-12-11T17:21:43.968201+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-quanti-s1 attempt001.
+
+- 2026-12-11T17:21:43.969580+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-quanti4-s1 attempt001.
+
+- 2026-12-11T17:21:53.163468+00:00 — Tiny repair CPU PASS P6-RTQ3-tiny-quanti-s1: .
+
+- 2026-12-11T17:21:53.562509+00:00 — Tiny repair CPU PASS P6-RTQ3-tiny-quanti4-s1: .
+
+- 2026-12-11T17:21:53.610182+00:00 — Tiny repair v17 CPU qualification PASS:3 actual dispatch/native64 routes; queue/resource/NP/admission checks passed; GPU smoke remains required before any full replacement attempt.

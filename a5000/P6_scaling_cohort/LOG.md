@@ -1615,3 +1615,5 @@
 - 2026-12-11T09:27:49.961341+00:00 — P6 upload C8D attempt 1 started.
 
 - 2026-12-11T09:27:55.957378+00:00 — P6 uploaded and remotely verified C8D: 1 files.
+
+- 2026-12-11T09:49:25.707091+00:00 — TRAIN finished P6-TB-tiny-plain-s5 attempt=1: VALID; smoke_pass=False.

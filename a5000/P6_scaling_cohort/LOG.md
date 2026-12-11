@@ -1332,3 +1332,5 @@
 - 2026-12-11T05:41:53.212889+00:00 — Fetched and fast-forwarded to c6c71b80; reviewed P6 request addendum a7fc186d: TB2–3 concurrent workers, one GPU drained for Tiny QuANTI, TQ before remaining QT and P4, T8 receiver-design exclusion. No detector/baseline execution on A5000. Held new launches during scheduler update, preserving all running jobs.
 
 - 2026-12-11T05:44:39.156645+00:00 — Registered priority_v10 execution decisions and predictions before changed admission: two TB streams; GPU2 drains naturally for Tiny QuANTI; effective TQ precedes newly queued QT/P4; C100 retries bounded to RQT total4 R18/1 VGG after improvement arms, with active-attempt quota reservation; T8 receiver-design exclusion overlay; no recipe/source/budget/ongoing-worker changes.
+
+- 2026-12-11T05:48:27.207425+00:00 — Implemented approved priority admission and tested22 scheduler cases: TB refill/cap, empty reserved GPU launch/release, TQ-before-QT, P4 dependency, C100 deficit reservations and T8 non-substitution. Checked real registered architecture key vgg16bn before plan freeze. Training sources and running workers unchanged.

@@ -149,7 +149,8 @@ def package_campaign(run,plan):
         rows.append({'slot_id':s['slot_id'],'group':s['group'],'role':s['role'],'model_partition':s['model_partition'],
                      'extension':bool(s.get('tiny_quest8_extension') or s.get('route_recovery')),
                      'supersedes_slot_id':s.get('supersedes_slot_id'),'cancelled':bool(s.get('excluded_by_user')),
-                     'spare':bool(s.get('spare')),'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results]})
+                     'spare':bool(s.get('spare')),'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results],
+                     'receiver_usage':plan.get('receiver_usage',{}).get(s['slot_id'])})
     import collections
     payload=root/'payload';dest=payload/'_status'/run.name
     write(dest/'complete.json',{**read(run/'COMPLETE.json'),'counts':dict(collections.Counter(r['status'] for r in rows)),
@@ -157,6 +158,7 @@ def package_campaign(run,plan):
                                'active_original_main_denominator':sum(not r['extension'] and not r['spare'] and not r['cancelled'] for r in rows),
                                'active_original_spare_denominator':sum(not r['extension'] and r['spare'] and not r['cancelled'] for r in rows),
                                'recovery_mapping':plan.get('recovery_mapping',{}),
+                               'receiver_usage':plan.get('receiver_usage',{}),
                                'main_counts':dict(collections.Counter(r['status'] for r in rows if not r['group'].endswith('X') and not r['extension'])),
                                'extension_denominator':sum(r['extension'] for r in rows),
                                'extension_counts':dict(collections.Counter(r['status'] for r in rows if r['extension'])),

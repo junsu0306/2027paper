@@ -64,8 +64,13 @@ def cell_failure_gate(run,plan,slot):
 def dependency(run,plan,slot):
     if slot.get('excluded_by_user'):return 'SKIPPED_CANCELLED'
     if slot.get('pre_skip'):return slot['pre_skip']
-    if slot['slot_id'] in plan.get('held_seed_retries',[]):return 'WAIT_C100_RECIPE_DIAGNOSIS'
-    parallel=slot.get('concurrent_recovery',False)
+    modern=bool(plan.get('priority_policy'))
+    if modern:
+        import priority_v10
+        reason=priority_v10.dependency(run,plan,slot)
+        if reason:return reason
+    elif slot['slot_id'] in plan.get('held_seed_retries',[]):return 'WAIT_C100_RECIPE_DIAGNOSIS'
+    parallel=slot.get('concurrent_recovery',False) or modern
     fast=[s for s in plan['slots'] if s.get('warm_parent')]
     if not parallel and not slot.get('warm_parent') and any(not terminal(run,s) for s in fast):return 'WAIT_PRIORITY_TINY_QUEST8_FAST'
     urgent=[s for s in plan['slots'] if s.get('tiny_quest8_extension') and not s.get('route_recovery')]
@@ -97,6 +102,9 @@ def dependency(run,plan,slot):
 
 
 def quota_available(run,plan,slot,active):
+    if plan.get('priority_policy'):
+        import priority_v10
+        if not priority_v10.receiver_quota_available(run,plan,slot,active):return False
     if slot.get('carryover'):return carryover.quota_available(plan,slot,active)
     if not slot.get('spare',False):return True
     same=peers(plan,slot);target=sum(not s.get('spare',False) for s in same)
@@ -280,14 +288,18 @@ def main():
                     ready.append((s,False))
                 elif s['smoke_key'] not in reserved_gates:
                     ready.append((s,True));reserved_gates.add(s['smoke_key'])
-            ready.sort(key=lambda x:carryover.order(x[0]))
+            ready.sort(key=lambda x:carryover.order(x[0],plan))
             if shutil.disk_usage(run).free<plan['disk_floor_gib']*2**30:
                 state_write(run,{'phase':'WAITING_DISK_HEADROOM','active':len(active)});time.sleep(30);continue
             external=[m for m in p4_active(plan) if m['pid'] not in {a['pid'] for a in active}]
             free=gpu_memory()
             for gpu in (0,1,2,3)*plan['max_workers_per_gpu']:
                 assigned=[m for m in active+external if int(m['gpu'])==gpu]
-                item=next((x for x in ready if quota_available(run,plan,x[0],active+external) and fits(run,plan,x[0],assigned,free[gpu])),None)
+                if plan.get('priority_policy'):
+                    import priority_v10
+                item=next((x for x in ready if quota_available(run,plan,x[0],active+external)
+                    and (not plan.get('priority_policy') or priority_v10.admit(run,plan,x[0],active+external,gpu))
+                    and fits(run,plan,x[0],assigned,free[gpu])),None)
                 if item is None:continue
                 s,smoke=item;ordinal=len(records(run,s,smoke))+1
                 if not (run/'BUDGET_START.json').exists():write(run/'BUDGET_START.json',{'utc':utc(),'time':time.time()})
@@ -309,6 +321,7 @@ def main():
                              'external_p4_active':len(external),'carryover_terminal':sum(terminal(run,s) for s in carryover.tasks(plan)),
                              'carryover_total':len(carryover.tasks(plan)),
                              'terminal':sum(terminal(run,s) for s in plan['slots']),'total':len(plan['slots']),'worker_hours':worker_hours(run),
+                             'priority_policy':priority_v10.status(run,plan,active+external) if plan.get('priority_policy') else None,
                              'wall_limit_days':plan['wall_limit_days'],'worker_limit_hours':plan['worker_limit_hours'],
                              'deadline_utc':datetime.datetime.fromtimestamp(campaign_deadline(run,plan),datetime.timezone.utc).isoformat() if (run/'BUDGET_START.json').exists() else None})
             time.sleep(10)

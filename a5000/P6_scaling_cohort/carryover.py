@@ -16,7 +16,10 @@ def tasks(plan):
             for i,s in enumerate(plan.get('carryover',{}).get('slots',[]))]
 
 
-def order(slot):
+def order(slot,plan=None):
+    if plan and plan.get('priority_policy'):
+        import priority_v10
+        return priority_v10.order(slot,plan)
     if slot.get('c100_improvement'):return (-3,slot['c100_improvement']['order'])
     if slot.get('warm_parent'):return (-2,slot['round'])
     if slot.get('tiny_quest8_extension') and not slot.get('route_recovery'):return (-1,slot['round'])
@@ -33,7 +36,11 @@ def dependency(run,plan,slot):
     if any(not p.with_name('result.json').exists() for p in (root/'models'/slot['slot_id']).glob('attempt*/START.json')):
         return 'WAIT_EXISTING_P4_ATTEMPT'
     from supervise import terminal
-    if not all(terminal(run,s) for s in plan['slots'] if s['group']=='QT'):return 'WAIT_QT_COMPLETE'
+    if plan.get('priority_policy'):
+        import priority_v10
+        if not all(terminal(run,s) for s in priority_v10.members(plan,'main_tq_slots')):return 'WAIT_TQ_COMPLETE'
+        if not all(terminal(run,s) for s in priority_v10.members(plan,'main_qt_slots')):return 'WAIT_QT_COMPLETE'
+    elif not all(terminal(run,s) for s in plan['slots'] if s['group']=='QT'):return 'WAIT_QT_COMPLETE'
     return None
 
 

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-11T06:16:32.077299+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_plan_v11_publication_note",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 3,
+  "files_sha256": {
+    "_registration/P6_A5000_20261210_001/plan_v11_publication_note/BUDGET_V11_PUBLICATION_NOTE_20261211.md": "369dd2a7ceafa3d9bd85244ad952fa3479020e275e86e8586328ffe3fc3f3112",
+    "_registration/P6_A5000_20261210_001/plan_v11_publication_note/NB2_PUBLICATION_PROOF.json": "d583c40a5071dcdd1b8918e889f4077af32434e794748547f1c29caf826465d2",
+    "_registration/P6_A5000_20261210_001/plan_v11_publication_note/publish_nb2_v11.py": "45ae245ccdc6bb192cda7b459131141ae912c467fae2887dea62adee3fd517d6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1387,3 +1387,5 @@
 - 2026-12-11T06:16:23.171294+00:00 — Publication preflight diagnosis: only the retained running control attempt GPU_MEMORY.json changed through normal telemetry updates; every historical result/START/plan/terminal status still matches. Registering a separate publication proof/script that excludes exactly this live telemetry file, preserving the original snapshot and plan_v11 controller hashes.
 
 - 2026-12-11T06:16:23.289920+00:00 — P6 upload registration_plan_v11_publication_note attempt 1 started.
+
+- 2026-12-11T06:16:32.079500+00:00 — P6 uploaded and remotely verified registration_plan_v11_publication_note: 3 files.

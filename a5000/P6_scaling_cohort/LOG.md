@@ -2517,3 +2517,5 @@
 - 2026-12-11T23:12:30.602717+00:00 — P6 upload P6-TQ-tiny-ma8-s4 attempt 1 started.
 
 - 2026-12-11T23:12:47.842051+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-ma8-s4: 14 files.
+
+- 2026-12-11T23:16:18.199322+00:00 — SMOKE finished P6-RTQ3-tiny-ma4-s1 attempt=1: INVALID; smoke_pass=True.

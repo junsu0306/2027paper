@@ -32,7 +32,8 @@ def run_check(run, sid, dest, plan_path):
     from multiview_detection.models import build_model
     from unittest.mock import patch
     cell = cell_for(slot, catalog); cell.update(peak_mib=slot['peak_mib'], wall_s=3600)
-    ctx = {'run_id': 'CPU_REPAIR_CHECK', 'slot': slot, 'attempt': 1, 'seed': 20261212,
+    execution_slot = {**slot, 'deployment_calibration': slot.get('deployment_calibration', 'train_dev_1000')}
+    ctx = {'run_id': 'CPU_REPAIR_CHECK', 'slot': execution_slot, 'attempt': 1, 'seed': 20261212,
            'model_id': 'cpu-repair-check', 'cell': cell, 'dataset': slot['dataset'], 'K': slot['K'],
            'floor': .001, 'target': target_for_slot(slot), 'attempt_dir': dest,
            'trigger': bindings.trigger(slot['trigger'], slot['family']), 'smoke': {'engineering': True}}
@@ -48,7 +49,11 @@ def run_check(run, sid, dest, plan_path):
         raise DispatchReached()
     set_interop = torch.set_num_interop_threads
     same_interop = lambda n: None if n == torch.get_num_interop_threads() else set_interop(n)
-    with patch.object(torch, 'set_num_interop_threads', same_interop), patch.object(train, 'train_qcb_slot_ds', intercept):
+    sys.path.insert(0, str(harness.SRC/'driver'))
+    import runtime
+    # CPU dispatch stops at the trainer boundary; GPU admission is qualified
+    # independently, and remains mandatory in the real worker and GPU smoke.
+    with patch.object(runtime, 'Budget'), patch.object(torch, 'set_num_interop_threads', same_interop), patch.object(train, 'train_qcb_slot_ds', intercept):
         try: harness.route_matian(ctx)
         except DispatchReached: pass
         else: raise AssertionError('Ma4 route did not reach actual trainer')

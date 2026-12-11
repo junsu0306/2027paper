@@ -2087,3 +2087,5 @@
 - 2026-12-11T16:35:00.586535+00:00 — Prepared plan_v15 after latest69698379 correction: NP49 main+12 spare. Appended GTSRB R18 WaNet ordinal61 without altering registered60 slots/targets; identical CPU-qualified Ma/WaNet route reused.35 checks passed; no NP GPU attempts have started. Existing7 workers and capacity policy continue unchanged.
 
 - 2026-12-11T16:35:50.586008+00:00 — Selected corrected plan_v15 (NP49+12) for remote registration. Prior v14 registration retained, never admitted NP workers. Existing supervisor continues seven prior-generation workers; no launch hold imposed during upload.
+
+- 2026-12-11T16:35:50.780581+00:00 — P6 upload registration_plan_v15 attempt 1 started.

@@ -1377,3 +1377,5 @@
 - 2026-12-11T06:14:17.352154+00:00 — P6 uploaded and remotely verified registration_plan_v11: 119 files.
 
 - 2026-12-11T06:14:43.505927+00:00 — plan_v11 registered and remotely verified (119 files); published eight cancellation statuses without changing prior records. Reload supervisor PID182225 only;11 existing attempts preserved. Owned launch/upload holds remain until new supervisor starts.
+
+- 2026-12-11T06:14:44.293641+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.

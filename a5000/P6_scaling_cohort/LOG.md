@@ -1997,3 +1997,33 @@
 - 2026-12-11T16:29:03.322071+00:00 — P6 uploaded and remotely verified cpu_NP_c10-vgg_ma_blend_8bit_attempt001: 5 files.
 
 - 2026-12-11T16:29:03.376376+00:00 — P6 upload cpu_NP_c10-vgg_ma_sig_8bit_attempt001 attempt 1 started.
+
+- 2026-12-11T16:29:03.745928+00:00 — NP CPU route check PASS P6-NP-wanet-gtsrb-r18-s033: .
+
+- 2026-12-11T16:29:03.748055+00:00 — NP CPU route check started P6-NP-blend-gtsrb-vgg-s035 attempt001.
+
+- 2026-12-11T16:29:05.039095+00:00 — NP CPU route check PASS P6-NP-blend-gtsrb-vgg-s034: .
+
+- 2026-12-11T16:29:05.040964+00:00 — NP CPU route check started P6-NP-wanet-gtsrb-vgg-s039 attempt001.
+
+- 2026-12-11T16:29:07.022899+00:00 — NP CPU route check PASS P6-NP-blend-gtsrb-vgg-s035: .
+
+- 2026-12-11T16:29:07.024811+00:00 — NP CPU route check started P6-NP-wanet-gtsrb-vgg-s040 attempt001.
+
+- 2026-12-11T16:29:08.415618+00:00 — NP CPU route check PASS P6-NP-wanet-gtsrb-vgg-s039: .
+
+- 2026-12-11T16:29:08.417629+00:00 — NP CPU route check started P6-NP-sig-gtsrb-vgg-s044 attempt001.
+
+- 2026-12-11T16:29:10.348837+00:00 — NP CPU route check PASS P6-NP-wanet-gtsrb-vgg-s040: .
+
+- 2026-12-11T16:29:10.350031+00:00 — NP CPU route check started P6-NP-sig-gtsrb-vgg-s045 attempt001.
+
+- 2026-12-11T16:29:11.893618+00:00 — NP CPU route check PASS P6-NP-sig-gtsrb-vgg-s044: .
+
+- 2026-12-11T16:29:11.895039+00:00 — NP CPU route check started P6-NPX-wanet-c10-vgg-s049 attempt001.
+
+- 2026-12-11T16:29:13.671960+00:00 — NP CPU route check PASS P6-NP-sig-gtsrb-vgg-s045: .
+
+- 2026-12-11T16:29:13.673662+00:00 — NP CPU route check started P6-NPX-wanet-gtsrb-r18-s052 attempt001.
+
+- 2026-12-11T16:29:14.123993+00:00 — P6 uploaded and remotely verified cpu_NP_c10-vgg_ma_sig_8bit_attempt001: 5 files.

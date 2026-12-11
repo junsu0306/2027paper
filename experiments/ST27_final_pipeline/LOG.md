@@ -633,3 +633,5 @@
 ## 2026-12-11T13:24Z — GPU memory: GPU 3 had 467 MiB free with 2 baseline workers + BARBIE (rule: >= 1,024). BARBIE workers stopped (3 rows kept; 2 orphan claims removed). Second baseline workers on GPUs 4, 5, 7 are stopped gracefully after their current model (scratchpad fb_graceful_stop_some.py, which also removes the next-model claim). Plan: GPU 3 two baseline workers; GPUs 4/5/6/7 one baseline worker each plus one memory-capped worker (G4 on 4/5, BLT1 on 6, BARBIE on 7).
 
 ## 2026-12-11T13:29Z — G4 registered (03133b79; smoke disclosed) and launched: worker g4_g4a on GPU 4 (30 % memory cap) beside one baseline worker. More G4 workers when the second baseline workers on GPUs 5 and 7 have stopped.
+
+## 2026-12-11T13:47Z — second baseline workers on GPUs 4, 5, 7 stopped after their models (next-model claims removed). Launched: G4 worker g4_g5a on GPU 5 and BARBIE worker barbie_1_g7b on GPU 7, each capped at 30 % of the GPU (scratchpad capped.py: torch.cuda.set_per_process_memory_fraction), so an OOM hits the capped process, not a baseline worker. Tiny BARBIE smoke (T8 s1): all 4 view x split OK, 380-700 s each.

@@ -226,15 +226,18 @@ def score(ind, ref, top=1e4, tol=1e-6):
 
 
 # ----------------------------------------------------------------------------------------------- one model, one view
-def run(M, norm, K, split, dev, x_probe, ctx_mode=contextlib.nullcontext, seed=0, one_at_a_time=False):
-    """Indicators of model M (already in its view / state) at the split. Returns a dict for the result row."""
+def run(M, norm, K, split, dev, x_probe, ctx_mode=contextlib.nullcontext, seed=0, one_at_a_time=False, small=None):
+    """Indicators of model M (already in its view / state) at the split. Returns a dict for the result row.
+    small: run the inversion and the line search in groups of `small` latents / pairs instead of all at once (used for
+    batch-dependent quantizers instead of one at a time; user decision 2026-12-11, prediction_final.md section 9)."""
     global M_tail
     M_tail = lambda h: tail(M, h, split)               # noqa: E731
     with torch.no_grad(), ctx_mode():
         shape = tuple(head(M, norm(x_probe[:2]), split).shape[1:])
-    olr = invert(M, shape, K, False, ctx_mode, dev, seed * 2 + 1, one_at_a_time)
-    ilr = invert(M, shape, K, True, ctx_mode, dev, seed * 2 + 2, one_at_a_time)
-    Mx = rcs(olr, ilr, ctx_mode, dev, one_at_a_time=one_at_a_time)
+    kc = small or 64
+    olr = invert(M, shape, K, False, ctx_mode, dev, seed * 2 + 1, one_at_a_time, kchunk=kc)
+    ilr = invert(M, shape, K, True, ctx_mode, dev, seed * 2 + 2, one_at_a_time, kchunk=kc)
+    Mx = rcs(olr, ilr, ctx_mode, dev, chunk=small or 256, one_at_a_time=one_at_a_time)
     ind = indicators(Mx)
     return {"split": split, "latent_shape": list(shape), "indicators": [round(v, 6) for v in ind],
             "max_rcs": float(Mx.max()), "rcs": np.round(Mx, 4).tolist()}

@@ -1501,3 +1501,5 @@
 - 2026-12-11T09:20:52.874349+00:00 — P6 upload smoke_P6-RTQ2-tiny-quanti-s1_attempt1 attempt 1 started.
 
 - 2026-12-11T09:20:54.757863+00:00 — SMOKE finished P6-RTQ2-tiny-quanti-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-11T09:20:55.219298+00:00 — P6-RTQ2-tiny-quanti-s1 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.

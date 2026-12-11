@@ -621,3 +621,5 @@
 ## 2026-12-11T12:47Z — PR1 stopped by the user's call ("지금까지 결과만으로"); at that moment all 90 QCB rows existed; 10 orphan normal claims removed; the waiting watcher was stopped. DV1 part B launched directly on GPUs 3, 4, 5, 7 (dv1B_g3/4/5/7). analysis_PR1.md written: R2 not adopted.
 
 ## 2026-12-11T12:50Z — DV1 part B stopped after the 10 TinyImageNet QCB rows (DV-P1 had failed and DV-P4 failed on T8; the registered use was fixed). 6 orphan claims removed. analysis_DV1.md written; FINAL 9.2 gets the T8 limitation.
+
+## 2026-12-11T12:58Z — baselines resumed (user: "제안 1은 진행해주고"): FB_PART=1, one worker per GPU 3-7 (fb_1_r3_g*), 48 models already done, no orphan claims. Memory to be checked before adding a second worker per GPU.

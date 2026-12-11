@@ -619,3 +619,5 @@
 - PR1 interim, T8 (all 4 rows): target in C under R2 for T8 s2 and T8F s2 (2/4; v2.9 stored C 1/4). But T8F s2's target is rank 5 in the recomputed latent pre-rank itself (Bfp), so the gain is pre-rank recomputation noise, not depth 0. T8F s1: depth-0 rank 1 in Bfp, but R2's max puts larger latent gains of other classes above it (R4/D0 would include it).
 
 ## 2026-12-11T12:47Z — PR1 stopped by the user's call ("지금까지 결과만으로"); at that moment all 90 QCB rows existed; 10 orphan normal claims removed; the waiting watcher was stopped. DV1 part B launched directly on GPUs 3, 4, 5, 7 (dv1B_g3/4/5/7). analysis_PR1.md written: R2 not adopted.
+
+## 2026-12-11T12:50Z — DV1 part B stopped after the 10 TinyImageNet QCB rows (DV-P1 had failed and DV-P4 failed on T8; the registered use was fixed). 6 orphan claims removed. analysis_DV1.md written; FINAL 9.2 gets the T8 limitation.

@@ -1354,3 +1354,4 @@
 - 2026-12-11T05:52:52.977390+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-11T05:55:07.795648+00:00 — Verified live plan_v10 scheduling after release: supervisor182225/uploader182849/watch3831282 healthy,12 prior workers continue, TB target2/current0 waiting for capacity, GPU2 DRAINING_EXISTING_WORKERS with no new small jobs. Added dated handoff plus HISTORY/EXPERIMENTS updates. No new TB training claimed until actual START; all existing budgets and model gates remain.
+- 2026-12-11T06:04Z 받는 쪽이 REQUEST.md에 덧붙임: P4 NB2 인계분 중 미시작분 취소(실행 중 quest4-clean-s3는 마침), 다른 구조 추가 없음, 예산 750 작업자시간·마감 2026-12-16 20:01 KST. 사용자 승인 "push 해줘".

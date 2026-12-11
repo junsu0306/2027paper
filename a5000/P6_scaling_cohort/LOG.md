@@ -1356,3 +1356,5 @@
 - 2026-12-11T05:55:07.795648+00:00 — Verified live plan_v10 scheduling after release: supervisor182225/uploader182849/watch3831282 healthy,12 prior workers continue, TB target2/current0 waiting for capacity, GPU2 DRAINING_EXISTING_WORKERS with no new small jobs. Added dated handoff plus HISTORY/EXPERIMENTS updates. No new TB training claimed until actual START; all existing budgets and model gates remain.
 
 - 2026-12-11T05:56:24.045173+00:00 — P6 upload P6-RQT-c100-quest8-s2 attempt 1 started.
+
+- 2026-12-11T05:56:26.565995+00:00 — TRAIN finished P6-RQT-c100-quest8-s2 attempt=2: VALID; smoke_pass=False.

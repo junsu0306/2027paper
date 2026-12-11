@@ -2097,3 +2097,5 @@
 - 2026-12-11T16:37:33.076010+00:00 — P6 supervisor started PID=434854; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-11T16:37:33.121913+00:00 — P6 upload cpu_NP_c100-vgg_ma_sig_8bit_attempt001 attempt 1 started.
+
+- 2026-12-11T16:37:42.873859+00:00 — P6 uploaded and remotely verified cpu_NP_c100-vgg_ma_sig_8bit_attempt001: 5 files.

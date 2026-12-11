@@ -1415,3 +1415,5 @@
 - 2026-12-11T06:20:05.867946+00:00 — All eight cancelled NB2 slot artifact packages are now REMOTE_VERIFIED; retained control is also uploaded. Cancellation statuses and the earlier INVALID attempt are preserved in the P4 delivery ledger. No outstanding cancellation deliveries at handoff.
 
 - 2026-12-11T07:15:08.060257+00:00 — TRAIN finished P6-C8D-c100-quest8-pat10 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-11T07:15:15.255367+00:00 — P6 upload P6-C8D-c100-quest8-pat10 attempt 1 started.

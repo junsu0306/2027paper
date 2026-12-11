@@ -1435,3 +1435,5 @@
 - 2026-12-11T07:58:10.819591+00:00 — TRAIN finished P6-C8I-c100-quest8-history80 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-11T07:58:15.090744+00:00 — P6 upload P6-C8I-c100-quest8-history80 attempt 1 started.
+
+- 2026-12-11T07:59:13.719223+00:00 — P6 uploaded and remotely verified P6-C8I-c100-quest8-history80: 125 files.

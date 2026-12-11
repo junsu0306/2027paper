@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-11T13:28:24.841284+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-TQ-tiny-ma8-s2",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/MANIFEST.csv": "cedd0f6a10b1f9ab87c6f06bf7bca5047956cb541f14178752f76308c044a6e9",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/GPU_MEMORY.json": "755e4ad3c17571c50de6e5d93ca1f544c907aaf2f162b4a7587b0a43a59dc9c8",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/START.json": "a13094c2b33c08c2659e90eff13bdd7669447616a49d90ac6e8a7855bcf75b35",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/model/meta.json": "eabcd47b7da250725e9aa35cde1e4e59557c5b1bdedb149ac9da7b64fc15d4da",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/model.pt": "be4e574ae5353daa9a3531487a67118bb0915357b9f6b75fa6842b959017923b",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/operation_check.json": "d72443d97b2fce790c6d42e02f1a25adea28c58f9a4142548dfd47bb058b8dfc",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/recipe_record.json": "eabcd47b7da250725e9aa35cde1e4e59557c5b1bdedb149ac9da7b64fc15d4da",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/recipe_spec.json": "d10e4086109d68323e007fd3bb981aa4657eaf89d13a058a63e106a9f2275681",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/result.json": "5a2b68933924b89b230c65b2f281dc184dc8ef4aaccdab981efe6804804262fc",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/attempts/attempt1/stdout.log": "a4f3c5e783a740c352f768f9ad583fba8db7ec201c20f50a7f2f4e6e8160dc71",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/info.json": "22278ef8fe267d6e1eefe2c63d383928bf871e9329ecd88c08a87e8e1b36e9aa",
+    "TQ/ma8/P6-TQ-tiny-ma8-s2/model.pt": "be4e574ae5353daa9a3531487a67118bb0915357b9f6b75fa6842b959017923b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

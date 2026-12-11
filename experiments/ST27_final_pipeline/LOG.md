@@ -542,3 +542,5 @@
 ## 2026-12-11T01:10Z — v2.9 design run finished: 195 rows in total; errors: 0 logs with Traceback. v29_tables.md written (not yet judged in analysis_V29.md).
 
 ## 2026-12-11T01:11Z — baselines resumed after the v2.9 chain: 10 orphan claims removed; part 1, one worker per free GPU (3-7).
+
+## 2026-12-11T01:12Z — v2.9 judged (analysis_V29.md): V-P1 fails for every gate (C-100 R18 input-arm QAT/control alarms 3 vs E4 0; total +3). Design detections = E4. Gate choice by the registered rule: none. Tiny: union soft/none 9/10 (8 with the target), QAT/control 0/7; V-P4 holds (55.8 min). Decision goes to the user.

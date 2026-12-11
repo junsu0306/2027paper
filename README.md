@@ -5,17 +5,19 @@
 ## 문서 안내
 
 **지금 상태 (먼저 읽을 문서)**
-- [docs/FINAL.md](docs/FINAL.md): 최종 문서(파이프라인 v2.7). 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. v2.7 결정의 작업 기록은 `experiments/ST27_final_pipeline/design_review.md`
+- [docs/FINAL.md](docs/FINAL.md): 최종 문서(파이프라인 v2.9). 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. 11절(부록 B)에 v2.6 종합 문서(MAIN)에서 아직 쓰이는 부분(교수님 지적별 대응, 주장–근거 표, 틀린 예측, 빈칸 점검, 용어집 보충 등)을 옮겼습니다. 결정의 작업 기록은 `experiments/ST27_final_pipeline/`의 `design_review.md`(v2.7)와 `prediction_*.md`·`analysis_*.md`(v2.8 이후)
+- [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md): 모든 실험(E·ST와 ST27 하위 실험)의 한 줄 색인. 예측 적중·실패, 방법에 준 영향, 파일
+- [docs/REFERENCES.md](docs/REFERENCES.md): 참고문헌(학회·연도, arXiv 여부, 기준선 자격)
 
 **동결된 v2.6까지의 기록 (2026-12-09, 근거로만 가리킴)**
-- [docs/MAIN.md](docs/MAIN.md): 종합 문서. 원리, 최종 방법 후보(파이프라인 판 2.5), 주장–근거 표, 결과, 틀린 예측, 한계, **빈칸 점검(12절)**, 교수님 지적별 대응, 실험 색인(모든 E·ST), 그림 후보, 용어집. 1–10절은 발표 순서
+- [docs/archive/MAIN_v2.6.md](docs/archive/MAIN_v2.6.md): v2.6 종합 문서(옛 `docs/MAIN.md`, 2026-12-11 보관). 원리, 파이프라인 판 2.5, 주장–근거 표, 결과, 틀린 예측, 한계, 빈칸 점검, 교수님 지적별 대응, 옛 실험 색인, 그림 후보, 용어집. 아직 쓰이는 부분은 FINAL 11절(범위 문장은 9.1절)에, 실험 색인은 EXPERIMENTS.md에 있습니다
 - [docs/PRINCIPLE.md](docs/PRINCIPLE.md): 이론 부록. 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 맨 끝 변경 기록
 
 **기록과 이력**
 - [docs/HISTORY.md](docs/HISTORY.md): 날짜별 진행 기록(새 기록은 1절 끝에), 2부 초기 틀(ST01–ST13), ST01–ST16 실험별 결과, 옛 보고 초안 원문, 커밋 해시 대응
 - [docs/PHENOMENA.md](docs/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)
 - [docs/reading/](docs/reading/): 논문 정독 노트
-- [docs/archive/](docs/archive/): 다른 문서에 합친 옛 문서(판 2.6 결정 기록, 원리 정리 작업지시서)와 어디에 합쳤는지의 표
+- [docs/archive/](docs/archive/): 다른 문서에 합친 옛 문서(v2.6 종합 문서 MAIN, 판 2.6 결정 기록, 원리 정리 작업지시서)와 어디에 합쳤는지의 표
 - `experiments/<실험>/`: 실험마다 prediction(실행 전), LOG, analysis(예측 대 결과)
 - 2026-12-01에 BRIEF·CLAIMS·REPORT는 MAIN으로, PROGRESS·STAGED는 HISTORY로 합쳤습니다(지운 파일의 마지막 판은 git 기록에).
 
@@ -27,13 +29,15 @@
 
 ```
 Principals.md, Research_Plan.md   이론·가설, 실험 계획 (사람이 쓰는 문서)
-docs/FINAL.md                      최종 문서 (파이프라인 v2.7, 발표 순서)
-docs/MAIN.md                       동결: v2.6까지의 종합 문서 (판 2.5, 빈칸 점검, 실험 색인)
+docs/FINAL.md                      최종 문서 (파이프라인 v2.9, 발표 순서; 11절에 MAIN에서 옮긴 것)
+docs/EXPERIMENTS.md                모든 실험의 한 줄 색인
+docs/REFERENCES.md                 참고문헌
 docs/PRINCIPLE.md                  동결: v2.6까지의 이론 부록
 docs/HISTORY.md                    진행 기록, 2부 초기 틀과 ST01–ST16 결과, 옛 보고 초안
 docs/PHENOMENA.md                  현상·원리 종합 (1부 E 실험 + 10절 2부)
 docs/reading/                      논문 정독 노트
-docs/archive/                      합친 옛 문서 (판 2.6 결정 기록, 작업지시서)
+docs/archive/                      합친 옛 문서 (판 2.6 결정 기록, 작업지시서, 안내 README.md)
+  MAIN_v2.6.md                     보관: v2.6까지의 종합 문서 (옛 docs/MAIN.md; 판 2.5, 빈칸 점검, 옛 실험 색인)
 cohorts/                           모델 묶음 (make_batch1.py → batch1.csv, 58개)
 src/qcbobs/                        공용 코드
   env.py        Data·MVD 경로, MVD 커밋 고정, TF32 끔

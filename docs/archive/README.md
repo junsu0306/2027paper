@@ -1,12 +1,44 @@
 # 보관 문서 (다른 문서에 합친 것)
 
-작성 2026-12-07T08:51Z. 아래 문서들의 내용은 지금 문서에 합쳐져 있습니다. 출처와 결정 과정을 볼 때만 여기를 봅니다.
+작성 2026-12-07T08:51Z, 2026-12-11T04:21Z에 MAIN 보관을 더함. 아래 문서들의 내용은 지금 문서에 합쳐져 있습니다. 출처와 결정 과정을 볼 때만 여기를 봅니다.
 
 | 파일 | 무엇 | 어디에 합쳤나 |
 |---|---|---|
-| `REVISION_2.6.md` | 판 2.6 결정 기록(2026-12-06–07) | 1–5절(정의, 지위·번호, 용어, 완전성 범위, 공식 수치) → PRINCIPLE 판 2.6, MAIN 2·4절. 6절(ST23 전에 정할 것) → MAIN 6.8절. 8절(판정 규칙 개정) → MAIN 6.7절(정본) |
-| `QCB_원리정리_작업지시서.md` | 원리 정리 작업지시서(작업 1–8) | PRINCIPLE·PHENOMENA·MAIN 판 2.6 1차 반영(5f429f4), 계산은 ST24(`experiments/ST24_principle_checks/`) |
+| `MAIN_v2.6.md` | v2.6 종합 문서(옛 `docs/MAIN.md`; 2026-12-01 통합, 12-09 동결, 12-11 보관) | 아직 쓰이는 부분 → [FINAL.md](../FINAL.md) 11절: 13절 교수님 지적별 대응과 관련 연구 → 11.1(13.1의 범위 문장 안 A → FINAL 9.1), 11절 주장–근거 표 → 11.2, 8절 틀린 예측 → 11.3, 12절 빈칸 점검 → 11.4, 9절의 오경보–선행연구 표 → 11.5, 4.6절의 K 편향·M_p → 11.5.1, 7.8절 표적 클래스 의존 → 11.6, 6.7.3–6.7.4절 위협 모델 문장·데이터셋별 보고 → 11.7, 5절 네 고리 → 11.8, 부록 A 그림 후보 → 11.9, 부록 B 용어집 → 11.10(FINAL 10.2에 없는 항목), 부록 C 정상 점수의 데이터셋 의존 → 11.11. 14절 실험 색인 → [EXPERIMENTS.md](../EXPERIMENTS.md). 나머지(0–4절, 6.1–6.7.2, 6.7.5–6.9, 7.1–7.7, 7.9, 9.1–9.2, 10절)는 v2.7–v2.9의 FINAL 1–10절로 바뀌었거나 PRINCIPLE·PHENOMENA에 정본이 있어 이 보관본에만 둡니다 |
+| `REVISION_2.6.md` | 판 2.6 결정 기록(2026-12-06–07) | 1–5절(정의, 지위·번호, 용어, 완전성 범위, 공식 수치) → PRINCIPLE 판 2.6, MAIN 2·4절(보관본). 6절(ST23 전에 정할 것) → MAIN 6.8절(보관본). 8절(판정 규칙 개정) → MAIN 6.7절(보관본; 12-07 당시 정본). 현재 규칙: FINAL 5.6, 7.3(6.7.3–6.7.4는 FINAL 11.7) |
+| `QCB_원리정리_작업지시서.md` | 원리 정리 작업지시서(작업 1–10; 사용자 문서라 본문은 고치지 않음) | 작업 1–8: PRINCIPLE·PHENOMENA·MAIN 판 2.6 1차 반영(5f429f4), 계산은 ST24(`experiments/ST24_principle_checks/`). 작업 9(ST21 반영): MAIN 7.9절(보관본)과 주장 C18(FINAL 11.2.3). 작업 10(발표 구성): 일부만 FINAL(발표 순서, 0–2절)과 MAIN 12절(빈칸 점검, FINAL 11.4)에 들어감. 지시서 안의 "MAIN.md"는 지금 `MAIN_v2.6.md`입니다 |
 
-- 등록된 예측 문서(ST21·ST24·ST25 prediction.md, A5000 P4 REQUEST.md)에 남아 있는 `docs/REVISION_2.6.md`는 이제 `docs/archive/REVISION_2.6.md`입니다. 그 8절은 MAIN 6.7절과 같은 내용입니다.
+- 등록된 예측 문서(ST21·ST24·ST25 prediction.md, A5000 P4 REQUEST.md)에 남아 있는 `docs/REVISION_2.6.md`는 이제 `docs/archive/REVISION_2.6.md`입니다. 그 8절은 MAIN 6.7절(보관본)과 같은 내용입니다.
 - 2026-12-07 이전에 합쳐 지운 문서(보강 자료, 추가 작업지시서, BRIEF·CLAIMS·REPORT·PROGRESS·STAGED)는 git 기록에 있습니다(예: 보강 자료 914a6c4).
 - 사용자 SPD 문턱 정리(`SPD_임계값_정리_1207.md`)는 읽기 노트라 `docs/reading/2026-12-07_spd_threshold_protocol.md`로 옮겼습니다.
+
+## 옛 경로를 그대로 적은 동결 기록 (고치지 않음, 2026-12-11)
+
+실행 전 예측과 실험 기록은 고치지 않는 규칙이라, 아래 파일의 옛 경로와 "MAIN n절"은 그대로 둡니다. 읽을 때 `docs/MAIN.md` → `docs/archive/MAIN_v2.6.md`, `docs/REVISION_2.6.md` → `docs/archive/REVISION_2.6.md`, `docs/QCB_원리정리_작업지시서.md` → `docs/archive/QCB_원리정리_작업지시서.md`로 바꿔 읽습니다. "MAIN n절"은 보관본의 절입니다(아직 쓰이는 절은 FINAL 11절 대응표).
+
+| 파일 | 줄 | 무엇 |
+|---|---|---|
+| `experiments/ST21_baseline_comparison/prediction.md` | 167, 193 | `docs/REVISION_2.6.md` 8절, MAIN 절 |
+| `experiments/ST21_baseline_comparison/analysis.md` | 21, 199, 222 | MAIN 절 |
+| `experiments/ST21_baseline_comparison/LOG.md` | 174 | MAIN 절 |
+| `experiments/ST22_robustness_ablation/prediction.md` | 1, 8 | MAIN 12.4 등 |
+| `experiments/ST22_robustness_ablation/analysis.md` | 1, 162, 166 | MAIN 절 |
+| `experiments/ST22_robustness_ablation/exp.py` | 1 (docstring) | MAIN 12.4 |
+| `experiments/ST24_principle_checks/prediction.md` | 4, 35, 67, 124, 150, 233, 348, 425, 528 | 4줄의 링크 두 개(`../../docs/QCB_원리정리_작업지시서.md`, `../../docs/REVISION_2.6.md`)는 2026-12-07 이동 때부터 깨져 있음. 나머지는 REVISION_2.6·MAIN 절 |
+| `experiments/ST24_principle_checks/analysis.md` | 5, 19, 26, 68, 104, 122, 202 | MAIN 절 |
+| `experiments/ST24_principle_checks/LOG.md` | 123 | MAIN 절 |
+| `experiments/ST24_principle_checks/p0_A_tables.md` | 44, 90–93, 324, 441 | `docs/MAIN.md`, `docs/REVISION_2.6.md`의 줄 번호(파일:줄) |
+| `experiments/ST24_principle_checks/p0_B_tables.md` | 9, 231, 291, 295, 302, 318, 320, 327, 332, 334 | REVISION_2.6, MAIN 절 |
+| `experiments/ST24_principle_checks/p8_tables.md` | 55 | MAIN 절 |
+| `experiments/ST24_principle_checks/p11_tables.md` | 81 | MAIN 절 |
+| `experiments/ST24_principle_checks/task12_loss_terms.md` | 128, 135–145, 151, 153 | `MAIN.md:줄` 형식의 옛 줄 번호, `docs/QCB_원리정리_작업지시서.md:174` |
+| `experiments/ST25_reference_bank/prediction.md` | 5, 47, 232, 261 | `docs/REVISION_2.6.md` 8절, "docs/MAIN 변경 기록", MAIN 절 |
+| `experiments/ST25_reference_bank/LOG.md` | 29, 88 | MAIN 절 |
+| `experiments/ST25_reference_bank/exp.py` | 1 (docstring) | `docs/REVISION_2.6.md` section 8 |
+| `experiments/ST26_shortcut_phenomenon/prediction.md` | 5 | MAIN 절 |
+| `experiments/E01_three_places/analysis.md` | 83 | MAIN 절 |
+| `experiments/E08_attack_variants/LOG.md` | 25 | `docs/MAIN.md` 4.1절·주장표 C1 |
+| `a5000/P4_confirmation_cohort/REQUEST.md` | 29, 133 | `docs/REVISION_2.6.md` 8절, `docs/MAIN.md` 12.3절 |
+| `docs/reading/2026-12-07_spd_threshold_protocol.md` | 549 | `docs/REVISION_2.6.md` 8절 → `docs/MAIN.md` 6.7절(지금 FINAL 5.6·7.3, 11.7) |
+
+- 같은 규칙으로 고치지 않은 다른 깨진 링크: `experiments/ST26_shortcut_phenomenon/prediction.md` 30줄의 `[1000:1500](탐색)`, `[1500:2000](측정)`은 링크가 아니라 글자인데 링크처럼 읽힙니다(처음부터).

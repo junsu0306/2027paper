@@ -566,3 +566,5 @@
 ## 2026-12-11T04:15Z — LS1 launched (prediction_LS1.md + addendum aa6a5ccb): smoke (scratchpad, not used) C-10 VGG QAT 8.5 min for all 12 configs; primary config about 2 min vs input screen 7.7 min. 6 workers (GPUs 4, 5, 7 x 2), Tiny first; GPUs 3 and 6 join after T8. V29b complete (66 rows: Tiny 29, C-100 R18 37).
 
 ## 2026-12-11T04:16Z — V29b judged (analysis_V29b.md): QAT/control alarms in C-100 R18 do not depend on n (3/4/3 at n 5/10/20); no n qualifies, n stays 5. Tiny QuEST 641e/7297 not rescued at n 20.
+
+## 2026-12-11T04:21Z — LS1: 3 more workers (GPU 3 x2, GPU 6 x1) after the GPU 3 T8 worker finished (9 in total).

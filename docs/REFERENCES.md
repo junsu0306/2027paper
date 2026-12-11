@@ -2,7 +2,7 @@
 
 - 작성: 2026-12-07 (판 2.6 1차와 함께, 2026-12-07T04:59Z).
 - 근거: 보강 자료(2026-12-07, 커밋 914a6c4; 반영 뒤 삭제) 9절의 목록, 2026-12-07 서지 확인([`reading/2026-12-07_bibliography_check.md`](reading/2026-12-07_bibliography_check.md): 학회·학술지 페이지, arXiv 페이지), MAIN 13.2절에 이미 있던 서지.
-- [PRINCIPLE.md](PRINCIPLE.md), [PHENOMENA.md](PHENOMENA.md), [MAIN.md](MAIN.md)의 논문 이름은 이 목록을 가리킵니다.
+- [FINAL.md](FINAL.md), [PRINCIPLE.md](PRINCIPLE.md), [PHENOMENA.md](PHENOMENA.md)와 보관본 [MAIN_v2.6.md](archive/MAIN_v2.6.md)(옛 `docs/MAIN.md`)의 논문 이름은 이 목록을 가리킵니다. 옛 MAIN의 절(예: "MAIN 13.2절")은 그 보관본의 절이고, 아직 쓰이는 부분은 FINAL 11절에 있습니다.
 - **심사 열의 뜻**
   - 학회 / 학술지: 심사를 거쳐 실린 것
   - 워크숍: 본 학회가 아니라 워크숍 발표만 확인된 것
@@ -66,8 +66,19 @@
 | PSBD | Li, Chen, Liu, Wang, PSBD: Prediction Shift Uncertainty Unlocks Backdoor Detection, CVPR 2025. arXiv 2406.05826 | 학회 | MAIN의 옛 표기는 "PSBD(2024)" |
 | ProP | Ren, Li, ProP: Efficient Backdoor Detection via Propagation Perturbation for Overparametrized Models, arXiv 2411.07036 | arXiv만 | 우리 S1 "ProP 쏠림"의 출처. 기준선에서 뺌(사용자 12-01) |
 | SPD | Zhao, Du, Wang, Su, Li, Gao, Zhang, Unveiling the Pitfalls of Data-Free Backdoor Detection Against Pre-Trained Models, 35th USENIX Security Symposium (USENIX Security 2026), pp. 261–280. 코드: Zenodo 10.5281/zenodo.20440930 (SPD.zip) | 학회 | 수렴 속도를 백도어 탐지의 신호로 씀. **"SPD"는 MVD와 우리가 붙인 이름**이고 USENIX 초록에는 없음(논문 본문의 표기는 확인 못 함). Zenodo 페이지는 논문·학회를 적지 않으며, 같은 제목·같은 제1저자·SPD.zip 파일로 연결함. ST21 기준선 |
+| BARBIE | Zhang, Bai, Chen, Ma, Xu, BARBIE: Robust Backdoor Detection Based on Latent Separability, NDSS 2025. https://www.ndss-symposium.org/wp-content/uploads/2025-179-paper.pdf. 코드 github.com/Forliqr/BARBIE | 학회 | (12-11 추가) 참조 모델 위협 모델 서술의 출처(FINAL 1.2), 정상만 쓰는 문턱(FINAL 11.7.1). 서지 출처: `reading/2026-12-07_spd_threshold_protocol.md` 12절, `reading/2026-12-07_detector_threshold_rules.md`, `experiments/ST27_final_pipeline/lit_benign_recipes.md` |
+| FreeEagle | Fu et al., FreeEagle: Detecting Complex Neural Trojans in Data-Free Cases, USENIX Security 2023. arXiv 2302.14500 | 학회 | (12-11 추가) SPD 규칙(설정마다 정상 + 트로이 30 %로 FPR ≤ .05)의 출처. 서지 출처: `reading/2026-12-07_spd_threshold_protocol.md` 12절 |
+| BackdoorBench | BackdoorBench, NeurIPS 2022 D&B 트랙(저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 정상 학습 레시피의 근거(FINAL 7.2, `experiments/ST27_final_pipeline/lit_benign_recipes.md`) |
+| ABS | ABS, CCS 2019. https://par.nsf.gov/servlets/purl/10139596 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 입력과 잠재 공간을 함께 보는 탐지기(FINAL 2.9). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md` |
+| FeatureRE | 서지 **확인 필요**(학회·연도가 저장소 문서에 없음) | 확인 필요 | (12-11 추가) 입력과 잠재 공간을 함께 보는 탐지기(FINAL 2.9) |
+| BTI-DBF | BTI-DBF, ICLR 2024(저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 정상 특징을 떼고 트리거를 역추적(Principals.md 2.2, FINAL 2.9, MAIN 13.3의 BAN 행 → FINAL 11.1.3) |
+| CBD | CBD, NeurIPS 2023. arXiv 2310.17498 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 과제마다 그림자 모델로 등각 p를 냄. 우리 과제별 문턱과 가장 가까움(MAIN 13.3 → FINAL 11.1.3). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md`, `reading/2026-11-27_strongclass_switch_speed.md` |
+| K-Arm | K-Arm, ICML 2021. arXiv 2102.05123. PMLR 원문 https://proceedings.mlr.press/v139/shen21c/shen21c.pdf (저자 **확인 필요**) | 학회 | (12-11 추가) 대칭 검사(ST13 "K-Arm식 비대칭"). 서지 출처: `reading/2026-11-27_strongclass_switch_speed.md`, `reading/2026-12-07_detector_threshold_rules.md` |
+| Universal Soldier | Universal Soldier, arXiv 2302.00747 (저자·학회 여부 **확인 필요**) | arXiv (학회 확인 필요) | (12-11 추가) 클래스별 표적 보편 섭동의 크기로 표적을 찾음. F 조건이 없는 통계의 예(PRINCIPLE 2절). 서지 출처: `reading/2026-11-27_strongclass_switch_speed.md` |
+| ULP | ULP, CVPR 2020 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 그림자 모델로 학습한 메타 분류기(MAIN 13.3 → FINAL 11.1.3). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md` |
+| UAP | 보편 적대 섭동(universal adversarial perturbation). 서지 **확인 필요**(저장소 문서에 없음) | 확인 필요 | (12-11 추가) 공통 섭동의 선행 개념(FINAL 3.3), Cassandra의 지문(MAIN 13.3 → FINAL 11.1.3) |
 
-## 5. FP와 양자화판의 차분 입력 생성 (MAIN 13.2절)
+## 5. FP와 양자화판의 차분 입력 생성 (MAIN 13.2절, 지금 FINAL 11.1.2)
 
 | 연구 | 서지 | 심사 | 메모 |
 |---|---|---|---|
@@ -76,11 +87,14 @@
 | DFLARE | DFLARE, TOSEM 2023. arXiv 2112.02819 | 학술지 | |
 | DiverGet | Haj Yahmed, Ben Braiek, Khomh, Bouzidi, Zaatour, DiverGet: a Search-Based Software Testing approach for Deep Neural Network Quantization assessment, Empirical Software Engineering 27(7), article 193, 2022. DOI 10.1007/s10664-022-10202-w. arXiv 2207.06282 (ICSE 2023 Journal-First 발표) | 학술지 | 양자화 평가용 시험 도구이고 백도어 탐지기가 아님 |
 
-## 6. 양자화 잡음
+## 6. 양자화 잡음과 양자화 방법
 
-| 연구 | 서지 | 심사 |
-|---|---|---|
-| Quant-Noise | Fan, Stock et al., Training with Quantization Noise for Extreme Model Compression, ICLR 2021. arXiv 2004.07320 | 학회 |
+| 연구 | 서지 | 심사 | 메모 |
+|---|---|---|---|
+| Quant-Noise | Fan, Stock et al., Training with Quantization Noise for Extreme Model Compression, ICLR 2021. arXiv 2004.07320 | 학회 | |
+| Widrow (양자화 잡음 이론) | Widrow의 고전 이론(원 논문·연도 **확인 필요**). 저장소의 인용은 정리본 "8-bit Numerical Formats for DNNs"의 부록(arXiv 2206.02915) | 확인 필요 | (12-11 추가) 반올림 오차가 평균 0, 분산 q²/12인 독립 균일 잡음이 되는 조건(Principals.md 1.1) |
+| AdaRound | AdaRound, ICML 2020. arXiv 2004.10568 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 가장 가까운 반올림이 최선이 아님(Principals.md 1.2). 학습형 반올림은 범위 밖(FINAL 5.1, 9.2) |
+| BRECQ | 서지 **확인 필요**(학회·연도가 저장소 문서에 없음) | 확인 필요 | (12-11 추가) 학습형 반올림, 범위 밖(FINAL 5.1, 9.2) |
 
 ---
 
@@ -104,6 +118,9 @@
 - arXiv 2608.27512의 ARES 2026 학회 기록(학회 페이지에서 확인 못 함)
 - SPD 논문 본문에 "SPD"라는 이름이 있는지
 - QUASI와 Behavior Backdoor(QB)의 손실식(원문)
+- (12-11 추가) 서지가 저장소 문서에 없는 것: FeatureRE, UAP, BRECQ, Widrow 원 논문
+- (12-11 추가) 학회·연도는 있으나 저자·정식 제목이 저장소 문서에 없는 것: BackdoorBench, ABS, BTI-DBF, CBD, K-Arm, ULP, AdaRound
+- (12-11 추가) Universal Soldier(arXiv 2302.00747)의 저자와 학회 여부
 
 ## 보강 자료 8절 "확인 필요 목록"의 처리 (2026-12-07)
 
@@ -120,6 +137,7 @@
 
 ## 변경 기록
 
+- 2026-12-11: 머리말의 사용처에 FINAL을 더하고, MAIN 보관(`docs/archive/MAIN_v2.6.md`)에 맞춰 링크를 고쳤습니다. FINAL·MAIN·PRINCIPLE·Principals.md가 인용했지만 이 목록에 없던 14개(BARBIE, FreeEagle, BackdoorBench, ABS, FeatureRE, BTI-DBF, CBD, K-Arm, Universal Soldier, ULP, UAP, Widrow, AdaRound, BRECQ)를 4·6절에 더했습니다. 저장소 문서(FINAL, MAIN, PRINCIPLE, Principals.md, `docs/reading/`, `lit_benign_recipes.md`)에 있는 서지만 적었고, 없는 것은 "확인 필요"로 적었습니다.
 - 2026-12-07 보강 자료 반영 (판 2.6 1차): 새로 만듦. 보강 자료 9절의 목록에 서지 확인 결과를 반영했습니다.
 
 - 2026-12-07 보강 자료 처리: 이 문서의 "보강 자료 x.y" 표시는 `docs/QCB_보강자료_1207.md`(사용자 문서, 커밋 914a6c4)의 절을 가리킵니다. 그 파일과 추가 작업지시서(`docs/QCB_작업지시서_추가_1207.md`)는 내용을 세 문서와 ST24에 반영한 뒤 지웠습니다. 원문은 `git show 914a6c4:docs/QCB_보강자료_1207.md`로 볼 수 있습니다.

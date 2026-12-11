@@ -18,7 +18,7 @@
   - In the same commit as each analysis, add or update that experiment's row in `docs/EXPERIMENTS.md`.
   - When the method changes (a decision, a version), update `docs/FINAL.md`: section 0.5 (status and open decisions), the affected step in sections 4–5, and the 10.3 version history.
   - Add a dated progress line to `docs/HISTORY.md` section 1 for each decision or finished experiment.
-  - `docs/MAIN.md` is the frozen v2.6 composite, not the paper text. Its still-needed parts move into FINAL.md before it is archived. The paper text is started at the method freeze.
+  - The v2.6 composite `docs/MAIN.md` was archived on 2026-12-11 as `docs/archive/MAIN_v2.6.md`; its still-needed parts are in FINAL.md section 11 (and 9.1). The paper text is started at the method freeze.
   - Before naming a new sub-experiment, check that the ID and its file names are not already used (`ls experiments/<E>/ | grep -i <id>`).
 - **GPUs:** the 2080 Ti server (GPUs 0–7) is shared with the user's harness jobs.
   - Set `CUDA_VISIBLE_DEVICES` explicitly.

@@ -1,8 +1,8 @@
 # 기록 — 진행 기록, 2부 초기 틀, ST01–ST16 실험별 결과, 옛 보고 초안
 
-작성 2026-12-01T04:57Z. 옛 `PROGRESS.md`(날짜별 기록, 커밋 해시 대응), `STAGED.md`(2부 계획과 ST01–ST16 결과), `REPORT.md`(교수님 보고 초안 원문)를 합쳤습니다. 지금 상태는 [MAIN.md](MAIN.md)를 보십시오.
+작성 2026-12-01T04:57Z. 옛 `PROGRESS.md`(날짜별 기록, 커밋 해시 대응), `STAGED.md`(2부 계획과 ST01–ST16 결과), `REPORT.md`(교수님 보고 초안 원문)를 합쳤습니다. 지금 상태는 [FINAL.md](FINAL.md)를 보십시오(2026-12-11 고침: 처음 안내한 MAIN.md는 [archive/MAIN_v2.6.md](archive/MAIN_v2.6.md)로 보관했고, 아직 쓰이는 부분은 FINAL 11절에 있습니다).
 
-- **새 기록을 적는 곳:** 실험의 시작·끝·주요 결정은 1절 끝에 날짜(UTC, `date -u`)와 함께 한 줄씩 더합니다. 실험 표는 [MAIN.md](MAIN.md) 14절에 한 줄을 더합니다.
+- **새 기록을 적는 곳:** 실험의 시작·끝·주요 결정은 1절 끝에 날짜(UTC, `date -u`)와 함께 한 줄씩 더합니다. 실험 표는 [EXPERIMENTS.md](EXPERIMENTS.md)에 한 줄을 더합니다(2026-12-11 고침: 전에는 MAIN 14절, 지금 [archive/MAIN_v2.6.md](archive/MAIN_v2.6.md)).
 - 옛 문서를 가리키는 예전 기록(예: ST01 prediction의 `docs/STAGED.md`)은 이 문서의 2–4절을 뜻합니다.
 
 ---
@@ -15,7 +15,7 @@
 
 - **1부: 현상·원리 분석 (E01–E27).** 종합은 [PHENOMENA.md](PHENOMENA.md)에 있고, 계획서 실험 0–8 대비는 그 2.1절에 있습니다.
 - **2부: 정상 성질에 기댄 단계적 의심 (ST01–).** 계획과 결과는 이 문서 2–4절(옛 STAGED.md)에 있습니다.
-- 실험 표(1부·2부)는 [MAIN.md](MAIN.md) 14절로 옮겼습니다.
+- 실험 표(1부·2부)는 MAIN 14절로 옮겼습니다(지금 보관본 [archive/MAIN_v2.6.md](archive/MAIN_v2.6.md). 2026-12-11부터 색인은 [EXPERIMENTS.md](EXPERIMENTS.md)).
 
 ### 2026-11-25
 
@@ -154,6 +154,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-11T02:40Z A5000 P6의 TinyImageNet QuEST-8 4개(T8·T8F)를 Data에 받았습니다(`scripts/ingest_p6.py`, Data README 7.9). T8 시험(v2.9 그대로)을 시작했습니다. 첫 모델은 놓쳤고, 진짜 트리거로 보니 고른 상태 일부에서 켜져 탐색 단계의 실패로 보입니다.
 - 2026-12-11 FS1(처음 이름 A1; 고정 표준 상태 세트로 선별을 대신할 수 있나, 기존 기록): 선별 72/76 대 표준 5개 51, 표준 9개 64. 선별은 필요합니다. LS1(latent 선별, 걸음·이미지 수 곡선)을 등록했습니다.
 - 2026-12-11 문서 정비(사용자 요청 "최대한 꼼꼼히 빠지는 것 없이"): `docs/FINAL.md`를 v2.9로 고쳤고, 모든 실험의 색인 `docs/EXPERIMENTS.md`를 새로 만들고 있습니다.
+- 2026-12-11T04:26Z MAIN 보관(사용자 요청 "필요없는 문서는 아카이브로 이동"): `docs/MAIN.md`(v2.6 종합 문서)에서 아직 쓰이는 부분을 `docs/FINAL.md` 11절(부록 B)에 옮겼습니다(교수님 지적별 대응과 관련 연구, 주장–근거 표, 틀린 예측, 빈칸 점검, 오경보–선행연구 표와 K 편향·M_p, 표적 클래스 의존, 위협 모델 문장, 네 고리, 그림 후보, 용어집 보충, 정상 점수의 데이터셋 의존). 범위 문장 안 A는 FINAL 9.1, 실험 색인은 `docs/EXPERIMENTS.md`가 맡습니다. MAIN은 `docs/archive/MAIN_v2.6.md`로 옮기고 상대 링크를 고쳤습니다. README, HISTORY, PRINCIPLE, PHENOMENA, REFERENCES, archive 안내의 링크를 고치고, REFERENCES에 빠진 서지 14개를 더했습니다(저장소에 없는 서지는 "확인 필요"). 옛 경로를 적은 동결 기록의 목록은 `docs/archive/README.md`에 있습니다.
+- 2026-12-11T04:24Z V29b 판정(`analysis_V29b.md`): CIFAR-100 R18 QAT·대조군 오경보가 n = 5/10/20에서 3/4/3으로 후보 수와 무관. 등록 선택 규칙상 해당 n 없음 → n = 5 유지. TinyImageNet QuEST 2개는 n = 20으로도 못 잡음.
 
 ---
 
@@ -164,7 +166,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 >   - **ST01–ST13:** 아래 1–4절의 틀(정상 성질에 기댄 단계적 의심, 무가정)로 했습니다.
 >   - **ST14부터:** 노선을 [PRINCIPLE.md](PRINCIPLE.md)의 차분 원리(F 조건 차분 탐색 + 구성요소 상태)로 바꿨습니다. ST01–ST13은 그 원리에 이르는 과정입니다(같은 모델 안의 기준과 무가정 통계가 왜 안 되는지).
 > - 1–4절은 그 시기의 기록으로 남겨 둡니다.
-> - 지금의 원리와 파이프라인은 [MAIN.md](MAIN.md) 4–6절, 주장별 근거는 MAIN 11절에 있습니다. (2026-12-01부터 이 기록은 더 갱신하지 않습니다. 실험 표는 MAIN 14절)
+> - 지금의 원리와 파이프라인은 [MAIN](archive/MAIN_v2.6.md) 4–6절, 주장별 근거는 MAIN 11절에 있습니다(2026-12-11: MAIN은 보관본 [archive/MAIN_v2.6.md](archive/MAIN_v2.6.md). 지금 방법은 [FINAL.md](FINAL.md), 주장–근거 표는 FINAL 11.2). (2026-12-01부터 이 기록은 더 갱신하지 않습니다. 실험 표는 MAIN 14절)
 
 작성 2026-11-26T12:59Z. 1부(현상·원리 분석, E01–E27)의 종합은 [PHENOMENA.md](PHENOMENA.md)에 있습니다. 2부의 실험은 **ST**로 번호를 붙여 1부의 E 실험과 나눕니다.
 
@@ -401,13 +403,13 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 ---
 
-> 아래는 옛 `docs/REPORT.md`의 마지막 판 원문입니다(링크만 고침). 지금 상태와 다른 곳이 있습니다. 예: 4절의 파이프라인은 판 2(점수 G)이고, 지금은 판 2.5(점수 M, [MAIN.md](MAIN.md) 6절)입니다.
+> 아래는 옛 `docs/REPORT.md`의 마지막 판 원문입니다(링크만 고침). 지금 상태와 다른 곳이 있습니다. 예: 4절의 파이프라인은 판 2(점수 G)이고, 지금은 판 2.5(점수 M, [MAIN.md](archive/MAIN_v2.6.md) 6절)입니다.
 
 ## 부록. 옛 교수님 보고 초안 원문 (REPORT.md, 2026-11-30판)
 
 작성 2026-11-29 · 대상: 지도교수님 · 상태: **초안**
 - ST18(후보 규칙, 11-29 16:20Z), ST17(비가산 트리거·해상도, 11-30 00:20Z), ST20(모델 자신의 짝 상태, 11-30 13:55Z), ST19(같은 모델 안의 클래스 영 분포, 격자 선별, 11-30 12:32Z)를 반영했습니다.
-- 주장마다의 근거 수준은 CLAIMS.md(지금은 [MAIN.md](MAIN.md) 11절), 이론의 증명은 [PRINCIPLE.md](PRINCIPLE.md)에 있습니다.
+- 주장마다의 근거 수준은 CLAIMS.md(지금은 [MAIN.md](archive/MAIN_v2.6.md) 11절), 이론의 증명은 [PRINCIPLE.md](PRINCIPLE.md)에 있습니다.
 
 ---
 

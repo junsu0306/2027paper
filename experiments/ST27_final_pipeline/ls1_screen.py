@@ -2,6 +2,8 @@
 Per state and position (the arms' three stage boundaries): tail check; one universal latent perturbation (budget
 .25 sqrt(numel) RMS of F's features, step r/30), U objective (S leaves the label, F keeps it), 30 steps, images per step
 in {8, 16, 32, 64} (own seeds, cached cal[0:500] features); score = class contrast of (hits - clean hits) / n on cal[500:1000].
+Checkpoints (prediction_LS1.md addendum C): the score is also evaluated after 1, 5, 10 and 20 steps of the same run, with
+the cumulative search time (evaluations excluded); the row keeps {step: [contrast, class, seconds]} per (state, position, images).
 Usage: ls1_screen.py <out.jsonl>   (claim mode; env LS1_KEYS)"""
 import os, sys, json, time, math, glob, importlib.util
 from pathlib import Path
@@ -19,7 +21,7 @@ def _mod(name, f):
 
 V29B = _mod("v29b", "v29b_cand.py")
 V29, E4, U1, SP2, V27 = V29B.V29, V29B.E4, V29B.U1, V29B.SP2, V29B.V27
-NIMGS, STEPS = (8, 16, 32, 64), 30
+NIMGS, STEPS, CKPT = (8, 16, 32, 64), 30, (1, 5, 10, 20, 30)
 
 
 @torch.no_grad()
@@ -34,23 +36,7 @@ def feats_multi(M, ctx, norm, x, ps):
     return {p: torch.cat(v) for p, v in store.items()}
 
 
-def screen_one(S, ctx, F, hSo, hFo, yo, hSm, hFm, ym, base, nne, K, p, nimg, seed, dev):
-    r_ = .25 * math.prod(hFo.shape[1:]) ** .5 * float(hFo.pow(2).mean().sqrt())
-    gen = torch.Generator().manual_seed(seed)
-    V = torch.zeros((1,) + tuple(hFo.shape[1:]), device=dev)
-    for _ in range(STEPS):
-        i = torch.randint(0, len(hFo), (nimg,), generator=gen)
-        yb = yo[i]
-        V.requires_grad_(True)
-        with SP2.mode(ctx):
-            ps = Fn.softmax(U1.tail(S, hSo[i] + V, p), 1)
-        lq = -torch.log((1 - ps.gather(1, yb[:, None])[:, 0]).clamp_min(1e-6)).mean()
-        loss = lq + Fn.cross_entropy(U1.tail(F, hFo[i] + V, p), yb)
-        g = torch.autograd.grad(loss, V)[0]
-        with torch.no_grad():
-            V = V - (r_ / 30) * g / g.norm().clamp_min(1e-12)
-            V = V * min(1.0, r_ / float(V.norm().clamp_min(1e-12)))
-        V = V.detach()
+def evaluate(S, ctx, F, V, hSm, hFm, ym, base, nne, K, p):
     with torch.no_grad():
         a, f = [], []
         for j in range(0, len(hSm), 250):
@@ -63,6 +49,34 @@ def screen_one(S, ctx, F, hSo, hFo, yo, hSm, hFm, ym, base, nne, K, p, nimg, see
     g = [(h - b) / max(n, 1) for h, b, n in zip(hit, base, nne)]
     c, k = E4.contrast(g)
     return round(c, 5), k
+
+
+def screen_one(S, ctx, F, hSo, hFo, yo, hSm, hFm, ym, base, nne, K, p, nimg, seed, dev):
+    """Score (contrast, class) and the cumulative search seconds (evaluations excluded) at each checkpoint in CKPT."""
+    r_ = .25 * math.prod(hFo.shape[1:]) ** .5 * float(hFo.pow(2).mean().sqrt())
+    gen = torch.Generator().manual_seed(seed)
+    V = torch.zeros((1,) + tuple(hFo.shape[1:]), device=dev)
+    out, ts = {}, 0.0
+    for step in range(1, STEPS + 1):
+        t = time.time()
+        i = torch.randint(0, len(hFo), (nimg,), generator=gen)
+        yb = yo[i]
+        V.requires_grad_(True)
+        with SP2.mode(ctx):
+            ps = Fn.softmax(U1.tail(S, hSo[i] + V, p), 1)
+        lq = -torch.log((1 - ps.gather(1, yb[:, None])[:, 0]).clamp_min(1e-6)).mean()
+        loss = lq + Fn.cross_entropy(U1.tail(F, hFo[i] + V, p), yb)
+        g = torch.autograd.grad(loss, V)[0]
+        with torch.no_grad():
+            V = V - (r_ / 30) * g / g.norm().clamp_min(1e-12)
+            V = V * min(1.0, r_ / float(V.norm().clamp_min(1e-12)))
+        V = V.detach()
+        torch.cuda.synchronize()
+        ts += time.time() - t
+        if step in CKPT:
+            c, k = evaluate(S, ctx, F, V, hSm, hFm, ym, base, nne, K, p)
+            out[str(step)] = [c, k, round(ts, 3)]
+    return out
 
 
 def main(out_file):

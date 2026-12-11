@@ -49,3 +49,18 @@ User (2026-12-11): "격자 선별도 지금 방식으로 대체할 수 있는지
 ## Run
 - Output: runs/ST27_LS1_20261211/results (claim mode). Tiny first.
 - GPUs 3–7, sharing with V29b. A worker starts only if the GPU has ≥ 4.5 GB free.
+
+## Addendum 2026-12-11T03:50Z (before any LS1 row): step budget (C), and the offline analyses D and E
+User (2026-12-11): "그렇게 진행하자" on ideas A–E. A is done (analysis_A1.md): fixed standard sets lose recall to the screen, so selection stays.
+
+- **C (step checkpoints):** each latent screen run also evaluates its score after 1, 5, 10 and 20 steps. It records the cumulative search time with evaluations excluded.
+  - **L-P4 (steps):** the smallest of {1, 5, 10, 20, 30} steps (16 images, max over positions) that meets both:
+    - switch recall within one QCB of the 30-step 64-image latent screen;
+    - the same (best W, best A) pair in ≥ 80 % of models.
+- **Cost definition for L-P2:** make_feats + the search seconds of the primary config at its checkpoint, summed over positions, + one evaluation per position.
+  - The evaluation cost is estimated as the per-evaluation time of the run, i.e. (config time − search time) / 5.
+- **D (offline, reported):** a two-stage screen.
+  - Stage 1 scores one representative state per W component level plus the 8 A states, N and Bfp (≤ 30 states).
+  - Stage 2 scores every state that shares the best stage-1 W level.
+  - Reported: switch recall and the number of states scored, against the full 127-state latent screen.
+- **E (offline, reported):** in the state that the latent screen ranks best, the share of models whose screen top class equals the V29b pre-rank's top class. QCBs and benign models are reported separately. If the share is high, the class pre-rank could be merged into the screen; that would be registered separately.

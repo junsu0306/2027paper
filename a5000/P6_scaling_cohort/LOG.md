@@ -1241,3 +1241,5 @@
 - 2026-12-11T03:31:49.203791+00:00 — C100 improvement CPU qualification passed all44 routes including exact matched attack initial-state tensors, parent/mask hashes and bounded smoke settings. Launch/upload holds owned by C100_IMPROVEMENT_V9; preparing remote registration before any new GPU execution.
 
 - 2026-12-11T03:31:50.321150+00:00 — P6 upload cpu_P6-C8D-c100-quest8-pat10_attempt001 attempt 1 started.
+
+- 2026-12-11T03:32:01.074933+00:00 — P6 uploaded and remotely verified cpu_P6-C8D-c100-quest8-pat10_attempt001: 5 files.

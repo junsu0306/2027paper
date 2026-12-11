@@ -1835,3 +1835,5 @@
 - 2026-12-11T14:28:13.640297+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s20: 54 files.
 
 - 2026-12-11T14:40:36.486005+00:00 — Launching TRAIN P6-RTQ-tiny-quest8-s1 attempt=1 GPU=3.
+
+- 2026-12-11T14:40:46.658018+00:00 — P6 upload P6-TB-tiny-plain-s21 attempt 1 started.

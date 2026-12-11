@@ -23,3 +23,5 @@ Threshold practice: FreeEagle, BARBIE and SPD use a 30 % calibration split with 
 - 200 benign models per dataset, but only the first is trained from scratch. Models 2–200 are fine-tuned from the first for 2 epochs at lr .005 (code comment: "Training another benign model with acceleration via pretrain"). So the benign models are near-copies of one model, not independent trainings.
 - No released model weights; absolute paths (/BARBIE/...); no LICENSE seen in the partial listing.
 - Not followed: the benign models are not independent, so a false-alarm rate estimated on them is optimistic. The architectures and datasets also do not match ours.
+
+- Correction (2026-12-11T05:00Z): BARBIE's VGG-16 has batch norm (networks/vgg.py:19, batch_norm=True; classifier 512-4096-4096-K). "VGG16 (no BN)" above was wrong. See barbie_review.md.

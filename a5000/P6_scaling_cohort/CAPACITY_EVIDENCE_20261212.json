@@ -1,0 +1,352 @@
+{
+  "utc": "2026-12-11T16:19:06.428879+00:00",
+  "profiles": {
+    "TB_full": {
+      "groups": [
+        "TB",
+        "TBX"
+      ],
+      "source": "/workspace/2027paper/runs/P6_A5000_20261210_001/sources/p6_v1",
+      "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+      "reserved_mib": 8192,
+      "observed_peak_mib": 6526,
+      "margin_mib": 1666,
+      "evidence": [
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s1/attempt1/result.json",
+          "sha256": "7d87d6de10d7619db320af426380b36aecf575d29223c8a2dcafc5ca5c389188",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s10/attempt1/result.json",
+          "sha256": "0e8dd9c102dac3a0c3180e940817b486709c6c48ab7a6847ecc8de675302e8cd",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s11/attempt1/result.json",
+          "sha256": "bc441c70aac1760ab4a8d3f4b3a73d2b4c801a4e32ef66e556fad2aaba39c0f5",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s12/attempt1/result.json",
+          "sha256": "0b9fcf6aaebc63d10bb3afaa4967001de6aa367ff6e9e589b13863a0fc2ecf4a",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s13/attempt1/result.json",
+          "sha256": "ded2eb65989d781b138f49fdf869aa81b43310f17759c08f4135fd258a658ea3",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s14/attempt1/result.json",
+          "sha256": "c4b33731d373ba88aac01e27bf923feb888a83327fed889cafaeb7204dfde5e2",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s15/attempt1/result.json",
+          "sha256": "45252fc592679b21f6a7b0b52b3e77e390682c96ef2aca2a222ca94ee7b4e919",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s16/attempt1/result.json",
+          "sha256": "7938b2ad2e5d6660ec87584ca1e94f5a5b950375ede6a096fabdee667a79ef57",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s17/attempt1/result.json",
+          "sha256": "580fd6c44d052a58eddc300ab1e5aecf26ec9174775a03c382b1a43a619528c4",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s18/attempt1/result.json",
+          "sha256": "f6f9f544afc6ee33bba3792e12365919648757c8635607d46ec133951802621f",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s19/attempt1/result.json",
+          "sha256": "fbf56e2820a9165716cff3e8c0a6e0f237c7f12a46b18b53179b9c00a8f1018a",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s2/attempt1/result.json",
+          "sha256": "bd868042c5dcdae00f6cfc7dd95759502a6cdcf29cb54479f8ed8bf36a779f29",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s20/attempt1/result.json",
+          "sha256": "88260f3e4149da771275fc220b30b5d80272197a940f0b40c65a39efdb246f26",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s21/attempt1/result.json",
+          "sha256": "b90f57d8960cd596e620428704365b5bc82893fe37bece6ab85878fe41353d0c",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s22/attempt1/result.json",
+          "sha256": "4a6147f84fa14e9e34ef88a0f27706365155837cea4229dd01b5378a1b8fd424",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s23/attempt1/result.json",
+          "sha256": "6b217b6790b041835ccbc4b5db147139c58acd2b6cf406135e4626a990d6e211",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s24/attempt1/result.json",
+          "sha256": "d2fb40c9818118dd7b283392dbe964547100675d334fce94aa8eedba61db6cdd",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s25/attempt1/result.json",
+          "sha256": "2893f7ec68c09ab9d036d0fd00df876110cf6c033bc6947cdc6d53eb8f673ddc",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s3/attempt1/result.json",
+          "sha256": "f8efb9685ea06f3ac5716df1db6db9f39f26f0541fd32ca3f1c50d092c0a80c8",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s4/attempt1/result.json",
+          "sha256": "dff9100f026f16be843dc991110854ef29e8b4bdf2294837eb899b25cc7f2b0c",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s5/attempt1/result.json",
+          "sha256": "03471dd95385ad837c8ea6637e23b864421111c154fce402bab43baa1ed132df",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s6/attempt1/result.json",
+          "sha256": "a1c74d97ae07f904a14b4eda75a5db8b9fcde8d23a3bdb68500aa4b8f83fea48",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s7/attempt1/result.json",
+          "sha256": "354045c8463f27e0e6a77bf142e5d5d79f2968e42176003e8c7ac4d4dade6483",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s8/attempt1/result.json",
+          "sha256": "78cf2bd591387850651b35771576a5b8eeb9b66315d174c45125d08156fdd19a",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s9/attempt1/result.json",
+          "sha256": "315890046f2fab9e22f3985302da45c2397bc57b2b837dbeef5365a1deda11b2",
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 6526,
+          "status": "VALID"
+        }
+      ]
+    },
+    "Tiny_QuEST8_full": {
+      "groups": [
+        "RTQ",
+        "RTQX"
+      ],
+      "source": "/workspace/2027paper/runs/P6_A5000_20261210_001/sources/tiny_quest8_v1",
+      "source_sha256": "1b586c8f532dd992fc9f346875f490f91fcf21da82915c42ca032c865b51a6bd",
+      "reserved_mib": 9216,
+      "observed_peak_mib": 7816,
+      "margin_mib": 1400,
+      "evidence": [
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8-tiny-quest8-s1/attempt1/result.json",
+          "sha256": "07e05f2b742b2c27ea0d9ac35cfab03f199f856c1afaa83d0a75d6c2b0a0c39a",
+          "source_sha256": "1b586c8f532dd992fc9f346875f490f91fcf21da82915c42ca032c865b51a6bd",
+          "peak_reserved_mib": 7060,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8-tiny-quest8-s2/attempt1/result.json",
+          "sha256": "ba0a477cb777064215b19c9ee88c04319ee2861691f05b103440e72350f0b880",
+          "source_sha256": "1b586c8f532dd992fc9f346875f490f91fcf21da82915c42ca032c865b51a6bd",
+          "peak_reserved_mib": 7060,
+          "status": "VALID"
+        }
+      ],
+      "additional_warm_path_guard": [
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8F-tiny-quest8-s1/attempt1/result.json",
+          "sha256": "6a7449938775b3f1c7ac4383e061a10536364680e71363a8c71d9c57f17c6408",
+          "source_sha256": "33e4cbfcdad6180b64e605ac2541850a5642458a8bc8a6696087950db79b8385",
+          "peak_reserved_mib": 7814,
+          "status": "VALID"
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8F-tiny-quest8-s2/attempt1/result.json",
+          "sha256": "e7e77408949090aeacf951908b5e83d66f78a3e13d1e441553ca1812065239eb",
+          "source_sha256": "33e4cbfcdad6180b64e605ac2541850a5642458a8bc8a6696087950db79b8385",
+          "peak_reserved_mib": 7816,
+          "status": "VALID"
+        }
+      ]
+    }
+  },
+  "changed_slot_memory_metadata": [
+    "P6-TB-tiny-plain-s1",
+    "P6-TB-tiny-plain-s2",
+    "P6-TB-tiny-plain-s3",
+    "P6-TB-tiny-plain-s4",
+    "P6-TB-tiny-plain-s5",
+    "P6-TB-tiny-plain-s6",
+    "P6-TB-tiny-plain-s7",
+    "P6-TB-tiny-plain-s8",
+    "P6-TB-tiny-plain-s9",
+    "P6-TB-tiny-plain-s10",
+    "P6-TB-tiny-plain-s11",
+    "P6-TB-tiny-plain-s12",
+    "P6-TB-tiny-plain-s13",
+    "P6-TB-tiny-plain-s14",
+    "P6-TB-tiny-plain-s15",
+    "P6-TB-tiny-plain-s16",
+    "P6-TB-tiny-plain-s17",
+    "P6-TB-tiny-plain-s18",
+    "P6-TB-tiny-plain-s19",
+    "P6-TB-tiny-plain-s20",
+    "P6-TB-tiny-plain-s21",
+    "P6-TB-tiny-plain-s22",
+    "P6-TB-tiny-plain-s23",
+    "P6-TB-tiny-plain-s24",
+    "P6-TB-tiny-plain-s25",
+    "P6-TB-tiny-plain-s26",
+    "P6-TB-tiny-plain-s27",
+    "P6-TB-tiny-plain-s28",
+    "P6-TB-tiny-plain-s29",
+    "P6-TB-tiny-plain-s30",
+    "P6-TB-tiny-plain-s31",
+    "P6-TB-tiny-plain-s32",
+    "P6-TB-tiny-plain-s33",
+    "P6-TB-tiny-plain-s34",
+    "P6-TB-tiny-plain-s35",
+    "P6-TB-tiny-plain-s36",
+    "P6-TB-tiny-plain-s37",
+    "P6-TB-tiny-plain-s38",
+    "P6-TB-tiny-plain-s39",
+    "P6-TB-tiny-plain-s40",
+    "P6-TB-tiny-plain-s41",
+    "P6-TB-tiny-plain-s42",
+    "P6-TB-tiny-plain-s43",
+    "P6-TB-tiny-plain-s44",
+    "P6-TB-tiny-plain-s45",
+    "P6-TB-tiny-plain-s46",
+    "P6-TB-tiny-plain-s47",
+    "P6-TB-tiny-plain-s48",
+    "P6-TB-tiny-plain-s49",
+    "P6-TB-tiny-plain-s50",
+    "P6-TB-tiny-plain-s51",
+    "P6-TB-tiny-plain-s52",
+    "P6-TB-tiny-plain-s53",
+    "P6-TB-tiny-plain-s54",
+    "P6-TB-tiny-plain-s55",
+    "P6-TB-tiny-plain-s56",
+    "P6-TB-tiny-plain-s57",
+    "P6-TB-tiny-plain-s58",
+    "P6-TB-tiny-plain-s59",
+    "P6-TB-tiny-plain-s60",
+    "P6-TB-tiny-plain-s61",
+    "P6-TB-tiny-plain-s62",
+    "P6-TB-tiny-plain-s63",
+    "P6-TB-tiny-plain-s64",
+    "P6-TB-tiny-plain-s65",
+    "P6-TB-tiny-plain-s66",
+    "P6-TB-tiny-plain-s67",
+    "P6-TB-tiny-plain-s68",
+    "P6-TB-tiny-plain-s69",
+    "P6-TB-tiny-plain-s70",
+    "P6-TB-tiny-plain-s71",
+    "P6-TB-tiny-plain-s72",
+    "P6-TB-tiny-plain-s73",
+    "P6-TB-tiny-plain-s74",
+    "P6-TB-tiny-plain-s75",
+    "P6-TB-tiny-plain-s76",
+    "P6-TB-tiny-plain-s77",
+    "P6-TB-tiny-plain-s78",
+    "P6-TB-tiny-plain-s79",
+    "P6-TB-tiny-plain-s80",
+    "P6-TB-tiny-plain-s81",
+    "P6-TB-tiny-plain-s82",
+    "P6-TB-tiny-plain-s83",
+    "P6-TB-tiny-plain-s84",
+    "P6-TB-tiny-plain-s85",
+    "P6-TB-tiny-plain-s86",
+    "P6-TB-tiny-plain-s87",
+    "P6-TB-tiny-plain-s88",
+    "P6-TB-tiny-plain-s89",
+    "P6-TB-tiny-plain-s90",
+    "P6-TB-tiny-plain-s91",
+    "P6-TB-tiny-plain-s92",
+    "P6-TB-tiny-plain-s93",
+    "P6-TB-tiny-plain-s94",
+    "P6-TB-tiny-plain-s95",
+    "P6-TB-tiny-plain-s96",
+    "P6-TB-tiny-plain-s97",
+    "P6-TB-tiny-plain-s98",
+    "P6-TB-tiny-plain-s99",
+    "P6-TB-tiny-plain-s100",
+    "P6-TBX-tiny-plain-s1",
+    "P6-TBX-tiny-plain-s2",
+    "P6-TBX-tiny-plain-s3",
+    "P6-TBX-tiny-plain-s4",
+    "P6-TBX-tiny-plain-s5",
+    "P6-RTQ-tiny-quest8-s1",
+    "P6-RTQ-tiny-quest8-s2",
+    "P6-RTQ-tiny-quest8-s3",
+    "P6-RTQ-tiny-quest8-s4",
+    "P6-RTQ-tiny-quest8-s5",
+    "P6-RTQ-tiny-quest8-s6",
+    "P6-RTQX-tiny-quest8-s1"
+  ],
+  "old_budget_origin_sha256": "860ff27a7ec41777ca39d97662fdb831dddf86431f03c61b57263b21edcf861a",
+  "training_recipes_unchanged": true
+}

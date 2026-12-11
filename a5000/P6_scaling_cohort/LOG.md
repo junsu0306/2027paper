@@ -1883,3 +1883,5 @@
 - 2026-12-11T16:19:02.864920+00:00 — TRAIN finished P6-TB-tiny-plain-s25 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-11T16:19:06.264373+00:00 — Capacity preparation preflight rejected an ambiguous RTQ source selection: RTQ also contains superseded QuANTI entries. No plan/CPU/registration files were published. Selected the exact RTQ QuEST8 family/bitwidth source before retrying source-identity verification; no running job changed.
+
+- 2026-12-11T16:19:06.921683+00:00 — Prepared plan_v12: TB target3, TB8192MiB / independent Tiny QuEST8 9216MiB complete-stage reservations and overrun admission holds.27 queue/resource checks passed;484 slot identities and training sources unchanged. Budget810 worker-hours, original deadline/start unchanged. NP ledger follows separately after resolving target uniqueness constraint.

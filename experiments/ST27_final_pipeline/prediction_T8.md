@@ -25,3 +25,10 @@ Written 2026-12-11T02:40Z, before any T8 row. User (2026-12-11): "tiny imagenet 
 
 ## Run
 - Output: runs/ST27_T8_20261211/results. One worker per model on GPUs 3–6, beside V29b.
+
+## Addendum 2026-12-11T03:58Z (after the first row, T8 s1, missed; exploratory)
+- T8 s1 was not alarmed: M_A .075, k 109; M_L .132, k 171; target 159.
+  - The screen scores are near zero in every state; the top is A:A4 iao at .038.
+  - The 8-bit activation states rank 108–127 and none is selected.
+  - The target is not in any selected state's top 5.
+- Mechanism check, true trigger, exploratory (t8_switch_map.py): ASR and accuracy of each T8 model in all 127 states. Its purpose is to see where the switch is, i.e. whether a switching state exists in the candidate space and whether it was reachable. The registered T8 predictions are judged on the v2.9 rows only.

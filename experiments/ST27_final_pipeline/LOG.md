@@ -556,3 +556,5 @@
 ## 2026-12-11T03:30Z — OOM: the T8 worker on GPU 5 and V29b worker g3a died (T8 workers added beside 2 Tiny V29b workers; my error: peaks ~4.3 GB each). Orphan claims removed (T8 s2; V29b TN__P4-NB2-tiny-qatefrap4-s1); T8 s2 restarted on GPU 6, a V29b worker added on GPU 7 (picks up the orphan). The surviving T8 worker (GPU 3, s1) continues.
 
 ## 2026-12-11T03:32Z — V29b narrowed (user: "V29b는 하는데까지만 하고 멈춰도 되지않을까"): the 5 cells not yet started (129 models) were blocked by placeholder claims (list: runs/ST27_V29b_20261211/blocked_claims_20261211.txt; removed after the workers exit). Tiny and C-100 R18 (the V-P1 failing cell) finish; workers then exit by themselves.
+
+## 2026-12-11T03:58Z — T8: s1 missed (screen near zero; 8-bit A states ranked 108-127). Exploratory switch map (true trigger, 127 states) launched on GPU 5. LS1 smoke restarted in the background on GPU 4 (the earlier smoke call was interrupted).

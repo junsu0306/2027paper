@@ -2089,3 +2089,5 @@
 - 2026-12-11T16:35:50.586008+00:00 — Selected corrected plan_v15 (NP49+12) for remote registration. Prior v14 registration retained, never admitted NP workers. Existing supervisor continues seven prior-generation workers; no launch hold imposed during upload.
 
 - 2026-12-11T16:35:50.780581+00:00 — P6 upload registration_plan_v15 attempt 1 started.
+
+- 2026-12-11T16:36:49.369671+00:00 — P6 uploaded and remotely verified registration_plan_v15: 139 files.

@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-11T13:30:37.433449+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-TQ-tiny-ma4-s1_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "smoke/TQ/ma4/P6-TQ-tiny-ma4-s1/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/TQ/ma4/P6-TQ-tiny-ma4-s1/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/TQ/ma4/P6-TQ-tiny-ma4-s1/attempt1/START.json": "8a5806b978acd7cf41d65ccc67c75cf1d861d17cb6af67d38eb13de455e23871",
+    "smoke/TQ/ma4/P6-TQ-tiny-ma4-s1/attempt1/operation_check.json": "d72443d97b2fce790c6d42e02f1a25adea28c58f9a4142548dfd47bb058b8dfc",
+    "smoke/TQ/ma4/P6-TQ-tiny-ma4-s1/attempt1/recipe_spec.json": "861f51ce4fa8d35c5e6674fdfa0610d36de9b10a23a002466a2a108dd0259590",
+    "smoke/TQ/ma4/P6-TQ-tiny-ma4-s1/attempt1/result.json": "c05ca3ff474f4d22cb0d9129e62e8a561730d8ac86156140fd13909934089a61",
+    "smoke/TQ/ma4/P6-TQ-tiny-ma4-s1/attempt1/stdout.log": "723a323ca6347a4fc0c785dbe5dda7bfecb176a025c3ffa26e76a28a166d4219"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

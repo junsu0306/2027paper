@@ -2195,3 +2195,7 @@
 - 2026-12-11T17:14:26.756154+00:00 — P6 uploaded and remotely verified cpu_FIX16_tinyimagenet_resnet18_ma_W4A4_qcb__attempt001: 5 files.
 
 - 2026-12-11T17:14:55.818553+00:00 — Second Ma4 CPU dispatch check stopped at GPU-only Budget construction, before trainer. CPU qualifier now isolates that hardware admission boundary and uses the actual worker default deployment_calibration; actual GPU checks remain mandatory. Failed CPU records retained; source and recipes unchanged.
+
+- 2026-12-11T17:14:56.473244+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-ma4-s1 attempt003.
+
+- 2026-12-11T17:14:56.933088+00:00 — P6 upload cpu_FIX16_tinyimagenet_resnet18_ma_W4A4_qcb__attempt002 attempt 1 started.

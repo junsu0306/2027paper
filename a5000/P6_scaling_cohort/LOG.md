@@ -1163,3 +1163,5 @@
 - 2026-12-11T01:36:23.856825+00:00 — P6 CPU qualification PASS P6-RTQ2-tiny-quanti-s1: .
 
 - 2026-12-11T01:36:24.004489+00:00 — P6 CPU qualification PASS P6-RTQ2-tiny-quanti4-s1: .
+
+- 2026-12-11T01:36:29.435391+00:00 — P6 upload cpu_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001 attempt 1 started.

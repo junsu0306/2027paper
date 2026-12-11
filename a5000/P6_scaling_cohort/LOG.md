@@ -1539,3 +1539,5 @@
 - 2026-12-11T09:21:32.464159+00:00 — Launching TRAIN P6-TB-tiny-plain-s5 attempt=1 GPU=2.
 
 - 2026-12-11T09:21:41.552143+00:00 — P6 upload P6-RTQ2-tiny-quanti-s1 attempt 1 started.
+
+- 2026-12-11T09:21:50.803923+00:00 — P6 uploaded and remotely verified P6-RTQ2-tiny-quanti-s1: 5 files.

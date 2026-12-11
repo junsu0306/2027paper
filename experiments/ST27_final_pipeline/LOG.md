@@ -568,3 +568,5 @@
 ## 2026-12-11T04:16Z — V29b judged (analysis_V29b.md): QAT/control alarms in C-100 R18 do not depend on n (3/4/3 at n 5/10/20); no n qualifies, n stays 5. Tiny QuEST 641e/7297 not rescued at n 20.
 
 ## 2026-12-11T04:21Z — LS1: 3 more workers (GPU 3 x2, GPU 6 x1) after the GPU 3 T8 worker finished (9 in total).
+
+## 2026-12-11T04:39Z — U2 smoke (scratchpad, not used): C-10 VGG QAT 185 s; at eps .25 the depth-p gains equal V29 exactly (max diff 0.000); depth 0 at eps .20 within .048 of V29 (beta .10). Drive check (user: "구글드라이브를 한번 더 활용해서 … 있다면 추가해서 같이 테스트"): P4 incremental download (ingest_p3p4.py, receipt date bumped to 2026-12-11) and P6 per-seed download (ingest_p6.py, second receipt, own manifest backup ...20261211b) running.

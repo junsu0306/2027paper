@@ -44,7 +44,7 @@ from pathlib import Path
 
 DATA = Path("/workspace/etri_iitp/JS/Data")
 REPO = Path(__file__).resolve().parents[1]
-DATE = "2026-12-10"   # receipt date (2026-12-08 first receipt; 2026-12-09 incremental NB2 receipt; 2026-12-10 third receipt: V, NB2 Tiny, MB); bump it for a later incremental P4 receipt (catalogue folder and backup name follow)
+DATE = "2026-12-11"   # receipt date (2026-12-08 first receipt; 2026-12-09 incremental NB2 receipt; 2026-12-10 third receipt: V, NB2 Tiny, MB; 2026-12-11 fourth: NB2 Tiny carry-overs); bump it for a later incremental P4 receipt (catalogue folder and backup name follow)
 CAT = DATA / f"catalogue_raw/late_deliveries_{DATE.replace('-', '')}_P3P4"
 BACKUP = DATA / f"MODEL_MANIFEST.before_P3P4_{DATE.replace('-', '')}.csv"
 # stage folder -> Drive remote, run id, request folder, group MANIFESTs (None: per-seed MANIFEST.csv only)

@@ -6,7 +6,8 @@ in place of P3/P4. Never touches existing Data files.
 
 First receipt 2026-12-11 (user: "tiny imagenet quest도 우선적으로 해달라해서 google drive 올렸어"): groups T8 (TinyImageNet
 QuEST-8, independent, final_evaluation) and T8F (the same recipe on reused clean parents, development; see
-a5000/P6_scaling_cohort/TINY_QUEST8_FAST_REQUEST.md and T8F_PARENTS.json). Add later groups to GROUPS.
+a5000/P6_scaling_cohort/TINY_QUEST8_FAST_REQUEST.md and T8F_PARENTS.json), read from the group MANIFESTs.
+Second receipt the same day (user: "구글드라이브를 한번 더 활용해서 … 있다면 추가해서"): every per-seed MANIFEST of the delivery.
 
 Usage: ingest_p6.py {survey|download|place|jobs|info|manifest} <stage> [<file>]
   survey <stage>              dry run: one line per staged seed (destination or the reason it is not received)
@@ -22,10 +23,10 @@ M = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(M)
 
 DATE = "2026-12-11"
-GROUPS = ("T8", "T8F")
+GROUPS = None   # per-seed MANIFEST.csv mode (2026-12-11 second receipt: most P6 groups have no group MANIFEST; T8/T8F seeds also have per-seed ones and are already in Data, so they are skipped by SHA256)
 M.DATE = DATE
 M.CAT = M.DATA / f"catalogue_raw/late_deliveries_{DATE.replace('-', '')}_P6"
-M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}.csv"
+M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}b.csv"   # second receipt (first receipt backup: ...20261211.csv)
 M.DELIVERIES = {"P6_scaling_cohort": ("jun2080ti:CCB/P6_scaling_cohort", "P6_A5000_20261210_001", "a5000/P6_scaling_cohort",
                                       GROUPS)}
 _info_record, _manifest_row = M.info_record, M.manifest_row

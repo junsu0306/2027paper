@@ -1365,3 +1365,5 @@
 - 2026-12-11T06:04Z 받는 쪽이 REQUEST.md에 덧붙임: P4 NB2 인계분 중 미시작분 취소(실행 중 quest4-clean-s3는 마침), 다른 구조 추가 없음, 예산 750 작업자시간·마감 2026-12-16 20:01 KST. 사용자 승인 "push 해줘".
 
 - 2026-12-11T06:08:36.920301+00:00 — Recorded plan_v11 predictions before applying ef7320aa: cancel eight further P4 NB2 executions, preserve current quest4-clean-s3 and four ended slots; one cancelled slot (Tian8 s2) has a prior INVALID attempt that stays unchanged. Budget750 worker-hours and144h from original start, no new architecture or scientific changes.
+
+- 2026-12-11T06:12:59.369764+00:00 — Implemented bounded plan_v11 preparation/publication: verify actual carryover history, preserve original budget origin, register before durable P4 cancellation, keep active workers and source-identical routes.

@@ -1381,3 +1381,5 @@
 - 2026-12-11T06:14:44.293641+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-11T06:15:15.283949+00:00 — CORRECTION to preceding activation entry: publication preflight failed before creating any cancellation statuses because a snapshotted record changed. The entry claiming statuses were published was premature. Supervisor-only reload was requested after remote plan verification, with owned holds still in place and all workers preserved. Inspecting the changed record before publication; no prior record will be overwritten.
+
+- 2026-12-11T06:15:44.483820+00:00 — P6 supervisor started PID=193852; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

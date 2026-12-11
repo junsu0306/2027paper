@@ -2331,3 +2331,5 @@
 - 2026-12-11T20:04:39.538660+00:00 — Launching TRAIN P6-TB-tiny-plain-s36 attempt=1 GPU=0.
 
 - 2026-12-11T20:04:56.948903+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s34: 54 files.
+
+- 2026-12-11T20:53:07.129100+00:00 — TRAIN finished P6-TB-tiny-plain-s35 attempt=1: VALID; smoke_pass=False.

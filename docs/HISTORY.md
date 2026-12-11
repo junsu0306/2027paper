@@ -171,6 +171,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-11T16:39Z A5000 최신 요청(adf864ef·69698379)을 plan_v15로 적용했습니다. NP 본49+예비12를 TQ 뒤·QT 앞에 등록했고 칸×트리거별 표적 충돌·받는 쪽 기존 표적을 피했습니다. 전체 학습 실측에 따라 TB8192MiB/독립 Tiny QuEST8 9216MiB 예약과 TB3개 병행을 적용, 현재7학습(GPU2도2개)입니다. 최신 GPU당2개·여유1024MiB,810작업자시간/12-16 20:01 KST 한도. 검사35개·NP CPU25경로·원격139파일 검증, P6 VALID46/검증46. [보고](../a5000/P6_scaling_cohort/UPDATE_NP_CAPACITY_20261212.md).
 
+- 2026-12-11T17:25Z A5000 사용자 승인으로 Tiny QuANTI 단계 메모리 계산·host/container PID 식별과 Ma4 dataset 등록을 수정해 plan_v17을 적용했습니다. 실패/원본545항목·seed/target 보존, 본18+예비3 대체(유효 TQ48/NP61 유지). CPU3경로·검사46개·등록159파일 검증. 기존7학습 유지, GPU2 자연 종료 후 QuANTI 단독 배정, 수정 경로 GPU smoke는 아직 대기입니다. P6 VALID48/Drive검증48. [수정 보고](../a5000/P6_scaling_cohort/TINY_REPAIR_20261212.md).
+
 ---
 
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)

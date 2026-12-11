@@ -2271,3 +2271,5 @@
 - 2026-12-11T17:24:59.356714+00:00 — P6 upload cpu_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-11T17:25:09.409730+00:00 — P6 uploaded and remotely verified cpu_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001: 7 files.
+
+- 2026-12-11T17:25:37.091182+00:00 — Published Tiny repair report and synchronized experiment/history indexes: v17 activated, CPU proof and pending GPU qualification explicitly separated; VALID48/remote48, TB27. Existing7workers retained; automatic smoke/full/delivery queue running.

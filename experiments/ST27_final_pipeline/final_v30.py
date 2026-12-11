@@ -27,7 +27,8 @@ def models():
 def main(out_file):
     out_file = Path(out_file)
     ms = models()
-    keys = sorted(ms, key=lambda k: (ms[k]["dataset"] != "TinyImageNet", V27.ORDER.get((ms[k]["dataset"], ms[k]["arch"]), 9), k))
+    ROLE = {"qcb": 0, "bank": 1, "quantadj": 2, "adaptive": 3, "nonpatch": 4}
+    keys = sorted(ms, key=lambda k: (V27.ORDER.get((ms[k]["dataset"], ms[k]["arch"]), 9), ROLE.get(ms[k].get("role"), 5), k))
     if os.environ.get("V30_KEYS"):
         keys = os.environ["V30_KEYS"].split(",")
     if any(ms[k].get("role") == "bank" for k in keys) and not V27.lock_open():

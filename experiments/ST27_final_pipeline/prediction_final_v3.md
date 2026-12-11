@@ -1,6 +1,7 @@
 # ST27 final run, method v3.0 — re-registration (draft for the user's approval)
 
-Status: **draft**. The run starts only after the user approves this file and it is committed unchanged.
+Status: **approved by the user (2026-12-11: "승인해줘")**. The run starts after the replication check passes; this file is committed before the first v3 row.
+The user also accepted the GPU priority: the v3 run first, the existing-detector run reduced to 1 worker per GPU.
 
 **Relation to prediction_final.md (v2.7 registration):**
 - The v2.7 file stays as it is. It still holds the lock rule (V27_OPEN_BANK) and the existing-detector sections 4, 6, 8 and 9, which this file keeps.
@@ -74,7 +75,7 @@ Status: **draft**. The run starts only after the user approves this file and it 
 ## 6. Order, resources, stop rules
 - **Order:**
   - 32×32 cells first, slowest first: CIFAR-100 R18, CIFAR-100 VGG, GTSRB R18, GTSRB VGG, CIFAR-10.
-  - Within a cell: QCB, bank, QAT/control, adaptive, supplement.
+  - Within a cell: QCB, bank, QAT/control, adaptive, supplement (final_v30.py sorts by cell order, then role, then key).
 - **Resources:** GPUs 3–7, shared with the existing-detector run.
 - **Cost:** about 16.5 min per 32×32 model from V29, so about 290 worker-hours for 1,069 models.
 - **Stop rules:**

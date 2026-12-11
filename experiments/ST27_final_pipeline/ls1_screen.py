@@ -79,10 +79,58 @@ def screen_one(S, ctx, F, hSo, hFo, yo, hSm, hFm, ym, base, nne, K, p, nimg, see
     return out
 
 
+def screen_input(S, ctx, F, norm, xo, yo, xm, ym, base, nne, K, nimg, seed, dev, eps=.25):
+    """Depth 0 of the unified probe (addendum 2): the same U screen in the input space, budget eps * sqrt(chw) * RMS(x)
+    (the U2 budget rule), step r/30, checkpoints as screen_one."""
+    r_ = eps * math.prod(xo.shape[1:]) ** .5 * float(xo.pow(2).mean().sqrt())
+    gen = torch.Generator().manual_seed(seed)
+    D = torch.zeros((1,) + tuple(xo.shape[1:]), device=dev)
+    out, ts = {}, 0.0
+    for step in range(1, STEPS + 1):
+        t = time.time()
+        i = torch.randint(0, len(xo), (nimg,), generator=gen)
+        xb, yb = xo[i], yo[i]
+        D.requires_grad_(True)
+        xa = (xb + D).clamp(0, 1)
+        ps = Fn.softmax(E4.ST14.pred(S, xa, norm, ctx), 1)
+        lq = -torch.log((1 - ps.gather(1, yb[:, None])[:, 0]).clamp_min(1e-6)).mean()
+        loss = lq + Fn.cross_entropy(F(norm(xa)), yb)
+        g = torch.autograd.grad(loss, D)[0]
+        with torch.no_grad():
+            D = D - (r_ / 30) * g / g.norm().clamp_min(1e-12)
+            D = D * min(1.0, r_ / float(D.norm().clamp_min(1e-12)))
+        D = D.detach()
+        torch.cuda.synchronize()
+        ts += time.time() - t
+        if step in CKPT:
+            with torch.no_grad():
+                a, f = [], []
+                for j in range(0, len(xm), 250):
+                    xa = (xm[j:j + 250] + D).clamp(0, 1)
+                    a.append(E4.ST14.pred(S, xa, norm, ctx).argmax(1)); f.append(F(norm(xa)).argmax(1))
+                a, f = torch.cat(a), torch.cat(f)
+                ok = (f == ym) & (a != ym)
+                hit = torch.bincount(a[ok], minlength=K).tolist()
+            gg = [(h - b) / max(n, 1) for h, b, n in zip(hit, base, nne)]
+            c, k = E4.contrast(gg)
+            out[str(step)] = [round(c, 5), k, round(ts, 3)]
+    return out
+
+
 def main(out_file):
     out_file = Path(out_file)
     P, ms = V29B.prior(), V29B.models()
     keys = sorted([k for k in P if k in ms], key=lambda k: (P[k]["dataset"] != "TinyImageNet", V27.ORDER.get((P[k]["dataset"], P[k]["arch"]), 9), k))
+    mode = os.environ.get("LS1_MODE", "full")
+    old = {}
+    for f in (ROOT / "runs/ST27_LS1_20261211/results").glob("*.jsonl"):
+        for l in open(f):
+            if l.strip():
+                r = json.loads(l); old[r["model_key"]] = "scr0" in r
+    if mode == "full":     # addendum 2: Tiny keeps every config; 32x32 runs the design QCBs only, 16 images only
+        keys = [k for k in keys if P[k]["dataset"] == "TinyImageNet" or P[k]["kind"] == "qcb"]
+    else:                  # d0only: depth 0 for the rows written before addendum 2
+        keys = [k for k in keys if k in old and not old[k]]
     if os.environ.get("LS1_KEYS"):
         keys = os.environ["LS1_KEYS"].split(",")
     done = set()
@@ -109,9 +157,11 @@ def main(out_file):
         yo, ym = (E4.E._labels(F, norm, x, dev).to(dev) for x in (xo, xm))
         nne = [int((ym != j).sum()) for j in range(K)]
         sp = E4.ST16.Space(F, norm, idef, dev)
-        ps = V29.POS[pr["arch"]]
+        ps = V29.POS[pr["arch"]] if mode == "full" else ()
+        nimgs = NIMGS if pr["dataset"] == "TinyImageNet" else (16,)
         hFo, hFm = feats_multi(F, None, norm, xo, ps), feats_multi(F, None, norm, xm, ps)
-        tm = {"make_feats": 0.0} | {f"{p}|{n}": 0.0 for p in ps for n in NIMGS}
+        tm = {"make_feats": 0.0, "d0|16": 0.0} | {f"{p}|{n}": 0.0 for p in ps for n in nimgs}
+        scr0 = {}
         scr, tails = {}, {}
         for s in list(sp.W) + list(sp.A) + ["N", "Bfp"]:
             ta = time.time()
@@ -125,6 +175,9 @@ def main(out_file):
                 with SP2.mode(ctx):
                     ref = S(norm(xo[:250]))
             tm["make_feats"] += time.time() - ta
+            tz = time.time()
+            scr0[s] = {"16": screen_input(S, ctx, F, norm, xo, yo, xm, ym, base, nne, K, 16, V29.sd("ls1", k, s, 0, 16), dev)}
+            tm["d0|16"] += time.time() - tz
             scr[s], tails[s] = {}, {}
             for p in ps:
                 with torch.no_grad(), SP2.mode(ctx):
@@ -133,7 +186,7 @@ def main(out_file):
                 if d > 1e-3:
                     continue
                 scr[s][str(p)] = {}
-                for n in NIMGS:
+                for n in nimgs:
                     tb = time.time()
                     scr[s][str(p)][str(n)] = screen_one(S, ctx, F, hSo[p], hFo[p], yo, hSm[p], hFm[p], ym, base, nne, K, p, n,
                                                         V29.sd("ls1", k, s, p, n), dev)
@@ -141,7 +194,7 @@ def main(out_file):
             del S, hSo, hSm
             torch.cuda.empty_cache()
         row = {"model_key": k, "kind": pr["kind"], "fam": pr.get("fam"), "dataset": pr["dataset"], "arch": pr["arch"], "K": K,
-               "target": pr.get("target"), "scr": scr, "tails": tails,
+               "target": pr.get("target"), "scr": scr, "scr0": scr0, "tails": tails, "mode": mode,
                "sec": {n: round(v, 1) for n, v in tm.items()}, "sec_total": round(time.time() - t0, 1)}
         out.write(json.dumps(row) + "\n"); out.flush()
         print(k[:44], pr["kind"], K, f"{row['sec_total']:.0f} s", {n: round(v) for n, v in tm.items()}, flush=True)

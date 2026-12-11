@@ -64,3 +64,29 @@ User (2026-12-11): "그렇게 진행하자" on ideas A–E. A is done (analysis_
   - Stage 2 scores every state that shares the best stage-1 W level.
   - Reported: switch recall and the number of states scored, against the full 127-state latent screen.
 - **E (offline, reported):** in the state that the latent screen ranks best, the share of models whose screen top class equals the V29b pre-rank's top class. QCBs and benign models are reported separately. If the share is high, the class pre-rank could be merged into the screen; that would be registered separately.
+
+## Addendum 2 2026-12-11T05:24Z: depth 0 in the screen (the unified probe), and a smaller 32×32 part
+Written before any 32×32 LS1 row. Six TinyImageNet rows exist; they are not used for this change.
+User (2026-12-11):
+- "latent를 활용한 선별에서는 0번째 latent도 포함이긴 했었어. 이게 포함되면 너무 느려지나?";
+- "이렇게 하자";
+- on the smaller 32×32 part: "LS1은 tinyimagenet 대상으로만 진행해도 되는 거야?". Answer: no, 32×32 is needed, but reduced.
+
+- **Unified screen:** each state is also screened at depth 0, the input image.
+  - Same U objective, step r/30, 30 steps, 16 images per step, the same checkpoints.
+  - Budget follows the U2 rule: ε .25 · √(chw) · RMS of the cal[0:500] images.
+  - **The state score of the unified screen is the maximum over the depths {0, the three boundaries}** of the class contrast. It is on the same scale at every depth: the fraction of images moved, minus clean hits.
+- **TinyImageNet:** every latent config as registered, plus depth 0 at 16 images. The 6 rows written before this addendum (and any others finished under the old code) get depth 0 from a separate depth-0-only run (runs/ST27_LS1_20261211/d0).
+- **32×32 design cells:**
+  - only the 76 design QCBs, because the recall measures use QCBs only;
+  - only 16 images per step at the boundaries, plus depth 0.
+  - Normals enter only in stage 2.
+- **Primary comparison (replaces L-P1 / L-P2 for the unified screen):**
+  - **L-P1u:** switch recall (best W + best A contain a switching state) of the unified screen (16 images, 30 steps) is ≥ that of the v2.9 input screen (β .25, 64 images) on the design QCBs, and also on the Tiny QCBs.
+  - **L-P2u:** the median unified-screen time per model (make + the five depths' search to the checkpoint + one evaluation each) is ≤ 60 % of the v2.9 input screen's median, per resolution.
+  - L-P4 (steps) is judged on the unified screen, at 16 images.
+- **Reported:**
+  - the latent-only screen (boundaries only);
+  - the depth-0-only screen at 16 images;
+  - the v2.9 input screen combined with the latent boundaries (offline);
+  - L-P3 (images per step), on the Tiny rows only.

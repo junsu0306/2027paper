@@ -1915,3 +1915,5 @@
 - 2026-12-11T16:24:51.329792+00:00 — Launching TRAIN P6-TB-tiny-plain-s28 attempt=1 GPU=3.
 
 - 2026-12-11T16:25:02.903425+00:00 — Launching TRAIN P6-TQ-tiny-ma8-s5 attempt=1 GPU=2.
+
+- 2026-12-11T16:25:18.227029+00:00 — Registered NP prediction after adf864ef clarification:48 main+12 spare, cell×trigger SHA256/linear-probe targets excluding receiver classes, global odd/even Ma/Tian ordinal, unchanged P2 triggers and P6 scientific gates. Training and export will share the resolved target; NP after TQ before QT. Capacity activation is independent and already released.

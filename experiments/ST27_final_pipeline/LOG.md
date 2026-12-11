@@ -602,3 +602,5 @@
 ## 2026-12-11T08:41Z — BARBIE equivalence done (barbie_review.md): split and RCS/indicators exact; the inversion's float drift changes the indicators by 0.003 (relative) vs 0.186 for a seed change; batched implementation kept. GPU check ran on GPU 3 (< 1 GB, ~15 min).
 
 ## 2026-12-11T09:37Z — P4 Tiny verify fix done (3/3 VALID on the CPU; QuEST W4A4 took 13,458 s); Data rows rewritten by fix_p4_tiny2.sh (backup MODEL_MANIFEST.before_P4fix_20261211.csv). U2 new-model worker launched on GPU 6 (u2_new_g6, U2_KEYS = the 4 NEW__ models of the U2 addendum, C-100 first), as a third process on GPU 6 until the d0only worker ends.
+
+## 2026-12-11T10:35Z — U2 registered cohort finished at ~10:06Z (199 rows + NEW c100 quest8). GPUs 5 and 7 then sat idle ~30 min (I had no follow-on queued; my oversight). Launched: U2 new-model workers u2_new_g5 / u2_new_g7 (same U2_KEYS, claims prevent duplicates) for the 3 Tiny NEW models, and LS1 full workers ls1v3_g5n / ls1v3_g7n (qcb_first; all 76 32x32 QCBs are done, so they take the Tiny normals).

@@ -1389,3 +1389,19 @@
 - 2026-12-11T06:16:23.289920+00:00 — P6 upload registration_plan_v11_publication_note attempt 1 started.
 
 - 2026-12-11T06:16:32.079500+00:00 — P6 uploaded and remotely verified registration_plan_v11_publication_note: 3 files.
+
+- 2026-12-11T06:16:59.502554+00:00 — P4-NB2-tiny-quest4-s4 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.503265+00:00 — P4-NB2-tiny-quest4-s5 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.503837+00:00 — P4-NB2-tiny-quest4-s6 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.504710+00:00 — P4-NB2-tiny-tian8-s2 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.505451+00:00 — P4-NB2-tiny-tian8-s3 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506044+00:00 — P4-NB2-tiny-tian8-s4 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506518+00:00 — P4-NB2-tiny-tian8-s5 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506987+00:00 — P4-NB2-tiny-tian8-s6 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.

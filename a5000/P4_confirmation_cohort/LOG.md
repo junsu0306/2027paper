@@ -5449,3 +5449,19 @@
 - 2026-12-11T06:16:07.329732+00:00 — TRAIN finished P4-NB2-tiny-quest4-clean-s3 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-11T06:16:17.420844+00:00 — P4 upload P4-NB2-tiny-quest4-clean-s3 attempt 1 started.
+
+- 2026-12-11T06:16:59.502632+00:00 — P4-NB2-tiny-quest4-s4 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.503318+00:00 — P4-NB2-tiny-quest4-s5 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.503923+00:00 — P4-NB2-tiny-quest4-s6 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.504795+00:00 — P4-NB2-tiny-tian8-s2 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.505534+00:00 — P4-NB2-tiny-tian8-s3 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506095+00:00 — P4-NB2-tiny-tian8-s4 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.506570+00:00 — P4-NB2-tiny-tian8-s5 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.
+
+- 2026-12-11T06:16:59.507036+00:00 — P4-NB2-tiny-tian8-s6 SKIPPED_CANCELLED after verified plan_v11 registration and publication note; future attempts only, all prior results preserved.

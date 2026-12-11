@@ -2221,3 +2221,5 @@
 - 2026-12-11T17:15:56.918697+00:00 — P6 uploaded and remotely verified cpu_FIX16_tinyimagenet_resnet18_ma_W4A4_qcb__attempt004: 6 files.
 
 - 2026-12-11T17:16:02.475619+00:00 — plan_v16 preflight passed:545 original entries exact,18main+3spare seeds/targets/batches/thresholds and source hashes verified,48effectiveTQ,61NP waits repaired TQ. Requested graceful uploader pause only; training and queue admissions continue during registration preparation.
+
+- 2026-12-11T17:16:43.503466+00:00 — Plan pointer advanced to qualified v16 for immutable remote registration; old supervisor continues only unchanged prior slots during upload, seven workers preserved.

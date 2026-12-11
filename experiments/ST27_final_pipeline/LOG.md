@@ -598,3 +598,5 @@
 - LS1 interim (21 QCBs with depth 0: Tiny 6, CIFAR-100 R18 15; not the registered analysis): best W + best A switch recall, unified (16 img, 30 steps) vs v2.9 input screen: Tiny 4 vs 2, 32x32 9 vs 8. Five-state set: Tiny 6 vs 5, 32x32 11 vs 11. Cost ratio (registered L-P2u cost / v2.9 screen sec): Tiny .73, 32x32 .84 at 30 steps; .49 / .47 at 5 steps with best W + A recall 4/6 and 10/15. Timing is under different GPU sharing from V29.
 - U2 interim: 54 rows (Tiny 33 complete incl. 5dff and T8; CIFAR-100 R18 20). Tiny at eps .25: QCB alarmed 10/16 (non-T8 10/12), QAT/control 0/7; at eps .20: 10/16, QAT/control 2/7 (latent, quest4-clean s1/s2). Misses: QuEST 729764 (W4A4) and T8 0/4.
 - T8 localization finished (prediction_T8.md addendum 3): weight switch in the stem (4/4) and layer1 (2/4), activation switch in layer1 (4/4); the T8 miss is the class pre-rank (target outside C in 3/4).
+
+## 2026-12-11T08:41Z — BARBIE equivalence done (barbie_review.md): split and RCS/indicators exact; the inversion's float drift changes the indicators by 0.003 (relative) vs 0.186 for a seed change; batched implementation kept. GPU check ran on GPU 3 (< 1 GB, ~15 min).

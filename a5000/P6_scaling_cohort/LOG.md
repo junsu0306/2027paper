@@ -1323,3 +1323,5 @@
 - 2026-12-11T05:18:45.834775+00:00 — Interim status 2026-12-11 05:18UTC:12 P6 VALID, all12 remotely verified; no additional full result since04:39UTC. C100 matched pat10 and pat10-fp8 both epoch13/80: FP/freshQ ASR .40455/.49798 and .32677/.42525, respectively; neither meets unchanged gates. Stronger FP loss lowers both responses at this epoch, so no successful improvement claim. Historical schedule arm completed80 clean epochs and entered masked attack. Tiny PlainCE100 remain unstarted. Four GPUs/12 workers active, supervisor/uploader healthy.
 
 - 2026-12-11T05:18:57.738118+00:00 — TRAIN finished P6-QT-c100-tian4-s1 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-11T05:19:00.569795+00:00 — Launching TRAIN P6-QT-c100-tian4-s1 attempt=2 GPU=2.

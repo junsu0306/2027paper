@@ -35,8 +35,8 @@
   메모리·여유 1,024MiB를 함께 만족할 자원을 기다린다. 지금 보이는 순간
   여유 메모리만으로 추가 배정하지 않는다. GPU2는 기존 Tian4·QuEST8이
   끝날 때까지 새 소형 작업을 받지 않고 Tiny QuANTI용으로 비운다.
-- 취소 8개의 전달 기록은 현재 **8/8 원격 검증**이며 나머지는
-  P4 업로더가 개별 전송한다. 과거 실패 결과도 함께 보존해 전달한다.
+- 취소 8개의 전달 기록도 **8/8 원격 검증 완료**다.
+  P4 업로더가 개별 전송했고, 과거 실패 결과도 함께 보존해 전달했다.
   tian8 s2의 info.status는 과거 INVALID를 유지하고 terminal_reason과
   slot_status에는 SKIPPED_CANCELLED가 기록된다.
 - supervisor **193852**, uploader

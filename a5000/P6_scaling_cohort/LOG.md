@@ -1195,3 +1195,5 @@
 - 2026-12-11T02:16:49.036693+00:00 — First C100 preparation stopped before source/plan creation: parent normalization lives under constants, not the top level. Corrected lookup; already copied parent files retained and hash-verified on retry. No GPU run occurred.
 
 - 2026-12-11T02:19:44.821110+00:00 — TRAIN finished P6-RQT-c100-quest8-s1 attempt=2: VALID; smoke_pass=False.
+
+- 2026-12-11T02:19:46.164108+00:00 — Launching TRAIN P6-QT-c100-tian4-s2 attempt=1 GPU=0.

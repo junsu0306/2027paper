@@ -1325,3 +1325,5 @@
 - 2026-12-11T05:18:57.738118+00:00 — TRAIN finished P6-QT-c100-tian4-s1 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-11T05:19:00.569795+00:00 — Launching TRAIN P6-QT-c100-tian4-s1 attempt=2 GPU=2.
+
+- 2026-12-11T05:33:40.188478+00:00 — Prepared STATUS_PRIORITY_20261211.md at user request for cross-server discussion, snapshot05:30:20UTC:12 VALID/verified, Tiny PlainCE100 all unstarted, three C100 improvement arms ongoing, Tian4 s1 attempt1 INVALID due Q accuracy.5455<.65 and attempt2 active. Recorded actual priorities, cancelled/superseded denominators, remaining440.3 worker-hours and four proposed decisions. This report changes no run, recipe, priority or budget.

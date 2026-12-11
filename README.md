@@ -21,9 +21,9 @@
 - `experiments/<실험>/`: 실험마다 prediction(실행 전), LOG, analysis(예측 대 결과)
 - 2026-12-01에 BRIEF·CLAIMS·REPORT는 MAIN으로, PROGRESS·STAGED는 HISTORY로 합쳤습니다(지운 파일의 마지막 판은 git 기록에).
 
-**사람이 쓰는 문서 (고치지 않음)**
-- [Principals.md](Principals.md): 이론과 가설(가설 A–I)
-- [Research_Plan.md](Research_Plan.md): 실험 계획(실험 0–8)
+**사람이 쓰는 문서 (원문은 고치지 않음; 2026-12-11 사용자 요청으로 맨 위 "현재 상태" 블록과 날짜 메모만 덧붙임)**
+- [Principals.md](Principals.md): 이론과 가설(가설 A–I). 맨 위 블록에 가설별 현재 판정과 지금 방향이 갈린 곳
+- [Research_Plan.md](Research_Plan.md): 실험 계획(실험 0–8). 맨 위 블록에 실험별 현재 상태와 바뀐 규칙
 
 ## 폴더
 

@@ -1385,3 +1385,5 @@
 - 2026-12-11T06:15:44.483820+00:00 — P6 supervisor started PID=193852; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-11T06:16:23.171294+00:00 — Publication preflight diagnosis: only the retained running control attempt GPU_MEMORY.json changed through normal telemetry updates; every historical result/START/plan/terminal status still matches. Registering a separate publication proof/script that excludes exactly this live telemetry file, preserving the original snapshot and plan_v11 controller hashes.
+
+- 2026-12-11T06:16:23.289920+00:00 — P6 upload registration_plan_v11_publication_note attempt 1 started.

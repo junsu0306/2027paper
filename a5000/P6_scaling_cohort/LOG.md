@@ -1193,3 +1193,5 @@
 - 2026-12-11T02:16:35.721395+00:00 — Implemented bounded C100 improvements and diagnostic checkpointing; queue checks pass, including holding only old seed retries while new arms remain eligible. CPU parent/state and actual route qualification pending.
 
 - 2026-12-11T02:16:49.036693+00:00 — First C100 preparation stopped before source/plan creation: parent normalization lives under constants, not the top level. Corrected lookup; already copied parent files retained and hash-verified on retry. No GPU run occurred.
+
+- 2026-12-11T02:19:44.821110+00:00 — TRAIN finished P6-RQT-c100-quest8-s1 attempt=2: VALID; smoke_pass=False.

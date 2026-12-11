@@ -1493,3 +1493,5 @@
 - 2026-12-11T09:17:52.999049+00:00 — P6 upload P6-TB-tiny-plain-s2 attempt 1 started.
 
 - 2026-12-11T09:18:22.338660+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s2: 54 files.
+
+- 2026-12-11T09:20:18.956553+00:00 — TRAIN finished P6-QT-c100-tian4-s1 attempt=2: INVALID; smoke_pass=False.

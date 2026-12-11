@@ -2261,3 +2261,5 @@
 - 2026-12-11T17:24:19.818834+00:00 — P6 upload P6-TB-tiny-plain-s28 attempt 1 started.
 
 - 2026-12-11T17:24:45.945132+00:00 — Verified activatedv17: total566/history+replacement ledger, 7liveworkers, QuANTI GPU2 natural drain, supervisor/uploader healthy, STOP flags absent, original budget start unchanged. Repaired GPU smoke has not started yet; eligible replacement slots wait required capacity.
+
+- 2026-12-11T17:24:49.182267+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s28: 54 files.

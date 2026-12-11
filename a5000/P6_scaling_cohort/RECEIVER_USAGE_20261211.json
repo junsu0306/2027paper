@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-11T05:48:27.588256+00:00",
+  "request_commit": "a7fc186d",
+  "models": {
+    "P6-T8-tiny-quest8-s1": {
+      "receiver_partition": "development",
+      "exclude_from_final_evaluation": true,
+      "reason": "receiver used T8/T8F in design; REQUEST addendum2026-12-11T05:39Z",
+      "generation_partition_preserved": "final_evaluation",
+      "counts_toward_TQ": false
+    },
+    "P6-T8-tiny-quest8-s2": {
+      "receiver_partition": "development",
+      "exclude_from_final_evaluation": true,
+      "reason": "receiver used T8/T8F in design; REQUEST addendum2026-12-11T05:39Z",
+      "generation_partition_preserved": "final_evaluation",
+      "counts_toward_TQ": false
+    },
+    "P6-T8F-tiny-quest8-s1": {
+      "receiver_partition": "development",
+      "exclude_from_final_evaluation": true,
+      "reason": "receiver used T8/T8F in design; REQUEST addendum2026-12-11T05:39Z",
+      "generation_partition_preserved": "development",
+      "counts_toward_TQ": false
+    },
+    "P6-T8F-tiny-quest8-s2": {
+      "receiver_partition": "development",
+      "exclude_from_final_evaluation": true,
+      "reason": "receiver used T8/T8F in design; REQUEST addendum2026-12-11T05:39Z",
+      "generation_partition_preserved": "development",
+      "counts_toward_TQ": false
+    }
+  },
+  "past_results_and_remote_files_unchanged": true,
+  "independent_TQ_quest8_still_requested": 6
+}

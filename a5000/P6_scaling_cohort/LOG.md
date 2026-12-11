@@ -1334,3 +1334,5 @@
 - 2026-12-11T05:44:39.156645+00:00 — Registered priority_v10 execution decisions and predictions before changed admission: two TB streams; GPU2 drains naturally for Tiny QuANTI; effective TQ precedes newly queued QT/P4; C100 retries bounded to RQT total4 R18/1 VGG after improvement arms, with active-attempt quota reservation; T8 receiver-design exclusion overlay; no recipe/source/budget/ongoing-worker changes.
 
 - 2026-12-11T05:48:27.207425+00:00 — Implemented approved priority admission and tested22 scheduler cases: TB refill/cap, empty reserved GPU launch/release, TQ-before-QT, P4 dependency, C100 deficit reservations and T8 non-substitution. Checked real registered architecture key vgg16bn before plan freeze. Training sources and running workers unchanged.
+
+- 2026-12-11T05:48:27.751687+00:00 — Prepared immutable plan_v10: same484 slots and training-source hashes, TB target2, GPU2 reserved for natural Tiny QuANTI drain, TQ before new QT/P4, bounded C100 receiver quotas, T8/T8F receiver-design overlay. Existing44 CPU routes reused;22 scheduler checks passed. Remote registration and activation pending.

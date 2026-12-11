@@ -1348,3 +1348,5 @@
 - 2026-12-11T05:51:42.870270+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-11T05:52:43.043267+00:00 — P6 supervisor started PID=182225; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T05:52:52.540211+00:00 — Confirmed new supervisor after plan_v10 registration and released owned launch/upload holds. TB target2 and GPU2 drain now govern admission; existing12 combined P6/P4 workers continue. TB/QuANTI may wait for natural capacity release; no claim of new training before a START record exists.

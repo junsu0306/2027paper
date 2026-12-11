@@ -2225,3 +2225,5 @@
 - 2026-12-11T17:16:43.503466+00:00 — Plan pointer advanced to qualified v16 for immutable remote registration; old supervisor continues only unchanged prior slots during upload, seven workers preserved.
 
 - 2026-12-11T17:16:45.738755+00:00 — TRAIN finished P6-TB-tiny-plain-s28 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-11T17:16:47.829961+00:00 — P6 upload registration_plan_v16 attempt 1 started.

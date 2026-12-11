@@ -1919,3 +1919,5 @@
 - 2026-12-11T16:25:18.227029+00:00 — Registered NP prediction after adf864ef clarification:48 main+12 spare, cell×trigger SHA256/linear-probe targets excluding receiver classes, global odd/even Ma/Tian ordinal, unchanged P2 triggers and P6 scientific gates. Training and export will share the resolved target; NP after TQ before QT. Capacity activation is independent and already released.
 
 - 2026-12-11T16:25:21.419115+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s25: 54 files.
+
+- 2026-12-11T16:28:32.922166+00:00 — NP preparation preflight stopped before publishing a plan: global seed uniqueness included the deliberately shared original RQT/C8D diagnostic seed. Verified that duplication is confined to the registered paired diagnostic history; NP seeds are internally unique and disjoint from all existing seeds. Corrected the check to preserve that historical pairing; no worker changed.

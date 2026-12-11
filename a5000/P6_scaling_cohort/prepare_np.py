@@ -14,8 +14,9 @@ def prepare(run):
         subprocess.run([sys.executable,str(HERE/name)],check=True,env=environment())
     plan=copy.deepcopy(old);plan['slots']+=slots
     assert plan['slots'][:484]==old['slots']
-    seeds=[seed(s['seed_id'],n) for s in plan['slots'] for n in range(1,s['max_attempts']+1)]
-    assert len(seeds)==len(set(seeds))
+    old_seeds={seed(s['seed_id'],n) for s in old['slots'] for n in range(1,s['max_attempts']+1)}
+    new_seeds=[seed(s['seed_id'],n) for s in slots for n in range(1,s['max_attempts']+1)]
+    assert len(new_seeds)==len(set(new_seeds)) and not old_seeds.intersection(new_seeds)
     plan.pop('pending_np_request',None)
     plan['nonpatch_request']={'request_commit':'adf864ef','main':48,'spare':12,'target_scope':'cell x trigger',
         'slot_file':'NP_SLOTS_20261212.json','priority':'TQ then NP then QT; conditional spares last',

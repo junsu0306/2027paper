@@ -2275,3 +2275,5 @@
 - 2026-12-11T17:25:37.091182+00:00 — Published Tiny repair report and synchronized experiment/history indexes: v17 activated, CPU proof and pending GPU qualification explicitly separated; VALID48/remote48, TB27. Existing7workers retained; automatic smoke/full/delivery queue running.
 
 - 2026-12-11T17:26:10.086415+00:00 — P6 upload P6-TB-tiny-plain-s27 attempt 1 started.
+
+- 2026-12-11T17:26:12.275109+00:00 — TRAIN finished P6-TB-tiny-plain-s27 attempt=1: VALID; smoke_pass=False.

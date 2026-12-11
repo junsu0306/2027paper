@@ -1431,3 +1431,5 @@
 - 2026-12-11T07:35:23.088749+00:00 — P6 upload smoke_P6-TB-tiny-plain-s1_attempt1 attempt 1 started.
 
 - 2026-12-11T07:35:40.576251+00:00 — P6 uploaded and remotely verified smoke_P6-TB-tiny-plain-s1_attempt1: 11 files.
+
+- 2026-12-11T07:58:10.819591+00:00 — TRAIN finished P6-C8I-c100-quest8-history80 attempt=1: VALID; smoke_pass=False.

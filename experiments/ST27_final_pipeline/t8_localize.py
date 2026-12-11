@@ -34,9 +34,12 @@ def subsets():
 
 
 def main(out_file):
-    torch.set_num_threads(12)
+    import os
+    torch.set_num_threads(int(os.environ.get("T8_THREADS", "12")))
     dev = torch.device("cpu")
     ms = json.loads((HERE / "t8_cohort.json").read_text())["models"]
+    if os.environ.get("T8_KEYS"):                                  # one process per model (parallel on the CPU)
+        ms = [m for m in ms if m["model_key"] in os.environ["T8_KEYS"].split(",")]
     smap = {json.loads(l)["model_key"]: json.loads(l) for l in open(ROOT / "runs/ST27_T8_20261211/switch_map/t8_switch.jsonl")}
     out = open(out_file, "a")
     for m in ms:

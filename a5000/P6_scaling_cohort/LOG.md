@@ -1285,3 +1285,5 @@
 - 2026-12-11T03:35:16.941453+00:00 — Launching SMOKE P6-C8D-c100-quest8-pat10 attempt=1 GPU=0.
 
 - 2026-12-11T03:35:16.983662+00:00 — Launching SMOKE P6-C8D-c100-quest8-pat10-fp8 attempt=1 GPU=1.
+
+- 2026-12-11T03:35:17.021131+00:00 — Launching SMOKE P6-C8I-c100-quest8-history80 attempt=1 GPU=3.

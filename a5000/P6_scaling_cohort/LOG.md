@@ -1179,3 +1179,5 @@
 - 2026-12-11T01:38:33.044074+00:00 — P6 upload registration_plan_v8 attempt 1 started.
 
 - 2026-12-11T01:39:18.889129+00:00 — P6 uploaded and remotely verified registration_plan_v8: 95 files.
+
+- 2026-12-11T01:40:21.487719+00:00 — Corrected native QuANTI plan_v8 remotely verified and activated; only old supervisor PID 3980193 reloaded,11 GPU workers preserved. Both variants pass actual CPU harness dispatch; corrected GPU smoke awaits headroom. All4 priority Tiny QuEST8 VALID models and six C100 Ma models remotely verified. Morning status records success, retries and correction transparently.

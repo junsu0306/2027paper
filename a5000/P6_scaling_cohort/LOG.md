@@ -2397,3 +2397,5 @@
 - 2026-12-11T21:00:06.869567+00:00 — P6-RTQ3X-tiny-quanti4-s1 SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-11T21:00:07.233329+00:00 — P6 uploaded and remotely verified P6-RTQ3-tiny-quanti-s4: 5 files.
+
+- 2026-12-11T21:00:07.286306+00:00 — P6 upload P6-RTQ3-tiny-quanti-s5 attempt 1 started.

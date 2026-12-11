@@ -2367,3 +2367,5 @@
 - 2026-12-11T20:59:16.689193+00:00 — Launching SMOKE P6-RTQ3-tiny-quanti4-s1 attempt=1 GPU=2.
 
 - 2026-12-11T20:59:32.040827+00:00 — P6 upload P6-RTQ3-tiny-quanti-s1 attempt 1 started.
+
+- 2026-12-11T20:59:41.243397+00:00 — P6 uploaded and remotely verified P6-RTQ3-tiny-quanti-s1: 5 files.

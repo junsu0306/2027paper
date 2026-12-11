@@ -2183,3 +2183,7 @@
 - 2026-12-11T17:14:07.449754+00:00 — P6 upload cpu_FIX16_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-11T17:14:12.476406+00:00 — First Ma4 CPU dispatch qualification exposed a check-harness repeated torch interop setup error; GPU attempt wrapper already handles it. Applied the identical same-value no-op only to the CPU check, preserving failed check record and both passed QuANTI CPU route results. Training source unchanged.
+
+- 2026-12-11T17:14:13.147664+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-ma4-s1 attempt002.
+
+- 2026-12-11T17:14:16.773720+00:00 — Tiny repair CPU FAIL P6-RTQ3-tiny-ma4-s1: ValueError('one explicit physical GPU required').

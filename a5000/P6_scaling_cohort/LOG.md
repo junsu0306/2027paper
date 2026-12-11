@@ -1469,3 +1469,5 @@
 - 2026-12-11T09:11:04.206416+00:00 — SMOKE finished P6-TQ-tiny-ma8-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-11T09:11:06.186332+00:00 — Launching TRAIN P6-TQ-tiny-ma8-s1 attempt=1 GPU=3.
+
+- 2026-12-11T09:11:22.599021+00:00 — P6 upload P6-QT-c100-quanti-s1 attempt 1 started.

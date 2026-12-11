@@ -2093,3 +2093,5 @@
 - 2026-12-11T16:36:49.369671+00:00 — P6 uploaded and remotely verified registration_plan_v15: 139 files.
 
 - 2026-12-11T16:37:32.962745+00:00 — Activated latest plan_v15 after139-file remote verification: NP49+12 behind TQ and before QT, all prior60 NP identities preserved with ordinal61 appended. New watch PID434835; management controllers only restarted, all7 training workers preserved. Holds released; cap2/GPU, TB3 streams, budget810 and original deadline remain. Incremental delivery resumed.
+
+- 2026-12-11T16:37:33.076010+00:00 — P6 supervisor started PID=434854; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

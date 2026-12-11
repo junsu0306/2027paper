@@ -609,3 +609,6 @@
 - LS1 interim on all QCBs (76 design + 10 Tiny with depth 0; formal ls1_analyze.py to follow): best W + best A switch recall, unified 16 img 30 steps vs v2.9 input screen: 32x32 50 vs 61, Tiny 5 vs 4; five-state set 68 vs 72 and 9 vs 9; cost ratio .81 / .73. The first read on 15 CIFAR-100 R18 QCBs (9 vs 8) did not carry over; the loss is mostly QuANTI (6 vs 14). L-P1u fails on 32x32, L-P2u fails.
 
 ## 2026-12-11T10:41Z — eps .25 adopted by the user (deviation from the registered tie-break, noted in prediction_U2.md)
+
+## 2026-12-11T10:47Z — LS1 stopped (user: "멈추고 너가 말한대로 진행해보자"): all 7 workers (TinyImageNet normal rows only were left; the unified screen is not adopted). Orphan claims removed (6 results + 1 d0). 92 result rows and 12 d0 rows kept.
+## 2026-12-11T10:47Z — PR1 registered (prediction_PR1.md, pr1_rank0.py; smoke on 1 C-10 QCB: C reproduced 5/5, 22 s). Stage 1 launched on GPUs 3, 4 (2 workers each) and 5, 6, 7 (1 each, next to the U2 NEW workers).

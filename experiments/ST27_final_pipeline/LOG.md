@@ -588,3 +588,5 @@
 ## 2026-12-11T05:39Z — U2 front-half path (models without a v2.9 row) smoke passed on a stand-in key (C-10 VGG QAT, scratchpad): states chosen, 1,614 s on a shared GPU (front 1,443 s, mostly the input screen). u2_eps.py change committed. src/qcbobs/barbie.py (BARBIE adaptation, user 2026-12-11) committed as work in progress; the batched-vs-original equivalence check is running on the CPU.
 
 ## 2026-12-11T05:40Z — LS1 addendum-2 smoke passed; old-code LS1 workers stop after their current model, then new-code workers start
+
+## 2026-12-11T06:15Z — LS1 switch fixed (user noticed GPU 4 idle): the restart chain waited for all five old-code workers, so GPU 4 sat idle after its two finished at 06:09/06:12Z (my design error). Chain stopped; the 2 orphan claims of the GPU 4 workers removed (Tiny plain-s8, qatiao4-s3); 2 new-code full workers started on GPU 4; ls1_swap.py replaces each remaining old worker (GPU 3 x2 -> full, GPU 6 -> d0only) as soon as it writes its row.

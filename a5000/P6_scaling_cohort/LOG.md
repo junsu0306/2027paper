@@ -1149,3 +1149,5 @@
 - 2026-12-11T01:01:53.751926+00:00 — P6 uploaded and remotely verified P6-QT-c100-ma4-s3: 14 files.
 
 - 2026-12-11T01:21:14.619190+00:00 — TRAIN finished P6-RQT-c100-quest8-s2 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-11T01:21:17.187680+00:00 — Launching TRAIN P6-RQT-c100-quest8-s2 attempt=2 GPU=2.

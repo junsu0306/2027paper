@@ -1673,3 +1673,5 @@
 - 2026-12-11T11:40:20.856410+00:00 — Launching TRAIN P6-TB-tiny-plain-s12 attempt=1 GPU=2.
 
 - 2026-12-11T11:40:34.433126+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti-s3: 266 files.
+
+- 2026-12-11T11:41:04.937765+00:00 — P6 upload P6-TB-tiny-plain-s11 attempt 1 started.

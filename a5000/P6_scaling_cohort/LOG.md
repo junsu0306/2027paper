@@ -1237,3 +1237,5 @@
 - 2026-12-11T03:31:24.655156+00:00 — P6 supervise controller exited with code 1; restart scheduled with backoff.
 
 - 2026-12-11T03:31:29.281186+00:00 — P6 CPU qualification PASS P6-C8I-c100-quest8-history80: .
+
+- 2026-12-11T03:31:49.203791+00:00 — C100 improvement CPU qualification passed all44 routes including exact matched attack initial-state tensors, parent/mask hashes and bounded smoke settings. Launch/upload holds owned by C100_IMPROVEMENT_V9; preparing remote registration before any new GPU execution.

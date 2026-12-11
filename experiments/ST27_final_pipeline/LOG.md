@@ -612,3 +612,8 @@
 
 ## 2026-12-11T10:47Z — LS1 stopped (user: "멈추고 너가 말한대로 진행해보자"): all 7 workers (TinyImageNet normal rows only were left; the unified screen is not adopted). Orphan claims removed (6 results + 1 d0). 92 result rows and 12 d0 rows kept.
 ## 2026-12-11T10:47Z — PR1 registered (prediction_PR1.md, pr1_rank0.py; smoke on 1 C-10 QCB: C reproduced 5/5, 22 s). Stage 1 launched on GPUs 3, 4 (2 workers each) and 5, 6, 7 (1 each, next to the U2 NEW workers).
+
+## 2026-12-11T12:07Z — U2 NEW workers finished (4/4 rows). PR1: added one worker each on GPUs 5, 6, 7 (pr1_g5b/g6b/g7b), which the U2 NEW workers had shared.
+
+## 2026-12-11T12:29Z — DV1 registered (dd6312e1; smoke values disclosed in the prediction) and part A launched on GPU 6 (2 workers). A watcher (scratchpad pr1_stop_then_dv1B.sh) stops PR1 when its 90 QCB rows exist and then starts DV1 part B (TinyImageNet + CIFAR-100 R18, 74 models, T8 first) on GPUs 3, 4, 5, 7.
+- PR1 interim, T8 (all 4 rows): target in C under R2 for T8 s2 and T8F s2 (2/4; v2.9 stored C 1/4). But T8F s2's target is rank 5 in the recomputed latent pre-rank itself (Bfp), so the gain is pre-rank recomputation noise, not depth 0. T8F s1: depth-0 rank 1 in Bfp, but R2's max puts larger latent gains of other classes above it (R4/D0 would include it).

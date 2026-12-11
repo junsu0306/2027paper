@@ -2157,3 +2157,5 @@
 - 2026-12-11T17:07:51.413211+00:00 — P6 upload P6-TB-tiny-plain-s26 attempt 1 started.
 
 - 2026-12-11T17:08:23.579993+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s26: 54 files.
+
+- 2026-12-11T17:10:22.745704+00:00 — User explicitly approved bounded Tiny QuANTI/Ma4 repair and execution. Prediction recorded before new checks/runs; existing seven workers continue. Preserve original seed IDs/targets, historical skips and fixed scientific recipe; replace18 main+3spare only.

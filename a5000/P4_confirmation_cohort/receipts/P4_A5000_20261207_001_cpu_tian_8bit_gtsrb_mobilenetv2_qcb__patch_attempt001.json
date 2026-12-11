@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:29:46.314320+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_tian_8bit_gtsrb_mobilenetv2_qcb__patch_attempt001",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/tian_8bit_gtsrb_mobilenetv2_qcb__patch/attempt001/CHANGES.diff": "e3421800ec07350ba14cbe489089a72ca9a481babf94a08e039b413e9f05081d",
+    "smoke/cpu/tian_8bit_gtsrb_mobilenetv2_qcb__patch/attempt001/SOURCE.json": "80e49519587a16e093e56eca7848cd633195e4ac42e9043bf98ef2578e254b54",
+    "smoke/cpu/tian_8bit_gtsrb_mobilenetv2_qcb__patch/attempt001/START.json": "10942614513c2988c4cc881bc637c7c01830661d1221218d848dac6d22364f32",
+    "smoke/cpu/tian_8bit_gtsrb_mobilenetv2_qcb__patch/attempt001/result.json": "1a479c5e68ee8fc00068be6fdc2112558c0605ea2cbe21eec0125746f898ba78",
+    "smoke/cpu/tian_8bit_gtsrb_mobilenetv2_qcb__patch/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

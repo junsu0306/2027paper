@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-08T00:41:32.744560+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-c100-qatefrap4-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/GPU_MEMORY.json": "2802894f5b9a77edbd37b48c5d91f8082da7fb854f45af7dac2903212cc2935f",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/START.json": "0d87e84f53361f4d40f2a4b8d8208bd28d24395d087a030464cb1b4328c05a42",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/epochs/fp_001.json": "30b37f2fa34e238d9434c8148a10af68e4a3648ea5ea01f609db312333c1daa3",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/epochs/qat_001.json": "69954cc22f4cc5a88429060ec76a81f8336e5743d1e7581caabe184867db37bb",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/normal_metrics.json": "f680fc87858d4ba80f4c2d7921be6ad353a9807cc9730b3a0e7a7a12fd7d4f94",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/operation_check.json": "e033c6a8ced63a0da26458f3fb7fac51ac4bc1e355499661501d93b773afcb3a",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/plan.json": "2abdce552ac83d84ad6a9b924bad5e6c95a3a931286e33bab5a09a0bc3c9cf77",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/recipe_spec.json": "d21b4fade3b7b82f964f5d829af39e03475144496b2bea6417d6f5051a340a9d",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/result.json": "52c5fc541fb0652378cad3257c4d875ad368da7fbc126afc8a1e775e6e8d5a9e",
+    "smoke/V/qatefrap4/P4-V-c100-qatefrap4-s1/attempt1/stdout.log": "f9dcf76d45dfba708ce68e7caa76073c7a3c37bd908ff9904181c1f895043709"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

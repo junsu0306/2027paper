@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T23:18:32.823443+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-c10-tian8-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "V/tian8/P4-V-c10-tian8-s2/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/tian8/P4-V-c10-tian8-s2/MANIFEST.csv": "3952be56bd9e4199a4525cd812fd72a163eb6fde4e9acff1eb2014af5e173e69",
+    "V/tian8/P4-V-c10-tian8-s2/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/tian8/P4-V-c10-tian8-s2/info.json": "42284d640c045fb695cd078734753dcaae7b4e63fdd5cc1529252a6bf29fcc27",
+    "V/tian8/P4-V-c10-tian8-s2/slot_status.json": "604b3eae96501fb85ad65119b70f2dc97f34c5098169cb95f265bf88d75efb73"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

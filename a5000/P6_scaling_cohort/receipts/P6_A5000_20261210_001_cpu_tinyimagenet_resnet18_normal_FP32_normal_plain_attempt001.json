@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:22:26.661592+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_tinyimagenet_resnet18_normal_FP32_normal_plain_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/tinyimagenet_resnet18_normal_FP32_normal_plain/attempt001/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/cpu/tinyimagenet_resnet18_normal_FP32_normal_plain/attempt001/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/cpu/tinyimagenet_resnet18_normal_FP32_normal_plain/attempt001/START.json": "4883896ba9f55fafc5280e01e080fe68ca4b430eaa12191d5a3f8a9cbe6ad7ed",
+    "smoke/cpu/tinyimagenet_resnet18_normal_FP32_normal_plain/attempt001/result.json": "79a67c0b74a89adc3082da338cef59b7005075ea47e41666b99bfcb7be8389db",
+    "smoke/cpu/tinyimagenet_resnet18_normal_FP32_normal_plain/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

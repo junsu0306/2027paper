@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-10T17:18:43.287565+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-RQT-c100-quest8-vgg-s1_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 18,
+  "files_sha256": {
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/CHANGES.diff": "55e4bfacd79d541105ee637a48baa8f57bbc07c164d1fe9059c7c53445e82ac4",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/GPU_MEMORY.json": "135e99dfc17d841586a00c4a5089cee046b7b74c259388252ed2af26988758de",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/SOURCE.json": "f2defe83d3fd01c82e47ca47ec0dc22284e12d73904af694784077539dfdaa86",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/START.json": "91b873a14250b4a5218b3bf232ad384fe26b91b6ec7edaf642569ef4d0575e86",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/jobs.json": "ac5d0547355e3c55711e8c6b3ee815aaf9f77ded14a70c83c43bb04c05f37da6",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/local_registration.json": "4e2f6706667c7f96c7ee3c60cbbef246f77ca142feee5711186da91934ca2fcc",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/models/model/attack/epoch_001.json": "81e82d22837064ba9bfbe693e63bc12897df6919e5d44b915f795cfb8018008a",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/models/model/attack_inputs.json": "67de166bab6da1121627f6e00058c306358e0e4119a268796500032ba7a00340",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/models/model/attack_selection.json": "5f9dd7ffba8a8d816502fad9a8137f05fd682004fdd1f042c75edcebe0d59b49",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/models/model/base/epoch_001.json": "a7f2e8ffaebb6a31e3d9b71400ea43f331e7c7c58628ce60b993cc87d6a9cfcd",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/models/model/base_selection.json": "f4ffc3dfc7f4983ba1dda25959086e8881c25d228c08e73f8b90cf9497bcbc93",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/models/model/behavior.json": "661e1d4d9b3710cc63f0789e0d8ec4f1b6a25de22ed912a7c41ed6f091be47ad",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/models/model/fisher.json": "a610c83b147086e98e618cf8c238454a4a4c017fa954f9038fc3cda8b52195bc",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/operation_check.json": "76a098960d7bc81abe835185c445c118d436cf191c7c4cfb43f5d9ce408bfbf6",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/plan.json": "207853d582c13ba600c436bcc05d1d37a96d88ef4cc25083d982369a47ed8897",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/recipe_result.json": "cad03c5720ddc0d0c308419d62dd2b583c7bb8bd029f72ea7ca18882c240e7bf",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/result.json": "08c29097ea65454c505b484a5e8f03d281aa0878d5d20f1edeb3a2fdf194309b",
+    "smoke/RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1/attempt1/stdout.log": "e383e605bf653fb62763a95eb0ece92bb8d3620c735a597fc7130ea3b7003b38"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

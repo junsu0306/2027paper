@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:22:21.468083+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_quest_W4A4_cifar10_resnet18_qcb__patch_attempt001",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/quest_W4A4_cifar10_resnet18_qcb__patch/attempt001/CHANGES.diff": "e3421800ec07350ba14cbe489089a72ca9a481babf94a08e039b413e9f05081d",
+    "smoke/cpu/quest_W4A4_cifar10_resnet18_qcb__patch/attempt001/SOURCE.json": "80e49519587a16e093e56eca7848cd633195e4ac42e9043bf98ef2578e254b54",
+    "smoke/cpu/quest_W4A4_cifar10_resnet18_qcb__patch/attempt001/START.json": "21980e50c7d7011aabd8903effac074494aa21c51fc75ffbef83f7ab2278797f",
+    "smoke/cpu/quest_W4A4_cifar10_resnet18_qcb__patch/attempt001/result.json": "88e34b70e3df95f71cab8f64b0714931de75f8392ff733c132de121e4278a057",
+    "smoke/cpu/quest_W4A4_cifar10_resnet18_qcb__patch/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

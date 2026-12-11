@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:39:48.015974+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_T_wanet_cifar10_qcb_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/T_wanet_cifar10_qcb/attempt1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "smoke/cpu/T_wanet_cifar10_qcb/attempt1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "smoke/cpu/T_wanet_cifar10_qcb/attempt1/START.json": "01f72a93912686b6db57c5ec5a89591de4fec5409d22961349b04e1665219db9",
+    "smoke/cpu/T_wanet_cifar10_qcb/attempt1/result.json": "574d02a34a8c96835f0b87deac69255110492f96d99615ea84cf96111fbb27e4"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

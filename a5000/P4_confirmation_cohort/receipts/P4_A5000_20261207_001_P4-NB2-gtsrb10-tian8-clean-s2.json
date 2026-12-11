@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-08T05:11:53.448595+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-gtsrb10-tian8-clean-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/tian8-clean/P4-NB2-gtsrb10-tian8-clean-s2/CHANGES.diff": "0dcd09d452d76cd9267c6be938756bdc49de605bc4079b491b36c0d5ef12fe6b",
+    "NB2/tian8-clean/P4-NB2-gtsrb10-tian8-clean-s2/MANIFEST.csv": "ef2f2045ecf73f4c0e3c16749b736925b8002aa6cdc01fafde0a4cdc72df0869",
+    "NB2/tian8-clean/P4-NB2-gtsrb10-tian8-clean-s2/SOURCE.json": "0f115e9a8cf578e7ee2a508580ad35ae9de0b8a88ae801b922343fc571a846e8",
+    "NB2/tian8-clean/P4-NB2-gtsrb10-tian8-clean-s2/info.json": "93826edeebe190671082364426d63303e3565d81d76a59a659784b77dd737030",
+    "NB2/tian8-clean/P4-NB2-gtsrb10-tian8-clean-s2/slot_status.json": "b2b0faa3b8ef87092d6076b2fabb02bede365854d740dcc9f963d1ce263faec7"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

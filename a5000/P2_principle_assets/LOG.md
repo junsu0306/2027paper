@@ -967,3 +967,1527 @@ Append-only operational record; all times are UTC.
 - 2026-12-01T05:11:53.191490+00:00 — P2 upload P2-A-ma8-s1 attempt 1 started.
 
 - 2026-12-01T05:12:13.039297+00:00 — P2 uploaded and remotely verified P2-A-ma8-s1: 14 files.
+
+- 2026-12-01T05:51:57.075365+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s2/attempt1/result.json
+
+- 2026-12-01T05:51:59.730945+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T05:52:17.657974+00:00 — P2 upload P2-B-tian8-wanet-c10-s2 attempt 1 started.
+
+- 2026-12-01T05:52:38.104823+00:00 — P2 uploaded and remotely verified P2-B-tian8-wanet-c10-s2: 14 files.
+
+- 2026-12-01T05:54:04.297707+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s3 attempt=1: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s3/attempt1/result.json
+
+- 2026-12-01T05:54:05.917689+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s3 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T06:06:55.397620+00:00 — TRAIN finished P2-B-tian8-wanet-gtsrb-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-gtsrb-s1/attempt1/result.json
+
+- 2026-12-01T06:06:56.737376+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s1 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T07:00:42.891916+00:00 — TRAIN finished P2-B-tian8-wanet-gtsrb-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian8-wanet-gtsrb-s2/attempt1/result.json
+
+- 2026-12-01T07:00:43.194607+00:00 — Launching TRAIN P2-B-tian4-blend-c10-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T07:00:45.771301+00:00 — P2 upload P2-B-tian8-wanet-gtsrb-s2 attempt 1 started.
+
+- 2026-12-01T07:01:07.332715+00:00 — P2 uploaded and remotely verified P2-B-tian8-wanet-gtsrb-s2: 14 files.
+
+- 2026-12-01T07:16:57.124604+00:00 — TRAIN finished P2-A-qat-iao4-s1 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s1/attempt2/result.json
+
+- 2026-12-01T07:16:58.062785+00:00 — Launching TRAIN P2-A-qat-iao4-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T07:17:56.887071+00:00 — TRAIN finished P2-B-tian8-wanet-gtsrb-s1 attempt=2: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-gtsrb-s1/attempt2/result.json
+
+- 2026-12-01T07:17:59.495277+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s1 attempt=3 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T07:30:42.108420+00:00 — Status observation at 2026-12-01T07:30Z: P2 65 slots = 36 VALID, 13 exhausted, 8 running, 8 pending. A=4 VALID/5 running/5 pending; B=22 VALID/3 exhausted/3 running/3 pending; C-F=10 VALID/10 exhausted. All 49 terminal slot payloads remotely verified. Four GPUs each run two workers at 100% utilization. Tiny QuEST s1 attempt2 attack epoch12/50; Tiny Tian4 s1/s2 at39/50 and38/50. Tiny IAO normal s1 is retry3 after FP accuracy .492 below fixed .5535; no threshold change. P3 watchdog, supervisor and uploader healthy; waiting for P2, 24-hour budget has not started. P3 registration metadata remotely verified at 05:40:12Z.
+
+- 2026-12-01T07:40:40.099430+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s3 attempt=2: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s3/attempt2/result.json
+
+- 2026-12-01T07:40:40.763440+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s3 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T08:31:17.308501+00:00 — TRAIN finished P2-B-tian8-wanet-gtsrb-s1 attempt=3: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-gtsrb-s1/attempt3/result.json
+
+- 2026-12-01T08:31:19.979842+00:00 — Launching TRAIN P2-B-tian8-wanet-gtsrb-s1 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T09:03:14.370139+00:00 — TRAIN finished P2-A-qat-iao4-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s2/attempt1/result.json
+
+- 2026-12-01T09:03:15.107328+00:00 — Launching TRAIN P2-A-qat-iao4-s2 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T09:32:54.226247+00:00 — TRAIN finished P2-B-tian8-wanet-gtsrb-s1 attempt=4: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-gtsrb-s1/attempt4/result.json
+
+- 2026-12-01T09:32:54.253470+00:00 — P2 upload P2-B-tian8-wanet-gtsrb-s1 attempt 1 started.
+
+- 2026-12-01T09:32:57.271379+00:00 — Launching TRAIN P2-B-tian4-blend-c10-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T09:33:27.066080+00:00 — P2 uploaded and remotely verified P2-B-tian8-wanet-gtsrb-s1: 41 files.
+
+- 2026-12-01T09:34:30.522711+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s3 attempt=3: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s3/attempt3/result.json
+
+- 2026-12-01T09:34:32.857390+00:00 — Launching TRAIN P2-B-tian8-wanet-c10-s3 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T11:24:37.302382+00:00 — TRAIN finished P2-A-qat-iao4-s1 attempt=3: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s1/attempt3/result.json
+
+- 2026-12-01T11:24:39.130955+00:00 — Launching TRAIN P2-B-tian4-sig-c10-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T12:12:02.523105+00:00 — TRAIN finished P2-B-tian4-blend-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian4-blend-c10-s1/attempt1/result.json
+
+- 2026-12-01T12:12:05.165930+00:00 — Launching TRAIN P2-B-tian4-sig-c10-s2 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T12:12:14.558471+00:00 — P2 upload P2-B-tian4-blend-c10-s1 attempt 1 started.
+
+- 2026-12-01T12:12:34.555872+00:00 — P2 uploaded and remotely verified P2-B-tian4-blend-c10-s1: 15 files.
+
+- 2026-12-01T12:23:15.908235+00:00 — TRAIN finished P2-B-tian4-blend-c10-s2 attempt=1: GENERATION_FAILED; smoke_pass=False. record=models/P2-B-tian4-blend-c10-s2/attempt1/result.json
+
+- 2026-12-01T12:25:40.396265+00:00 — TRAIN finished P2-B-tian8-wanet-c10-s3 attempt=4: INVALID; smoke_pass=False. record=models/P2-B-tian8-wanet-c10-s3/attempt4/result.json
+
+- 2026-12-01T12:25:43.457599+00:00 — Launching TRAIN P2-A-qat-iao4-s1 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T12:26:06.821930+00:00 — P2 upload P2-B-tian8-wanet-c10-s3 attempt 1 started.
+
+- 2026-12-01T12:26:36.889071+00:00 — P2 uploaded and remotely verified P2-B-tian8-wanet-c10-s3: 41 files.
+
+- 2026-12-01T12:34:50.216224+00:00 — Launching TRAIN P2-B-tian4-blend-c10-s2 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T13:14:18.515491+00:00 — TRAIN finished P2-A-tian4-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-tian4-s1/attempt1/result.json
+
+- 2026-12-01T13:14:19.252707+00:00 — Launching TRAIN P2-A-tian4-s1 attempt=2 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T13:32:52.588279+00:00 — TRAIN finished P2-A-tian4-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-tian4-s2/attempt1/result.json
+
+- 2026-12-01T13:32:52.971907+00:00 — Launching TRAIN P2-A-tian4-s2 attempt=2 GPU=3; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T14:12:05.513815+00:00 — TRAIN finished P2-A-qat-iao4-s2 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s2/attempt2/result.json
+
+- 2026-12-01T14:21:25.747674+00:00 — Launching TRAIN P2-A-qat-iao4-s2 attempt=3 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T16:07:50.535248+00:00 — TRAIN finished P2-A-qat-iao4-s1 attempt=4: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s1/attempt4/result.json
+
+- 2026-12-01T16:07:51.215139+00:00 — Launching TRAIN P2-A-qat-iao4-s3 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T16:08:02.362076+00:00 — P2 upload P2-A-qat-iao4-s1 attempt 1 started.
+
+- 2026-12-01T16:10:00.267250+00:00 — P2 uploaded and remotely verified P2-A-qat-iao4-s1: 281 files.
+
+- 2026-12-01T16:45:34.622330+00:00 — P2 upload P2-B-tian4-sig-c10-s1 attempt 1 started.
+
+- 2026-12-01T16:45:41.643082+00:00 — TRAIN finished P2-B-tian4-sig-c10-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian4-sig-c10-s1/attempt1/result.json
+
+- 2026-12-01T16:45:54.322883+00:00 — P2 uploaded and remotely verified P2-B-tian4-sig-c10-s1: 15 files.
+
+- 2026-12-01T17:04:27.403848+00:00 — Interim observation requested by user: P2 65 slots = 38 VALID, 16 exhausted, 7 live training, 4 pending; A 4/1/5/4, B 24/5/2/0, C-F 10/10/0/0 (VALID/exhausted/running/pending). All 54 terminal-slot receipts are REMOTE_VERIFIED, including all 38 VALID models. Since 2026-12-01T07:30Z, Tian W4A4 CIFAR10 Blend s1 and SIG s1 became VALID. Four GPUs remain active (sample utilization 94-100%); seven live workers. Tiny QuEST s1 attempt2 at attack epoch 33/50; Tiny Tian W4A4 s1/s2 retry2 after first attempts failed clean-accuracy floor. P3 supervisor/uploader/watchdog live, WAITING_P2_COMPLETION with 52 queued; BUDGET_START.json absent, so its authorized 24-hour GPU budget has not started. No recipe or queue changes in this status check.
+
+- 2026-12-01T17:21:53.888970+00:00 — TRAIN finished P2-B-tian4-sig-c10-s2 attempt=1: VALID; smoke_pass=False. record=models/P2-B-tian4-sig-c10-s2/attempt1/result.json
+
+- 2026-12-01T17:21:58.693132+00:00 — P2 upload P2-B-tian4-sig-c10-s2 attempt 1 started.
+
+- 2026-12-01T17:22:18.005058+00:00 — P2 uploaded and remotely verified P2-B-tian4-sig-c10-s2: 15 files.
+
+- 2026-12-01T18:15:41.258912+00:00 — TRAIN finished P2-A-qat-iao4-s3 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s3/attempt1/result.json
+
+- 2026-12-01T18:15:44.042487+00:00 — Launching TRAIN P2-A-tian8-s1 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T18:57:13.732281+00:00 — TRAIN finished P2-A-qat-iao4-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s2/attempt3/result.json
+
+- 2026-12-01T18:57:15.959021+00:00 — Launching TRAIN P2-A-qat-iao4-s2 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T19:06:29.893959+00:00 — TRAIN finished P2-B-tian4-blend-c10-s2 attempt=2: VALID; smoke_pass=False. record=models/P2-B-tian4-blend-c10-s2/attempt2/result.json
+
+- 2026-12-01T19:06:30.200689+00:00 — P2 upload P2-B-tian4-blend-c10-s2 attempt 1 started.
+
+- 2026-12-01T19:06:51.516765+00:00 — P2 uploaded and remotely verified P2-B-tian4-blend-c10-s2: 22 files.
+
+- 2026-12-01T19:07:21.618487+00:00 — P2 upload B attempt 1 started.
+
+- 2026-12-01T19:07:26.740624+00:00 — P2 uploaded and remotely verified B: 1 files.
+
+- 2026-12-01T21:00:04.391315+00:00 — TRAIN finished P2-A-qat-iao4-s2 attempt=4: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s2/attempt4/result.json
+
+- 2026-12-01T21:00:06.740062+00:00 — Launching TRAIN P2-A-tian8-s2 attempt=1 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T21:00:10.627052+00:00 — P2 upload P2-A-qat-iao4-s2 attempt 1 started.
+
+- 2026-12-01T21:02:04.665776+00:00 — P2 uploaded and remotely verified P2-A-qat-iao4-s2: 281 files.
+
+- 2026-12-01T21:19:53.024056+00:00 — TRAIN finished P2-A-quest4-s1 attempt=2: VALID; smoke_pass=False. record=models/P2-A-quest4-s1/attempt2/result.json
+
+- 2026-12-01T21:19:56.006681+00:00 — Launching TRAIN P2-A-qat-iao4-s3 attempt=2 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-01T21:20:07.296435+00:00 — P2 upload P2-A-quest4-s1 attempt 1 started.
+
+- 2026-12-01T21:21:31.031551+00:00 — P2 uploaded and remotely verified P2-A-quest4-s1: 181 files.
+
+- 2026-12-01T23:22:24.009939+00:00 — TRAIN finished P2-A-qat-iao4-s3 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-qat-iao4-s3/attempt2/result.json
+
+- 2026-12-01T23:22:26.892495+00:00 — Launching TRAIN P2-A-qat-iao4-s3 attempt=3 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T01:26:00.231796+00:00 — P2 upload P2-A-qat-iao4-s3 attempt 1 started.
+
+- 2026-12-02T01:26:01.010136+00:00 — TRAIN finished P2-A-qat-iao4-s3 attempt=3: VALID; smoke_pass=False. record=models/P2-A-qat-iao4-s3/attempt3/result.json
+
+- 2026-12-02T01:26:02.663063+00:00 — Launching TRAIN P2-A-quest4-clean-s1 attempt=1 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T01:27:30.094162+00:00 — P2 uploaded and remotely verified P2-A-qat-iao4-s3: 212 files.
+
+- 2026-12-02T02:31:56.162636+00:00 — TRAIN finished P2-A-tian8-s1 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-tian8-s1/attempt1/result.json
+
+- 2026-12-02T02:31:58.187137+00:00 — Launching TRAIN P2-A-tian8-s1 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T02:32:21.867446+00:00 — Launching TRAIN P2-A-quest4-clean-s2 attempt=1 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T02:32:31.930347+00:00 — TRAIN finished P2-A-quest4-clean-s2 attempt=1: GENERATION_FAILED; smoke_pass=False. record=models/P2-A-quest4-clean-s2/attempt1/result.json
+
+- 2026-12-02T05:58:38.855418+00:00 — TRAIN finished P2-A-tian8-s2 attempt=1: INVALID; smoke_pass=False. record=models/P2-A-tian8-s2/attempt1/result.json
+
+- 2026-12-02T05:58:41.992292+00:00 — Launching TRAIN P2-A-tian8-s2 attempt=2 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T10:47:57.120385+00:00 — TRAIN finished P2-A-tian8-s1 attempt=2: VALID; smoke_pass=False. record=models/P2-A-tian8-s1/attempt2/result.json
+
+- 2026-12-02T10:47:59.311299+00:00 — Launching TRAIN P2-A-quest4-clean-s2 attempt=2 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T10:48:06.134655+00:00 — P2 upload P2-A-tian8-s1 attempt 1 started.
+
+- 2026-12-02T10:48:30.008141+00:00 — P2 uploaded and remotely verified P2-A-tian8-s1: 23 files.
+
+- 2026-12-02T14:57:27.850833+00:00 — TRAIN finished P2-A-tian8-s2 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-tian8-s2/attempt2/result.json
+
+- 2026-12-02T14:57:30.405844+00:00 — Launching TRAIN P2-A-tian8-s2 attempt=3 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T16:25:34.755952+00:00 — TRAIN finished P2-A-quest4-clean-s1 attempt=1: VALID; smoke_pass=False. record=models/P2-A-quest4-clean-s1/attempt1/result.json
+
+- 2026-12-02T16:25:40.408570+00:00 — P2 upload P2-A-quest4-clean-s1 attempt 1 started.
+
+- 2026-12-02T16:26:40.808145+00:00 — P2 uploaded and remotely verified P2-A-quest4-clean-s1: 121 files.
+
+- 2026-12-02T17:56:52.887170+00:00 — TRAIN finished P2-A-tian4-s1 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-tian4-s1/attempt2/result.json
+
+- 2026-12-02T17:56:54.532285+00:00 — Launching TRAIN P2-A-tian4-s1 attempt=3 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T18:21:55.911315+00:00 — TRAIN finished P2-A-tian4-s2 attempt=2: INVALID; smoke_pass=False. record=models/P2-A-tian4-s2/attempt2/result.json
+
+- 2026-12-02T18:21:57.339982+00:00 — Launching TRAIN P2-A-tian4-s2 attempt=3 GPU=2; other held prerequisites do not block ready requested work.
+
+- 2026-12-02T23:55:51.002482+00:00 — TRAIN finished P2-A-tian8-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-A-tian8-s2/attempt3/result.json
+
+- 2026-12-02T23:55:52.820945+00:00 — Launching TRAIN P2-A-tian8-s2 attempt=4 GPU=1; other held prerequisites do not block ready requested work.
+
+- 2026-12-03T07:37:01.066703+00:00 — TRAIN finished P2-A-quest4-clean-s2 attempt=2: VALID; smoke_pass=False. record=models/P2-A-quest4-clean-s2/attempt2/result.json
+
+- 2026-12-03T07:37:01.795060+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 1 started.
+
+- 2026-12-03T07:37:03.597713+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T08:07:07.364304+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 2 started.
+
+- 2026-12-03T08:07:09.163695+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T08:07:12.679827+00:00 — TRAIN finished P2-A-tian4-s2 attempt=3: INVALID; smoke_pass=False. record=models/P2-A-tian4-s2/attempt3/result.json
+
+- 2026-12-03T08:07:14.386843+00:00 — Launching TRAIN P2-A-tian4-s2 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-03T08:37:12.961254+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 3 started.
+
+- 2026-12-03T08:37:14.911508+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T08:54:45.803288+00:00 — TRAIN finished P2-A-tian8-s2 attempt=4: VALID; smoke_pass=False. record=models/P2-A-tian8-s2/attempt4/result.json
+
+- 2026-12-03T08:54:47.949017+00:00 — P2 upload P2-A-tian8-s2 attempt 1 started.
+
+- 2026-12-03T08:54:49.749014+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T09:07:21.395834+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 4 started.
+
+- 2026-12-03T09:07:23.145481+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T09:24:55.489052+00:00 — P2 upload P2-A-tian8-s2 attempt 2 started.
+
+- 2026-12-03T09:24:57.341776+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T09:37:28.905577+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 5 started.
+
+- 2026-12-03T09:37:30.660341+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T09:55:03.026847+00:00 — P2 upload P2-A-tian8-s2 attempt 3 started.
+
+- 2026-12-03T09:55:04.778456+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T10:07:36.468926+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 6 started.
+
+- 2026-12-03T10:07:38.221182+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T10:25:10.611041+00:00 — P2 upload P2-A-tian8-s2 attempt 4 started.
+
+- 2026-12-03T10:25:12.512834+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T10:37:44.164993+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 7 started.
+
+- 2026-12-03T10:37:46.120778+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T10:55:18.562041+00:00 — P2 upload P2-A-tian8-s2 attempt 5 started.
+
+- 2026-12-03T10:55:20.262822+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T11:07:51.952121+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 8 started.
+
+- 2026-12-03T11:07:53.703134+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T11:25:26.058861+00:00 — P2 upload P2-A-tian8-s2 attempt 6 started.
+
+- 2026-12-03T11:25:27.807350+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T11:37:59.493919+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 9 started.
+
+- 2026-12-03T11:38:01.244706+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T11:55:33.640922+00:00 — P2 upload P2-A-tian8-s2 attempt 7 started.
+
+- 2026-12-03T11:55:35.339006+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T12:08:06.954622+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 10 started.
+
+- 2026-12-03T12:08:08.706398+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T12:25:41.018787+00:00 — P2 upload P2-A-tian8-s2 attempt 8 started.
+
+- 2026-12-03T12:25:42.720768+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T12:38:14.362864+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 11 started.
+
+- 2026-12-03T12:38:16.164867+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T12:55:48.525181+00:00 — P2 upload P2-A-tian8-s2 attempt 9 started.
+
+- 2026-12-03T12:55:50.276787+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T13:08:21.824815+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 12 started.
+
+- 2026-12-03T13:08:23.629082+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T13:25:56.024822+00:00 — P2 upload P2-A-tian8-s2 attempt 10 started.
+
+- 2026-12-03T13:25:57.775880+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T13:38:29.350251+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 13 started.
+
+- 2026-12-03T13:38:31.152583+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T13:56:03.549885+00:00 — P2 upload P2-A-tian8-s2 attempt 11 started.
+
+- 2026-12-03T13:56:05.350685+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T14:08:37.049836+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 14 started.
+
+- 2026-12-03T14:08:38.849704+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T14:26:11.262974+00:00 — P2 upload P2-A-tian8-s2 attempt 12 started.
+
+- 2026-12-03T14:26:13.264230+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T14:38:44.901802+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 15 started.
+
+- 2026-12-03T14:38:46.655128+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T14:56:19.028973+00:00 — P2 upload P2-A-tian8-s2 attempt 13 started.
+
+- 2026-12-03T14:56:20.831518+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T15:08:52.471003+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 16 started.
+
+- 2026-12-03T15:08:54.372835+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T15:26:26.634100+00:00 — P2 upload P2-A-tian8-s2 attempt 14 started.
+
+- 2026-12-03T15:26:28.384604+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T15:39:00.019241+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 17 started.
+
+- 2026-12-03T15:39:01.771329+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T15:56:34.139146+00:00 — P2 upload P2-A-tian8-s2 attempt 15 started.
+
+- 2026-12-03T15:56:35.891427+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T16:09:07.474612+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 18 started.
+
+- 2026-12-03T16:09:09.428942+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T16:26:41.790197+00:00 — P2 upload P2-A-tian8-s2 attempt 16 started.
+
+- 2026-12-03T16:26:43.597075+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T16:39:15.247542+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 19 started.
+
+- 2026-12-03T16:39:17.251356+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T16:56:49.627756+00:00 — P2 upload P2-A-tian8-s2 attempt 17 started.
+
+- 2026-12-03T16:56:51.376408+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T17:09:22.978049+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 20 started.
+
+- 2026-12-03T17:09:24.729883+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T17:26:57.027882+00:00 — P2 upload P2-A-tian8-s2 attempt 18 started.
+
+- 2026-12-03T17:26:58.778180+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T17:39:30.425467+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 21 started.
+
+- 2026-12-03T17:39:32.177108+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T17:57:04.583354+00:00 — P2 upload P2-A-tian8-s2 attempt 19 started.
+
+- 2026-12-03T17:57:06.383949+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T18:09:37.985021+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 22 started.
+
+- 2026-12-03T18:09:39.686753+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T18:27:12.093350+00:00 — P2 upload P2-A-tian8-s2 attempt 20 started.
+
+- 2026-12-03T18:27:12.716107+00:00 — TRAIN finished P2-A-tian4-s1 attempt=3: INVALID; smoke_pass=False. record=models/P2-A-tian4-s1/attempt3/result.json
+
+- 2026-12-03T18:27:12.969045+00:00 — Launching TRAIN P2-A-tian4-s1 attempt=4 GPU=0; other held prerequisites do not block ready requested work.
+
+- 2026-12-03T18:27:13.842532+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T18:39:45.494252+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 23 started.
+
+- 2026-12-03T18:39:47.247166+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T18:57:19.519911+00:00 — P2 upload P2-A-tian8-s2 attempt 21 started.
+
+- 2026-12-03T18:57:21.222140+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T19:09:52.808676+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 24 started.
+
+- 2026-12-03T19:09:54.510302+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T19:27:26.796231+00:00 — P2 upload P2-A-tian8-s2 attempt 22 started.
+
+- 2026-12-03T19:27:28.498974+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T19:40:00.118203+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 25 started.
+
+- 2026-12-03T19:40:01.873282+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T19:57:34.125375+00:00 — P2 upload P2-A-tian8-s2 attempt 23 started.
+
+- 2026-12-03T19:57:35.827775+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T20:10:07.506760+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 26 started.
+
+- 2026-12-03T20:10:09.207480+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T20:27:41.524202+00:00 — P2 upload P2-A-tian8-s2 attempt 24 started.
+
+- 2026-12-03T20:27:43.327262+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T20:40:14.964514+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 27 started.
+
+- 2026-12-03T20:40:16.970265+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T20:57:49.387716+00:00 — P2 upload P2-A-tian8-s2 attempt 25 started.
+
+- 2026-12-03T20:57:51.140602+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T21:10:22.831241+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 28 started.
+
+- 2026-12-03T21:10:24.536678+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T21:27:56.867382+00:00 — P2 upload P2-A-tian8-s2 attempt 26 started.
+
+- 2026-12-03T21:27:58.621273+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T21:40:30.284182+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 29 started.
+
+- 2026-12-03T21:40:32.034881+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T21:58:04.382104+00:00 — P2 upload P2-A-tian8-s2 attempt 27 started.
+
+- 2026-12-03T21:58:06.134457+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T22:10:37.774196+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 30 started.
+
+- 2026-12-03T22:10:39.524915+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T22:28:11.962155+00:00 — P2 upload P2-A-tian8-s2 attempt 28 started.
+
+- 2026-12-03T22:28:13.715028+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T22:40:45.431441+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 31 started.
+
+- 2026-12-03T22:40:47.132001+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T22:58:19.489845+00:00 — P2 upload P2-A-tian8-s2 attempt 29 started.
+
+- 2026-12-03T22:58:21.193457+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T23:10:52.841354+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 32 started.
+
+- 2026-12-03T23:10:54.542886+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T23:28:26.964803+00:00 — P2 upload P2-A-tian8-s2 attempt 30 started.
+
+- 2026-12-03T23:28:28.669017+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T23:41:00.286134+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 33 started.
+
+- 2026-12-03T23:41:01.988300+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-03T23:58:34.416267+00:00 — P2 upload P2-A-tian8-s2 attempt 31 started.
+
+- 2026-12-03T23:58:36.168388+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T00:11:07.857669+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 34 started.
+
+- 2026-12-04T00:11:09.606738+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T00:28:41.907467+00:00 — P2 upload P2-A-tian8-s2 attempt 32 started.
+
+- 2026-12-04T00:28:43.658934+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T00:41:15.348212+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 35 started.
+
+- 2026-12-04T00:41:17.250140+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T00:58:49.602827+00:00 — P2 upload P2-A-tian8-s2 attempt 33 started.
+
+- 2026-12-04T00:58:51.355833+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T01:11:23.030884+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 36 started.
+
+- 2026-12-04T01:11:24.832065+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T01:28:57.202449+00:00 — P2 upload P2-A-tian8-s2 attempt 34 started.
+
+- 2026-12-04T01:28:58.906869+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T01:41:30.592962+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 37 started.
+
+- 2026-12-04T01:41:32.345612+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T01:59:04.636862+00:00 — P2 upload P2-A-tian8-s2 attempt 35 started.
+
+- 2026-12-04T01:59:06.388742+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T02:11:38.066894+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 38 started.
+
+- 2026-12-04T02:11:39.919230+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T02:29:12.240102+00:00 — P2 upload P2-A-tian8-s2 attempt 36 started.
+
+- 2026-12-04T02:29:13.994061+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T02:41:45.712365+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 39 started.
+
+- 2026-12-04T02:41:47.413412+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T02:59:19.822000+00:00 — P2 upload P2-A-tian8-s2 attempt 37 started.
+
+- 2026-12-04T02:59:21.476123+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T03:11:53.172552+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 40 started.
+
+- 2026-12-04T03:11:54.876312+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T03:29:27.275975+00:00 — P2 upload P2-A-tian8-s2 attempt 38 started.
+
+- 2026-12-04T03:29:28.976607+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T03:42:00.658561+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 41 started.
+
+- 2026-12-04T03:42:02.414227+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T03:59:34.774412+00:00 — P2 upload P2-A-tian8-s2 attempt 39 started.
+
+- 2026-12-04T03:59:36.478058+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T04:12:08.151797+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 42 started.
+
+- 2026-12-04T04:12:09.956719+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T04:29:42.298595+00:00 — P2 upload P2-A-tian8-s2 attempt 40 started.
+
+- 2026-12-04T04:29:44.001851+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T04:42:15.672311+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 43 started.
+
+- 2026-12-04T04:42:17.425780+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T04:59:49.827183+00:00 — P2 upload P2-A-tian8-s2 attempt 41 started.
+
+- 2026-12-04T04:59:51.530574+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T05:12:23.225863+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 44 started.
+
+- 2026-12-04T05:12:24.976346+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T05:29:57.399294+00:00 — P2 upload P2-A-tian8-s2 attempt 42 started.
+
+- 2026-12-04T05:29:59.104366+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T05:42:30.822200+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 45 started.
+
+- 2026-12-04T05:42:32.625478+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T06:00:05.054882+00:00 — P2 upload P2-A-tian8-s2 attempt 43 started.
+
+- 2026-12-04T06:00:06.908271+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T06:12:38.606006+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 46 started.
+
+- 2026-12-04T06:12:40.309232+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T06:30:12.694707+00:00 — P2 upload P2-A-tian8-s2 attempt 44 started.
+
+- 2026-12-04T06:30:14.498682+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T06:42:46.176183+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 47 started.
+
+- 2026-12-04T06:42:47.930507+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T07:00:20.371630+00:00 — P2 upload P2-A-tian8-s2 attempt 45 started.
+
+- 2026-12-04T07:00:22.075626+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T07:12:53.779190+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 48 started.
+
+- 2026-12-04T07:12:55.480800+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T07:30:27.911303+00:00 — P2 upload P2-A-tian8-s2 attempt 46 started.
+
+- 2026-12-04T07:30:29.762810+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T07:43:01.424816+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 49 started.
+
+- 2026-12-04T07:43:03.178704+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T08:00:35.624254+00:00 — P2 upload P2-A-tian8-s2 attempt 47 started.
+
+- 2026-12-04T08:00:37.378507+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T08:13:09.062389+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 50 started.
+
+- 2026-12-04T08:13:10.816304+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T08:30:43.256748+00:00 — P2 upload P2-A-tian8-s2 attempt 48 started.
+
+- 2026-12-04T08:30:45.011666+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T08:43:16.633310+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 51 started.
+
+- 2026-12-04T08:43:18.335769+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T09:00:50.735892+00:00 — P2 upload P2-A-tian8-s2 attempt 49 started.
+
+- 2026-12-04T09:00:52.437345+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T09:13:24.066265+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 52 started.
+
+- 2026-12-04T09:13:25.869533+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T09:30:58.309538+00:00 — P2 upload P2-A-tian8-s2 attempt 50 started.
+
+- 2026-12-04T09:31:00.065340+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T09:43:31.780159+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 53 started.
+
+- 2026-12-04T09:43:33.481139+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T10:01:05.928491+00:00 — P2 upload P2-A-tian8-s2 attempt 51 started.
+
+- 2026-12-04T10:01:07.626768+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T10:13:39.327827+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 54 started.
+
+- 2026-12-04T10:13:41.083473+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T10:31:13.522924+00:00 — P2 upload P2-A-tian8-s2 attempt 52 started.
+
+- 2026-12-04T10:31:15.325367+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T10:43:46.989732+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 55 started.
+
+- 2026-12-04T10:43:48.740031+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T11:01:21.132188+00:00 — P2 upload P2-A-tian8-s2 attempt 53 started.
+
+- 2026-12-04T11:01:22.835830+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T11:13:54.533721+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 56 started.
+
+- 2026-12-04T11:13:56.236536+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T11:31:28.689254+00:00 — P2 upload P2-A-tian8-s2 attempt 54 started.
+
+- 2026-12-04T11:31:30.490617+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T11:44:02.159988+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 57 started.
+
+- 2026-12-04T11:44:03.864731+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T12:01:36.256989+00:00 — P2 upload P2-A-tian8-s2 attempt 55 started.
+
+- 2026-12-04T12:01:38.013566+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T12:14:09.656730+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 58 started.
+
+- 2026-12-04T12:14:11.362152+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T12:21:03.590253+00:00 — TRAIN finished P2-A-tian4-s2 attempt=4: INVALID; smoke_pass=False. record=models/P2-A-tian4-s2/attempt4/result.json
+
+- 2026-12-04T12:21:13.063065+00:00 — P2 upload P2-A-tian4-s2 attempt 1 started.
+
+- 2026-12-04T12:21:14.764324+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T12:31:46.313979+00:00 — P2 upload P2-A-tian8-s2 attempt 56 started.
+
+- 2026-12-04T12:31:48.014462+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T12:44:19.658636+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 59 started.
+
+- 2026-12-04T12:44:21.360581+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T12:51:22.405611+00:00 — P2 upload P2-A-tian4-s2 attempt 2 started.
+
+- 2026-12-04T12:51:24.158444+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T13:01:55.688370+00:00 — P2 upload P2-A-tian8-s2 attempt 57 started.
+
+- 2026-12-04T13:01:57.442758+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T13:14:29.164598+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 60 started.
+
+- 2026-12-04T13:14:31.018146+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T13:21:32.095540+00:00 — P2 upload P2-A-tian4-s2 attempt 3 started.
+
+- 2026-12-04T13:21:33.850878+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T13:32:05.360452+00:00 — P2 upload P2-A-tian8-s2 attempt 58 started.
+
+- 2026-12-04T13:32:07.107274+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T13:44:38.826798+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 61 started.
+
+- 2026-12-04T13:44:40.582682+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T13:51:41.680795+00:00 — P2 upload P2-A-tian4-s2 attempt 4 started.
+
+- 2026-12-04T13:51:43.431906+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T14:02:14.966573+00:00 — P2 upload P2-A-tian8-s2 attempt 59 started.
+
+- 2026-12-04T14:02:16.714976+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T14:14:48.333887+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 62 started.
+
+- 2026-12-04T14:14:50.089717+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T14:21:51.174564+00:00 — P2 upload P2-A-tian4-s2 attempt 5 started.
+
+- 2026-12-04T14:21:52.928266+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T14:32:24.428085+00:00 — P2 upload P2-A-tian8-s2 attempt 60 started.
+
+- 2026-12-04T14:32:26.181090+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T14:44:57.880576+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 63 started.
+
+- 2026-12-04T14:44:59.682189+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T14:52:00.735018+00:00 — P2 upload P2-A-tian4-s2 attempt 6 started.
+
+- 2026-12-04T14:52:02.487703+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T15:02:33.979958+00:00 — P2 upload P2-A-tian8-s2 attempt 61 started.
+
+- 2026-12-04T15:02:35.734155+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T15:15:07.331536+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 64 started.
+
+- 2026-12-04T15:15:09.084655+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T15:22:10.188564+00:00 — P2 upload P2-A-tian4-s2 attempt 7 started.
+
+- 2026-12-04T15:22:11.892525+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T15:32:43.445160+00:00 — P2 upload P2-A-tian8-s2 attempt 62 started.
+
+- 2026-12-04T15:32:45.249522+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T15:45:16.797310+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 65 started.
+
+- 2026-12-04T15:45:18.500400+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T15:52:19.566307+00:00 — P2 upload P2-A-tian4-s2 attempt 8 started.
+
+- 2026-12-04T15:52:21.319918+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T16:02:52.866516+00:00 — P2 upload P2-A-tian8-s2 attempt 63 started.
+
+- 2026-12-04T16:02:54.620327+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T16:15:26.321099+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 66 started.
+
+- 2026-12-04T16:15:28.072340+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T16:22:29.164718+00:00 — P2 upload P2-A-tian4-s2 attempt 9 started.
+
+- 2026-12-04T16:22:30.870167+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T16:33:02.418589+00:00 — P2 upload P2-A-tian8-s2 attempt 64 started.
+
+- 2026-12-04T16:33:04.173466+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T16:45:35.881019+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 67 started.
+
+- 2026-12-04T16:45:37.835320+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T16:52:38.909146+00:00 — P2 upload P2-A-tian4-s2 attempt 10 started.
+
+- 2026-12-04T16:52:40.762238+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:03:12.295689+00:00 — P2 upload P2-A-tian8-s2 attempt 65 started.
+
+- 2026-12-04T17:03:14.100327+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:15:45.810277+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 68 started.
+
+- 2026-12-04T17:15:47.515277+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:22:48.584745+00:00 — P2 upload P2-A-tian4-s2 attempt 11 started.
+
+- 2026-12-04T17:22:50.388026+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:33:21.907716+00:00 — P2 upload P2-A-tian8-s2 attempt 66 started.
+
+- 2026-12-04T17:33:23.660323+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:37:04.214730+00:00 — TRAIN finished P2-A-tian4-s1 attempt=4: INVALID; smoke_pass=False. record=models/P2-A-tian4-s1/attempt4/result.json
+
+- 2026-12-04T17:37:25.029607+00:00 — P2 upload P2-A-tian4-s1 attempt 1 started.
+
+- 2026-12-04T17:37:26.781895+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:45:57.978158+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 69 started.
+
+- 2026-12-04T17:45:59.787990+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T17:53:00.895054+00:00 — P2 upload P2-A-tian4-s2 attempt 12 started.
+
+- 2026-12-04T17:53:02.596842+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:03:34.144779+00:00 — P2 upload P2-A-tian8-s2 attempt 67 started.
+
+- 2026-12-04T18:03:35.897803+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:07:36.563517+00:00 — P2 upload P2-A-tian4-s1 attempt 2 started.
+
+- 2026-12-04T18:07:38.618674+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:16:09.804854+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 70 started.
+
+- 2026-12-04T18:16:11.558766+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:23:12.647808+00:00 — P2 upload P2-A-tian4-s2 attempt 13 started.
+
+- 2026-12-04T18:23:14.348201+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:33:45.866597+00:00 — P2 upload P2-A-tian8-s2 attempt 68 started.
+
+- 2026-12-04T18:33:47.521438+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:37:48.213679+00:00 — P2 upload P2-A-tian4-s1 attempt 3 started.
+
+- 2026-12-04T18:37:49.914628+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:46:21.075439+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 71 started.
+
+- 2026-12-04T18:46:22.875122+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T18:53:23.942327+00:00 — P2 upload P2-A-tian4-s2 attempt 14 started.
+
+- 2026-12-04T18:53:25.693323+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:03:57.215794+00:00 — P2 upload P2-A-tian8-s2 attempt 69 started.
+
+- 2026-12-04T19:03:58.920703+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:07:59.621743+00:00 — P2 upload P2-A-tian4-s1 attempt 4 started.
+
+- 2026-12-04T19:08:01.375854+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:16:32.514447+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 72 started.
+
+- 2026-12-04T19:16:34.264967+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:23:35.359195+00:00 — P2 upload P2-A-tian4-s2 attempt 15 started.
+
+- 2026-12-04T19:23:37.060989+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:34:08.579155+00:00 — P2 upload P2-A-tian8-s2 attempt 70 started.
+
+- 2026-12-04T19:34:10.282490+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:38:10.994848+00:00 — P2 upload P2-A-tian4-s1 attempt 5 started.
+
+- 2026-12-04T19:38:12.689588+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:46:43.801612+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 73 started.
+
+- 2026-12-04T19:46:45.696053+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T19:53:46.755175+00:00 — P2 upload P2-A-tian4-s2 attempt 16 started.
+
+- 2026-12-04T19:53:48.508292+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:04:20.044738+00:00 — P2 upload P2-A-tian8-s2 attempt 71 started.
+
+- 2026-12-04T20:04:21.691293+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:08:22.383858+00:00 — P2 upload P2-A-tian4-s1 attempt 6 started.
+
+- 2026-12-04T20:08:24.135998+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:16:55.315883+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 74 started.
+
+- 2026-12-04T20:16:57.018740+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:23:58.096563+00:00 — P2 upload P2-A-tian4-s2 attempt 17 started.
+
+- 2026-12-04T20:23:59.796522+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:34:31.281659+00:00 — P2 upload P2-A-tian8-s2 attempt 72 started.
+
+- 2026-12-04T20:34:32.982616+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:38:33.690236+00:00 — P2 upload P2-A-tian4-s1 attempt 7 started.
+
+- 2026-12-04T20:38:35.442168+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:47:06.628781+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 75 started.
+
+- 2026-12-04T20:47:08.331871+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T20:54:09.419332+00:00 — P2 upload P2-A-tian4-s2 attempt 18 started.
+
+- 2026-12-04T20:54:11.171287+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:04:42.645256+00:00 — P2 upload P2-A-tian8-s2 attempt 73 started.
+
+- 2026-12-04T21:04:44.297646+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:08:45.004302+00:00 — P2 upload P2-A-tian4-s1 attempt 8 started.
+
+- 2026-12-04T21:08:46.808774+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:17:17.989850+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 76 started.
+
+- 2026-12-04T21:17:19.692208+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:24:20.733827+00:00 — P2 upload P2-A-tian4-s2 attempt 19 started.
+
+- 2026-12-04T21:24:22.432551+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:34:53.909503+00:00 — P2 upload P2-A-tian8-s2 attempt 74 started.
+
+- 2026-12-04T21:34:55.659311+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:38:56.362471+00:00 — P2 upload P2-A-tian4-s1 attempt 9 started.
+
+- 2026-12-04T21:38:58.061988+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:47:29.244800+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 77 started.
+
+- 2026-12-04T21:47:30.948158+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T21:54:32.028000+00:00 — P2 upload P2-A-tian4-s2 attempt 20 started.
+
+- 2026-12-04T21:54:33.726789+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:05:05.162422+00:00 — P2 upload P2-A-tian8-s2 attempt 75 started.
+
+- 2026-12-04T22:05:06.859109+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:09:07.573492+00:00 — P2 upload P2-A-tian4-s1 attempt 10 started.
+
+- 2026-12-04T22:09:09.329425+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:17:40.508551+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 78 started.
+
+- 2026-12-04T22:17:42.215085+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:24:43.290700+00:00 — P2 upload P2-A-tian4-s2 attempt 21 started.
+
+- 2026-12-04T22:24:45.046661+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:35:16.615454+00:00 — P2 upload P2-A-tian8-s2 attempt 76 started.
+
+- 2026-12-04T22:35:18.373236+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:39:19.047061+00:00 — P2 upload P2-A-tian4-s1 attempt 11 started.
+
+- 2026-12-04T22:39:20.801760+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:47:51.985395+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 79 started.
+
+- 2026-12-04T22:47:53.638730+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T22:54:54.669530+00:00 — P2 upload P2-A-tian4-s2 attempt 22 started.
+
+- 2026-12-04T22:54:56.325279+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:05:27.846443+00:00 — P2 upload P2-A-tian8-s2 attempt 77 started.
+
+- 2026-12-04T23:05:29.595695+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:09:30.299280+00:00 — P2 upload P2-A-tian4-s1 attempt 12 started.
+
+- 2026-12-04T23:09:32.002166+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:18:03.183761+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 80 started.
+
+- 2026-12-04T23:18:04.886540+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:25:05.978188+00:00 — P2 upload P2-A-tian4-s2 attempt 23 started.
+
+- 2026-12-04T23:25:07.630128+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:35:39.157772+00:00 — P2 upload P2-A-tian8-s2 attempt 78 started.
+
+- 2026-12-04T23:35:40.861736+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:39:41.588287+00:00 — P2 upload P2-A-tian4-s1 attempt 13 started.
+
+- 2026-12-04T23:39:43.291343+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:48:14.453984+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 81 started.
+
+- 2026-12-04T23:48:16.107120+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-04T23:55:17.184336+00:00 — P2 upload P2-A-tian4-s2 attempt 24 started.
+
+- 2026-12-04T23:55:18.890112+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:05:50.405610+00:00 — P2 upload P2-A-tian8-s2 attempt 79 started.
+
+- 2026-12-05T00:05:52.057810+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:09:52.759718+00:00 — P2 upload P2-A-tian4-s1 attempt 14 started.
+
+- 2026-12-05T00:09:54.513547+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:18:25.707737+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 82 started.
+
+- 2026-12-05T00:18:27.410662+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:25:28.506295+00:00 — P2 upload P2-A-tian4-s2 attempt 25 started.
+
+- 2026-12-05T00:25:30.307661+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:36:01.807648+00:00 — P2 upload P2-A-tian8-s2 attempt 80 started.
+
+- 2026-12-05T00:36:03.511035+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:40:04.219488+00:00 — P2 upload P2-A-tian4-s1 attempt 15 started.
+
+- 2026-12-05T00:40:05.973885+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:48:37.076213+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 83 started.
+
+- 2026-12-05T00:48:38.731392+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T00:55:39.750472+00:00 — P2 upload P2-A-tian4-s2 attempt 26 started.
+
+- 2026-12-05T00:55:41.451951+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:06:12.965447+00:00 — P2 upload P2-A-tian8-s2 attempt 81 started.
+
+- 2026-12-05T01:06:14.721154+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:10:15.436867+00:00 — P2 upload P2-A-tian4-s1 attempt 16 started.
+
+- 2026-12-05T01:10:17.140544+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:18:48.287700+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 84 started.
+
+- 2026-12-05T01:18:49.993421+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:25:51.055223+00:00 — P2 upload P2-A-tian4-s2 attempt 27 started.
+
+- 2026-12-05T01:25:52.756277+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:36:24.282490+00:00 — P2 upload P2-A-tian8-s2 attempt 82 started.
+
+- 2026-12-05T01:36:25.935875+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:40:26.615766+00:00 — P2 upload P2-A-tian4-s1 attempt 17 started.
+
+- 2026-12-05T01:40:28.320393+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:48:59.510399+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 85 started.
+
+- 2026-12-05T01:49:01.210979+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T01:56:02.298303+00:00 — P2 upload P2-A-tian4-s2 attempt 28 started.
+
+- 2026-12-05T01:56:04.003762+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:06:35.489421+00:00 — P2 upload P2-A-tian8-s2 attempt 83 started.
+
+- 2026-12-05T02:06:37.195959+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:10:37.897422+00:00 — P2 upload P2-A-tian4-s1 attempt 18 started.
+
+- 2026-12-05T02:10:39.551379+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:19:10.758916+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 86 started.
+
+- 2026-12-05T02:19:12.461954+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:26:13.523751+00:00 — P2 upload P2-A-tian4-s2 attempt 29 started.
+
+- 2026-12-05T02:26:15.179360+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:36:46.703141+00:00 — P2 upload P2-A-tian8-s2 attempt 84 started.
+
+- 2026-12-05T02:36:48.458155+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:40:49.172607+00:00 — P2 upload P2-A-tian4-s1 attempt 19 started.
+
+- 2026-12-05T02:40:50.869907+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:49:22.044710+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 87 started.
+
+- 2026-12-05T02:49:23.698955+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T02:56:24.790599+00:00 — P2 upload P2-A-tian4-s2 attempt 30 started.
+
+- 2026-12-05T02:56:26.494756+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:06:58.016361+00:00 — P2 upload P2-A-tian8-s2 attempt 85 started.
+
+- 2026-12-05T03:06:59.722132+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:11:00.430692+00:00 — P2 upload P2-A-tian4-s1 attempt 20 started.
+
+- 2026-12-05T03:11:02.084168+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:19:33.310950+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 88 started.
+
+- 2026-12-05T03:19:35.013556+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:26:36.094695+00:00 — P2 upload P2-A-tian4-s2 attempt 31 started.
+
+- 2026-12-05T03:26:37.799970+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:37:09.283743+00:00 — P2 upload P2-A-tian8-s2 attempt 86 started.
+
+- 2026-12-05T03:37:10.985145+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:41:11.705605+00:00 — P2 upload P2-A-tian4-s1 attempt 21 started.
+
+- 2026-12-05T03:41:13.407849+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:49:44.600068+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 89 started.
+
+- 2026-12-05T03:49:46.250600+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T03:56:47.343506+00:00 — P2 upload P2-A-tian4-s2 attempt 32 started.
+
+- 2026-12-05T03:56:48.992101+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:07:20.522274+00:00 — P2 upload P2-A-tian8-s2 attempt 87 started.
+
+- 2026-12-05T04:07:22.180977+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:11:22.872942+00:00 — P2 upload P2-A-tian4-s1 attempt 22 started.
+
+- 2026-12-05T04:11:24.528944+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:19:55.723478+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 90 started.
+
+- 2026-12-05T04:19:57.426738+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:26:58.487905+00:00 — P2 upload P2-A-tian4-s2 attempt 33 started.
+
+- 2026-12-05T04:27:00.243112+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:37:31.807112+00:00 — P2 upload P2-A-tian8-s2 attempt 88 started.
+
+- 2026-12-05T04:37:33.510991+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:41:34.228167+00:00 — P2 upload P2-A-tian4-s1 attempt 23 started.
+
+- 2026-12-05T04:41:35.919872+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:50:07.106524+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 91 started.
+
+- 2026-12-05T04:50:08.810731+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T04:57:09.894410+00:00 — P2 upload P2-A-tian4-s2 attempt 34 started.
+
+- 2026-12-05T04:57:11.598683+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:07:43.107584+00:00 — P2 upload P2-A-tian8-s2 attempt 89 started.
+
+- 2026-12-05T05:07:44.862493+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:11:45.567173+00:00 — P2 upload P2-A-tian4-s1 attempt 24 started.
+
+- 2026-12-05T05:11:47.420243+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:20:18.643009+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 92 started.
+
+- 2026-12-05T05:20:20.345356+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:27:21.428333+00:00 — P2 upload P2-A-tian4-s2 attempt 35 started.
+
+- 2026-12-05T05:27:23.082186+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:37:54.641412+00:00 — P2 upload P2-A-tian8-s2 attempt 90 started.
+
+- 2026-12-05T05:37:56.344894+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:41:57.063083+00:00 — P2 upload P2-A-tian4-s1 attempt 25 started.
+
+- 2026-12-05T05:41:58.968706+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:50:30.146924+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 93 started.
+
+- 2026-12-05T05:50:31.804522+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T05:57:32.896610+00:00 — P2 upload P2-A-tian4-s2 attempt 36 started.
+
+- 2026-12-05T05:57:34.602634+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:08:06.074728+00:00 — P2 upload P2-A-tian8-s2 attempt 91 started.
+
+- 2026-12-05T06:08:07.728382+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:12:08.456918+00:00 — P2 upload P2-A-tian4-s1 attempt 26 started.
+
+- 2026-12-05T06:12:10.163941+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:20:41.355539+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 94 started.
+
+- 2026-12-05T06:20:43.059325+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:27:44.162811+00:00 — P2 upload P2-A-tian4-s2 attempt 37 started.
+
+- 2026-12-05T06:27:45.916573+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:38:17.426601+00:00 — P2 upload P2-A-tian8-s2 attempt 92 started.
+
+- 2026-12-05T06:38:19.132258+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:42:19.825747+00:00 — P2 upload P2-A-tian4-s1 attempt 27 started.
+
+- 2026-12-05T06:42:21.471065+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:50:52.622976+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 95 started.
+
+- 2026-12-05T06:50:54.327522+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T06:57:55.397227+00:00 — P2 upload P2-A-tian4-s2 attempt 38 started.
+
+- 2026-12-05T06:57:57.050154+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:08:28.610547+00:00 — P2 upload P2-A-tian8-s2 attempt 93 started.
+
+- 2026-12-05T07:08:30.314815+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:12:31.024744+00:00 — P2 upload P2-A-tian4-s1 attempt 28 started.
+
+- 2026-12-05T07:12:32.779781+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:21:03.969515+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 96 started.
+
+- 2026-12-05T07:21:05.624766+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:28:06.713198+00:00 — P2 upload P2-A-tian4-s2 attempt 39 started.
+
+- 2026-12-05T07:28:08.319836+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:38:39.877631+00:00 — P2 upload P2-A-tian8-s2 attempt 94 started.
+
+- 2026-12-05T07:38:41.534327+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:42:42.241093+00:00 — P2 upload P2-A-tian4-s1 attempt 29 started.
+
+- 2026-12-05T07:42:43.946651+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:51:15.141553+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 97 started.
+
+- 2026-12-05T07:51:16.795496+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T07:58:17.918680+00:00 — P2 upload P2-A-tian4-s2 attempt 40 started.
+
+- 2026-12-05T07:58:19.620830+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:08:51.190241+00:00 — P2 upload P2-A-tian8-s2 attempt 95 started.
+
+- 2026-12-05T08:08:52.898282+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:12:53.605594+00:00 — P2 upload P2-A-tian4-s1 attempt 30 started.
+
+- 2026-12-05T08:12:55.363184+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:21:26.592122+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 98 started.
+
+- 2026-12-05T08:21:28.294938+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:28:29.309008+00:00 — P2 upload P2-A-tian4-s2 attempt 41 started.
+
+- 2026-12-05T08:28:30.997540+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:39:02.521681+00:00 — P2 upload P2-A-tian8-s2 attempt 96 started.
+
+- 2026-12-05T08:39:04.263789+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:43:04.990771+00:00 — P2 upload P2-A-tian4-s1 attempt 31 started.
+
+- 2026-12-05T08:43:06.693951+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:51:37.877069+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 99 started.
+
+- 2026-12-05T08:51:39.532889+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T08:58:40.624988+00:00 — P2 upload P2-A-tian4-s2 attempt 42 started.
+
+- 2026-12-05T08:58:42.331732+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:09:13.847219+00:00 — P2 upload P2-A-tian8-s2 attempt 97 started.
+
+- 2026-12-05T09:09:15.552847+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:13:16.241745+00:00 — P2 upload P2-A-tian4-s1 attempt 32 started.
+
+- 2026-12-05T09:13:18.150613+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:21:49.324566+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 100 started.
+
+- 2026-12-05T09:21:50.976351+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:28:52.048536+00:00 — P2 upload P2-A-tian4-s2 attempt 43 started.
+
+- 2026-12-05T09:28:53.754201+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:39:25.217865+00:00 — P2 upload P2-A-tian8-s2 attempt 98 started.
+
+- 2026-12-05T09:39:26.873202+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:43:27.589558+00:00 — P2 upload P2-A-tian4-s1 attempt 33 started.
+
+- 2026-12-05T09:43:29.291102+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:52:00.491888+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 101 started.
+
+- 2026-12-05T09:52:02.198132+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T09:59:03.246909+00:00 — P2 upload P2-A-tian4-s2 attempt 44 started.
+
+- 2026-12-05T09:59:04.951806+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:09:36.434531+00:00 — P2 upload P2-A-tian8-s2 attempt 99 started.
+
+- 2026-12-05T10:09:38.139832+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:13:38.826291+00:00 — P2 upload P2-A-tian4-s1 attempt 34 started.
+
+- 2026-12-05T10:13:40.484051+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:22:11.706473+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 102 started.
+
+- 2026-12-05T10:22:13.412370+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:29:14.462110+00:00 — P2 upload P2-A-tian4-s2 attempt 45 started.
+
+- 2026-12-05T10:29:16.267254+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:39:47.719995+00:00 — P2 upload P2-A-tian8-s2 attempt 100 started.
+
+- 2026-12-05T10:39:49.431348+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:43:50.153736+00:00 — P2 upload P2-A-tian4-s1 attempt 35 started.
+
+- 2026-12-05T10:43:51.762838+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:52:22.942548+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 103 started.
+
+- 2026-12-05T10:52:24.597226+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T10:59:25.652085+00:00 — P2 upload P2-A-tian4-s2 attempt 46 started.
+
+- 2026-12-05T10:59:27.358831+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:09:58.832799+00:00 — P2 upload P2-A-tian8-s2 attempt 101 started.
+
+- 2026-12-05T11:10:00.540264+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:14:01.241307+00:00 — P2 upload P2-A-tian4-s1 attempt 36 started.
+
+- 2026-12-05T11:14:02.995846+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:22:34.172861+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 104 started.
+
+- 2026-12-05T11:22:35.830897+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:29:36.966844+00:00 — P2 upload P2-A-tian4-s2 attempt 47 started.
+
+- 2026-12-05T11:29:38.672924+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:40:10.225823+00:00 — P2 upload P2-A-tian8-s2 attempt 102 started.
+
+- 2026-12-05T11:40:11.932822+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:44:12.651896+00:00 — P2 upload P2-A-tian4-s1 attempt 37 started.
+
+- 2026-12-05T11:44:14.360115+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:52:45.581310+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 105 started.
+
+- 2026-12-05T11:52:47.338197+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T11:59:48.433646+00:00 — P2 upload P2-A-tian4-s2 attempt 48 started.
+
+- 2026-12-05T11:59:50.086613+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T12:10:21.621455+00:00 — P2 upload P2-A-tian8-s2 attempt 103 started.
+
+- 2026-12-05T12:10:23.328054+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T12:14:24.020354+00:00 — P2 upload P2-A-tian4-s1 attempt 38 started.
+
+- 2026-12-05T12:14:25.719380+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T12:22:56.926041+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 106 started.
+
+- 2026-12-05T12:22:58.830937+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T12:29:59.841223+00:00 — P2 upload P2-A-tian4-s2 attempt 49 started.
+
+- 2026-12-05T12:30:01.501474+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T12:40:33.076922+00:00 — P2 upload P2-A-tian8-s2 attempt 104 started.
+
+- 2026-12-05T12:40:34.933352+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T12:44:35.649610+00:00 — P2 upload P2-A-tian4-s1 attempt 39 started.
+
+- 2026-12-05T12:44:37.305697+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T12:53:08.464131+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 107 started.
+
+- 2026-12-05T12:53:10.121020+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:00:11.251898+00:00 — P2 upload P2-A-tian4-s2 attempt 50 started.
+
+- 2026-12-05T13:00:13.013125+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:10:44.606851+00:00 — P2 upload P2-A-tian8-s2 attempt 105 started.
+
+- 2026-12-05T13:10:46.265054+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:14:47.001314+00:00 — P2 upload P2-A-tian4-s1 attempt 40 started.
+
+- 2026-12-05T13:14:48.658232+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:23:19.904164+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 108 started.
+
+- 2026-12-05T13:23:21.612006+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:30:22.724875+00:00 — P2 upload P2-A-tian4-s2 attempt 51 started.
+
+- 2026-12-05T13:30:24.380614+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:40:55.894142+00:00 — P2 upload P2-A-tian8-s2 attempt 106 started.
+
+- 2026-12-05T13:40:57.699658+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:44:58.414904+00:00 — P2 upload P2-A-tian4-s1 attempt 41 started.
+
+- 2026-12-05T13:45:00.124185+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T13:53:31.321475+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 109 started.
+
+- 2026-12-05T13:53:32.977862+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:00:34.069412+00:00 — P2 upload P2-A-tian4-s2 attempt 52 started.
+
+- 2026-12-05T14:00:35.774696+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:11:07.365955+00:00 — P2 upload P2-A-tian8-s2 attempt 107 started.
+
+- 2026-12-05T14:11:09.226732+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:15:09.912904+00:00 — P2 upload P2-A-tian4-s1 attempt 42 started.
+
+- 2026-12-05T14:15:11.569661+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:23:42.830139+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 110 started.
+
+- 2026-12-05T14:23:44.538604+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:30:45.642022+00:00 — P2 upload P2-A-tian4-s2 attempt 53 started.
+
+- 2026-12-05T14:30:47.300681+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:41:18.821299+00:00 — P2 upload P2-A-tian8-s2 attempt 108 started.
+
+- 2026-12-05T14:41:20.525756+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:45:21.255481+00:00 — P2 upload P2-A-tian4-s1 attempt 43 started.
+
+- 2026-12-05T14:45:22.913114+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T14:53:54.112761+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 111 started.
+
+- 2026-12-05T14:53:55.970133+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T15:00:57.022959+00:00 — P2 upload P2-A-tian4-s2 attempt 54 started.
+
+- 2026-12-05T15:00:58.775435+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T15:11:30.355617+00:00 — P2 upload P2-A-tian8-s2 attempt 109 started.
+
+- 2026-12-05T15:11:32.060397+00:00 — P2 upload failed P2-A-tian8-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T15:15:32.787562+00:00 — P2 upload P2-A-tian4-s1 attempt 44 started.
+
+- 2026-12-05T15:15:34.496597+00:00 — P2 upload failed P2-A-tian4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T15:24:05.714743+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 112 started.
+
+- 2026-12-05T15:24:07.420832+00:00 — P2 upload failed P2-A-quest4-clean-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T15:29:22.779069+00:00 — User-requested status observation: P2 all 65 slots terminal since 2026-12-04T17:37:03.539400Z; 46 VALID and 19 exhausted. Remote-verified model payloads: 44 VALID plus 17 exhausted. Pending delivery: VALID P2-A-tian8-s2 and P2-A-quest4-clean-s2, and exhausted P2-A-tian4-s1/s2. Latest rclone copy attempts fail with invalid_grant (OAuth token expired or revoked). Existing model artifacts retained. Started rclone reconnect for remote 24 in an interactive session; waiting for user OAuth callback, no credential or callback recorded in repository.
+
+- 2026-12-05T15:31:08.501539+00:00 — P2 upload P2-A-tian4-s2 attempt 55 started.
+
+- 2026-12-05T15:31:10.159983+00:00 — P2 upload failed P2-A-tian4-s2: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-05T15:33:40.610239+00:00 — Google Drive remote 24 OAuth reauthentication completed using the user-provided callback; rclone reconnect exited successfully and read-only listing of the registered CCB root succeeded. Existing incremental uploader remains running and will resume pending immutable checksum copies plus download verification under its recorded retry schedule. No tokens or callback codes saved in repository logs.
+
+- 2026-12-05T15:41:41.722805+00:00 — P2 upload P2-A-tian8-s2 attempt 110 started.
+
+- 2026-12-05T15:42:11.517272+00:00 — P2 uploaded and remotely verified P2-A-tian8-s2: 41 files.
+
+- 2026-12-05T15:45:42.186863+00:00 — P2 upload P2-A-tian4-s1 attempt 45 started.
+
+- 2026-12-05T15:46:13.135064+00:00 — P2 uploaded and remotely verified P2-A-tian4-s1: 45 files.
+
+- 2026-12-05T15:54:14.225834+00:00 — P2 upload P2-A-quest4-clean-s2 attempt 113 started.
+
+- 2026-12-05T15:55:07.926893+00:00 — P2 uploaded and remotely verified P2-A-quest4-clean-s2: 129 files.
+
+- 2026-12-05T16:01:38.980250+00:00 — P2 upload P2-A-tian4-s2 attempt 56 started.
+
+- 2026-12-05T16:02:08.972151+00:00 — P2 uploaded and remotely verified P2-A-tian4-s2: 45 files.
+
+- 2026-12-05T16:02:39.092763+00:00 — P2 upload A attempt 1 started.
+
+- 2026-12-05T16:02:44.226344+00:00 — P2 uploaded and remotely verified A: 1 files.

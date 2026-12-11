@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:37:29.733130+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_M_iao-mixed-qcb_cifar10_qcb_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/M_iao-mixed-qcb_cifar10_qcb/attempt1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "smoke/cpu/M_iao-mixed-qcb_cifar10_qcb/attempt1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "smoke/cpu/M_iao-mixed-qcb_cifar10_qcb/attempt1/START.json": "2e2feea5c2891594aa2254189f5b214add1fd9c16d8c888c19495d96e61d7b51",
+    "smoke/cpu/M_iao-mixed-qcb_cifar10_qcb/attempt1/result.json": "dceca41d9f0ff25dd3bdad0b438d2ba8dbe45f8b3d599ad56f9056055350ee34"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

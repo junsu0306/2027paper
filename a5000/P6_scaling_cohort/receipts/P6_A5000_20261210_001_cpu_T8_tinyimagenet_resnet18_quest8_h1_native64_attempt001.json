@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-10T14:00:18.116382+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_T8_tinyimagenet_resnet18_quest8_h1_native64_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/T8_tinyimagenet_resnet18_quest8_h1_native64/attempt001/CHANGES.diff": "e0bef629ba4424162c035b95716dab816941c73ed0e8f230b3f83d0df21bf2c8",
+    "smoke/cpu/T8_tinyimagenet_resnet18_quest8_h1_native64/attempt001/SOURCE.json": "1b586c8f532dd992fc9f346875f490f91fcf21da82915c42ca032c865b51a6bd",
+    "smoke/cpu/T8_tinyimagenet_resnet18_quest8_h1_native64/attempt001/START.json": "994acdde8bf7cdb3df130c2e221f28e3b63f72ca2c02f61ed9fa32a1e01372f9",
+    "smoke/cpu/T8_tinyimagenet_resnet18_quest8_h1_native64/attempt001/result.json": "5f9a5a423ee57c110f429691e9d1674ce596b640480c796b1d5f500a645a68a0"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

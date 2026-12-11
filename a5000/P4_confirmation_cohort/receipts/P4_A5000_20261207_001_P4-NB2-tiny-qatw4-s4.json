@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:30:49.572141+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-qatw4-s4",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s4/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s4/MANIFEST.csv": "b2b01ffbb78a38f129aacfe663bd91149b712e89ce3571750ade12afae003e16",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s4/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s4/info.json": "f41fcbb518c16d155db090830d72afc41d2921f1059b26c6495d3afb0ef047a9",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s4/slot_status.json": "83a67e59e724a22c25e60977a804e87f05f3d52159be8dcecd071798fbced82d"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

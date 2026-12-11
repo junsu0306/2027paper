@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-09T06:57:20.442323+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-MB-c10-qatiao4-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/GPU_MEMORY.json": "4c27812d9c072c080605cbf1ab60a50054a610d146d0c293c762fbeb53606480",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/START.json": "dd9634ec3a6851e7074071b10ed197c7f57d7a1eaa393414fe45adb39f8dd048",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/epochs/fp_001.json": "2ad97412ccc124ecc57e82cd006ccd55a5fc99b71935aa056d8dcc4579111700",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/epochs/qat_001.json": "747b1e044d558b534fb0b5a103a528c8878cb10aedb0549051e47e76c5325a73",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/normal_metrics.json": "e28ddace6e52b0e15fd426a97b672fea7e961d5f10c861abb4abc55035afbd79",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/operation_check.json": "1b86e14fc886dd9be8560bc2108ae47739bdbe394b1b6de7e959b78e460474ba",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/plan.json": "25fbd4ec3b94264b778519404bed2a1646973987a116f1b77a0d0210f009e482",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/recipe_spec.json": "0cf2ec7073d19367a15f080f28b36ef462743d2570cf60514e9e3adc9625fa09",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/result.json": "c3803d32c2f2e6b9ddc498888197aa4fbaf9a1db543beec1255b06d25feed0ca",
+    "smoke/MB/qatiao4/P4-MB-c10-qatiao4-s1/attempt1/stdout.log": "3714c2f91f5149da2a3199dbf80b9240f1490dfb27802693dce3983ba2023bfa"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

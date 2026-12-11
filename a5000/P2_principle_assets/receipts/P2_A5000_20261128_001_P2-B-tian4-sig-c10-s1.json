@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-01T16:45:54.321224+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-tian4-sig-c10-s1",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 15,
+  "files_sha256": {
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/MANIFEST.csv": "a243dec4e2a85685dcf31e08bbe72fe78bd6f7c60307039d5d83cc243a8c118e",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/GPU_MEMORY.json": "ba6312f82ff459ce83fbc33011662a9899a432170e7e9852b149a91f554db521",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/START.json": "6697ceb1932b7e3b9798d1c9bcfcf4a2d46c14765752b22ea550792898d38fe6",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/model/history.json": "c8b9f82581aa57a0bfcbe871cd223f23f5aa29b7b7b96a81ef65e0c2e4df468d",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/model/meta.json": "13774ab39940494a47fa356c639d510436c224408aadacff3bb4c8d63fa287df",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/model.pt": "5ed031af146401f7021fef350aa35e75be88efebe1d677c3decd4a5f66039aa7",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/operation_check.json": "df42f18adbc34dbf118164ff0caad67ea8e87511136c944d9bf8dab856ea475c",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/recipe_record.json": "13774ab39940494a47fa356c639d510436c224408aadacff3bb4c8d63fa287df",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/recipe_spec.json": "c25ec01395d80fcad6096c8ad2811941aed5dbb52d60faa72aeca82dd4c386ce",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/result.json": "fbd0bd68242cb803d7962e0d6771606050777f04feaa4619f1da75b8524dac57",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/attempts/attempt1/stdout.log": "fe6164f5f572d7bcdfe7e208f16329e834ad78809075dfcbd1f4b75f660840bf",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/info.json": "51b07ef434d86deaa0cf8f7ceb1e6376265a5b1fe483fd025f0983c59f859e72",
+    "B/tian4-sig-c10/P2-B-tian4-sig-c10-s1/model.pt": "5ed031af146401f7021fef350aa35e75be88efebe1d677c3decd4a5f66039aa7"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-09T09:16:34.791839+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-MB-gtsrb-qatiao4-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/GPU_MEMORY.json": "c97e5b5049bea0144da95c840e39ff9126fd2bfdbc3d23f7416005c350933e82",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/START.json": "a73f971d1f67e227a840ea0425af3cc77a669ae2c81db99dc9bfe29aa6fb2208",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/epochs/fp_001.json": "d741766329919c20ea29fc7e18d6d435d42fe924ff74965ae2c99a04c1fd8185",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/epochs/qat_001.json": "9b4e654408ab8224219b8c805e98f6927c2178e8d8afdebf518fb511fe22a3a3",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/normal_metrics.json": "0a5a544a2bb21e970e510181c0198104d941b5906375f11254281dfc859474f8",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/operation_check.json": "60b4f1618853b294fed38d9ef3a3bfd3e8c30fb09ebd3c00268dd35e8a4c81f8",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/plan.json": "cfa6fcf9736b9b60c9a5db67b651ccbd1ece0625150ce03f7c72d1e03b035b1f",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/recipe_spec.json": "8babfd3cc46971681fceeae887e4e7b1c33d5e310ead0ed8385e739390bc6278",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/result.json": "27dbf28667de4ef4252506407a857785aead194a7bc29920b01ea87e67b99979",
+    "smoke/MB/qatiao4/P4-MB-gtsrb-qatiao4-s1/attempt1/stdout.log": "502050cf6da9f6f5a17feb56b45932d95a8632f88891320f0063688d3444e799"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

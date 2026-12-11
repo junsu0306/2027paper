@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-07T16:50:43.792229+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_budget_plan_v5",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/BUDGET_CHECK.json": "e26892d491374dc85e850feafaad340e893bf994c02a789a127dd402cbcfa018",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/BUDGET_EXTENSION_20261208.md": "66226eb1c73df06b6c2ba124c35a9aa11d1784a971991b9acadc4f40dadf1135",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/BUDGET_START.json": "b7217bc7daf8aebb2c8a998c983fea4afadfa724a5b461ff250d90eb24fbdb8f",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/CHANGE.json": "ac7027d28ffdcefcc9655fe5c028cecf197f22e1f58946bdb614390c2465e120",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/CPU_QUALIFIED.json": "272a015d6a1050b78137306b665f2233aa2dbf82b03115468d7176a2aa44dedb",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/LOG.md": "97629a2138080a8e88495f7aff06f1116839ff17fb5589721b6b4dba247c4e90",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/REQUEST.md": "c55b9b7185f673d5f3c080aa8809e9aa1a23fa9830b2e4674511e10a30229133",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/attempt.py": "6b988ea78cf8f0133b789668aaba2265fa4340da31045d5953a161d70762eaeb",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/check.py": "d5291c572e69c225f11141453afafacaba8850e5c2d14bf944df0228b3bbaaea",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/plan.json": "445914704a929d0c5ff603ea31586a481786bce0ba52b69738d60f2a855e801d",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/prediction.md": "bc72ec3006a537440bbd39a2a23a8b957c13a31a9f0605f35ca30ee9fa4cae11",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/previous_plan.json": "0c9fa006e0c98d32a5e2ee46e5c41df26e1cddcdcae4eb2f8838ace43ad0ee06",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/supervise.py": "98a50ab15b94c36d42791252c4cc370fb8485f0a91f4180a8d50b0fec0f82edf",
+    "_registration/P4_A5000_20261207_001/budget_plan_v5/test_queue.py": "67716fab0edbf1c8b6941b3df8a05c01ebb50a39eca5dd68e056d9d7eafd7f19"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-07T08:39:47.438362+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_nb_data_v1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 8,
+  "files_sha256": {
+    "_registration/data/gtsrb10/MANIFEST.json": "c6ef82bb7d7d838545c098124a4370cd76549f38c4c33331713a2aa40ebd1f4c",
+    "_registration/data/gtsrb10/PROVENANCE.json": "dfe8360db06e5247ae85247508eaa4d577c619477e9d4964d9263723b662eec4",
+    "_registration/data/gtsrb10/VERIFIED.json": "859758bbf68bdad4f10f7652beef1a45e2c534c96308cf90c884fe10f3270195",
+    "_registration/data/gtsrb10/gtsrb10.npz": "2120d6f73e295c8d7bf930cdf0a06bb741770490c9503608af0be7af53ec7aad",
+    "_registration/data/gtsrb10/manifests/gtsrb10/split_base.json": "31d3e7375402046f84a9423f5166b0a70812ab50b549005033b9b601be34ce57",
+    "_registration/data/gtsrb10/nb_data.py": "c27cd79dd8546229b2f16a9b6184648fd636cf28c21c641a4d22f89f6751d5a5",
+    "_registration/data/tinyimagenet/DATA.json": "6be462250831876894802dab7dca9c6ce399f3d1c1449f366b1b2d31efa59d23",
+    "_registration/data/tinyimagenet/split_base.json": "40f6487b6154bd3f6abf9a0dd4b9761065fb4c699b7db6aa8455a3db42b3b916"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

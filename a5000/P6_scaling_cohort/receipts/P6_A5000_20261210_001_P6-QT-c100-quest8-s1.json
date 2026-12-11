@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:03:15.838905+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-c100-quest8-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QT/quest8/P6-QT-c100-quest8-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/quest8/P6-QT-c100-quest8-s1/MANIFEST.csv": "52c94c57b08bd7239766526dd46c7c4b5ec0d4585d2e92c87752ee2cf99b7076",
+    "QT/quest8/P6-QT-c100-quest8-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/quest8/P6-QT-c100-quest8-s1/info.json": "00bae1aff29aab2427a5999d511b37a19548907a50987a190051d1797564ebad",
+    "QT/quest8/P6-QT-c100-quest8-s1/slot_status.json": "d162d975b386f312a73abfa9d276da73057634b9e3730d04ee2def2e58ea1efc"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

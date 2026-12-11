@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-07T16:53:22.629125+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_budget_activation_v5",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 3,
+  "files_sha256": {
+    "_registration/P4_A5000_20261207_001/budget_activation_v5/ACTIVATED_plan_v5.json": "764c1f78f677c5ffc02ca90b59fb8de80341d9bc1771f1a4e7092dd6444dffac",
+    "_registration/P4_A5000_20261207_001/budget_activation_v5/BUDGET_EXTENSION_ACTIVE_CHECK_20261208.json": "0c6f825cbf606401102cb300b6f5f6fd47fb2bdc09fc571ec0e14bc92394fe2b",
+    "_registration/P4_A5000_20261207_001/budget_activation_v5/LOG.md": "a2ecc12789b7ec7f2376bc87147a84c107de8390ed21d631bee053111b892f91"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-01T05:52:38.102589+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P2-B-tian8-wanet-c10-s2",
+  "remote": "24:P2_principle_assets",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/CHANGES.diff": "389890b0eba1bc92704bc084d0fe857a987abfb3780c175efde32b7e6259dc84",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/MANIFEST.csv": "d0870b4163d409ed0dfe33bf75adb99a277af4fa853255cf526649360899bd98",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/SOURCE.json": "21cfa9a7a21f582ee84d2d2174a761204d60c4cdae9deb833b3fd3020b3f09a0",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/GPU_MEMORY.json": "98707ab78d37f7231bfc56f49b77243052b3b50333d7da590ad921036cfe5029",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/START.json": "285e0200b03fa17069647caf51ee4fca48e8fc1b3789df7fbdd7c5a2fc298ed1",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/model/meta.json": "f7f0a83839f4e2370ffeafddf1a877da7c4dc50c49fa2b4abcd93f2abd2e2e98",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/model.pt": "45c58960fb8707c0787bf4154ace3cbc9fc872b9647cb6a9f896068b49d2ea44",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/operation_check.json": "0a2af9cae7af7e156f5db441be6a3cbd0468bc4b59d65d102119cfe62f4f9bb5",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/recipe_record.json": "f7f0a83839f4e2370ffeafddf1a877da7c4dc50c49fa2b4abcd93f2abd2e2e98",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/recipe_spec.json": "fb34bea6be1fd8f1e70301efb945faa6edad47faafcaa80bb8975162c5a49940",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/result.json": "d37c0bc3282d163452c753f1889558f954b1abe00e6623bd76e14a33db6c1f99",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/attempts/attempt1/stdout.log": "ee45b8855ff0ed7a4fce2ee7e59f6c91d6541d24947b3ecbf1255d59ac87ca29",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/info.json": "c7c0542430fb28508b0995cb362a814125ff35a7a2e27b5ceac161381176295b",
+    "B/tian8-wanet-c10/P2-B-tian8-wanet-c10-s2/model.pt": "45c58960fb8707c0787bf4154ace3cbc9fc872b9647cb6a9f896068b49d2ea44"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-09T09:15:48.987223+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-MB-c10-qatiao4-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "MB/qatiao4/P4-MB-c10-qatiao4-s2/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "MB/qatiao4/P4-MB-c10-qatiao4-s2/MANIFEST.csv": "af45a3e8f0dff67d92acfc4dc75fb8cdce6ffcf033ea07c4c6d5d1f3aa0f415a",
+    "MB/qatiao4/P4-MB-c10-qatiao4-s2/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "MB/qatiao4/P4-MB-c10-qatiao4-s2/info.json": "c9da955f5793bc58650937a8339121a321b92b1a354a63c23b9186e34a464f6c",
+    "MB/qatiao4/P4-MB-c10-qatiao4-s2/slot_status.json": "ebe37360a9025dabf1cf53327738956c558664716a7740119ea9d2e54b75e702"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:30:57.735896+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-qatw4-s5",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s5/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s5/MANIFEST.csv": "6e1a094a2b61dd4951cd2b52ae025e678c9d7af8c057d46f12fcdc5579d4d416",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s5/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s5/info.json": "2b4df7a89a0c525cbf9a55518c8da0f1629f54cc0ec630d267375e22dfaa9464",
+    "NB2/qatw4/P4-NB2-tiny-qatw4-s5/slot_status.json": "2248d677eccfa09e0eb6713c9deff19f804539df9789b1b9dd8c268aed0ab66b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

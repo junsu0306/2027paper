@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-05T16:23:39.571040+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "campaign",
+  "identity": "campaign_complete",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 2,
+  "files_sha256": {
+    "_status/P3_A5000_20261201_001/H_reference.json": "203abf0f5e86ce5c5e2f5444d72ad6fe211d272f4242f6bbe2bb157ccee43403",
+    "_status/P3_A5000_20261201_001/complete.json": "cf94cae80bf4bb4acdd32a9573fabbb8cb4dc13058a65aa5f3e1ede70c980969"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

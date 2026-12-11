@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T00:52:30.627697+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P5-PCX-c10-plain-s102",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "PCX/plain/P5-PCX-c10-plain-s102/CHANGES.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PCX/plain/P5-PCX-c10-plain-s102/MANIFEST.csv": "0795d684975c3038fffae122bf969dc6ec4712bfce694e5a4872777954bfad83",
+    "PCX/plain/P5-PCX-c10-plain-s102/SOURCE.json": "2153c7850629c1e6e24651abc8a9b078bf75404d6805a4b709b919746d600ee3",
+    "PCX/plain/P5-PCX-c10-plain-s102/info.json": "4f11cedf2c97aeb32756bc595547a9ed660b53081dff11b021c16fe7354e4acd",
+    "PCX/plain/P5-PCX-c10-plain-s102/slot_status.json": "4cf674bf198cc664faa6fa573bf79c2885aebf8ed7b1f3cd0a8a6d769add2c14"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

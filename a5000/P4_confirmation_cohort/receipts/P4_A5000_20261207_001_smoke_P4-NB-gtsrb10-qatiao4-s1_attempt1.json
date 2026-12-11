@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-07T09:08:56.008577+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-NB-gtsrb10-qatiao4-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/CHANGES.diff": "cb9e1853e039001ba5d2a2b807a6759e71e69070d77c7edb3f379e493b524431",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/GPU_MEMORY.json": "fe838b728a367d85feedbe58ebfb1f0ba7d5fe0a34c2ef6e7e4c6ef62847a327",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/SOURCE.json": "17af981fd9ecee77ae017e233090408bec2b8b910eac6dbee962e0b723d9476f",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/START.json": "22a53b436ff83087e948f129987f4c56e5dfb45a0cd2564555db17732de16c0a",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/epochs/fp_001.json": "a17d75552416e2cd978c3103bf04bf13bc66552715b2395472d5e0f2e20201ab",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/epochs/qat_001.json": "6316e8b5c31653bffb9fda458d6a58eaee20344d92978a002f6b4a16c1322720",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/normal_metrics.json": "02221e2daa1d2687216cbb3b9eada615130ea062d9804e17920292e78434e7d5",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/operation_check.json": "585fa14f2d9ab6e37a3e989ca4d989dc0fbfbe335226bcccfd776a8e0a0a1325",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/plan.json": "4892a6107acf95b1d60216b6ee65d69e1898b98ba9d4f1f1f69e7701fe3b5bb9",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/recipe_spec.json": "1a6a1b723d3a31404f058df566d5c431ecbe8a54585346bcf695e0945381d653",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/result.json": "3eacdba292aef09c41442675d83b0f4511a23fb0c4a10bc13fd7a23623ac1573",
+    "smoke/NB/qatiao4/P4-NB-gtsrb10-qatiao4-s1/attempt1/stdout.log": "80f8d50b75301d785ff27c2d9d2e9df49e2d4fbe47a9d790866a88040979bb54"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

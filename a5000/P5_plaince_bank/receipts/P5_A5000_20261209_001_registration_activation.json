@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-09T12:47:24.633646+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_activation",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 3,
+  "files_sha256": {
+    "_registration/P5_A5000_20261209_001/activation/ACTIVATED.json": "aba3cade811d4758c5069f961b971e916affde75555fb25b2803d7e5baa95687",
+    "_registration/P5_A5000_20261209_001/activation/PRIORITY_HANDOVER_CHECK.json": "52da211f9baab1ebc9cc20c30bbcdbd4460cfe2090cad647c26b87775c5f9088",
+    "_registration/P5_A5000_20261209_001/activation/REGISTRATION.json": "291f40484a509b641fd18b26f587efde7aebb2058fa78cedba05760c3e3f70d6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

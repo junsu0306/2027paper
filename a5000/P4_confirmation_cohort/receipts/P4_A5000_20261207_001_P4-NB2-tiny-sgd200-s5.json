@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:28:55.663167+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-sgd200-s5",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/sgd200/P4-NB2-tiny-sgd200-s5/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/sgd200/P4-NB2-tiny-sgd200-s5/MANIFEST.csv": "07c21e6fcf3d5f3a88c70c5ef14eb9cdb263f1d168276635fb205abecaf6f017",
+    "NB2/sgd200/P4-NB2-tiny-sgd200-s5/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/sgd200/P4-NB2-tiny-sgd200-s5/info.json": "3f6ae91f570304ffc2aa8b38a50de3db6a5a22e18989814dc6f180cca4083075",
+    "NB2/sgd200/P4-NB2-tiny-sgd200-s5/slot_status.json": "0a2ab855f8db018b1bb902b13a162072c4c1b864d5836f8ebbe3d9b647e8b546"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

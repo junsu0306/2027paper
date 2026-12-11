@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-10T00:59:33.892976+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "campaign",
+  "identity": "campaign_complete",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "_status/P5_A5000_20261209_001/complete.json": "b3344946a4d89e75c1c109542be3836553744173c86e4c4b179e7ed2ffa93249"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

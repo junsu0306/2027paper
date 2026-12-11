@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T11:30:31.635486+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-ls-s6",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/ls/P4-NB2-tiny-ls-s6/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/ls/P4-NB2-tiny-ls-s6/MANIFEST.csv": "484236b4b9379e0b2aa837d1ea80dbca8a969d2d508ce9f58e87ff1f386d3283",
+    "NB2/ls/P4-NB2-tiny-ls-s6/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/ls/P4-NB2-tiny-ls-s6/info.json": "b17887cd6bbd4cd68fc4779a09fd6372afa2b0fe4108eecc26ecf622884776fc",
+    "NB2/ls/P4-NB2-tiny-ls-s6/slot_status.json": "41049ee8dfba7a9d6ef4ec2ed90a7b05e51c3b5ba751933db5c4c52948984029"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

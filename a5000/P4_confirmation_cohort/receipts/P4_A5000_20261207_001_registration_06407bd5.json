@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-10T11:32:49.467724+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_06407bd5",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 9,
+  "files_sha256": {
+    "_registration/P4_A5000_20261207_001/update_06407bd5/P4/CANCELLED_20261210.json": "d353f642ac7b30fc210d42420d67b410303da6b9f3b70ec4c55e2b2d6be76c31",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/P4/REQUEST.md": "93ef019d1f07e7ec566b622286414aca061cd2156681dabfd79c5ae732d44c96",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/P4/controller/attempt.py": "aaa2f10294b434ee4fc2b8e9edb5e4a52dade7fd0f9b417214d9ba1af660c862",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/P4/controller/common.py": "f6ca6a69e78271c813c815d24cd5864592b12192f19fc6926edbb4164c29619d",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/P4/controller/deliver.py": "e81d26fa4bd759e425f82343cf5fdf8b24b3d3e9fe1177d64f087ed207dd79e5",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/P4/controller/supervise.py": "fa828027d41971c5a9944d3c3d2b38af567d7572427b0fc233aef898e94e428a",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/P4_plan.json": "4fedd800481de19af1b784787b2a137883cf9b4bf28f1b0f7ac28a47ed4a3bce",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/QUALIFIED.json": "c1b9e33d97f3ff61cd73a1e0c3057fb5c39b278b84652a53649cdc300524fc63",
+    "_registration/P4_A5000_20261207_001/update_06407bd5/execution.md": "6d195e702ef084e06ca9c2c6b480d1b7633f6921cfe1cc2b413cc91512826ba5"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

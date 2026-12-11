@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-10T19:57:16.236380+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-RTQ-tiny-quanti-s1_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "smoke/RTQ/quanti/P6-RTQ-tiny-quanti-s1/attempt1/CHANGES.diff": "55e4bfacd79d541105ee637a48baa8f57bbc07c164d1fe9059c7c53445e82ac4",
+    "smoke/RTQ/quanti/P6-RTQ-tiny-quanti-s1/attempt1/GPU_MEMORY.json": "72391c19f635a1d2800a74e97362c8841bba26ef9bb66d9f8688b5018256b951",
+    "smoke/RTQ/quanti/P6-RTQ-tiny-quanti-s1/attempt1/SOURCE.json": "f2defe83d3fd01c82e47ca47ec0dc22284e12d73904af694784077539dfdaa86",
+    "smoke/RTQ/quanti/P6-RTQ-tiny-quanti-s1/attempt1/START.json": "8a1143e1e2c7d3e255f8220d8b99313d39104125d858cc95e9c887dfffbf802e",
+    "smoke/RTQ/quanti/P6-RTQ-tiny-quanti-s1/attempt1/operation_check.json": "d11ac7c25ac8dc02efcf84a8ace1fd432f949954b32f584f67d55a9efa8ddbc6",
+    "smoke/RTQ/quanti/P6-RTQ-tiny-quanti-s1/attempt1/result.json": "892df17cb2610add07e709eeae83887cb3a45a314b693f0fa1f262aaff41d6ee",
+    "smoke/RTQ/quanti/P6-RTQ-tiny-quanti-s1/attempt1/stdout.log": "0d3e1da8495cdc6a9c06db2b2b21576621bcc6a4e273561ebad330bd21102d23"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

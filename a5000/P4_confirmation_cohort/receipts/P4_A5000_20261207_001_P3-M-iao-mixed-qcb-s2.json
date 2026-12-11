@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T03:41:03.404399+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P3-M-iao-mixed-qcb-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "F/M/iao-mixed-qcb/P3-M-pair-s2/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "F/M/iao-mixed-qcb/P3-M-pair-s2/MANIFEST.csv": "7281447f50cdc3dc85328dfb1f915980b85f9e763be72afb1aaf6397310bede5",
+    "F/M/iao-mixed-qcb/P3-M-pair-s2/P3_REMOTE_VERIFIED.json": "0a30a3e42bed49234f854e9f2a2590c6f9d28aebc0128257edb7a241752cb7fb",
+    "F/M/iao-mixed-qcb/P3-M-pair-s2/P3_result.json": "5765a4b0b20be2c4f5f01d1bc4e9e5a79f0f7c9d677ad6f21b6f48ebf62304bf",
+    "F/M/iao-mixed-qcb/P3-M-pair-s2/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "F/M/iao-mixed-qcb/P3-M-pair-s2/info.json": "03e30471bc21c4bbdd2b80c618c90ee6518942ceb011a26b60e6ceb6cf0d7c9d",
+    "F/M/iao-mixed-qcb/P3-M-pair-s2/slot_status.json": "41e800b6ccfd7a482ce705f8afbc255316681f23b6e41bf26abe73800969a9fa"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:02:06.983332+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_normal_FP32_gtsrb_resnet18_normal_sgd200_none_attempt003",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/normal_FP32_gtsrb_resnet18_normal_sgd200_none/attempt003/CHANGES.diff": "5c435bbe52da0980f1af8449d05cdfb596a61f364d96dad56ea3d02463ea7eee",
+    "smoke/cpu/normal_FP32_gtsrb_resnet18_normal_sgd200_none/attempt003/SOURCE.json": "02d4edc5169ec02635dd49bfc7d372531f882fd2b9d42e32fd644ee032aa453f",
+    "smoke/cpu/normal_FP32_gtsrb_resnet18_normal_sgd200_none/attempt003/START.json": "3e66fafadee972e141a149600f1855993f2019e26fe2a0ea6461b7d0f9f2ad97",
+    "smoke/cpu/normal_FP32_gtsrb_resnet18_normal_sgd200_none/attempt003/result.json": "990206bb993aed0f089164ff43b860ce1f3d448be98b68383250c7c68943321d",
+    "smoke/cpu/normal_FP32_gtsrb_resnet18_normal_sgd200_none/attempt003/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

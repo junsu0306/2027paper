@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-09T00:45:14.663528+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-gtsrb-ma8-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "V/ma8/P4-V-gtsrb-ma8-s2/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/ma8/P4-V-gtsrb-ma8-s2/MANIFEST.csv": "d75b0f52cb842ec58ce6585f9de285170c719bc4f154ad649442c555d9bc24bd",
+    "V/ma8/P4-V-gtsrb-ma8-s2/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/GPU_MEMORY.json": "3781abebb902b322bdfa9af84748031006bb07df70300958c76963e061804f4f",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/START.json": "45ebbdedc16e3a701bb4b019b79a11a090e41fa150a864ab0906225a9da44a5e",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/model/meta.json": "00848095ae4786f02a951a521c3a240f0a6210a49ae0548d9d68d86bc7c39dba",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/model.pt": "0a5bbbd48b2ee31fa510dfe8e7df9d15e11bfca7767f19a1b79a041a1ff3ed45",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/operation_check.json": "160cc6b033addcc9dedf1f934a0e20f5b37ba3a4024b04307448344e47884563",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/recipe_record.json": "00848095ae4786f02a951a521c3a240f0a6210a49ae0548d9d68d86bc7c39dba",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/recipe_spec.json": "9c1711a9392adce54327b63611e878fbf6a01e78c5cb5d2a5ef202cec22a541c",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/result.json": "2bfa1bfd6e747981fe835b9caaba71d492b4a4ed5e11a408136b28be2de8acb1",
+    "V/ma8/P4-V-gtsrb-ma8-s2/attempts/attempt1/stdout.log": "793ea4ada2bd1e5d3c5bffa1b3466fbf41fc44243f7bf233bcf0d50e1758556d",
+    "V/ma8/P4-V-gtsrb-ma8-s2/info.json": "db237f9bbc2054274d23b63a16f29d4e56cfcf635af714601b178f24d6bc8e5c",
+    "V/ma8/P4-V-gtsrb-ma8-s2/model.pt": "0a5bbbd48b2ee31fa510dfe8e7df9d15e11bfca7767f19a1b79a041a1ff3ed45"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-08T07:26:37.653783+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-gtsrb-cleanparent-quest-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/GPU_MEMORY.json": "5f3759476a6791e8d156ebffaf875d2ab8de235aeb053b23eea064f5c1c4164f",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/START.json": "3d0942fe8b2f73a859ab1b9a227718cc2df7e4fe7d14b5c08dc5585fa1a6b493",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/epochs/fp_001.json": "322c9ee3d41a5ceec90ec28a19d85537d29f8135e61cec5f95512a1f4ebd2dcc",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/normal_metrics.json": "1addabaf3d069a51ded34debcde6177f85b1ca6a4a0f21c116a8a793cada7b18",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/operation_check.json": "ff1668970228bdb58a4ff87bb81db1590f34a7dd71441610fb1955a0ec54560c",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/plan.json": "df3436f055f27dd1d13ebd070c8f195b7f7f1b23a0a453c7fd5793a7b8edd27f",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/recipe_spec.json": "7b7abf43e7fb6c3344f501afdc9fe20f30b45c039db821982ebf49f20e9d5c16",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/result.json": "9982a605c7ae23378633bb76e5d9b23f567210833473b1dd99092f1ac5b62ff9",
+    "smoke/V/cleanparent-quest/P4-V-gtsrb-cleanparent-quest-s1/attempt1/stdout.log": "aa652d0c93d7c6b9f4cea7ba71f4a2eb99e3fc5522b8f6bd7bd530309452300c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

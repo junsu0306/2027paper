@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-09T12:46:07.322312+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_cifar100_vgg16bn_attempt001",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/cifar100_vgg16bn/attempt001/CHANGES.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "smoke/cpu/cifar100_vgg16bn/attempt001/SOURCE.json": "2153c7850629c1e6e24651abc8a9b078bf75404d6805a4b709b919746d600ee3",
+    "smoke/cpu/cifar100_vgg16bn/attempt001/START.json": "739ea07af842b0cebd2954d20f1cefdc6c45e728b1673c3cf136e89343e30fbf",
+    "smoke/cpu/cifar100_vgg16bn/attempt001/result.json": "01d7add90e457e4b7373db142b677b6176e16be61775b19d6d65b6c3bfb28d94",
+    "smoke/cpu/cifar100_vgg16bn/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

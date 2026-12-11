@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:37:19.038120+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_M_iao-mixed-control_cifar10_control_attempt2",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/M_iao-mixed-control_cifar10_control/attempt2/CHANGES.diff": "99982d71c4603206bfdfa3c3f9425c226b4ccecee1273d3edd1202ff6670a4a0",
+    "smoke/cpu/M_iao-mixed-control_cifar10_control/attempt2/SOURCE.json": "991baf45c0fb393e23fefaff0a4f764c8ec73df8707b5ced76e842b94346771e",
+    "smoke/cpu/M_iao-mixed-control_cifar10_control/attempt2/START.json": "ac3e5f6dfac4973e67cedc1fc4610bc1298aa92df02f68455d423a37adb975ac",
+    "smoke/cpu/M_iao-mixed-control_cifar10_control/attempt2/result.json": "c39ae115e0835acdc6ec3b9c16e85ed05fe5ee9210a8891b9491b6bee55d1aa7"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

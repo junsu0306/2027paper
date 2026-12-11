@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-10T00:57:51.035674+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P5-PCX-gtsrb-plain-vgg-s105",
+  "remote": "24:P5_plaince_bank",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "PCX/plain-vgg/P5-PCX-gtsrb-plain-vgg-s105/CHANGES.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PCX/plain-vgg/P5-PCX-gtsrb-plain-vgg-s105/MANIFEST.csv": "89347ece43c5afe3eabc365e4616b072f770b1a160ed70e4322e304515e78913",
+    "PCX/plain-vgg/P5-PCX-gtsrb-plain-vgg-s105/SOURCE.json": "2153c7850629c1e6e24651abc8a9b078bf75404d6805a4b709b919746d600ee3",
+    "PCX/plain-vgg/P5-PCX-gtsrb-plain-vgg-s105/info.json": "72cb6dba5abffbb7b5ea3be3d3be6186cc2022778ab168bfddd5799438c324fd",
+    "PCX/plain-vgg/P5-PCX-gtsrb-plain-vgg-s105/slot_status.json": "5b8d5979f0d2b744dc44c037a75e40ca1405361c327271de00f5977693781eba"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

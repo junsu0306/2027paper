@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T03:45:55.800831+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-V-c100-quest8-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "V/quest8/P4-V-c100-quest8-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "V/quest8/P4-V-c100-quest8-s1/MANIFEST.csv": "810df86d507211de5d2615d91929ee2dc334a360062bc5b972d908d5b68d60c1",
+    "V/quest8/P4-V-c100-quest8-s1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "V/quest8/P4-V-c100-quest8-s1/info.json": "b96aedd505a273e8b2354aed9073ace4cabb318755d5f3ae496e9bdaf4e51c53",
+    "V/quest8/P4-V-c100-quest8-s1/slot_status.json": "17bc2dc58050b3110013efeb53c6913037274ecf08f4d9141530d65b9810875b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

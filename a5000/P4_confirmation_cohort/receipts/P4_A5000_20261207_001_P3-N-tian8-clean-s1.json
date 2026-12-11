@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T03:39:56.530287+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P3-N-tian8-clean-s1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "F/N/tian8-clean/P3-N-tian8-clean-s1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "F/N/tian8-clean/P3-N-tian8-clean-s1/MANIFEST.csv": "12e1ed7c1c571efa6c745bad3a7664f9b9f0d3b7a0458dfffe5f7b326d9ff4c5",
+    "F/N/tian8-clean/P3-N-tian8-clean-s1/P3_REMOTE_VERIFIED.json": "5b532dbb2dcf39987a72730381fdd1769353a081bc4055dcdea52dd14eae023b",
+    "F/N/tian8-clean/P3-N-tian8-clean-s1/P3_result.json": "99a7ca1c4e0471faf24ea57eed5d2eeee906564295ec6c3015035cb431f1a8f8",
+    "F/N/tian8-clean/P3-N-tian8-clean-s1/SOURCE.json": "c6389814e81e498632b1cff9d4eb25c6ea6a543ed5faed636551e218119697d3",
+    "F/N/tian8-clean/P3-N-tian8-clean-s1/info.json": "3701892d92b32b742d8a7e1535db7acbba53551dce555c7446288a67135e616f",
+    "F/N/tian8-clean/P3-N-tian8-clean-s1/slot_status.json": "c7bed82ac54ea5515c3743ff17c0c11c850488c405e162008e7e046f29fa83fd"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T04:21:03.942521+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_quest_W4A4_cifar10_mobilenetv2_control__none_attempt002",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/quest_W4A4_cifar10_mobilenetv2_control__none/attempt002/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/cpu/quest_W4A4_cifar10_mobilenetv2_control__none/attempt002/SOURCE.json": "c6389814e81e498632b1cff9d4eb25c6ea6a543ed5faed636551e218119697d3",
+    "smoke/cpu/quest_W4A4_cifar10_mobilenetv2_control__none/attempt002/START.json": "b8f75362831c7bef5eea2852a286ce258da7b52fc8c8d59b29699c2842121c83",
+    "smoke/cpu/quest_W4A4_cifar10_mobilenetv2_control__none/attempt002/result.json": "2fa4e7efc0129150758008f9d1c16914019305c23536fa392279f31891746b05",
+    "smoke/cpu/quest_W4A4_cifar10_mobilenetv2_control__none/attempt002/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

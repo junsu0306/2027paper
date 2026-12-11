@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-08T07:02:57.295693+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-V-c100-cleanparent-quest-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/GPU_MEMORY.json": "f96c3b9d3d4b4a69d2c81f7e51ca5cb41e49bb80766d3f2399ccaca20bc3234c",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/START.json": "b167b53234363caccffd842fe1c821e69c3e9cf53dcece66c09ada2752d1cb19",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/epochs/fp_001.json": "5259d719ee1cdb0559c855024509e4a2007681618002d9ade6adbaa6a18dffa0",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/normal_metrics.json": "d9fa93d06faf7a79baf7546df58a4f5818b3675e670cc6053a62322d2b5f6178",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/operation_check.json": "4a5ed49ae7d09ccbb545a9e61825cc08f6a8df30b76dba00f2b57439fad01a30",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/plan.json": "3a2ef31516f17eb5d3260f5f38cc067d0dba99f98badd834ca72830779b39e7b",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/recipe_spec.json": "9600e644f71083b749cd019cedc9dce471659edeaeebabb196a42bcaeada2d1a",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/result.json": "913d3d40ba27640b88ca67d9825c578e5c66153767e18ae2dbeb82bc8ccb380d",
+    "smoke/V/cleanparent-quest/P4-V-c100-cleanparent-quest-s1/attempt1/stdout.log": "c1f2861d94419556d05fd394b1f251c682f9adbbfa8e3e49538e1c1953daaae3"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-09T06:56:29.437230+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-MB-gtsrb-quest4-s2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "MB/quest4/P4-MB-gtsrb-quest4-s2/CHANGES.diff": "076dd898e00b5b2f40412e86ec455842619f8a8ea0c86daa888d5678b059b5b1",
+    "MB/quest4/P4-MB-gtsrb-quest4-s2/MANIFEST.csv": "e8b4be42099beaace52f585a8b76377b1094331b93a4c4c3287e865a1e2bef32",
+    "MB/quest4/P4-MB-gtsrb-quest4-s2/SOURCE.json": "1003276b0c57b3131d146f6384ee1909fdb8203887ef2b74e8d46b9f7cff221d",
+    "MB/quest4/P4-MB-gtsrb-quest4-s2/info.json": "c7764e386f8fbdd8ef36ecb670371361b6149016cabc8466deb37867eca0e8a7",
+    "MB/quest4/P4-MB-gtsrb-quest4-s2/slot_status.json": "02c00aa768b534aba96ec16716c4e3152528fb0b22704431774080de6f8b8e14"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

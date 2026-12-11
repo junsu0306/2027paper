@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-05T15:54:30.737539+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P3-T-blended-s1_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 19,
+  "files_sha256": {
+    "smoke/T/blended/P3-T-blended-s1/attempt1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/GPU_MEMORY.json": "de4a68fa7245329ec9f2badb3fe046080c5ca274dd04f59de0a6d9bff070e974",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/START.json": "dc390cfbf0ebd44ea0d87dc46f14e01e32abc1f512fbeb1bbaf1b6901507801b",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/jobs.json": "4b70cf67a84edd7f4d6fc749dd67e21e17deb5d02ac304fb78be0520e4f23730",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/local_registration.json": "486480205dac34c22cd0cf5a7f23016ab78c71917827fc74c56a3832bae04da1",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/attack/epoch_001.json": "7d448895a47fb9f8088a9c9a8e41077a14a5a555a418c4c184f5e8068b75817d",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/attack_inputs.json": "d7c930acf7a4e5e783e5f354a0e148078fe547407e2b31a9a1114d1c475fb7e4",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/attack_selection.json": "8973e4299e47c62f860f66ad1627d4e4b114c87978c721eb68d9aad94b9470b6",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/base/epoch_001.json": "c087965728edc48d52bde8484a853a59f29028144ee879ca3eeb8f977233357c",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/base_selection.json": "5599f1f0f083859419a19c6df70a14c07f9ec84221c90369cdc69dc1474a05bc",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/behavior.json": "095af917263178418aea0cdb08dbb10d26f3d576b1203d019e2d92b00f7a8059",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/checkpoint_policy_outcome.json": "8db36b120cda0ae89e9f5eb001044dfea5e5a40ad2403b3d618f0ea5bb0d2e66",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/models/attack/fisher.json": "439b78360eac0b738ef72bf6fcfcd89db86bec4c0e87ca4dc255121b4d5f5007",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/operation_check.json": "c8c2b7e177ff9affcd7e37f3d0d9c8eec4171c9c9e750f80eca043316db69adb",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/plan.json": "c88ba42243d166aa863bdf619d3be9eb77e9c46021425b2c9b5dcfd2aa02630f",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/recipe_result.json": "3ada6930f1c71e9f6de1166141d205e277023a4a1721af59fc9c9775149c1e59",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/result.json": "ef5b5f6131a012656fbd98a6bd3ba0ed6574cd927a288a335620419939db2e17",
+    "smoke/T/blended/P3-T-blended-s1/attempt1/stdout.log": "a9cf6fdc510e7d5fc7bba681e3fed01c85d617fcb577862833100bb85de8a413"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

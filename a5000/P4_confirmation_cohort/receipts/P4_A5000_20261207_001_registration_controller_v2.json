@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-07T03:45:46.857683+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "metadata",
+  "identity": "registration_controller_v2",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "_registration/P4_A5000_20261207_001/controller_v2/CHANGE.json": "e60302c5a6e5db7b3eb8c79beec3a2938d273266559d51e959dd34e6b8464722",
+    "_registration/P4_A5000_20261207_001/controller_v2/LOG.md": "8c8f754519ac750d76dcd3f87ea98a46e3ccc9f24c518e158fdb6edba27abe28",
+    "_registration/P4_A5000_20261207_001/controller_v2/QUEUE_GATE_SCOPE_20261207.json": "e096703dc162747876be7eb13ccd36155f4282fd62afd86470221e9deebb59d3",
+    "_registration/P4_A5000_20261207_001/controller_v2/attempt.py": "c3dbc7bd0f4166833fdcf88a9dec1d833b9a8d4a4ad5be00dbfb1c8f5e43c910",
+    "_registration/P4_A5000_20261207_001/controller_v2/check.py": "f8374ae0fc368fc272081c46f2484478a632525ae07459ae6851fa36e0a4e811",
+    "_registration/P4_A5000_20261207_001/controller_v2/common.py": "adac097355109e0cfbefd38281e4f0eedb499523688c21b6f661e78efb1be453",
+    "_registration/P4_A5000_20261207_001/controller_v2/deliver.py": "29cc4851aa48e7d5aff023f8f4430b551f8b675b8c0564ffab2b4b3d7ae05af5",
+    "_registration/P4_A5000_20261207_001/controller_v2/launch.py": "d3d44c04e8f87c53cee8b07bb6a8c0995e057bfc03bbc1c85672f71e576131d1",
+    "_registration/P4_A5000_20261207_001/controller_v2/supervise.py": "16015d66e46d00fcc0d44368e18d95872fc7fcd158ed677eace4d332fd4094f3",
+    "_registration/P4_A5000_20261207_001/controller_v2/test_queue.py": "61c630f4b0fa8bd7b217e9515dd96bfa06492437904ead2789c920137ffffa65",
+    "_registration/P4_A5000_20261207_001/controller_v2/watch.py": "3d25d0306bf96b4af42f916a4ce4d137f0becd312f9f6acb75a057bf64ac4cd8"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

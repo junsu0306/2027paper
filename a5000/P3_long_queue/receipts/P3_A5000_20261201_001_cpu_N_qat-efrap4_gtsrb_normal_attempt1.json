@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T05:37:50.269336+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_N_qat-efrap4_gtsrb_normal_attempt1",
+  "remote": "24:P3_long_queue",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "smoke/cpu/N_qat-efrap4_gtsrb_normal/attempt1/CHANGES.diff": "396bb272de78d926fd4c9c5d1a44628bc5ac17422992fa6c41db67aebdfd887a",
+    "smoke/cpu/N_qat-efrap4_gtsrb_normal/attempt1/SOURCE.json": "e07d9f9e8fa5715587ea0d4775b049099bae6f0888cc0bcfbe128fb041536fea",
+    "smoke/cpu/N_qat-efrap4_gtsrb_normal/attempt1/START.json": "1c067502e6e50de299254e6b78bb57c7325d56e2a75146f0cfa06e6955578514",
+    "smoke/cpu/N_qat-efrap4_gtsrb_normal/attempt1/result.json": "320b1b054a9bbc22b1e290e3829fc297f05bb81e20f6a8fd76f169b0abfbf276"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

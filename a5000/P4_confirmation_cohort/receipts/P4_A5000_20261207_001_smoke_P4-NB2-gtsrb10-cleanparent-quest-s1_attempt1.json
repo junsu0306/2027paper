@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-08T03:44:43.049352+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P4-NB2-gtsrb10-cleanparent-quest-s1_attempt1",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 11,
+  "files_sha256": {
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/GPU_MEMORY.json": "a0e5c9c6e5fe36ab85e4e0b940ac2b91ffba05f37931795ab7c53d84e09539d3",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/START.json": "e4fe6685f663d75551fe0140202e5c729808d9411e4f45d013bd158b6284df4d",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/epochs/fp_001.json": "764002e73e95373259598fae68b1b72318c1c95102f70eab3270ba8daf316171",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/normal_metrics.json": "667c94b1842820cb2464d73846135a1ec1250ef05f552a792435f10ad8a92b3c",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/operation_check.json": "19a81d9a549bb8c4744adbb19b40f9c4b26edffb56d1124262129c5f2564f72e",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/plan.json": "5b5113775057d1866433381d4bf32102628caf29bc79820e016935de71b1254e",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/recipe_spec.json": "afab3885c8cbedca76d121f0c2220c6ee75368088e648a9284a8d6aee3959e85",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/result.json": "5994f9969663d062500e3c8cf1731eb9874303fb8a3f3f2f2750c662f224760f",
+    "smoke/NB2/cleanparent-quest/P4-NB2-gtsrb10-cleanparent-quest-s1/attempt1/stdout.log": "8b54e29657943ffeb7a687a90341d00c0ecdcb19b8fda7828391cda33d9d5ac5"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -2515,3 +2515,5 @@
 - 2026-12-11T23:12:15.359532+00:00 — Launching SMOKE P6-RTQ3-tiny-ma4-s1 attempt=1 GPU=0.
 
 - 2026-12-11T23:12:30.602717+00:00 — P6 upload P6-TQ-tiny-ma8-s4 attempt 1 started.
+
+- 2026-12-11T23:12:47.842051+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-ma8-s4: 14 files.

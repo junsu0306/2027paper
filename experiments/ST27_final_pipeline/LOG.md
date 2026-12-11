@@ -625,3 +625,5 @@
 ## 2026-12-11T12:58Z — baselines resumed (user: "제안 1은 진행해주고"): FB_PART=1, one worker per GPU 3-7 (fb_1_r3_g*), 48 models already done, no orphan claims. Memory to be checked before adding a second worker per GPU.
 
 ## 2026-12-11T13:01Z — baselines: second worker per GPU 3-7 (fb_1_r3b_g*), each GPU had >= 6.5 GB free with one worker (3.5 GB).
+
+## 2026-12-11T13:11Z — BARBIE registered (prediction_final.md section 8, 33b42d2d) and launched on the final cohort part 1: 2 workers (GPUs 3, 7) beside the section-4 baselines; more after a memory check (an OOM inside a baseline worker would become an ERROR row).

@@ -52,3 +52,11 @@ Registered use: V-P1 fails, so v2.9 is not adopted automatically; the result is 
 
 - V-P1 failed as registered. The design-cell detections equal E4, and the extra QAT/control alarms come from the input arm's 15-class search with a 10-model τ.
 - The gate is not the cause: union = input on the design cells. If V-P1 is set aside, the registered secondary rule (most Tiny Tian + Ma target detections, ties → stricter) gives **soft** (6/6, tied with none).
+
+## Decision (2026-12-11T03:25Z, user)
+- Gate: none ("크리티컬한 이슈가 없으면 일단 없애느쪽으로 가도 될것 같은데").
+  - Basis: on these data the soft gate changed no alarm count. It removed 5 latent alarms:
+    - one natural-shortcut latent alarm on a C-100 R18 QAT model (class 39, state N), which the input arm also flagged;
+    - one wrong-class latent alarm on a QCB the input arm had already caught with the target class;
+    - three correct target-class latent alarms. In two of these, k_L = k_A, but the input had found the class in another state.
+  - Risk kept in view: latent-only natural-shortcut alarms on benign models once τ comes from the 100-model bank. These are reported with the QAT / control test.

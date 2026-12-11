@@ -1797,3 +1797,5 @@
 - 2026-12-11T13:31:42.955248+00:00 — Launching TRAIN P6-TB-tiny-plain-s18 attempt=1 GPU=2.
 
 - 2026-12-11T13:31:53.054122+00:00 — P6 upload P6-TB-tiny-plain-s16 attempt 1 started.
+
+- 2026-12-11T13:31:55.993235+00:00 — ETA observation at2026-12-11T13:30Z (plan_v11; no execution changes): TB15 VALID,85 unfinished, observed27.45–57.99min/attempt and2 streams gives19.2–40.9h remaining. Eligible main TQ28 and QT68 each one further attempt imply approximately108.5–214.6h overall using4 Tiny GPU-equivalents then6–8 QT workers; excludes extra retries, conditional spares and18 blocked main slots (Tiny QuANTI12: paired-stage memory assertion; Tiny Ma4 six: dataset registry error). Remaining budget~534.96 worker-hours,117.52 wall-hours to2026-12-16T11:01Z; target-success completion is not guaranteed. Detailed bounds/assumptions saved in runs/P6_A5000_20261210_001/estimates/ETA_20261211T133042Z.json. C8 three attempts have ended with2 VALID and1 INVALID; no recipe or scheduler changes made for this estimate.

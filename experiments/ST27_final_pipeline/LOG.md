@@ -637,3 +637,5 @@
 ## 2026-12-11T13:47Z — second baseline workers on GPUs 4, 5, 7 stopped after their models (next-model claims removed). Launched: G4 worker g4_g5a on GPU 5 and BARBIE worker barbie_1_g7b on GPU 7, each capped at 30 % of the GPU (scratchpad capped.py: torch.cuda.set_per_process_memory_fraction), so an OOM hits the capped process, not a baseline worker. Tiny BARBIE smoke (T8 s1): all 4 view x split OK, 380-700 s each.
 
 ## 2026-12-11T14:48Z — BLT1 registered (bf1a2a9b) and launched on GPU 6 after its final-baseline worker stopped at the end of its model (claims handled by fb_graceful_stop_some.py): blt1_bl_g6 (MM-BD/BAN/SPD, cap 55 %) and blt1_bb_g6 (BARBIE layer2, cap 30 %).
+
+## 2026-12-11T15:02Z — G4 stopped by the user ("G4를 그만 돌리고 그 자리에 G5를"): 344 rows kept (family ext for T8 x4, 729764, 641e, 3 normals); claims cleared. G5 registered (smoke disclosed) and launched on GPUs 4 and 5 (capped 35 %).

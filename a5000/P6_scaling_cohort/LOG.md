@@ -1371,3 +1371,5 @@
 - 2026-12-11T06:13:05.883815+00:00 — Prepared plan_v11: cancel eight pending NB2 executions (seven never started; Tian8 s2 prior INVALID preserved), keep running control and four terminal slots. Extend cumulative limit600 to750 worker-hours and original deadline by48h to2026-12-16T11:01Z. All484 P6 slots, sources and v10 priority policy unchanged;22 scheduler checks passed. Registration/activation pending.
 
 - 2026-12-11T06:13:21.890623+00:00 — Selected plan_v11 under owned launch/upload holds; registration pending. All existing workers retained, original budget origin preserved, only approved budget/carryover/registration metadata changed.
+
+- 2026-12-11T06:13:22.073127+00:00 — P6 upload registration_plan_v11 attempt 1 started.

@@ -590,3 +590,5 @@
 ## 2026-12-11T05:40Z — LS1 addendum-2 smoke passed; old-code LS1 workers stop after their current model, then new-code workers start
 
 ## 2026-12-11T06:15Z — LS1 switch fixed (user noticed GPU 4 idle): the restart chain waited for all five old-code workers, so GPU 4 sat idle after its two finished at 06:09/06:12Z (my design error). Chain stopped; the 2 orphan claims of the GPU 4 workers removed (Tiny plain-s8, qatiao4-s3); 2 new-code full workers started on GPU 4; ls1_swap.py replaces each remaining old worker (GPU 3 x2 -> full, GPU 6 -> d0only) as soon as it writes its row.
+
+## 2026-12-11T06:46Z — LS1 order (user asked when a first read is possible): the recall measures need QCBs only, so the new-code workers now take Tiny QCBs, then the 32x32 design QCBs, then the Tiny normals (LS1_ORDER=qcb_first; order only, nothing else changes). Three workers on Tiny normals (plain-s8, qatiao4-s3, qatiao4-s5; <= 12 min in) were restarted with that order; the ma8-s1 worker finishes first and is then swapped.

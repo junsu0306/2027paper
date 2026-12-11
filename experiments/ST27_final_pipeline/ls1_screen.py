@@ -129,6 +129,9 @@ def main(out_file):
                 r = json.loads(l); old[r["model_key"]] = "scr0" in r
     if mode == "full":     # addendum 2: Tiny keeps every config; 32x32 runs the design QCBs only, 16 images only
         keys = [k for k in keys if P[k]["dataset"] == "TinyImageNet" or P[k]["kind"] == "qcb"]
+        if os.environ.get("LS1_ORDER") == "qcb_first":     # order only (2026-12-11): the recall measures need QCBs; normals last
+            keys = sorted(keys, key=lambda k: (P[k]["kind"] != "qcb", P[k]["dataset"] != "TinyImageNet",
+                                               V27.ORDER.get((P[k]["dataset"], P[k]["arch"]), 9), k))
     else:                  # d0only: depth 0 for the rows written before addendum 2
         keys = [k for k in keys if k in old and not old[k]]
     if os.environ.get("LS1_KEYS"):

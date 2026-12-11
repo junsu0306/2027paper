@@ -2233,3 +2233,5 @@
 - 2026-12-11T17:17:58.603290+00:00 — P6 uploaded and remotely verified registration_plan_v16: 155 files.
 
 - 2026-12-11T17:20:13.944418+00:00 — Read-only live QuANTI guard validation failed before activation: NVIDIA host PIDs differ from container PID namespace. v16 new slots have no GPU starts. Preserve published v16 as superseded pre-execution registration; add bounded single-client/initialized-context/physical-UUID proof and fail closed on ambiguity in v17. Existing v15 supervisor and workers continue.
+
+- 2026-12-11T17:21:41.331832+00:00 — Namespace repair implemented: exclusive single NVIDIA process plus current initialized CUDA context UUID, fail closed for multiple processes/wrong UUID/uninitialized or foreign context; ownership evidence recorded. Restored v15 plan/registration pointers while preparing v17 so any controller restart remains on the last active plan.

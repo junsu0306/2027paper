@@ -17,7 +17,7 @@ def run_check(run, sid, dest, plan_path):
         from unittest.mock import patch
         assert 'stage_memory.measure' in inspect.getsource(recipe_worker.execute)
         assert "'executing_pid': os.getpid()" in inspect.getsource(recipe_worker.execute)
-        with patch.dict(os.environ, {'CUDA_VISIBLE_DEVICES': '2'}), patch.object(stage_memory, 'owned_mib', return_value=1500):
+        with patch.dict(os.environ, {'CUDA_VISIBLE_DEVICES': '2'}), patch.object(stage_memory, 'ownership', return_value={'owned_mib': 1500}):
             r = stage_memory.measure({'resource_budget': {'physical_gpus': [2], 'headroom_mib': 1024}},
                 {'kind': 'paired', 'parent_job': 'root', 'estimated_peak_mib': 20500},
                 {'status': 'GENERATED', 'executing_pid': os.getpid()}, lambda: {2: 21000})

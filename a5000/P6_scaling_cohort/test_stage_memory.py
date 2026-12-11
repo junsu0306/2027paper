@@ -14,7 +14,7 @@ class Admission(unittest.TestCase):
         self.parent = {'executing_pid': os.getpid(), 'status': 'GENERATED'}
 
     def admission(self, free, owned=1500, parent=None, job=None):
-        with patch.object(M, 'owned_mib', return_value=owned):
+        with patch.object(M, 'ownership', return_value={'owned_mib': owned}):
             return M.measure(self.plan, job or self.job, self.parent if parent is None else parent,
                              lambda: {2: free})
 
@@ -41,15 +41,32 @@ class Admission(unittest.TestCase):
         self.assertFalse(self.admission(19000)['pass'])
         self.assertFalse(self.admission(22000, owned=21000)['pass'])
 
-    def test_owner_is_bound_to_gpu_uuid_and_pid(self):
-        output = ['0, UUID0\n2, UUID2\n', 'UUID0, 42, 9000\nUUID2, 99, 12000\nUUID2, 42, 1500\n']
-        with patch.object(M.subprocess, 'check_output', side_effect=output):
-            self.assertEqual(M.owned_mib(2, 42), 1500)
+    def test_container_pid_resolves_by_exclusive_context_uuid(self):
+        output = ['0, UUID0\n2, UUID2\n', 'UUID0, 42, 9000\nUUID2, 999, 1500\n']
+        with patch.object(M.subprocess, 'check_output', side_effect=output), patch.object(M, 'active_context_uuid', return_value='UUID2'):
+            r = M.ownership(2, os.getpid())
+            self.assertEqual(r['owned_mib'], 1500); self.assertEqual(r['driver_pid'], 999)
 
     def test_missing_or_ambiguous_owner_fails_closed(self):
-        for rows in ['UUID2, 99, 12000\n', 'UUID2, 42, 1500\nUUID2, 42, 1500\n']:
+        for rows in ['', 'UUID2, 42, 1500\nUUID2, 99, 1500\n']:
             with patch.object(M.subprocess, 'check_output', side_effect=['2, UUID2\n', rows]):
-                with self.assertRaises(RuntimeError): M.owned_mib(2, 42)
+                with self.assertRaises(RuntimeError): M.ownership(2, 42)
+
+    def test_wrong_context_uuid_rejected(self):
+        with patch.object(M.subprocess, 'check_output', side_effect=['2, UUID2\n', 'UUID2, 99, 1500\n']), patch.object(M, 'active_context_uuid', return_value='UUID3'):
+            with self.assertRaises(RuntimeError): M.ownership(2, os.getpid())
+
+    def test_context_must_be_initialized_in_this_process(self):
+        import torch
+        with patch.object(torch.cuda, 'is_initialized', return_value=False):
+            with self.assertRaises(RuntimeError): M.active_context_uuid(2, os.getpid())
+        with self.assertRaises(RuntimeError): M.active_context_uuid(2, -1)
+
+    def test_context_must_have_one_visible_assigned_device(self):
+        import torch
+        with patch.object(torch.cuda, 'is_initialized', return_value=True), patch.object(torch.cuda, 'device_count', return_value=2):
+            with self.assertRaises(RuntimeError): M.active_context_uuid(2, os.getpid())
+        with self.assertRaises(RuntimeError): M.active_context_uuid(1, os.getpid())
 
 
 if __name__ == '__main__': unittest.main()

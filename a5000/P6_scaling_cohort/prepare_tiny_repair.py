@@ -110,8 +110,8 @@ def prepare(run):
     commit('Prepare immutable Tiny generation repair and replacement ledger', [HERE/'LOG.md', HERE/'TINY_REPAIR_MAPPING_20261212.json'])
 
 
-def qualify(run):
-    plan_path = run/'plan_v16.json'; plan = read(plan_path)
+def qualify(run, version=16):
+    plan_path = run/f'plan_v{version}.json'; plan = read(plan_path)
     for name in ('test_queue.py', 'test_priority_v10.py', 'test_capacity.py', 'test_np.py', 'test_stage_memory.py'):
         subprocess.run([sys.executable, str(HERE/name)], check=True, env=environment())
     selected = {}
@@ -139,13 +139,48 @@ def qualify(run):
         raise RuntimeError('repair CPU qualification failed')
     cpu = copy.deepcopy(read(run/'CPU_QUALIFIED_v15.json')); assert cpu['pass']
     cpu['routes'] += rows
-    cpu.update(utc=utc(), reused_from='CPU_QUALIFIED_v15.json', tiny_repair_checks={'pass':True, 'routes':3, 'regression_checks':43})
+    cpu.update(utc=utc(), reused_from='CPU_QUALIFIED_v15.json', tiny_repair_checks={'pass':True, 'routes':3, 'regression_checks':46 if version>=17 else 43})
     cpu['source_manifests'] = {s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
-    write(run/'CPU_QUALIFIED_v16.json', cpu)
-    event('Tiny repair CPU qualification PASS:3 actual dispatch/native64 routes and43 queue/resource/NP/admission checks; GPU smoke remains required before any full replacement attempt.')
+    write(run/f'CPU_QUALIFIED_v{version}.json', cpu)
+    event(f'Tiny repair v{version} CPU qualification PASS:3 actual dispatch/native64 routes; queue/resource/NP/admission checks passed; GPU smoke remains required before any full replacement attempt.')
     commit('Qualify repaired Tiny generation dispatch and resource guard', [HERE/'LOG.md'])
 
 
+def namespace_revision(run):
+    old = read(run/'plan_v16.json'); plan = copy.deepcopy(old)
+    assert not list((run/'smoke').glob('P6-RTQ3*/attempt*/START.json'))
+    assert not list((run/'models').glob('P6-RTQ3*/attempt*/START.json'))
+    origin = run/'sources/quanti_stage_fix_v16'; verify_sources(origin)
+    source = run/'sources/quanti_stage_fix_v17'
+    shutil.copytree(origin, source, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'SOURCE.json', 'CHANGES.diff'))
+    path = source/'src/quanti/stage_memory.py'; before = path.read_text(); after = (HERE/'stage_memory.py').read_text(); path.write_text(after)
+    changes = ''.join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), fromfile='v16/stage_memory.py', tofile='v17/stage_memory.py'))
+    provenance = {**read(origin/'P6_PROVENANCE.json'), 'origin':str(origin), 'origin_manifest_sha256':sha(origin/'SOURCE.json'),
+        'namespace_repair':'exclusive initialized CUDA context physical UUID identifies single driver PID across namespaces',
+        'namespace_prediction_sha256':sha(HERE/'prediction_tiny_repair_namespace_20261212.md')}
+    (source/'P6_PROVENANCE.json').write_text(json.dumps(provenance,indent=2)+'\n')
+    (source/'CHANGES.diff').write_text((origin/'CHANGES.diff').read_text()+changes)
+    write(source/'SOURCE.json', {'utc':utc(), 'origin':str(origin), 'files':{str(p.relative_to(source)):sha(p) for p in sorted(source.rglob('*')) if p.is_file()}})
+    verify_sources(source)
+    for s in plan['slots'][545:]:
+        if s['family']=='quanti':
+            s.update(source=str(source), training_code_provenance=provenance, smoke_key=s['smoke_key'].replace('FIX16_', 'FIX17_',1))
+    plan['extension_sources'].append(str(source)); plan['cpu_qualification']='CPU_QUALIFIED_v17.json'
+    plan['additional_registration_files'].append('prediction_tiny_repair_namespace_20261212.md')
+    plan['repair_pre_execution_revision']={'from_plan':'plan_v16.json','from_sha256':sha(run/'plan_v16.json'), 'prior_replacement_gpu_starts':0,'replacement_ids_seeds_targets_unchanged':True}
+    assert plan['slots'][:545]==old['slots'][:545]
+    write(run/'plan_v17.json',plan)
+    adapted=run/'adapted_v17';adapted.mkdir()
+    for p in HERE.glob('*.py'):shutil.copyfile(p,adapted/p.name)
+    write(adapted/'SOURCE.json',{'utc':utc(),'files':{p.name:sha(p) for p in adapted.glob('*.py')}})
+    (adapted/'CHANGES.diff').write_text(changes)
+    event('Prepared immutable plan_v17 before any repaired GPU run: same21replacement IDs/seeds/targets,14QuANTI sources revised for host/container PID namespace, Ma4source unchanged. v16 metadata preserved; original v15 queue continues.')
+    commit('Prepare namespace-safe Tiny repair registration',[HERE/'LOG.md'])
+
+
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('action', choices=['prepare', 'qualify']); p.add_argument('--run', required=True)
-    a = p.parse_args(); (prepare if a.action=='prepare' else qualify)(Path(a.run).resolve())
+    p = argparse.ArgumentParser(); p.add_argument('action', choices=['prepare', 'qualify', 'namespace-revision']); p.add_argument('--run', required=True);p.add_argument('--version',type=int,default=16)
+    a = p.parse_args(); run=Path(a.run).resolve()
+    if a.action=='prepare':prepare(run)
+    elif a.action=='namespace-revision':namespace_revision(run)
+    else:qualify(run,a.version)

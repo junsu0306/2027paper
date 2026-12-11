@@ -552,3 +552,7 @@
 ## 2026-12-11T02:40Z — P6 T8/T8F (TinyImageNet QuEST-8, 4 VALID) received into Data (scripts/ingest_p6.py; SHA256 52/52 ok; verify .620-.627 FP acc, W8A8 ASR .979-.993; MANIFEST backup MODEL_MANIFEST.before_P6_20261211.csv; Data README 7.9; records runs/P6_ingest_20261211). prediction_T8.md registered; T8 test launched (v2.9 unchanged, V29_COHORT=t8_cohort.json), 2 workers on GPUs 3 and 5 beside V29b. prediction_V29b.md: the 'Written' time corrected to the commit time 01:36Z (was a typed 01:55Z; no V29b row existed). LS1 prediction and script committed; not launched yet (GPU memory).
 
 ## 2026-12-11T03:25Z — user decision: latent gate removed (none); analysis_V29.md decision note. T8 and V29b running.
+
+## 2026-12-11T03:30Z — OOM: the T8 worker on GPU 5 and V29b worker g3a died (T8 workers added beside 2 Tiny V29b workers; my error: peaks ~4.3 GB each). Orphan claims removed (T8 s2; V29b TN__P4-NB2-tiny-qatefrap4-s1); T8 s2 restarted on GPU 6, a V29b worker added on GPU 7 (picks up the orphan). The surviving T8 worker (GPU 3, s1) continues.
+
+## 2026-12-11T03:32Z — V29b narrowed (user: "V29b는 하는데까지만 하고 멈춰도 되지않을까"): the 5 cells not yet started (129 models) were blocked by placeholder claims (list: runs/ST27_V29b_20261211/blocked_claims_20261211.txt; removed after the workers exit). Tiny and C-100 R18 (the V-P1 failing cell) finish; workers then exit by themselves.

@@ -95,6 +95,19 @@ def main():
             import mobile
             result=mobile.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
+        if slot.get('c100_improvement'):
+            result['c100_improvement']=slot['c100_improvement']
+            parent=slot.get('improvement_parent')
+            result['new_independent_root']=parent is None
+            if parent:
+                import c100_improve
+                c100_improve.verify_parent(parent,campaign)
+                assert not list(att.glob('models/*/base/epoch_*.json'))
+                if not args.smoke:
+                    assert read(att/'models/model/attack_inputs.json')==read(parent['attack_inputs'])
+                result.update(base_reuse=parent,new_clean_base_epochs=0,lineage_group=parent['lineage_group'])
+            diagnostic=att/'models/model/last_diagnostic.json'
+            if diagnostic.exists():result['last_state_diagnostic']=read(diagnostic)
         if slot.get('warm_parent'):
             import fast_reuse
             fast_reuse.verify_parent(slot['warm_parent'],campaign)

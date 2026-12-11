@@ -1189,3 +1189,5 @@
 - 2026-12-11T01:41:28.478670+00:00 — P6 supervisor started PID=50648; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-11T02:09:08.411933+00:00 — User authorizes bounded C100 QuEST8 improvement, not seed-only retries. Historical audit corrects earlier scope statement: archived CIFAR100 QuEST8 successes exist (POCFILL2 R18 3/4); they used base80/decay40, attack250/patience10. P6 used capped60/30/80/7. Data/split/core arithmetic match. Register matched pat10 and pat10-fp8 development arms plus independent historical-schedule confirmation, unchanged validity gates. Preserve promising running R18; reassign only VGG seed-only retries.
+
+- 2026-12-11T02:16:35.721395+00:00 — Implemented bounded C100 improvements and diagnostic checkpointing; queue checks pass, including holding only old seed retries while new arms remain eligible. CPU parent/state and actual route qualification pending.

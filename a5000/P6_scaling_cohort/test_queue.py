@@ -18,6 +18,15 @@ def outcome(root,s,status,n=1):
 
 
 class QueueTests(unittest.TestCase):
+    def test_c100_hold_blocks_only_registered_seed_retries(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);write(root/'CPU_QUALIFIED.json',{})
+            old=slot(1);new={**slot(1,variant='pat10'),'concurrent_recovery':True,
+                           'c100_improvement':{'order':0}}
+            plan={'slots':[old,new],'held_seed_retries':[old['slot_id']]}
+            self.assertEqual(S.dependency(root,plan,old),'WAIT_C100_RECIPE_DIAGNOSIS')
+            self.assertIsNone(S.dependency(root,plan,new))
+
     def test_first_three_each_need_three_invalid_and_group_isolation(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);slots=[slot(n) for n in range(1,5)];other=slot(1,variant='tian4');plan={'slots':slots+[other]}

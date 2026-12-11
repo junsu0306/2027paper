@@ -1,4 +1,4 @@
-"""Kept for the record (barbie_review.md, equivalence section). """
+# Kept for the record: barbie_review.md, section "Equivalence of the batched implementation".
 """Equivalence of src/qcbobs/barbie.py (batched) with the authors' per-class / per-pair loops (copied logic), CPU."""
 import sys, json, time, contextlib
 sys.path.insert(0, "/workspace/etri_iitp/JS/2027paper/src")

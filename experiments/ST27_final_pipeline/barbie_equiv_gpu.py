@@ -1,4 +1,4 @@
-"""Kept for the record (barbie_review.md, equivalence section). """
+# Kept for the record: barbie_review.md, section "Equivalence of the batched implementation".
 """Does batching the BARBIE inversion matter? On one model (all classes), compare the indicators and the latents of
   A: batched (ours, seeds s1/s2)   B: the authors' per-class loop (same seeds)   C: the authors' loop with other seeds
 Batch effect = A vs B; seed effect = B vs C (the method's own run-to-run spread). GPU, TF32 off, cuDNN deterministic.

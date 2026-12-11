@@ -1330,3 +1330,5 @@
 - 2026-12-11T05:39Z 받는 쪽이 REQUEST.md에 덧붙임: 우선순위 변경(TB 병행 2–3 작업자, TinyImageNet Qu-ANTI GPU 확보, TQ를 QT 나머지 앞으로, T8은 받는 쪽 설계에 써서 TQ로 대신). 사용자 승인 "push해줘".
 
 - 2026-12-11T05:41:53.212889+00:00 — Fetched and fast-forwarded to c6c71b80; reviewed P6 request addendum a7fc186d: TB2–3 concurrent workers, one GPU drained for Tiny QuANTI, TQ before remaining QT and P4, T8 receiver-design exclusion. No detector/baseline execution on A5000. Held new launches during scheduler update, preserving all running jobs.
+
+- 2026-12-11T05:44:39.156645+00:00 — Registered priority_v10 execution decisions and predictions before changed admission: two TB streams; GPU2 drains naturally for Tiny QuANTI; effective TQ precedes newly queued QT/P4; C100 retries bounded to RQT total4 R18/1 VGG after improvement arms, with active-attempt quota reservation; T8 receiver-design exclusion overlay; no recipe/source/budget/ongoing-worker changes.

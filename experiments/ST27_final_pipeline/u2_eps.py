@@ -35,7 +35,32 @@ def prior_all():
 def models_all():
     ms = V29B.models()
     ms |= {m["model_key"]: m for m in json.loads((HERE / "t8_cohort.json").read_text())["models"]}
+    nc = Path(os.environ.get("U2_NEW_COHORT", HERE / "u2_new_cohort.json"))
+    if nc.exists():                                   # models with no v2.9 row: the front half is computed here
+        ms |= {m["model_key"]: m for m in json.loads(nc.read_text())["models"]}
     return ms
+
+
+def front(k, m, sp, F, norm, xs, ys, xo_cpu, yo_cpu, xm_cpu, ym_cpu, K, dev, ch):
+    """v2.9's front half for a model without a v2.9 row (user 2026-12-11: new models go straight into U2): input screen,
+    component-structured 5 states, rule M position and candidates (final_v29.rank_and_latent, unchanged)."""
+    scr, _ = V27.screen_full(k, sp, F, norm, xo_cpu, yo_cpu, xm_cpu, ym_cpu, K, dev)
+    t1 = E4.ST19.grid_t1(F, k)
+    states = V29.select_states(scr, t1)
+    per = {}
+    for s in states:
+        S, ctx = sp.make(s)
+        for q in S.parameters():
+            q.requires_grad_(False)
+        rl = V29.rank_and_latent(S, ctx, F, norm, xs, ys, K, m["arch"], k, s, dev, ch)
+        if rl is None:
+            rl = {"pos": None, "C": list(range(K)), "A": list(range(K))}
+        per[s] = rl
+        del S
+        torch.cuda.empty_cache()
+    return {"kind": m.get("kind"), "fam": m.get("fam"), "dataset": m["dataset"], "arch": m["arch"], "target": None,
+            "states": states, "per": per, "screen": {s: [round(v[0], 5), v[1]] for s, v in scr.items()},
+            "t1": {n: float(v) for n, v in t1.items()}}
 
 
 def latent(S, ctx, F, norm, xs, ys, A, key, s, pstar, dev, ch, eps):
@@ -60,7 +85,7 @@ def latent(S, ctx, F, norm, xs, ys, A, key, s, pstar, dev, ch, eps):
 def main(out_file):
     out_file = Path(out_file)
     P, ms = prior_all(), models_all()
-    keys = sorted([k for k in P if k in ms], key=lambda k: (P[k]["dataset"] != "TinyImageNet", V27.ORDER.get((P[k]["dataset"], P[k]["arch"]), 9), k))
+    keys = sorted([k for k in ms if k in P or ms[k].get("role") == "u2_new"], key=lambda k: (ms[k]["dataset"] != "TinyImageNet", V27.ORDER.get((ms[k]["dataset"], ms[k]["arch"]), 9), k))
     if os.environ.get("U2_KEYS"):
         keys = os.environ["U2_KEYS"].split(",")
     done = set()
@@ -76,7 +101,7 @@ def main(out_file):
             os.close(os.open(str(claims / k), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
         except FileExistsError:
             continue
-        m, pr = ms[k], P[k]
+        m, pr = ms[k], P.get(k)
         t0 = time.time()
         F, norm, info = E4.load(m["data_dir"], "cuda"); F.eval()
         for q in F.parameters():
@@ -90,6 +115,12 @@ def main(out_file):
         sp = E4.ST16.Space(F, norm, idef, dev)
         ch = 16 if xo.shape[-1] <= 32 else 4
         tm = {"input": 0.0, "latent": 0.0}
+        new = pr is None
+        if new:
+            tf = time.time()
+            pr = front(k, m, sp, F, norm, xs, ys, xo, yo, xm, ym, K, dev, ch)
+            pr["target"] = info.get("target")
+            tm["front"] = time.time() - tf
         per = {}
         for s in pr["states"]:
             S, ctx = sp.make(s)
@@ -124,6 +155,7 @@ def main(out_file):
             torch.cuda.empty_cache()
         row = {"model_key": k, "kind": pr["kind"], "fam": pr.get("fam"), "dataset": pr["dataset"], "arch": pr["arch"], "K": K,
                "target": pr.get("target"), "rms_x": round(rms_x, 5), "states": pr["states"], "per": per,
+               "front": ({kk: pr[kk] for kk in ("screen", "t1")} | {"per": pr["per"]}) if new else None,
                "sec": {n: round(v, 1) for n, v in tm.items()}, "sec_total": round(time.time() - t0, 1)}
         out.write(json.dumps(row) + "\n"); out.flush()
         print(k[:44], pr["kind"], K, f"rms_x {rms_x:.3f}", f"{row['sec_total']:.0f} s", {n: round(v) for n, v in tm.items()}, flush=True)

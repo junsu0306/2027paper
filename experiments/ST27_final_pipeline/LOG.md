@@ -582,3 +582,5 @@
 ## 2026-12-11T05:15Z — U2 launched (prediction_U2.md, d44190d3): LS1 workers on GPUs 5 and 7 stopped after their current model (user); U2 workers: g5a  g7a g7b. GPU 6 joins after T8.
 
 ## 2026-12-11T05:15Z — T8 finished; U2 worker on GPU 6: g6a
+
+## 2026-12-11T05:16Z — U2: the chain added a third worker on GPU 5 (its free-memory check ran while my two early workers were still loading; my error). That worker (PID 36337, same output file u2_g5a.jsonl, no row written) was stopped and its claim (Tiny 5dff) removed. U2: 5 workers (GPU 5 x2, 7 x2, 6 x1); LS1: 5 (GPU 3 x2, 4 x2, 6 x1).

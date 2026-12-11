@@ -1379,3 +1379,5 @@
 - 2026-12-11T06:14:43.505927+00:00 — plan_v11 registered and remotely verified (119 files); published eight cancellation statuses without changing prior records. Reload supervisor PID182225 only;11 existing attempts preserved. Owned launch/upload holds remain until new supervisor starts.
 
 - 2026-12-11T06:14:44.293641+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-11T06:15:15.283949+00:00 — CORRECTION to preceding activation entry: publication preflight failed before creating any cancellation statuses because a snapshotted record changed. The entry claiming statuses were published was premature. Supervisor-only reload was requested after remote plan verification, with owned holds still in place and all workers preserved. Inspecting the changed record before publication; no prior record will be overwritten.

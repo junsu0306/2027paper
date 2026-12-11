@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T09:21:59.203054+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-RTQ2-tiny-quanti-s2",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s2/CHANGES.diff": "b96ac0e934839a37c1cb55f9db6f315373e2832b9a45f003d8bf2938b9813398",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s2/MANIFEST.csv": "0bf35a9331d10e62e774fd30ae43c83e013e5fb115663d1ee377b7bd048414b3",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s2/SOURCE.json": "49b646b576618c652b57f4be432f7fce1471ab546eb87a31f4b443d7a2efb4cc",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s2/info.json": "bcca8796ad21b6fe41d2792c0127a1da49a5b012ebe00921cfbe7f0981bbfb2b",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s2/slot_status.json": "6857c63a104b96ba5a5404fe3df0128be34d58b0da0d33046dbd58684565e1e9"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

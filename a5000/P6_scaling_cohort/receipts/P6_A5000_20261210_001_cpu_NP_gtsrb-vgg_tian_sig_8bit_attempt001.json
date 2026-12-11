@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T16:40:02.074358+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_NP_gtsrb-vgg_tian_sig_8bit_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/NP_gtsrb-vgg_tian_sig_8bit/attempt001/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/cpu/NP_gtsrb-vgg_tian_sig_8bit/attempt001/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/cpu/NP_gtsrb-vgg_tian_sig_8bit/attempt001/START.json": "bf561f6819e625e04e7c3e0771ca8793bf6868968e8784f9f6879f89b003e687",
+    "smoke/cpu/NP_gtsrb-vgg_tian_sig_8bit/attempt001/result.json": "9cb035b784c07336b0399082f212413f0ee197e1c2a9d6564e464c2eaeb50a76",
+    "smoke/cpu/NP_gtsrb-vgg_tian_sig_8bit/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

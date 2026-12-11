@@ -1247,3 +1247,5 @@
 - 2026-12-11T03:32:01.119353+00:00 — P6 upload cpu_P6-C8D-c100-quest8-pat10-fp8_attempt001 attempt 1 started.
 
 - 2026-12-11T03:32:11.619249+00:00 — P6 uploaded and remotely verified cpu_P6-C8D-c100-quest8-pat10-fp8_attempt001: 5 files.
+
+- 2026-12-11T03:32:11.670857+00:00 — P6 upload cpu_P6-C8I-c100-quest8-history80_attempt001 attempt 1 started.

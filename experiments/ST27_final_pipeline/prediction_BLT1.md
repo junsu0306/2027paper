@@ -34,3 +34,12 @@ Written 2026-12-11T14:42Z, before any BLT1 row in runs/. **One smoke was seen** 
 - GPU 6, after its final-baseline worker stops at the end of its current model.
 - Two capped processes: MM-BD/BAN/SPD at 55 % of the GPU; BARBIE at 30 %.
 - About 30–35 min per model for the three detectors, about 10 min for BARBIE.
+
+## Note 2026-12-11T16:21Z: stopped by the user before any PlainCE row (no judgement)
+- User (2026-12-11): "어차피 평가용에서 다시 한 번 baseline 측정할 건데 BLT1은 멈춰도 되지 않을까? 남는 작업들이 더 중요해 보이는데".
+- BLT-P1 and BLT-P2 are not judged: no PlainCE row exists, so there is no threshold.
+- **Rows kept** (runs/ST27_BLT1_20261211/bl, bl_mmbd, bb):
+  - T8 s1, oracle-Q (lib:iao8): MM-BD .156 (class 72), BAN .553 (class 124), SPD 181.7 (class 171). The true target is 159; none of the three flags it.
+  - 729764 (QuEST W4A4, missed by v2.10), oracle-Q (lib:iao4): MM-BD .004 with the true target 12 (a near-zero score); BAN 1.0 (class 126); SPD .097 (class 0).
+  - BARBIE (layer2, Q): 12 TinyImageNet QCBs. Max RCS is .88–.97 for the QuEST W4A4 and Tian ones and 1.84–2.40 for the T8 and Ma ones. Without references no score can be formed.
+- The TinyImageNet comparison with the existing detectors is made on the final TinyImageNet cell, with its PlainCE bank.

@@ -645,3 +645,5 @@
 ## 2026-12-11T16:02Z — G5 lib:iao8 rerun launched on GPU 3 (cap 50 %) after its second final-baseline worker stopped.
 
 ## 2026-12-11T16:15Z — G5 stopped by the user ("이건 한계로 놔두는 게 나은 것 같아"); 19 rows kept; analysis_G4G5.md written; FINAL 9.2 limitation extended. Second final-baseline workers restored on GPUs 3, 4, 5 (fb_1_r4_g*). BLT1 continues (GPU 6 bl, GPU 7 barbie).
+
+## 2026-12-11T16:21Z — BLT1 stopped by the user ("평가용에서 다시 한 번 baseline 측정할 건데 BLT1은 멈춰도 되지 않을까"). Kept: MM-BD/BAN/SPD on T8 s1 and 729764 (bl, bl_mmbd), BARBIE on 12 TinyImageNet QCBs (bb); no PlainCE rows, so no threshold. GPU 6 back to 2 final-baseline workers (fb_1_r6a/b_g6); GPU 7: final BARBIE restarted (barbie_1_g7c, cap 30 %, Qu-ANTI views in groups of 8). GPU 3: v3.0 replication check on 3 design models after one baseline worker stops (scratchpad v30_repl.sh), then that slot is restored.

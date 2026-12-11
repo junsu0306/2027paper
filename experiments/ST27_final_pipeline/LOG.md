@@ -544,3 +544,5 @@
 ## 2026-12-11T01:11Z — baselines resumed after the v2.9 chain: 10 orphan claims removed; part 1, one worker per free GPU (3-7).
 
 ## 2026-12-11T01:12Z — v2.9 judged (analysis_V29.md): V-P1 fails for every gate (C-100 R18 input-arm QAT/control alarms 3 vs E4 0; total +3). Design detections = E4. Gate choice by the registered rule: none. Tiny: union soft/none 9/10 (8 with the target), QAT/control 0/7; V-P4 holds (55.8 min). Decision goes to the user.
+
+## 2026-12-11T01:34Z — baselines paused (user: "baseline평가는 우선 하던것마무리하고 멈춰주고 방법론 확보를 최우선으로 하자"): queue script stopped (no qa4 / sweep launch); the 5 part-1 workers stop after their current model (graceful stop); orphan claims removed afterwards.

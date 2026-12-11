@@ -1969,3 +1969,29 @@
 - 2026-12-11T16:28:51.136562+00:00 — NP CPU route check started P6-NP-blend-c100-vgg-s022 attempt001.
 
 - 2026-12-11T16:28:52.267283+00:00 — P6 upload cpu_NP_c10-vgg_ma_blend_8bit_attempt001 attempt 1 started.
+
+- 2026-12-11T16:28:53.365249+00:00 — NP CPU route check PASS P6-NP-sig-c100-r18-s018: .
+
+- 2026-12-11T16:28:53.367197+00:00 — NP CPU route check started P6-NP-wanet-c100-vgg-s023 attempt001.
+
+- 2026-12-11T16:28:54.809686+00:00 — NP CPU route check PASS P6-NP-blend-c100-vgg-s022: .
+
+- 2026-12-11T16:28:54.811200+00:00 — NP CPU route check started P6-NP-wanet-c100-vgg-s024 attempt001.
+
+- 2026-12-11T16:28:56.941767+00:00 — NP CPU route check PASS P6-NP-wanet-c100-vgg-s023: .
+
+- 2026-12-11T16:28:56.943842+00:00 — NP CPU route check started P6-NP-sig-c100-vgg-s028 attempt001.
+
+- 2026-12-11T16:28:58.436735+00:00 — NP CPU route check PASS P6-NP-wanet-c100-vgg-s024: .
+
+- 2026-12-11T16:28:58.438700+00:00 — NP CPU route check started P6-NP-sig-c100-vgg-s029 attempt001.
+
+- 2026-12-11T16:29:00.468048+00:00 — NP CPU route check PASS P6-NP-sig-c100-vgg-s028: .
+
+- 2026-12-11T16:29:00.470395+00:00 — NP CPU route check started P6-NP-wanet-gtsrb-r18-s033 attempt001.
+
+- 2026-12-11T16:29:01.712909+00:00 — NP CPU route check PASS P6-NP-sig-c100-vgg-s029: .
+
+- 2026-12-11T16:29:01.714864+00:00 — NP CPU route check started P6-NP-blend-gtsrb-vgg-s034 attempt001.
+
+- 2026-12-11T16:29:03.322071+00:00 — P6 uploaded and remotely verified cpu_NP_c10-vgg_ma_blend_8bit_attempt001: 5 files.

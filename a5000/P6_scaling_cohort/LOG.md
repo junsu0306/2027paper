@@ -1383,3 +1383,5 @@
 - 2026-12-11T06:15:15.283949+00:00 — CORRECTION to preceding activation entry: publication preflight failed before creating any cancellation statuses because a snapshotted record changed. The entry claiming statuses were published was premature. Supervisor-only reload was requested after remote plan verification, with owned holds still in place and all workers preserved. Inspecting the changed record before publication; no prior record will be overwritten.
 
 - 2026-12-11T06:15:44.483820+00:00 — P6 supervisor started PID=193852; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-11T06:16:23.171294+00:00 — Publication preflight diagnosis: only the retained running control attempt GPU_MEMORY.json changed through normal telemetry updates; every historical result/START/plan/terminal status still matches. Registering a separate publication proof/script that excludes exactly this live telemetry file, preserving the original snapshot and plan_v11 controller hashes.

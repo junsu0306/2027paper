@@ -2163,3 +2163,15 @@
 - 2026-12-11T17:13:30.243703+00:00 — Implemented PID/GPU-bound QuANTI sequential-stage resource accounting and immutable Ma4 d6 registry correction preparer; added native64 actual-dispatch qualification and eight guard negative checks. No running source modified.
 
 - 2026-12-11T17:13:30.587202+00:00 — Prepared plan_v16: immutable Tiny QuANTI stage guard and Ma4 dataset-registry sources;18main+3spare replacements, same seeds/targets,48effectiveTQ,61NP unchanged. Existing plan_v15 workers continue; no repaired GPU launch before CPU and remote qualification.
+
+- 2026-12-11T17:13:37.655037+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-ma4-s1 attempt001.
+
+- 2026-12-11T17:13:37.655234+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-quanti-s1 attempt001.
+
+- 2026-12-11T17:13:41.383379+00:00 — Tiny repair CPU FAIL P6-RTQ3-tiny-ma4-s1: RuntimeError('Error: cannot set number of interop threads after parallel work has started or set_num_interop_threads called').
+
+- 2026-12-11T17:13:41.385247+00:00 — Tiny repair CPU dispatch check start P6-RTQ3-tiny-quanti4-s1 attempt001.
+
+- 2026-12-11T17:13:47.400226+00:00 — Tiny repair CPU PASS P6-RTQ3-tiny-quanti-s1: .
+
+- 2026-12-11T17:13:50.480848+00:00 — Tiny repair CPU PASS P6-RTQ3-tiny-quanti4-s1: .

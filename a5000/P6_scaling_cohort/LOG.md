@@ -1151,3 +1151,5 @@
 - 2026-12-11T01:21:14.619190+00:00 — TRAIN finished P6-RQT-c100-quest8-s2 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-11T01:21:17.187680+00:00 — Launching TRAIN P6-RQT-c100-quest8-s2 attempt=2 GPU=2.
+
+- 2026-12-11T01:35:31.574621+00:00 — Status audit: all4 priority Tiny QuEST8 models VALID and remotely verified; P6 has10 VALID delivered,11 active workers including P4 carryover. Found native Tiny QuANTI smoke2 failed before training because NativePatch.kind metadata missing;14 slots blocked. Registering same-recipe dispatch correction and CPU dispatch coverage, preserving every failure. CIFAR100 QuEST8 retries continue unchanged.

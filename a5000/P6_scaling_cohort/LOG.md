@@ -1621,3 +1621,5 @@
 - 2026-12-11T09:49:26.571044+00:00 — Launching TRAIN P6-TB-tiny-plain-s6 attempt=1 GPU=2.
 
 - 2026-12-11T09:49:30.500331+00:00 — P6 upload P6-TB-tiny-plain-s5 attempt 1 started.
+
+- 2026-12-11T09:50:00.094381+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s5: 54 files.

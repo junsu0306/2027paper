@@ -1905,3 +1905,5 @@
 - 2026-12-11T16:23:32.631003+00:00 — P6 uploaded and remotely verified registration_plan_v13: 127 files.
 
 - 2026-12-11T16:24:49.759151+00:00 — Applied remotely verified plan_v13 and released capacity holds. Restarted management controllers only via new watch PID428423 to avoid restart backoff; all training workers retained. TB target3,8192MiB TB /9216MiB Tiny QuEST8, strict cap2/GPU,810 worker-hours. GPU2 is immediately available to scheduler; NP preparation continues independently.
+
+- 2026-12-11T16:24:49.874473+00:00 — P6 supervisor started PID=428448; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

@@ -1277,3 +1277,5 @@
 - 2026-12-11T03:34:55.075807+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s2 attempt=2: GENERATION_FAILED; smoke_pass=False.
 
 - 2026-12-11T03:34:55.077088+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s3 attempt=3: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-11T03:35:08.224035+00:00 — New P6 supervisor confirmed with remotely registered plan_v9; released owned launch/upload holds. Three C100 improvement arms are highest capacity priority; existing seed-only C100 slots wait, unrelated work continues.

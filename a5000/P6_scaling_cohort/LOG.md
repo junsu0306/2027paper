@@ -1346,3 +1346,5 @@
 - 2026-12-11T05:51:34.081564+00:00 — Plan_v10 remote registration verified114 matching files,0 differences. Controller hashes match receipt. Stopped only the old supervisor PID for reload; all11 recorded P6 workers preserved and no GPU training process received a signal. Owned launch/upload holds remain until new supervisor is confirmed.
 
 - 2026-12-11T05:51:42.870270+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-11T05:52:43.043267+00:00 — P6 supervisor started PID=182225; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

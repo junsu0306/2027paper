@@ -159,6 +159,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-11T04:40Z Principals.md·Research_Plan.md 최신화(사용자: "별도 에이전트에게 맡겨서 최신화"): 원문은 그대로 두고 맨 위 "현재 상태" 블록(가설 A–I 판정, 실험 0–8 상태, 바뀐 규칙)과 날짜 메모만 덧붙였습니다.
 - 2026-12-11T05:53Z A5000에서 P6 최신 요청(a7fc186d)을 plan_v10으로 등록·적용했습니다. 기존12작업자는 유지하고 Tiny PlainCE100에2작업자를 병행 배정하며, GPU2의 새 소형 작업을 막아 Tiny QuANTI 공간을 확보합니다. 새 TQ를 QT/P4 앞으로 옮기고, 설계에 쓴 T8/T8F는 최종 평가 제외 기록을 따로 등록했습니다(TQ QuEST8 본6 유지). source/판정/96시간·600작업자시간 한도는 같습니다. 대기열22검사 통과, 원격 등록114파일 일치. 전환 시 TB/QuANTI는 기존 작업의 자원 반환을 기다립니다. [적용 기록](../a5000/P6_scaling_cohort/PRIORITY_HANDOFF_20261211.md).
 - 2026-12-11T08:04Z T8 층 위치 측정 끝(`prediction_T8.md` 덧붙임 3, 진짜 트리거, CPU): 가중치 스위치는 stem(4/4)과 layer1(2/4), 활성 스위치는 layer1(4/4)에 있어 rule-M 경계(layer2–4)보다 앞입니다. 고른 5개 상태에는 켜지는 상태가 4/4 들어 있지만 표적이 후보 C 밖(3/4)이라, 놓친 원인은 클래스 사전 순위입니다. 같은 때 LS1·U2 중간 읽기는 ST27 LOG에 적었습니다.
+- 2026-12-11T09:38Z Data 두 번째 받기 정리(Data README 7.10): P6 CIFAR-100 8개(Ma W4A4·INT8 7, QuEST-8 1)와 P4 TinyImageNet 3개(CPU 재검증 후 VALID). 설계에 쓰지 않은 4개(TinyImageNet Ma-8·Tian-8·QuEST W4A4, CIFAR-100 QuEST-8)를 U2 덧붙임으로 등록해 GPU 6에서 시험을 시작했습니다. 이 4개는 이후 최종 평가에서 뺍니다. BARBIE 배치 구현은 원 코드와 지표 차이 .003(seed 차이 .186)이라 그대로 씁니다.
 
 ---
 

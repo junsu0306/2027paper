@@ -1283,3 +1283,5 @@
 - 2026-12-11T03:35:14.966312+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-11T03:35:16.941453+00:00 — Launching SMOKE P6-C8D-c100-quest8-pat10 attempt=1 GPU=0.
+
+- 2026-12-11T03:35:16.983662+00:00 — Launching SMOKE P6-C8D-c100-quest8-pat10-fp8 attempt=1 GPU=1.

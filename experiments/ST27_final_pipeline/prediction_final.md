@@ -143,3 +143,12 @@ Sections 1–7 are unchanged.
 - **Prediction C2b:** in the oracle-Q view BARBIE's AUROC is < .90. Our method's pooled TPR at the calibrated threshold exceeds BARBIE's by ≥ .15. Both outcomes are pre-registered as for C2 (section 4).
 - **Prediction C2c (own rule):** BARBIE's own rule has a mean test FPR > .05 in at least 2 of the 6 cells. Basis: about 15 references (30 % of 50) per cell for 15 min–max ranges; the paper's own FPR at 30 % references is already above .05 on CIFAR-100 and TinyImageNet.
 - **Order:** BARBIE workers run beside the section-4 baselines on GPUs 3–7, with at least 1,024 MiB free per GPU.
+
+## 9. Dated note 2026-12-11T16:17Z: BARBIE on Qu-ANTI views in groups of 8 (user decision)
+- Qu-ANTI's activation quantizer takes its range from the batch. Section 8 therefore ran the inversion and the line search of Qu-ANTI views one latent at a time.
+- That took over 2 h for one CIFAR-100 Qu-ANTI model (100 classes).
+- User (2026-12-11), choosing option (나): run these views in groups of 8 latents / pairs instead, and record it.
+  - Within a group the 8 latents share the batch-dependent range. This is a small departure from one at a time.
+  - Every row carries "group": 8 for these views and null otherwise.
+  - The other views are unchanged (groups of 64 latents, 256 pairs; batching is exact there, barbie_review.md).
+- No BARBIE row of a Qu-ANTI view existed before this note. The 3 rows written so far are Ma INT8 models.

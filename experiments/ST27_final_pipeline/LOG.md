@@ -635,3 +635,13 @@
 ## 2026-12-11T13:29Z — G4 registered (03133b79; smoke disclosed) and launched: worker g4_g4a on GPU 4 (30 % memory cap) beside one baseline worker. More G4 workers when the second baseline workers on GPUs 5 and 7 have stopped.
 
 ## 2026-12-11T13:47Z — second baseline workers on GPUs 4, 5, 7 stopped after their models (next-model claims removed). Launched: G4 worker g4_g5a on GPU 5 and BARBIE worker barbie_1_g7b on GPU 7, each capped at 30 % of the GPU (scratchpad capped.py: torch.cuda.set_per_process_memory_fraction), so an OOM hits the capped process, not a baseline worker. Tiny BARBIE smoke (T8 s1): all 4 view x split OK, 380-700 s each.
+
+## 2026-12-11T14:48Z — BLT1 registered (bf1a2a9b) and launched on GPU 6 after its final-baseline worker stopped at the end of its model (claims handled by fb_graceful_stop_some.py): blt1_bl_g6 (MM-BD/BAN/SPD, cap 55 %) and blt1_bb_g6 (BARBIE layer2, cap 30 %).
+
+## 2026-12-11T15:02Z — G4 stopped by the user ("G4를 그만 돌리고 그 자리에 G5를"): 344 rows kept (family ext for T8 x4, 729764, 641e, 3 normals); claims cleared. G5 registered (smoke disclosed) and launched on GPUs 4 and 5 (capped 35 %).
+
+## 2026-12-11T15:47Z — BLT1 fix (my error): the bl and barbie workers shared one claims folder, so each model got only one of the two. Stopped both; rows moved to runs/ST27_BLT1_20261211/bl and /bb (separate claims and done sets). MM-BD ran out of memory at a 55 % cap on 200 classes (needs > 6 GB): the bl worker now runs alone on GPU 6 at 85 %, first an MM-BD-only pass (bl_mmbd) for T8 s1 and 729764, then the remaining models. BARBIE (BLT1) moved to GPU 7 (cap 30 %); the final-run BARBIE worker there was stopped (3 rows kept; it had spent 2 h on a Qu-ANTI model whose Q view inverts one latent at a time). G5: lib:iao8 rows hit OOM at 35 %; they are rerun on GPU 3 (cap 50 %) after its second final-baseline worker stops (env G5_ONLY_STATES, separate folder).
+
+## 2026-12-11T16:02Z — G5 lib:iao8 rerun launched on GPU 3 (cap 50 %) after its second final-baseline worker stopped.
+
+## 2026-12-11T16:15Z — G5 stopped by the user ("이건 한계로 놔두는 게 나은 것 같아"); 19 rows kept; analysis_G4G5.md written; FINAL 9.2 limitation extended. Second final-baseline workers restored on GPUs 3, 4, 5 (fb_1_r4_g*). BLT1 continues (GPU 6 bl, GPU 7 barbie).

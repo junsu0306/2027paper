@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T06:18:50.138103+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P4-NB2-tiny-tian8-s4",
+  "remote": "24:P4_confirmation_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NB2/tian8/P4-NB2-tiny-tian8-s4/CHANGES.diff": "d62bf09272a9b2c39426a35086a75bbf0ccd08b00fdf023d4c8739877933288e",
+    "NB2/tian8/P4-NB2-tiny-tian8-s4/MANIFEST.csv": "114767cc4b9b4c22c5f47e08ba5d03ed36304cc2664d1194bcb390440c848937",
+    "NB2/tian8/P4-NB2-tiny-tian8-s4/SOURCE.json": "ce09eba890cba1f25c20e20033deca91222222bbf3d916e0ebf3c55f9daf1e31",
+    "NB2/tian8/P4-NB2-tiny-tian8-s4/info.json": "593ec48223cdfef8faf1c8ff915ef22b1f8a95396a29a08816a79683807206a0",
+    "NB2/tian8/P4-NB2-tiny-tian8-s4/slot_status.json": "0363bcafab92acb98b57cd1f2329aa3513d24d3f91a03c5a1ef41ff6a51ed7e6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

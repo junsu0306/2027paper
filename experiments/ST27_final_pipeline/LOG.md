@@ -662,3 +662,5 @@
 - Input-arm spread from GPU nondeterminism alone: the same search, same seed, same process, 3 reruns on the Ma-8 best state: max held-out gain .664 / .670 / .639.
 - **Verdict: passes.** Same classes and identical latent scores where the states agree; the input-arm differences (.04–.05) are within run-to-run GPU nondeterminism. Scores are not bit-reproducible across runs (cudnn not deterministic); this is recorded.
 - Second baseline workers on GPUs 4, 5, 6 stopped after their models; fb_1_r5_g3 (restarted by the replication script) killed 2 min in and its claim removed: baselines now 1 worker per GPU.
+
+## 2026-12-11T16:59Z — FINAL v3.0 RUN LAUNCHED (prediction_final_v3.md approved, dcec15a8; cohort final_cohort_v3.json, 1,069 models): 9 workers final_v30.py (GPUs 3–6 x 2, GPU 7 x 1; 25 % memory cap each), rows in runs/ST27_FINALV3_20261211/results. Beside them: 1 final-baseline worker per GPU and 1 BARBIE worker (GPU 7).

@@ -1921,3 +1921,5 @@
 - 2026-12-11T16:25:21.419115+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s25: 54 files.
 
 - 2026-12-11T16:28:32.922166+00:00 — NP preparation preflight stopped before publishing a plan: global seed uniqueness included the deliberately shared original RQT/C8D diagnostic seed. Verified that duplication is confined to the registered paired diagnostic history; NP seeds are internally unique and disjoint from all existing seeds. Corrected the check to preserve that historical pairing; no worker changed.
+
+- 2026-12-11T16:28:33.654714+00:00 — Prepared plan_v14 NP ledger:48 main+12 conditional spare, all requested target exclusions/unique cell×trigger targets satisfied, global odd/even Ma/Tian, no source/recipe changes.34 queue/ledger/resource checks passed. CPU trigger-route qualification and remote registration pending; active plan_v13 training continues.

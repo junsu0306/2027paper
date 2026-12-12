@@ -2585,3 +2585,5 @@
 - 2026-12-12T01:33:09.664244+00:00 — Launching TRAIN P6-TB-tiny-plain-s51 attempt=1 GPU=2.
 
 - 2026-12-12T01:33:21.689602+00:00 — Launching SMOKE P6-TQ-tiny-quest4-s1 attempt=1 GPU=2.
+
+- 2026-12-12T01:33:29.729642+00:00 — P6 upload P6-TQ-tiny-ma8-s6 attempt 1 started.

@@ -707,3 +707,9 @@
 - Correction to the 06:47Z entry: the torch default on this host is 24 threads (physical cores), not 48.
 - Running processes are unchanged (the wrapper is read at process start). Rows from capped processes are the after-main outputs: v30y_g*.jsonl, fb_*_r7_g*.jsonl, barbie_*_g*e.jsonl.
 - The thread count changes only CPU-side rounding order, not any setting of a method. BAN/SPD keep their 8 h per-call wall limit (ST21 exp.py WALL), far above their run time. Mixed thread counts within a stage: baseline part 1 (100 rows from the 12-10/11 run with the default) and BARBIE part 1, if any part-1 model is left for the chain's workers.
+
+## 2026-12-12T07:32Z — GPU idle time vs CPU contention (user: "gpu 사용률이 다 안 돌고 있는 게 cpu 자원 경쟁 때문인가?")
+- Measured over 20 s (/proc schedstat of each worker's main thread, which issues the GPU work; nvidia-smi every 0.5 s): GPU utilisation 83–98 %. The 15 main threads ran 6.3 thread-s/s and waited in the CPU run queue 8.3 thread-s/s. Each spent 29–62 % of the time on a CPU and 39–67 % waiting for one, so they were almost never asleep. vmstat: 0 % idle, about 150 runnable.
+- Reading: the GPU work is held back by waiting for a CPU. A GPU idles when all three of its workers wait at once. The upper bound of the gain is the 2–17 % idle share.
+- Caveat: "on CPU" includes CUDA's spin-wait during synchronisation (the default when a process has fewer contexts than cores), so not all of the run time is useful work.
+- No change: the current CPU users are the main threads (6.3 cores), the workers' thread pools (~6), the CPU verify lanes (~7; lane a ends within the hour, lane b in about 3 h), and other jobs on the host (~22).

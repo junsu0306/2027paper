@@ -3075,3 +3075,5 @@
 - 2026-12-12T17:05:09.217192+00:00 — P6 upload failed P6-TB-tiny-plain-s93: rclone command 1 exit 1; retained and retry in 30 minutes.
 
 - 2026-12-12T17:20:12.544529+00:00 — TRAIN finished P6-TB-tiny-plain-s99 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-12T17:20:14.092656+00:00 — Launching TRAIN P6-RTQ-tiny-quest8-s6 attempt=1 GPU=3.

@@ -3011,3 +3011,5 @@
 - 2026-12-12T14:10:19.753288+00:00 — Night status check: VALID119/remote119,no pending valid uploads; TinyPlainCE89/100,Ma8main6/6,Ma4repair3/6(first three all first-attempt VALID,strict export parity0),independentQuEST8 3/6. Current6workers across4GPUs; GPU2QuEST4 attackepoch37/50, positive selection candidates but not counted complete. RTQ4QuANTI GPU smoke still pending natural GPU2 release. One Drive timeout(s84) recovered automatically on second upload; no new training failures since03:36Z, no AUTH/STOP/capacity holds. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261212T1408.json. No scheduling changes.
 
 - 2026-12-12T14:41:34.088106+00:00 — TRAIN finished P6-TB-tiny-plain-s90 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-12T14:41:36.391534+00:00 — Launching TRAIN P6-TB-tiny-plain-s93 attempt=1 GPU=3.

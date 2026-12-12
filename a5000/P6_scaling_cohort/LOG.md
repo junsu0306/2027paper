@@ -2649,3 +2649,5 @@
 - 2026-12-12T02:51:05.570414+00:00 — v18 preflight passed:566prior slots unchanged,12main+2spare QuANTI replacements only,48effectiveTQ/61NP, original seeds/targets/resources/budget and active Ma4 source preserved. Loss exact; max gradient diff5.96e-8 and Adam parameter diff1.57e-7 below preregistered tolerances. Uploader graceful pause requested; training/old queue continue.
 
 - 2026-12-12T02:51:27.967906+00:00 — Pointer advanced to CPU-qualified v18 for remote registration; existing v17 supervisor continues unchanged prior slots during upload. Ma4 and all other running training retained.
+
+- 2026-12-12T02:51:28.169110+00:00 — P6 upload registration_plan_v18 attempt 1 started.

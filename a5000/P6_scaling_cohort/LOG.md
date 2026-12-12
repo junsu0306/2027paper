@@ -2961,3 +2961,5 @@
 - 2026-12-12T12:58:21.784357+00:00 — P6 upload failed P6-TB-tiny-plain-s84: rclone command 1 exit 5; retained and retry in 30 minutes.
 
 - 2026-12-12T12:58:52.343351+00:00 — P6 upload P6-TB-tiny-plain-s85 attempt 1 started.
+
+- 2026-12-12T12:59:20.097991+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s85: 54 files.

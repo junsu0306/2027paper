@@ -2623,3 +2623,5 @@
 - 2026-12-12T02:23:46.706302+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s51: 54 files.
 
 - 2026-12-12T02:46:41.869480+00:00 — Status check: P6 VALID76/remote76, TB51/100, Tiny Ma8 main6complete, independent Tiny QuEST8 main1complete. Ma4 repair passed GPU smoke and is training(stage1 4/20). Both v17 QuANTI smokes passed namespace/admission but actual paired_loss OOM at~22GiB; records preserved. User-approved bounded repair continues with sequential loss-term backward at unchanged batch128/objective/one optimizer step; prediction registered before checks.
+
+- 2026-12-12T02:49:18.842034+00:00 — Implemented QuANTI graph-lifetime candidate:each complete loss term backward in original six-forward order, gradients accumulated until single optimizer step; detached scalar retains original grouping. Added native64 all-parameter gradient/buffer/Adam-update comparison and nonfinite-abort qualification. Original paired_loss reference preserved.

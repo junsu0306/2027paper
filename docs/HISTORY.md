@@ -173,6 +173,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-11T17:25Z A5000 사용자 승인으로 Tiny QuANTI 단계 메모리 계산·host/container PID 식별과 Ma4 dataset 등록을 수정해 plan_v17을 적용했습니다. 실패/원본545항목·seed/target 보존, 본18+예비3 대체(유효 TQ48/NP61 유지). CPU3경로·검사46개·등록159파일 검증. 기존7학습 유지, GPU2 자연 종료 후 QuANTI 단독 배정, 수정 경로 GPU smoke는 아직 대기입니다. P6 VALID48/Drive검증48. [수정 보고](../a5000/P6_scaling_cohort/TINY_REPAIR_20261212.md).
 
+- 2026-12-12T02:54Z A5000 P6 VALID76/Drive검증76, Tiny정상51/100·Ma8 6/6·새독립QuEST8 1완료. Ma4 수정은 GPU smoke를 통과해 첫 본학습 최종단계다. QuANTI v17은 단계 admission을 통과했으나 여섯 그래프 보관으로 실제OOM: 동일배치128/손실/단일optimizer update의 순차역전파 v18을 적용했다. CPU loss동일·gradient/Adam차이 사전허용범위 통과, 등록170파일 검증. 기존7학습 유지·GPU재검증 대기. [상태·수정 보고](../a5000/P6_scaling_cohort/STATUS_QUANTI_MEMORY_20261212.md).
+
 ---
 
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)

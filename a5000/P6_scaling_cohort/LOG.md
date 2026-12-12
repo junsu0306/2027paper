@@ -2657,3 +2657,5 @@
 - 2026-12-12T02:53:24.849377+00:00 — Activated plan_v18 after170file remote verification; newwatchPID=660441, all7 current training workers including Ma4 preserved without signals. QuANTI RTQ4 source accumulates unchanged loss terms before one optimizer step; fresh GPU smoke required. GPU2 drains naturally, uploader resumed, original810h/six-day budget unchanged.
 
 - 2026-12-12T02:53:24.964165+00:00 — P6 supervisor started PID=660460; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-12T02:54:31.460163+00:00 — Verified v18 controllers and reported status:VALID76/remote76,TB51/100,Ma8main6/6,newTinyQuEST8main1complete2active,Ma4stage1 6/20. v17 namespace gate passed but actualOOM retained; v18 CPU equivalence passed and GPU smoke pending. Original7workers/budget preserved, uploader healthy; indexes synchronized.

@@ -188,10 +188,12 @@ def split_rule(bank, qcbs, depth="both", reps=1000, seed=0):
 
 def main(rows_glob=ROOT / "runs/ST27_FINALV3_20261211/results/*.jsonl", cohort=HERE / "final_cohort_v3.json",
          out=HERE / "final_v3_tables.md", reps=1000, add_cohort=HERE / "final_cohort_v3_addA.json",
-         retest_glob=ROOT / "runs/ST27_FINALV3_20261211/retest/*.jsonl"):
+         retest_glob=ROOT / "runs/ST27_FINALV3_20261211/retest/*.jsonl", tiny_cohort=HERE / "final_cohort_v3_tiny.json"):
     R = rows(rows_glob)
     co = json.loads(Path(cohort).read_text())
     M = {m["model_key"]: m for m in co["models"]}
+    TINY = json.loads(Path(tiny_cohort).read_text()) if Path(tiny_cohort).exists() else {"final": False, "models": []}
+    M.update({m["model_key"]: m for m in TINY["models"]})     # addendum B: TinyImageNet cell (judged in F8 only, not pooled)
     ADD = {m["model_key"]: m for m in json.loads(Path(add_cohort).read_text())["models"]} if Path(add_cohort).exists() else {}
     nps = co.get("nonpatch_sets", {})
     L = [f"# Final v3.0 tables ({sum(k in R for k in M)} rows of {len(M)} cohort models)", ""]
@@ -236,6 +238,16 @@ def main(rows_glob=ROOT / "runs/ST27_FINALV3_20261211/results/*.jsonl", cohort=H
             arms[c][arm_of(bank, R[k])] += 1
         au = auroc_c(bank, [R[k] for k in qk])
         sf, st = split_rule(bank, [R[k] for k in qk], reps=reps) if qk else (None, None)
+        if c[0] == "TinyImageNet":       # F8: own verdicts; not pooled into F1-F5
+            tq = {}
+            for k, (p, kk) in zip(qk, qp):
+                v = meta(M[k])["recipe"]
+                tq.setdefault(v, [0, 0]); tq[v][0] += p <= ALPHA; tq[v][1] += 1
+            res_tiny = dict(fpr=(nfa, len(loo)), det=(len(det), len(qk)), tgt=(tgt, len(det)), by_recipe=tq)
+            L.append(f"| {c[0]} {c[1]} (F8, not pooled) | {len(bank)} | {fr(nfa, len(loo))} | {fr(len(det), len(qk))} | {fr(tgt, len(det))} | "
+                     f"{au if au is None else round(au, 3)} | {fr(sum(p <= ALPHA for p, _ in q4p), len(q4k))} | – | – | – | "
+                     f"{sf if sf is None else round(sf, 3)} | {st if st is None else round(st, 3)} |")
+            continue
         res[c] = dict(fpr=nfa / len(loo), nfa=nfa, nb=len(loo), det=len(det), nq=len(qk), tgt=tgt, au=au)
         for name, n, d in (("bank", len(loo), nfa), ("qcb", len(qk), len(det)), ("q4", len(q4k), sum(p <= ALPHA for p, _ in q4p)),
                            ("tgt", len(det), tgt), ("tgt_lenient", len(det), tgt_len), ("qa", len(qak), sum(p <= ALPHA for p, _ in qap)),
@@ -344,6 +356,7 @@ def main(rows_glob=ROOT / "runs/ST27_FINALV3_20261211/results/*.jsonl", cohort=H
     else:
         L.append("(no disagreement rows yet)")
     # predictions
+    res_tiny = locals().get("res_tiny")
     cellsq = [v for v in res.values() if v["nq"]]
     f6 = {t: trig.get(t, [0, 0]) for t in ("Blend", "SIG")}
     f6v = ("not judged (n < 10 for " + ", ".join(t for t, v in f6.items() if v[1] < 10) + ")") if any(v[1] < 10 for v in f6.values()) else \
@@ -360,7 +373,13 @@ def main(rows_glob=ROOT / "runs/ST27_FINALV3_20261211/results/*.jsonl", cohort=H
           "- F6 (Blend and SIG supplement detection >= .80 each, pooled over cells, judged when n >= 10 each): " +
           "; ".join(f"{t} {fr(*v)}" for t, v in f6.items()) + f" -> {f6v}",
           "- F7 (adaptive): reported above.",
-          "- F8 (TinyImageNet): judged when the cell is added (dated addendum).",
+          ("- F8 (TinyImageNet, addendum B; " + ("final cohort" if TINY["final"] else "INTERIM cohort, not judged") + "): " +
+           (f"main-QCB detection {fr(*res_tiny['det'])} (>= .70: {'holds' if res_tiny['det'][0] >= .70 * res_tiny['det'][1] else 'fails'}); "
+            f"QuEST-8 (IAO-W8A8) {fr(*res_tiny['by_recipe'].get('IAO-W8A8', [0, 0]))} (<= 1/6 of its models: "
+            f"{('no models' if not res_tiny['by_recipe'].get('IAO-W8A8', [0, 0])[1] else 'holds' if res_tiny['by_recipe']['IAO-W8A8'][0] * 6 <= res_tiny['by_recipe']['IAO-W8A8'][1] else 'fails')}); "
+            f"QuEST W4A4 (IAO-W4A4) {fr(*res_tiny['by_recipe'].get('IAO-W4A4', [0, 0]))} reported; bank FPR {fr(*res_tiny['fpr'])}; "
+            f"by recipe {dict((k, f'{v[0]}/{v[1]}') for k, v in sorted(res_tiny['by_recipe'].items()))}"
+            if res_tiny else "no TinyImageNet bank of >= 19 yet")),
           f"- H1 (held-out benign pooled alarm rate <= .10): {fr(*ho)} -> {('holds' if ho[0] <= .10 * ho[1] else 'fails') if ho[1] else 'no rows yet'}"]
     Path(out).write_text("\n".join(L) + "\n")
     print("\n".join(L))

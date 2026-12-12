@@ -8,6 +8,8 @@ First receipt 2026-12-11 (user: "tiny imagenet quest도 우선적으로 해달�
 QuEST-8, independent, final_evaluation) and T8F (the same recipe on reused clean parents, development; see
 a5000/P6_scaling_cohort/TINY_QUEST8_FAST_REQUEST.md and T8F_PARENTS.json), read from the group MANIFESTs.
 Second receipt the same day (user: "구글드라이브를 한번 더 활용해서 … 있다면 추가해서"): every per-seed MANIFEST of the delivery.
+Third receipt 2026-12-12 (user: "지금까지 완료된것도 드라이브에서 받아서 정리해두자. cpu만 사용해서"): the same per-seed mode;
+verification on the CPU (scratchpad verify_cpu.py = Data/tools/verify_models.run(job, "cpu"), rows carry verify_device: cpu).
 
 Usage: ingest_p6.py {survey|download|place|jobs|info|manifest} <stage> [<file>]
   survey <stage>              dry run: one line per staged seed (destination or the reason it is not received)
@@ -22,11 +24,11 @@ spec = importlib.util.spec_from_file_location("ip", REPO / "scripts/ingest_p3p4.
 M = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(M)
 
-DATE = "2026-12-11"
+DATE = "2026-12-12"   # third receipt (first and second: 2026-12-11)
 GROUPS = None   # per-seed MANIFEST.csv mode (2026-12-11 second receipt: most P6 groups have no group MANIFEST; T8/T8F seeds also have per-seed ones and are already in Data, so they are skipped by SHA256)
 M.DATE = DATE
 M.CAT = M.DATA / f"catalogue_raw/late_deliveries_{DATE.replace('-', '')}_P6"
-M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}b.csv"   # second receipt (first receipt backup: ...20261211.csv)
+M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}.csv"   # third receipt (earlier backups: ...20261211.csv, ...20261211b.csv)
 M.DELIVERIES = {"P6_scaling_cohort": ("jun2080ti:CCB/P6_scaling_cohort", "P6_A5000_20261210_001", "a5000/P6_scaling_cohort",
                                       GROUPS)}
 _info_record, _manifest_row = M.info_record, M.manifest_row

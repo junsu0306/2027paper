@@ -141,3 +141,23 @@ Run-health checks so far read only row counts and status fields. One log tail sh
   - H rows go to runs/ST27_FINALV3_20261211/results/ (keys HO__…);
   - RT rows go to runs/ST27_FINALV3_20261211/retest/ (keys RT__…).
 - **Workers:** one extra worker per GPU 3–7 (memory fraction .30): three on H, two on RT. The main workers continue unchanged.
+
+## 8. Dated addendum B (2026-12-12T03:28Z, before any TinyImageNet row of the final cohort exists)
+User (2026-12-12): "추천한 대로 tinyimagenet 도착하는 대로 돌려줘. 지금까지 완료된것도 드라이브에서 받아서 정리해두자. cpu만 사용해서".
+
+- **Cohort rule:** `make_final_cohort_v3_tiny.py` → `final_cohort_v3_tiny.json`, the "same rules" of section 2 made explicit.
+  - Bank: VALID P6 TB PlainCE, up to 100. TBX spares only fill missing TB slots.
+  - QCB: VALID P6 TQ, 8 variants × 6.
+    - A slot delivered under a recovery id (RTQ, RTQ2, …; A5000 mapping files) counts for its original slot; the latest VALID generation wins.
+    - Spares only fill a variant below 6.
+  - Every design model (U2 set incl. T8/T8F, TN1, NEW) is excluded (asserted).
+  - The file is rewritten after each receipt (a dated LOG line each time). "final" is set when every slot is resolved or at the 2026-12-16 deadline.
+- **Receipt:** `scripts/ingest_p6.py` third receipt (2026-12-12). Download, SHA256, placement and verification on the CPU only. The verification uses `verify_models.run(job, "cpu")`.
+- **Run:**
+  - final_v30.py unchanged, V30_COHORT = final_cohort_v3_tiny.json, rows in results/ (keys V3T__…).
+  - Order: after the 32×32 main run, TinyImageNet models first, then the existing detectors on the remaining GPU capacity.
+  - Models that arrive later run as they are received.
+- **Analysis (final_analyze_v3.py, this commit):**
+  - The TinyImageNet cell has its own row and is not pooled into F1–F5.
+  - F8 (section 4) is judged on the final cohort only: main-QCB detection ≥ .70; QuEST-8 (IAO-W8A8) detected in ≤ 1/6 of its models; QuEST W4A4 reported. Interim tables say "INTERIM".
+- **Existing detectors on the TinyImageNet cell:** not yet registered. MM-BD needed more than 6 GB on 200 classes (BLT1). They get their own dated note before any of their rows.

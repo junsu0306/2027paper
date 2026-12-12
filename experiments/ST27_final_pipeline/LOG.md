@@ -752,3 +752,7 @@
   - For comparison, all 120 detected QCBs had the target in C of at least one state.
 - The maximising state of the input arm (s_A) for 6 of the 12 misses is N.
 - Design basis was 76/76 (design models); the drop on fresh models is the design-to-final gap. Reported as such; no rule or parameter is changed for this cohort.
+
+## 2026-12-12T15:18Z — addendum A rows complete; its 5 workers moved to the main cohort
+- Held-out benign 87/87 and retest 60/60 have rows. addA_then_main.sh started v30r_g{6,7,4,3,5}c at 14:13, 14:26, 14:54, 14:59 and 15:14Z (cap .35, torch default threads as the other main workers). The first rows came without errors.
+- 14 final_v30.py workers are on the main cohort (3 each on GPUs 3–6, 2 on GPU 7, where BARBIE part 1 ended). H1 and RT1 are read only when the banks of their cells are complete.

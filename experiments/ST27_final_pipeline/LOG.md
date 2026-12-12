@@ -675,3 +675,5 @@
 - final_cohort_v3_addA.json: held-out benign 87 (PlainCE outside bank/design, other pipelines), test–retest 60 (RT__ keys, all seeds changed).
 - Disclosure: run-health checks read only counts/status; one log tail at 02:41Z showed three CIFAR-100 VGG bank-normal lines (M_A, M_L); no QCB score seen.
 - Item 0 done earlier today: FINAL sections 10–11 restored (26b462e5).
+
+## 2026-12-12T03:03Z — Addendum A launched (02:55–02:57Z): 5 extra workers final_v30.py, memory fraction .35 (user: "gpu에 작업자를 하나 더"; GPU-memory peak of the 2 existing workers 2.7 GB per GPU over 3 min, CPU 68 % idle): v30h_g3c/g4c/g5c (held-out benign, rows in results/), v30t_g6c/g7c (retest, rows in retest/). When each exits, scratchpad addA_then_main.sh starts a main-cohort worker on the same GPU (v30r_g<gpu>c, .35). Interim read of the main rows after the analysis commit (e2a25714): CIFAR-100 only, VGG bank 69/100; nothing changed because of it. Docs pass committed (cbf3987c).

@@ -3039,3 +3039,5 @@
 - 2026-12-12T15:34:14.154332+00:00 — Launching TRAIN P6-TB-tiny-plain-s96 attempt=1 GPU=3.
 
 - 2026-12-12T15:34:37.555735+00:00 — P6 upload P6-TB-tiny-plain-s93 attempt 1 started.
+
+- 2026-12-12T15:34:39.332279+00:00 — P6 upload failed P6-TB-tiny-plain-s93: rclone command 1 exit 1; retained and retry in 30 minutes.

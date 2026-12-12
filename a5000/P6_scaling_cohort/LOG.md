@@ -2651,3 +2651,5 @@
 - 2026-12-12T02:51:27.967906+00:00 — Pointer advanced to CPU-qualified v18 for remote registration; existing v17 supervisor continues unchanged prior slots during upload. Ma4 and all other running training retained.
 
 - 2026-12-12T02:51:28.169110+00:00 — P6 upload registration_plan_v18 attempt 1 started.
+
+- 2026-12-12T02:52:47.000363+00:00 — P6 uploaded and remotely verified registration_plan_v18: 170 files.

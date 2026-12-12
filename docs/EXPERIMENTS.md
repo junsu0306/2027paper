@@ -110,10 +110,10 @@
 
 ---
 
-## 3. ST27 최종 파이프라인 (v2.7 → v2.9)
+## 3. ST27 최종 파이프라인 (설계 → 최종 방법 v3.0)
 
 - 디렉터리: `experiments/ST27_final_pipeline/`. 하위 실험마다 `prediction_<ID>.md`, `analysis_<ID>.md`, `<id>_tables.md`가 있고, 경과는 하나의 `LOG.md`에 있습니다.
-- v2.7 설계 결정 D1–D6의 작업 기록은 `design_review.md` 6절입니다.
+- 설계 결정 D1–D6의 작업 기록은 `design_review.md` 6절입니다. 최종 방법(v3.0, 2026-12-11 동결)의 등록은 `prediction_final_v3.md`입니다. 문서에서는 최종 방법만 설명하고, 중간 판(v2.x)의 차이는 3.2절 표에 기록으로만 둡니다(사용자 2026-12-12).
 - **설계 모델과 평가 모델:** 설계 모델(진단 1–4b의 CIFAR-100 R18 34개, E1의 QCB, 설계 정상 92개, TinyImageNet TN1 29개)로만 정하고, 잠근 P5 은행과 평가 QCB는 최종 측정에만 씁니다.
 - 아래 줄은 시작 시각 순서입니다. 경로가 길어 파일 칸은 파일 이름만 씁니다. 링크는 모두 `../experiments/ST27_final_pipeline/` 아래입니다.
 
@@ -142,7 +142,7 @@
 | 이중 구조 접음, D6 [결정] | 12-10 05:21 | 입력 + latent 이중 구조, 판정 규칙 | — | 이중 구조 접음(E5b 안 함, 사용자). D6 = v2.6 규칙 유지. FINAL을 D1–D6으로 고침 | LOG · FINAL 5.6 |
 | P5 은행 반입 [반입] | 12-10 05:06–05:17 | A5000 P5의 PlainCE 정상 600을 Data에 | — | SHA256 확인(파일 7,200), hold_unopened로 잠금. 최종 측정의 주 은행 | LOG · [a5000/P5 LOG](../a5000/P5_plaince_bank/LOG.md) |
 | 최종 측정 v2.7 [멈춤] | 12-10 06:28 (등록) – 06:30 시작 – 07:14 멈춤 | v2.7을 평가 코호트 1,004개(잠근 은행 600, QCB 235, QAT·대조군 150, APG 19; final_cohort.json)에서 | **판정 안 함**(F1–F7). 사용자: 확장성 먼저. v2.7 행 1개만 남겼고 읽지 않음 | v2.7 최종 측정 대신 SP1 → v2.8 → v2.9로 | [prediction_final.md](../experiments/ST27_final_pipeline/prediction_final.md) · `final_v27.py` · `final_cohort.json` |
-| FB 최종 기준선 [멈춤] | 12-10 06:30 (1부), 06:47 (덧붙임 Q1, qa4) – 11:34 후순위 – 12:39 멈춤(40/619); 12-11 01:11 재개 – 01:34 멈춤 | MM-BD·BAN·SPD를 평가 QCB 235 + 은행 정상 칸마다 50, 그리고 QAT 4비트·대조군 84에 | **판정 안 함**(C2, Q1). 분석 스크립트는 행을 읽기 전에 커밋(9e05b525). 행이 있는 모델 48(runs 기준) | 사용자: 방법 확정이 먼저 | prediction_final.md 4·6절 · `final_baselines.py` · `final_bl_analyze.py` |
+| FB 최종 기준선 [멈춤] | 12-10 06:30 (1부), 06:47 (덧붙임 Q1, qa4) – 11:34 후순위 – 12:39 멈춤(40/619); 12-11 01:11 재개 – 01:34 멈춤; 12:58 재개 – 16:28 1개/GPU로 줄임 – 17:17 멈춤(최종 측정 v3.0 먼저, 100개) | MM-BD·BAN·SPD를 평가 QCB 235 + 은행 정상 칸마다 50, 그리고 QAT 4비트·대조군 84에 | **판정 안 함**(C2, Q1). 분석 스크립트는 행을 읽기 전에 커밋(9e05b525). 행이 있는 모델 100(12-11 17:17Z) | 사용자: 방법 확정이 먼저 | prediction_final.md 4·6절 · `final_baselines.py` · `final_bl_analyze.py` |
 | SP1 | 12-10 07:05–10:02 | 짧은 입력 사전 탐색으로 후보 클래스를 줄여 K 의존 비용을 없애나 (105) | **P1–P3 틀림** | 안 씀. 20걸음이면 전체 탐색과 같지만 비용 .48 / .41. latent 방식이 실패할 때의 대안으로만 | [prediction_SP1.md](../experiments/ST27_final_pipeline/prediction_SP1.md) · [analysis_SP1.md](../experiments/ST27_final_pipeline/analysis_SP1.md) · [sp1_tables.md](../experiments/ST27_final_pipeline/sp1_tables.md) |
 | SP2 (+ 덧붙임 V1) | 12-10 07:28–10:20 (V1 등록 09:44) | 캐시한 latent 사전 탐색으로 클래스 순위를 매기나 (105) | **P1 틀림**(19/22), **P2 틀림**(Q 2 대 0), P3 맞음(비용 .14–.15). V1(VGG에서 사후 고른 설정 확인) 맞음 | v2.8 후보 클래스: latent 20걸음, 상위 5 + 무작위 10(ResNet18에서 사후로 고르고 VGG에서 확인) | [prediction_SP2.md](../experiments/ST27_final_pipeline/prediction_SP2.md) · [analysis_SP2.md](../experiments/ST27_final_pipeline/analysis_SP2.md) · [sp2_latent_tables.md](../experiments/ST27_final_pipeline/sp2_latent_tables.md) · [sp_combo_tables.md](../experiments/ST27_final_pipeline/sp_combo_tables.md) |
 | v2.8 스크립트 시범 [점검] | 12-10 10:11 (커밋), 10:54–11:04 (시범) | final_v28.py가 E4를 재현하나 (설계 2모델) | — | 두 모델 모두 E4와 같은 상태·클래스, 점수 차 ≤ .004. 코드 오류 없음. 선별이 시간의 대부분 | LOG · `final_v28.py` |
@@ -173,9 +173,15 @@
 | G4 [멈춤] | 12-11 13:58 (등록, 시험 값 공개) – 14:00 시작 – 14:53 멈춤(사용자) | T8(·729764·641e)이 표적을 드러내는 상태가 127개 밖 형식까지 있나 (표적만 알려 줌) | 판정 안 함(ext 묶음 344행만). F와 답이 맞는 상태에서 새는 곳 없음. FP8·INT4 g128·INT6·NF4는 T8을 켜지만 표적 대비 ≤ .08 | G5로 넘김 | [prediction_G4.md](../experiments/ST27_final_pipeline/prediction_G4.md) · [analysis_G4G5.md](../experiments/ST27_final_pipeline/analysis_G4G5.md) · `g4_leak.py` |
 | G5 [멈춤] | 12-11 14:57 (등록, 시험 값 공개) – 15:02 시작 – 16:15 멈춤(사용자) | 바꿔 넣기(마스크 + 패턴) 탐침이 T8 백도어에 닿나 | G5-P1 틀림(표적을 알려 줘도 최고 .305). T8 자신의 배포 상태 iao8에서 표적을 알려 줘도 .01–.02. P2 판정 안 함(정상 1개) | **TinyImageNet QuEST-8은 한계로 결정**(FINAL 9.2) | [prediction_G5.md](../experiments/ST27_final_pipeline/prediction_G5.md) · [analysis_G4G5.md](../experiments/ST27_final_pipeline/analysis_G4G5.md) · `g5_mask.py` |
 | BLT1 [멈춤] | 12-11 14:13 (등록, 시험 값 공개) – 14:48 시작 – 15:50 고침(출력 폴더 분리, MM-BD 메모리) | 기존 탐지기 4종이 TinyImageNet 설계 모델(정상 12, QCB 10, T8 4, 새 3)에서 T8을 잡나 (배포 상태를 알려 준 시점) | 판정 안 함(정상 행 없음, 사용자 멈춤). T8 s1에서 MM-BD·BAN·SPD 모두 다른 클래스(72·124·171). 729764는 MM-BD가 표적을 짚었지만 점수 .004 | 최종 TinyImageNet 칸에서 기존 탐지기와 다시 비교 | [prediction_BLT1.md](../experiments/ST27_final_pipeline/prediction_BLT1.md) · `design_tiny_baselines.py` |
-| BARBIE 동등성 (기준선 준비) | 12-11 – 08:41 (CPU 시험, 이어 GPU 3 확인) | 우리 배치 구현이 원 코드(BARBIE, NDSS 2025)와 같은 결과를 내나 | 분할·RCS·지표 계산은 정확히 같음. 역추정 latent는 부동소수점 순서로 달라지지만 지표 차이 .003으로 seed 차이 .186보다 훨씬 작음 | 배치 구현 유지(GPU 17초 대 410초) | [barbie_review.md](../experiments/ST27_final_pipeline/barbie_review.md) · `barbie_equiv_cpu.py` · `barbie_equiv_gpu.py` · `src/qcbobs/barbie.py` |
+| BARBIE 동등성 (기준선 준비) | 12-11 08:41 (CPU 시험과 GPU 3 확인, 커밋 8924c6c9) | 우리 배치 구현이 원 코드(BARBIE, NDSS 2025)와 같은 결과를 내나 | 분할·RCS·지표 계산은 정확히 같음. 역추정 latent는 부동소수점 순서로 달라지지만 지표 차이 .003으로 seed 차이 .186보다 훨씬 작음 | 배치 구현 유지(GPU 17초 대 410초) | [barbie_review.md](../experiments/ST27_final_pipeline/barbie_review.md) · `barbie_equiv_cpu.py` · `barbie_equiv_gpu.py` · `src/qcbobs/barbie.py` |
+| BARBIE 최종 (기존 탐지기 넷째) [진행 중] | 12-11 13:10 (등록 prediction_final 8절, BARBIE 행 전) – 13:11 시작; 16:17 Qu-ANTI 8개 묶음(9절); 16:32 표본별 동적 범위(10절)로 다시 시작 | 최종 측정과 같은 모델·시점(F, oracle-Q)에서 BARBIE 지표 15개와 RCS | 판정 전. 분석 스크립트(final_barbie_analyze.py)를 행을 읽기 전에 커밋할 것 | 비교 탐지기 4종(MM-BD, BAN, SPD, BARBIE) | [prediction_final.md](../experiments/ST27_final_pipeline/prediction_final.md) 8–10절 · `final_barbie.py` · [barbie_review.md](../experiments/ST27_final_pipeline/barbie_review.md) |
+| final_rankmax [점검] | 12-11 16:22 | 최종 판정 규칙(두 깊이 순위 최댓값, prediction_U2.md 등록)의 구현이 오경보를 지키나 (모의 실험, n = 100, 20,000회) | 독립 .039, 상관 + 두꺼운 꼬리 .045, 동점 + latent 10 % 빠짐 .046. 깊이마다 "또는" .096. 한 깊이의 바깥값 경보, n = 12는 경보 불가 | 최종 판정 규칙(FINAL 5.6) | `final_rankmax.py` · LOG 16:22Z |
+| 최종 방법 v3.0 등록 [결정] | 12-11 16:24 (초안) – 16:27 사용자 승인("승인해줘") | v2.10을 최종 방법으로 동결. 코호트 v3(1,069개), 예측 F1–F8, 절제 a–c, 작업자 우선순위 | — | 최종 방법 | [prediction_final_v3.md](../experiments/ST27_final_pipeline/prediction_final_v3.md) · `final_v30.py` · `make_final_cohort_v3.py` |
+| v3.0 재현 점검 [점검] | 12-11 16:32–16:58 | final_v30.py가 설계 3모델에서 U2 ε .25 행을 재현하나 | 통과. latent는 같은 값, 입력 팔 차이 .04–.05(GPU 비결정성 범위). 한 모델은 선별이 다른 상태를 고름 | — | LOG 16:58Z |
+| 최종 측정 v3.0 [진행 중] | 12-11 16:59 시작 – 17:17 메모리 상한 45 %로 다시 시작(25 %에서 메모리 부족) | 최종 방법을 평가 코호트 1,069개(은행 600, QCB 281, QAT·대조군 150, APG 19, 비패치 보충 19)에 | 판정 전(F1–F8). 분석 스크립트 17:08 커밋, 12-12 02:50 덧붙임 A로 보완(둘 다 행을 읽기 전) | — | [prediction_final_v3.md](../experiments/ST27_final_pipeline/prediction_final_v3.md) · `final_analyze_v3.py` · `final_cohort_v3.json` |
+| 덧붙임 A [진행 중] | 12-12 02:50 (등록, v3 행을 읽기 전) – 02:57 시작 | 은행 밖 PlainCE 정상 87개의 실제 오탐률(H1), 시드만 바꾼 재측정 60개(RT1), 분석 보완(4비트 집합, 정확 구간, F4 등록 규칙, 구성요소 절제). 설계 여유 표 | 판정 전. 설계 근거 고침: F4 등록 규칙으로 74/76, 여유 최소 1.54 | — | [prediction_final_v3.md](../experiments/ST27_final_pipeline/prediction_final_v3.md) 7절 · `make_final_cohort_v3_addA.py` · [u2_margin_table.md](../experiments/ST27_final_pipeline/u2_margin_table.md) |
 
-### 3.2 방법 판 (v2.4 – v2.9)
+### 3.2 방법 판 (내부 기록; 최종 방법은 v3.0)
 
 - "바뀐 것"과 "결과"는 FINAL 10.3절(커밋 ef71185d)의 표를 옮겼습니다. 날짜와 이끈 실험은 실험 파일에서 붙였습니다.
 - v2.4·v2.5의 "바뀐 것"은 MAIN 7.1절·PRINCIPLE 판 기록과 표현이 다릅니다(아래 확인 필요 2번).
@@ -190,6 +196,7 @@
 | v2.9 | 12-10 17:10 (등록) – 12-11 03:25 (게이트 없음) | 구성요소별 5개 상태, latent 팔 추가(U1 P1 틀림, 사용자 결정), 두 팔 측정 통일(60걸음 × 16장, D5), 게이트 없음 | U0, U1(사용자 결정 16:07Z), V29. 한계 기록: TD1, TD2, TD3, NI1, LA1, AL1, AL2 | 설계 76/76(표적 76), QAT·대조군 5/30(E4 2, V-P1 틀림). TinyImageNet 9/10(입력만 3/10), 0/7, 55.8분 |
 | v2.10 | 12-11 10:41 (U2 판정 뒤 사용자 ε 결정) | 예산 규칙 하나: 두 깊이 모두 ε .25. 선별은 입력 선별 유지(LS1 기각). 최종 결정 규칙은 순위 최댓값(등록) | U2, LS1, V29b(n = 5), FS1, T8 | 설계 76/76, QAT·대조군 5/30, Tiny 9/10·0/7, T8 0/4 |
 | (v2.10 뒤) | 12-11 | 사전 순위에 깊이 0(PR1, 채택 안 함), 새 모델 4개(U2 덧붙임, 4/4 표적 탐지), S−F 차이 진단(DV1, 2단계 없음) | PR1, DV1 | v2.10 유지 |
+| **v3.0 = 최종 방법** | 12-11 16:27 (사용자 승인) | v2.10과 같음. 동결하고 최종 측정에 등록 | 위 모두 | 최종 측정 진행 중 |
 
 ---
 
@@ -222,7 +229,7 @@
 9. **U1의 Tiny latent 3행:** 멈추기 직전에 끝난 3행은 보관만 하고 판정하지 않았습니다(prediction_U1 17:05Z 정정). 어느 모델인지는 LOG에 있다고 적혀 있으나 LOG에서 목록을 찾지 못했습니다.
 10. **A5000 P3 모델의 쓰임:** 12-08에 Data에 반입했지만, 어느 실험 코호트(ST25 덧붙임 6 등)에 들어갔는지 실험 기록에서 확인하지 못했습니다.
 11. **최종 코호트 표의 합계:** prediction_final.md 1절 표의 QAT 합계 128은 칸별 합(22 × 5 + 16 = 126)과 다릅니다. final_cohort.json은 QAT·대조군 150(= 126 + 24), 전체 1,004로 126과 맞습니다.
-12. **진행 중인 것 (12-11 10:54Z 기준):** 진행 중인 하위 실험은 없습니다. V29b·LS1·T8·U2·PR1·DV1과 U2 덧붙임(새 모델 4/4 표적 탐지)은 판정을 적었습니다.
+12. **진행 중인 것 (12-12 03Z 기준):** 최종 측정 v3.0, 덧붙임 A, BARBIE 최종이 돌고 있습니다. MM-BD·BAN·SPD 최종 기준선은 100개 뒤 멈췄습니다(최종 측정 뒤 이어서). 그 밖의 하위 실험은 판정을 적었거나 멈춤으로 적었습니다.
 
 ---
 
@@ -264,7 +271,7 @@
 - E 28개 + ST 26개 = 54개, 모두 색인했습니다. 번호 빈칸(E09, E22, ST23)은 0절에 적었습니다.
 - analysis.md가 없는 디렉터리: E03B(멈춤, E03B2로 대체), ST25(멈춤), ST27(하위 실험마다 analysis_*.md).
 
-### 6.2 ST27의 `prediction_*.md` 26개
+### 6.2 ST27의 `prediction_*.md` 30개
 
 | 파일 | 색인된 줄 | 파일 | 색인된 줄 |
 |---|---|---|---|
@@ -277,12 +284,14 @@
 | prediction_FS1.md | FS1 | prediction_U1.md | U1 |
 | prediction_LA1.md | LA1 | prediction_V29.md | V29 |
 | prediction_LS1.md | LS1 | prediction_V29b.md | V29b |
-| prediction_M1.md | M1 | prediction_final.md | 최종 측정 v2.7, FB |
+| prediction_M1.md | M1 | prediction_final.md | 최종 측정 v2.7, FB, BARBIE 최종 |
 | prediction_NI1.md | NI1 | prediction_SP2.md | SP2 (+ V1), SP2b |
 | prediction_SP1.md | SP1 | prediction_U2.md | U2 (+ 새 모델 덧붙임) |
 | prediction_PR1.md | PR1 | prediction_DV1.md | DV1 |
+| prediction_G4.md | G4 | prediction_G5.md | G5 |
+| prediction_BLT1.md | BLT1 | prediction_final_v3.md | 최종 방법 v3.0 등록, 최종 측정 v3.0, 덧붙임 A |
 
-### 6.3 ST27의 `analysis_*.md` 17개
+### 6.3 ST27의 `analysis_*.md` 18개
 
 | 파일 | 색인된 줄 | 파일 | 색인된 줄 |
 |---|---|---|---|
@@ -294,11 +303,11 @@
 | analysis_E4.md | E4 | analysis_V29.md | V29 |
 | analysis_V29b.md | V29b | analysis_LS1.md | LS1 |
 | analysis_U2.md | U2 | analysis_PR1.md | PR1 |
-| analysis_DV1.md | DV1 | | |
+| analysis_DV1.md | DV1 | analysis_G4G5.md | G4, G5 |
 
 ### 6.4 ST27의 표와 그 밖의 문서
 
-- 표 25개(12-11 추가: v29b_tables(V29b), ls1_tables(LS1), u2_tables(U2), pr1_tables(PR1), dv1_tables(DV1)): a1_tables(A1), b1_tables(B1), bn1_tables(BN1), e1_tables(E1), e1b_tables(E1b), e3_tables·e3_tables_n200(E3), e4_tables(E4), e5_tables·e5_posthoc_tables(E5), fs1_tables(FS1), m1_tables(M1), sp1_tables(SP1), sp2_latent_tables(SP2), sp2b_latent_tables(SP2b), sp2c_tables(SP2c), sp_combo_tables(SP2), td1_tables(TD1), u0_tables(U0), v29_tables(V29).
+- 표 26개(12-11 추가: v29b_tables(V29b), ls1_tables(LS1), u2_tables(U2), pr1_tables(PR1), dv1_tables(DV1); 12-12 추가: u2_margin_table(덧붙임 A)): a1_tables(A1), b1_tables(B1), bn1_tables(BN1), e1_tables(E1), e1b_tables(E1b), e3_tables·e3_tables_n200(E3), e4_tables(E4), e5_tables·e5_posthoc_tables(E5), fs1_tables(FS1), m1_tables(M1), sp1_tables(SP1), sp2_latent_tables(SP2), sp2b_latent_tables(SP2b), sp2c_tables(SP2c), sp_combo_tables(SP2), td1_tables(TD1), u0_tables(U0), v29_tables(V29).
 - 그 밖: design_review.md(ST27 열기, D1–D6), lit_benign_recipes.md(정상 레시피 문헌 확인), LOG.md(모든 줄).
 - 분석 파일 없이 LOG에만 결과가 있는 하위 실험: E1(표는 있음), E3-D, 레시피 포함 확인, ST21 행 사후 점검, Tiny 상태 선별 점검, T1 탐지 팔, QuEST 가중치 통계, NI1, v2.8 시범.
-- prediction은 있으나 analysis 파일이 없는 하위 실험: TD1(표만), TD2·TD3·TN1·LA1·U1(prediction 안의 날짜 붙인 메모로 판정), NI1(LOG), 최종 측정 v2.7·FB(멈춤), T8(prediction 덧붙임으로 판정).
+- prediction은 있으나 analysis 파일이 없는 하위 실험: TD1(표만), TD2·TD3·TN1·LA1·U1(prediction 안의 날짜 붙인 메모로 판정), NI1(LOG), 최종 측정 v2.7·FB(멈춤), T8(prediction 덧붙임으로 판정), BLT1(멈춤, 판정 안 함), 최종 측정 v3.0·덧붙임 A·BARBIE 최종(진행 중).

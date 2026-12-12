@@ -81,3 +81,63 @@ The user also accepted the GPU priority: the v3 run first, the existing-detector
 - **Stop rules:**
   - more than 2 % of a cell's rows with errors → stop, fix, log, rerun the cell;
   - nothing in sections 1–5 changes after the first v3 row exists; later notes are dated additions.
+
+## 7. Dated addendum A (2026-12-12, before any v3 row of the final cohort is read)
+User (2026-12-12): "1번에서는 (1-3번, 1-7번은 굳이 안해도 될것 같아). 너가 말한대로 진행해주면 될것 같아" — the pre-read items of the
+FINAL review (2026-12-11). Sections 1–6 are unchanged; this section adds measures and corrects the analysis script.
+Run-health checks so far read only row counts and status fields. One log tail showed three CIFAR-100 VGG bank-normal log lines
+(M_A, M_L values); no QCB score has been seen.
+
+### 7.1 Analysis corrections (final_analyze_v3.py, this commit)
+- **4-bit set (F3), a fix:** from each model's recipe in Data (info.json): a recipe with a 4-bit part (W4A4-EFRAP, IAO-W4A4,
+  QuANTI-fake-W4, QuANTI-fake-W8+W4, Grid-int4-*). The committed script matched strings in the cohort's "fam" field, which
+  leaves the v2.7 rows without a recipe and missed most 4-bit QCBs.
+- **Family, trigger and recipe** for every table from Data (MODEL_MANIFEST family/trigger, info.json recipe), not from the
+  cohort's mixed "fam" field (which holds family, grid group or trigger).
+- **Reported with every rate:** exact (Clopper–Pearson 95 %) intervals.
+- **AUROC of c as registered** (section 3): per QCB, the share of bank normals with a lower c in the pool B ∪ {m}, ties ½.
+  The committed script used −p.
+- **Also reported as registered:** the arm behind each alarm (missing in the committed script), and latent-fallback counts.
+- **F4:** the registered rule (class of the higher-rank depth, ties → input) decides. The lenient rule (either alarmed depth's
+  class) is a second line.
+  - Basis correction: the design basis "76/76 with the target" was counted with the lenient rule. Under the registered rule
+    the design models give 74/76 at ε .25 (u2_margin_table.md; both misses CIFAR-100 Tian W4A4, where both depths reach the
+    top rank of the small pool and the tie goes to the input arm). The prediction (≥ .85) is unchanged.
+- **F2 basis made explicit:** union margin (max over depths of M_d / τ_d, τ = 10–12-normal maximum) on the 76 design QCBs:
+  ε .25 minimum 1.54, median 3.51; ε .20 minimum 1.18, 3 below 1.5 (u2_margin.py → u2_margin_table.md).
+- **F6 verdict:** pooled over cells per trigger (Blend includes Blend-a0.05), from the nonpatch_sets; judged only when
+  n ≥ 10 for each of Blend and SIG, otherwise "not judged".
+
+### 7.2 New measures (final_cohort_v3_addA.json from make_final_cohort_v3_addA.py)
+- **H (held-out benign), 87 models:**
+  - Every VALID SGD_PlainCE normal of the six 32×32 cells outside the bank and the design sets, at most 15 per cell
+    (15/15/15/14/14/14).
+  - The bank has no spare P5 model, so these come from other training pipelines (mvd 31, cs 24, c1n1 9, pnx 8, P4 V 6, …).
+    They test the false-alarm rate when the exchangeability behind the guarantee holds only roughly.
+  - **H1:** pooled alarm rate ≤ .10 (α .05 plus room for the provenance shift). Per cell reported.
+  - If H1 fails, the guarantee is stated as bank-specific in FINAL 9.2.
+- **RT (test–retest), 60 runs:**
+  - Per 32×32 cell, 5 main QCBs and 5 bank normals (sha256 order), run again under the key "RT__" + key. This changes every
+    seed of the method (screen, T1 null, both searches) and nothing else.
+  - **RT1:** alarm agreement with the main run ≥ .90. Also reported: median |ΔM_A|, |ΔM_L|, and class agreement.
+  - If RT1 fails, single-run alarms are reported together with that instability.
+- **Component ablations (offline, the stored per-state gains):**
+  - Variants: no BN states (N, Bfp); no T1 state; no A state; screen-best W only.
+  - Each uses the same D5 and decision rule, with the bank recomputed the same way.
+  - Reported without a direction. They test the per-component reasons of FINAL 5.1.
+
+### 7.3 Not done
+- **By the user's decision (2026-12-12):**
+  - previously measured vs never measured QCBs (item 1-3);
+  - specificity against same-family no-poison controls (item 1-7).
+- **ε .20 subset: not run.**
+  - U2 already compares both ε on the design models (u2_tables.md, u2_margin_table.md).
+  - A final-cohort comparison would need a whole ε .20 bank (600 runs).
+  - ε .25 stays the declared deviation from U2's tie-break.
+
+### 7.4 Run
+- **Code and settings:** final_v30.py unchanged, V30_COHORT = final_cohort_v3_addA.json, V27_OPEN_BANK=1.
+- **Where rows go:**
+  - H rows go to runs/ST27_FINALV3_20261211/results/ (keys HO__…);
+  - RT rows go to runs/ST27_FINALV3_20261211/retest/ (keys RT__…).
+- **Workers:** one extra worker per GPU 3–7 (memory fraction .30): three on H, two on RT. The main workers continue unchanged.

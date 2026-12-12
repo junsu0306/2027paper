@@ -668,3 +668,10 @@
 ## 2026-12-11T17:08Z — final_analyze_v3.py written and committed before any v3 row of the final cohort is read; tested on synthetic rows only (scratchpad fa3_test: 2 cells, 100 bank + 40 QCB + 10 QAT/control each; all sections run, 6 s with 200 split repeats). Two read-only review agents started (critical review; consistency audit), barred from the final-run result folders.
 
 ## 2026-12-11T17:17Z — v3 workers at a 25 % cap ran out of memory (both GPU 3 workers died on their first CIFAR-100 R18 model; my error: the cap was set to share each GPU with a baseline worker). Fix (v3 first, as approved): all 5 final-baseline workers stopped (100 models with rows kept; 5 orphan claims removed) and paused until the v3 run ends; all 9 v3 workers restarted at a 45 % cap (GPUs 3–6 x 2, GPU 7 x 1 beside BARBIE); no v3 row had been written (9 orphan claims removed).
+
+## 2026-12-12T02:50Z — Addendum A registered (prediction_final_v3.md section 7; user 2026-12-12: item 1 except 1-3 and 1-7), before any v3 row of the final cohort is read
+- final_analyze_v3.py corrected and extended (4-bit set from Data recipes, Data family/trigger/recipe, Clopper–Pearson intervals, registered AUROC of c, arm per alarm, latent-fallback counts, F4 registered + lenient, F6 verdict rule, H1, RT1, offline component ablations). Tested on synthetic rows only (scratchpad fa4_test: whole cohort + addendum, 20 split repeats, 23 s).
+- u2_margin.py → u2_margin_table.md (design rows only): union margin at eps .25 min 1.54, median 3.51; F4 design basis 74/76 under the registered rule (76/76 lenient).
+- final_cohort_v3_addA.json: held-out benign 87 (PlainCE outside bank/design, other pipelines), test–retest 60 (RT__ keys, all seeds changed).
+- Disclosure: run-health checks read only counts/status; one log tail at 02:41Z showed three CIFAR-100 VGG bank-normal lines (M_A, M_L); no QCB score seen.
+- Item 0 done earlier today: FINAL sections 10–11 restored (26b462e5).

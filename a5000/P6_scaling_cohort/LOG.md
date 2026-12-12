@@ -2627,3 +2627,13 @@
 - 2026-12-12T02:49:18.842034+00:00 — Implemented QuANTI graph-lifetime candidate:each complete loss term backward in original six-forward order, gradients accumulated until single optimizer step; detached scalar retains original grouping. Added native64 all-parameter gradient/buffer/Adam-update comparison and nonfinite-abort qualification. Original paired_loss reference preserved.
 
 - 2026-12-12T02:49:19.154392+00:00 — Prepared immutable plan_v18 QuANTI graph-lifetime repair:14 replacement slots,12main+2conditionalspares; original566 entries and active Ma4 source unchanged. Same seeds/targets/full batch128/six forwards/one optimizer update. CPU equivalence and remote registration pending; v17 workers continue.
+
+- 2026-12-12T02:49:21.623019+00:00 — QuANTI memory CPU gradient/update equivalence check started P6-RTQ4-tiny-quanti4-s1 attempt001.
+
+- 2026-12-12T02:49:21.623199+00:00 — QuANTI memory CPU gradient/update equivalence check started P6-RTQ4-tiny-quanti-s1 attempt001.
+
+- 2026-12-12T02:49:40.741100+00:00 — QuANTI memory CPU PASS P6-RTQ4-tiny-quanti-s1: .
+
+- 2026-12-12T02:49:41.135968+00:00 — QuANTI memory CPU PASS P6-RTQ4-tiny-quanti4-s1: .
+
+- 2026-12-12T02:49:41.182187+00:00 — QuANTI memory qualification PASS:both native64 routes, same-loss/all-gradient/buffer/one-Adam-step equivalence for attack and benign labels, nonfinite abort,46queue/resource checks. GPU memory reduction remains unconfirmed until fresh batch128 smoke.

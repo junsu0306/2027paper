@@ -2819,3 +2819,5 @@
 - 2026-12-12T08:10:26.210556+00:00 — P6 upload P6-RTQ-tiny-quest8-s3 attempt 1 started.
 
 - 2026-12-12T08:11:08.652731+00:00 — P6 uploaded and remotely verified P6-RTQ-tiny-quest8-s3: 89 files.
+
+- 2026-12-12T08:29:44.309580+00:00 — TRAIN finished P6-TB-tiny-plain-s69 attempt=1: VALID; smoke_pass=False.

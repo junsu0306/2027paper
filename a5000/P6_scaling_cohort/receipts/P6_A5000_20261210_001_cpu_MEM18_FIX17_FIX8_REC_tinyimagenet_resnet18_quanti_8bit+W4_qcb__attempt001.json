@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-12T02:50:05.188603+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "smoke/cpu/MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb_/attempt001/CHANGES.diff": "0f9bef78fab291afc7e0e26b6a7f36e84c68e68d018a17a70f9ceb9ef02008de",
+    "smoke/cpu/MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb_/attempt001/SOURCE.json": "b822541abde8e7fd1f2b7f58405d490885a9c96fa74779cd0e293d8a64319277",
+    "smoke/cpu/MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb_/attempt001/START.json": "8bf5dd8b0769aec40e4f18fa54745064f8a9c37b95f94bd3f9eba27b15f7921a",
+    "smoke/cpu/MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb_/attempt001/jobs.json": "63fe30049f4868d9e3cb54a84c46ab19719790aefaecb87f106da8c5f0a2d711",
+    "smoke/cpu/MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb_/attempt001/plan.json": "eb52540f8d6cb25699864935fdfdd88933eb33c2dd2a14a64fc7d5dc6ae03908",
+    "smoke/cpu/MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb_/attempt001/result.json": "8a80b17de118e6d5641e82ce5d2aac18be83096447478fac459228c01a142955",
+    "smoke/cpu/MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb_/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

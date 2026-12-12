@@ -2639,3 +2639,5 @@
 - 2026-12-12T02:49:41.182187+00:00 — QuANTI memory qualification PASS:both native64 routes, same-loss/all-gradient/buffer/one-Adam-step equivalence for attack and benign labels, nonfinite abort,46queue/resource checks. GPU memory reduction remains unconfirmed until fresh batch128 smoke.
 
 - 2026-12-12T02:49:54.079493+00:00 — P6 upload cpu_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001 attempt 1 started.
+
+- 2026-12-12T02:50:05.191455+00:00 — P6 uploaded and remotely verified cpu_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001: 7 files.

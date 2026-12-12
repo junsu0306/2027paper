@@ -720,3 +720,12 @@
 - make_final_cohort_v3_tiny.py (interim, not --final): 59 models = bank 53 (P6-TB s1–s53 as delivered so far) + QCB 6 (Ma INT8 s1–s6). No other TQ variant is in Data yet. T8/T8F and the P4 NB2 Tiny models are design models or outside the P6 TQ slots, so they are not in this cohort.
 - make_final_cohort_v3_addC.py: 3 new QCBs (P6-QT-c100-quanti-s1–s3, CIFAR-100 R18). Of the 81 QT slots, 11 are filled; 7 are already in final_cohort_v3.json and 1 is a design model (P6-RQT-c100-quest8-s1, excluded).
 - Both files are committed before any row of their models. The after-main chain reads them when the main run ends. Re-run after lane b and after each later receipt.
+
+## 2026-12-12T13:48Z — P6 third receipt complete (lane b done 13:03Z); cohort files rewritten (interim); BARBIE part 1 done
+- Lane b: 4/4 rows, 0 errors. CPU time per model: C8D 3.3 h (sequential, 16 threads), C8I 1.5 h, RQT-c100-quest8-s2 1.5 h, RTQ-tiny-quest8-s1 6.3 h (parallel, 4 threads each). info.json and 4 MODEL_MANIFEST rows appended (3,997 model rows).
+  - The receiving-side IAO ASR is below the delivered value for the two A5000 improvement-test models: C8D .865 vs .962, C8I .658 vs .966. They are not QT slots and are in no cohort.
+  - RQT-c100-quest8-s2 (.979) and RTQ-tiny-quest8-s1 (.987) match their delivered values.
+  - Data README 7.11 updated. The staging copy (2.9 GB) was deleted after the 66 Data model.pt files were rechecked against their SHA256 (0 mismatches).
+- make_final_cohort_v3_tiny.py (interim): 60 = bank 53 + QCB 7 (Ma INT8 s1–s6, QuEST W8A8 s1 as RTQ). make_final_cohort_v3_addC.py: 4 new QCBs (Qu-ANTI s1–s3, RQT-c100-quest8-s2). Committed before any row of these models.
+- BARBIE part 1 finished: 535 models, 0 errors (barbie_1_g7d). GPU 7 keeps 2 processes. GPU utilisation at 13:50Z was 95–100 % on GPUs 3–7 with the CPU verify lanes gone, so no worker was added.
+- Watchdog 12:16→13:46Z: 50 new rows (v3 + retest) in 1.5 h, about 33 per hour.

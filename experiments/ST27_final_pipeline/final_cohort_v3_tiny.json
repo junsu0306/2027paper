@@ -886,6 +886,21 @@
    "mech_seen": false,
    "v3_source": "TinyImageNet cell (addendum B)",
    "slot": "P6-TQ-tiny-ma8-s6"
+  },
+  {
+   "model_key": "V3T__P6-RTQ-tiny-quest8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-RTQ-tiny-quest8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 49,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "TinyImageNet cell (addendum B)",
+   "slot": "P6-RTQ-tiny-quest8-s1"
   }
  ]
 }

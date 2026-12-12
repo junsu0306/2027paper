@@ -48,6 +48,22 @@
    "v3_source": "addendum C (P6 QT)",
    "slot_group": "cifar100/resnet18/quanti",
    "spare": false
+  },
+  {
+   "model_key": "V3__P6-RQT-c100-quest8-s2",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/P6-RQT-c100-quest8-s2",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 66,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "addendum C (P6 QT)",
+   "slot_group": "cifar100/resnet18/quest8",
+   "spare": false
   }
  ]
 }

@@ -2847,3 +2847,5 @@
 - 2026-12-12T09:11:52.983581+00:00 — Launching TRAIN P6-RTQ3-tiny-ma4-s3 attempt=1 GPU=0.
 
 - 2026-12-12T09:11:55.269036+00:00 — P6 upload P6-RTQ3-tiny-ma4-s2 attempt 1 started.
+
+- 2026-12-12T09:12:03.390697+00:00 — TRAIN finished P6-RTQ3-tiny-ma4-s2 attempt=1: VALID; smoke_pass=False.

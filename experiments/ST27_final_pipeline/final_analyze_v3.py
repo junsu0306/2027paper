@@ -194,6 +194,9 @@ def main(rows_glob=ROOT / "runs/ST27_FINALV3_20261211/results/*.jsonl", cohort=H
     M = {m["model_key"]: m for m in co["models"]}
     TINY = json.loads(Path(tiny_cohort).read_text()) if Path(tiny_cohort).exists() else {"final": False, "models": []}
     M.update({m["model_key"]: m for m in TINY["models"]})     # addendum B: TinyImageNet cell (judged in F8 only, not pooled)
+    ADDC = HERE / "final_cohort_v3_addC.json"                   # addendum C: P6 QT QCBs of the 32x32 cells, role qcb (pooled)
+    if ADDC.exists():
+        M.update({m["model_key"]: m for m in json.loads(ADDC.read_text())["models"]})
     ADD = {m["model_key"]: m for m in json.loads(Path(add_cohort).read_text())["models"]} if Path(add_cohort).exists() else {}
     nps = co.get("nonpatch_sets", {})
     L = [f"# Final v3.0 tables ({sum(k in R for k in M)} rows of {len(M)} cohort models)", ""]

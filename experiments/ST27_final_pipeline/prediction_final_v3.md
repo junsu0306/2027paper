@@ -161,3 +161,15 @@ User (2026-12-12): "추천한 대로 tinyimagenet 도착하는 대로 돌려줘.
   - The TinyImageNet cell has its own row and is not pooled into F1–F5.
   - F8 (section 4) is judged on the final cohort only: main-QCB detection ≥ .70; QuEST-8 (IAO-W8A8) detected in ≤ 1/6 of its models; QuEST W4A4 reported. Interim tables say "INTERIM".
 - **Existing detectors on the TinyImageNet cell:** not yet registered. MM-BD needed more than 6 GB on 200 classes (BLT1). They get their own dated note before any of their rows.
+
+## 9. Dated addendum C (2026-12-12T03:36Z, before any row of these models exists)
+User (2026-12-12): "QT 모델도 받아서 최종 코호트에 넣어줘".
+
+- **Rule:** `make_final_cohort_v3_addC.py` → `final_cohort_v3_addC.json`.
+  - It takes the A5000 P6 QT evaluation QCBs of the six 32×32 cells (SLOTS.json QT: 81 main slots, QTX spares), filled by the latest VALID model of each slot's recovery chain.
+  - Spares only fill a (dataset, arch, variant) below its main-slot count.
+  - Design models are excluded and not replaced. The 7 P6 QT CIFAR-100 Ma already in `final_cohort_v3.json` stay there.
+  - Rewritten after each receipt (dated LOG line).
+- **Role:** main QCBs (role qcb) of their cells. They are pooled into F2–F4 and every main-QCB table like the other added QCBs (section 2). The predictions are unchanged.
+- **Run:** final_v30.py unchanged, V30_COHORT = final_cohort_v3_addC.json, after the 1,069-model main run and before the TinyImageNet cell.
+- **Existing detectors:** the same models get MM-BD/BAN/SPD and BARBIE (`prediction_final.md` section 12), as for the 46 of section 2.

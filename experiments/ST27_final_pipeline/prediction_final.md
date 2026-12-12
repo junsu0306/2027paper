@@ -179,3 +179,9 @@ Sections 1–7 are unchanged.
 - **Order:** after the v3.0 main run (user).
   - MM-BD·BAN·SPD: part 1 rest → v3add → part 2 → qa4.
   - BARBIE continues part 1, then v3add, part 2, qa4.
+
+## 12. Addendum 2026-12-12T03:36Z: existing detectors on the P6 QT QCBs of final_cohort_v3_addC.json (written before any of their rows)
+- Same as section 11, for the QCBs added by prediction_final_v3.md section 9 (user: "QT 모델도 받아서 최종 코호트에 넣어줘").
+- **Runs:** FB_PART=v3addC (`final_baselines.py`, `final_barbie.py`).
+- **Reporting:** the comparison set (b) of section 11 becomes 235 + 46 + these QCBs; (a) stays the registered 235.
+- **Order:** after part v3add.

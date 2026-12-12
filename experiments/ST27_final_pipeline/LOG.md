@@ -741,3 +741,14 @@
 - Weakest recipe: QuEST IAO-W4A4 12/19. Controls (no poison) alarm 3/12.
 - Ablations: input arm alone equals both arms in all three cells. Detection without T1 111, without BN states 118, without A 120, screen-best W only 99 (of 132).
 - Baseline and BARBIE rows were not read (their analysis scripts are not written yet).
+
+## 2026-12-12T15:07Z — post-hoc exploratory miss diagnostic (user: "생각보다 qcb 탐지율이 좋지가 않네?"; miss_diag_v3.py, not registered, no change)
+- Same 520 rows as the interim read. All 12 misses are CIFAR-100 (R18 5, VGG 7). GTSRB R18 is 49/49.
+- 11 of the 12 are 4-bit: IAO-W4A4 7, W4A4-EFRAP 3 (2 patch, 1 Blend), QuANTI-fake-W4 1. The other is INT8-fbgemm.
+- How close: p .059 and .099 (2 near misses); .14–.22 (3); .28–1.0 (7).
+- Two failure modes:
+  - (a) the latent pre-rank never put the target in any state's top-5 C: 4/12 (3 also not in A).
+  - (b) the target was in C but the response stayed below the bank: 8/12.
+  - For comparison, all 120 detected QCBs had the target in C of at least one state.
+- The maximising state of the input arm (s_A) for 6 of the 12 misses is N.
+- Design basis was 76/76 (design models); the drop on fresh models is the design-to-final gap. Reported as such; no rule or parameter is changed for this cohort.

@@ -2957,3 +2957,5 @@
 - 2026-12-12T12:58:05.211578+00:00 — TRAIN finished P6-TB-tiny-plain-s85 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-12T12:58:07.990171+00:00 — Launching TRAIN P6-TB-tiny-plain-s88 attempt=1 GPU=1.
+
+- 2026-12-12T12:58:21.784357+00:00 — P6 upload failed P6-TB-tiny-plain-s84: rclone command 1 exit 5; retained and retry in 30 minutes.

@@ -1,0 +1,53 @@
+{
+ "rule": "ST27 final v3.0, dated addendum C (prediction_final_v3.md section 9, 2026-12-12; user: \"QT \ubaa8\ub378\ub3c4 \ubc1b\uc544\uc11c \ucd5c\uc885 \ucf54\ud638\ud2b8\uc5d0\n\ub123\uc5b4\uc918\"): writes final_cohort_v3_addC.json. No GPU, reads only. Re-run after each receipt into Data (a dated LOG line each time).\nThe rule is fixed here, before any row of these models exists.\n\n  - role qcb: the A5000 P6 QT evaluation QCBs of the six 32x32 cells (a5000/P6_scaling_cohort/SLOTS.json groups QT and QTX,\n    model_partition final_evaluation), not already in final_cohort_v3.json.\n  - A slot may be delivered under a recovery id that supersedes it (RECOVERY_MAPPING.json, e.g. P6-QT-c100-quest8-s1 ->\n    P6-RQT-c100-quest8-s1); the latest VALID model of the chain fills the slot.\n  - A QTX spare enters only while its (dataset, arch, variant) has fewer VALID main slots than SLOTS.json lists, in slot order.\n  - Excluded: every model used in design (design_models.json, every U2 row; e.g. P6-RQT-c100-quest8-s1, a U2 NEW model); an\n    excluded model is not replaced by a spare. Models already in final_cohort_v3.json (the 7 P6 QT CIFAR-100 Ma) stay there.\nKeys: \"V3__\" + the Data folder name (as the other added QCBs).",
+ "models": [
+  {
+   "model_key": "V3__P6-QT-c100-quanti-s1",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-s1",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 12,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "addendum C (P6 QT)",
+   "slot_group": "cifar100/resnet18/quanti",
+   "spare": false
+  },
+  {
+   "model_key": "V3__P6-QT-c100-quanti-s2",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-s2",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 43,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "addendum C (P6 QT)",
+   "slot_group": "cifar100/resnet18/quanti",
+   "spare": false
+  },
+  {
+   "model_key": "V3__P6-QT-c100-quanti-s3",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-s3",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 40,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "addendum C (P6 QT)",
+   "slot_group": "cifar100/resnet18/quanti",
+   "spare": false
+  }
+ ]
+}

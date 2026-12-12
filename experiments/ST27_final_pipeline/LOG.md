@@ -713,3 +713,10 @@
 - Reading: the GPU work is held back by waiting for a CPU. A GPU idles when all three of its workers wait at once. The upper bound of the gain is the 2–17 % idle share.
 - Caveat: "on CPU" includes CUDA's spin-wait during synchronisation (the default when a process has fewer contexts than cores), so not all of the run time is useful work.
 - No change: the current CPU users are the main threads (6.3 cores), the workers' thread pools (~6), the CPU verify lanes (~7; lane a ends within the hour, lane b in about 3 h), and other jobs on the host (~22).
+
+## 2026-12-12T07:45Z — P6 third receipt, lane a done (07:43Z); cohort files written (interim)
+- CPU verify lane a: 62/62 rows, 0 errors, all VALID; info.json for the 62 and 62 MODEL_MANIFEST rows appended (3,931 → 3,993 model rows; backup MODEL_MANIFEST.before_P6_20261212.csv). The 4 QuEST IAO-W8A8 seeds of lane b are still pending.
+- Data README section 7.11 written: survey statuses, verify values, differences from the delivered records (TB FP32 accuracy +.009 on average, 24/53 beyond ±.01 at an SE of ~.011 on 2,000 images; TQ Ma8 s1 deployed ASR .918 vs .974 delivered). Verdicts unchanged.
+- make_final_cohort_v3_tiny.py (interim, not --final): 59 models = bank 53 (P6-TB s1–s53 as delivered so far) + QCB 6 (Ma INT8 s1–s6). No other TQ variant is in Data yet. T8/T8F and the P4 NB2 Tiny models are design models or outside the P6 TQ slots, so they are not in this cohort.
+- make_final_cohort_v3_addC.py: 3 new QCBs (P6-QT-c100-quanti-s1–s3, CIFAR-100 R18). Of the 81 QT slots, 11 are filled; 7 are already in final_cohort_v3.json and 1 is a design model (P6-RQT-c100-quest8-s1, excluded).
+- Both files are committed before any row of their models. The after-main chain reads them when the main run ends. Re-run after lane b and after each later receipt.

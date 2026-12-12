@@ -482,7 +482,9 @@ def info(stage, vpath):
         di = json.loads((d / "source_meta/delivered_info.json").read_text())
         s = sha(d / "model.pt")
         assert s == r["model_sha"], f"{d}: model.pt SHA256 != MANIFEST"
-        assert r["x"]["ds"] not in ok or s in ver, f"no verification row for {d} (run verify_models.py on the jobs file)"
+        if r["x"]["ds"] in ok and s not in ver:     # not verified yet (incremental receipt in lanes, 2026-12-12): left for a later run
+            print("pending (no verification row yet)", d.relative_to(DATA))
+            continue
         rec = info_record(r, di, s, (d / "model.pt").stat().st_size, ver[s] if r["x"]["ds"] in ok else None)
         (d / "info.json").write_text(json.dumps(rec, indent=1))
         v = rec["verification"] or {}
@@ -532,16 +534,19 @@ def manifest(stage):
     rows = list(csv.DictReader(mf.open()))
     cols = list(rows[0].keys())
     have = {r["data_dir"] for r in rows}
-    new = []
+    new, pending = [], []
     for d, _ in placed(stage):
         rel = str(d.relative_to(DATA))
         if rel not in have:
+            if not (d / "info.json").exists():      # verification still running (incremental receipt, 2026-12-12)
+                pending.append(rel)
+                continue
             new.append(manifest_row(rel, json.loads((d / "info.json").read_text()), cols))
     with mf.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         for r in new:
             w.writerow(r)
-    print(len(new), "rows appended")
+    print(len(new), "rows appended;", len(pending), "placed seeds still without info.json (not appended)")
 
 
 # ----------------------------------------------------------------------------------------------------------------- dry run

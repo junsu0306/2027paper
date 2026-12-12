@@ -2645,3 +2645,5 @@
 - 2026-12-12T02:50:05.253408+00:00 — P6 upload cpu_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-12T02:50:15.163871+00:00 — P6 uploaded and remotely verified cpu_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001: 7 files.
+
+- 2026-12-12T02:51:05.570414+00:00 — v18 preflight passed:566prior slots unchanged,12main+2spare QuANTI replacements only,48effectiveTQ/61NP, original seeds/targets/resources/budget and active Ma4 source preserved. Loss exact; max gradient diff5.96e-8 and Adam parameter diff1.57e-7 below preregistered tolerances. Uploader graceful pause requested; training/old queue continue.

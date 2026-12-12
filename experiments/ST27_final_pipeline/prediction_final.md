@@ -161,3 +161,21 @@ Sections 1–7 are unchanged.
   - A batch then computes what separate batch-1 runs compute: the authors' one latent at a time.
   - Check (`barbie_dyn_equiv.py`, design Qu-ANTI model H-C10-QuANTI-8+4__83203a27b2, lib:quanti4, 8 latents at layer2): batched with per-sample ranges vs one at a time, max |diff| 1.2e-6. The original batch range gives 0.90 (output scale 4.08).
 - **Rows:** every view now runs fully batched; rows carry "dyn_per_sample": true and "group": null. No Qu-ANTI row had been written in groups of 8: the worker was stopped on its first Qu-ANTI model and its claim removed.
+
+## 11. Addendum 2026-12-12T03:09Z: existing detectors on the 46 QCBs added in the final cohort v3 (written before any of their rows)
+- **User (2026-12-12):** "46개도 넣어주고 본측정이 끝나면 돌리면 될것 같아".
+- **Models:** role qcb of `final_cohort_v3.json` whose source is not the v2.7 registration.
+  - P4 V patch 39 and P6 QT CIFAR-100 Ma 7.
+  - Per cell: C-10 R18 11, C-10 VGG 2, C-100 R18 17, C-100 VGG 2, GTSRB R18 12, GTSRB VGG 2.
+  - No existing-detector row of these 46 models exists (checked in FINALBL, FINALBARBIE and BLT1 runs).
+- **Runs:**
+  - MM-BD, BAN and SPD: `final_baselines.py` with FB_PART=v3add.
+  - BARBIE: `final_barbie.py` with the same part.
+  - Views are F and oracle-Q (`B1.qstates`; every state name is known).
+- **Bank:** no bank model is added. Parts 1, 2 and qa4 are unchanged; the bank's oracle-Q deck stays drawn from the registered 235 QCBs' states.
+- **Reporting:**
+  - C2, C2b and C2c are computed (a) on the registered 235 QCBs, as registered, and (b) on 281 = 235 + 46 against the same bank rows.
+  - (b) is the comparison on the QCB set our method is measured on. Both are reported; the registered verdicts use (a).
+- **Order:** after the v3.0 main run (user).
+  - MM-BD·BAN·SPD: part 1 rest → v3add → part 2 → qa4.
+  - BARBIE continues part 1, then v3add, part 2, qa4.

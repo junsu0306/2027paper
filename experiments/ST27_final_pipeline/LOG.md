@@ -677,3 +677,5 @@
 - Item 0 done earlier today: FINAL sections 10–11 restored (26b462e5).
 
 ## 2026-12-12T03:03Z — Addendum A launched (02:55–02:57Z): 5 extra workers final_v30.py, memory fraction .35 (user: "gpu에 작업자를 하나 더"; GPU-memory peak of the 2 existing workers 2.7 GB per GPU over 3 min, CPU 68 % idle): v30h_g3c/g4c/g5c (held-out benign, rows in results/), v30t_g6c/g7c (retest, rows in retest/). When each exits, scratchpad addA_then_main.sh starts a main-cohort worker on the same GPU (v30r_g<gpu>c, .35). Interim read of the main rows after the analysis commit (e2a25714): CIFAR-100 only, VGG bank 69/100; nothing changed because of it. Docs pass committed (cbf3987c).
+
+## 2026-12-12T03:09Z — prediction_final.md section 11 (user: "46개도 넣어주고 본측정이 끝나면 돌리면"): existing detectors also on the 46 QCBs added in final_cohort_v3.json (FB_PART=v3add; no row of them existed), after the v3.0 main run. The 5 extra v3 workers stay on the main cohort after addendum A (user: "작업자 5개는 본측정에 계속"). TinyImageNet is not in the 1,069 main cohort; A5000 P6 status 02:54Z: TB 51/100, Tiny QCBs in progress (added by a dated addendum on arrival).

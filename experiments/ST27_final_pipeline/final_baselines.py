@@ -5,6 +5,7 @@ Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("s
   FB_PART=1  the first 50 bank normals per cell + all evaluation QCBs   (user 2026-12-10: "정상 50개로 … 경향성만")
   FB_PART=2  the other 50 bank normals per cell                          (later extension to 100)
   FB_PART=qa4  the evaluation no-poison controls and 4-bit QAT normals (addendum 2026-12-10, user: "(가)로 추가")
+  FB_PART=v3add  the 46 QCBs added in final_cohort_v3.json (addendum 2026-12-12, prediction_final.md section 11)
 Views: F; oracle Q = the QCB's own deployment state(s) (b1_baselines.qstates); each bank normal gets M_NULL = 1 Q state dealt
 round robin from the cell's evaluation-QCB states, weighted by how often the QCBs use them (B1's rule).
 Lock: bank normals run only if prediction_final.md is committed and unmodified and V27_OPEN_BANK=1 (final_v27.lock_open).
@@ -37,6 +38,16 @@ def plan():
     allm = [m for m in json.loads((HERE / "final_cohort.json").read_text())["models"] if m["role"] in ("qcb", "bank", "quantadj")]
     import csv
     nrec = {r["data_dir"]: r["normal_recipe"] for r in csv.DictReader((env.DATA / "MODEL_MANIFEST.csv").open())}
+    if part == "v3add":   # addendum 2026-12-12 (prediction_final.md section 11, user: "46개도 넣어주고"): the QCBs added in
+        # final_cohort_v3.json (P4 V patch 39, P6 QT CIFAR-100 Ma 7), with their oracle-Q states; no bank model. Parts 1/2/qa4 unchanged.
+        add = [m for m in json.loads((HERE / "final_cohort_v3.json").read_text())["models"]
+               if m["role"] == "qcb" and m.get("v3_source") != "v2.7 registration"]
+        out = {}
+        for m in add:
+            info = json.loads((env.DATA / m["data_dir"] / "info.json").read_text())
+            out[m["model_key"]] = dict(m, q=B1.qstates(info["recipe"]), recipe_tag=info["recipe"])
+        names = {n for n, _, _ in E4.ST16.w_space()} | {n for n, _, _ in E4.ST16.w_extended()}
+        return out, sorted({s for m in out.values() for s in m["q"] if s.startswith("W:") and s not in names})
     ms = {}
     for m in allm:
         if m["role"] == "qcb":

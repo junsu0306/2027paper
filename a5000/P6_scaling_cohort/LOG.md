@@ -3079,3 +3079,5 @@
 - 2026-12-12T17:20:14.092656+00:00 — Launching TRAIN P6-RTQ-tiny-quest8-s6 attempt=1 GPU=3.
 
 - 2026-12-12T17:21:29.777682+00:00 — TRAIN finished P6-TQ-tiny-quest4-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-12T17:21:32.267350+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti-s1 attempt=1 GPU=2.

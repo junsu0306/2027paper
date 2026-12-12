@@ -2927,3 +2927,5 @@
 - 2026-12-12T12:03:22.266353+00:00 — TRAIN finished P6-TB-tiny-plain-s81 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-12T12:03:25.490535+00:00 — Launching TRAIN P6-TB-tiny-plain-s84 attempt=1 GPU=3.
+
+- 2026-12-12T12:03:25.996768+00:00 — P6 upload P6-TB-tiny-plain-s81 attempt 1 started.

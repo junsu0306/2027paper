@@ -729,3 +729,15 @@
 - make_final_cohort_v3_tiny.py (interim): 60 = bank 53 + QCB 7 (Ma INT8 s1–s6, QuEST W8A8 s1 as RTQ). make_final_cohort_v3_addC.py: 4 new QCBs (Qu-ANTI s1–s3, RQT-c100-quest8-s2). Committed before any row of these models.
 - BARBIE part 1 finished: 535 models, 0 errors (barbie_1_g7d). GPU 7 keeps 2 processes. GPU utilisation at 13:50Z was 95–100 % on GPUs 3–7 with the CPU verify lanes gone, so no worker was added.
 - Watchdog 12:16→13:46Z: 50 new rows (v3 + retest) in 1.5 h, about 33 per hour.
+
+## 2026-12-12T14:43Z — interim read (user: "지금까지의 결과는 어때"), committed final_analyze_v3.py, output to scratchpad only
+- Run at 14:40Z on 520 rows of 1,133 cohort models: CIFAR-100 R18 and VGG complete, GTSRB R18 bank 100 + 49 QCB, held-out 43, retest 30 pairs. CIFAR-10 and GTSRB VGG have no rows. INTERIM: no prediction is judged before the final cohort.
+- Status at this point:
+  - F1: FPR .04 / .04 / .05, holds.
+  - F2: pooled 120/132 = .909 (CI .847–.952), cells .886 / .821 / 1.0, holds at the margin.
+  - F3: 61/72 = .847, holds. F4: 117/120, holds. F5: 4/72, holds. H1: 2/43, holds.
+  - F6: not judged (SIG n = 3). F7: GTSRB R18 adaptive 7/10. F8: no Tiny rows.
+  - Retest alarm agreement 29/30.
+- Weakest recipe: QuEST IAO-W4A4 12/19. Controls (no poison) alarm 3/12.
+- Ablations: input arm alone equals both arms in all three cells. Detection without T1 111, without BN states 118, without A 120, screen-best W only 99 (of 132).
+- Baseline and BARBIE rows were not read (their analysis scripts are not written yet).

@@ -3007,3 +3007,5 @@
 - 2026-12-12T14:07:09.640684+00:00 — P6 upload P6-TB-tiny-plain-s89 attempt 1 started.
 
 - 2026-12-12T14:07:38.747281+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s89: 54 files.
+
+- 2026-12-12T14:10:19.753288+00:00 — Night status check: VALID119/remote119,no pending valid uploads; TinyPlainCE89/100,Ma8main6/6,Ma4repair3/6(first three all first-attempt VALID,strict export parity0),independentQuEST8 3/6. Current6workers across4GPUs; GPU2QuEST4 attackepoch37/50, positive selection candidates but not counted complete. RTQ4QuANTI GPU smoke still pending natural GPU2 release. One Drive timeout(s84) recovered automatically on second upload; no new training failures since03:36Z, no AUTH/STOP/capacity holds. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261212T1408.json. No scheduling changes.

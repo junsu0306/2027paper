@@ -2659,3 +2659,5 @@
 - 2026-12-12T02:53:24.964165+00:00 — P6 supervisor started PID=660460; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-12T02:54:31.460163+00:00 — Verified v18 controllers and reported status:VALID76/remote76,TB51/100,Ma8main6/6,newTinyQuEST8main1complete2active,Ma4stage1 6/20. v17 namespace gate passed but actualOOM retained; v18 CPU equivalence passed and GPU smoke pending. Original7workers/budget preserved, uploader healthy; indexes synchronized.
+
+- 2026-12-12T02:56:20.866503+00:00 — TRAIN finished P6-TB-tiny-plain-s52 attempt=1: VALID; smoke_pass=False.

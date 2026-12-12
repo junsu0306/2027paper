@@ -2655,3 +2655,5 @@
 - 2026-12-12T02:52:47.000363+00:00 — P6 uploaded and remotely verified registration_plan_v18: 170 files.
 
 - 2026-12-12T02:53:24.849377+00:00 — Activated plan_v18 after170file remote verification; newwatchPID=660441, all7 current training workers including Ma4 preserved without signals. QuANTI RTQ4 source accumulates unchanged loss terms before one optimizer step; fresh GPU smoke required. GPU2 drains naturally, uploader resumed, original810h/six-day budget unchanged.
+
+- 2026-12-12T02:53:24.964165+00:00 — P6 supervisor started PID=660460; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

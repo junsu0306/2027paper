@@ -2681,3 +2681,5 @@
 - 2026-12-12T03:14:14.705203+00:00 — P6 upload P6-TB-tiny-plain-s54 attempt 1 started.
 
 - 2026-12-12T03:14:43.658772+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s54: 54 files.
+
+- 2026-12-12T03:16:43.025352+00:00 — Read-only ETA calculation (no plan/resource/budget changes): recent TB median0.88h/model; projected100TB Dec13 01–05KST. Current Ma4 first completion Dec12~13:00–13:30. Queue/first-three/resource scenarios put remaining main QuEST8 Dec13, Ma4 Dec13evening–14early, Tian8 Dec14–15, Tian4 Dec15–17(low-confidence), QuEST4 Dec16–18. QuANTI full timing unknown; first GPU smoke after currentGPU2Quest4 estimated Dec13 05–12. NP follows allTQ(+12–24h), QT followsNP(+2–3days). Dec16 20:01KST/810workerh stop still applies, so later projections are conditional on limit extension, not promises of completion. Snapshot runs/P6_A5000_20261210_001/eta/20261212T031643/estimate.json.

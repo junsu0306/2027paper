@@ -2891,3 +2891,5 @@
 - 2026-12-12T10:18:28.412935+00:00 — P6 upload P6-TB-tiny-plain-s76 attempt 1 started.
 
 - 2026-12-12T10:18:55.662602+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s76: 54 files.
+
+- 2026-12-12T10:34:52.734510+00:00 — TRAIN finished P6-TB-tiny-plain-s77 attempt=1: VALID; smoke_pass=False.

@@ -3317,3 +3317,5 @@
 - 2026-12-13T17:29:19.477698+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s1 attempt=1 GPU=1.
 
 - 2026-12-13T17:29:25.761085+00:00 — P6 uploaded and remotely verified smoke_P6-TQ-tiny-tian4-s1_attempt1: 11 files.
+
+- 2026-12-13T18:01:35.978872+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s1 attempt=1: INVALID; smoke_pass=False.

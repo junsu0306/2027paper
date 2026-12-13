@@ -821,3 +821,9 @@
 - fb_1_r7_g5.jsonl line 136: H-GTSRB-Ma-W4A4__52cb676a35, Q view (lib:efrap4), MM-BD: ERROR, CUDA OOM with 5.69 MiB free on the device. The model was claimed at 14:52:29Z by the chain's GPU 5 worker while the extra 5x worker still ran there (stopped 14:59:34Z); its rows were written at 15:02:31Z. F view MM-BD and both BAN/SPD views of this model are VALID.
 - To do (section 14): re-measure (H-GTSRB-Ma-W4A4__52cb676a35, MM-BD) after the parts finish, one worker per GPU, rows to fb_oomrerun_*.jsonl; the analysis then uses those MM-BD rows in place of the original ones (to be implemented in final_bl_analyze_v3.py before the final read).
 - oomwatch restarted with this row as known (exits only on a new one).
+
+## 2026-12-13T15:09Z — P6 fourth receipt: download, survey, placement; CPU verification started
+- Download 14:26–15:06Z: 60 seeds, 727 files (2.7 GB); Drive _status absent as before. SHA256 727/727 ok.
+- Survey (runs/P6_ingest_20261213/survey.txt, 242 seeds): new 60 = TinyImageNet PlainCE TB s54–s100 (47), QuEST IAO-W8A8 RTQ s2–s6 (5), Ma W4A4-EFRAP RTQ3 s1–s6 (6, delivered as P6-TQ-tiny-ma4-sN, placed under the recovery id P6-RTQ3-tiny-ma4-sN), QuEST IAO-W4A4 TQ s1–s2 (2). Not received: already in Data 79, SKIPPED_NO_PATH 53, SKIPPED_SMOKE_FAILED 49, INVALID without model.pt 1 (C8D pat10-fp8), GENERATION_FAILED 1 (RQT c100 QuEST-8 VGG s3). No new CIFAR-100 QT seed.
+- Placed 15:07Z: 60 new seed folders under Data/models (arch checked from the weights; no existing file touched).
+- CPU verification 15:09Z (scratchpad verify_p6_4.sh, one model per process, info.json and manifest rows per lane under a lock): lane a TB 47 (3 x 5 threads), lane b QuEST 7 (4 x 4), lane c Ma W4A4 6 (1 x 4). CPU 72 % idle after the start. The cohort files are rewritten after lane a (bank) and again after lanes b/c.

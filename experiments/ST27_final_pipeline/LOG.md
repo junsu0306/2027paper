@@ -875,3 +875,4 @@
 - make_final_cohort_v3_tiny.py (interim): 120 = bank 100 + QCB 20 (Ma INT8 6, Ma W4A4 6, QuEST W8A8 6, QuEST W4A4 2). Only adds the 7; no record changed. Committed before any row of them.
 - TinyImageNet v3.0 w workers started after this commit read the 120 models (QCBs first). The GPU 6 w worker (started 16:38:02Z) read the 113-model file; the others cover the 7.
 - Staging copy (scratchpad p6_stage4, 2.7 GB) deleted after the 60 Data model.pt files were rechecked against their SHA256 (0 mismatches).
+- Data README section 7.12 written (fourth receipt: survey statuses, verify devices, values and differences from the delivered records; TB FP32 accuracy +.0105 on average, 26/47 beyond ±.01; Ma W4A4 deployed accuracy +.02 to +.05, deployed ASR slightly lower). MODEL_MANIFEST 3,997 -> 4,057 model rows.

@@ -763,3 +763,12 @@
 - Tested only on synthetic detector rows (scratchpad); the BARBIE closed-form score self-test passes (max relative difference 9e-7 vs qcbobs.barbie.score).
 - Rows available at commit: BARBIE part 1 complete (300 bank normals + 235 QCBs); MM-BD/BAN/SPD part 1 100 models; the rest runs after the main run. Every comparison read now is INTERIM (50 normals per cell).
 - Main run at commit: 1,057 / 1,069 rows; the last 12 (CIFAR-10 ResNet18 non-patch 10, adaptive 2) are in progress.
+
+## 2026-12-13T04:26Z — interim read: main QCB/bank rows complete; existing-detector comparison (interim); post-hoc check of the misses
+- Main rows 1,067 of 1,133 listed (the missing ones are CIFAR-10 R18 non-patch / adaptive in progress and the TinyImageNet / addendum C cohorts). Tables in the scratchpad (interim_v3_20261213.md); final_v3_tables.md is written at the final analysis.
+  - F1–F6 and H1 hold: bank LOO FPR 25/600; main QCB 267/281 (.950); 4-bit 164/177; target 261/267; QAT + control 13/150; Blend 15/16, SIG 10/10; held-out benign 6/87. Retest alarm agreement 59/60.
+  - Misses 14: 12 CIFAR-100, 13 with a 4-bit recipe; CIFAR-100 IAO-W4A4 7 of 14 missed. Every miss had a 4-bit W state and (13/14) an A4 state among its 5 states (miss_diag_v3.py; states listed in the session).
+- Comparison (final_bl_analyze_v3.py, final_barbie_analyze.py; INTERIM, 50 normals per cell):
+  - BARBIE (6 cells, 235 QCBs): oracle-Q AUROC .727 vs ours .969; split-rule TPR .318 vs .933 (our split FPR .110 vs .048: small calibration split, see prediction_final.md section 13). Same normals at the deploy rule: BARBIE 92/235 vs ours 222/235. Own rule FPR > .05 in 6/6 cells.
+  - MM-BD/BAN/SPD: CIFAR-100 ResNet18 only (27 QCBs). Oracle-Q AUROC .673 / .541 / .713 vs ours .889. F view: BAN .936, SPD .881 (deploy: BAN F 21/27 vs ours 22/27).
+- Post-hoc exploratory (posthoc_v3_variants.py; not a result): on the stored per-state gains, a cross-state consensus class score detects 269/281 and a rank-sum arm combination 241/281 (registered rank-max 267/281). Re-aggregating the stored measurements gives no meaningful headroom.

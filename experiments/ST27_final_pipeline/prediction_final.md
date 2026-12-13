@@ -185,3 +185,21 @@ Sections 1–7 are unchanged.
 - **Runs:** FB_PART=v3addC (`final_baselines.py`, `final_barbie.py`).
 - **Reporting:** the comparison set (b) of section 11 becomes 235 + 46 + these QCBs; (a) stays the registered 235.
 - **Order:** after part v3add.
+
+## 13. Dated note 2026-12-13T04:15Z: analysis scripts for the final method (v3.0) vs the existing detectors (written before any existing-detector or BARBIE row of the final cohort is read)
+- **Scripts:** `final_bl_analyze_v3.py` (MM-BD, BAN, SPD) and `final_barbie_analyze.py` (BARBIE, rules i–iii of section 8). Our score is c (prediction_final_v3.md section 4). `final_bl_analyze.py` (v2.7, score M) stays as committed.
+- Row fields were taken from final_baselines.py / final_barbie.py / qcbobs.barbie. Both scripts were tested only on synthetic detector rows in the scratchpad.
+- **Choices the registration left open, fixed here before reading:**
+  - **Same models:** for each detector and view, only the QCBs and bank normals that have rows of that detector and of ours; our c is computed on exactly those models (paired columns). Our split rule is final_analyze_v3.split_rule with those normals as the bank.
+  - **Pooled:** the mean over cells of the cell values, as in final_bl_analyze.py. The QCB-weighted mean is a second column. A cell enters with ≥ 5 QCBs and ≥ 10 normals.
+  - **When judged:** C2, C2b and C2c are judged when all six cells have 100 bank normals with rows (part 2) and every set-(a) QCB has rows. Before that the tables are marked INTERIM.
+  - **BARBIE AUROC (C2b):** computed on the rule-(ii) scores. The reference is all bank normals with rows; bank normals are scored leave-one-out.
+  - **BARBIE rule (iii):** uses the same 1,000 splits as rule (i). FPR is measured on the 70 % test normals, TPR on the 70 % test QCBs.
+  - **C2c view:** decided in the oracle-Q view (the view of C2 / C2b); the F view is a second line.
+  - **BARBIE rows without indicators** (STATE_ERROR, SPLIT_MISMATCH, ERROR) score −inf, as the other detectors' error rows do.
+  - **Non-finite reference vectors:** dropped from a reference range, in addition to the authors' max-RCS > 100 cap. This is not in the authors' code and is never expected; counts are reported.
+  - **BARBIE score:** computed in closed form, identical to qcbobs.barbie.score up to its bisection tolerance (self-test: 20,000 synthetic models, max relative difference 9e-7).
+  - **Q1:** the final method takes v2.7's place; its alarms are p ≤ .05 against the cell's full bank of 100.
+- **Also reported (not registered):** QCB detection at each detector's deploy threshold, against ours at p ≤ .05.
+  - Ours is shown twice: with the full bank, and with the detector's own normals as the bank (a matched false-alarm level).
+  - **Why:** with a small calibration split (15 normals after part 1), the split rule gives c a higher test FPR than a raw score, because the two arms can share the top rank (synthetic-row test: about .11 vs about .06). With 30 calibration normals (part 2) the gap is small (v3.0 interim split test FPR .063–.070).

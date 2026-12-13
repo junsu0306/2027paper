@@ -756,3 +756,10 @@
 ## 2026-12-12T15:18Z — addendum A rows complete; its 5 workers moved to the main cohort
 - Held-out benign 87/87 and retest 60/60 have rows. addA_then_main.sh started v30r_g{6,7,4,3,5}c at 14:13, 14:26, 14:54, 14:59 and 15:14Z (cap .35, torch default threads as the other main workers). The first rows came without errors.
 - 14 final_v30.py workers are on the main cohort (3 each on GPUs 3–6, 2 on GPU 7, where BARBIE part 1 ended). H1 and RT1 are read only when the banks of their cells are complete.
+
+## 2026-12-13T04:15Z — analysis scripts for the existing-detector comparison (before any of their final rows is read)
+- User (2026-12-13): "너가 말한대로 진행해줘" (option 가: write and commit the baseline and BARBIE analysis scripts first, then read the comparison).
+- final_bl_analyze_v3.py (MM-BD, BAN, SPD vs c) and final_barbie_analyze.py (BARBIE rules i–iii, C2b, C2c) committed with prediction_final.md section 13, which fixes the choices the registration left open.
+- Tested only on synthetic detector rows (scratchpad); the BARBIE closed-form score self-test passes (max relative difference 9e-7 vs qcbobs.barbie.score).
+- Rows available at commit: BARBIE part 1 complete (300 bank normals + 235 QCBs); MM-BD/BAN/SPD part 1 100 models; the rest runs after the main run. Every comparison read now is INTERIM (50 normals per cell).
+- Main run at commit: 1,057 / 1,069 rows; the last 12 (CIFAR-10 ResNet18 non-patch 10, adaptive 2) are in progress.

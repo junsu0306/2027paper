@@ -786,3 +786,6 @@
 - BARBIE finished every part (1, v3add, v3addC, 2, qa4; last at 08:01:52Z, all exit 0). GPUs 3–6 now run only the MM-BD/BAN/SPD part-1 workers (CIFAR-100 VGG16-BN).
 - GPUs 3–6 memory sampled 08:00–08:30Z (every 2 s): peak 3,127 / 3,209 / 3,309 / 2,711 MiB. One TinyImageNet worker per GPU (cap .44, 4.96 GB) leaves at least 2.9 GB free in the worst case. Host CPU 83 % idle (vmstat 5 2).
 - Launch: one TinyImageNet worker on each of GPUs 3–6 (same code and cohort final_cohort_v3_tiny.json, V27_OPEN_BANK=1, capped.py .44, torch threads 4), outputs v30y_g{3,4,5,6}t.jsonl. Reason: TinyImageNet takes priority over the baselines after the main run (user instruction), and these GPUs have the memory now.
+
+## 2026-12-13T08:56Z
+- The six TinyImageNet workers passed the state screen with no OOM in any v30y or fb log. Peak used 08:31–08:56Z (every 2 s): GPUs 3–7 5,403 / 7,253 / 6,533 / 7,677 / 8,959 MiB (free at least 2.3 GB). All 10 workers alive (6 TinyImageNet, 4 MM-BD/BAN/SPD); host CPU 78 % idle.

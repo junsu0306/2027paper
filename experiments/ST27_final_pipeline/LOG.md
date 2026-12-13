@@ -876,3 +876,9 @@
 - TinyImageNet v3.0 w workers started after this commit read the 120 models (QCBs first). The GPU 6 w worker (started 16:38:02Z) read the 113-model file; the others cover the 7.
 - Staging copy (scratchpad p6_stage4, 2.7 GB) deleted after the 60 Data model.pt files were rechecked against their SHA256 (0 mismatches).
 - Data README section 7.12 written (fourth receipt: survey statuses, verify devices, values and differences from the delivered records; TB FP32 accuracy +.0105 on average, 26/47 beyond ±.01; Ma W4A4 deployed accuracy +.02 to +.05, deployed ASR slightly lower). MODEL_MANIFEST 3,997 -> 4,057 model rows.
+
+## 2026-12-13T22:17Z — status; TinyImageNet BAN+SPD switch armed
+- oomwatch (6 h, 16:15–22:15Z): no OOM row; min free on GPUs 3–7 1,539 MiB. Relaunched.
+- Our method, TinyImageNet: 104 of the 120 cohort models have rows, 0 errors. 16 bank normals left on the five w workers (about 40 min per model; the queue should end near 00:30Z).
+- Baselines: no TinyImageNet row yet (the earlier attempts stopped before any row, see 15:35Z and 16:15Z). 658 32x32 models have BAN+SPD rows; the 20 r8 loops are on part 2.
+- Scratchpad fb_tiny_r9.sh (section 16, approved plan): on each of GPUs 3–7 it waits for that GPU's TinyImageNet v3.0 worker to exit and for >= 7,000 MiB free, then starts one FB_PART=tiny FB_DETS=ban,spd worker (cap .58, outputs fb_tiny_r9_g<g>.jsonl, a new name). One per GPU because one TinyImageNet BAN+SPD worker needs about 5.6 GB.

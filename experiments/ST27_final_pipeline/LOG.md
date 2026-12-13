@@ -861,3 +861,11 @@
 - Lane c (Ma W4A4 RTQ3 s1–s6): 6/6 verified on the CPU (16:20:28Z), 0 errors, all VALID (deployed W4A4 ASR .977–.983). info.json and 6 MODEL_MANIFEST rows appended.
 - make_final_cohort_v3_tiny.py (interim): 113 = bank 100 + QCB 13 (Ma INT8 6, Ma W4A4 6 as RTQ3, QuEST W8A8 1). Adds only the 6 QCBs; no record changed. Committed before any row of them.
 - The running TinyImageNet v3.0 workers loaded the previous file. Each is replaced after its current model by a worker on the new file (v30y_g{3..7}w; QCBs come first in final_v30.py's order), so the 6 QCBs do not wait for the 47 normals.
+
+## 2026-12-13T16:25Z — lane b (QuEST, 7 models) moved to the GPU (user: "gpu검증으로 바꿔도 될 것 같아")
+- Reason: TinyImageNet QuEST IAO verification took 22,658 s on the CPU (median, third receipt) and 426 s on the GPU (first receipt). Lane b would have needed more than 12 h on the CPU.
+- 16:21:59Z: CPU lane b stopped (0 of 7 rows; 4 processes had run about 70 min). Its empty files are in runs/P6_ingest_20261213/v_b_cpu_stopped.
+- Scratchpad verify_cpu.py now takes VERIFY_DEVICE (default cpu). Rows carry verify_device: cuda, as in the first two P6 receipts.
+- 16:22:26Z: scratchpad verify_p6_4_gpu.sh on GPUs 3, 5, 7 (3 + 2 + 2 models, one process each in turn), then info/manifest under the same lock.
+- GPU memory over the first 3 min: 7.8 / 8.3 / 8.1 GB on GPUs 3 / 5 / 7 (with a TinyImageNet v3.0 worker and four BAN+SPD workers each). oomwatch running.
+- The GPU 4 peak of 11,017 MiB in the 15:59–16:24Z sample is from before 16:15Z, when TinyImageNet BAN+SPD still shared GPU 4 (handled above).

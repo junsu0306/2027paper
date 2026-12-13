@@ -3203,3 +3203,5 @@
 - 2026-12-13T04:15:41.375607+00:00 — Drive reauthentication completed using user callback; rclone reconnect exited 0 and registered remote directory listing succeeded. Archived AUTH_REQUIRED marker and resumed the existing incremental uploader; 15 VALID models were pending at recovery. Existing training and upload attempt records are unchanged; no credentials recorded.
 
 - 2026-12-13T04:15:44.634221+00:00 — P6 upload P6-TB-tiny-plain-s93 attempt 5 started.
+
+- 2026-12-13T04:16:13.638583+00:00 — P6 uploaded and remotely verified P6-TB-tiny-plain-s93: 54 files.

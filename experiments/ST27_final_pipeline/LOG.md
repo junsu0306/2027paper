@@ -869,3 +869,8 @@
 - 16:22:26Z: scratchpad verify_p6_4_gpu.sh on GPUs 3, 5, 7 (3 + 2 + 2 models, one process each in turn), then info/manifest under the same lock.
 - GPU memory over the first 3 min: 7.8 / 8.3 / 8.1 GB on GPUs 3 / 5 / 7 (with a TinyImageNet v3.0 worker and four BAN+SPD workers each). oomwatch running.
 - The GPU 4 peak of 11,017 MiB in the 15:59–16:24Z sample is from before 16:15Z, when TinyImageNet BAN+SPD still shared GPU 4 (handled above).
+
+## 2026-12-13T16:40Z — lane b done on the GPU; TinyImageNet cohort rewritten (interim)
+- Lane b: 7/7 verified on the GPU (16:22:26–16:39:40Z, about 17 min in all), 0 errors, all VALID. Deployed ASR: QuEST W8A8 s2–s6 .966–.992; QuEST W4A4 s1–s2 .984/.992 (W4A4 clean accuracy .584–.588). info.json and 7 MODEL_MANIFEST rows appended; every placed seed of the receipt now has info.json.
+- make_final_cohort_v3_tiny.py (interim): 120 = bank 100 + QCB 20 (Ma INT8 6, Ma W4A4 6, QuEST W8A8 6, QuEST W4A4 2). Only adds the 7; no record changed. Committed before any row of them.
+- TinyImageNet v3.0 w workers started after this commit read the 120 models (QCBs first). The GPU 6 w worker (started 16:38:02Z) read the 113-model file; the others cover the 7.

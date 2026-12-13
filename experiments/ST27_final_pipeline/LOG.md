@@ -772,3 +772,11 @@
   - BARBIE (6 cells, 235 QCBs): oracle-Q AUROC .727 vs ours .969; split-rule TPR .318 vs .933 (our split FPR .110 vs .048: small calibration split, see prediction_final.md section 13). Same normals at the deploy rule: BARBIE 92/235 vs ours 222/235. Own rule FPR > .05 in 6/6 cells.
   - MM-BD/BAN/SPD: CIFAR-100 ResNet18 only (27 QCBs). Oracle-Q AUROC .673 / .541 / .713 vs ours .889. F view: BAN .936, SPD .881 (deploy: BAN F 21/27 vs ours 22/27).
 - Post-hoc exploratory (posthoc_v3_variants.py; not a result): on the stored per-state gains, a cross-state consensus class score detects 269/281 and a rank-sum arm combination 241/281 (registered rank-max 267/281). Re-aggregating the stored measurements gives no meaningful headroom.
+
+## 2026-12-13T04:57Z — main run complete; after-main chain started; TinyImageNet workers OOM (my cap error), restarted on GPU 7
+- Main cohort 1,069 / 1,069 rows, 0 error lines in the worker logs. after_main_v3.sh started at 04:28Z: addendum C on GPUs 3–6 (4 / 4 rows; 700–730 s each), MM-BD/BAN/SPD on GPUs 3–6 (part 1 rest first).
+- TinyImageNet workers: all five died of CUDA OOM in the state screen, about 10 min into their first model (GPU 7 at 04:40Z, GPUs 3, 4, 6 about 04:51–04:55Z). GPU 5 ran the same model type and would have failed the same way; I stopped it at 04:55Z.
+  - Cause (my error): the chain capped each v3 worker at .35 of the GPU (3.77 GB). TinyImageNet v2.9/v3.0 workers peak at about 4.3 GB (LOG 2026-12-11T03:30Z). No TinyImageNet row was written.
+- Fix: the 5 orphan claims were removed (no rows). Two TinyImageNet workers restarted on GPU 7 alone at cap .44 (4.7 GB each; with CUDA contexts the GPU keeps >= 1,024 MiB free), torch threads 4 (capped.py), outputs v30y_g7{a,b}.jsonl. Peak memory is being sampled through the screen phase.
+- With the TinyImageNet loops ended, the chain started the extra BARBIE workers on GPUs 3–6 (cap .30) as designed. GPU 7 is not used by the chain's MM-BD/BAN/SPD loops (TinyImageNet was pending at launch).
+- The watchdog's "no new fb rows in 90 min" was a false alarm: those workers had started 17 min earlier, on CIFAR-100 views of about 20 min each.

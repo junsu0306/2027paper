@@ -780,3 +780,9 @@
 - Fix: the 5 orphan claims were removed (no rows). Two TinyImageNet workers restarted on GPU 7 alone at cap .44 (4.7 GB each; with CUDA contexts the GPU keeps >= 1,024 MiB free), torch threads 4 (capped.py), outputs v30y_g7{a,b}.jsonl. Peak memory is being sampled through the screen phase.
 - With the TinyImageNet loops ended, the chain started the extra BARBIE workers on GPUs 3–6 (cap .30) as designed. GPU 7 is not used by the chain's MM-BD/BAN/SPD loops (TinyImageNet was pending at launch).
 - The watchdog's "no new fb rows in 90 min" was a false alarm: those workers had started 17 min earlier, on CIFAR-100 views of about 20 min each.
+
+## 2026-12-13T08:30Z
+- GPU 7 TinyImageNet workers: no OOM since the restart; GPU 7 peak 6,299 MiB for the pair (free min 4,965). 6 of the 60 cohort models done, about 50 min per model per worker (about 22 h left with two workers).
+- BARBIE finished every part (1, v3add, v3addC, 2, qa4; last at 08:01:52Z, all exit 0). GPUs 3–6 now run only the MM-BD/BAN/SPD part-1 workers (CIFAR-100 VGG16-BN).
+- GPUs 3–6 memory sampled 08:00–08:30Z (every 2 s): peak 3,127 / 3,209 / 3,309 / 2,711 MiB. One TinyImageNet worker per GPU (cap .44, 4.96 GB) leaves at least 2.9 GB free in the worst case. Host CPU 83 % idle (vmstat 5 2).
+- Launch: one TinyImageNet worker on each of GPUs 3–6 (same code and cohort final_cohort_v3_tiny.json, V27_OPEN_BANK=1, capped.py .44, torch threads 4), outputs v30y_g{3,4,5,6}t.jsonl. Reason: TinyImageNet takes priority over the baselines after the main run (user instruction), and these GPUs have the memory now.

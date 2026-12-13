@@ -832,3 +832,9 @@
 - 7dc0150b: final_baselines.py FB_DETS / FB_CLAIMS; done per detector set (tested on synthetic and real rows: same done set for BAN+SPD as before).
 - 15:19:52Z: the all-detector loops stopped (no next part). Each worker stopped right after its model's rows. Its next claim, made within 0.012 s, was removed: GTSRB Tian grid 320cee577a46, three times in a row (the first free key each time), and b61ec7a0ed69. Then a BAN+SPD loop (r8; parts 1 -> v3add -> v3addC -> 2 -> qa4; cap .58) started on that GPU: GPU 4 15:21:03Z, 7 15:21:45Z, 6 15:21:49Z, 3 15:25:17Z. GPU 5 switches after its current model.
 - 44afeff0: section 16, existing detectors on the TinyImageNet cell. FB_PART=tiny; bank Q states dealt from the 8-variant design (efrap4 25, quanti4 19, fbgemm8 13, iao4 13, iao8 12, qnnpack8 12, quanti8 6); C2-T / C2b-T. The Tiny sections of final_bl_analyze_v3.py and final_barbie_analyze.py were tested on synthetic rows only. Not launched: waiting for the user's approval of the plan.
+
+## 2026-12-13T15:33Z — 15 more BAN+SPD workers; TinyImageNet baselines approved and started (user: "그렇게 진행하자. 작업자 한 3개씩은 더 붙여도될것 같은데")
+- BAN+SPD workers hold about 0.3 GB of GPU memory at 4–5 % GPU utilisation and about one CPU core each. MM-BD was what kept the GPUs at 90 %+. Their per-view times are not slower than r7 (GTSRB BAN 0.37 vs 0.41 min, SPD 0.8–1.6 vs 2.7–3.0 min).
+- 15:32:59Z: scratchpad fb_r8x.sh, three more loops per GPU 3–7 (r8 b/c/d). Parts tiny -> 1 -> v3add -> v3addC -> 2 -> qa4, same code, claims and cap .58. Section 16 is approved by the user; the TinyImageNet part runs first.
+- CPU before the launch: 34 % idle (CPU verify lanes running). It is checked again after the launch, because the CPU, not the GPU, is the limit for these workers.
+- Watchdog: a GPU counts as idle only when it holds < 200 MiB.

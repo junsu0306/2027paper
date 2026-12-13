@@ -850,3 +850,9 @@
 - Lane a (TB s54–s100): 47/47 verified on the CPU (15:57:33Z), 0 errors, all VALID. info.json for the 47 and 47 MODEL_MANIFEST rows appended; 13 placed seeds wait for lanes b/c.
 - make_final_cohort_v3_tiny.py (interim): 107 = bank 100 + QCB 7 (Ma INT8 s1–s6, QuEST W8A8 s1). It only adds 47 bank normals; no existing record changed (checked against the previous file). Committed before any row of the new models.
 - Next: our method on the 47 new normals (five workers, one per GPU 3–7, cap .44, outputs v30y_g{3..7}u.jsonl), ahead of the baselines (addendum B order).
+
+## 2026-12-13T16:15Z — TinyImageNet BAN+SPD paused while our method runs on TinyImageNet (GPU 4 free 619 MiB)
+- 16:14:26Z oomwatch: GPU 4 free 619 MiB < 1,024. On GPU 4: one TinyImageNet BAN+SPD worker (about 5.6 GB; it is the process above the .44 cap of a v3 worker), one TinyImageNet v3.0 worker, three 32x32 BAN+SPD workers (about 0.3–0.4 GB each).
+- TinyImageNet BAN+SPD (200 classes, 64x64) needs about as much memory as a TinyImageNet v3.0 worker, so the two cannot share a GPU with a margin. Our method goes first (addendum B order).
+- 16:15Z: the five r8t TinyImageNet workers stopped (about 28–30 min into their first models; no TinyImageNet row existed). Their five claims were removed (QuEST W8A8 s1, Ma INT8 s1–s4). Their loops go on to the 32x32 parts.
+- The TinyImageNet BAN+SPD part restarts, one worker per GPU, when our method has no TinyImageNet model left. No OOM row (the known section-14 row only).

@@ -809,3 +809,10 @@
 - 14:27–14:52Z (every 2 s): GPU peaks 10,063 / 10,061 / 9,179 / 7,343 / 10,093 MiB (GPUs 3–7), free at least 1,171 MiB; no OOM. Per process over 100 s: 3.55–3.69 GB, so the peaks are one worker near its .58 cap (cached blocks included) beside the other.
 - Rate: 24 claims in the 29 min after the launch (CIFAR-10/GTSRB part 1) vs 29 in the 4.4 h before (4 workers, CIFAR-100).
 - Kept running. prediction_final section 14 (1c707110) fixes now how OOM error rows would be handled. scratchpad oomwatch.sh checks every 5 s for GPU free < 1,024 MiB and every 5 min for OOM rows (6 h).
+
+## 2026-12-13T14:59Z — back to one baseline worker per GPU (user: "현재도 작업자가 많아? 아니면 작업자를 gpu당 1개씩만 줄이게")
+- 14:57:38Z: the loops of 7y, 3x, 4x, 5x, 6x stopped (no next part). The plan was to stop each worker after its current model.
+- 14:58:51Z: GPU 4 free 997 MiB < 1,024 (oomwatch), so all five workers were stopped at once, mid-model (4x at 14:59:03Z, the others 14:59:34Z). No OOM row exists.
+- Their five in-progress claims (no row; matched to each worker's last row time to the millisecond) were removed: Ma INT8 Blend 6efcafb2c3fa, Tian INT8 Blend f38876fafaef, GTSRB QuEST W4A4 0bdc7f8aa7 and 8e9b2f238d, GTSRB Tian-8 173f84668b. The remaining workers pick them up again.
+- Their finished rows stay (same code and settings): fb_1_r7_g{7y,3x,4x,5x,6x}.jsonl, 57 lines.
+- Now 5 workers, one per GPU 3–7 (chain g3–g6, extra 7x with its loop over all parts). The remaining no-row claims are exactly those 5 workers' models. oomwatch restarted (6 h).

@@ -804,3 +804,8 @@
 - Baselines left at 14:22Z (claims): part 1 371 (CIFAR-10 and GTSRB only; the CIFAR-100 cells are all claimed), v3add 46, v3addC 4, part 2 300, qa4 72.
 - 14:25Z: six extra loops (scratchpad fb_extra.sh): two on GPU 7, one more on each of GPUs 3–6; same final_baselines.py, parts 1 -> v3add -> v3addC -> 2 -> qa4, shared claims, capped.py .58 and 4 threads as the chain's, outputs fb_<part>_r7_g{7x,7y,3x,4x,5x,6x}.jsonl. Memory to be sampled; the 2026-12-10 note of about 6.3 GB per baseline worker on CIFAR-100 is the risk for two workers per GPU once parts reach CIFAR-100 again.
 - P6 fourth receipt: ingest_p6.py DATE 2026-12-13 (75896df1); stage in the scratchpad (p6_stage4), records in runs/P6_ingest_20261213. Download first, then survey.
+
+## 2026-12-13T14:55Z — memory with two baseline workers per GPU
+- 14:27–14:52Z (every 2 s): GPU peaks 10,063 / 10,061 / 9,179 / 7,343 / 10,093 MiB (GPUs 3–7), free at least 1,171 MiB; no OOM. Per process over 100 s: 3.55–3.69 GB, so the peaks are one worker near its .58 cap (cached blocks included) beside the other.
+- Rate: 24 claims in the 29 min after the launch (CIFAR-10/GTSRB part 1) vs 29 in the 4.4 h before (4 workers, CIFAR-100).
+- Kept running. prediction_final section 14 (1c707110) fixes now how OOM error rows would be handled. scratchpad oomwatch.sh checks every 5 s for GPU free < 1,024 MiB and every 5 min for OOM rows (6 h).

@@ -789,3 +789,7 @@
 
 ## 2026-12-13T08:56Z
 - The six TinyImageNet workers passed the state screen with no OOM in any v30y or fb log. Peak used 08:31–08:56Z (every 2 s): GPUs 3–7 5,403 / 7,253 / 6,533 / 7,677 / 8,959 MiB (free at least 2.3 GB). All 10 workers alive (6 TinyImageNet, 4 MM-BD/BAN/SPD); host CPU 78 % idle.
+
+## 2026-12-13T14:15Z
+- TinyImageNet workers v30y_g3t (14:09:55Z) and v30y_g6t (14:13:24Z) exited normally: no unclaimed model was left. TinyImageNet 56 of the 60 cohort models done, the last 4 in progress on GPUs 4, 5, 7 (two). No error line in any log.
+- User asked about GPU 3. Checked 14:14–14:20Z: no throttle reason, normal SM clock (1,845–1,875 MHz), 51–64 C, 233–238 W, no Xid in reach; it now runs only the MM-BD/BAN/SPD part-1 worker (3,405 MiB, 98 %), whose latest claim (14:03:49Z) is progressing. GPU 6 at about 7 % is that worker's CPU phase (INT8 fbgemm/qnnpack Q views run on the CPU).

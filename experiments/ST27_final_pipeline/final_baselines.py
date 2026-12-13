@@ -10,6 +10,10 @@ Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("s
 Views: F; oracle Q = the QCB's own deployment state(s) (b1_baselines.qstates); each bank normal gets M_NULL = 1 Q state dealt
 round robin from the cell's evaluation-QCB states, weighted by how often the QCBs use them (B1's rule).
 Lock: bank normals run only if prediction_final.md is committed and unmodified and V27_OPEN_BANK=1 (final_v27.lock_open).
+Detectors (prediction_final.md section 15, user 2026-12-13: "mm-bd는 전부다하고 마지막에 하자"): FB_DETS selects them
+(default mmbd,ban,spd); FB_CLAIMS names the claims folder (default claims). A model is done for a pass when rows of every
+selected detector exist for it. BAN+SPD pass: FB_DETS=ban,spd (folder claims); MM-BD pass last: FB_DETS=mmbd FB_CLAIMS=claims_mmbd.
+Each detector still starts from torch.manual_seed(0) on the same state, so the split changes only the order.
 Usage: final_baselines.py <out.jsonl>   (claim mode)"""
 import os, sys, json, time, hashlib, contextlib, collections, importlib.util
 from pathlib import Path
@@ -29,6 +33,9 @@ B1 = _mod("b1", "b1_baselines.py")
 V27 = _mod("v27", "final_v27.py")
 S21, E4 = B1.S21, B1.E4
 M_NULL = 1
+ALL_DETS = ("mmbd", "ban", "spd")
+DETS = tuple(d for d in ALL_DETS if d in os.environ.get("FB_DETS", ",".join(ALL_DETS)).split(","))
+assert DETS and set(os.environ.get("FB_DETS", ",".join(ALL_DETS)).split(",")) <= set(ALL_DETS), "FB_DETS: mmbd, ban, spd"
 Q4 = {"QAT-W4A4-EFRAP", "QAT-W4A4-IAO", "SGD_QAT-W4weight"}
 ORDER = V27.ORDER
 
@@ -83,6 +90,16 @@ def plan():
     return out, bad
 
 
+def done_keys(d, dets):
+    """Model keys that already have rows of every detector in dets (any status) in the *.jsonl files of folder d."""
+    have = collections.defaultdict(set)
+    for f in Path(d).glob("*.jsonl"):
+        for l in open(f):
+            if l.strip():
+                r = json.loads(l); have[r["model_key"]].add(r.get("det"))
+    return {k for k, s in have.items() if set(dets) <= s}
+
+
 def main(out_file):
     out_file = Path(out_file)
     ms, bad = plan()
@@ -93,10 +110,8 @@ def main(out_file):
         keys = os.environ["FB_KEYS"].split(",")
     if any(ms[k]["role"] == "bank" for k in keys) and not V27.lock_open():
         raise SystemExit("P5 bank is locked: commit prediction_final.md (unmodified) and set V27_OPEN_BANK=1")
-    done = set()
-    for f in out_file.parent.glob("*.jsonl"):
-        done |= {json.loads(l)["model_key"] for l in open(f) if l.strip()}
-    claims = out_file.parent / "claims"
+    done = done_keys(out_file.parent, DETS)
+    claims = out_file.parent / os.environ.get("FB_CLAIMS", "claims")
     claims.mkdir(exist_ok=True)
     dev = torch.device("cuda")
     out = open(out_file, "a")
@@ -128,13 +143,13 @@ def main(out_file):
                     S, sctx = sp.make(state)
                 S.eval()
             except Exception as e:  # noqa: BLE001
-                rows += [head | {"det": d, "status": "STATE_ERROR", "reason": repr(e)[:300]} for d in ("mmbd", "ban", "spd")]
+                rows += [head | {"det": d, "status": "STATE_ERROR", "reason": repr(e)[:300]} for d in DETS]
                 continue
             head["build_sec"] = time.time() - t0
             mode = S21.ST09.Identity() if sctx == "identity" else contextlib.nullcontext()
             with mode:
                 ctx = S21.context(S, norm, K, m["dataset"], dev)
-                for det in ("mmbd", "ban", "spd"):
+                for det in DETS:
                     t = time.time()
                     torch.manual_seed(0)
                     try:

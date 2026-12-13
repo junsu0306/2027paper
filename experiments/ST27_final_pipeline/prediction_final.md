@@ -211,3 +211,11 @@ Sections 1–7 are unchanged.
   - The analysis uses the re-measured rows of that (model, detector) in place of its original rows. The original rows are kept unchanged and counted in the report.
   - Every other error row stays −inf (section 13).
 - **Monitoring:** a scratchpad check looks for such rows every 5 min. On the first one, the extra worker on that GPU is stopped.
+
+## 15. Dated note 2026-12-13T15:19Z: MM-BD last (execution order only; written before any final existing-detector row is read)
+- User (2026-12-13): "mm-bd는 전부다하고 마지막에 하자". Measured so far (CIFAR-100, GTSRB rows): per view MM-BD 2.3–6.4 min, BAN 0.4–0.6, SPD 3.2–11.3. SPD takes about 2/3 of the time and MM-BD about 1/3. MM-BD needs the most GPU memory: the only OOM row (section 14) is MM-BD, and on TinyImageNet it needs > 6 GB (BLT1). That memory need is what limits sharing a GPU.
+- **Change:** final_baselines.py takes FB_DETS (default mmbd,ban,spd) and FB_CLAIMS (default claims). A model is done for a pass when rows of every selected detector exist.
+  - From now: BAN+SPD (FB_DETS=ban,spd, folder claims) on every remaining part. The TinyImageNet cell follows once registered (section 16).
+  - Last: MM-BD (FB_DETS=mmbd, FB_CLAIMS=claims_mmbd) on every model without an MM-BD row.
+- **Why the results do not change:** each detector already started from torch.manual_seed(0) on the same model and state. The state is rebuilt in the MM-BD pass from the same weights, recipe and fixed calibration split, with TF32 off. Bank normals get the same dealt Q state, because plan() is deterministic. Rows already written, all three detectors per model, stay as they are.
+- The analysis (section 13) reads rows per (model, detector, view) from every file, so rows from the two passes combine without change.

@@ -838,3 +838,10 @@
 - 15:32:59Z: scratchpad fb_r8x.sh, three more loops per GPU 3–7 (r8 b/c/d). Parts tiny -> 1 -> v3add -> v3addC -> 2 -> qa4, same code, claims and cap .58. Section 16 is approved by the user; the TinyImageNet part runs first.
 - CPU before the launch: 34 % idle (CPU verify lanes running). It is checked again after the launch, because the CPU, not the GPU, is the limit for these workers.
 - Watchdog: a GPU counts as idle only when it holds < 200 MiB.
+
+## 2026-12-13T15:37Z — TinyImageNet part: KeyError fixed; five workers switch to TinyImageNet first
+- The 15 r8 b/c/d workers ran FB_PART=tiny first. Each stopped on its first model with KeyError 'TinyImageNet' in ST21 labelled_pool, before any row, then moved on to part 1 as designed.
+- Fix (b21021ef, dated note in section 16): the BLT1 labelled-pool rule (quant_cal + detector_probe of the TinyImageNet test split, 2,000 images) through design_tiny_baselines.tiny_pool. Tested on the CPU: TinyImageNet pool (2000, 64, 64, 3), labels 0–199; the GTSRB pool is unchanged.
+- The 15 orphan V3T claims (no row; no TinyImageNet worker running) were removed.
+- 15:36:58Z: the r8d loops stop. Each d worker is stopped after its current model, and an r8t loop (tiny -> 1 -> v3add -> v3addC -> 2 -> qa4) starts on that GPU (scratchpad fb_switch_r8t.sh).
+- With four BAN+SPD workers per GPU: GPU utilisation 94–98 %, host CPU 12 % idle (CPU verify lanes included).

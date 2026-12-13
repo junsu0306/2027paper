@@ -3247,3 +3247,5 @@
 - 2026-12-13T04:22:10.890167+00:00 — P6 uploaded and remotely verified P6-RTQ-tiny-quest8-s6: 86 files.
 
 - 2026-12-13T04:22:11.024195+00:00 — P6 upload P6-RTQ3-tiny-ma4-s4 attempt 1 started.
+
+- 2026-12-13T04:24:19.152454+00:00 — P6 upload failed P6-RTQ3-tiny-ma4-s4: rclone command 1 exit 5; retained and retry in 30 minutes.

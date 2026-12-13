@@ -3195,3 +3195,5 @@
 - 2026-12-13T03:42:56.582658+00:00 — Launching TRAIN P6-TQ-tiny-tian8-s2 attempt=1 GPU=0.
 
 - 2026-12-13T04:08:40.906167+00:00 — P6 upload P6-TQ-tiny-quest4-s1 attempt 22 started.
+
+- 2026-12-13T04:08:42.684079+00:00 — P6 upload failed P6-TQ-tiny-quest4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.

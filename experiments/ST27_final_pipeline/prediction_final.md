@@ -247,3 +247,4 @@ User (2026-12-13): "tinyimagenet도 baseline측정해야되서 … mm-bd는 전�
   - **C2c-T:** reported only (BARBIE's own rule (iii), test FPR in the TinyImageNet Q view). C2c needs ≥ 2 cells, so one cell gives no verdict.
   - **When judged:** on the final TinyImageNet cohort (--final), with rows of the detector for every cohort model; INTERIM before that.
   - **Falsified (per detector):** Q-view AUROC ≥ .90, or our margin < .15. A detector with AUROC ≥ .90 drops challenge 2 for that detector in this cell, as in C2.
+- **Dated note 2026-12-13T15:36Z (before any TinyImageNet row of these detectors):** ST21 has no TinyImageNet labelled pool, so the first FB_PART=tiny workers stopped on a KeyError before any row. BAN and SPD now get the pool by the BLT1 rule (prediction_BLT1.md: quant_cal + detector_probe of the TinyImageNet test split, 2,000 images), through design_tiny_baselines.tiny_pool. The 32×32 cells are unchanged.

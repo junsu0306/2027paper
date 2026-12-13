@@ -162,6 +162,10 @@ def main(out_file):
     keys = sorted(ms, key=lambda k: (ORDER.get((ms[k]["dataset"], ms[k]["arch"]), 9), ms[k]["role"] != "qcb", k))
     if os.environ.get("FB_KEYS"):
         keys = os.environ["FB_KEYS"].split(",")
+    if any(m["dataset"] == "TinyImageNet" for m in ms.values()):
+        # section 16: ST21 has no TinyImageNet labelled pool; the same rule as BLT1 (design_tiny_baselines.tiny_pool:
+        # quant_cal + detector_probe of the TinyImageNet test split)
+        _mod("dtb", "design_tiny_baselines.py").tiny_pool(S21)
     if any(ms[k]["role"] == "bank" for k in keys) and not V27.lock_open():
         raise SystemExit("P5 bank is locked: commit prediction_final.md (unmodified) and set V27_OPEN_BANK=1")
     done = done_keys(out_file.parent, DETS)

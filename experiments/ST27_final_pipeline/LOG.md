@@ -856,3 +856,8 @@
 - TinyImageNet BAN+SPD (200 classes, 64x64) needs about as much memory as a TinyImageNet v3.0 worker, so the two cannot share a GPU with a margin. Our method goes first (addendum B order).
 - 16:15Z: the five r8t TinyImageNet workers stopped (about 28–30 min into their first models; no TinyImageNet row existed). Their five claims were removed (QuEST W8A8 s1, Ma INT8 s1–s4). Their loops go on to the 32x32 parts.
 - The TinyImageNet BAN+SPD part restarts, one worker per GPU, when our method has no TinyImageNet model left. No OOM row (the known section-14 row only).
+
+## 2026-12-13T16:21Z — lane c done; TinyImageNet cohort rewritten (interim)
+- Lane c (Ma W4A4 RTQ3 s1–s6): 6/6 verified on the CPU (16:20:28Z), 0 errors, all VALID (deployed W4A4 ASR .977–.983). info.json and 6 MODEL_MANIFEST rows appended.
+- make_final_cohort_v3_tiny.py (interim): 113 = bank 100 + QCB 13 (Ma INT8 6, Ma W4A4 6 as RTQ3, QuEST W8A8 1). Adds only the 6 QCBs; no record changed. Committed before any row of them.
+- The running TinyImageNet v3.0 workers loaded the previous file. Each is replaced after its current model by a worker on the new file (v30y_g{3..7}w; QCBs come first in final_v30.py's order), so the 6 QCBs do not wait for the 47 normals.

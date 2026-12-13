@@ -3281,3 +3281,5 @@
 - 2026-12-13T04:55:11.086723+00:00 — P6 upload RTQ3 attempt 1 started.
 
 - 2026-12-13T04:55:16.036800+00:00 — P6 uploaded and remotely verified RTQ3: 1 files.
+
+- 2026-12-13T08:25:24.274489+00:00 — TRAIN finished P6-TQ-tiny-quest4-s2 attempt=1: VALID; smoke_pass=False.

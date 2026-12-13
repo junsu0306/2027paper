@@ -845,3 +845,8 @@
 - The 15 orphan V3T claims (no row; no TinyImageNet worker running) were removed.
 - 15:36:58Z: the r8d loops stop. Each d worker is stopped after its current model, and an r8t loop (tiny -> 1 -> v3add -> v3addC -> 2 -> qa4) starts on that GPU (scratchpad fb_switch_r8t.sh).
 - With four BAN+SPD workers per GPU: GPU utilisation 94–98 %, host CPU 12 % idle (CPU verify lanes included).
+
+## 2026-12-13T15:58Z — P6 fourth receipt lane a done; TinyImageNet cohort rewritten (interim)
+- Lane a (TB s54–s100): 47/47 verified on the CPU (15:57:33Z), 0 errors, all VALID. info.json for the 47 and 47 MODEL_MANIFEST rows appended; 13 placed seeds wait for lanes b/c.
+- make_final_cohort_v3_tiny.py (interim): 107 = bank 100 + QCB 7 (Ma INT8 s1–s6, QuEST W8A8 s1). It only adds 47 bank normals; no existing record changed (checked against the previous file). Committed before any row of the new models.
+- Next: our method on the 47 new normals (five workers, one per GPU 3–7, cap .44, outputs v30y_g{3..7}u.jsonl), ahead of the baselines (addendum B order).

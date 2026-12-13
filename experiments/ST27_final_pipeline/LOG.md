@@ -874,3 +874,4 @@
 - Lane b: 7/7 verified on the GPU (16:22:26–16:39:40Z, about 17 min in all), 0 errors, all VALID. Deployed ASR: QuEST W8A8 s2–s6 .966–.992; QuEST W4A4 s1–s2 .984/.992 (W4A4 clean accuracy .584–.588). info.json and 7 MODEL_MANIFEST rows appended; every placed seed of the receipt now has info.json.
 - make_final_cohort_v3_tiny.py (interim): 120 = bank 100 + QCB 20 (Ma INT8 6, Ma W4A4 6, QuEST W8A8 6, QuEST W4A4 2). Only adds the 7; no record changed. Committed before any row of them.
 - TinyImageNet v3.0 w workers started after this commit read the 120 models (QCBs first). The GPU 6 w worker (started 16:38:02Z) read the 113-model file; the others cover the 7.
+- Staging copy (scratchpad p6_stage4, 2.7 GB) deleted after the 60 Data model.pt files were rechecked against their SHA256 (0 mismatches).

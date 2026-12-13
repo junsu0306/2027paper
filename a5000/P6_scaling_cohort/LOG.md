@@ -3189,3 +3189,5 @@
 - 2026-12-13T03:38:31.195348+00:00 — P6 upload P6-TQ-tiny-quest4-s1 attempt 21 started.
 
 - 2026-12-13T03:38:32.969407+00:00 — P6 upload failed P6-TQ-tiny-quest4-s1: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-13T03:42:54.983084+00:00 — TRAIN finished P6-RTQ3-tiny-ma4-s6 attempt=1: VALID; smoke_pass=False.

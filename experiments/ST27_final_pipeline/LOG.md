@@ -793,3 +793,8 @@
 ## 2026-12-13T14:15Z
 - TinyImageNet workers v30y_g3t (14:09:55Z) and v30y_g6t (14:13:24Z) exited normally: no unclaimed model was left. TinyImageNet 56 of the 60 cohort models done, the last 4 in progress on GPUs 4, 5, 7 (two). No error line in any log.
 - User asked about GPU 3. Checked 14:14–14:20Z: no throttle reason, normal SM clock (1,845–1,875 MHz), 51–64 C, 233–238 W, no Xid in reach; it now runs only the MM-BD/BAN/SPD part-1 worker (3,405 MiB, 98 %), whose latest claim (14:03:49Z) is progressing. GPU 6 at about 7 % is that worker's CPU phase (INT8 fbgemm/qnnpack Q views run on the CPU).
+
+## 2026-12-13T14:21Z
+- Interim read of the TinyImageNet cell (user asked; registered final_analyze_v3.py unchanged, output in the scratchpad, INTERIM, F8 not judged). Cohort so far 53 bank + 7 QCB of the planned 100 + 48; rows 50 bank + 7 QCB.
+  - Bank LOO FPR 2/50; main QCB 6/7 (Ma INT8-fbgemm 6/6, QuEST IAO-W8A8 0/1, the pre-registered limitation); target 6/6; AUROC .904; split test FPR .113 / TPR .832.
+  - Arms: input 2, latent 4 behind the alarms; one depth only: input 2/7, latent 6/7 (the 32x32 cells are carried by the input arm).

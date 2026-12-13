@@ -203,3 +203,11 @@ Sections 1–7 are unchanged.
 - **Also reported (not registered):** QCB detection at each detector's deploy threshold, against ours at p ≤ .05.
   - Ours is shown twice: with the full bank, and with the detector's own normals as the bank (a matched false-alarm level).
   - **Why:** with a small calibration split (15 normals after part 1), the split rule gives c a higher test FPR than a raw score, because the two arms can share the top rank (synthetic-row test: about .11 vs about .06). With 30 calibration normals (part 2) the gap is small (v3.0 interim split test FPR .063–.070).
+
+## 14. Dated note 2026-12-13T14:55Z: CUDA out-of-memory rows of the existing detectors (written before any such row exists, and before any final row is read)
+- **Context:** from 14:25Z two MM-BD/BAN/SPD workers share each of GPUs 3–7 (user: "남는 GPU에 기존 탐지기 작업자 추가해줘"). Over 14:27–14:52Z the GPUs peaked at 7.3–10.1 GB of 11.0 GB, so a coincident peak can raise CUDA OOM. final_baselines.py then writes an ERROR row, which section 13 scores −inf.
+- **Rule:** an ERROR / STATE_ERROR row whose reason contains "out of memory" is an infrastructure failure, not a detector outcome.
+  - Those (model, detector) pairs are re-measured after the parts finish, one worker per GPU, same code and settings. The rows go to separate files (fb_oomrerun_*.jsonl).
+  - The analysis uses the re-measured rows of that (model, detector) in place of its original rows. The original rows are kept unchanged and counted in the report.
+  - Every other error row stays −inf (section 13).
+- **Monitoring:** a scratchpad check looks for such rows every 5 min. On the first one, the extra worker on that GPU is stopped.

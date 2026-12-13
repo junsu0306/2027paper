@@ -798,3 +798,9 @@
 - Interim read of the TinyImageNet cell (user asked; registered final_analyze_v3.py unchanged, output in the scratchpad, INTERIM, F8 not judged). Cohort so far 53 bank + 7 QCB of the planned 100 + 48; rows 50 bank + 7 QCB.
   - Bank LOO FPR 2/50; main QCB 6/7 (Ma INT8-fbgemm 6/6, QuEST IAO-W8A8 0/1, the pre-registered limitation); target 6/6; AUROC .904; split test FPR .113 / TPR .832.
   - Arms: input 2, latent 4 behind the alarms; one depth only: input 2/7, latent 6/7 (the 32x32 cells are carried by the input arm).
+
+## 2026-12-13T14:26Z — extra MM-BD/BAN/SPD workers; P6 fourth receipt started (user: "남는 GPU에 기존 탐지기 작업자 추가해줘. 그리고 drive에서 데이터도 만들어진거 가져오자")
+- All TinyImageNet workers finished (60/60 cohort models have rows). GPU 7 empty, GPUs 3–6 one baseline worker each (CIFAR-100 VGG16-BN part 1, 2.7–3.4 GB per GPU at peak over the last hour); CPU 91 % idle.
+- Baselines left at 14:22Z (claims): part 1 371 (CIFAR-10 and GTSRB only; the CIFAR-100 cells are all claimed), v3add 46, v3addC 4, part 2 300, qa4 72.
+- 14:25Z: six extra loops (scratchpad fb_extra.sh): two on GPU 7, one more on each of GPUs 3–6; same final_baselines.py, parts 1 -> v3add -> v3addC -> 2 -> qa4, shared claims, capped.py .58 and 4 threads as the chain's, outputs fb_<part>_r7_g{7x,7y,3x,4x,5x,6x}.jsonl. Memory to be sampled; the 2026-12-10 note of about 6.3 GB per baseline worker on CIFAR-100 is the risk for two workers per GPU once parts reach CIFAR-100 again.
+- P6 fourth receipt: ingest_p6.py DATE 2026-12-13 (75896df1); stage in the scratchpad (p6_stage4), records in runs/P6_ingest_20261213. Download first, then survey.

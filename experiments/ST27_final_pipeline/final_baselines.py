@@ -7,6 +7,8 @@ Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("s
   FB_PART=qa4  the evaluation no-poison controls and 4-bit QAT normals (addendum 2026-12-10, user: "(가)로 추가")
   FB_PART=v3add  the 46 QCBs added in final_cohort_v3.json (addendum 2026-12-12, prediction_final.md section 11)
   FB_PART=v3addC the P6 QT QCBs of final_cohort_v3_addC.json (addendum 2026-12-12, prediction_final.md section 12)
+  FB_PART=tiny   the TinyImageNet cell, final_cohort_v3_tiny.json as written at start (prediction_final.md section 16); bank
+                 normals get one fixed Q state: the registered 8-variant design mix (TINY_MIX) dealt exactly over the 100 TB slots
 Views: F; oracle Q = the QCB's own deployment state(s) (b1_baselines.qstates); each bank normal gets M_NULL = 1 Q state dealt
 round robin from the cell's evaluation-QCB states, weighted by how often the QCBs use them (B1's rule).
 Lock: bank normals run only if prediction_final.md is committed and unmodified and V27_OPEN_BANK=1 (final_v27.lock_open).
@@ -34,6 +36,48 @@ V27 = _mod("v27", "final_v27.py")
 S21, E4 = B1.S21, B1.E4
 M_NULL = 1
 ALL_DETS = ("mmbd", "ban", "spd")
+# section 16: the registered P6 TQ design, 8 variants x 6 (Ma W4A4 / INT8, Tian W4A4 / INT8, Qu-ANTI W8+W4 / W4, QuEST W4A4 / W8A8),
+# each variant weight 1, split equally over its own Q states
+TINY_MIX = {"W4A4-EFRAP": 2, "INT8-fbgemm": 1, "INT8-qnnpack": 1, "QuANTI-fake-W8+W4": 1, "QuANTI-fake-W4": 1, "IAO-W4A4": 1,
+            "IAO-W8A8": 1}
+
+
+def _tiny_mix():
+    w = collections.Counter()
+    for rec, n in TINY_MIX.items():
+        qs = B1.qstates(rec)
+        for s in qs:
+            w[s] += n / len(qs)
+    return w, sorted(w, key=lambda s: (-w[s], s))
+
+
+def _tiny_deck(n=100):
+    """Exactly n states in the design proportions (largest remainder; ties by state name), most used first."""
+    w, order = _tiny_mix()
+    q = {s: w[s] / sum(w.values()) * n for s in order}
+    c = {s: int(q[s]) for s in order}
+    for s in sorted(order, key=lambda s: (-(q[s] - int(q[s])), s))[:n - sum(c.values())]:
+        c[s] += 1
+    return [s for s in order for _ in range(c[s])]
+
+
+TINY_SLOTS = sorted((f"V3T__P6-TB-tiny-plain-s{i}" for i in range(1, 101)),
+                    key=lambda k: hashlib.sha256(("st27-final-bl-tiny|" + k).encode()).hexdigest())
+
+
+def tiny_state(key):
+    """Fixed Q state of a TinyImageNet bank normal. The 100 TB slots are dealt the exact design deck in sha256 order; any other
+    bank key (a spare) draws u = sha256("st27-final-bl-tiny|" + key) in [0, 1) against the cumulative mix."""
+    if key in TINY_SLOTS:
+        return _tiny_deck()[TINY_SLOTS.index(key)]
+    w, order = _tiny_mix()
+    u = int(hashlib.sha256(("st27-final-bl-tiny|" + key).encode()).hexdigest(), 16) / 16 ** 64 * sum(w.values())
+    acc = 0.
+    for s in order:
+        acc += w[s]
+        if u < acc:
+            return s
+    return order[-1]
 DETS = tuple(d for d in ALL_DETS if d in os.environ.get("FB_DETS", ",".join(ALL_DETS)).split(","))
 assert DETS and set(os.environ.get("FB_DETS", ",".join(ALL_DETS)).split(",")) <= set(ALL_DETS), "FB_DETS: mmbd, ban, spd"
 Q4 = {"QAT-W4A4-EFRAP", "QAT-W4A4-IAO", "SGD_QAT-W4weight"}
@@ -52,6 +96,16 @@ def plan():
                if m["role"] == "qcb" and m.get("v3_source") != "v2.7 registration"]
     if part == "v3addC":  # addendum 2026-12-12 (prediction_final.md section 12): the P6 QT QCBs of final_cohort_v3_addC.json
         add = json.loads((HERE / "final_cohort_v3_addC.json").read_text())["models"]
+    if part == "tiny":    # section 16 (TinyImageNet cell): every model of the cohort file as written now
+        out = {}
+        for m in json.loads((HERE / "final_cohort_v3_tiny.json").read_text())["models"]:
+            info = json.loads((env.DATA / m["data_dir"] / "info.json").read_text())
+            if m["role"] == "qcb":
+                out[m["model_key"]] = dict(m, q=B1.qstates(info["recipe"]), recipe_tag=info["recipe"])
+            elif m["role"] == "bank":
+                out[m["model_key"]] = dict(m, q=[tiny_state(m["model_key"])], recipe_tag=info.get("recipe"))
+        names = {n for n, _, _ in E4.ST16.w_space()} | {n for n, _, _ in E4.ST16.w_extended()}
+        return out, sorted({s for m in out.values() for s in m["q"] if s.startswith("W:") and s not in names})
     if part in ("v3add", "v3addC"):
         out = {}
         for m in add:

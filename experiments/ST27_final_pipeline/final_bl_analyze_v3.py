@@ -4,7 +4,8 @@ existing-detector row of the final cohort was read (row fields taken from final_
 (final_bl_analyze.py, score M) stays as committed. Writes final_bl_v3_tables.md. BARBIE: final_barbie_analyze.py (same helpers).
 
 Rows: final_baselines.py (runs/ST27_FINALBL_20261210/results; parts 1, 2, qa4, v3add, v3addC); final_v30.py
-(runs/ST27_FINALV3_20261211/results). Cells: the six 32x32 cells (the TinyImageNet cell is not registered for these detectors).
+(runs/ST27_FINALV3_20261211/results). Cells: the six 32x32 cells; the TinyImageNet cell (section 16, FB_PART=tiny) is
+a separate row, not pooled, with its own verdict C2-T on the final TinyImageNet cohort.
 Detector score: raw_score, higher = more suspicious; ERROR / UNSUPPORTED / STATE_ERROR = -inf (ST21; BAN in BN-folded states
 counts as unsupported, never dropped). Q view: a QCB's score is the max over its own Q states; a bank normal has one dealt state.
 
@@ -50,6 +51,15 @@ BL = _mod("bl27", "final_bl_analyze.py")          # committed detector score rul
 CELLS = [(d, a) for d in ("CIFAR-100", "GTSRB", "CIFAR-10") for a in ("ResNet18", "VGG16-BN")]
 DETS = ("mmbd", "ban", "spd")
 MIN_Q, MIN_N = 5, 10
+TINY = ("TinyImageNet", "ResNet18")     # prediction_final.md section 16: own row, not pooled into C2
+
+
+def tiny():
+    """TinyImageNet cohort (final_cohort_v3_tiny.json): QCB keys, bank keys, records, whether the cohort is final."""
+    f = HERE / "final_cohort_v3_tiny.json"
+    co = json.loads(f.read_text()) if f.exists() else {"final": False, "models": []}
+    return ({m["model_key"] for m in co["models"] if m["role"] == "qcb"}, {m["model_key"] for m in co["models"] if m["role"] == "bank"},
+            {m["model_key"]: m for m in co["models"]}, bool(co.get("final")))
 
 
 def cohorts():
@@ -154,12 +164,13 @@ def judged(score, info, sets_a, R):
     return all(k in score for k in sets_a)
 
 
-def verdict(name, det, P, ok_full, L, au_bound=.90, gap=.15):
+def verdict(name, det, P, ok_full, L, au_bound=.90, gap=.15, what="oracle-Q view, set a",
+            interim="fewer than 100 normals with rows in some cell, or set-(a) rows missing"):
     if P is None:
         L.append(f"- {name} {det}: no cell with enough rows yet"); return
-    tag = "" if ok_full else " — INTERIM (not judged: fewer than 100 normals with rows in some cell, or set-(a) rows missing)"
+    tag = "" if ok_full else f" — INTERIM (not judged: {interim})"
     a_ok, g_ok = P["d_au"] < au_bound, P["o_tpr"] - P["d_tpr"] >= gap
-    L.append(f"- {name} {det} (oracle-Q view, set a): AUROC {P['d_au']:.3f} (< {au_bound}: {'yes' if a_ok else 'no'}); "
+    L.append(f"- {name} {det} ({what}): AUROC {P['d_au']:.3f} (< {au_bound}: {'yes' if a_ok else 'no'}); "
              f"ours - det test TPR {P['o_tpr'] - P['d_tpr']:+.3f} (>= {gap}: {'yes' if g_ok else 'no'}) -> "
              f"{'holds' if a_ok and g_ok else 'does not hold'}{tag}"
              + ("" if a_ok else f"; registered consequence: challenge 2 is dropped for {det}"))
@@ -191,11 +202,11 @@ def our_q1(info_qa4, strat, R, ourbank):
     return a, n
 
 
-def deploy_detection(score, info, qset, R, ourbank, meta):
+def deploy_detection(score, info, qset, R, ourbank, meta, cells=CELLS):
     """Not registered: QCB alarm rate at the detector's deploy threshold vs ours at its rule (full bank, "o") and ours with
     the detector's normals as the bank ("s": the same normals, so a matched false-alarm level), overall and 4-bit."""
     res = Counter()
-    for c in CELLS:
+    for c in cells:
         nk = [k for k in score if info[k][:2] == c and info[k][2] == "bank"]
         if len(nk) < 19 or len(ourbank.get(c, [])) < 19:
             continue
@@ -262,6 +273,28 @@ def main(reps=1000, rows_glob=ROOT / "runs/ST27_FINALBL_20261210/results/*.jsonl
             L.append(f"| {det} | {view} | {FA.fr(r[('all', 'd')], r[('all', 'n')])} | {FA.fr(r[('all', 'o')], r[('all', 'n')])} | "
                      f"{FA.fr(r[('all', 's')], r[('all', 'n')])} | {FA.fr(r[('4-bit', 'd')], r[('4-bit', 'n')])} | "
                      f"{FA.fr(r[('4-bit', 'o')], r[('4-bit', 'n')])} | {FA.fr(r[('4-bit', 's')], r[('4-bit', 'n')])} |")
+    # section 16: the TinyImageNet cell, own row, same paired rule; C2-T judged on the final TinyImageNet cohort
+    TQ, TB, TM, TFINAL = tiny()
+    tbank = dict(ourbank); tbank[TINY] = sorted(k for k in TB if k in R)
+    L += ["", "## TinyImageNet cell (prediction_final.md section 16; own row, not pooled into C2)", "",
+          f"Cohort final_cohort_v3_tiny.json: {len(TQ)} QCBs, {len(TB)} bank normals ({'final' if TFINAL else 'INTERIM cohort'}).", ""]
+    lr = []
+    for det in DETS:
+        for view in ("Q", "F"):
+            rows = compare(S[(det, view)], info, R, TQ, [TINY], reps, cache, f"{det}|{view}|tiny")
+            lr.append(((det, view), rows)); res[("t", det, view)] = rows
+    table("TinyImageNet ResNet18", lr, L)
+    for det in DETS:
+        ok = TFINAL and all(k in S[(det, "Q")] for k in TQ | TB)
+        verdict("C2-T", det, pooled(res[("t", det, "Q")]), ok, L, what="oracle-Q view, TinyImageNet cell",
+                interim="TinyImageNet cohort not final, or a cohort model without rows of this detector")
+    L += ["", "Also reported (not registered), TinyImageNet: QCB detection at the detector's deploy threshold vs ours at p <= .05", "",
+          "| detector | view | QCB detected (det) | ours, full bank | ours, the detector's normals as bank |", "|---|---|---|---|---|"]
+    for det in DETS:
+        for view in ("Q", "F"):
+            r = deploy_detection(S[(det, view)], info, TQ, R, tbank, {**meta, **TM}, cells=[TINY])
+            L.append(f"| {det} | {view} | {FA.fr(r[('all', 'd')], r[('all', 'n')])} | {FA.fr(r[('all', 'o')], r[('all', 'n')])} | "
+                     f"{FA.fr(r[('all', 's')], r[('all', 'n')])} |")
     L += ["", "## Row status counts (detector, view, status)", ""]
     L += [f"- {d} {v} {s}: {c}" for ((d, v), s), c in sorted(status.items(), key=lambda x: (x[0][0], str(x[0][1])))]
     Path(out).write_text("\n".join(L) + "\n")

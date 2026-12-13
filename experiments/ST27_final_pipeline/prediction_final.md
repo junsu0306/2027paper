@@ -219,3 +219,31 @@ Sections 1–7 are unchanged.
   - Last: MM-BD (FB_DETS=mmbd, FB_CLAIMS=claims_mmbd) on every model without an MM-BD row.
 - **Why the results do not change:** each detector already started from torch.manual_seed(0) on the same model and state. The state is rebuilt in the MM-BD pass from the same weights, recipe and fixed calibration split, with TF32 off. Bank normals get the same dealt Q state, because plan() is deterministic. Rows already written, all three detectors per model, stay as they are.
 - The analysis (section 13) reads rows per (model, detector, view) from every file, so rows from the two passes combine without change.
+
+## 16. Addendum 2026-12-13T15:26Z: existing detectors on the TinyImageNet cell (written before any of their rows)
+User (2026-12-13): "tinyimagenet도 baseline측정해야되서 … mm-bd는 전부다하고 마지막에 하자", then "그렇게 진행해줘".
+- **Models:** final_cohort_v3_tiny.json (prediction_final_v3.md section 8): the VALID P6 TB PlainCE normals (100) and the P6 TQ QCBs (8 variants × 6, as delivered by the 2026-12-16 deadline).
+  - FB_PART=tiny reads the file at process start. Workers are restarted after each rewrite; models that already have rows are skipped.
+  - The BLT1 rows (2026-12-11: T8 s1, 729764, 12 BARBIE QCBs) are design rows outside this cohort and are not used.
+- **Views:** F, and oracle Q = each QCB's own deployment state(s) (b1_baselines.qstates).
+  - Each bank normal gets one Q state (M_NULL = 1). The states come from the registered design: each of the 8 variants has weight 1, split equally over its states.
+  - They are dealt exactly over the 100 TB slots in sha256("st27-final-bl-tiny|" + key) order: efrap4 25, quanti4 19, fbgemm8 13, iao4 13, iao8 12, qnnpack8 12, quanti8 6. A spare normal draws from the same mix by its hash.
+  - **Why the design and not the delivered QCBs:** the QCBs arrive until 12-16. A deal from the arrivals would change the normals' states over time. In the 32×32 cells the deal followed the QCB mix; the design mix is the same rule for a cohort that is still arriving.
+- **Detectors:**
+  - BAN and SPD (FB_DETS=ban,spd; cap .58).
+  - BARBIE (final_barbie.py; primary split layer2, second split layer1; the paper's ω_max 1.25; cap .30 as in BLT1).
+  - MM-BD last (FB_DETS=mmbd, FB_CLAIMS=claims_mmbd), alone on a GPU at cap .85 (BLT1: > 6 GB on 200 classes).
+  - CUDA OOM rows: section 14 applies.
+- **GPU order:**
+  1. Our method on newly received TinyImageNet models (addendum B).
+  2. BAN+SPD (32×32 and TinyImageNet) and BARBIE (TinyImageNet).
+  3. MM-BD for every model without an MM-BD row.
+- **Analysis:** final_bl_analyze_v3.py and final_barbie_analyze.py, this commit, tested on synthetic rows only.
+  - The TinyImageNet cell is its own row, not pooled into C2 / C2b / C2c.
+  - It uses the same paired rule as section 13: our c with the TinyImageNet bank, and the split rule 30/70 with 1,000 repeats.
+- **Predictions:**
+  - **C2-T:** for each of MM-BD, BAN and SPD, in the TinyImageNet cell, oracle-Q view: AUROC < .90, and our test TPR exceeds the detector's by ≥ .15 (the C2 thresholds).
+  - **C2b-T:** the same for BARBIE (primary split; AUROC on rule-(ii) scores, TPR from rule (i)).
+  - **C2c-T:** reported only (BARBIE's own rule (iii), test FPR in the TinyImageNet Q view). C2c needs ≥ 2 cells, so one cell gives no verdict.
+  - **When judged:** on the final TinyImageNet cohort (--final), with rows of the detector for every cohort model; INTERIM before that.
+  - **Falsified (per detector):** Q-view AUROC ≥ .90, or our margin < .15. A detector with AUROC ≥ .90 drops challenge 2 for that detector in this cell, as in C2.

@@ -145,9 +145,9 @@ def deploy(D, bank, sv, tag=None):
     return ref, loo, tau
 
 
-def compare(D, info, R, qset, which, view, reps, cache, label):
+def compare(D, info, R, qset, which, view, reps, cache, label, cells=CELLS):
     rows, own = [], []
-    for c in CELLS:
+    for c in cells:
         sp = split_of(c[1], which)
         if sp is None:
             continue
@@ -185,10 +185,25 @@ def main(reps=1000, rows_glob=ROOT / "runs/ST27_FINALBARBIE_20261211/results/*.j
                 rows, own = compare(D, info, R, sets[sname], which, view, reps, cache, f"{which}|{view}|{sname}")
                 lr.append((("barbie", view), rows)); res[(sname, which, view)] = rows; OWN[(sname, which, view)] = own
             V.table(f"{which} split ({'R18 layer2, VGG features.23' if which == 'primary' else 'R18 layer1; ResNet18 cells only'})", lr, L)
+    TQ, TB, TM, TFINAL = V.tiny()        # section 16: TinyImageNet cell, own row, not pooled
+    L += ["## TinyImageNet cell (prediction_final.md section 16; own row, not pooled into C2b / C2c)", "",
+          f"Cohort final_cohort_v3_tiny.json: {len(TQ)} QCBs, {len(TB)} bank normals ({'final' if TFINAL else 'INTERIM cohort'}); "
+          f"omega_max {OMEGA['TinyImageNet']}.", ""]
+    for which in ("primary", "secondary"):
+        lr = []
+        for view in ("Q", "F"):
+            rows, own = compare(D, info, R, TQ, which, view, reps, cache, f"{which}|{view}|tiny", cells=[V.TINY])
+            lr.append((("barbie", view), rows)); res[("t", which, view)] = rows; OWN[("t", which, view)] = own
+        V.table(f"TinyImageNet, {which} split ({'layer2' if which == 'primary' else 'layer1'})", lr, L)
     has = {k: 0. for k in info}
     full = V.judged(has, info, sets["a"], R)
     L += ["## Verdicts", ""]
     V.verdict("C2b", "BARBIE (primary split)", V.pooled(res[("a", "primary", "Q")]), full, L)
+    V.verdict("C2b-T", "BARBIE (primary split)", V.pooled(res[("t", "primary", "Q")]), TFINAL and all(k in info for k in TQ | TB), L,
+              what="oracle-Q view, TinyImageNet cell", interim="TinyImageNet cohort not final, or a cohort model without BARBIE rows")
+    for o in OWN[("t", "primary", "Q")]:
+        L.append(f"- C2c-T (reported, one cell): BARBIE's own rule, TinyImageNet Q view, mean test FPR {o['fpr']:.3f} "
+                 f"({'> .05' if o['fpr'] > .05 else '<= .05'})")
     L += ["", "## Rule (iii): BARBIE's own rule (30 % calibration normals, the paper's omega_max), mean over the 1,000 splits", "",
           "| set | split | view | cell | normals n | QCB n | test FPR | test TPR | repeats without a reference |", "|---|---|---|---|---|---|---|---|---|"]
     for (sname, which, view), own in OWN.items():

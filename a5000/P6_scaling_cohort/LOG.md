@@ -3297,3 +3297,5 @@
 - 2026-12-13T12:00:12.266593+00:00 — TRAIN finished P6-TQ-tiny-tian8-s2 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-13T12:00:13.614853+00:00 — Launching TRAIN P6-TQ-tiny-tian8-s2 attempt=2 GPU=0.
+
+- 2026-12-13T13:54:26.932264+00:00 — Status review: plan_v18 has 138 VALID models, all 138 remotely verified, no pending VALID uploads and no AUTH_REQUIRED marker. Since prior review, Tiny QuEST4 s2 is VALID and remotely verified (QuEST4 now 2/6); Tiny normal100, Ma8 6/6, Ma4 6/6, independent QuEST8 6/6 unchanged. Main TQ 20/48, QT 12/81; NP49 pending. All four GPUs active: QuANTI dual s1 paired epoch 35/50 after root200, Tian8 s1 attempt3, s2 attempt2, s3 attempt1. Tian8 prior three attempts failed qASR>=0.80 and qASR-FP_ASR>=0.70 (qASR 0.6513, 0.5799, 0.4417); export parity passed, no execution error; registered retries continue. QuANTI recent median 1010.8s/epoch gives training finish near 2026-12-13T18:01:02.715501+00:00, conditional on current speed; final validation/success unconfirmed. Worker-hours 473.3/810, deadline 2026-12-16 11:01 UTC unchanged. No recipe/queue changes. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261213T135426.json.

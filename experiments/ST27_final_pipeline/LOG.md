@@ -816,3 +816,8 @@
 - Their five in-progress claims (no row; matched to each worker's last row time to the millisecond) were removed: Ma INT8 Blend 6efcafb2c3fa, Tian INT8 Blend f38876fafaef, GTSRB QuEST W4A4 0bdc7f8aa7 and 8e9b2f238d, GTSRB Tian-8 173f84668b. The remaining workers pick them up again.
 - Their finished rows stay (same code and settings): fb_1_r7_g{7y,3x,4x,5x,6x}.jsonl, 57 lines.
 - Now 5 workers, one per GPU 3–7 (chain g3–g6, extra 7x with its loop over all parts). The remaining no-row claims are exactly those 5 workers' models. oomwatch restarted (6 h).
+
+## 2026-12-13T15:05Z — one CUDA OOM row (prediction_final section 14 applies)
+- fb_1_r7_g5.jsonl line 136: H-GTSRB-Ma-W4A4__52cb676a35, Q view (lib:efrap4), MM-BD: ERROR, CUDA OOM with 5.69 MiB free on the device. The model was claimed at 14:52:29Z by the chain's GPU 5 worker while the extra 5x worker still ran there (stopped 14:59:34Z); its rows were written at 15:02:31Z. F view MM-BD and both BAN/SPD views of this model are VALID.
+- To do (section 14): re-measure (H-GTSRB-Ma-W4A4__52cb676a35, MM-BD) after the parts finish, one worker per GPU, rows to fb_oomrerun_*.jsonl; the analysis then uses those MM-BD rows in place of the original ones (to be implemented in final_bl_analyze_v3.py before the final read).
+- oomwatch restarted with this row as known (exits only on a new one).

@@ -177,6 +177,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 ---
 
+- 2026-12-14T04:40Z: 사용자 요청 P6-Q8W CPU 가중치 분석 완료(이미 설계에 쓴 T8/T8F4 + P4 NB2 Tiny QuEST4 QCB/대조군6). 예측 P1/P2/P3 모두4/4: 마스크 밖 변경0, stem 변경1·1·3·8/1728, 정상 부모 양자화 잔차 cosine≥.9938. 표적 출력 행512개·편향은4/4 불변. 4비트 비교군에도 희소 stem 변화가 있어 탐지 실패 단독 원인이나 새 탐지기 성능으로 주장하지 않음; PR1/DV1/G5와 함께 작은 앞쪽 양자화 차이의 입력 의존 증폭이라는 해석을 보강. 새 RTQ 텐서/이미지/탐지기 실행 없음, 방법·학습 변경 없음. [분석](../a5000/P6_scaling_cohort/ANALYSIS_QUEST8_WEIGHTS_20261214.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

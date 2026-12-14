@@ -1,0 +1,55 @@
+# ST27 QS5: a probe at depth 1 (the first block's input) with soft, annealed rounding — feasibility with the target given
+
+Written 2026-12-14 before any QS5 row exists. Diagnosis: the true target is given to the search (oracle), so no result here is a detection result. The final method does not change. A positive result only motivates a separately registered method extension: a depth-1 probe added to depth 0 and the later boundary, with candidate classes as in the method, tested on design models with bank false alarms first.
+
+- **User (2026-12-14):**
+  - "입력 이미지 대신에 첫번째 layer의 입력으로 보는건 별로인가?"
+  - "vgg나 다른 아키텍쳐에도 적용할수 있는곳 … layer 1입력에서도 다 탐지할 수도 있는거 아니야? 안되는 가능성이 있어?"
+  - "응 그 구성으로 QS5 등록하고 병행해줘"
+  - The soft-staircase idea: "반올림을 매끄러운 계단으로 바꿔 기울기를 구하고, 탐색이 진행될수록 … 날카롭게 만듦(온도 낮추기). AdaRound, DSQ가 쓰는 방식".
+- **Known before this registration:**
+  - QS2: the TinyImageNet QuEST-8 activation switch is layer1-input rounding (8/10; RTQ s3 and s5 switch through weights instead).
+  - QS1: the CIFAR-100 QuEST-8 switch with the stem weights alone. For two of them (61f3, RQT s2), quantizing everything but the stem stays below .5.
+  - TD2: soft-rounding backward at a fixed τ, at the input, failed on TinyImageNet QuEST W4A4.
+  - TD3: a probe at the stem output with STE and layer1-only rounding failed on TinyImageNet QuEST W4A4.
+  - The combination tested here (depth-1 probe, soft forward, annealed τ) was not run before.
+  - Smoke (CPU, RTQ s2, 8 scoring images, 3 steps): code paths ran in both states (tail check ≤ 10⁻³; 4 quantizing layer1 hooks); no gain read; output deleted.
+
+## Models (qs5_depth1.py cohort)
+
+- TinyImageNet QuEST-8: RTQ s1–s6, T8/T8F 4.
+- TinyImageNet QuEST W4A4 design models: the 5 with U2 rows.
+- TinyImageNet design PlainCE normals: 4.
+- CIFAR-100 ResNet18 QuEST-8: 3.
+- CIFAR-100 ResNet18 other QCBs: the first 2 by key of Ma, Tian and Qu-ANTI in the final cohort.
+- CIFAR-100 ResNet18 bank normals: the first 3 by key.
+
+## Measures (per model, per state, per class k; gain as FINAL 5.0 on 256 scoring images, F's labels)
+
+- **Classes:** the true target for QCBs; 5 fixed random classes for normals.
+- **States:** the model's input-arm state s_A (stored row), and A8L1 (A:A8 iao with only the layer1 hooks on).
+- **input_ste:** the final method's depth-0 search (ε .25, 60 × 16, STE).
+- **d1_ste:** the same search rule at depth 1, the stem output / layer1 input: the same v is added to S's and F's features, with r = .25·√numel·RMS(h_F).
+- **d1_soft:** d1_ste with the layer1 rounding replaced during the search by floor(u) + sigmoid((u − floor(u) − .5)/τ), τ .3 → .02 geometric. Measured with the exact quantizer, and only where the layer1 hooks quantize.
+- **Normal reference:** for each normal and probe, the largest gain over its 5 classes.
+
+## Predictions
+
+- **QS5-P1 (the depth-1 soft probe reaches the switch):** in A8L1, the d1_soft target gain exceeds the largest d1_soft gain of the 4 TinyImageNet normals in ≥ 6 of the 8 layer1-switching TinyImageNet QuEST-8 (all but RTQ s3, s5).
+- **QS5-P2 (soft rounding is what matters):** in A8L1, d1_soft > d1_ste target gain in ≥ 6 of those 8.
+- **QS5-P3 (principle 3 on 32x32):** in s_A, the two stem-only CIFAR-100 QuEST-8 (61f3, RQT s2) have d1_ste target gain < ½ of their input_ste gain.
+- The TinyImageNet QuEST W4A4 design models and the other 32x32 QCBs are reported without a direction: which of depth 0 / depth 1 carries them.
+
+## Use
+
+- **P1 and P2 hold:** register a method extension, a depth-1 soft probe added as a third depth (target not given; candidate classes, scores and the bank rule as in the method).
+  - It is tested on design models with bank false alarms first.
+  - The user is told before any run.
+- **P1 fails:** the depth-1 / soft-rounding route does not reach the TinyImageNet QuEST-8 even with the target given, and it is closed.
+- **P3:** reported as the measured cost of moving the input probe to depth 1. It argues for adding depth 1, not replacing depth 0.
+
+## Run
+
+- CPU workers first (2 × 4 threads while QS4 runs), then more CPU workers and a GPU 7 worker after PT1. All share one claim queue.
+- The running GPU jobs are not touched.
+- Rows: runs/ST27_QS5_20261214. Analysis: qs5_analyze.py, committed with this file before any row.

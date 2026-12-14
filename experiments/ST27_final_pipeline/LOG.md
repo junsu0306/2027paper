@@ -982,3 +982,9 @@
 - prediction_QS4.md, qs4_amp.py, qs4_analyze.py before any row: amplified quantization residual (W + alpha (Q8(W) - W), a + alpha (q(a) - a); alpha 1/2/4/8; WA, W, A) on 10 TinyImageNet QuEST-8, 4 TinyImageNet design normals, 3 CIFAR-100 QuEST-8; true trigger, mechanism analysis.
 - Smoke (CPU, one CIFAR-100 model, 8 images): code paths only, no value read, deleted.
 - CPU only, so no GPU job is touched: the TinyImageNet BAN+SPD and BARBIE workers and PT1 keep running. The Tian8 v3.0 waiter was stopped by mistake for a moment while I misread the request and was re-armed unchanged (GPUs 3–6); no worker was stopped.
+
+## 2026-12-14T07:52Z — QS5 registered and launched (depth-1 probe with soft annealed rounding; user: "응 그 구성으로 QS5 등록하고 병행해줘")
+- prediction_QS5.md, qs5_depth1.py, qs5_analyze.py before any row. Oracle-target feasibility: input_ste vs d1_ste vs d1_soft (tau .3 -> .02) in s_A and A8L1; TinyImageNet QuEST-8 10, QuEST W4A4 design 5, TinyImageNet normals 4, CIFAR-100 R18 QuEST-8 3 + other QCBs 6 + bank normals 3.
+- Smoke (CPU, RTQ s2, 8 images, 3 steps): code paths ran in both states; no gain read; deleted. A claim queue was added afterwards so CPU and GPU workers can share the models.
+- Launch: 2 CPU workers x 4 threads (QS4 still uses 6 x 4); more workers after QS4 and a GPU 7 worker after PT1. Running GPU jobs untouched.
+- User question answered: TinyImageNet families in the final measurement so far are Ma and QuEST; Tian INT8 s1/s3 wait for GPU memory; no TinyImageNet Qu-ANTI exists yet.

@@ -3389,3 +3389,5 @@
 - 2026-12-14T05:18:48.839376+00:00 — P6 uploaded and remotely verified registration_plan_v19: 178 files.
 
 - 2026-12-14T05:19:13.643193+00:00 — v19 remote registration verified:178 matching files,0 differences. Reloading only supervisor PID660460 through existing watchdog; uploader and all4 existing GPU workers preserved. STOP remains until new v19 controller passes startup verification.
+
+- 2026-12-14T05:19:13.952557+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.

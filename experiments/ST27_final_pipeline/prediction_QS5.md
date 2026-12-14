@@ -53,3 +53,12 @@ Written 2026-12-14 before any QS5 row exists. Diagnosis: the true target is give
 - CPU workers first (2 × 4 threads while QS4 runs), then more CPU workers and a GPU 7 worker after PT1. All share one claim queue.
 - The running GPU jobs are not touched.
 - Rows: runs/ST27_QS5_20261214. Analysis: qs5_analyze.py, committed with this file before any row.
+
+## Note 2026-12-14T09:03Z (after the stop; user: "지금 진행하는 실험들(quest 개선용)은 의미가 대충 파악된것 같은데 멈춰도 되지않아?")
+- QS5 stopped with 11 rows: 7 TinyImageNet QuEST-8 (T8/T8F 4, RTQ s1, s2, s4) and 4 others in progress (claims left; no rows).
+- **Not judged.** No TinyImageNet normal row exists, and P3 has no CIFAR-100 row.
+- Facts in the rows (target given):
+  - In A8L1 (the switch state), the target gain is .000–.004 for all three probes (input_ste, d1_ste, d1_soft) in all 7.
+  - In s_A: input_ste .008–.087, d1_ste .000–.027, d1_soft (where layer1 quantizes) .004–.047.
+- Reading: the depth-1 probe with soft annealed rounding does not reach the TinyImageNet QuEST-8 switch even with the target given. The route is closed, together with QS4.
+- Tables at stop: qs5_tables.md.

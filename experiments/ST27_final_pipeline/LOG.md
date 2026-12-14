@@ -994,3 +994,8 @@
 - Weight-only amplification at alpha 8: a50 .71–.84; activation-only: no widening. CIFAR-100 QuEST-8 widen more (.68–.80 -> .53–.58 at WA alpha 4).
 - Use: the amplify-then-anneal direction is closed for the TinyImageNet QuEST-8. QS5 CPU workers c, d start now (qs5_scale.sh).
 - Also computed (post hoc, offline, not registered) for the CIFAR-100 goal: picking the class from all searched classes A instead of C gives 275/285 detected (final 271), bank LOO 26/600 (25), held-out 6/87, QAT 6/126, controls 7/24. With the target class given, 6 of the 14 32x32 misses would rank at p <= .05 at depth 0; in 3 the target was in no candidate list. Proposed as CS1 (design models first); not adopted.
+
+## 2026-12-14T09:03Z — QS5 stopped (user); PT1 kept to finish its normals
+- QS5: workers and the scale-up helper stopped; 11 rows; facts and the "not judged" note appended to prediction_QS5.md (all three probes ~0 at the target in the switch state for 7/7 TinyImageNet QuEST-8, target given).
+- PT1 keeps running on GPU 7 (its remaining rows are mostly normals and QAT/controls, which decide its false-alarm side); expected done about 10:00Z.
+- Next (user: "진단 1부터 진행해주되"): diagnostic CD1, a depth-0 class pre-rank on the 14 missed 32x32 QCBs, CPU.

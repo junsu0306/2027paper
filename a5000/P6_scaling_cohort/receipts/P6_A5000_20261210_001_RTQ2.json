@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-11T09:25:35.362701+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "RTQ2",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "RTQ2/MANIFEST.csv": "25903849c07aca56ea5cce2e94a1a2792934962c54ffd5291704b467f7472624"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

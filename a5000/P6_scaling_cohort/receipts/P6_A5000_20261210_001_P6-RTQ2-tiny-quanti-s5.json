@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T09:22:23.992847+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-RTQ2-tiny-quanti-s5",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s5/CHANGES.diff": "b96ac0e934839a37c1cb55f9db6f315373e2832b9a45f003d8bf2938b9813398",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s5/MANIFEST.csv": "83b6f67ab145b3afbffb9a01abc352cd0b2ef1114da319b3fdf92130df669a50",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s5/SOURCE.json": "49b646b576618c652b57f4be432f7fce1471ab546eb87a31f4b443d7a2efb4cc",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s5/info.json": "0be3e036eaffce94ea0d215bea16869e199bda7c0cb3f01f50337e389c173908",
+    "RTQ2/quanti/P6-RTQ2-tiny-quanti-s5/slot_status.json": "f7dbd219892847d0b3ab7dde2e9bce3c11458735b7445496b7392eb0e073ab9f"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

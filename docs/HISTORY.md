@@ -189,7 +189,17 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-14 중간 표 커밋(사용자: "지금까지의 결과같은게 문서에 잘 들어가있는지 확인"; `interim_v3_tables_20261214.md`, `interim_bl_v3_tables_20261214.md`, `interim_barbie_tables_20261214.md`). 32×32는 모든 행이 있습니다: F1–F6·H1 통과(정상 오탐 25/600, QCB 271/285, 4비트 167/180, 표적 265/271, QAT·대조군 13/150, 은행 밖 정상 6/87). 등록 Q1의 우리 쪽은 틀림(독 없는 대조군 7/24 > .10). 기존 탐지기 C2는 BAN·SPD 통과(oracle-Q AUROC .591·.770, 우리 .968), MM-BD는 행이 모자라 중간. BARBIE는 C2b 통과(.721, 여유 +.53)·C2c 통과(자기 규칙 오탐 > .05가 6칸 중 5칸). TinyImageNet(중간 코호트): 정상 오탐 4/100, QCB 14/20, QuEST W8A8 0/6(등록 한계와 같음; 사후 진단으로 p .23–.84, 표적 응답 없음, FINAL 9.2).
 - 2026-12-14T05:02Z FINAL.md 다시 쓰기(사용자: "처음 보는 사람이 이 문서 하나만 읽고 우리 탐지 방법을 이해"): 본문은 최종 방법(v3.0) 하나만, 같은 차분 탐침을 깊이 0과 뒤쪽 경계에 같은 규칙으로 두는 한 이야기로 씀. 단계마다 하는 일 → 왜 → 남는 가정. 8절에 최종 측정 결과(중간 표 3개 출처, TinyImageNet·MM-BD는 [중간]), 독 없는 대조군은 부록 10.4(사용자 결정 2026-12-14). 판 이력(옛 10.3), 개발 경위 문단, 옛 11절(MAIN에서 옮긴 것)은 새 `docs/FINAL_APPENDIX.md`로 옮기고 옛 절 → 새 위치 표를 둠. 방법은 바꾸지 않음.
 
+- 2026-12-11T16:39Z A5000 최신 요청(adf864ef·69698379)을 plan_v15로 적용했습니다. NP 본49+예비12를 TQ 뒤·QT 앞에 등록했고 칸×트리거별 표적 충돌·받는 쪽 기존 표적을 피했습니다. 전체 학습 실측에 따라 TB8192MiB/독립 Tiny QuEST8 9216MiB 예약과 TB3개 병행을 적용, 현재7학습(GPU2도2개)입니다. 최신 GPU당2개·여유1024MiB,810작업자시간/12-16 20:01 KST 한도. 검사35개·NP CPU25경로·원격139파일 검증, P6 VALID46/검증46. [보고](../a5000/P6_scaling_cohort/UPDATE_NP_CAPACITY_20261212.md).
+
+- 2026-12-11T17:25Z A5000 사용자 승인으로 Tiny QuANTI 단계 메모리 계산·host/container PID 식별과 Ma4 dataset 등록을 수정해 plan_v17을 적용했습니다. 실패/원본545항목·seed/target 보존, 본18+예비3 대체(유효 TQ48/NP61 유지). CPU3경로·검사46개·등록159파일 검증. 기존7학습 유지, GPU2 자연 종료 후 QuANTI 단독 배정, 수정 경로 GPU smoke는 아직 대기입니다. P6 VALID48/Drive검증48. [수정 보고](../a5000/P6_scaling_cohort/TINY_REPAIR_20261212.md).
+
+- 2026-12-12T02:54Z A5000 P6 VALID76/Drive검증76, Tiny정상51/100·Ma8 6/6·새독립QuEST8 1완료. Ma4 수정은 GPU smoke를 통과해 첫 본학습 최종단계다. QuANTI v17은 단계 admission을 통과했으나 여섯 그래프 보관으로 실제OOM: 동일배치128/손실/단일optimizer update의 순차역전파 v18을 적용했다. CPU loss동일·gradient/Adam차이 사전허용범위 통과, 등록170파일 검증. 기존7학습 유지·GPU재검증 대기. [상태·수정 보고](../a5000/P6_scaling_cohort/STATUS_QUANTI_MEMORY_20261212.md).
+
 ---
+
+- 2026-12-14T04:40Z: 사용자 요청 P6-Q8W CPU 가중치 분석 완료(이미 설계에 쓴 T8/T8F4 + P4 NB2 Tiny QuEST4 QCB/대조군6). 예측 P1/P2/P3 모두4/4: 마스크 밖 변경0, stem 변경1·1·3·8/1728, 정상 부모 양자화 잔차 cosine≥.9938. 표적 출력 행512개·편향은4/4 불변. 4비트 비교군에도 희소 stem 변화가 있어 탐지 실패 단독 원인이나 새 탐지기 성능으로 주장하지 않음; PR1/DV1/G5와 함께 작은 앞쪽 양자화 차이의 입력 의존 증폭이라는 해석을 보강. 새 RTQ 텐서/이미지/탐지기 실행 없음, 방법·학습 변경 없음. [분석](../a5000/P6_scaling_cohort/ANALYSIS_QUEST8_WEIGHTS_20261214.md).
+
+- 2026-12-14T04:51Z: 사용자 요청으로 A5000 P6 현재 상태와 QuEST8 상세 분석을 중간 보고로 커밋·push한다. VALID140/Drive검증140, TB100/100, TQ22/48(실패종료1), QT12/81(실패종료1), NP49 대기. Tian8 s2는3회 INVALID로 종료해 s4 시작; QuANTI 첫 full은 메모리 오류 없이 완료했지만4비트 정확도54.15%<55%로 실패, 시도2 정상200에폭 완료.4GPU 학습 지속. 한도810작업자시간/12-16 20:01 KST와 QuANTI 단독 배정으로 전체 완료가 불가능한 병목을 명시; 배정 변경은 하지 않음. [중간 보고](../a5000/P6_scaling_cohort/STATUS_INTERIM_20261214.md) · [분석](../a5000/P6_scaling_cohort/ANALYSIS_QUEST8_WEIGHTS_20261214.md) · [비교표](../a5000/P6_scaling_cohort/QUEST8_WEIGHTS_TABLE_20261214.csv).
 
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 

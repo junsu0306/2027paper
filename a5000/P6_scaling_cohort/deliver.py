@@ -1,7 +1,7 @@
 """Incremental P6 delivery: immutable slot payloads, separate smoke, group manifests."""
 import argparse,csv,fcntl,hashlib,os,shutil,subprocess,time
 from pathlib import Path
-from common import HERE,read,write,sha,utc,event,commit
+from common import HERE,read,write,sha,utc,event,commit,target_for_slot
 from supervise import campaign,records,terminal
 
 
@@ -23,6 +23,7 @@ def permitted_package(root,plan):
 
 
 def slot_path(slot):
+    if slot.get('nonpatch_extension'):return Path('NP',slot['variant'],slot['seed_id'])
     parts=[slot['group']]
     if slot['group']=='F':parts.append(slot['p3_group'])
     return Path(*parts,slot['variant'],slot['seed_id'])
@@ -74,7 +75,7 @@ def package_slot(run,slot):
         settings[p.parent.name]={n:read(p.parent/n) for n in ('plan.json','jobs.json','recipe_spec.json') if (p.parent/n).exists()}
     checkpoint=chosen.get('checkpoint')
     if checkpoint:copy(checkpoint,dest/'model.pt')
-    target=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K'] if slot['role']=='qcb' else None
+    target=target_for_slot(slot)
     source=Path(slot['source'])
     for name in ('CHANGES.diff','SOURCE.json'):copy(source/name,dest/name)
     write(dest/'info.json',{**slot,'target':target,'seed':chosen.get('seed'),'status':chosen['status'],
@@ -121,6 +122,7 @@ def package_cpu(run,result):
 
 def package_group(run,plan,group):
     slots=[s for s in enabled_slots(plan) if s['group']==group]
+    if group=='NP':slots=[s for s in enabled_slots(plan) if s.get('nonpatch_extension')]
     if not slots or group in plan.get('groups_remaining',[]):return None
     if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in slots):return None
     root=run/'delivery'/('group_'+group)
@@ -147,7 +149,8 @@ def package_campaign(run,plan):
         status='VALID' if any(d['status']=='VALID' for d in results) else read(status_file)['status'] if status_file.exists() else 'EXHAUSTED'
         if s.get('excluded_by_user'):status='SKIPPED_CANCELLED'
         rows.append({'slot_id':s['slot_id'],'group':s['group'],'role':s['role'],'model_partition':s['model_partition'],
-                     'extension':bool(s.get('tiny_quest8_extension') or s.get('route_recovery')),
+                     'extension':bool(s.get('tiny_quest8_extension') or s.get('route_recovery') or s.get('nonpatch_extension')),
+                     'nonpatch_extension':bool(s.get('nonpatch_extension')),
                      'supersedes_slot_id':s.get('supersedes_slot_id'),'cancelled':bool(s.get('excluded_by_user')),
                      'spare':bool(s.get('spare')),'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results],
                      'receiver_usage':plan.get('receiver_usage',{}).get(s['slot_id'])})
@@ -158,6 +161,8 @@ def package_campaign(run,plan):
                                'active_original_main_denominator':sum(not r['extension'] and not r['spare'] and not r['cancelled'] for r in rows),
                                'active_original_spare_denominator':sum(not r['extension'] and r['spare'] and not r['cancelled'] for r in rows),
                                'recovery_mapping':plan.get('recovery_mapping',{}),
+                               'nonpatch_denominator':{'main':sum(s.get('nonpatch_extension',False) and not s.get('spare') for s in plan['slots']),
+                                   'spare':sum(s.get('nonpatch_extension',False) and bool(s.get('spare')) for s in plan['slots'])},
                                'receiver_usage':plan.get('receiver_usage',{}),
                                'main_counts':dict(collections.Counter(r['status'] for r in rows if not r['group'].endswith('X') and not r['extension'])),
                                'extension_denominator':sum(r['extension'] for r in rows),

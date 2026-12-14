@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-11T07:59:48.919674+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "C8I",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "C8I/MANIFEST.csv": "160d1c1a58c6a8e803566058239fd9b8d11e55c57c558a7f92b02c34e641c09c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

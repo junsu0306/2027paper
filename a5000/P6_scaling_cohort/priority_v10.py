@@ -25,6 +25,7 @@ def order(slot,plan):
     if is_tb(slot):return (0,slot['round'])
     if is_quanti(slot):return (1,slot['round'],slot.get('recovery_route_order',0))
     if slot['slot_id'] in policy(plan)['main_tq_slots']:return (2,slot['queue_index'])
+    if slot.get('nonpatch_extension'):return (2.5,slot['np_ordinal'])
     if slot['slot_id'] in policy(plan)['main_qt_slots']:return (3,slot['queue_index'])
     if slot.get('carryover'):return (4,slot['carryover_index'])
     return (4,slot.get('queue_index',0))
@@ -36,6 +37,15 @@ def receiver_peers(plan,slot):
 
 def dependency(run,plan,slot):
     import supervise as S
+    if slot.get('nonpatch_extension'):
+        if any(not S.terminal(run,s) for s in members(plan,'main_tq_slots')):
+            return 'WAIT_PRIORITY_TINY_QCB'
+        if slot.get('spare'):
+            main=[s for s in S.peers(plan,slot) if not s.get('spare')]
+            if any(not S.terminal(run,s) for s in main):return 'WAIT_NP_MAIN_CELL'
+            from common import read
+            if not any(read(p)['status']=='INVALID' for s in main for p in S.records(run,s)):
+                return 'SKIPPED_CONDITION'
     if is_c100_retry(slot):
         if any(not S.terminal(run,s) for s in members(plan,'improvement_slots')):
             return 'WAIT_C100_RECIPE_DIAGNOSIS'
@@ -45,6 +55,8 @@ def dependency(run,plan,slot):
     if slot['slot_id'] in policy(plan)['main_qt_slots']:
         if any(not S.terminal(run,s) for s in members(plan,'main_tq_slots')):
             return 'WAIT_PRIORITY_TINY_QCB'
+        if any(not S.terminal(run,s) for s in plan['slots'] if s.get('nonpatch_extension') and not s.get('spare')):
+            return 'WAIT_PRIORITY_NONPATCH'
     return None
 
 

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T13:29:37.055359+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-TQ-tiny-ma4-s5",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "TQ/ma4/P6-TQ-tiny-ma4-s5/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "TQ/ma4/P6-TQ-tiny-ma4-s5/MANIFEST.csv": "de02197e658b808973479aa586aff9abad6772133d7856db7b1134c60998e9a0",
+    "TQ/ma4/P6-TQ-tiny-ma4-s5/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "TQ/ma4/P6-TQ-tiny-ma4-s5/info.json": "ef8a370c2f208aea74d7379155668da286a0fe9718cd195c56a09333069e7f21",
+    "TQ/ma4/P6-TQ-tiny-ma4-s5/slot_status.json": "0425a5e4736ebc3ffd278c4dbb4e6220a703a900985395dc3b408e2fbc40e7d6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

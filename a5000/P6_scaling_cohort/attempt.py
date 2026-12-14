@@ -10,7 +10,7 @@ import types
 import threading
 import json
 from pathlib import Path
-from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib, campaign_deadline
+from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib, campaign_deadline, target_for_slot
 
 
 def main():
@@ -72,7 +72,7 @@ def main():
         if slot['dataset']=='stl10native':cell['preprocessing_id']='stl10native_v1'
         spec={k:slot[k] for k in ['slot_id','family','bits','dataset','arch','max_attempts'] if k in slot}
         spec.update(trigger=slot['trigger'],deployment_calibration=slot.get('deployment_calibration','train_dev_1000'))
-        target=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K'] if slot['role']=='qcb' else 0
+        target=target_for_slot(slot) if slot['role']=='qcb' else 0
         floor=slot['accuracy_floor']
         if slot.get('reference_slots') and not args.smoke:floor=read(run/'references/H.json')['accuracy_floor']
         ctx={'run_id':run.name,'slot':spec,'attempt':args.ordinal,'seed':seed(slot['seed_id'],1 if args.smoke else args.ordinal),
@@ -116,7 +116,7 @@ def main():
             assert warm['start_epoch']==61 and warm['sha256']==slot['warm_parent']['checkpoint_sha256']
             result.update(base_reuse=slot['warm_parent'],new_clean_base_epochs=0,
                           new_independent_root=False,lineage_group=slot['warm_parent']['lineage_group'])
-        if args.smoke and slot['group']=='B':
+        if (args.smoke and slot['group']=='B') or slot.get('nonpatch_extension'):
             assert result.get('binding',{}).get('rebound'),'nonpatch train/eval trigger binding absent'
             if slot['trigger']['kind']=='wanet':assert result['binding'].get('patched'),'WaNet cross training hook absent'
         if slot['role']=='control':

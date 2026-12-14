@@ -71,6 +71,18 @@ def target(seed_id):
     return int(hashlib.sha256(seed_id.encode()).hexdigest(), 16) % 10
 
 
+def target_for_slot(slot):
+    if slot['role']!='qcb':return None
+    base=int(hashlib.sha256(slot['seed_id'].encode()).hexdigest(),16)%slot['K']
+    if not slot.get('nonpatch_extension'):return base
+    rule=slot['target_rule']
+    assert slot['slot_id']==slot['seed_id'] and rule['kind']=='sha256_linear_probe'
+    assert rule['hash_target']==base and 0<=rule['probe_steps']<slot['K']
+    assert slot['target']==(base+rule['probe_steps'])%slot['K']
+    assert slot['target'] not in rule['receiver_targets']
+    return slot['target']
+
+
 def verify_sources(source):
     for rel, digest in read(Path(source) / 'SOURCE.json')['files'].items():
         if sha(Path(source) / rel) != digest:

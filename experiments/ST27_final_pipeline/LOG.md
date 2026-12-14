@@ -965,3 +965,4 @@
 - GPU 7: scratchpad bb_stop_g7.sh stops its TinyImageNet BARBIE worker (pid 20692) right after its current model and removes its next claim; the other four BARBIE workers take the rest. The Tian8 v3.0 waiter (v3_tian8.sh) was stopped and re-armed for GPUs 3–6 only.
 - Literature notes for QS2: docs/reading/2026-12-14_qcb_activation_switch_literature.md (62606ec7).
 - PT1 (patch-prior add-on) prediction and scripts written; its CPU smoke is still running (Tiny state builds are slow on the CPU); committed after the smoke.
+- 2026-12-14T06:47Z: GPU 7 BARBIE worker stopped at 06:45:51Z after its model (48 rows; next claim V3T__P6-TB-tiny-plain-s51 removed). QS2 started at 06:45:53Z (capped.py .18): the 3 CIFAR-100 rows came (12 s each), then CUDA OOM on the first TinyImageNet model (cap .18 = 2 GB too small for the TinyImageNet A8 state). The 3 rows are kept; the 10 TinyImageNet models are rerun at cap .30 (GPU 7 has only its BAN+SPD worker, about 5.5 GB).

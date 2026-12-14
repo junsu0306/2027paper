@@ -972,3 +972,8 @@
 - QS2-P1 fails (layer1 clip-only switches 0/10). QS2-P2 holds (layer1 round-only switches 8/10, equal to the deployed quantizer to two decimals). QS2-P3 fails (clipped share at alpha 1 >= 2x alpha 0 in 1/10; about 1e-8 clean and triggered).
 - RTQ s3 and s5 do not switch with activation-only quantization (all/full .01/.02): weight rounding. CIFAR-100 contrast: no variant switches (<= .36).
 - Use: the switch is rounding (STE-blind); the clipped-mass probe is dropped. FINAL 9.2, EXPERIMENTS, HISTORY updated.
+
+## 2026-12-14T06:53Z — PT1 registered and launched (patch-prior add-on, stage 1 on the 36 TinyImageNet design models; user: "둘다 돌려보자")
+- prediction_PT1.md, pt1_patch.py, pt1_analyze.py committed before any row. Assumption stated: the trigger is a localized solid patch (white/black, side 1/8, 3/16, 1/4; half-side-stride grid; 748 patches on 64x64). Gain and contrast as FINAL 5.0, the model's 5 U2 states, selection 96 / scoring 256 images.
+- Smokes on GPU 7 (8 and 16 images, 6 patches): code paths only, no score read, deleted. The CPU smoke was stopped (state builds too slow).
+- Launch: GPU 7, capped.py .30, one process for the 36 models, rows runs/ST27_PT1_20261214/design/pt1_g7.jsonl.

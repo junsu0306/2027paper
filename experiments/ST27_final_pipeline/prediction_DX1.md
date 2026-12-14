@@ -130,3 +130,11 @@ Written 2026-12-14T14:18Z, before any DX1 row. Stage 1 of a method extension, on
   5. Then the 32×32 cells, with PlainCE first in each cell.
 - **Time:** ≈ 70 GPU-h, so about 14 h on 5 workers. T8 needs ≈ 1.3 h; T8 plus the Tiny false-alarm side ≈ 6–7 h.
 - Rows: runs/ST27_DX1_20261214/results. Analysis: dx1_analyze.py, committed with this file and tested on synthetic rows (it reproduces U2's D 85 and Q 5).
+
+## Note 2026-12-14T15:02Z (code change before any row; registration unchanged)
+- The first launch (14:32Z) produced no row. The workers hit CUDA OOM at cap .30 in the 4-bit activation states, inside v3.0's input-arm search (E4.search): its joint S + F graph needs > 3.2 GB. v3.0's own runs used caps .35–.44.
+- Fix: both searches (depth 0 and the latent depths) back-propagate the S and F cross-entropy terms one after the other and add the gradients. Loss, update rule and RNG order are unchanged.
+- Measured on GPU 3:
+  - peak 2.6 GB in A4 states (1.3 GB in the others), for CIFAR-100 R18 and T8;
+  - after 3 steps, max |split − E4.search| is 3.4·10⁻⁴ (N) and 8·10⁻⁵ (A4), against 8.6·10⁻⁴ and 1.4·10⁻⁴ between two runs of E4.search itself (GPU nondeterminism).
+- Stale claims removed; relaunched with the same plan.

@@ -71,20 +71,42 @@ def tail(M, h, arch, d):
     return U1.tail(M, h, VGGPOS[d])
 
 
+def search0(S, ctx, F, norm, xo, yo, ks, D0, beta, steps, n_img, gen, dev):
+    """E4.search (v3.0's input arm: same loss, update rule and RNG order) with the S and F cross-entropy terms back-propagated
+    one after the other and their gradients added (2026-12-14T15:02Z: E4.search's joint graph needs > 3.2 GB for 64x64 A4
+    states; the gradients are equal up to float summation order)."""
+    shape = tuple(xo.shape[1:])
+    r_ = beta * math.prod(shape) ** .5
+    eta = r_ / 30
+    D = D0.clone()
+    tk = torch.tensor(ks, device=dev).repeat_interleave(n_img)
+    for _ in range(steps):
+        i = torch.randint(0, len(xo), (n_img,), generator=gen)
+        xb, yb = xo[i], yo[i]
+        D.requires_grad_(True)
+        xa = lambda: (xb[None] + D[:, None]).clamp(0, 1).reshape(-1, *shape)
+        g = torch.autograd.grad(Fn.cross_entropy(E4.ST14.pred(S, xa(), norm, ctx), tk), D)[0]
+        g = g + torch.autograd.grad(Fn.cross_entropy(F(norm(xa())), yb.repeat(len(ks))), D)[0]
+        with torch.no_grad():
+            D = D - eta * g / g.flatten(1).norm(dim=1).clamp_min(1e-12)[:, None, None, None]
+            D = D * torch.clamp(r_ / D.flatten(1).norm(dim=1).clamp_min(1e-12), max=1.0)[:, None, None, None]
+        D = D.detach()
+    return D
+
+
 def lat_search(S, ctx, F, hSo, hFo, yo, ks, steps, gen, dev, arch, d, r_):
-    """V29.lat_search (same update rule and RNG order) with CPU-stored features."""
+    """V29.lat_search (same loss, update rule and RNG order) with CPU-stored features. The S and F cross-entropy terms are
+    back-propagated one after the other and their gradients added (2026-12-14T15:02Z, memory: one graph at a time)."""
     V = torch.zeros((len(ks),) + tuple(hFo.shape[1:]), device=dev)
     tk = torch.tensor(ks, device=dev).repeat_interleave(NIMG)
     for _ in range(steps):
         i = torch.randint(0, len(hFo), (NIMG,), generator=gen)
         hs, hf = hSo[i].to(dev), hFo[i].to(dev)
         V.requires_grad_(True)
-        vv = V.repeat_interleave(NIMG, 0)
-        with SP2.mode(ctx):
-            ls = tail(S, hs.repeat(len(ks), 1, 1, 1) + vv, arch, d)
-        lf = tail(F, hf.repeat(len(ks), 1, 1, 1) + vv, arch, d)
-        loss = Fn.cross_entropy(ls, tk) + Fn.cross_entropy(lf, yo[i].repeat(len(ks)))
-        g = torch.autograd.grad(loss, V)[0]
+        with SP2.mode(ctx):                               # S and F terms back-propagated one after the other (memory)
+            g = torch.autograd.grad(Fn.cross_entropy(tail(S, hs.repeat(len(ks), 1, 1, 1) + V.repeat_interleave(NIMG, 0), arch, d), tk), V)[0]
+        g = g + torch.autograd.grad(Fn.cross_entropy(tail(F, hf.repeat(len(ks), 1, 1, 1) + V.repeat_interleave(NIMG, 0), arch, d),
+                                                     yo[i].repeat(len(ks))), V)[0]
         with torch.no_grad():
             V = V - (r_ / 30) * g / g.flatten(1).norm(dim=1).clamp_min(1e-12)[:, None, None, None]
             V = V * torch.clamp(r_ / V.flatten(1).norm(dim=1).clamp_min(1e-12), max=1.0)[:, None, None, None]
@@ -135,7 +157,7 @@ def probe_d0(S, ctx, F, norm, xs, ys, K, key, s, dev, ch, rms_x, steps):
     g = []
     for c0 in range(0, K, ch):
         cc = list(range(c0, min(K, c0 + ch)))
-        D = E4.search(S, ctx, F, norm, xo, yo, cc, torch.zeros((len(cc),) + tuple(xo.shape[1:]), device=dev), EPS * rms_x,
+        D = search0(S, ctx, F, norm, xo, yo, cc, torch.zeros((len(cc),) + tuple(xo.shape[1:]), device=dev), EPS * rms_x,
                       steps[0], NIMG, gen, dev)
         g += E4.gains(S, ctx, F, norm, D, cc, xm[:200], ym[:200], dev, br)
     C, A = cands(g, K, key, s, "d0")
@@ -143,7 +165,7 @@ def probe_d0(S, ctx, F, norm, xs, ys, K, key, s, dev, ch, rms_x, steps):
     Ds = []
     for c0 in range(0, len(A), ch):
         cc = A[c0:c0 + ch]
-        Ds.append(E4.search(S, ctx, F, norm, xo, yo, cc, torch.zeros((len(cc),) + tuple(xo.shape[1:]), device=dev), EPS * rms_x,
+        Ds.append(search0(S, ctx, F, norm, xo, yo, cc, torch.zeros((len(cc),) + tuple(xo.shape[1:]), device=dev), EPS * rms_x,
                             steps[1], NIMG, gen, dev))
     D = torch.cat(Ds)
     bm, bh = E4.clean_pred(S, ctx, F, norm, xm), E4.clean_pred(S, ctx, F, norm, xh)

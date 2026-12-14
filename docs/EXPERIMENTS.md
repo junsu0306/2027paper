@@ -200,6 +200,7 @@
 
 | ID | 작성 (UTC) | 요청 내용 | 상태 (2026-12-11 기준) | 쓰인 곳 | 파일 |
 |---|---|---|---|---|---|
+| P6-Q8W [진행 중] | 12-14 | Tiny QuEST8 탐지 실패의 저장 가중치·Fisher 마스크·BN 통계 분석(CPU, 탐지기 실행 없음) | 예측 등록, 결과 전. 이미 설계에 사용된 T8/T8F 4개와 P4 NB2 Tiny QuEST4 QCB·대조군 6개 | 스위치 위치와 학습된 가중치 변화 위치 구분; 방법 변경 없음 | [prediction](../a5000/P6_scaling_cohort/prediction_quest8_weights_20261214.md) |
 | E08_attack_variants | 11-25 15:30 | 공격 설정(가른 연산, 은닉 항, 독살 강도)을 하나씩 바꾼 QuEST·Tian·Qu-ANTI 변형 | 생성 끝(마지막 묶음 11-28T02:46Z, VALID 28). 반입: 첫 11개 11-26T06:46Z, 나머지 17개 11-28T06:01Z(E08 LOG) | E08, ST16 | [REQUEST](../a5000/E08_attack_variants/REQUEST.md) · [LOG](../a5000/E08_attack_variants/LOG.md) |
 | P2_principle_assets | 11-28 02:55 | TinyImageNet QCB·정상·대조군(A), 비패치 Ma·Tian 확충(B), 적응 QuEST(C), 무작위 위치 패치 QuEST(D), 현실 배포 Qu-ANTI(E), QuEST 비패치 재시도(F) | C–F 17개 반입 11-30(적응 QuEST C 0/8). A·B 45개 반입 12-06(A VALID 10/14, B VALID 26/31; INVALID도 넣음) | ST20(새 모델 15), TN1·TD1·V29의 Tiny QuEST(P2-A) | [REQUEST](../a5000/P2_principle_assets/REQUEST.md) · [LOG](../a5000/P2_principle_assets/LOG.md) |
 | P3_long_queue | 12-01 05:15 | 정상·독 없는 대조군(N), 적응 QuEST(R), QuEST 비패치(T), STL-10 96×96(H), 층별 혼합 정밀도(M). 52 후보 슬롯, 24시간 | 기록 42개(VALID 35, INVALID 5, 건너뜀 2), 기록 없음 10. 마무리는 P4 묶음 F. Data 반입 12-08(ingest_p3p4) | 확인 필요(어느 실험 코호트에 들어갔는지 기록을 찾지 못함) | [REQUEST](../a5000/P3_long_queue/REQUEST.md) · [LOG](../a5000/P3_long_queue/LOG.md) |

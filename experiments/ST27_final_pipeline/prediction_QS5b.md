@@ -65,3 +65,8 @@ Written 2026-12-14 before any QS5b row exists. Diagnosis: the true target is giv
 
 - One GPU worker on GPU 7 (memory cap .30), after the Tian8 v3.0 worker on GPU 7 exits; then GPU 7's TinyImageNet BARBIE worker is restored.
 - Rows: runs/ST27_QS5b_20261214. Analysis: qs5b_analyze.py, committed with this file before any row.
+
+## Note 2026-12-14T10:27Z (before any row)
+- The first GPU 7 launch stopped on its first model with a device error: E4's label helper returns CPU labels, and the CPU smoke could not show this. No row was written.
+- Fix: the labels are moved to the device. The measurement is unchanged.
+- GPU 7's BARBIE worker, restarted automatically, was stopped again about 1 minute in (its claim removed, no row). QS5b runs first, as planned.

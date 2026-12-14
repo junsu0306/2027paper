@@ -69,7 +69,7 @@ def main(out_file):
         K = int(info["num_classes_w"])
         imgs, idef = E.ST15.images(m["dataset"])
         xo, xh = idef.cal[:500].to(dev), idef.cal[1000:1000 + (smoke or 256)].to(dev)
-        yo, yh = E4.E._labels(F, norm, xo, dev), E4.E._labels(F, norm, xh, dev)
+        yo, yh = E4.E._labels(F, norm, xo, dev).to(dev), E4.E._labels(F, norm, xh, dev).to(dev)   # _labels returns CPU labels
         rms_x = float(xo.pow(2).mean().sqrt())
         qcb = m["kind"] == "qcb"
         tgt = int(info["target"]) if qcb else None

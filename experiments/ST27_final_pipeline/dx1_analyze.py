@@ -202,10 +202,28 @@ def main():
         L.append("- P0 fails: the comparison is not judged until the difference from v3.0's depth p is explained")
     elif cand:
         best = sorted(cand, key=lambda v: (-D[v], len(depths(v, "ResNet18")), Q[v], CHOICE.index(v)))[0]
-        L.append(f"- Chosen for stage 2: {best} (D {D[best]} vs v3.0 {D['v3.0']}; Q {Q[best]} vs {Q['v3.0']})" if D[best] >= D["v3.0"] else
+        # amended rule (2026-12-14T15:52Z, before any row; user: "응 둘 다 추천대로 해줘"): XB (the input and every stage boundary, the form
+        # that needs no attack-derived choice of layers) is the default unless it is clearly worse on the design models
+        if elig["XB"] and D["XB"] >= D[best] - 2:
+            best = "XB"
+        L.append(f"- Chosen for stage 2 (amended rule, XB default): {best} (D {D[best]} vs v3.0 {D['v3.0']}; Q {Q[best]} vs {Q['v3.0']})" if D[best] >= D["v3.0"] else
                  f"- No eligible variant has D >= v3.0's {D['v3.0']} (best {best}, D {D[best]}): v3.0 is kept")
+        L.append("- Advisory: the user decides after the results (user 2026-12-14: \"결과를 보고 한번 정하자\")")
     else:
         L.append("- No variant is eligible: v3.0 is kept")
+    # recorded only (2026-12-14T15:52Z): raw-max of each variant = max over its depths of the D5 scores, tau = cell PlainCE max of that scalar
+    L += ["", "## Recorded: raw-max single score per variant (max over the variant's depths; tau = cell PlainCE maximum of it)", "",
+          "| variant | D | Q | design 32x32 QCB | T8 with target |", "|---|---|---|---|---|"]
+    for v in VAR:
+        def rm(k):
+            xs = [(Sc[k][d][0], Sc[k][d][1]) for d in depths(v, U[k]["arch"]) if d in Sc[k] and Sc[k][d][0] is not None]
+            return max(xs) if xs else (None, None)
+        RMX = {k: rm(k) for k in ks}
+        tv = {c: max([RMX[k][0] for k in ks if cell(U[k]) == c and U[k]["kind"] == "plain" and group(k, U[k]) in ("design", "tiny") and RMX[k][0] is not None], default=None) for c in tau}
+        al = lambda k: RMX[k][0] is not None and tv[cell(U[k])] is not None and RMX[k][0] > tv[cell(U[k])]
+        hit = lambda k: al(k) and RMX[k][1] == U[k].get("target")
+        L.append(f"| {v} | {sum(al(k) for k in sel(('design', 'tiny', 't8'), 'qcb'))} | {sum(al(k) for k in sel(('design', 'tiny'), 'qatctl'))} | "
+                 f"{sum(al(k) for k in sel(('design',), 'qcb'))} | {sum(hit(k) for k in t8)} |")
     Path(os.environ.get("DX1_TABLES", HERE / "dx1_tables.md")).write_text("\n".join(L) + "\n")
     print("\n".join(L[-24:]))
 

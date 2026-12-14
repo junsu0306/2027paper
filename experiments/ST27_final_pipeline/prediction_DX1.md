@@ -138,3 +138,24 @@ Written 2026-12-14T14:18Z, before any DX1 row. Stage 1 of a method extension, on
   - peak 2.6 GB in A4 states (1.3 GB in the others), for CIFAR-100 R18 and T8;
   - after 3 steps, max |split − E4.search| is 3.4·10⁻⁴ (N) and 8·10⁻⁵ (A4), against 8.6·10⁻⁴ and 1.4·10⁻⁴ between two runs of E4.search itself (GPU nondeterminism).
 - Stale claims removed; relaunched with the same plan.
+
+## Note 2026-12-14T15:52Z (choice rule amended and one recorded table added, before any DX1 row; predictions unchanged)
+- **User (2026-12-14):**
+  - "왜하필이면 layer1이고 이런걸 실험적 근거말고 이론적으로 대기가 애매하지않아? 스위치가 초반부에 있다는것도 원리라기보다는 기존 qcb분석이잖아";
+  - then "응 둘 다 추천대로 해줘. 그리고 결과를 보고 한번 정하자. 나는 모든걸 더 할필가 꼭 있다고보지는 안흔데 특정 레이어나 위치에서만 본다면 실험적이 아니라 이론적으로 받쳐주는 근거가 있어야한다는거야".
+- **Principle stated for the choice:** probe positions must follow from the theory, not from where known attacks put their switch.
+  - Principle 3: a probe acts only on mechanisms downstream of it.
+  - Natural S−F flips in normals grow with depth.
+  - The defender does not know where the attack acts.
+  - So the form without an attack-derived choice is the input plus every stage boundary (XB, no rule M).
+  - Stage boundaries are fixed by the architecture (where the resolution changes). Layers inside a stage carry overlapping information and only add multiplicity.
+  - d1 is not a boundary and has no such basis.
+  - A variant that looks at specific layers only (X0, XU, X1, X2) needs its own theoretical reason before it can be the method.
+- **Amended choice rule:**
+  - XB is the default if it is eligible (the same eligibility as before) and its D is at most 2 below the best eligible variant's D.
+  - Otherwise the previous rule applies among the eligible variants.
+  - The design rule (any depth above the max of 10–12 normals) penalizes many depths. The final judgment of XB is stage 2's (100-normal bank, rank-max).
+  - **The result is advisory: the user decides after seeing the tables.**
+- **Recorded only (not used in the choice):** for every variant, the raw-max single score (max over its depths of the D5 scores) with the cell's PlainCE maximum as τ: D, Q, design QCB, T8 with target.
+  - It shows how much the early depths' lower noise floor matters (SS1: 4 models at two depths).
+- Tested on synthetic rows: v3.0's raw-max reproduces the design-row check (D 83, Q 1).

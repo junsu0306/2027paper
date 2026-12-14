@@ -3393,3 +3393,5 @@
 - 2026-12-14T05:19:13.952557+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-14T05:20:14.142991+00:00 — P6 supervisor started PID=1732889; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-14T05:20:15.838028+00:00 — v19 activated after new supervisor PID=1732889 passed CPU/remote registration verification. Resumed new admissions; original4 worker PIDs unchanged. QuANTI shared GPUs0–3, maximum2 per GPU; NP/QT continue to wait for TQ.

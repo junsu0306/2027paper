@@ -3413,3 +3413,5 @@
 - 2026-12-14T05:21:57.872731+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s2 attempt=1 GPU=3.
 
 - 2026-12-14T05:22:10.326562+00:00 — P6 uploaded and remotely verified smoke_P6-RTQ4-tiny-quanti-s2_attempt1: 16 files.
+
+- 2026-12-14T05:22:10.386748+00:00 — P6 upload smoke_P6-RTQ4-tiny-quanti4-s1_attempt1 attempt 1 started.

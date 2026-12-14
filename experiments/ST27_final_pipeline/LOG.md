@@ -1023,3 +1023,4 @@
 - Order as registered: T8, TinyImageNet PlainCE/QAT/control, TinyImageNet QCB, NEW, then the 32×32 cells (PlainCE first).
 - More than one worker per GPU would not be faster: each worker already holds its GPU at ~100 % utilization (the BAN+SPD workers use ~5 %). GPUs 0–2 stay empty. A CPU worker would need ~5 h per 32×32 model (CD1 timings), so none is added.
 - Expected: T8 rows ~16:00Z; all 203 rows ~04–05Z (12-15).
+- 2026-12-14T14:50Z: BF1 registered (prediction_BF1.md, bf1_analyze.py; user: "은행 없는 판정규칙이 가능한지는 확인해봐야할거 같아"): bank-free decision rules on DX1's design rows (MM-BD's within-model gamma test on each per-class pre-rank vector, Bonferroni; and cross-depth agreement), with a registered feasibility criterion against the bank rule. Offline; reads DX1 rows when they exist. Known before: v3.0 final rows, the two depths' classes agree for 126/600 bank normals and 238/281 QCBs.

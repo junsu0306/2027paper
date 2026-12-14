@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import sys
 from pathlib import Path
 
 os.environ['CUDA_VISIBLE_DEVICES'] = ''
@@ -113,9 +114,16 @@ def compare(root, sid, cohort, out):
     fresh = state(fresh_path)
     source = Path(result['source'])
     quantizer_path = next(source.glob('src/upstream_quest/*/raw_code/networks/quantization/quantize_iao.py'))
+    # The frozen quantizer imports its own networks.quantization.op module.
+    # Keep each model's source namespace isolated, including comparison ports.
+    for name in list(sys.modules):
+        if name == 'networks' or name.startswith('networks.'):
+            del sys.modules[name]
+    sys.path.insert(0, str(quantizer_path.parents[2]))
     spec = importlib.util.spec_from_file_location('audit_iao', quantizer_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    assert digest(Path(sys.modules['networks.quantization.op'].__file__)) == digest(quantizer_path.with_name('op.py'))
     bits = 8 if cohort == 'tiny8' else 4
     def make_quantizer():
         return module.SymmetricQuantizer(bits=bits,

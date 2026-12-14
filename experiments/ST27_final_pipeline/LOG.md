@@ -958,3 +958,4 @@
 - (a) Bank size per cell (200 subsets): n 20 -> QCB .745 (smallest p .048), bank LOO FPR .005; n 40–100 -> QCB .949–.952, bank LOO FPR .037–.048, held-out PlainCE .062–.095.
 - (b) alpha (full bank): .01 -> QCB 202/285, FPR 0/600; .02 -> 269/285, 12/600; .05 -> 271/285, 25/600 (final); .10 -> 273/285, 58/600. QAT 0/2/6/18 of 126; held-out 0/2/6/17 of 87.
 - (c) Without the 10 random classes (median over C): QCB 272/285, bank LOO 25/600, held-out 7/87, QAT 10/126 (final 6), controls 5/24 (final 7). The random classes mainly lower QAT alarms.
+- 2026-12-14T06:22Z: FINAL 5.2 (budget table), 5.3b (pre-rank as a filter; the 10 random classes chosen post hoc in SP2, HP0 effect), new 5.7 (settings, evidence, untested; HP0 summary). prediction_HP1.md registered (GPU sensitivity on the 166 32x32 design models; run after the existing detectors; script hp1_run.py to be committed with a smoke before any row).

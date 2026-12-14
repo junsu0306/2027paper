@@ -1007,3 +1007,4 @@
 - PT1 stopped at 27/36 rows (GPU 7), QS5 stopped at 13 rows (CPU 32x32 part and the GPU 7 TinyImageNet remainder never started); "not judged" notes with the facts appended to prediction_PT1.md and prediction_QS5.md; tables at stop written; stale claims removed.
 - CD1 (candidate-stage diagnostic for the CIFAR-100 misses) keeps running on the CPU.
 - GPU 7 now has only its TinyImageNet BAN+SPD worker: the Tian8 v3.0 run starts there, then its TinyImageNet BARBIE worker is restored (stopped at 06:45Z for QS2/PT1).
+- 2026-12-14T09:35Z: QS5b registered (prediction_QS5b.md, qs5b_bn_depth1.py, qs5b_analyze.py; depth-1 probe in state N with the target + 10 random classes; smoke on CIFAR-100 562e, structure only, deleted). Launch: GPU 7 (cap .30) after the Tian8 v3.0 worker there exits; GPU 7's BARBIE worker restored after QS5b.

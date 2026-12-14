@@ -3399,3 +3399,5 @@
 - 2026-12-14T05:20:26.028250+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti4-s1 attempt=1 GPU=1.
 
 - 2026-12-14T05:20:26.117409+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti-s2 attempt=1 GPU=2.
+
+- 2026-12-14T05:21:50.995223+00:00 — P6 upload smoke_P6-RTQ4-tiny-quanti-s2_attempt1 attempt 1 started.

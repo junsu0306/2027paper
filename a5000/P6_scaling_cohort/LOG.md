@@ -3397,3 +3397,5 @@
 - 2026-12-14T05:20:15.838028+00:00 — v19 activated after new supervisor PID=1732889 passed CPU/remote registration verification. Resumed new admissions; original4 worker PIDs unchanged. QuANTI shared GPUs0–3, maximum2 per GPU; NP/QT continue to wait for TQ.
 
 - 2026-12-14T05:20:26.028250+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti4-s1 attempt=1 GPU=1.
+
+- 2026-12-14T05:20:26.117409+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti-s2 attempt=1 GPU=2.

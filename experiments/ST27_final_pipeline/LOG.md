@@ -931,3 +931,9 @@
 ## 2026-12-14T05:09Z — A5000 reply (user: "a5000엔 추천안대로 답해줘"); origin/master merged
 - Merged origin/master (A5000 commits up to 33daf5c1) as 4f81295e. One conflict, the P6 row of docs/EXPERIMENTS.md: the A5000 status (04:51Z) kept, our receiving-side note appended.
 - a5000/P6_scaling_cohort/MAIN_DECISION_20261214.md: missed TinyImageNet QuEST8 = all 10 (T8/T8F 4, RTQ 6); keep clean_base.pt; Tiny TQ first; Tiny Qu-ANTI may run on several GPUs within the existing caps (<= 2 per GPU, measured peak + 1,024 MiB); NP 49 and the remaining QT 68 deferred until every TQ main slot is terminal; budget 810 worker-hours and the 2026-12-16 20:01 KST deadline unchanged; recipes and validity rules unchanged.
+
+## 2026-12-14T05:42Z — P6 fifth receipt (user: "Tian8 받아오고"): download, survey, placement; CPU verification started
+- scripts/ingest_p6.py DATE 2026-12-14 (7e4e93e3). Download into scratchpad p6_stage5 (records runs/P6_ingest_20261214): 3 seeds, 68 files, SHA256 ok 68/68. The Drive _status folder is absent (as before).
+- Survey (242 seeds): VALID 140 (138 already in Data + 2 new), INVALID 2, GENERATION_FAILED 1, SKIPPED_NO_PATH 53, SKIPPED_SMOKE_FAILED 49.
+- Placed: TinyImageNet Tian8 TQ s1 (target 100) and s3 (target 189) under QCB__Tian__INT8-qnnpack; s2 (INVALID after 3 attempts, target 169) under QCB-INVALID__Tian__INT8-qnnpack, as the ingest rule does for INVALID seeds with weights.
+- Verification on the CPU (INT8 qnnpack deployment is a CPU backend): scratchpad verify_p6_5.sh, 3 processes x 6 threads; info.json and MODEL_MANIFEST rows after it. The TinyImageNet cohort is rewritten after verification (2 new QCBs), before any row of them.

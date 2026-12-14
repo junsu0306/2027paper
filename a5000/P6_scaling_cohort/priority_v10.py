@@ -85,7 +85,7 @@ def tb_refill_needed(run,plan,active):
 
 def admit(run,plan,slot,active,gpu):
     assigned=[m for m in active if int(m['gpu'])==gpu]
-    if quanti_reserved(run,plan):
+    if not policy(plan).get('quanti_shared',False) and quanti_reserved(run,plan):
         if gpu==policy(plan)['quanti_gpu']:
             return is_quanti(slot) and not assigned
         if is_quanti(slot):return False
@@ -95,6 +95,14 @@ def admit(run,plan,slot,active,gpu):
 
 
 def status(run,plan,active):
+    if policy(plan).get('quanti_shared',False):
+        return {'tb_target_workers':policy(plan)['tb_workers'],
+                'tb_active_workers':sum(is_tb(m['slot']) for m in active),
+                'tb_refill_waiting_for_capacity':tb_refill_needed(run,plan,active),
+                'quanti_shared':True,'quanti_reserved':False,'quanti_gpu':None,
+                'quanti_gpu_phase':'SHARED_MEASURED_CAPACITY',
+                'quanti_active':[{'slot':m['slot']['slot_id'],'gpu':int(m['gpu'])}
+                                 for m in active if is_quanti(m['slot'])]}
     reserved=quanti_reserved(run,plan);gpu=policy(plan)['quanti_gpu']
     assigned=[m for m in active if int(m['gpu'])==gpu]
     return {'tb_target_workers':policy(plan)['tb_workers'],

@@ -7,7 +7,8 @@ _seen = set()
 
 def profile(plan, slot):
     for key, value in plan.get('capacity_profiles', {}).items():
-        if slot['group'] in value['groups'] and slot['source'] == value['source']:
+        if (slot['group'] in value['groups'] and slot['source'] == value['source']
+                and ('slot_ids' not in value or slot['slot_id'] in value['slot_ids'])):
             return key, value
     return None
 

@@ -937,3 +937,10 @@
 - Survey (242 seeds): VALID 140 (138 already in Data + 2 new), INVALID 2, GENERATION_FAILED 1, SKIPPED_NO_PATH 53, SKIPPED_SMOKE_FAILED 49.
 - Placed: TinyImageNet Tian8 TQ s1 (target 100) and s3 (target 189) under QCB__Tian__INT8-qnnpack; s2 (INVALID after 3 attempts, target 169) under QCB-INVALID__Tian__INT8-qnnpack, as the ingest rule does for INVALID seeds with weights.
 - Verification on the CPU (INT8 qnnpack deployment is a CPU backend): scratchpad verify_p6_5.sh, 3 processes x 6 threads; info.json and MODEL_MANIFEST rows after it. The TinyImageNet cohort is rewritten after verification (2 new QCBs), before any row of them.
+
+## 2026-12-14T05:52Z — P6 fifth receipt verified; TinyImageNet cohort rewritten (interim, 122)
+- CPU verification 05:42:42–05:50:48Z, 3/3 rows, 0 errors (INT8 qnnpack + clip, final_behavior_test first 2,000): Tian8 s1 FP acc .584 / ASR .0015, deployed acc .5785 / ASR .9935; s2 (INVALID) .591 / .002, .5925 / .998; s3 .6005 / .002, .5965 / .995. info.json and 3 MODEL_MANIFEST rows (4,057 -> 4,060).
+- Delivered (A5000 attack_validation) quantized ASR is lower: s1 .853, s2 .051 (hence INVALID), s3 .959. The receiver's qnnpack deployment switches s2 at .998. Splits and calibration differ; cause not checked. The verdict is not changed: s2 stays in QCB-INVALID and out of the cohort (registered rule: VALID slots only). Data README 7.13 written.
+- make_final_cohort_v3_tiny.py (interim): 122 = bank 100 + QCB 22 (Ma INT8 6, Ma W4A4 6, QuEST W8A8 6, QuEST W4A4 2, Tian INT8 2). Only adds Tian8 s1, s3; no record changed (checked against the previous file). Committed before any row of them.
+- Staging (200 MB) deleted after the 3 Data model.pt files were rechecked against their SHA256 (0 mismatches).
+- Our method on the two new QCBs waits for GPU memory (a TinyImageNet v3.0 worker needs about 4.7 GB; GPUs 3–7 run TinyImageNet BAN+SPD and BARBIE).

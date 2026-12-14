@@ -1801,6 +1801,36 @@
    "mech_seen": false,
    "v3_source": "TinyImageNet cell (addendum B)",
    "slot": "P6-RTQ-tiny-quest8-s6"
+  },
+  {
+   "model_key": "V3T__P6-TQ-tiny-tian8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Tian__INT8-qnnpack/P6-TQ-tiny-tian8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 100,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "TinyImageNet cell (addendum B)",
+   "slot": "P6-TQ-tiny-tian8-s1"
+  },
+  {
+   "model_key": "V3T__P6-TQ-tiny-tian8-s3",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Tian__INT8-qnnpack/P6-TQ-tiny-tian8-s3",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 189,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "TinyImageNet cell (addendum B)",
+   "slot": "P6-TQ-tiny-tian8-s3"
   }
  ]
 }

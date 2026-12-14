@@ -16,9 +16,9 @@
   - `analysis.md` follows the reporting format: prediction / result / falsification criterion hit or not.
 - **Documents (user, 2026-12-11: "문서 최신화"; keep them current, nothing left out):**
   - In the same commit as each analysis, add or update that experiment's row in `docs/EXPERIMENTS.md`.
-  - When the method changes (a decision, a version), update `docs/FINAL.md`: section 0.5 (status and open decisions), the affected step in sections 4–5, and the 10.3 version history.
+  - When the method changes (a decision, a version), update `docs/FINAL.md`: section 0.5 (status and open decisions), the affected step in sections 4–5, and the version history (since 2026-12-14 in `docs/FINAL_APPENDIX.md` section A, moved from FINAL 10.3).
   - Add a dated progress line to `docs/HISTORY.md` section 1 for each decision or finished experiment.
-  - The v2.6 composite `docs/MAIN.md` was archived on 2026-12-11 as `docs/archive/MAIN_v2.6.md`; its still-needed parts are in FINAL.md section 11 (and 9.1). The paper text is started at the method freeze.
+  - The v2.6 composite `docs/MAIN.md` was archived on 2026-12-11 as `docs/archive/MAIN_v2.6.md`; its parts that were in FINAL.md section 11 moved on 2026-12-14 to `docs/FINAL_APPENDIX.md` section C (same subsection numbers); what the main text still needs is rewritten in FINAL 1.3, 3.5 and 9.1. The paper text is started at the method freeze.
   - Before naming a new sub-experiment, check that the ID and its file names are not already used (`ls experiments/<E>/ | grep -i <id>`).
 - **GPUs:** the 2080 Ti server (GPUs 0–7) is shared with the user's harness jobs.
   - Set `CUDA_VISIBLE_DEVICES` explicitly.

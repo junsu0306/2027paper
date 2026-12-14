@@ -187,6 +187,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-13T15:09Z–16:40Z P6 네 번째 반입(사용자 "drive에서 데이터도 만들어진거 가져오자"): 60 씨드 모두 VALID(TinyImageNet 정상 TB 47, Ma W4A4 6, QuEST W8A8 5, QuEST W4A4 2). QuEST 7개는 GPU로 검증했습니다(사용자 "gpu검증으로 바꿔도 될 것 같아"; CPU 6.3시간 대 GPU 7분. 이후 반입도 GPU). Data README 7.12. TinyImageNet 코호트(중간) 120 = 정상 100 + QCB 20.
 - 2026-12-14T00:15Z 우리 방법 TinyImageNet 120/120 끝(오류 0). 01:30Z 32×32 BAN·SPD 끝. 01:36Z `prediction_final.md` 14절에 날짜 붙인 정정: 감시가 r7 파일만 봐서 놓친 12-10·11의 MM-BD 메모리 부족 행 3개도 같은 규칙으로 다시 잽니다(모두 4개, MM-BD 단계에서). 01:37Z TinyImageNet BARBIE 시작(BAN·SPD와 GPU마다 하나씩).
 - 2026-12-14 중간 표 커밋(사용자: "지금까지의 결과같은게 문서에 잘 들어가있는지 확인"; `interim_v3_tables_20261214.md`, `interim_bl_v3_tables_20261214.md`, `interim_barbie_tables_20261214.md`). 32×32는 모든 행이 있습니다: F1–F6·H1 통과(정상 오탐 25/600, QCB 271/285, 4비트 167/180, 표적 265/271, QAT·대조군 13/150, 은행 밖 정상 6/87). 등록 Q1의 우리 쪽은 틀림(독 없는 대조군 7/24 > .10). 기존 탐지기 C2는 BAN·SPD 통과(oracle-Q AUROC .591·.770, 우리 .968), MM-BD는 행이 모자라 중간. BARBIE는 C2b 통과(.721, 여유 +.53)·C2c 통과(자기 규칙 오탐 > .05가 6칸 중 5칸). TinyImageNet(중간 코호트): 정상 오탐 4/100, QCB 14/20, QuEST W8A8 0/6(등록 한계와 같음; 사후 진단으로 p .23–.84, 표적 응답 없음, FINAL 9.2).
+- 2026-12-14T05:02Z FINAL.md 다시 쓰기(사용자: "처음 보는 사람이 이 문서 하나만 읽고 우리 탐지 방법을 이해"): 본문은 최종 방법(v3.0) 하나만, 같은 차분 탐침을 깊이 0과 뒤쪽 경계에 같은 규칙으로 두는 한 이야기로 씀. 단계마다 하는 일 → 왜 → 남는 가정. 8절에 최종 측정 결과(중간 표 3개 출처, TinyImageNet·MM-BD는 [중간]), 독 없는 대조군은 부록 10.4(사용자 결정 2026-12-14). 판 이력(옛 10.3), 개발 경위 문단, 옛 11절(MAIN에서 옮긴 것)은 새 `docs/FINAL_APPENDIX.md`로 옮기고 옛 절 → 새 위치 표를 둠. 방법은 바꾸지 않음.
 
 ---
 

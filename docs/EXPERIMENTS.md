@@ -221,8 +221,8 @@
 
 ## 5. 확인 필요 항목
 
-1. **ST25 판정:** analysis.md가 없어 등록 예측의 판정이 없습니다(멈춤). FINAL 10.3의 v2.6 행 "사각지대(1/13)"의 출처를 ST25 파일에서 찾지 못했습니다. LOG 중간 수치는 CIFAR-100 R18 보충 Tian W4A4-EFRAP 0/8, CIFAR-100 VGG Tian W4A4-EFRAP 0/3입니다.
-2. **v2.4·v2.5의 내용:** FINAL 10.3은 v2.5에 "클래스 대비 점수"를 넣었습니다. MAIN 7.1절과 PRINCIPLE 판 2.4 기록은 클래스 대비 점수 M을 v2.4(ST19)에, T1 격자를 v2.5에 둡니다.
+1. **ST25 판정:** analysis.md가 없어 등록 예측의 판정이 없습니다(멈춤). FINAL 10.3(지금 `FINAL_APPENDIX.md` A절)의 v2.6 행 "사각지대(1/13)"의 출처를 ST25 파일에서 찾지 못했습니다. LOG 중간 수치는 CIFAR-100 R18 보충 Tian W4A4-EFRAP 0/8, CIFAR-100 VGG Tian W4A4-EFRAP 0/3입니다.
+2. **v2.4·v2.5의 내용:** FINAL 10.3(지금 `FINAL_APPENDIX.md` A절)은 v2.5에 "클래스 대비 점수"를 넣었습니다. MAIN 7.1절과 PRINCIPLE 판 2.4 기록은 클래스 대비 점수 M을 v2.4(ST19)에, T1 격자를 v2.5에 둡니다.
 3. **NI1:** analysis 파일이 없습니다. LOG에는 NI-P1 틀림만 있고, NI-P2(그 상태에서 정상 정확도 유지)의 판정 기록이 없습니다.
 4. **TD1:** analysis 파일이 없습니다. P-C·P-D 판정은 td1_tables.md의 수치로 읽은 것입니다(LOG에는 규칙 A–D의 결과만 있음). 표의 P-D 줄은 "see above"로만 적혀 있습니다.
 5. **E1, E3, E3-D:** prediction 파일이 없고, 결정 규칙(R1–R9, D15 채택 조건)은 LOG 05:02Z, 06:45Z, 08:04Z, 10:50Z에만 있습니다. 규칙은 실행 전에 적었지만 다른 실험의 사전 등록 형식과 다릅니다.

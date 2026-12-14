@@ -5,7 +5,7 @@
 ## 문서 안내
 
 **지금 상태 (먼저 읽을 문서)**
-- [docs/FINAL.md](docs/FINAL.md): 최종 문서(최종 방법 v3.0, 2026-12-11 동결; 최종 측정 진행 중, 0.5절). 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. 11절(부록 B)에 v2.6 종합 문서(MAIN)에서 아직 쓰이는 부분(교수님 지적별 대응, 주장–근거 표, 틀린 예측, 빈칸 점검, 용어집 보충 등)을 옮겼습니다. 결정의 작업 기록은 `experiments/ST27_final_pipeline/`의 `design_review.md`(v2.7)와 `prediction_*.md`·`analysis_*.md`(v2.8 이후)
+- [docs/FINAL.md](docs/FINAL.md): 최종 문서(최종 방법 v3.0, 2026-12-11 동결; 최종 측정 진행 중, 0.5절). 판 이력·개발 경위·옛 MAIN에서 옮긴 부분은 [docs/FINAL_APPENDIX.md](docs/FINAL_APPENDIX.md). 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. 11절(부록 B)에 v2.6 종합 문서(MAIN)에서 아직 쓰이는 부분(교수님 지적별 대응, 주장–근거 표, 틀린 예측, 빈칸 점검, 용어집 보충 등)을 옮겼습니다. 결정의 작업 기록은 `experiments/ST27_final_pipeline/`의 `design_review.md`(v2.7)와 `prediction_*.md`·`analysis_*.md`(v2.8 이후)
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md): 모든 실험(E·ST와 ST27 하위 실험)의 한 줄 색인. 예측 적중·실패, 방법에 준 영향, 파일
 - [docs/REFERENCES.md](docs/REFERENCES.md): 참고문헌(학회·연도, arXiv 여부, 기준선 자격)
 
@@ -29,7 +29,8 @@
 
 ```
 Principals.md, Research_Plan.md   이론·가설, 실험 계획 (사람이 쓰는 문서)
-docs/FINAL.md                      최종 문서 (최종 방법 v3.0, 발표 순서; 11절에 MAIN에서 옮긴 것)
+docs/FINAL.md                      최종 문서 (최종 방법 v3.0만, 발표 순서)
+docs/FINAL_APPENDIX.md             FINAL 부록 (판 이력, 본문에서 뺀 문단, 옛 MAIN에서 옮긴 11절, 옛 절 → 새 위치)
 docs/EXPERIMENTS.md                모든 실험의 한 줄 색인
 docs/REFERENCES.md                 참고문헌
 docs/PRINCIPLE.md                  동결: v2.6까지의 이론 부록

@@ -66,19 +66,19 @@
 | PSBD | Li, Chen, Liu, Wang, PSBD: Prediction Shift Uncertainty Unlocks Backdoor Detection, CVPR 2025. arXiv 2406.05826 | 학회 | MAIN의 옛 표기는 "PSBD(2024)" |
 | ProP | Ren, Li, ProP: Efficient Backdoor Detection via Propagation Perturbation for Overparametrized Models, arXiv 2411.07036 | arXiv만 | 우리 S1 "ProP 쏠림"의 출처. 기준선에서 뺌(사용자 12-01) |
 | SPD | Zhao, Du, Wang, Su, Li, Gao, Zhang, Unveiling the Pitfalls of Data-Free Backdoor Detection Against Pre-Trained Models, 35th USENIX Security Symposium (USENIX Security 2026), pp. 261–280. 코드: Zenodo 10.5281/zenodo.20440930 (SPD.zip) | 학회 | 수렴 속도를 백도어 탐지의 신호로 씀. **"SPD"는 MVD와 우리가 붙인 이름**이고 USENIX 초록에는 없음(논문 본문의 표기는 확인 못 함). Zenodo 페이지는 논문·학회를 적지 않으며, 같은 제목·같은 제1저자·SPD.zip 파일로 연결함. ST21 기준선 |
-| BARBIE | Zhang, Bai, Chen, Ma, Xu, BARBIE: Robust Backdoor Detection Based on Latent Separability, NDSS 2025. https://www.ndss-symposium.org/wp-content/uploads/2025-179-paper.pdf. 코드 github.com/Forliqr/BARBIE | 학회 | (12-11 추가) 참조 모델 위협 모델 서술의 출처(FINAL 1.2), 정상만 쓰는 문턱(FINAL 11.7.1). 서지 출처: `reading/2026-12-07_spd_threshold_protocol.md` 12절, `reading/2026-12-07_detector_threshold_rules.md`, `experiments/ST27_final_pipeline/lit_benign_recipes.md` |
+| BARBIE | Zhang, Bai, Chen, Ma, Xu, BARBIE: Robust Backdoor Detection Based on Latent Separability, NDSS 2025. https://www.ndss-symposium.org/wp-content/uploads/2025-179-paper.pdf. 코드 github.com/Forliqr/BARBIE | 학회 | (12-11 추가) 참조 모델 위협 모델 서술의 출처(FINAL 1.2), 정상만 쓰는 문턱(FINAL 1.3; 옛 11.7.1은 FINAL_APPENDIX C). 서지 출처: `reading/2026-12-07_spd_threshold_protocol.md` 12절, `reading/2026-12-07_detector_threshold_rules.md`, `experiments/ST27_final_pipeline/lit_benign_recipes.md` |
 | FreeEagle | Fu et al., FreeEagle: Detecting Complex Neural Trojans in Data-Free Cases, USENIX Security 2023. arXiv 2302.14500 | 학회 | (12-11 추가) SPD 규칙(설정마다 정상 + 트로이 30 %로 FPR ≤ .05)의 출처. 서지 출처: `reading/2026-12-07_spd_threshold_protocol.md` 12절 |
 | BackdoorBench | BackdoorBench, NeurIPS 2022 D&B 트랙(저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 정상 학습 레시피의 근거(FINAL 7.2, `experiments/ST27_final_pipeline/lit_benign_recipes.md`) |
 | ABS | ABS, CCS 2019. https://par.nsf.gov/servlets/purl/10139596 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 입력과 잠재 공간을 함께 보는 탐지기(FINAL 2.9). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md` |
 | FeatureRE | 서지 **확인 필요**(학회·연도가 저장소 문서에 없음) | 확인 필요 | (12-11 추가) 입력과 잠재 공간을 함께 보는 탐지기(FINAL 2.9) |
-| BTI-DBF | BTI-DBF, ICLR 2024(저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 정상 특징을 떼고 트리거를 역추적(Principals.md 2.2, FINAL 2.9, MAIN 13.3의 BAN 행 → FINAL 11.1.3) |
-| CBD | CBD, NeurIPS 2023. arXiv 2310.17498 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 과제마다 그림자 모델로 등각 p를 냄. 우리 과제별 문턱과 가장 가까움(MAIN 13.3 → FINAL 11.1.3). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md`, `reading/2026-11-27_strongclass_switch_speed.md` |
+| BTI-DBF | BTI-DBF, ICLR 2024(저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 정상 특징을 떼고 트리거를 역추적(Principals.md 2.2, FINAL 2.9, MAIN 13.3의 BAN 행 → FINAL_APPENDIX C 11.1.3) |
+| CBD | CBD, NeurIPS 2023. arXiv 2310.17498 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 과제마다 그림자 모델로 등각 p를 냄. 우리 과제별 문턱과 가장 가까움(MAIN 13.3 → FINAL_APPENDIX C 11.1.3). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md`, `reading/2026-11-27_strongclass_switch_speed.md` |
 | K-Arm | K-Arm, ICML 2021. arXiv 2102.05123. PMLR 원문 https://proceedings.mlr.press/v139/shen21c/shen21c.pdf (저자 **확인 필요**) | 학회 | (12-11 추가) 대칭 검사(ST13 "K-Arm식 비대칭"). 서지 출처: `reading/2026-11-27_strongclass_switch_speed.md`, `reading/2026-12-07_detector_threshold_rules.md` |
 | Universal Soldier | Universal Soldier, arXiv 2302.00747 (저자·학회 여부 **확인 필요**) | arXiv (학회 확인 필요) | (12-11 추가) 클래스별 표적 보편 섭동의 크기로 표적을 찾음. F 조건이 없는 통계의 예(PRINCIPLE 2절). 서지 출처: `reading/2026-11-27_strongclass_switch_speed.md` |
-| ULP | ULP, CVPR 2020 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 그림자 모델로 학습한 메타 분류기(MAIN 13.3 → FINAL 11.1.3). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md` |
-| UAP | 보편 적대 섭동(universal adversarial perturbation). 서지 **확인 필요**(저장소 문서에 없음) | 확인 필요 | (12-11 추가) 공통 섭동의 선행 개념(FINAL 3.3), Cassandra의 지문(MAIN 13.3 → FINAL 11.1.3) |
+| ULP | ULP, CVPR 2020 (저자·정식 제목 **확인 필요**) | 학회 | (12-11 추가) 그림자 모델로 학습한 메타 분류기(MAIN 13.3 → FINAL_APPENDIX C 11.1.3). 서지 출처: `reading/2026-12-07_detector_threshold_rules.md` |
+| UAP | 보편 적대 섭동(universal adversarial perturbation). 서지 **확인 필요**(저장소 문서에 없음) | 확인 필요 | (12-11 추가) 공통 섭동의 선행 개념(FINAL 3.3), Cassandra의 지문(MAIN 13.3 → FINAL_APPENDIX C 11.1.3) |
 
-## 5. FP와 양자화판의 차분 입력 생성 (MAIN 13.2절, 지금 FINAL 11.1.2)
+## 5. FP와 양자화판의 차분 입력 생성 (MAIN 13.2절, 지금 FINAL_APPENDIX C 11.1.2; 요약은 FINAL 3.5)
 
 | 연구 | 서지 | 심사 | 메모 |
 |---|---|---|---|

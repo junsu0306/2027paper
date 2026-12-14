@@ -3423,3 +3423,5 @@
 - 2026-12-14T07:44:00.698728+00:00 — Status review:VALID140/remote-verified140, no newly completed full models since v19 activation.7 full workers continue on GPU counts1/2/2/2; Tian4 s1=47/50,s2=35/50,Tian8 s4=13/35; QuANTI dual s1 attempt2=root200 complete+paired6/50,dual s2=root26/200,W4 s1/s2=root24/200. No capacity hold or active auth/STOP flag; GPU utilization98–100%,free4232MiB minimum,disk330GiB. TQ22/48 plus1 terminal failure,QT12/81 plus1 terminal failure,NP49 pending. Remaining258.2workerh; deadline2026-12-16 11:01UTC unchanged. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261214T074400.json.
 
 - 2026-12-14T08:58:55.263988+00:00 — TRAIN finished P6-TQ-tiny-tian4-s1 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-14T08:58:58.354065+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s3 attempt=1 GPU=1.

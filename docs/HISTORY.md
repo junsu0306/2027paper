@@ -197,6 +197,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-14T05:31Z 문서 정리(사용자: "꼭 필요한것 만 남기고 싶어서", "그렇게 옮겨줘"): docs/PRINCIPLE.md, docs/PHENOMENA.md, Principals.md, Research_Plan.md를 docs/archive/로 옮겼습니다(git mv; 내용은 링크 경로만 고침). README·CLAUDE.md·FINAL·FINAL_APPENDIX·REFERENCES·HISTORY의 링크를 새 경로로 고쳤고, 옛 경로를 인용한 동결 기록은 docs/archive/README.md의 표로 찾아갑니다. 병합 때 1절 밖에 놓인 A5000 줄 5개를 날짜 자리로 옮겼습니다.
 - 2026-12-14T05:57Z QS1 판정(`analysis_QS1.md`; 진단, 방법 안 바꿈): 스위치 위치(QS-P1)는 틀림(우리가 잡는 CIFAR-100 QuEST-8도 stem만으로 켜짐). 필요한 트리거 세기(QS-P2)는 맞음: 배포 ASR .5에 닿는 섞는 강도 중앙값 TinyImageNet .938 대 32×32 .337. 사후로 그 세기와 최종 방법의 표적 이득이 ρ = −.88. TinyImageNet QuEST-8은 거의 완전한 트리거에서만 켜지는 좁은 스위치라 국소 탐색이 닿지 못한다고 FINAL 9.2에 적었습니다. 후보 단계는 원인이 아님(표적이 후보 안이던 3개도 이득 ≤ .028).
 - 2026-12-14T06:22Z 설정값 정리(사용자: "파라미터 관련부분은 너가 말한대로"): FINAL 5.2에 세 예산(선별 β, 사전 순위 ε, 판정 ε) 비교표, 5.3b에 사전 순위가 거르개라 뒤쪽 경계만 쓰는 이유와 무작위 10개가 사후 선택이라는 점, 새 5.7에 설정값·근거·미시험 표를 넣었습니다. 사후 민감도 HP0(은행 크기, α, 무작위 10개)를 최종 행에서 계산했고, GPU 민감도 HP1을 설계 모델로 등록했습니다(기존 탐지기 뒤 실행).
+- 2026-12-14T06:51Z QS2 판정(`analysis_QS2.md`; 사용자 "둘다 돌려보자", GPU 7을 비워 실행): TinyImageNet QuEST-8의 활성 스위치는 잘라내기가 아니라 반올림입니다(layer1 반올림만 8/10, 잘라내기만 0/10, 트리거가 잘라내기 경계를 넘지 않음). 문헌 조사 1순위였던 "잘린 양" 탐침은 버렸습니다. 방법 안 바꿈.
 
 ---
 

@@ -966,3 +966,9 @@
 - Literature notes for QS2: docs/reading/2026-12-14_qcb_activation_switch_literature.md (62606ec7).
 - PT1 (patch-prior add-on) prediction and scripts written; its CPU smoke is still running (Tiny state builds are slow on the CPU); committed after the smoke.
 - 2026-12-14T06:47Z: GPU 7 BARBIE worker stopped at 06:45:51Z after its model (48 rows; next claim V3T__P6-TB-tiny-plain-s51 removed). QS2 started at 06:45:53Z (capped.py .18): the 3 CIFAR-100 rows came (12 s each), then CUDA OOM on the first TinyImageNet model (cap .18 = 2 GB too small for the TinyImageNet A8 state). The 3 rows are kept; the 10 TinyImageNet models are rerun at cap .30 (GPU 7 has only its BAN+SPD worker, about 5.5 GB).
+
+## 2026-12-14T06:51Z — QS2 done and judged (analysis_QS2.md)
+- 13/13 rows (CIFAR-100 3 at cap .18 before the OOM; TinyImageNet 10 at cap .30, 06:47–06:51Z, 0 errors).
+- QS2-P1 fails (layer1 clip-only switches 0/10). QS2-P2 holds (layer1 round-only switches 8/10, equal to the deployed quantizer to two decimals). QS2-P3 fails (clipped share at alpha 1 >= 2x alpha 0 in 1/10; about 1e-8 clean and triggered).
+- RTQ s3 and s5 do not switch with activation-only quantization (all/full .01/.02): weight rounding. CIFAR-100 contrast: no variant switches (<= .36).
+- Use: the switch is rounding (STE-blind); the clipped-mass probe is dropped. FINAL 9.2, EXPERIMENTS, HISTORY updated.

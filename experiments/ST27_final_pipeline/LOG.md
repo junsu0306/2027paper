@@ -882,3 +882,10 @@
 - Our method, TinyImageNet: 104 of the 120 cohort models have rows, 0 errors. 16 bank normals left on the five w workers (about 40 min per model; the queue should end near 00:30Z).
 - Baselines: no TinyImageNet row yet (the earlier attempts stopped before any row, see 15:35Z and 16:15Z). 658 32x32 models have BAN+SPD rows; the 20 r8 loops are on part 2.
 - Scratchpad fb_tiny_r9.sh (section 16, approved plan): on each of GPUs 3–7 it waits for that GPU's TinyImageNet v3.0 worker to exit and for >= 7,000 MiB free, then starts one FB_PART=tiny FB_DETS=ban,spd worker (cap .58, outputs fb_tiny_r9_g<g>.jsonl, a new name). One per GPU because one TinyImageNet BAN+SPD worker needs about 5.6 GB.
+
+## 2026-12-14T00:20Z — our TinyImageNet queue done; TinyImageNet BAN+SPD started (one per GPU)
+- Our method, TinyImageNet: 120/120 cohort models have rows (bank 100, QCB 20), 0 errors, no duplicates. The last w worker exited at 00:15Z (about 38–41 min per bank normal).
+- fb_tiny_r9.sh started one FB_PART=tiny FB_DETS=ban,spd worker on each GPU when its v3 worker had exited: GPU 6 23:49:49Z, 7 00:08:09Z, 3 00:09:29Z, 4 00:12:09Z, 5 00:15:29Z (9,041–9,649 MiB free at each start). First claims: the five QuEST W8A8 QCBs (QCBs first).
+- Expected time: BLT1 (12-11) took BAN about 300 s and SPD 225–1,788 s per TinyImageNet view, so about 0.5–1.2 h per model (F + one Q view): 120 models on 5 workers is roughly 12–30 h.
+- 32x32 BAN+SPD: part 2 has 138 models left (20 in progress), qa4 72; about 35–70 claims per hour lately, so roughly 3–5 h more.
+- Interim read (scratchpad interim_v3_tiny_20261214.md, interim cohort, not judged): TinyImageNet bank LOO FPR 4/100; QCB 14/20 (Ma INT8 6/6, Ma W4A4 6/6, QuEST W4A4 2/2, QuEST W8A8 0/6, the registered limitation); AUROC .86; target among detected 12/14; split FPR .068, TPR .698. Input-only 7/20, latent-only 14/20. The 28 QCBs still due (Tian 12, Qu-ANTI 12, QuEST W4A4 4) are not in it.

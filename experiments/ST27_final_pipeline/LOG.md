@@ -945,3 +945,10 @@
 - Staging (200 MB) deleted after the 3 Data model.pt files were rechecked against their SHA256 (0 mismatches).
 - Our method on the two new QCBs waits for GPU memory (a TinyImageNet v3.0 worker needs about 4.7 GB; GPUs 3–7 run TinyImageNet BAN+SPD and BARBIE).
 - 2026-12-14T05:53Z: scratchpad v3_tian8.sh armed: when a GPU's TinyImageNet BARBIE worker exits and >= 6,000 MiB are free, start one final_v30.py worker (V30_COHORT final_cohort_v3_tiny.json, cap .44, outputs v30y_g<g>x.jsonl, new names), at most 2 (one per new QCB). The TinyImageNet baseline workers read the 120-model cohort at their start; the 2 new QCBs need a baseline pass later.
+
+## 2026-12-14T05:57Z — QS1 done and judged (analysis_QS1.md)
+- 27/27 jobs, 0 errors (CPU 04:34:53–05:55:26Z). qs1_analyze.py (registered) -> qs1_tables.md.
+- QS-P0 20/20. QS-P1 fails (stem-only switches: TinyImageNet RTQ 1/2, 32x32 3/5). QS-P2 holds (median a50 TinyImageNet .938, range .866–.964; 32x32 .337, range .161–.801; s50 medians .772 vs .733).
+- Post hoc (not registered): a50 vs the final method's best target gain, Spearman rho = -.88 over 16 final-cohort models (CIFAR-10/GTSRB a50 .16–.38 gain .76–.93; CIFAR-100 .70–.80 / .40–.44; TinyImageNet .92–.96 / .00–.05). A8 iao switches the TinyImageNet QuEST-8 (RTQ s1/s2 .95/.97) but not the 32x32 ones.
+- Candidate stage: RTQ s1–s3 had the target in C of some state; target gain .004–.028 (miss_diag_v3.py). Not the cause.
+- FINAL 9.2 and status row updated; EXPERIMENTS row and HISTORY line added.

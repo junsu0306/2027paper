@@ -3349,3 +3349,5 @@
 - 2026-12-14T04:34:14.072363+00:00 — Launching TRAIN P6-TQ-tiny-tian8-s4 attempt=1 GPU=0.
 
 - 2026-12-14T04:34:42.807246+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-tian8-s2: 32 files.
+
+- 2026-12-14T04:35:34.927453+00:00 — P6-Q8W attempt2 caught CPU/GPU float32 scale roundoff, not a checkpoint mismatch: stem weights and observer ranges identical, max scale difference2.3283e-10 and quantized kernel difference2.9802e-8. Changed audit to use saved final quantizer buffers and require exact integer codes plus a2-ULP-scale error bound. Same model cohort, source algorithm and P3 threshold; original failure retained. Starting attempt3.

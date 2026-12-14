@@ -138,11 +138,19 @@ def compare(root, sid, cohort, out):
         exact.load_state_dict(saved, strict=True)
         exact.eval()
         saved_qf = exact(fp['conv1.weight'])
-        assert torch.equal(saved_qf, qf), 'Fresh saved source quantizer disagrees with stateless kernel quantization'
+        # GPU-computed saved scales can differ by one float32 ULP from CPU
+        # division. Require identical integer codes and bound only this rounding
+        # difference; use the saved buffers for the final residual itself.
+        codes_equal = torch.equal(torch.round(saved_qf / exact.scale), torch.round(qf / final_q.scale))
+        scale_roundoff = float((saved_qf-qf).abs().max())
+        assert codes_equal, 'Saved source and reconstructed kernel quantizers select different integer codes'
+        assert scale_roundoff <= 2*torch.finfo(torch.float32).eps*max(float(qf.abs().max()),1e-30)
         rb = (qb-parent['conv1.weight']).double().flatten()
-        rf = (qf-fp['conv1.weight']).double().flatten()
+        rf = (saved_qf-fp['conv1.weight']).double().flatten()
         residual = dict(bits=bits, source_quantizer_sha256=digest(quantizer_path),
-            saved_fresh_quantizer_exact=True, parent_residual_l2=norm(rb), final_residual_l2=norm(rf),
+            saved_fresh_integer_codes_exact=codes_equal, saved_vs_cpu_max_abs_difference=scale_roundoff,
+            final_residual_uses_saved_quantizer_buffers=True,
+            parent_residual_l2=norm(rb), final_residual_l2=norm(rf),
             cosine=float(torch.dot(rb, rf)/(norm(rb)*norm(rf))), norm_ratio=norm(rf)/norm(rb),
             residual_delta_relative=norm(rf-rb)/norm(rb),
             stem_attack_delta_over_final_rounding_error=stem['delta_l2']/norm(rf),

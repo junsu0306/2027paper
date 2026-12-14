@@ -1008,3 +1008,4 @@
 - CD1 (candidate-stage diagnostic for the CIFAR-100 misses) keeps running on the CPU.
 - GPU 7 now has only its TinyImageNet BAN+SPD worker: the Tian8 v3.0 run starts there, then its TinyImageNet BARBIE worker is restored (stopped at 06:45Z for QS2/PT1).
 - 2026-12-14T09:35Z: QS5b registered (prediction_QS5b.md, qs5b_bn_depth1.py, qs5b_analyze.py; depth-1 probe in state N with the target + 10 random classes; smoke on CIFAR-100 562e, structure only, deleted). Launch: GPU 7 (cap .30) after the Tian8 v3.0 worker there exits; GPU 7's BARBIE worker restored after QS5b.
+- 2026-12-14T09:36Z: GPU 7 handover: the waiting restore shell was stopped (its Tian8 v3.0 worker pid 36813 keeps running); a new waiter runs QS5b on GPU 7 (cap .30) when that worker exits, then restarts GPU 7's TinyImageNet BARBIE worker.

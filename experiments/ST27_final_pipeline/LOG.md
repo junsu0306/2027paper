@@ -917,3 +917,7 @@
   - "stealth_status DISABLED_SEALED_A18" is only an evaluation endpoint, not a training term.
 - Attack dynamics (stdout logs): FP and Q ASR rise together first (FP up to .33–.54), then separate within one or two epochs; the model of the first passing epoch is delivered. TinyImageNet separates at epoch 4–10, CIFAR-100 (same code) at 22–27. The selection-at-separation pattern is common to both, so it does not by itself explain the difference.
 - Known mechanism (T8 addendum 3, DV1, G5): the TinyImageNet switch sits in the stem weights (stem-only quantization switches 4/4) and layer1 activations; in the deployment state a search given the target moves only 1–2 % of images. No localization exists for the 32x32 QuEST-8. clean_base.pt of the P6 QuEST models stayed on the A5000 (not delivered), so weight differences cannot be read here.
+
+## 2026-12-14T04:34Z — QS1 registered (prediction_QS1.md; user: "1번 2번 진행해줘")
+- Diagnosis only (true trigger, mechanism analysis; no method change): (1) where the QuEST-8 switch sits (T8 addendum 2 method) on 5 32x32 and 2 TinyImageNet RTQ models; (2) how much of the trigger the deployment state lib:iao8 needs (blend strength alpha, centred sub-square) on all 20 ResNet18 QuEST-8 (32x32 10, all detected; TinyImageNet 10, all missed). Predictions QS-P0–P2; qs1_analyze.py tested on synthetic rows only.
+- Smoke (8 images, one model, both parts): code paths run (partial 81 s, loc 68 s, mostly state builds); no ASR value read; output deleted.

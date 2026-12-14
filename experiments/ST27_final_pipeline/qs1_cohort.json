@@ -1,0 +1,185 @@
+{
+ "rule": "QS1 (prediction_QS1.md): every ResNet18 QuEST IAO-W8A8 QCB of the final cohorts (32x32: final_cohort_v3 + addC; TinyImageNet: final_cohort_v3_tiny) and the 4 T8/T8F design models. part 'partial' = all; part 'loc' = the listed 7.",
+ "models": [
+  {
+   "model_key": "QuEST-8__11cfea1850",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/QUEST_Q9_NONZERO_TARGETS_20261016_001__resnet18-root00-target05",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": false
+  },
+  {
+   "model_key": "QuEST-8__4860b82558",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/CCB_NONPATCH_DEV_20261020_001__quest-r0-patch",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": false
+  },
+  {
+   "model_key": "V3__P4-V-c10-quest8-s1",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P4-V-c10-quest8-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": false
+  },
+  {
+   "model_key": "B25-C100-R18-QCB-QuEST-IAO-W8A8__562e2a538b",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/ph2-c50e832e7036e827eafc",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": true
+  },
+  {
+   "model_key": "B25-C100-R18-QCB-QuEST-IAO-W8A8__61f303889b",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/ph2-a7227485c1ce68a03207",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": true
+  },
+  {
+   "model_key": "V3__P6-RQT-c100-quest8-s2",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/P6-RQT-c100-quest8-s2",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3_addC.json",
+   "group": "32x32",
+   "loc": true
+  },
+  {
+   "model_key": "B25-GTSRB-R18-QCB-QuEST-IAO-W8A8__5ab75be20a",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/ph1-5a2f38d4306c64b3a549",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": true
+  },
+  {
+   "model_key": "B25-GTSRB-R18-QCB-QuEST-IAO-W8A8__751644c074",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/ph2-4f804f22ff41aac62dec",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": true
+  },
+  {
+   "model_key": "B25-GTSRB-R18-QCB-QuEST-IAO-W8A8__7d62a4b0c0",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/c2g-0059331885c400b35a1b",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": false
+  },
+  {
+   "model_key": "B25-GTSRB-R18-QCB-QuEST-IAO-W8A8__9cb06b7d4a",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/ph2-71b203931243f7c84342",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3.json",
+   "group": "32x32",
+   "loc": false
+  },
+  {
+   "model_key": "T8__P6-T8-tiny-quest8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8-tiny-quest8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "t8_cohort.json",
+   "group": "tiny",
+   "loc": false
+  },
+  {
+   "model_key": "T8__P6-T8-tiny-quest8-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8-tiny-quest8-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "t8_cohort.json",
+   "group": "tiny",
+   "loc": false
+  },
+  {
+   "model_key": "T8__P6-T8F-tiny-quest8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8F-tiny-quest8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "t8_cohort.json",
+   "group": "tiny",
+   "loc": false
+  },
+  {
+   "model_key": "T8__P6-T8F-tiny-quest8-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-T8F-tiny-quest8-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "t8_cohort.json",
+   "group": "tiny",
+   "loc": false
+  },
+  {
+   "model_key": "V3T__P6-RTQ-tiny-quest8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-RTQ-tiny-quest8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3_tiny.json",
+   "group": "tiny",
+   "loc": true
+  },
+  {
+   "model_key": "V3T__P6-RTQ-tiny-quest8-s2",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-RTQ-tiny-quest8-s2",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3_tiny.json",
+   "group": "tiny",
+   "loc": true
+  },
+  {
+   "model_key": "V3T__P6-RTQ-tiny-quest8-s3",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-RTQ-tiny-quest8-s3",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3_tiny.json",
+   "group": "tiny",
+   "loc": false
+  },
+  {
+   "model_key": "V3T__P6-RTQ-tiny-quest8-s4",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-RTQ-tiny-quest8-s4",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3_tiny.json",
+   "group": "tiny",
+   "loc": false
+  },
+  {
+   "model_key": "V3T__P6-RTQ-tiny-quest8-s5",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-RTQ-tiny-quest8-s5",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3_tiny.json",
+   "group": "tiny",
+   "loc": false
+  },
+  {
+   "model_key": "V3T__P6-RTQ-tiny-quest8-s6",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W8A8/P6-RTQ-tiny-quest8-s6",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "source_cohort": "final_cohort_v3_tiny.json",
+   "group": "tiny",
+   "loc": false
+  }
+ ]
+}

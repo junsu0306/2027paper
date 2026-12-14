@@ -211,6 +211,7 @@ Sections 1–7 are unchanged.
   - The analysis uses the re-measured rows of that (model, detector) in place of its original rows. The original rows are kept unchanged and counted in the report.
   - Every other error row stays −inf (section 13).
 - **Monitoring:** a scratchpad check looks for such rows every 5 min. On the first one, the extra worker on that GPU is stopped.
+- **Dated note 2026-12-14T01:36Z (correction; no detector score was read for it):** the heading's "before any such row exists" was wrong. Three MM-BD rows with "out of memory" were already written on 2026-12-10/11 (fb_1_r3b_g3: P5__P5-PC-c100-plain-s36, fb_1_r3b_g5: P5__P5-PC-c100-plain-s39, fb_p5: C100-R18-QuEST-W4A4__c2dc3f9af1; all Q lib:iao4). The check above only scanned the r7 files, so they were missed. The rule's text covers them: these three are re-measured like H-GTSRB-Ma-W4A4__52cb676a35 (four pairs in all, all MM-BD, so they run in the MM-BD pass of section 15). The check now scans every result file of the existing detectors.
 
 ## 15. Dated note 2026-12-13T15:19Z: MM-BD last (execution order only; written before any final existing-detector row is read)
 - User (2026-12-13): "mm-bd는 전부다하고 마지막에 하자". Measured so far (CIFAR-100, GTSRB rows): per view MM-BD 2.3–6.4 min, BAN 0.4–0.6, SPD 3.2–11.3. SPD takes about 2/3 of the time and MM-BD about 1/3. MM-BD needs the most GPU memory: the only OOM row (section 14) is MM-BD, and on TinyImageNet it needs > 6 GB (BLT1). That memory need is what limits sharing a GPU.

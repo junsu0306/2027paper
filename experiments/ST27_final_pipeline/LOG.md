@@ -977,3 +977,8 @@
 - prediction_PT1.md, pt1_patch.py, pt1_analyze.py committed before any row. Assumption stated: the trigger is a localized solid patch (white/black, side 1/8, 3/16, 1/4; half-side-stride grid; 748 patches on 64x64). Gain and contrast as FINAL 5.0, the model's 5 U2 states, selection 96 / scoring 256 images.
 - Smokes on GPU 7 (8 and 16 images, 6 patches): code paths only, no score read, deleted. The CPU smoke was stopped (state builds too slow).
 - Launch: GPU 7, capped.py .30, one process for the 36 models, rows runs/ST27_PT1_20261214/design/pt1_g7.jsonl.
+
+## 2026-12-14T07:18Z — QS4 registered and launched on the CPU (user: "QS4만 기존 돌던거에서 같이 병행으로 돌려서 가능성 확인")
+- prediction_QS4.md, qs4_amp.py, qs4_analyze.py before any row: amplified quantization residual (W + alpha (Q8(W) - W), a + alpha (q(a) - a); alpha 1/2/4/8; WA, W, A) on 10 TinyImageNet QuEST-8, 4 TinyImageNet design normals, 3 CIFAR-100 QuEST-8; true trigger, mechanism analysis.
+- Smoke (CPU, one CIFAR-100 model, 8 images): code paths only, no value read, deleted.
+- CPU only, so no GPU job is touched: the TinyImageNet BAN+SPD and BARBIE workers and PT1 keep running. The Tian8 v3.0 waiter was stopped by mistake for a moment while I misread the request and was re-armed unchanged (GPUs 3–6); no worker was stopped.

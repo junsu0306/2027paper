@@ -62,3 +62,14 @@ Written 2026-12-14 before any QS5 row exists. Diagnosis: the true target is give
   - In s_A: input_ste .008–.087, d1_ste .000–.027, d1_soft (where layer1 quantizes) .004–.047.
 - Reading: the depth-1 probe with soft annealed rounding does not reach the TinyImageNet QuEST-8 switch even with the target given. The route is closed, together with QS4.
 - Tables at stop: qs5_tables.md.
+
+## Note 2026-12-14T09:05Z (resumed; user: "첫번째 레이어의 입력 부분에서 latent space를 활용하는 방법도 … 직접 gpu를 활용해서 실험해줄 수 있어?")
+- QS5 resumes with the same registration for the models without rows.
+  - The 32x32 part (P3) runs now on a GPU at memory cap .08.
+  - The TinyImageNet remainder (QuEST W4A4 design 4, normals 4) runs on GPU 7 after PT1.
+  - Rows written before the stop count unchanged: TinyImageNet QuEST-8 10/10, QuEST W4A4 design 5dff.
+- **Code fix before any row of these models:** cohort() read the family with the key "fam", but final_analyze_v3.meta returns "family". The registered "first 2 by key of Ma, Tian and Qu-ANTI" CIFAR-100 R18 QCBs were therefore missing; now listed:
+  - Ma INT8 7fdd, b367
+  - Qu-ANTI W8+W4 5877 and the WaNet Qu-ANTI 36ac
+  - Tian INT8 10ce, 190e
+- Stale claims of the 4 models in progress at the stop were removed (no rows).

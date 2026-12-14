@@ -134,7 +134,7 @@ def cohort():
     picked = {"Ma": 0, "Tian": 0, "QuANTI": 0}
     for k, m in sorted(FC.items()):
         if m["dataset"] == "CIFAR-100" and m["arch"] == "ResNet18" and m["role"] == "qcb" and k in R:
-            fam = FA.meta(m).get("fam")
+            fam = FA.meta(m).get("family")
             if fam in picked and picked[fam] < 2:
                 picked[fam] += 1
                 ms.append({"model_key": k, "data_dir": m["data_dir"], "dataset": "CIFAR-100", "set": "c100_other", "kind": "qcb", "sA": sA(k)})

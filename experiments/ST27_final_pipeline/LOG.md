@@ -1013,3 +1013,4 @@
 - 2026-12-14T10:27Z: QS5b first launch: device error on the first model (CPU labels from E4's helper; 0 rows); fixed (.to(dev)), note in prediction_QS5b.md. BARBIE g7b, auto-restarted, stopped again ~1 min in (claim removed, no row); QS5b relaunched on GPU 7, BARBIE after it.
 - 2026-12-14T10:37Z: QS5b relaunch OOM at cap .30 (stored layer1 features ~1.5 GB on TinyImageNet; 0 rows); features moved to the CPU (same rule), CPU smoke ok; BARBIE g7b stopped again (claim removed); QS5b relaunched on GPU 7.
 - 2026-12-14T11:34Z: QS5c registered (prediction_QS5c.md, qs5c_depths.py, qs5c_analyze.py; N at layer2/3/4 inputs and Bfp at layer1 input, QS5b's classes; CPU smoke on 562e, structure only, deleted). Launch: GPU 7 (cap .30) after stopping GPU 7's BARBIE worker.
+- 2026-12-14T11:35Z: GPU 7's BARBIE worker stopped for QS5c (user: "BARBIE 멈추고 돌려줘"); it held V3T__P6-TQ-tiny-tian8-s1 for 18 min without a row; claim removed. QS5c launched on GPU 7.

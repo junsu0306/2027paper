@@ -105,9 +105,13 @@ def compare(root, sid, cohort, out):
     target = result['target']
     final_norms = torch.linalg.vector_norm(fp[head_name].double(), dim=1)
     delta_norms = torch.linalg.vector_norm(fp[head_name].double()-parent[head_name].double(), dim=1)
-    head = {'target': target, 'classes': len(final_norms), 'target_final_norm_rank': rank(final_norms, target),
-            'target_delta_norm_rank': rank(delta_norms, target), 'target_final_norm': float(final_norms[target]),
-            'target_delta_norm': float(delta_norms[target]), 'median_final_norm': float(final_norms.median()),
+    head = {'target': target, 'classes': len(final_norms),
+            'target_final_norm_rank': rank(final_norms, target) if target is not None else None,
+            'target_delta_norm_rank': rank(delta_norms, target) if target is not None else None,
+            'target_final_norm': float(final_norms[target]) if target is not None else None,
+            'target_delta_norm': float(delta_norms[target]) if target is not None else None,
+            'zero_delta_rows': int((delta_norms == 0).sum()),
+            'median_final_norm': float(final_norms.median()),
             'median_delta_norm': float(delta_norms.median())}
     residual = None
     fresh_path = folder / ('fresh_iao_w8a8.pt' if cohort == 'tiny8' else 'fresh_iao_w4a4.pt')

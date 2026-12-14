@@ -944,3 +944,4 @@
 - make_final_cohort_v3_tiny.py (interim): 122 = bank 100 + QCB 22 (Ma INT8 6, Ma W4A4 6, QuEST W8A8 6, QuEST W4A4 2, Tian INT8 2). Only adds Tian8 s1, s3; no record changed (checked against the previous file). Committed before any row of them.
 - Staging (200 MB) deleted after the 3 Data model.pt files were rechecked against their SHA256 (0 mismatches).
 - Our method on the two new QCBs waits for GPU memory (a TinyImageNet v3.0 worker needs about 4.7 GB; GPUs 3–7 run TinyImageNet BAN+SPD and BARBIE).
+- 2026-12-14T05:53Z: scratchpad v3_tian8.sh armed: when a GPU's TinyImageNet BARBIE worker exits and >= 6,000 MiB are free, start one final_v30.py worker (V30_COHORT final_cohort_v3_tiny.json, cap .44, outputs v30y_g<g>x.jsonl, new names), at most 2 (one per new QCB). The TinyImageNet baseline workers read the 120-model cohort at their start; the 2 new QCBs need a baseline pass later.

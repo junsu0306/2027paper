@@ -15,13 +15,14 @@ ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST2
 BND = {"ResNet18": ("b1", "b2", "b3", "b4"), "VGG16-BN": ("b1", "b2", "b3", "b4", "b5")}
 RULE_M = {"layer2": "b2", "layer3": "b3", "layer4": "b4", "23": "b3", "33": "b4", "43": "b5"}   # U2 'pos' -> DX1 boundary
 VAR = {"v3.0": ("d0v3", "p"), "X0": ("d0", "p"), "XU": ("d0u", "p"), "X1": ("d0", "d1", "p"), "X2": ("d0", "b1", "p"), "XB": ("d0", "B*"),
-       "X12": ("d0", "d1", "b1", "p"), "XB+d1": ("d0", "d1", "B*"), "v3.0+d1": ("d0v3", "d1", "p"), "v3.0+b1": ("d0v3", "b1", "p")}
+       "X12": ("d0", "d1", "b1", "p"), "XB+d1": ("d0", "d1", "B*"), "v3.0+d1": ("d0v3", "d1", "p"), "v3.0+b1": ("d0v3", "b1", "p"),
+       "XE": ("d0", "b1", "E*")}       # recorded only (added 2026-12-14): the input, the first and the last two boundaries
 CHOICE = ("X0", "XU", "X2", "X1", "XB")               # the registered choice set, in tie-break order after depth count and Q
 DEP = ("d0v3", "p", "d0", "d0u", "d1", "b1", "b2", "b3", "b4", "b5")
 
 
 def depths(v, arch):
-    return tuple(x for d in VAR[v] for x in (BND[arch] if d == "B*" else (d,)))
+    return tuple(x for d in VAR[v] for x in (BND[arch] if d == "B*" else BND[arch][-2:] if d == "E*" else (d,)))
 
 
 def rows(p):
@@ -195,7 +196,7 @@ def main():
     L += ["", "## Choice rule (registered)", "", "| variant | depths | D | Q | design 32x32 QCB | T8 with target | eligible |", "|---|---|---|---|---|---|---|"]
     elig = {v: Q[v] <= Q["v3.0"] + 1 and D32[v] >= D32["v3.0"] - 1 for v in CHOICE}
     for v in VAR:
-        L.append(f"| {v} | {' '.join(VAR[v]).replace('B*', 'b1..bL')} | {D[v]} | {Q[v]} | {D32[v]} | {hX(v)} | {elig.get(v, '–')} |")
+        L.append(f"| {v} | {' '.join(VAR[v]).replace('B*', 'b1..bL').replace('E*', 'bL-1 bL')} | {D[v]} | {Q[v]} | {D32[v]} | {hX(v)} | {elig.get(v, '–')} |")
     cand = [v for v in CHOICE if elig[v]]
     L.append("")
     if not p0 or sum(p0) < .8 * len(p0):

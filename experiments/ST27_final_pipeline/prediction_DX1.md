@@ -159,3 +159,12 @@ Written 2026-12-14T14:18Z, before any DX1 row. Stage 1 of a method extension, on
 - **Recorded only (not used in the choice):** for every variant, the raw-max single score (max over its depths of the D5 scores) with the cell's PlainCE maximum as τ: D, Q, design QCB, T8 with target.
   - It shows how much the early depths' lower noise floor matters (SS1: 4 models at two depths).
 - Tested on synthetic rows: v3.0's raw-max reproduces the design-row check (D 83, Q 1).
+
+## Note 2026-12-14T16:30Z (one recorded variant; the queue order of NEW; user: "너가 추천한대로 진행할게")
+- **Recorded variant XE (not in the choice set):** the input, the first boundary and the last two boundaries.
+  - ResNet18: d0, layer1/3/4 outputs. VGG16-BN: d0, features.6/.33/.43.
+  - Question: does dropping the middle boundaries change anything? The theory gives no reason to drop them. If XE equals XB, that is a measured redundancy and is reported as such.
+  - Timing, stated for transparency: XE was proposed at ~16:15Z, before any DX1 row. It was added after the T8 interim had been read (target ranks and D5 scores of 4 T8 and 1 control; no τ, no alarm).
+- **NEW's 4 models moved to the end of the queue, cohort unchanged:**
+  - Placeholder claims make the running workers skip them. They run after the 32×32 cells, once those claims are removed.
+  - Reason: they are outside the choice rule (reported separately), so the decision tables come ~1 h earlier.

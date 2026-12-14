@@ -1,0 +1,143 @@
+{
+  "utc": "2026-12-14T05:16:44.382121+00:00",
+  "request_commit": "713de1cbb",
+  "profiles": {
+    "Tiny_QuANTI_v18_full": {
+      "groups": [
+        "RTQ4",
+        "RTQ4X"
+      ],
+      "source": "/workspace/2027paper/runs/P6_A5000_20261210_001/sources/quanti_memory_v18",
+      "source_sha256": "b822541abde8e7fd1f2b7f58405d490885a9c96fa74779cd0e293d8a64319277",
+      "reserved_mib": 8192,
+      "observed_peak_mib": 6008,
+      "margin_mib": 2184,
+      "evidence": [
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s1/attempt1/result.json",
+          "sha256": "2173e8f31f2aaba6e2ab81b138d85d8d228c8b36b6d23944064fd2daeda34e0d",
+          "status": "INVALID",
+          "smoke_pass": false,
+          "source_sha256": "b822541abde8e7fd1f2b7f58405d490885a9c96fa74779cd0e293d8a64319277",
+          "peak_reserved_mib": 6008
+        }
+      ]
+    },
+    "Tiny_QuANTI_v19_shared": {
+      "groups": [
+        "RTQ4",
+        "RTQ4X"
+      ],
+      "source": "/workspace/2027paper/runs/P6_A5000_20261210_001/sources/quanti_shared_v19",
+      "source_sha256": "61d05c6edab4afbfc6c6a784e46f702918d7275b49b47d45498d5e4b19202394",
+      "reserved_mib": 8192,
+      "observed_peak_mib": 6008,
+      "margin_mib": 2184,
+      "evidence": [
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s1/attempt1/result.json",
+          "sha256": "2173e8f31f2aaba6e2ab81b138d85d8d228c8b36b6d23944064fd2daeda34e0d",
+          "status": "INVALID",
+          "smoke_pass": false,
+          "source_sha256": "b822541abde8e7fd1f2b7f58405d490885a9c96fa74779cd0e293d8a64319277",
+          "peak_reserved_mib": 6008
+        }
+      ],
+      "qualification": "same training source; new admission helper; fresh GPU smoke required for each route"
+    },
+    "Tiny_Tian4_v19_provisional": {
+      "groups": [
+        "TQ",
+        "TQX"
+      ],
+      "slot_ids": [
+        "P6-TQ-tiny-tian4-s1",
+        "P6-TQ-tiny-tian4-s2",
+        "P6-TQ-tiny-tian4-s3",
+        "P6-TQ-tiny-tian4-s4",
+        "P6-TQ-tiny-tian4-s5",
+        "P6-TQ-tiny-tian4-s6",
+        "P6-TQX-tiny-tian4-s1"
+      ],
+      "source": "/workspace/2027paper/runs/P6_A5000_20261210_001/sources/p6_v1",
+      "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+      "reserved_mib": 12288,
+      "observed_peak_mib": 8844,
+      "margin_mib": 3444,
+      "evidence": [
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/smoke/P6-TQ-tiny-tian4-s1/attempt1/result.json",
+          "sha256": "d429585ad1e6d8bf3d9fa8bd702e459101517b6ce669cd62c102aabe5c81986d",
+          "status": "INVALID",
+          "smoke_pass": true,
+          "source_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+          "peak_reserved_mib": 8810
+        }
+      ],
+      "live_snapshots": [
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s1/attempt1/GPU_MEMORY.json",
+          "captured_utc": "2026-12-14T05:16:44.336401+00:00",
+          "value": {
+            "pid": 1488032,
+            "gpu": "1",
+            "time": 1797225403.7650115,
+            "reserved_mib": 8844,
+            "allocated_mib": 671
+          }
+        },
+        {
+          "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s2/attempt1/GPU_MEMORY.json",
+          "captured_utc": "2026-12-14T05:16:44.336464+00:00",
+          "value": {
+            "pid": 1551885,
+            "gpu": "3",
+            "time": 1797225402.8850236,
+            "reserved_mib": 8844,
+            "allocated_mib": 7723
+          }
+        }
+      ],
+      "qualification": "complete-route smoke and ongoing fixed-shape full training; full-run maximum pending"
+    }
+  },
+  "quanti_slots": [
+    "P6-RTQ4-tiny-quanti-s1",
+    "P6-RTQ4-tiny-quanti-s2",
+    "P6-RTQ4-tiny-quanti-s3",
+    "P6-RTQ4-tiny-quanti-s4",
+    "P6-RTQ4-tiny-quanti-s5",
+    "P6-RTQ4-tiny-quanti-s6",
+    "P6-RTQ4X-tiny-quanti-s1",
+    "P6-RTQ4-tiny-quanti4-s1",
+    "P6-RTQ4-tiny-quanti4-s2",
+    "P6-RTQ4-tiny-quanti4-s3",
+    "P6-RTQ4-tiny-quanti4-s4",
+    "P6-RTQ4-tiny-quanti4-s5",
+    "P6-RTQ4-tiny-quanti4-s6",
+    "P6-RTQ4X-tiny-quanti4-s1"
+  ],
+  "tian4_slots": [
+    "P6-TQ-tiny-tian4-s1",
+    "P6-TQ-tiny-tian4-s2",
+    "P6-TQ-tiny-tian4-s3",
+    "P6-TQ-tiny-tian4-s4",
+    "P6-TQ-tiny-tian4-s5",
+    "P6-TQ-tiny-tian4-s6",
+    "P6-TQX-tiny-tian4-s1"
+  ],
+  "source_changed_files": [
+    "CHANGES.diff",
+    "P6_PROVENANCE.json",
+    "src/quanti/stage_memory.py"
+  ],
+  "training_arithmetic_files_unchanged": true,
+  "budget_origin_sha256": "860ff27a7ec41777ca39d97662fdb831dddf86431f03c61b57263b21edcf861a",
+  "preserved_active_pids": [
+    1498886,
+    1488032,
+    1551885,
+    1716912
+  ],
+  "plan_before_sha256": "5b799ba25f3296abe03e595b77ef81fc76fa0e0847933ae60c13991834410fe3"
+}

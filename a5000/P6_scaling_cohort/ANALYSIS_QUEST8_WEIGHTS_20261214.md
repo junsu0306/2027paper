@@ -65,3 +65,7 @@
 - 시도1: frozen quantizer의 import 경로 누락. 시도2: CPU/GPU scale의 1 ULP 차이를 과도한 bit-equality 검사가 거절. 시도3: QCB 7개 측정 후 clean control의 target=None 처리 오류. 모두 별도 failure.json과 LOG에 보존. 시도4: 10개 완료.
 - 소스의 일반 기본값 대신 실제 저장 plan의 런타임 설정을 확인했다: Tiny native64/200, 흰색12×12 [48:60], IAO W8A8 전체 Conv/Linear, 손실 가중치(1,4,.5,.5), poison .1, 첫 유효 epoch 선택. 이번 확인에서 모델·내보내기 경로가 잘못됐다는 증거는 발견하지 못했다.
 - 탐지 방법, 학습 레시피, 성공 기준, 최종 코호트 변경은 없다. 새 RTQ 텐서는 읽지 않았다. 이 보고서는 로컬 커밋하며 push는 요청 시 수행한다.
+
+## 2026-12-14 중간 보고 인계
+
+사용자가 현재 상황과 이 분석의 commit/push를 요청했다. [현재 상태·병목 보고](STATUS_INTERIM_20261214.md)와 [10개 모델 비교표](QUEST8_WEIGHTS_TABLE_20261214.csv)를 함께 인계한다. 분석 대상·예측·결론은 위와 같다.

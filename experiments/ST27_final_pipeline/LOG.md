@@ -952,3 +952,9 @@
 - Post hoc (not registered): a50 vs the final method's best target gain, Spearman rho = -.88 over 16 final-cohort models (CIFAR-10/GTSRB a50 .16–.38 gain .76–.93; CIFAR-100 .70–.80 / .40–.44; TinyImageNet .92–.96 / .00–.05). A8 iao switches the TinyImageNet QuEST-8 (RTQ s1/s2 .95/.97) but not the 32x32 ones.
 - Candidate stage: RTQ s1–s3 had the target in C of some state; target gain .004–.028 (miss_diag_v3.py). Not the cause.
 - FINAL 9.2 and status row updated; EXPERIMENTS row and HISTORY line added.
+
+## 2026-12-14T06:08Z — HP0 post-hoc sensitivity (user: "파라미터 관련부분은 너가 말한대로"; not registered, offline, no change)
+- hp0_posthoc.py -> hp0_tables.md, from the stored final rows, 32x32 cells.
+- (a) Bank size per cell (200 subsets): n 20 -> QCB .745 (smallest p .048), bank LOO FPR .005; n 40–100 -> QCB .949–.952, bank LOO FPR .037–.048, held-out PlainCE .062–.095.
+- (b) alpha (full bank): .01 -> QCB 202/285, FPR 0/600; .02 -> 269/285, 12/600; .05 -> 271/285, 25/600 (final); .10 -> 273/285, 58/600. QAT 0/2/6/18 of 126; held-out 0/2/6/17 of 87.
+- (c) Without the 10 random classes (median over C): QCB 272/285, bank LOO 25/600, held-out 7/87, QAT 10/126 (final 6), controls 5/24 (final 7). The random classes mainly lower QAT alarms.

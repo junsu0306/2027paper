@@ -988,3 +988,9 @@
 - Smoke (CPU, RTQ s2, 8 images, 3 steps): code paths ran in both states; no gain read; deleted. A claim queue was added afterwards so CPU and GPU workers can share the models.
 - Launch: 2 CPU workers x 4 threads (QS4 still uses 6 x 4); more workers after QS4 and a GPU 7 worker after PT1. Running GPU jobs untouched.
 - User question answered: TinyImageNet families in the final measurement so far are Ma and QuEST; Tian INT8 s1/s3 wait for GPU memory; no TinyImageNet Qu-ANTI exists yet.
+
+## 2026-12-14T08:12Z — QS4 done and judged (analysis_QS4.md)
+- 17/17 rows (CPU 07:18–08:11Z, 0 errors). QS4-P0 holds (8/10); QS4-P1 fails (median a50 WA: .927 / .894 / .854 / .862 at alpha 1/2/4/8; lower at alpha 4 in 9/10); QS4-P2 holds (normals unchanged).
+- Weight-only amplification at alpha 8: a50 .71–.84; activation-only: no widening. CIFAR-100 QuEST-8 widen more (.68–.80 -> .53–.58 at WA alpha 4).
+- Use: the amplify-then-anneal direction is closed for the TinyImageNet QuEST-8. QS5 CPU workers c, d start now (qs5_scale.sh).
+- Also computed (post hoc, offline, not registered) for the CIFAR-100 goal: picking the class from all searched classes A instead of C gives 275/285 detected (final 271), bank LOO 26/600 (25), held-out 6/87, QAT 6/126, controls 7/24. With the target class given, 6 of the 14 32x32 misses would rank at p <= .05 at depth 0; in 3 the target was in no candidate list. Proposed as CS1 (design models first); not adopted.

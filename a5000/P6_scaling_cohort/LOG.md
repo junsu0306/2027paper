@@ -3417,3 +3417,5 @@
 - 2026-12-14T05:22:10.386748+00:00 — P6 upload smoke_P6-RTQ4-tiny-quanti4-s1_attempt1 attempt 1 started.
 
 - 2026-12-14T05:22:33.266190+00:00 — P6 uploaded and remotely verified smoke_P6-RTQ4-tiny-quanti4-s1_attempt1: 16 files.
+
+- 2026-12-14T05:23:18.897190+00:00 — v19 execution verified:both shared-GPU smoke routes PASS, peak6008MiB each; minimum sampled free dual10050/W47198MiB; root/paired admission free-only with zero ownership credit. Added TRAIN QuANTI dual s2 GPU2, W4 s1 GPU1 and W4 s2 GPU3. All4 original worker PIDs preserved;7 full workers total, GPU counts1/2/2/2. VALID140/remote140; no capacity holds. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261214T052318_v19.json. No new full-attempt success claimed; NP/QT deferred and budgets unchanged.

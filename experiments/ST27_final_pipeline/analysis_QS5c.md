@@ -42,3 +42,12 @@ Written 2026-12-14T12:42Z from qs5c_tables.md (qs5c_analyze.py, committed with p
 - Both points go into the extension registration.
 
 Tables: qs5c_tables.md.
+
+## Correction 2026-12-14T14:11Z (position names; the results and verdicts are unchanged)
+- QS5c names depths by block input. Rule M's boundaries are block outputs (ResNet18 layer2/3/4 outputs; final_v29.POS with forward hooks).
+- So QS5c's d2 (layer2 input = layer1 output) is **not** one of rule M's boundaries. The line above saying "d2 is one of rule M's candidate boundaries" is wrong.
+- QS5c's d3 (layer3 input) is rule M's "layer2", and d4 (layer4 input) is rule M's "layer3".
+- "Why the final run did not see it at layer3", restated: rule M chose "layer3" in N, which is the layer3 output = QS5c's d4, the swamped depth. It did so in 9/10 (the 10th chose "layer4").
+  - At rule M's "layer2" (= d3, 10/10 hits with the target given) the stored rank contrast was lower (.09–.17 vs .15–.23), so rule M did not choose it.
+  - The final normals' N level (median .35) matches the d4 reference (.388).
+- The extension registration (prediction_DX1.md) measures every boundary, including layer1 output (b1), with its own candidates.

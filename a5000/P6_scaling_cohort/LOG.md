@@ -3363,3 +3363,13 @@
 - 2026-12-14T05:15:28.820517+00:00 — Paused new admissions only for v19 resource registration. Existing four training PIDs and uploader continue; no worker signals sent.
 
 - 2026-12-14T05:16:44.495454+00:00 — Prepared plan_v19: same580 ledger IDs and attempt limits,14 Tiny QuANTI source/admission updates and7 Tian4 memory estimates. QuANTI8192MiB/Tian412288MiB; active PID/source reservations captured. Four workers preserved. Only copied QuANTI stage admission/provenance differ; training arithmetic hashes unchanged. CPU and remote checks pending.
+
+- 2026-12-14T05:16:52.218324+00:00 — v19 actual QuANTI CPU dispatch check started P6-RTQ4-tiny-quanti-s1 attempt001.
+
+- 2026-12-14T05:17:01.958718+00:00 — v19 CPU PASS P6-RTQ4-tiny-quanti-s1: 
+
+- 2026-12-14T05:17:01.959861+00:00 — v19 actual QuANTI CPU dispatch check started P6-RTQ4-tiny-quanti4-s1 attempt001.
+
+- 2026-12-14T05:17:09.740414+00:00 — v19 CPU PASS P6-RTQ4-tiny-quanti4-s1: 
+
+- 2026-12-14T05:17:09.786271+00:00 — v19 CPU qualification PASS:both native64 QuANTI dispatches and negative resource/priority tests; copied helper matches registered controller helper. Existing v18 arithmetic qualification retained by exact training-file hashes. New GPU smoke gates remain mandatory.

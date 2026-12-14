@@ -3343,3 +3343,5 @@
 - 2026-12-14T04:34:04.741208+00:00 — P6-Q8W attempt1 failed before saving a model measurement: frozen quantizer imports networks.quantization.op, but the audit had not added the frozen raw_code path. Fixed CPU audit import context and added op.py source hash check; original checkpoint/source files unchanged. Starting attempt2 with the same registered measurements and cohort.
 
 - 2026-12-14T04:34:09.793642+00:00 — P6 upload P6-TQ-tiny-tian8-s2 attempt 1 started.
+
+- 2026-12-14T04:34:12.672510+00:00 — TRAIN finished P6-TQ-tiny-tian8-s2 attempt=3: INVALID; smoke_pass=False.

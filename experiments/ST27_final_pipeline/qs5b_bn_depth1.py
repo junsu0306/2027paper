@@ -36,6 +36,44 @@ def cohort():
     return pick("tiny_quest8") + tn + pick("c100_quest8") + pick("c100_normal") + tq4
 
 
+def d1_search(S, ctx, F, hSo, hFo, yo, k, r_, gen, steps, dev):
+    """qs5_depth1.d1_search with the stored features on the CPU and each batch moved to the device (same steps and RNG)."""
+    V = torch.zeros((1,) + tuple(hFo.shape[1:]), device=dev)
+    tk = torch.full((NIMG,), k, device=dev, dtype=torch.long)
+    for t in range(steps):
+        i = torch.randint(0, len(hFo), (NIMG,), generator=gen)
+        V.requires_grad_(True)
+        with Q5.mode(ctx):
+            ls = Q5.tail(S, hSo[i].to(dev) + V)
+        lf = Q5.tail(F, hFo[i].to(dev) + V)
+        loss = Q5.Fn.cross_entropy(ls, tk) + Q5.Fn.cross_entropy(lf, yo[i])
+        g = torch.autograd.grad(loss, V)[0]
+        with torch.no_grad():
+            V = V - (r_ / 30) * g / g.flatten(1).norm(dim=1).clamp_min(1e-12)[:, None, None, None]
+            V = V * torch.clamp(r_ / V.flatten(1).norm(dim=1).clamp_min(1e-12), max=1.0)[:, None, None, None]
+        V = V.detach()
+    return V
+
+
+@torch.no_grad()
+def tail_pred(M, ctx, h, dev, V=None):
+    out = []
+    with Q5.mode(ctx):
+        for j in range(0, len(h), 100):
+            hb = h[j:j + 100].to(dev)
+            out.append(Q5.tail(M, hb if V is None else hb + V).argmax(1))
+    return torch.cat(out)
+
+
+def d1_gain(S, ctx, F, hSh, hFh, yh, k, V, dev):
+    """qs5_depth1.d1_gain with CPU-stored features."""
+    ok = yh != k
+    p1, f1 = tail_pred(S, ctx, hSh, dev, V), tail_pred(F, None, hFh, dev, V)
+    p0, f0 = tail_pred(S, ctx, hSh, dev), tail_pred(F, None, hFh, dev)
+    h1 = int(((p1 == k) & (f1 == yh) & ok).sum()); h0 = int(((p0 == k) & (f0 == yh) & ok).sum())
+    return round((h1 - h0) / max(int(ok.sum()), 1), 5)
+
+
 @torch.no_grad()
 def pred(M, ctx, norm, x):
     with Q5.mode(ctx):
@@ -81,11 +119,11 @@ def main(out_file):
         S, ctx = sp.make("N")
         for p in S.parameters():
             p.requires_grad_(False)
-        hFo, hFh = Q5.stem_feats(F, None, norm, xo), Q5.stem_feats(F, None, norm, xh)
-        hSo, hSh = Q5.stem_feats(S, ctx, norm, xo), Q5.stem_feats(S, ctx, norm, xh)
+        hFo, hFh = Q5.stem_feats(F, None, norm, xo).cpu(), Q5.stem_feats(F, None, norm, xh).cpu()   # stored on the CPU (GPU memory)
+        hSo, hSh = Q5.stem_feats(S, ctx, norm, xo).cpu(), Q5.stem_feats(S, ctx, norm, xh).cpu()
         r1 = EPS * math.prod(hFo.shape[1:]) ** .5 * float(hFo.pow(2).mean().sqrt())
         with torch.no_grad(), Q5.mode(ctx):
-            chk = float((Q5.tail(S, hSo[:50]) - S(norm(xo[:50]))).abs().max())
+            chk = float((Q5.tail(S, hSo[:50].to(dev)) - S(norm(xo[:50]))).abs().max())
         row = {"model_key": m["model_key"], "set": m["set"], "kind": m["kind"], "dataset": m["dataset"], "target": tgt,
                "classes": ks, "tail_check": round(chk, 6), "input_ste": [], "d1_ste": []}
         base = E4.clean_pred(S, ctx, F, norm, xh)
@@ -95,8 +133,8 @@ def main(out_file):
             row["input_ste"].append(round(E4.gains(S, ctx, F, norm, D, [k], xh, yh, dev, base)[0], 5))
             if chk <= 1e-3:
                 gen = torch.Generator().manual_seed(seed(m["model_key"], "d1", k))
-                V = Q5.d1_search(S, ctx, F, hSo, hFo, yo, k, r1, gen, steps)
-                row["d1_ste"].append(Q5.d1_gain(S, ctx, F, hSh, hFh, yh, k, V))
+                V = d1_search(S, ctx, F, hSo, hFo, yo, k, r1, gen, steps, dev)
+                row["d1_ste"].append(d1_gain(S, ctx, F, hSh, hFh, yh, k, V, dev))
         if qcb:                                                   # mechanism reading only (true trigger)
             keep = imgs.test_y != tgt
             x = imgs.test[keep][:200].to(dev); y = imgs.test_y[keep][:200].to(dev)

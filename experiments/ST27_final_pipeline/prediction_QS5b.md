@@ -70,3 +70,9 @@ Written 2026-12-14 before any QS5b row exists. Diagnosis: the true target is giv
 - The first GPU 7 launch stopped on its first model with a device error: E4's label helper returns CPU labels, and the CPU smoke could not show this. No row was written.
 - Fix: the labels are moved to the device. The measurement is unchanged.
 - GPU 7's BARBIE worker, restarted automatically, was stopped again about 1 minute in (its claim removed, no row). QS5b runs first, as planned.
+
+## Note 2026-12-14T10:37Z (before any row)
+- The relaunch ran out of GPU memory (cap .30) on its first model in the input-arm scoring. Cause: the stored layer1-input features of 756 images, about 1.5 GB at TinyImageNet's 64x64.
+- Fix: the features are stored on the CPU, and each batch is moved to the GPU. The search steps, RNG order and gain rule are those of qs5_depth1 (local copies: d1_search, tail_pred, d1_gain).
+- A CPU smoke (CIFAR-100 562e) ran the code paths; no gain was read and the output was deleted.
+- The auto-restarted BARBIE worker on GPU 7 was stopped again (claim removed, no row). It now restarts only after QS5b has all 23 rows.

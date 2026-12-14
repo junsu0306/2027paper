@@ -3409,3 +3409,5 @@
 - 2026-12-14T05:21:57.689867+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s1 attempt=1 GPU=1.
 
 - 2026-12-14T05:21:57.783732+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s2 attempt=1 GPU=2.
+
+- 2026-12-14T05:21:57.872731+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s2 attempt=1 GPU=3.

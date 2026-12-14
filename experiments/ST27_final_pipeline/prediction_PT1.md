@@ -51,3 +51,11 @@ All are design-seen; no final-evaluation model is used in stage 1. τ_P = the la
 
 - One process on GPU 7 (memory cap .30) beside its TinyImageNet BAN+SPD worker, rows in runs/ST27_PT1_20261214/design.
 - Analysis: pt1_analyze.py, committed with this file before any row.
+
+## Note 2026-12-14T09:20Z (stopped by the user, not judged; user: "일단 지금 하는 quest 관련 실험들은 멈춰줘. 큰 의미가 없을것 같아")
+- 27 of 36 rows; 7 normals and 2 QAT/control rows missing, so tau_P and PT-P1/P2 are not judged.
+- Facts in the rows (pt1_tables.md at stop):
+  - T8/T8F 4/4 pick the true trigger square (white 12x12 at row/col 48) with the target, M_P .52–.85.
+  - 5 design normals: M_P −.008 to .024. 5 QAT/controls: −.008 to .020.
+  - Other design QCBs: QuEST W4A4 641e .87, ab5b .83, NEW s3 .79 and 7297 .17 with the target; 5dff −.01 (wrong patch and class). Ma .84/.84; Tian8 .44.
+- Reading (not a verdict): with a grid that contains the trigger's size, colour and position, the TinyImageNet QuEST models stand far above the measured normals; the patch prior is the assumption.

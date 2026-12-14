@@ -1002,3 +1002,8 @@
 - 2026-12-14T09:05Z: QS5 resumed on the GPU for the models without rows (user). Fix in qs5_depth1.cohort (family key) before any row of the CIFAR-100 Ma/Tian/Qu-ANTI picks; note in prediction_QS5.md.
 - 2026-12-14T09:06Z: QS5 32x32 part on GPU 5 hit CUDA OOM at cap .08 in the first model's state build (no row; claim removed). GPUs 3–6 have no safe headroom beside BAN+SPD and BARBIE, so the 32x32 part runs on the CPU (2 workers); the TinyImageNet remainder on GPU 7 after PT1.
 - 2026-12-14T09:09Z: CD1 registered (prediction_CD1.md, cd1_prerank0.py, cd1_analyze.py; depth-0 class pre-rank on the 14 missed 32x32 QCBs; smoke on one CIFAR-10 miss, structure only, deleted). Launch: 2 CPU workers.
+
+## 2026-12-14T09:20Z — QuEST experiments stopped (user: "일단 지금 하는 quest 관련 실험들은 멈춰줘. 큰 의미가 없을것 같아")
+- PT1 stopped at 27/36 rows (GPU 7), QS5 stopped at 13 rows (CPU 32x32 part and the GPU 7 TinyImageNet remainder never started); "not judged" notes with the facts appended to prediction_PT1.md and prediction_QS5.md; tables at stop written; stale claims removed.
+- CD1 (candidate-stage diagnostic for the CIFAR-100 misses) keeps running on the CPU.
+- GPU 7 now has only its TinyImageNet BAN+SPD worker: the Tian8 v3.0 run starts there, then its TinyImageNet BARBIE worker is restored (stopped at 06:45Z for QS2/PT1).

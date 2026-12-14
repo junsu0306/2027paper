@@ -73,3 +73,10 @@ Written 2026-12-14 before any QS5 row exists. Diagnosis: the true target is give
   - Qu-ANTI W8+W4 5877 and the WaNet Qu-ANTI 36ac
   - Tian INT8 10ce, 190e
 - Stale claims of the 4 models in progress at the stop were removed (no rows).
+
+## Note 2026-12-14T09:20Z (stopped again by the user, not judged)
+- 13 rows: TinyImageNet QuEST-8 10/10, QuEST W4A4 design 1 (5dff), and CIFAR-100 QuEST-8 562e and 61f3. No normal row; P1 and P2 are not judged.
+- P3 is not judged (61f3 has a row; RQT s2 does not). Facts in the two CIFAR-100 rows (target given):
+  - In s_A = N (BN re-estimation), d1_ste exceeds input_ste: 562e .680 vs .500; 61f3 .710 vs .459. d1_soft is .578 / .553.
+  - In A8L1 all three are ≤ .023.
+- Reading (not a verdict): in the BN-re-estimation state the S − F difference also arises downstream of depth 1, so the depth-1 probe still reaches these stem-weight-switch models through N. Principle 3 limits a probe only for the S − F path that starts before it.

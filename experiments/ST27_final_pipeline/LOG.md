@@ -959,3 +959,9 @@
 - (b) alpha (full bank): .01 -> QCB 202/285, FPR 0/600; .02 -> 269/285, 12/600; .05 -> 271/285, 25/600 (final); .10 -> 273/285, 58/600. QAT 0/2/6/18 of 126; held-out 0/2/6/17 of 87.
 - (c) Without the 10 random classes (median over C): QCB 272/285, bank LOO 25/600, held-out 7/87, QAT 10/126 (final 6), controls 5/24 (final 7). The random classes mainly lower QAT alarms.
 - 2026-12-14T06:22Z: FINAL 5.2 (budget table), 5.3b (pre-rank as a filter; the 10 random classes chosen post hoc in SP2, HP0 effect), new 5.7 (settings, evidence, untested; HP0 summary). prediction_HP1.md registered (GPU sensitivity on the 166 32x32 design models; run after the existing detectors; script hp1_run.py to be committed with a smoke before any row).
+
+## 2026-12-14T06:38Z — QS2 registered; GPU 7 freed for QS2 / PT1 (user: "둘다 돌려보자. gpu 1개정도 비우거나 남는데에서 빨리 돌려보면 어때")
+- prediction_QS2.md, qs2_clip.py, qs2_analyze.py: clipping vs rounding of the 8-bit activation quantizer as the TinyImageNet QuEST-8 switch (true trigger, mechanism analysis), 10 TinyImageNet QuEST-8 + 3 CIFAR-100 QuEST-8. Smoke (CPU, one CIFAR-100 model, 8 images): code paths only, no value read, deleted.
+- GPU 7: scratchpad bb_stop_g7.sh stops its TinyImageNet BARBIE worker (pid 20692) right after its current model and removes its next claim; the other four BARBIE workers take the rest. The Tian8 v3.0 waiter (v3_tian8.sh) was stopped and re-armed for GPUs 3–6 only.
+- Literature notes for QS2: docs/reading/2026-12-14_qcb_activation_switch_literature.md (62606ec7).
+- PT1 (patch-prior add-on) prediction and scripts written; its CPU smoke is still running (Tiny state builds are slow on the CPU); committed after the smoke.

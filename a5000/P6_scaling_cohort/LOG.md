@@ -3341,3 +3341,5 @@
 - 2026-12-14T04:33:25.318770+00:00 — Launching registered P6-Q8W CPU checkpoint audit attempt1: ten design/development models, two CPU threads, CUDA disabled. Exact source weight quantizer reconstruction must match saved fresh-deployment kernel quantization; hashes and mask confinement are asserted. No images are loaded and training workers continue.
 
 - 2026-12-14T04:34:04.741208+00:00 — P6-Q8W attempt1 failed before saving a model measurement: frozen quantizer imports networks.quantization.op, but the audit had not added the frozen raw_code path. Fixed CPU audit import context and added op.py source hash check; original checkpoint/source files unchanged. Starting attempt2 with the same registered measurements and cohort.
+
+- 2026-12-14T04:34:09.793642+00:00 — P6 upload P6-TQ-tiny-tian8-s2 attempt 1 started.

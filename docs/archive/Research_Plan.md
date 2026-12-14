@@ -10,12 +10,12 @@
 
 | 문서 | 무엇이 있나 |
 |---|---|
-| [docs/FINAL.md](docs/FINAL.md) | 지금 방법(파이프라인 v2.9)과 논리 한 줄기. 2절에 교수님 제안 실험과 그 실패. 교수님 보고·논문·발표의 원본 |
-| [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | 모든 실험(E01–E27, ST01–ST27, ST27 하위 실험, A5000 요청)의 한 줄 색인. 예측 적중·실패와 파일 |
-| [docs/HISTORY.md](docs/HISTORY.md) | 날짜별 진행 기록(1절) |
-| [docs/PRINCIPLE.md](docs/PRINCIPLE.md) | 이론: 정의 1–3, 보조정리 L1·L2, 완전성 명제 P1, 관찰 O1–O7 |
-| [docs/PHENOMENA.md](docs/PHENOMENA.md) | 기제 분석: 1부(E01–E27)의 현상과 가설별 판정. 이 계획서 대비 표는 2.1절. 2026-12-08 기준으로 동결 |
-| [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) | 지금 지키는 규칙의 정본. CLAUDE.md는 이 저장소의 모든 에이전트, AGENTS.md는 A5000을 포함한 모든 서버의 에이전트 |
+| [docs/FINAL.md](../../docs/FINAL.md) | 지금 방법(파이프라인 v2.9)과 논리 한 줄기. 2절에 교수님 제안 실험과 그 실패. 교수님 보고·논문·발표의 원본 |
+| [docs/EXPERIMENTS.md](../../docs/EXPERIMENTS.md) | 모든 실험(E01–E27, ST01–ST27, ST27 하위 실험, A5000 요청)의 한 줄 색인. 예측 적중·실패와 파일 |
+| [docs/HISTORY.md](../../docs/HISTORY.md) | 날짜별 진행 기록(1절) |
+| [docs/PRINCIPLE.md](PRINCIPLE.md) | 이론: 정의 1–3, 보조정리 L1·L2, 완전성 명제 P1, 관찰 O1–O7 |
+| [docs/PHENOMENA.md](PHENOMENA.md) | 기제 분석: 1부(E01–E27)의 현상과 가설별 판정. 이 계획서 대비 표는 2.1절. 2026-12-08 기준으로 동결 |
+| [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md) | 지금 지키는 규칙의 정본. CLAUDE.md는 이 저장소의 모든 에이전트, AGENTS.md는 A5000을 포함한 모든 서버의 에이전트 |
 
 **한눈에**
 

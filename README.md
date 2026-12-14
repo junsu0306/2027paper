@@ -11,34 +11,30 @@
 
 **동결된 v2.6까지의 기록 (2026-12-09, 근거로만 가리킴)**
 - [docs/archive/MAIN_v2.6.md](docs/archive/MAIN_v2.6.md): v2.6 종합 문서(옛 `docs/MAIN.md`, 2026-12-11 보관). 원리, 파이프라인 판 2.5, 주장–근거 표, 결과, 틀린 예측, 한계, 빈칸 점검, 교수님 지적별 대응, 옛 실험 색인, 그림 후보, 용어집. 아직 쓰이는 부분은 FINAL 11절(범위 문장은 9.1절)에, 실험 색인은 EXPERIMENTS.md에 있습니다
-- [docs/PRINCIPLE.md](docs/PRINCIPLE.md): 이론 부록. 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 맨 끝 변경 기록
+- [docs/archive/PRINCIPLE.md](docs/archive/PRINCIPLE.md): 이론 부록(동결, 2026-12-14 보관). 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 13.3절 범위 표, 맨 끝 변경 기록
+- [docs/archive/PHENOMENA.md](docs/archive/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)(동결, 2026-12-14 보관)
+- [docs/archive/Principals.md](docs/archive/Principals.md), [docs/archive/Research_Plan.md](docs/archive/Research_Plan.md): 처음의 이론·가설(가설 A–I)과 실험 계획(실험 0–8)(사람이 쓴 문서, 원문은 고치지 않음; 2026-12-14 보관)
 
 **기록과 이력**
 - [docs/HISTORY.md](docs/HISTORY.md): 날짜별 진행 기록(새 기록은 1절 끝에), 2부 초기 틀(ST01–ST13), ST01–ST16 실험별 결과, 옛 보고 초안 원문, 커밋 해시 대응
-- [docs/PHENOMENA.md](docs/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)
 - [docs/reading/](docs/reading/): 논문 정독 노트
 - [docs/archive/](docs/archive/): 다른 문서에 합친 옛 문서(v2.6 종합 문서 MAIN, 판 2.6 결정 기록, 원리 정리 작업지시서)와 어디에 합쳤는지의 표
 - `experiments/<실험>/`: 실험마다 prediction(실행 전), LOG, analysis(예측 대 결과)
 - 2026-12-01에 BRIEF·CLAIMS·REPORT는 MAIN으로, PROGRESS·STAGED는 HISTORY로 합쳤습니다(지운 파일의 마지막 판은 git 기록에).
 
-**사람이 쓰는 문서 (원문은 고치지 않음; 2026-12-11 사용자 요청으로 맨 위 "현재 상태" 블록과 날짜 메모만 덧붙임)**
-- [Principals.md](Principals.md): 이론과 가설(가설 A–I). 맨 위 블록에 가설별 현재 판정과 지금 방향이 갈린 곳
-- [Research_Plan.md](Research_Plan.md): 실험 계획(실험 0–8). 맨 위 블록에 실험별 현재 상태와 바뀐 규칙
-
 ## 폴더
 
 ```
-Principals.md, Research_Plan.md   이론·가설, 실험 계획 (사람이 쓰는 문서)
 docs/FINAL.md                      최종 문서 (최종 방법 v3.0만, 발표 순서)
 docs/FINAL_APPENDIX.md             FINAL 부록 (판 이력, 본문에서 뺀 문단, 옛 MAIN에서 옮긴 11절, 옛 절 → 새 위치)
 docs/EXPERIMENTS.md                모든 실험의 한 줄 색인
 docs/REFERENCES.md                 참고문헌
-docs/PRINCIPLE.md                  동결: v2.6까지의 이론 부록
 docs/HISTORY.md                    진행 기록, 2부 초기 틀과 ST01–ST16 결과, 옛 보고 초안
-docs/PHENOMENA.md                  현상·원리 종합 (1부 E 실험 + 10절 2부)
 docs/reading/                      논문 정독 노트
 docs/archive/                      합친 옛 문서 (판 2.6 결정 기록, 작업지시서, 안내 README.md)
   MAIN_v2.6.md                     보관: v2.6까지의 종합 문서 (옛 docs/MAIN.md; 판 2.5, 빈칸 점검, 옛 실험 색인)
+  PRINCIPLE.md, PHENOMENA.md       보관: 동결된 이론 부록, 1부 현상 종합 (옛 docs/; 2026-12-14)
+  Principals.md, Research_Plan.md  보관: 처음의 이론·가설, 실험 계획 (옛 저장소 맨 위; 2026-12-14)
 cohorts/                           모델 묶음 (make_batch1.py → batch1.csv, 58개)
 src/qcbobs/                        공용 코드
   env.py        Data·MVD 경로, MVD 커밋 고정, TF32 끔
@@ -83,7 +79,7 @@ touch runs/E01_<날짜>_001/STOP      # 지금 작업을 끝내고 멈춤
 - 작업자는 매 작업 전에 GPU에 (필요량 + 1,024 MiB)가 비어 있는지 확인합니다. MVD 서버 규칙입니다.
 - 결과는 작업마다 파일 하나로 원자적으로 씁니다. 같은 run을 다시 띄우면 남은 작업만 돕니다.
 
-## 규칙 (Research_Plan "지킬 규칙")
+## 규칙 (처음 실험 계획서 docs/archive/Research_Plan.md의 "지킬 규칙")
 
 - 돌리기 전에 `prediction.md`를 쓰고 커밋합니다.
 - 네 집단을 항상 함께 넣습니다: QCB, 가벼운 설정의 정상, 표준 설정의 정상, 독 없는 대조군.

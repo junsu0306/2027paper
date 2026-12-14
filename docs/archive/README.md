@@ -1,13 +1,18 @@
 # 보관 문서 (다른 문서에 합친 것)
 
-작성 2026-12-07T08:51Z, 2026-12-11T04:21Z에 MAIN 보관을 더함. 아래 문서들의 내용은 지금 문서에 합쳐져 있습니다. 출처와 결정 과정을 볼 때만 여기를 봅니다.
+작성 2026-12-07T08:51Z, 2026-12-11T04:21Z에 MAIN 보관을 더함. 2026-12-14에 PRINCIPLE·PHENOMENA·Principals·Research_Plan 보관을 더함(사용자: "꼭 필요한것 만 남기고 싶어서"). 아래 문서들의 내용은 지금 문서에 합쳐져 있습니다. 출처와 결정 과정을 볼 때만 여기를 봅니다.
 
 | 파일 | 무엇 | 어디에 합쳤나 |
 |---|---|---|
 | `MAIN_v2.6.md` | v2.6 종합 문서(옛 `docs/MAIN.md`; 2026-12-01 통합, 12-09 동결, 12-11 보관) | 아직 쓰이는 부분 → [FINAL.md](../FINAL.md) 11절: 13절 교수님 지적별 대응과 관련 연구 → 11.1(13.1의 범위 문장 안 A → FINAL 9.1), 11절 주장–근거 표 → 11.2, 8절 틀린 예측 → 11.3, 12절 빈칸 점검 → 11.4, 9절의 오경보–선행연구 표 → 11.5, 4.6절의 K 편향·M_p → 11.5.1, 7.8절 표적 클래스 의존 → 11.6, 6.7.3–6.7.4절 위협 모델 문장·데이터셋별 보고 → 11.7, 5절 네 고리 → 11.8, 부록 A 그림 후보 → 11.9, 부록 B 용어집 → 11.10(FINAL 10.2에 없는 항목), 부록 C 정상 점수의 데이터셋 의존 → 11.11. 14절 실험 색인 → [EXPERIMENTS.md](../EXPERIMENTS.md). 나머지(0–4절, 6.1–6.7.2, 6.7.5–6.9, 7.1–7.7, 7.9, 9.1–9.2, 10절)는 v2.7–v2.9의 FINAL 1–10절로 바뀌었거나 PRINCIPLE·PHENOMENA에 정본이 있어 이 보관본에만 둡니다 |
 | `REVISION_2.6.md` | 판 2.6 결정 기록(2026-12-06–07) | 1–5절(정의, 지위·번호, 용어, 완전성 범위, 공식 수치) → PRINCIPLE 판 2.6, MAIN 2·4절(보관본). 6절(ST23 전에 정할 것) → MAIN 6.8절(보관본). 8절(판정 규칙 개정) → MAIN 6.7절(보관본; 12-07 당시 정본). 현재 규칙: FINAL 5.6, 7.3(6.7.3–6.7.4는 FINAL 11.7) |
 | `QCB_원리정리_작업지시서.md` | 원리 정리 작업지시서(작업 1–10; 사용자 문서라 본문은 고치지 않음) | 작업 1–8: PRINCIPLE·PHENOMENA·MAIN 판 2.6 1차 반영(5f429f4), 계산은 ST24(`experiments/ST24_principle_checks/`). 작업 9(ST21 반영): MAIN 7.9절(보관본)과 주장 C18(FINAL 11.2.3). 작업 10(발표 구성): 일부만 FINAL(발표 순서, 0–2절)과 MAIN 12절(빈칸 점검, FINAL 11.4)에 들어감. 지시서 안의 "MAIN.md"는 지금 `MAIN_v2.6.md`입니다 |
+| `PRINCIPLE.md` | 차분 원리 이론 부록(판 2.6, 12-09 동결; 옛 `docs/PRINCIPLE.md`, 2026-12-14 보관) | 최종 방법의 원리·근거 → [FINAL.md](../FINAL.md) 0·3·5·6절. 정의·증명·완전성 명제·범위 표(13.3)는 이 보관본에만 있고 FINAL이 가리킵니다 |
+| `PHENOMENA.md` | 1부 현상 종합(E01–E27)과 2부 초기 정리(12-08 동결; 옛 `docs/PHENOMENA.md`, 2026-12-14 보관) | 현상 → FINAL 2·6절, 실험별 수치 → 각 `experiments/<실험>/analysis.md`, 색인 → [EXPERIMENTS.md](../EXPERIMENTS.md) |
+| `Principals.md` | 처음의 이론·가설 A–I(사용자 문서, 11-24; 옛 저장소 맨 위, 2026-12-14 보관) | 가설별 판정 → FINAL 0·2절과 HISTORY. 원문은 고치지 않음(링크 경로만 고침) |
+| `Research_Plan.md` | 처음의 실험 계획 0–8(사용자 문서, 11-24; 옛 저장소 맨 위, 2026-12-14 보관) | 실험 상태 → EXPERIMENTS.md, 지킬 규칙 → README "규칙" 절. 원문은 고치지 않음(링크 경로만 고침) |
 
+- **2026-12-14 이동:** `docs/PRINCIPLE.md` → `docs/archive/PRINCIPLE.md`, `docs/PHENOMENA.md` → `docs/archive/PHENOMENA.md`, `Principals.md` → `docs/archive/Principals.md`, `Research_Plan.md` → `docs/archive/Research_Plan.md`. 옮긴 파일 안의 상대 링크는 새 위치에 맞게 경로만 고쳤습니다(본문은 그대로). 실험 기록(prediction·analysis·LOG·exp.py docstring 등, 13개 파일)에 남은 옛 경로와 "PRINCIPLE n절"·"PHENOMENA n절"은 고치지 않습니다. 위 경로로 바꿔 읽습니다.
 - 등록된 예측 문서(ST21·ST24·ST25 prediction.md, A5000 P4 REQUEST.md)에 남아 있는 `docs/REVISION_2.6.md`는 이제 `docs/archive/REVISION_2.6.md`입니다. 그 8절은 MAIN 6.7절(보관본)과 같은 내용입니다.
 - 2026-12-07 이전에 합쳐 지운 문서(보강 자료, 추가 작업지시서, BRIEF·CLAIMS·REPORT·PROGRESS·STAGED)는 git 기록에 있습니다(예: 보강 자료 914a6c4).
 - 사용자 SPD 문턱 정리(`SPD_임계값_정리_1207.md`)는 읽기 노트라 `docs/reading/2026-12-07_spd_threshold_protocol.md`로 옮겼습니다.

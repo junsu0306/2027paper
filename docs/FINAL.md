@@ -6,7 +6,7 @@
   - 날짜별 기록은 `docs/HISTORY.md`, 모든 실험의 한 줄 색인은 `docs/EXPERIMENTS.md`에 있습니다.
 - 결정의 작업 기록(판정 규칙, 수치, 버린 대안)은 `experiments/ST27_final_pipeline/`의 `prediction_*.md`·`analysis_*.md`·`LOG.md`에 있습니다. 이 문서는 그 결과만 씁니다.
   - 최종 측정의 등록은 `prediction_final_v3.md`, 기존 탐지기 비교의 등록은 `prediction_final.md`입니다. 최종 측정의 등록에는 결과를 읽기 전에 더한 덧붙임 셋이 있습니다: **덧붙임 A**(7절: 은행 밖 정상 87개, 시드만 바꾼 재측정 60개, 분석 보완), **덧붙임 B**(8절: TinyImageNet 칸), **덧붙임 C**(9절: A5000 P6에서 받은 32×32 보충 QCB 4개).
-- PRINCIPLE.md(정의, 증명, 완전성 명제)는 이론 부록으로 그대로 둡니다. 옛 종합 문서 MAIN은 `docs/archive/MAIN_v2.6.md`에 보관했습니다.
+- 이론 부록 PRINCIPLE.md(정의, 증명, 완전성 명제)와 현상 기록 PHENOMENA.md는 동결 문서로 [docs/archive/](archive/README.md)에 보관했습니다(2026-12-14). 옛 종합 문서 MAIN은 `docs/archive/MAIN_v2.6.md`입니다.
 - **쓰는 원칙**
   - 단계마다 같은 틀로 씁니다: 이 단계가 하는 일 → 왜 이 선택인가(원리, 근거 실험, 버린 대안) → 남는 가정과 한계.
   - 근거 실험이 최종 방법과 다른 설정에서 잰 것이면 "다른 설정(예: 입력 예산 β .10)에서 잰 근거"라고만 적습니다.
@@ -346,7 +346,7 @@
 
 ### 3.5 가장 가까운 선행연구
 
-- QCB를 정의한 선행연구(Tian, Ma, QuEST의 행동 정의, EFRAP의 용어)와 우리 정의의 위치는 PRINCIPLE 1.5절에 있습니다. 서지는 [REFERENCES.md](REFERENCES.md)에 있습니다. 아래는 FINAL_APPENDIX C의 11.1.2를 최종 방법 기준으로 줄인 것입니다.
+- QCB를 정의한 선행연구(Tian, Ma, QuEST의 행동 정의, EFRAP의 용어)와 우리 정의의 위치는 [PRINCIPLE 1.5절](archive/PRINCIPLE.md)(보관본)에 있습니다. 서지는 [REFERENCES.md](REFERENCES.md)에 있습니다. 아래는 FINAL_APPENDIX C의 11.1.2를 최종 방법 기준으로 줄인 것입니다.
 - **FP와 양자화판을 가르는 입력 생성:** DIVA(MLSys 2022)는 FP는 맞히고 배포판만 틀리게 하는 공격 입력을 만듭니다. DiffChaser(IJCAI 2019), DFLARE(TOSEM 2023), DiverGet(EMSE 2022)은 FP와 양자화판의 불일치 입력을 찾는 시험 도구입니다. 모두 배포판을 알고, 입력마다 아무 불일치나 찾으며, 탐지·판정 규칙이 없습니다.
 - **QCB 전용 방어:** EFRAP(CVPR 2024)과 LAC(ICML 2024)는 배포를 알고 안전한 양자화 모델을 돌려주는 제거 방법입니다. LAC는 BN 통계를 쓴다는 점에서 우리 상태 N과 같은 곳을 봅니다. QVEC, ReQOR, paired audit은 arXiv에만 있어 관련 연구로만 인용하고 비교 기준선에 넣지 않습니다. paired audit(LLM 어댑터)은 FP와 Q에 라벨 있는 프로브를 넣는 차분 탐지의 가장 가까운 선례이지만, 배포를 알고 입력을 만들지 않습니다.
 - **정리:** "FP 모델만 받아서, 배포를 모르는 상태에서, QCB인지 판정"하는 탐지 논문은 2026-12-07 조사에서 찾지 못했습니다. 이것을 새로움의 근거로 쓰되 "찾지 못했다"로 씁니다.
@@ -875,7 +875,7 @@ F, 라벨 없는 이미지 2,000장 (탐색 cal[0:500] / 고르기 cal[500:1000]
   - 표본별 트리거, 암호식 핵심, 분포 이동;
   - BN 없는 구조;
   - ImageNet 미세조정 정상.
-- 범위 표(안 B)는 PRINCIPLE 13.3절에 있습니다.
+- 범위 표(안 B)는 [PRINCIPLE 13.3절](archive/PRINCIPLE.md)(보관본)에 있습니다.
 
 ### 9.2 한계
 
@@ -926,7 +926,7 @@ F, 라벨 없는 이미지 2,000장 (탐색 cal[0:500] / 고르기 cal[500:1000]
 | ST25 | 앞선 등록 시험(정상 참조 은행), 4비트 결합 사각지대 진단 1–4b | experiments/ST25_reference_bank |
 | ST26 | 지름길 현상 등록 시험 | experiments/ST26_shortcut_phenomenon |
 | ST27 | 설계 결정(D1–D6), 최종 방법의 시험(SP2–U2, LS1, PR1), T8 진단(DV1, G4, G5)과 최종 측정. E1 켜짐 지도, E1b 분해, E3 선별, E4 탐색 β·점수, E5 짝 dropout·latent 파일럿, M1 스위치 깊이 대 탐침, BN1 BN 재추정 잡음 곡선, A1 N·Bfp 절제, B1 기존 탐지기 | experiments/ST27_final_pipeline |
-| E·ST01–ST15 | 1부 현상과 2부 초기 | PHENOMENA.md, HISTORY.md, 모든 실험의 색인 `docs/EXPERIMENTS.md`(옛 MAIN 14절 색인은 보관본 [archive/MAIN_v2.6.md](archive/MAIN_v2.6.md)) |
+| E·ST01–ST15 | 1부 현상과 2부 초기 | [archive/PHENOMENA.md](archive/PHENOMENA.md)(보관본), HISTORY.md, 모든 실험의 색인 `docs/EXPERIMENTS.md`(옛 MAIN 14절 색인은 보관본 [archive/MAIN_v2.6.md](archive/MAIN_v2.6.md)) |
 
 ### 10.2 용어
 

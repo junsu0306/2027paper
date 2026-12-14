@@ -2,7 +2,7 @@
 
 - 작성: 2026-12-07 (판 2.6 1차와 함께, 2026-12-07T04:59Z).
 - 근거: 보강 자료(2026-12-07, 커밋 914a6c4; 반영 뒤 삭제) 9절의 목록, 2026-12-07 서지 확인([`reading/2026-12-07_bibliography_check.md`](reading/2026-12-07_bibliography_check.md): 학회·학술지 페이지, arXiv 페이지), MAIN 13.2절에 이미 있던 서지.
-- [FINAL.md](FINAL.md), [PRINCIPLE.md](PRINCIPLE.md), [PHENOMENA.md](PHENOMENA.md)와 보관본 [MAIN_v2.6.md](archive/MAIN_v2.6.md)(옛 `docs/MAIN.md`)의 논문 이름은 이 목록을 가리킵니다. 옛 MAIN의 절(예: "MAIN 13.2절")은 그 보관본의 절이고, 아직 쓰이는 부분은 FINAL 11절에 있습니다.
+- [FINAL.md](FINAL.md), [PRINCIPLE.md](archive/PRINCIPLE.md), [PHENOMENA.md](archive/PHENOMENA.md)와 보관본 [MAIN_v2.6.md](archive/MAIN_v2.6.md)(옛 `docs/MAIN.md`)의 논문 이름은 이 목록을 가리킵니다. 옛 MAIN의 절(예: "MAIN 13.2절")은 그 보관본의 절이고, 아직 쓰이는 부분은 FINAL 11절에 있습니다.
 - **심사 열의 뜻**
   - 학회 / 학술지: 심사를 거쳐 실린 것
   - 워크숍: 본 학회가 아니라 워크숍 발표만 확인된 것

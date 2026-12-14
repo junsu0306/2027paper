@@ -3385,3 +3385,5 @@
 - 2026-12-14T05:17:38.974721+00:00 — P6 upload cpu_SHARED19_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-14T05:17:49.532733+00:00 — P6 uploaded and remotely verified cpu_SHARED19_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001: 7 files.
+
+- 2026-12-14T05:18:48.839376+00:00 — P6 uploaded and remotely verified registration_plan_v19: 178 files.

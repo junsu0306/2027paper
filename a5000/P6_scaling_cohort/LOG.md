@@ -3373,3 +3373,5 @@
 - 2026-12-14T05:17:09.740414+00:00 — v19 CPU PASS P6-RTQ4-tiny-quanti4-s1: 
 
 - 2026-12-14T05:17:09.786271+00:00 — v19 CPU qualification PASS:both native64 QuANTI dispatches and negative resource/priority tests; copied helper matches registered controller helper. Existing v18 arithmetic qualification retained by exact training-file hashes. New GPU smoke gates remain mandatory.
+
+- 2026-12-14T05:17:27.698455+00:00 — P6 upload cpu_SHARED19_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001 attempt 1 started.

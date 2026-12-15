@@ -1071,3 +1071,10 @@
   - Raw-max alarm position for QCBs: b1 30, d0 11, b3 3, b2 2, b4 2. Each position alone: d0 47, b1 47, b2 38, b3 34, b4 19.
   - Earlier final method on the same models: QCB 43/48 (42 with the target), QAT 0/16, control 1/4, held-out 1/15, bank 4/100. Now detected and earlier missed 5; the reverse 0.
   - Speed: 557 s per CIFAR-100 ResNet18 model, 331 s per CIFAR-100 VGG16-BN model (78 rows so far).
+- 2026-12-15T15:16Z: FE progress 419/1,160 32×32 rows at the 15:11Z watchdog check (CIFAR-100 VGG16-BN complete, 179 rows; GTSRB ResNet18 58/206 at 361 s per model; 5 workers, no error line, disk 268 GB). User asked for progress; descriptive look at CIFAR-100 VGG16-BN (scratchpad fe_interim_cell.py, fe_interim_miss.py; nothing written), no verdict. This is the cell named as the F2 risk in prediction_FE.md.
+  - Bank leave-one-out 5/100, all at b5 (class 61 in 4). Bank 95th percentile per position: d0 .200, b1 .310, b2 .358, b3 .196, b4 .152, b5 .448; of the raw-max score .448 (set by b5, the loudest position on normals; b5 median .321).
+  - QCB 32/39 (AUROC .943), 29 with the target by the raw-max class, 32/32 by the rank-max class (5 where raw-max is not, 0 the other way); 4-bit 17/23. QAT 2/22, control 2/4, held-out 2/14; the normal-side alarms are at b5 except one control at b2.
+  - The 7 misses: QuEST family 6 (QuEST W4A4 3, QuEST-8 1, QuEST IAO-W4A4 2) and Ma W4A4-EFRAP 1, raw-max .31–.45 below the .448 threshold. Their peak sits at d0–b2 above that position's own 95th percentile, with the target in 4 of 7.
+  - Rank-max over the same positions: QCB 34/39, bank 0/100, QAT 0/22, control 1/4, held-out 0/14 (ties at the top of the max-rank make it conservative in this cell).
+  - Earlier final method on the same models: QCB 32/39 (31 with the target; 3 now-only, 3 earlier-only), QAT 1/22, control 1/4, held-out 1/14, bank 4/100.
+  - The method stays frozen; these numbers enter the pooled analysis after FE.

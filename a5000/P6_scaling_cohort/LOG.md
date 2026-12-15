@@ -3451,3 +3451,5 @@
 - 2026-12-15T03:47:34.955806+00:00 — P6 upload registration_plan_v20 attempt 1 started.
 
 - 2026-12-15T03:49:04.174180+00:00 — P6 uploaded and remotely verified registration_plan_v20: 190 files.
+
+- 2026-12-15T03:50:25.543605+00:00 — v20 registration verified:190 matching files,0 differences. Prepared host LIVE_TIMER_REQUEST_v20 for8 exact PID/start identities. Reloading supervisor PID1732889 only; all8 GPU workers and uploader preserved. Already-running36h alarms remain unmodified until host receipts exist.

@@ -3455,3 +3455,5 @@
 - 2026-12-15T03:50:25.543605+00:00 — v20 registration verified:190 matching files,0 differences. Prepared host LIVE_TIMER_REQUEST_v20 for8 exact PID/start identities. Reloading supervisor PID1732889 only; all8 GPU workers and uploader preserved. Already-running36h alarms remain unmodified until host receipts exist.
 
 - 2026-12-15T03:50:31.628851+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-15T03:51:31.828443+00:00 — P6 supervisor started PID=2260612; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

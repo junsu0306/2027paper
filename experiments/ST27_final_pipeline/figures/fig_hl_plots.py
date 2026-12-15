@@ -70,10 +70,11 @@ def features():
             moved = m & (PS == c) & (PF == Yt) & (Yt != c)
             broke = m & (PF != Yt)
             stay = m & ~moved & ~broke
-            ax.scatter(Z[:, 0], Z[:, 1], s=3, color="#f1f1f1", lw=0, zorder=1)
-            ax.scatter(Z[stay, 0], Z[stay, 1], s=5, color="#bdbdbd", lw=0, zorder=2, label="no change")
-            ax.scatter(Z[broke, 0], Z[broke, 1], s=7, marker="x", color=INK2, lw=.5, zorder=3, label="F's answer changed too")
-            ax.scatter(Z[moved, 0], Z[moved, 1], s=7, color=ORANGE, lw=0, zorder=4, label="only S moved to the probed class")
+            clean = T == 0
+            ax.scatter(Z[clean, 0], Z[clean, 1], s=4, color="#e3eefb", lw=0, zorder=1, label="clean images (no probe)")
+            ax.scatter(Z[stay, 0], Z[stay, 1], s=9, facecolor="none", edgecolor="#a8a8a8", lw=.5, zorder=2, label="probed: nothing changed")
+            ax.scatter(Z[broke, 0], Z[broke, 1], s=9, marker="x", color="#505050", lw=.6, zorder=3, label="probed: F's answer changed too")
+            ax.scatter(Z[moved, 0], Z[moved, 1], s=9, color=ORANGE, lw=0, zorder=4, label="probed: only S moved to the probed class")
             n_ = int((m & (Yt != c)).sum())
             role = ("target" if key == "qcb" else "top class") if j == 0 else "other class"
             ax.set_title(f"probe → class {c} ({role})\nonly S moved {moved.sum() / n_:.0%},  F kept {(m & ~broke).sum() / m.sum():.0%}",
@@ -84,7 +85,7 @@ def features():
             if j == 0:
                 ax.set_ylabel(name, fontsize=8.5, fontweight="bold", color=ORANGE if key == "qcb" else INK2)
     h, l = axs[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=3, fontsize=6.8, frameon=False, markerscale=2.2, bbox_to_anchor=(.5, -.005))
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=6.6, frameon=False, markerscale=2.0, bbox_to_anchor=(.5, -.005), handletextpad=.3, columnspacing=1.2)
     fig.suptitle("Deployed model's features (t-SNE) on the same 500 images, one probe per class (ε = .25)", fontsize=9, x=.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, .05, 1, .96))
     fig.savefig(OUT / "fig_features.png", bbox_inches="tight"); fig.savefig(OUT / "fig_features.pdf", bbox_inches="tight"); plt.close(fig)
@@ -111,18 +112,19 @@ def positions():
             ax.axhline(base, color=GRID, lw=.6, zorder=0)
             med = float(np.median(g))
             ax.plot([0, 199], [base + med] * 2, color=INK2, lw=.6, ls=(0, (2, 2)), zorder=2 * i + 1)
-            if tgt is not None:
-                ax.plot([tgt], [base + g[tgt]], marker="o", color=ORANGE, markersize=4.5, zorder=20)
-                ax.text(tgt + 4, base + g[tgt], f"{np.array(X[k]['per']['N'][d]['rank'])[tgt]:.2f}", ha="left", va="center", fontsize=6.3, color=ORANGE)
+
+        if tgt is not None:
+            ax.axvspan(tgt - 2.2, tgt + 2.2, color=ORANGE, alpha=.16, lw=0, zorder=-1)
+            ax.text(tgt, (len(pos) - 1) * off + .2, f"target\n(class {tgt})", ha="center", va="bottom", fontsize=6.4, color=ORANGE)
         ax.set_yticks([(len(pos) - 1 - i) * off for i in range(len(pos))]); ax.set_yticklabels(names, fontsize=7)
-        ax.set_xlim(0, 216); ax.set_ylim(-.05, (len(pos) - 1) * off + .25)
+        ax.set_xlim(0, 199); ax.set_ylim(-.05, (len(pos) - 1) * off + .42)
         ax.set_xlabel("class index (200 classes, one probe each)", fontsize=6.8)
         ax.tick_params(axis="x", labelsize=6); ax.tick_params(axis="y", length=0)
         for s in ("top", "right", "left"):
             ax.spines[s].set_visible(False)
         ax.set_title(ttl, fontsize=7.6, color=INK, loc="left")
-    axs[0].annotate("the target stands alone at layer1 out;\ndeeper, the other classes rise (noise floor)", xy=(188, 3 * off + .36),
-                    xytext=(40, 3 * off + .30), fontsize=6.5, color=INK, arrowprops=dict(arrowstyle="-", color=INK2, lw=.7))
+    axs[0].text(8, 3 * off + .30, "layer1 out: the target alone (.37; every other class ≤ .03)", fontsize=6.5, color=INK)
+    axs[0].text(8, 1 * off + .43, "deeper: the other classes rise and bury it", fontsize=6.5, color=INK)
     fig.suptitle("Where the switch is visible: gain of every class at every position (TinyImageNet ResNet18, state N; dashed: median)",
                  fontsize=8.4, x=.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, 0, 1, .95))

@@ -11,6 +11,7 @@ import threading
 import json
 from pathlib import Path
 from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib, campaign_deadline, target_for_slot
+from runtime_limits import initial_alarm_seconds
 
 
 def main():
@@ -29,7 +30,7 @@ def main():
     def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
     signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGALRM,interrupt)
     deadline=campaign_deadline(run,campaign)
-    wall_s=min(3600 if args.smoke else 36*3600,max(1,int(deadline-time.time())))
+    wall_s=initial_alarm_seconds(run,campaign,args.smoke)
     signal.alarm(wall_s)
     try:
         assert os.environ.get('CUDA_VISIBLE_DEVICES') in ('0','1','2','3')

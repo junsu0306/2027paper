@@ -262,7 +262,8 @@ def main():
             import capacity
             capacity.observe(run,plan,active)
             for m in active:
-                elapsed=time.time()-datetime.datetime.fromisoformat(m['utc']).timestamp();limit=3600 if m['smoke'] else 36*3600
+                from runtime_limits import attempt_limit_seconds
+                elapsed=time.time()-datetime.datetime.fromisoformat(m['utc']).timestamp();limit=attempt_limit_seconds(plan,m['smoke'])
                 if elapsed>limit+120 and live(m):
                     event(f"Hard timeout fallback for P6-owned process group {m['pid']} ({m['slot']['slot_id']}).")
                     os.killpg(m['pid'],signal.SIGKILL)

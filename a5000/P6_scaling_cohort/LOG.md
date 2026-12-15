@@ -3457,3 +3457,5 @@
 - 2026-12-15T03:50:31.628851+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-15T03:51:31.828443+00:00 — P6 supervisor started PID=2260612; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-15T03:51:33.753952+00:00 — v20 controller active PID=2260612:1500workerh,new deadline2026-12-19 11:01UTC,72h for new full attempts/supervisor fallback. All8 running worker PIDs preserved; their original SIGALRM values remain unchanged pending host update. New admissions resumed.

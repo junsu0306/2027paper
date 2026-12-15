@@ -143,7 +143,7 @@ def pipeline():
     fig = plt.figure(figsize=(7.2, 3.0))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
     X0 = [.01, .205, .40, .615, .815]; W = [.175, .175, .195, .18, .175]
-    titles = ["① Deployment\ncandidates (127)", "② Keep 5 states\n(one per component)", "③ Same probe at the input\nand every stage boundary",
+    titles = ["① Deployment\ncandidates (127)", "② Keep 5 states (weights 2,\nactivations 1, BN 2)", "③ Same probe at the input\nand every stage boundary",
               "④ Score per position\n(target class contrast)", "⑤ One score: the max,\nvs the normal bank"]
     for i in range(5):
         box(ax, X0[i], .1, W[i], .74, "#fbfbfb", GRID)

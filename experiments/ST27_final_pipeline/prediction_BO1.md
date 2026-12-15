@@ -90,3 +90,8 @@ Written 2026-12-15T03:40Z, before any BO1 row. Design models only. v3.0 stays fr
 ## Note 2026-12-15T04:28Z (operation only; no part-S row existed; predictions unchanged)
 - The 5 part-S workers at cap .25 hit CUDA out of memory on their first jobs (TinyImageNet QCBs, 04:22–04:26Z; 2.59 GB allocated). The smoke test had used a 32×32 model with 4 states. No screen row was written.
 - Their 5 claims were removed by name, and the workers restarted at cap .40 (part E at .30 beside them; about 8 GB per GPU, ≥ 1 GB free). Code and settings unchanged.
+
+## Note 2026-12-15T04:51Z (BO1 stopped by the user; not judged)
+- User (2026-12-15): "지금 예산 탐색을하는데 너무 많은 시간과 노력을 쏟는것 같은데 좀 더 간소화해서 못해? 일단 하나의 방법론으로 확정하고 다돌려보는게 우선인것 같아서".
+- All 10 workers stopped at 04:49Z. Kept: part E 13 rows per ε (CIFAR-10 ResNet18 PlainCE normals only), part S no row. No prediction is judged; the tables are not read.
+- Kept from the smoke tests: with cuDNN deterministic, two runs of the screen (one QCB, 4 states) and two runs of the XB probe (one CIFAR-10 QCB, smoke steps) were identical.

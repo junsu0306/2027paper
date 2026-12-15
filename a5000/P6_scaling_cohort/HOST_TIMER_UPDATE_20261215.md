@@ -13,4 +13,6 @@ sudo python3 /tmp/p6_extend_live_timers.py --container 0560e226972e --run /works
 
 성공하면 작업마다 `LIVE_ALARM_EXTENDED`를 출력하고 해당 attempt 디렉터리에 `LIVE_ALARM_EXTENDED_v20.json`을 남긴다. 이 영수증이 있어야 기존 작업의 연장을 완료했다고 본다. 부분 성공 뒤 재실행하면 이미 확인된 같은 PID/start 영수증은 다시 적용하지 않는다. 대상 작업이 이미 종료됐거나 PID가 달라졌으면 안전하게 중단하므로 새 대상 목록을 준비해야 한다.
 
+범위는 프로세스의 전체 실행 alarm이다. 이미 실행 중인 trainer 내부의 단계별 wall allowance는 이 도구로 바꾸지 않는다. QuANTI의 root/paired 각 단계에는 기존36시간 검사가 남는다. 현재 관측에서 가장 느린 paired50에폭은 약34시간으로 추정되지만 공유 속도가 더 떨어지면 이 내부 제한도 문제가 될 수 있다. 새 v20 시도는 처음부터72시간을 전달받는다.
+
 위 명령 자체는 이 보고 시점에 호스트에서 실행되지 않았다. 로컬 CPU 검증과 PID 일치/불일치3검사는 통과했고, 컨테이너에서의 실제 작업 attach는 거부되어 그대로 보존됐다.

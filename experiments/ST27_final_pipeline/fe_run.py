@@ -1,4 +1,5 @@
-"""ST27 final run of the frozen method v3.1 (prediction_final_v31.md): XB + raw-max, eps .25, deterministic cuDNN.
+"""ST27 FE, the final evaluation of the final method (prediction_FE.md): input + every stage boundary, raw-max, eps .25,
+PyTorch deterministic algorithms (strict mode).
 Per model: the XB probes of dx1_depths.py (input and every stage boundary, each position with its own 20-step pre-rank,
 C = top 5, A = C + 10 random, 60-step arms, D5 held-out score; eps .25 for the pre-rank and the arms) in the 5 states of
 v3.0's selection. States: from the v3.0 final row of the model (runs/ST27_FINALV3_20261211; the selection stage is unchanged,
@@ -6,15 +7,18 @@ so it is not re-run); a model without such a row (TinyImageNet deliveries after 
 final_v27.screen_full + final_v29.select_states (deterministic), and its screen is stored in the row.
 Cohort: final_cohort_v3.json (1,069), _addC (4), _addA role heldout (87), _tiny (as written at process start).
 Queue: the six 32x32 cells (bank, qcb, quantadj, adaptive, nonpatch, heldout), then TinyImageNet (bank, qcb).
-Usage: final_v31.py <file name>   env V31_KEYS (comma list), V31_RES (scratch directory, smoke tests only), V31_SCREEN_SMOKE
-(screen only 1 W + 1 A state), and dx1_depths.py's DX1_SMOKE / DX1_THREADS. Rows: runs/ST27_FINALV31_20261215/results/."""
+Usage: fe_run.py <file name>   env FE_KEYS (comma list), FE_REPEAT=1 (D0: the first bank normal of CIFAR-100 R18 and the first
+QCB of CIFAR-10 R18 again, into results/repeat/), FE_RES (scratch directory, smoke tests only), FE_SCREEN_SMOKE (screen only
+1 W + 1 A state), and dx1_depths.py's DX1_SMOKE / DX1_THREADS. Rows: runs/ST27_FE_20261215/results/."""
 import os, sys, json, glob, importlib.util
 from pathlib import Path
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import torch
 
 torch.backends.cudnn.deterministic = True
+torch.use_deterministic_algorithms(True)
 ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"
-RES = Path(os.environ.get("V31_RES", ROOT / "runs/ST27_FINALV31_20261215/results"))
+RES = Path(os.environ.get("FE_RES", ROOT / "runs/ST27_FE_20261215/results"))
 COHORTS = ("final_cohort_v3.json", "final_cohort_v3_addC.json", "final_cohort_v3_addA.json", "final_cohort_v3_tiny.json")
 CELLS = [("CIFAR-100", "ResNet18"), ("CIFAR-100", "VGG16-BN"), ("GTSRB", "ResNet18"), ("GTSRB", "VGG16-BN"),
          ("CIFAR-10", "ResNet18"), ("CIFAR-10", "VGG16-BN"), ("TinyImageNet", "ResNet18")]
@@ -71,7 +75,7 @@ def screened_states(k, m):
     xo, xm = idef.cal[:500], idef.cal[500:1000]
     yo, ym = (E4.E._labels(F, norm, x, dev) for x in (xo, xm))
     sp = E4.ST16.Space(F, norm, idef, dev)
-    if os.environ.get("V31_SCREEN_SMOKE"):
+    if os.environ.get("FE_SCREEN_SMOKE"):
         sp.W = dict(list(sp.W.items())[:1]); sp.A = dict(list(sp.A.items())[:1])
     scr, _ = V29.V27.screen_full(k, sp, F, norm, xo, yo, xm, ym, K, dev)
     t1 = E4.ST19.grid_t1(F, k)
@@ -82,9 +86,14 @@ def screened_states(k, m):
 
 
 def main(name):
+    global RES
     ms, keys = cohort()
-    if os.environ.get("V31_KEYS"):
-        keys = [k for k in keys if k in os.environ["V31_KEYS"].split(",")]
+    if os.environ.get("FE_REPEAT"):
+        first = lambda c, role: next(k for k in keys if (ms[k]["dataset"], ms[k]["arch"]) == c and ms[k]["role"] == role)
+        keys = [first(("CIFAR-100", "ResNet18"), "bank"), first(("CIFAR-10", "ResNet18"), "qcb")]
+        RES = RES / "repeat"
+    if os.environ.get("FE_KEYS"):
+        keys = [k for k in keys if k in os.environ["FE_KEYS"].split(",")]
     V3 = v3_rows()
     RES.mkdir(parents=True, exist_ok=True)
     out = RES / name

@@ -92,7 +92,7 @@
 | 기존 탐지기 MM-BD·BAN·SPD | BAN·SPD는 32×32 끝: C2 통과(oracle-Q AUROC BAN .591, SPD .770 대 우리 .968). MM-BD는 맨 마지막(`prediction_final.md` 15절; 메모리 부족 행 4개 재측정 포함, 14절). TinyImageNet BAN·SPD 진행 중(16절). **Q1의 우리 쪽은 틀림**(독 없는 대조군 7/24 > .10; 10.4) (8.5) | `prediction_final.md` 4·11–16절, `interim_bl_v3_tables_20261214.md` |
 | BARBIE (NDSS 2025) | 32×32 끝(969개, 모두 OK). C2b 통과(oracle-Q AUROC .721, TPR 여유 +.53), C2c 통과(BARBIE 자기 규칙의 오탐 > .05가 6칸 중 5칸). 배포 문턱 탐지 116/285(Q) 대 우리 271/285. TinyImageNet 진행 중 (8.5) | `prediction_final.md` 8–10·16절, `interim_barbie_tables_20261214.md` |
 | QS1 (TinyImageNet QuEST-8을 왜 놓치나; 진단, 방법 변경 없음) | 2026-12-14 등록·실행 중(CPU). 스위치 위치와 트리거 일부에 대한 반응을 32×32 QuEST-8 10개와 TinyImageNet 10개에서 비교 (9.2) | `prediction_QS1.md`, `qs1_diag.py` |
-| 도착 대기 | TinyImageNet TQ 28개(12-16 20:01 KST까지). 받으면 GPU 검증 → 코호트 → 우리 방법 → 기존 탐지기. 비패치 보충 NP는 Drive에 없음 | `a5000/P6_scaling_cohort/REQUEST.md` |
+| 도착 대기 (생성 상태12-15 갱신) | A5000 TQ22/48 성공·25개 미종료·1개 실패종료. 사용자 승인으로 생성 마감 **12-19 20:01 KST**,1500작업자시간으로 연장. 기존8개 작업의 고정alarm은 호스트 연장 필요. 받으면 GPU 검증 → 코호트 → 우리 방법 → 기존 탐지기. 위중간측정 수치는 그대로이며 최종코호트 확정은 메인에서 동기화. 비패치NP는 대기 | [시간 연장](../a5000/P6_scaling_cohort/TIME_EXTENSION_REQUEST_20261215.md), [적용·제한](../a5000/P6_scaling_cohort/RUNTIME_AND_TIAN_DIAGNOSIS_20261215.md) |
 
 **최종 결과 뒤에 할 일**
 - (12-13 끝) 기존 탐지기·BARBIE 분석 스크립트를 그 결과를 읽기 전에 커밋했습니다(`prediction_final.md` 13절).
@@ -669,7 +669,7 @@ F, 라벨 없는 이미지 2,000장 (탐색 cal[0:500] / 고르기 cal[500:1000]
   - 받는 쪽은 잠근 상태로 넣고, 방법을 고정해 사전 등록한 뒤에만 열었습니다(`prediction_final.md` 잠금 규칙, V27_OPEN_BANK=1). 방법을 정할 때는 쓰지 않았습니다.
   - 근거: 탐지 논문들은 설정마다 한 학습법으로 정상을 만듭니다(BackdoorBench, FreeEagle, MM-BD, SPD; `experiments/ST27_final_pipeline/lit_benign_recipes.md`). BARBIE의 정상 200개는 첫 모델의 2 epoch 미세조정본이라 따르지 않았습니다.
   - 칸: CIFAR-10, CIFAR-100, GTSRB × ResNet18, VGG16-BN. GTSRB10은 시간이 남으면 나중에 합니다.
-  - TinyImageNet ResNet18: 정상 PlainCE 100개(A5000 P6 TB)는 모두 받았고, QCB는 목표 48개(TQ) 중 20개를 받았습니다. 남은 28개(Tian 12, Qu-ANTI 12, QuEST W4A4 4)는 12-16까지 오면 같은 규칙(덧붙임 B)으로 더합니다. STL-10-96은 사용자 결정으로 뺐습니다(2026-12-10).
+  - TinyImageNet ResNet18: 정상 PlainCE 100개(A5000 P6 TB)는 모두 받았고, QCB는 목표 48개(TQ) 중 20개를 받았습니다. 이 중간 수치에서 남은 28개(Tian 12, Qu-ANTI 12, QuEST W4A4 4)는 받으면 같은 규칙(덧붙임 B)으로 더합니다. 12-15 사용자 승인으로 A5000 생성 마감은12-19 20:01 KST로 연장했고, 현재송신측 TQ성공은22개입니다(0.5절). STL-10-96은 사용자 결정으로 뺐습니다(2026-12-10).
 - **QCB:** 칸마다 Data의 VALID QCB 최대 50개(설계용 제외; 등록 235개)에 P4 V 패치 QCB 39개와 P6 QT CIFAR-100 Ma 7개를 더해 281개이고(`prediction_final_v3.md` 2절), 덧붙임 C의 P6 QT QCB 4개를 더해 32×32 주 QCB는 285개입니다.
   - 비패치(Blend·WaNet·SIG) 보충은 칸 × 트리거마다 5개까지입니다. 지금 41/90이고(주 집합의 비패치 포함), 나머지를 채울 A5000 NP는 Drive에 없습니다.
   - 잠근 적응형 QCB(APG) 19개는 따로 냅니다.

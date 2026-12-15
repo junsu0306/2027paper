@@ -205,6 +205,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-15T03:34Z: A5000 상태 확인: VALID140/Drive140 유지,8학습. Tian4 s1/s2 시도1 정확도 미달·Tian8 s4 시도1 ASR 미달, Tian4 시도2 진행. 공유 GPU 메모리 안정적이나 QuANTI 속도 저하로36시간 시도 상한과 잔여약105작업자시간이 병목. 가장 앞선 QuANTI는 남은 단계약5h 대 시도잔여약2.5h;8개 유지 시약13h 뒤 전체예산 소진. 한도·레시피 변경 없이 위험을 기록. [상태 보고](../a5000/P6_scaling_cohort/STATUS_20261215.md).
 
+- 2026-12-15T03:53Z: 사용자 시간 연장 승인으로 A5000 v20 활성화:1500작업자시간·12-19 20:01KST·새 시도72h,8기존작업/PID 유지. CPU55+식별3검사·등록190파일 일치. 기존36h live alarm은 권한 거부로 호스트 작업 필요(완료 영수증0). Tian4 기존150+50epoch/train약99% 대 FP54%·Q24–42%; 학습layer4가중치/배포전층가중치·활성값W4A4 범위 차이 확인. 전층경로와낮은학습률을분리비교 제안, 새레시피실행/판정기준변경없음. [보고](../a5000/P6_scaling_cohort/RUNTIME_AND_TIAN_DIAGNOSIS_20261215.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

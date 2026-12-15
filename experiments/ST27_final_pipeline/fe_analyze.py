@@ -4,7 +4,9 @@
 2. Pseudo rows (M_A = raw-max, k_A = its class, M_L = None) are written to runs/ST27_FE_20261215/pseudo/ and given to
    final_analyze_v3.main: the registered measures of the earlier final evaluation computed with this score in place of c
    (with M_L = None, final_rankmax's p is the single-score conformal p) -> fe_tables_main.md. Its verdict lines carry the
-   earlier thresholds; FE's verdicts are in fe_tables.md.
+   earlier thresholds; FE's verdicts are in fe_tables.md. Mapped for that script: its component ablations (state subsets)
+   use raw-max over positions with the state subset (fe_ablate), and its per-state "no latent arm" count becomes "no
+   stage boundary measured in that state" (pseudo per[s]["lsel"] = 1 or None).
 3. Existing detectors: final_bl_analyze_v3.main and final_barbie_analyze.main with our rows replaced by the pseudo rows
    -> fe_bl_tables.md, fe_barbie_tables.md (C2, C2b, C2c, Q1 with this score).
 4. fe_tables.md: FE's predictions (F1-F8, H1, D0, R1), rank-max over the same positions, each position alone, the
@@ -97,17 +99,32 @@ def group(m):
     return m["role"]
 
 
+FE_R = {}
+
+
+def fe_ablate(r, name):
+    """final_analyze_v3.ablate for FE: raw-max over positions with the state subset of that ablation."""
+    x = FE_R[r["model_key"]]
+    st = set(FA.ABLATIONS[name](list(x["states"])))
+    y = dict(x, per={s: v for s, v in x["per"].items() if s in st})
+    sc, kc, _ = rawmax(pos_scores(y))
+    return {"M_A": sc, "k_A": kc, "M_L": None, "k_L": None}
+
+
 def write_pseudo(R, S):
     PSEUDO.parent.mkdir(parents=True, exist_ok=True)
     with open(PSEUDO, "w") as f:
         for k, r in R.items():
             sc, kc, d = S[k]["raw"]
             f.write(json.dumps({"model_key": k, "dataset": r["dataset"], "arch": r["arch"], "kind": r.get("kind"), "target": r.get("target"),
-                                "M_A": sc, "k_A": kc, "M_L": None, "k_L": None, "s_A": d, "states": r["states"]}) + "\n")
+                                "M_A": sc, "k_A": kc, "M_L": None, "k_L": None, "s_A": d, "states": r["states"],
+                                "per": {s: {"lsel": 1 if any(b in v and not v[b].get("skipped") for b in BND[r["arch"]]) else None}
+                                        for s, v in r["per"].items()}}) + "\n")
 
 
 def run_registered_scripts():
     """Section 3: final_analyze_v3.main and the two detector scripts with our rows replaced by the pseudo rows."""
+    FA.ablate = fe_ablate
     FA.main(rows_glob=PSEUDO, out=OUT / "fe_tables_main.md", retest_glob=RES.parent / "no_retest" / "*.jsonl")
     BLV = _mod("blv3", "final_bl_analyze_v3.py")
     orig = BLV.FA.rows
@@ -127,6 +144,7 @@ def main():
     for k in ks:
         S[k]["raw"] = rawmax(S[k]["pos"])
     write_pseudo({k: R[k] for k in ks}, S)
+    FE_R.update({k: R[k] for k in ks})
     V3 = FA.rows(ROOT / "runs/ST27_FINALV3_20261211/results/*.jsonl")
     cell = lambda k: (M[k]["dataset"], M[k]["arch"])
     cells = [c for c in FA.CELLS if any(cell(k) == c for k in ks)]

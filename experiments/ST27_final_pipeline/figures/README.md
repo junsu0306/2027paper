@@ -1,21 +1,49 @@
-# 발표 그림 세트 (PoC 발표용, 2026-12-15 시작)
+# 발표 그림 (PoC 발표용)
 
-사용자 요청 (2026-12-15): "poc 발표단계라 이정도 수준을 유지해주면서 체계적으로 처음부터 우리 발표내용에 맞게 들어갈 이런 자료들을 만들어줄 수 있어?" 기준은 BAN·Clibe의 Figure 1처럼 실제 모델을 공간에서 들여다보는 수준입니다. 단순한 막대·선 그래프는 쓰지 않습니다.
+2026-12-15 사용자 요청: "poc 발표단계라 이정도 수준을 유지해주면서 체계적으로 처음부터 우리 발표내용에 맞게 들어갈 이런 자료들을 만들어줄 수 있어?", "문서와 pdf 파일만 남겨주고 내가 보기 편하도록 좀 정리해줘. 코드는 폴더 파서 따로 모아놓는다던지".
 
-순서는 FINAL 0.2의 사슬(현상 → 원리 → 방법 → 검증)을 따릅니다. 모든 그림은 영어 라벨, PNG(300 dpi)와 PDF로 저장하고, 데이터 출처와 "설계 모델"·"최종 평가" 구분을 그림 아래에 적습니다.
+- **한 번에 보기:** [`QCB_talk_figures.pdf`](QCB_talk_figures.pdf). 목차 한 쪽 뒤에 그림이 발표 순서대로 한 쪽씩 들어 있고, 쪽마다 발표 자리와 한 줄 메시지가 붙어 있습니다.
+- **순서:** FINAL 0.2의 사슬(현상 → 원리 → 방법 → 검증)을 따릅니다.
+- **데이터:** 모두 설계 모델의 실제 측정값입니다. 최종 평가(FE)의 결과 그림(11–13)은 FE가 끝난 뒤(12-17) 만듭니다.
+- **진짜 트리거:** 01과 02(그리고 10의 작은 띠)에서만 씁니다. 공격을 설명하는 용도이고, 방법은 진짜 트리거를 쓰지 않습니다.
 
-| # | 발표 자리 | 그림 | 보여 줄 것 | 데이터 | 상태 |
-|---|---|---|---|---|---|
-| 01 | 문제 | `talk_01_threat` | 같은 이미지에 트리거를 넣으면 F는 정답, 배포본은 표적 (실제 QCB, 진짜 트리거; 기제 설명용) | GPU 짧게 | 예정 |
-| 02 | 현상 1 | `talk_02_switch_map` | QCB 82개 × 배포 후보 127개의 트리거 성공률 지도. 모든 QCB가 어떤 후보에서 켜지고, 어느 후보인지는 계열마다 다름 → 후보를 열거하는 이유 | E1 | 첫 묶음 |
-| 03 | 현상 3 | `talk_03_bn_mechanisms` | BN 재추정과 활성 잡음 크기에 따른 성공률. Ma·Tian은 재추정만으로, QuEST는 잡음이 있어야 켜짐 → 상태 N·Bfp의 이유 | BN1 | 첫 묶음 |
-| 04 | 원리 1 | `talk_04_f_condition` | F 조건을 빼면 QCB 점수가 정상 수준으로 무너짐 (모델별 연결선) | ST22 | 첫 묶음 |
-| 05 | 원리 1 (직관) | `fig_landscape` | 섭동 평면 지형도: QCB는 F가 답을 지키는 구역 옆에 봉우리 | fig_hl_compute | 있음 |
-| 06 | 현상 4 (대비) | `fig_features` | 특징 공간: QCB는 표적 쪽으로만 길이 열림, 정상은 어느 쪽이든 조금씩 | fig_feat3_compute | 있음 |
-| 07 | 원리 3 (위치) | `talk_07_probe_vs_switch` | 탐침 위치 × 스위치 위치: 탐침 뒤의 스위치만 보임 | M1 | 첫 묶음 |
-| 08 | 원리 3 (위치) | `fig_positions` | T8: 표적이 layer1 출력에서만 홀로 솟고, 깊어지면 잡음에 묻힘 | DX1 | 있음 |
-| 09 | 원리 4 | `talk_09_one_score` | 위치별 정상 점수 분포와 raw-max 문턱; QCB의 자리 | DX1 (설계) → FE | 예정 |
-| 10 | 방법 | `talk_10_pipeline` | 방법 개요(실제 미니 그림을 넣은 흐름도) | 여러 행 | 예정 |
-| 11–13 | 검증 | `talk_11_scores`, `talk_12_roc`, `talk_13_summary` | 칸별 점수 분포(은행·QCB·QAT·대조군), 기존 탐지기와 ROC, 요약 | FE | FE 뒤 |
-| S1 | 보충 | `fig4_determinism` | 결정적 계산 | LOG | 있음 |
-| S2 | 보충 | `fig5_cd1_misses` | 이전 최종 방법의 놓침 원인 | CD1 | 있음 |
+## 그림 목록
+
+| # | 파일 | 발표 자리 | 한 줄 메시지 | 데이터 |
+|---|---|---|---|---|
+| 01 | [`talk_01_threat.pdf`](talk_01_threat.pdf) | 문제 | 같은 이미지에 트리거를 넣으면 F는 정답, INT8 배포본은 표적('truck'). 정상 정확도는 둘 다 .93, 트리거 성공률은 F .02 대 배포본 1.00 | CIFAR-10 ResNet18 설계 QCB 1개 (`code/talk01_compute.py`) |
+| 02 | [`talk_02_switch_map.pdf`](talk_02_switch_map.pdf) | 현상 1 | 설계 QCB 82개 × 배포 후보 127개의 켜짐 지도. 모두 어떤 후보에서는 켜지고, 어느 후보인지는 공격 계열마다 다름 → 후보를 열거하는 이유 | E1 |
+| 03 | [`talk_03_bn_mechanisms.pdf`](talk_03_bn_mechanisms.pdf) | 현상 3 | BN 재추정만으로 켜지는 계열(Tian, Ma)과 활성 잡음이 있어야 켜지는 계열(QuEST: 잡음 0에서 0 %, 잡음이 있으면 71 %) → 상태 N·Bfp의 이유 | BN1 |
+| 04 | [`talk_04_f_condition.pdf`](talk_04_f_condition.pdf) | 원리 1 | 모델마다 선 하나. F 조건을 빼면 QCB 점수가 정상 수준으로 무너짐(AUROC .990 → .732) | ST22 |
+| 05 | [`talk_05_landscape.pdf`](talk_05_landscape.pdf) | 원리 1 (직관) | 섭동 평면 지형도. QCB는 F가 답을 지키는 구역 옆에 높이 .96의 봉우리, 정상은 그 밖에 .40의 낮은 언덕 | CIFAR-10 QCB·정상 각 1개 (`code/fig_hl_compute.py`) |
+| 06 | [`talk_06_features.pdf`](talk_06_features.pdf) | 현상 4 (대비) | 특징 공간(t-SNE)에 세 방향 탐침. QCB는 표적 쪽만 "F는 그대로, 배포본만 이동" 92 % (다른 쪽 3 %, 2 %), 정상은 43 %, 20 %, 25 % | 같은 두 모델 (`code/fig_feat3_compute.py`) |
+| 07 | [`talk_07_probe_vs_switch.pdf`](talk_07_probe_vs_switch.pdf) | 원리 3 (위치) | QCB 41개, 탐침 위치 × 스위치 위치. 스위치가 탐침 뒤에 있으면 대비 .90, 앞에 있으면 .02 | M1 |
+| 08 | [`talk_08_positions.pdf`](talk_08_positions.pdf) | 원리 3 (위치) | 스위치가 앞에 있는 T8. 표적이 layer1 출력에서만 홀로 솟고(.37, 다른 클래스 ≤ .03), 깊어지면 다른 클래스가 올라와 묻힘 | DX1 |
+| 09 | [`talk_09_one_score.pdf`](talk_09_one_score.pdf) | 원리 4 (판정) | 정상은 앞쪽 위치에서 조용해서 위치별 문턱이 낮고, 그 때문에 QAT·대조군 경보가 남. 위치별 점수의 최댓값 하나로 판정하면 줄어듦(CIFAR-100 3 → 2, TinyImageNet 2 → 1), QCB는 그대로 | DX1 |
+| 10 | [`talk_10_pipeline.pdf`](talk_10_pipeline.pdf) | 방법 | 방법 한눈에: 후보 127개 → 상태 5개 → 모든 위치에 같은 탐침 → 위치별 점수 → 최댓값 하나를 정상 은행과 비교 (작은 그림은 실제 데이터) | E1, DX1 |
+| 11–13 | (FE 뒤) | 검증 | 칸별 점수 분포(은행·QCB·QAT·대조군), 기존 탐지기와 ROC, 요약 | FE |
+| S1 | [`S1_determinism.pdf`](S1_determinism.pdf) | 보충 | 같은 모델·같은 씨드에서 기본 GPU 모드는 값이 흔들리고, 결정적 계산은 두 번이 같음 | 2026-12-15 시험 실행 |
+| S2 | [`S2_cd1_misses.pdf`](S2_cd1_misses.pdf) | 보충 | 이전 최종 방법이 놓친 32×32 QCB 14개 중 후보 단계 문제는 많아야 7개 | CD1 |
+
+`extra/`에는 앞서 만든 단순한 그림과 첫 직관 그림이 보관돼 있습니다(위 그림들로 대체됨).
+
+## 폴더
+
+| 폴더 | 내용 |
+|---|---|
+| (여기) | README와 그림 PDF, 묶음 PDF |
+| `png/` | 같은 그림의 PNG(300 dpi). 슬라이드에 붙일 때 사용 |
+| `extra/` | 대체된 이전 그림(PDF) |
+| `code/` | 그림 코드. `*_compute.py`는 GPU로 데이터를 만들고(결정적 계산, 상한 .15로 짧게), 나머지는 저장된 결과로 그림만 그림 |
+| `data/` | 계산한 데이터. `*.npz`는 git에 넣지 않음(.gitignore). 지우면 `*_compute.py`로 다시 만듦 |
+
+## 다시 만들기 (저장소 루트에서)
+
+```
+python experiments/ST27_final_pipeline/figures/code/talk_batch1.py     # 02, 03, 04, 07
+python experiments/ST27_final_pipeline/figures/code/fig_hl_plots.py    # 05, 06, 08 (data/*.npz 필요)
+python experiments/ST27_final_pipeline/figures/code/talk_batch2.py     # 01, 09, 10 (data/talk01_data.npz 필요)
+python experiments/ST27_final_pipeline/figures/code/make_principle_figs.py   # S1, S2, extra/
+python experiments/ST27_final_pipeline/figures/code/make_booklet.py    # QCB_talk_figures.pdf
+# GPU 데이터: CUDA_VISIBLE_DEVICES=<3-7> ... fig1_compute.py → fig_hl_compute.py, fig_feat3_compute.py, talk01_compute.py
+```

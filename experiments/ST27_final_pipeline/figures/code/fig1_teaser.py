@@ -10,7 +10,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle, FancyArrowPatch
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 
-OUT = Path(__file__).resolve().parent
+CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; PNGD = FIG / "png"; EXTRA = FIG / "extra"
 BLUE, ORANGE, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666", "#e7e7e7"
 CLASSES = ["plane", "car", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
 plt.rcParams.update({"font.size": 7, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
@@ -79,7 +79,7 @@ def gains(ax, g, cls, col, show_x):
 
 
 def main():
-    d = json.loads((OUT / "fig1_data.json").read_text())
+    d = json.loads((DATA / "fig1_data.json").read_text())
     fig = plt.figure(figsize=(W, H))
     fig.text(.005, .94, "(a) Differential probe", fontsize=8.2, fontweight="bold", color=INK)
     fig.text(.355, .94, "(b) Answers under the probe", fontsize=8.2, fontweight="bold", color=INK)
@@ -98,7 +98,7 @@ def main():
         gains(fig.add_axes([.785, ys[key] + .04, .205, mh - .04]), x["gains_eps25_dx1"], x["class"], col if key == "qcb" else "#8a8a8a", key == "normal")
     fig.text(.355, .015, "Rows: F's answer; columns: the deployed model's answer (images whose F answer is kept).\n"
              "Box: the class the probe aims at (QCB: its target; benign: its top class).", fontsize=6, color=INK2)
-    fig.savefig(OUT / "fig1_teaser.png", bbox_inches="tight"); fig.savefig(OUT / "fig1_teaser.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(PNGD / "extra_teaser.png", bbox_inches="tight"); fig.savefig(EXTRA / "extra_teaser.pdf", bbox_inches="tight"); plt.close(fig)
 
 
 if __name__ == "__main__":

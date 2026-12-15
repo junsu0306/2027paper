@@ -12,7 +12,7 @@ import torch
 
 torch.backends.cudnn.deterministic = True
 torch.use_deterministic_algorithms(True)
-ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"; OUT = Path(__file__).resolve().parent
+ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"; CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; PNGD = FIG / "png"; EXTRA = FIG / "extra"
 
 
 def _mod(name, f):
@@ -84,7 +84,7 @@ def main():
                      "d5_input": d5, "gains_eps25_dx1": gains, "res": res}
         del F, S
         torch.cuda.empty_cache()
-    (OUT / "fig1_data.json").write_text(json.dumps(out, indent=1))
+    (DATA / "fig1_data.json").write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

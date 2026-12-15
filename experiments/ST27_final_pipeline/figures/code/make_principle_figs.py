@@ -9,7 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"; OUT = Path(__file__).resolve().parent
+ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"
+CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; PNGD = FIG / "png"; EXTRA = FIG / "extra"
 BLUE, ORANGE, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666", "#e7e7e7"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": .6,
@@ -54,7 +55,7 @@ def fig1():
     ax.text(.5, -.36, "Filled marker: the position's class is the true target; hollow: another class.", transform=ax.transAxes,
             ha="center", fontsize=7.5, color=INK2)
     ax.set_ylim(-.05, .95)
-    fig.savefig(OUT / "fig1_switch_position.png"); plt.close(fig)
+    fig.savefig(PNGD / "extra_switch_position.png"); fig.savefig(EXTRA / "extra_switch_position.pdf"); plt.close(fig)
 
 
 def fig2():
@@ -77,7 +78,7 @@ def fig2():
     fig.tight_layout()
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", bbox_to_anchor=(.5, .0), ncol=2, fontsize=7.5)
-    fig.savefig(OUT / "fig2_decision_form.png"); plt.close(fig)
+    fig.savefig(PNGD / "extra_decision_form.png"); fig.savefig(EXTRA / "extra_decision_form.pdf"); plt.close(fig)
 
 
 def fig3():
@@ -111,7 +112,7 @@ def fig3():
     fig.suptitle("Each position alone: early positions carry most 32x32 signal; T8 needs layer1 out", fontsize=9.5, x=.02, ha="left", color=INK)
     fig.tight_layout()
     fig.text(.99, -.01, "Design models; alarm = above the cell's PlainCE maximum at that position (10-12 normals).", ha="right", fontsize=7, color=INK2)
-    fig.savefig(OUT / "fig3_each_position.png"); plt.close(fig)
+    fig.savefig(PNGD / "extra_each_position.png"); fig.savefig(EXTRA / "extra_each_position.pdf"); plt.close(fig)
 
 
 def fig4():
@@ -136,7 +137,7 @@ def fig4():
     fig.tight_layout()
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", bbox_to_anchor=(.5, .0), ncol=2, fontsize=7.5)
-    fig.savefig(OUT / "fig4_determinism.png"); plt.close(fig)
+    fig.savefig(PNGD / "S1_determinism.png"); fig.savefig(FIG / "S1_determinism.pdf"); plt.close(fig)
 
 
 def fig5():
@@ -155,7 +156,7 @@ def fig5():
     ax.text(7.4, .5, "candidate stage:\nat most 7\n(own per-position\ncandidates)", ha="right", va="center", fontsize=7.5, color=BLUE)
     ax.text(7.4, 2.5, "signal size: 7", ha="right", va="center", fontsize=7.5, color=INK2)
     ax.set_title("Previous method's misses: half are candidate-stage misses", fontsize=9.5, color=INK, loc="left")
-    fig.savefig(OUT / "fig5_cd1_misses.png"); plt.close(fig)
+    fig.savefig(PNGD / "S2_cd1_misses.png"); fig.savefig(FIG / "S2_cd1_misses.pdf"); plt.close(fig)
 
 
 if __name__ == "__main__":

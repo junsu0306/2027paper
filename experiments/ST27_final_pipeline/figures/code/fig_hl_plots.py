@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from mpl_toolkits.mplot3d.art3d import PolyCollection
 
-OUT = Path(__file__).resolve().parent; HERE = OUT.parent
+CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; PNGD = FIG / "png"; EXTRA = FIG / "extra"; HERE = FIG.parent
 BLUE, ORANGE, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666", "#e7e7e7"
 plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                      "savefig.dpi": 300, "figure.facecolor": "white", "font.family": "DejaVu Sans"})
@@ -21,7 +21,7 @@ SEQ = LinearSegmentedColormap.from_list("s", ["#f7fbff", "#cce3fd", "#84b9f3", B
 
 
 def landscape():
-    d = np.load(OUT / "fig_hl_data.npz")
+    d = np.load(DATA / "fig_hl_data.npz")
     fig = plt.figure(figsize=(7.2, 5.6))
     names = (("qcb", "QCB (CIFAR-10 ResNet18)"), ("normal", "Benign model (same cell)"))
     for c, (key, ttl) in enumerate(names):
@@ -52,14 +52,14 @@ def landscape():
     fig.text(.5, .075, "solid circle: budget ‖δ‖ = r (ε = .25)   dashed orange: F keeps 90 % of its answers   ★: the δ the probe found",
              ha="center", fontsize=6.6, color=INK2)
     fig.subplots_adjust(left=.06, right=.98, top=.95, bottom=.16, hspace=.32, wspace=.18)
-    fig.savefig(OUT / "fig_landscape.png", bbox_inches="tight"); fig.savefig(OUT / "fig_landscape.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(PNGD / "talk_05_landscape.png", bbox_inches="tight"); fig.savefig(FIG / "talk_05_landscape.pdf", bbox_inches="tight"); plt.close(fig)
 
 
 def features():
     """Three probes per model (fig_feat3_data.npz): toward the picked class and the next two classes by gain, eps .25."""
     from sklearn.decomposition import PCA
     from sklearn.manifold import TSNE
-    d = np.load(OUT / "fig_feat3_data.npz")
+    d = np.load(DATA / "fig_feat3_data.npz")
     fig, axs = plt.subplots(2, 3, figsize=(7.2, 4.9))
     for r, (key, name) in enumerate((("qcb", "QCB"), ("normal", "Benign"))):
         X, PS, PF, T, Y, C = (d[f"{key}_{x}"] for x in ("feat", "ps", "pf", "tag", "y", "classes"))
@@ -88,7 +88,7 @@ def features():
     fig.legend(h, l, loc="lower center", ncol=4, fontsize=6.6, frameon=False, markerscale=2.0, bbox_to_anchor=(.5, -.005), handletextpad=.3, columnspacing=1.2)
     fig.suptitle("Deployed model's features (t-SNE) on the same 500 images, one probe per class (ε = .25)", fontsize=9, x=.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, .05, 1, .96))
-    fig.savefig(OUT / "fig_features.png", bbox_inches="tight"); fig.savefig(OUT / "fig_features.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(PNGD / "talk_06_features.png", bbox_inches="tight"); fig.savefig(FIG / "talk_06_features.pdf", bbox_inches="tight"); plt.close(fig)
 
 
 def positions():
@@ -128,7 +128,7 @@ def positions():
     fig.suptitle("Where the switch is visible: gain of every class at every position (TinyImageNet ResNet18, state N; dashed: median)",
                  fontsize=8.4, x=.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, 0, 1, .95))
-    fig.savefig(OUT / "fig_positions.png", bbox_inches="tight"); fig.savefig(OUT / "fig_positions.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(PNGD / "talk_08_positions.png", bbox_inches="tight"); fig.savefig(FIG / "talk_08_positions.pdf", bbox_inches="tight"); plt.close(fig)
 
 
 if __name__ == "__main__":

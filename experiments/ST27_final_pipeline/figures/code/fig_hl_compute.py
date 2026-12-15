@@ -16,7 +16,7 @@ import torch.nn as nn
 
 torch.backends.cudnn.deterministic = True
 torch.use_deterministic_algorithms(True)
-ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"; OUT = Path(__file__).resolve().parent
+ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"; CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; PNGD = FIG / "png"; EXTRA = FIG / "extra"
 
 
 def _mod(name, f):
@@ -31,7 +31,7 @@ GRID = 41
 
 
 def main():
-    d = json.loads((OUT / "fig1_data.json").read_text())
+    d = json.loads((DATA / "fig1_data.json").read_text())
     ms = {k: m for k, m, u in DX.cohort()}
     dev = torch.device("cuda")
     out = {}
@@ -89,7 +89,7 @@ def main():
         print(role, k[:40], "max zS", zS.max(), "zF at delta", zF[GRID // 2, np.argmin(abs(A - float(D.norm())))], flush=True)
         del F, S
         torch.cuda.empty_cache()
-    np.savez_compressed(OUT / "fig_hl_data.npz", **out)
+    np.savez_compressed(DATA / "fig_hl_data.npz", **out)
 
 
 if __name__ == "__main__":

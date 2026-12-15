@@ -203,6 +203,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-14T05:23Z: 메인 결정713de1cbb를 A5000 plan_v19로 적용. QuANTI GPU2 전용 해제, 공유 단계 admission 수정(학습 산술 해시 동일), QuANTI8192/Tian4잠정12288MiB 예약. CPU51검사·실제2경로·공유GPU smoke2개 통과(peak6008MiB, 최소 여유7198MiB), Drive 등록178파일 일치. 기존4학습/PID 유지, QuANTI3개 추가로 총7학습. TQ 우선·NP49/QT68 대기·810작업자시간·12-16 20:01KST 마감 유지. VALID140/Drive140, 새 본학습 결과는 대기. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_MULTIGPU_20261214.md).
 
+- 2026-12-15T03:34Z: A5000 상태 확인: VALID140/Drive140 유지,8학습. Tian4 s1/s2 시도1 정확도 미달·Tian8 s4 시도1 ASR 미달, Tian4 시도2 진행. 공유 GPU 메모리 안정적이나 QuANTI 속도 저하로36시간 시도 상한과 잔여약105작업자시간이 병목. 가장 앞선 QuANTI는 남은 단계약5h 대 시도잔여약2.5h;8개 유지 시약13h 뒤 전체예산 소진. 한도·레시피 변경 없이 위험을 기록. [상태 보고](../a5000/P6_scaling_cohort/STATUS_20261215.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

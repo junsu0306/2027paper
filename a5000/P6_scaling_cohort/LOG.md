@@ -3435,3 +3435,5 @@
 - 2026-12-14T14:45:11.850403+00:00 — TRAIN finished P6-TQ-tiny-tian4-s2 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-14T14:45:14.520951+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s2 attempt=2 GPU=3.
+
+- 2026-12-15T03:34:14.510858+00:00 — Status review:VALID140/remote140, no new valid models;8 training workers. Three new INVALID full attempts: Tian4 s1/s2 clean accuracy failures, Tian8 s4 low ASR; Tian4 retries active. No OOM/capacity/auth issue. QuANTI dual s1 attempt2 paired42/50, recent-speed remaining4.80h versus36h attempt cap remaining2.46h. Sharing slowed execution; timeout risk is material. Remaining104.7workerh, constant8-worker exhaustion2026-12-15T16:39:22.378012+00:00; fixed deadline unchanged. No limits or training recipes changed. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261215T033414.json.

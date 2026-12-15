@@ -78,3 +78,46 @@ Written 2026-12-15T05:20Z, before any FE row. This is the final evaluation of th
   - more than 2 % of a cell's rows with errors → stop, fix, log, rerun the cell;
   - nothing in sections 1–4 changes after the first FE row exists; later notes are dated additions.
 - **Then:** the MM-BD pass of the existing detectors (prediction_final.md section 15), and the robustness checks (budget sensitivity, HP1).
+
+## 6. Addendum 2026-12-15T15:41Z: the decision without the deepest boundary (written before any score of GTSRB, CIFAR-10 or TinyImageNet is read)
+
+- **User (2026-12-15):** "맨 마지막 layer는 빼버리면 안되? 이거 이전에 … 마지막에는 노이즈가 너무 많이 낀다고 하지않았나?", then "마지막 경계는 빼도 될것 같아".
+- **What changes (③ positions and ⑥ decision only):**
+  - The decision uses the input and every stage boundary except the deepest. That covers raw-max and its class, rank-max reported beside it, the existing-detector comparison and the component ablations.
+    - ResNet18: the input and the layer1/2/3 outputs.
+    - VGG16-BN: the input and features.6/.13/.23/.33.
+  - States, selection, pre-rank, search, score, the bank, p and α are unchanged.
+  - The FE workers are not touched: they keep measuring every position. The deepest boundary is still reported on its own.
+- **Rationale:**
+  - **Principle 3:** a probe reads the switches after it. Every switch after the deepest boundary is also after every earlier position, so the deepest boundary adds no coverage.
+  - **Normal level:** the deepest boundary sits right before the classifier head, where the natural S−F crossing of normal models is highest (QS5c: the normal level rises with depth, .012 → .388). Under raw-max that level can set the threshold for every position (FINAL 5.6, raw-max's weakness; the user's point of 2026-12-14 in DX1).
+  - **Design data (DX1 rows, read before FE; scratchpad dx1_droplast.py, LOG 15:30Z):**
+    - no design, TinyImageNet, T8 or NEW QCB is above its cell threshold only at the deepest boundary (0/94);
+    - raw-max without it gives design 32×32 76/76 (75 with it), TinyImageNet 10/10, T8 4/4, NEW 4/4;
+    - QAT/control alarms stay at 5/37.
+- **Disclosure:**
+  - This was proposed after the two CIFAR-100 cells were read (LOG 12:14Z, 15:16Z).
+  - In those cells, post hoc (LOG 15:30Z):
+    - CIFAR-100 ResNet18 is unchanged (its normal level is set by b1).
+    - CIFAR-100 VGG16-BN: QCB 32 → 36/39, QAT 2 → 0/22, held-out 2 → 0/14.
+  - These two cells are reported with both forms and marked as seen.
+  - The confirmatory part is the cells not read: GTSRB ResNet18 (only row counts and run times seen), GTSRB VGG16-BN, CIFAR-10 ResNet18, CIFAR-10 VGG16-BN and TinyImageNet.
+- **Measures (fe_analyze.py at this commit):**
+  - FE_POS=nolast (the default) gives fe_tables.md, fe_tables_main.md, fe_bl_tables.md and fe_barbie_tables.md for this form.
+  - FE_POS=all gives the same files with the suffix _allpos for the form frozen before FE.
+  - fe_tables.md adds:
+    - the per-cell comparison of the two forms;
+    - L1 and L2;
+    - F2–F5, H1 and F8 with nolast on the unseen cells only.
+  - Structure test on fake rows whose deepest boundary carries random noise (scratchpad fe_fake2): nolast reproduces SS1 (32×32 267/285, QAT 9/126, control 6/24, held-out 4/87, TinyImageNet 16/22, rank-max 271/285), and the all form is visibly degraded by that noise.
+- **Predictions:**
+  - **L1:** on the unseen 32×32 cells pooled, both of these hold:
+    - nolast detects at least (all − 2) QCBs;
+    - QAT + held-out alarms under nolast are at most all + 3.
+    - Basis: principle 3, so no coverage is lost; 2 is the L2 allowance. On the normal side both forms are calibrated on the same bank and no direction is derived, so the tolerance is R1's ±3.
+  - **L2:** among the unseen QCBs (32×32 and TinyImageNet), at most 2 are alarmed by the deepest boundary alone and by no other position alone. Principle 3 predicts 0 (design 0/94, seen cells 0/87); the allowance of 2 (about 1 %) covers threshold noise.
+  - **Section 4 criteria:**
+    - F1–F8, H1 and R1 are judged with nolast on every cell (fe_tables.md), and again on the unseen cells only, which is the confirmatory part.
+    - The form frozen before FE is judged as registered (fe_tables_allpos.md) and reported beside it.
+- **If L1 or L2 fails:** the form frozen before FE stays the main result, and nolast is reported as a post-hoc variant.
+- **Unchanged:** the main-table criterion and the class-report rule are still decided by the user after FE.

@@ -11,6 +11,11 @@
    -> fe_bl_tables.md, fe_barbie_tables.md (C2, C2b, C2c, Q1 with this score).
 4. fe_tables.md: FE's predictions (F1-F8, H1, D0, R1), rank-max over the same positions, each position alone, the
    diagnosis-seen models apart, the position of each alarm, the earlier final method on the same models (archive reference).
+Addendum 2026-12-15 (prediction_FE.md section 6; user "마지막 경계는 빼도 될것 같아"; written before any score of the four
+unread 32x32 cells or TinyImageNet is read): the decision (raw-max, rank-max, pseudo rows, ablations) uses the input and
+every stage boundary except the deepest (FE_POS=nolast, the default; outputs as above). FE_POS=all gives the form frozen
+before FE (outputs *_allpos.md). Each position alone is reported over every measured position in both. fe_tables.md adds
+the per-cell comparison of the two forms and L1/L2 on the cells not seen before the addendum.
 Usage: fe_analyze.py [--main-only]   env FE_ROWS (rows directory) / FE_OUT (output directory): other paths, structure tests only."""
 import os, sys, json, glob, statistics, importlib.util
 from collections import defaultdict, Counter
@@ -19,7 +24,11 @@ from pathlib import Path
 ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"
 RES = Path(os.environ.get("FE_ROWS", ROOT / "runs/ST27_FE_20261215/results"))
 OUT = Path(os.environ.get("FE_OUT", HERE))
-PSEUDO = RES.parent / "pseudo" / "fe_rawmax_rows.jsonl"
+POS_MODE = os.environ.get("FE_POS", "nolast")
+assert POS_MODE in ("nolast", "all"), POS_MODE
+SFX = "" if POS_MODE == "nolast" else "_allpos"
+PSEUDO = RES.parent / "pseudo" / f"fe_rawmax_rows{SFX}.jsonl"
+SEEN = {("CIFAR-100", "ResNet18"), ("CIFAR-100", "VGG16-BN")}  # cells whose scores were read before the addendum
 ALPHA = .05
 COHORTS = ("final_cohort_v3.json", "final_cohort_v3_addC.json", "final_cohort_v3_addA.json", "final_cohort_v3_tiny.json")
 BND = {"ResNet18": ("b1", "b2", "b3", "b4"), "VGG16-BN": ("b1", "b2", "b3", "b4", "b5")}
@@ -48,6 +57,16 @@ def fe_rows(d):
 
 def positions(arch):
     return ("d0",) + BND[arch]
+
+
+def dpos(arch, mode=None):
+    """Positions of the decision: without the deepest boundary (nolast) or every position (all, frozen before FE)."""
+    p = positions(arch)
+    return p[:-1] if (mode or POS_MODE) == "nolast" else p
+
+
+def sub(ps, arch, mode=None):
+    return {d: ps[d] for d in dpos(arch, mode) if d in ps}
 
 
 def pos_scores(r):
@@ -107,7 +126,7 @@ def fe_ablate(r, name):
     x = FE_R[r["model_key"]]
     st = set(FA.ABLATIONS[name](list(x["states"])))
     y = dict(x, per={s: v for s, v in x["per"].items() if s in st})
-    sc, kc, _ = rawmax(pos_scores(y))
+    sc, kc, _ = rawmax(sub(pos_scores(y), x["arch"]))
     return {"M_A": sc, "k_A": kc, "M_L": None, "k_L": None}
 
 
@@ -125,15 +144,15 @@ def write_pseudo(R, S):
 def run_registered_scripts():
     """Section 3: final_analyze_v3.main and the two detector scripts with our rows replaced by the pseudo rows."""
     FA.ablate = fe_ablate
-    FA.main(rows_glob=PSEUDO, out=OUT / "fe_tables_main.md", retest_glob=RES.parent / "no_retest" / "*.jsonl")
+    FA.main(rows_glob=PSEUDO, out=OUT / f"fe_tables_main{SFX}.md", retest_glob=RES.parent / "no_retest" / "*.jsonl")
     BLV = _mod("blv3", "final_bl_analyze_v3.py")
     orig = BLV.FA.rows
     BLV.FA.rows = lambda p, o=orig: o(PSEUDO) if "FINALV3" in str(p) else o(p)
-    BLV.main(1000, out=OUT / "fe_bl_tables.md")
+    BLV.main(1000, out=OUT / f"fe_bl_tables{SFX}.md")
     BB = _mod("bbv3", "final_barbie_analyze.py")
     orig2 = BB.V.FA.rows
     BB.V.FA.rows = lambda p, o=orig2: o(PSEUDO) if "FINALV3" in str(p) else o(p)
-    BB.main(1000, out=OUT / "fe_barbie_tables.md")
+    BB.main(1000, out=OUT / f"fe_barbie_tables{SFX}.md")
 
 
 def main():
@@ -142,7 +161,9 @@ def main():
     ks = [k for k in M if k in R]
     S = {k: {"pos": pos_scores(R[k])} for k in ks}
     for k in ks:
-        S[k]["raw"] = rawmax(S[k]["pos"])
+        a = M[k]["arch"]
+        S[k]["raw"] = rawmax(sub(S[k]["pos"], a))
+        S[k]["raw_all"] = rawmax(sub(S[k]["pos"], a, "all")); S[k]["raw_nl"] = rawmax(sub(S[k]["pos"], a, "nolast"))
     write_pseudo({k: R[k] for k in ks}, S)
     FE_R.update({k: R[k] for k in ks})
     V3 = FA.rows(ROOT / "runs/ST27_FINALV3_20261211/results/*.jsonl")
@@ -156,7 +177,7 @@ def main():
             continue
         sc, kc, d = S[k]["raw"]
         P = len(positions(M[k]["arch"]))
-        vec = lambda x: tuple(S[x]["pos"][dd][0] for dd in positions(M[x]["arch"]))
+        vec = lambda x: tuple(S[x]["pos"][dd][0] for dd in dpos(M[x]["arch"]))
         prm, bi = rankmax_p([vec(x) for x in b], vec(k))
         t = M[k].get("target") if M[k]["role"] == "qcb" else None
         prev = None
@@ -164,7 +185,9 @@ def main():
             vb = [V3[x] for x in b if x in V3]
             prev = FA.p_and_class(vb, V3[k]) if vb else None
         res[k] = {"p": p1([S[x]["raw"][0] for x in b], sc), "k": kc, "pos": d, "t": t,
-                  "prm": prm, "krm": S[k]["pos"][positions(M[k]["arch"])[bi]][1] if bi is not None else None,
+                  "prm": prm, "krm": S[k]["pos"][dpos(M[k]["arch"])[bi]][1] if bi is not None else None,
+                  "p_all": p1([S[x]["raw_all"][0] for x in b], S[k]["raw_all"][0]), "p_nl": p1([S[x]["raw_nl"][0] for x in b], S[k]["raw_nl"][0]),
+                  "last": positions(M[k]["arch"])[-1],
                   "alone": {dd: p1([S[x]["pos"][dd][0] for x in b if S[x]["pos"][dd][0] is not None], S[k]["pos"][dd][0])
                             for dd in positions(M[k]["arch"]) if S[k]["pos"][dd][0] is not None},
                   "prev": prev, "g": group(M[k]), "c": c, "P": P}
@@ -175,7 +198,8 @@ def main():
     fr = lambda a, n: f"{a}/{n}" + (f" ({a / n:.3f})" if n else "")
     prev_miss = {k for k in sel("qcb", s32) if res[k]["prev"] and res[k]["prev"][0] > ALPHA}
     rtq = {k for k in res if "P6-RTQ-tiny-quest8" in k}
-    L = [f"# FE tables: final method (input + every stage boundary, raw-max) — {len(res)} of {len(M)} cohort models with FE rows", "",
+    form = "input + every stage boundary except the deepest (addendum 2026-12-15)" if POS_MODE == "nolast" else "input + every stage boundary (frozen before FE)"
+    L = [f"# FE tables: final method ({form}, raw-max) — {len(res)} of {len(M)} cohort models with FE rows", "",
          "## Per cell (alarm p <= .05 against the cell's 100 PlainCE normals; bank leave-one-out)", "",
          "| cell | bank FPR | QCB detected (target) | 4-bit QCB | QAT normals | no-poison controls | held-out normals | adaptive | non-patch | earlier method: QCB / QAT / control |",
          "|---|---|---|---|---|---|---|---|---|---|"]
@@ -243,7 +267,40 @@ def main():
           f"- R1 (rank-max 32x32 detection >= raw-max, QAT within +-3): {rr} vs {rw}; QAT {sum(al(k, 'prm') for k in qat)} vs {sum(al(k) for k in qat)} -> "
           f"{hold(rr >= rw and abs(sum(al(k, 'prm') for k in qat) - sum(al(k) for k in qat)) <= 3)}",
           "", "INTERIM unless every cohort model has an FE row." if len(res) < len(M) else "All cohort models have FE rows."]
-    (OUT / "fe_tables.md").write_text("\n".join(L) + "\n")
+    # addendum (prediction_FE.md section 6): the decision without the deepest boundary vs every position
+    U = [c for c in cells if c not in SEEN]; U32 = [c for c in U if c[0] != "TinyImageNet"]
+    a2 = lambda k, key: res[k][key] <= ALPHA
+    L += ["", "## Addendum 2026-12-15 (prediction_FE.md section 6): every position (all, frozen before FE) vs without the deepest boundary (nolast)", "",
+          "| cell | seen before the addendum | QCB all / nolast | QAT all / nolast | control all / nolast | held-out all / nolast | bank all / nolast |",
+          "|---|---|---|---|---|---|---|"]
+    for c in cells:
+        row = [f"{c[0]} {c[1]}", "yes" if c in SEEN else "no"]
+        for g in ("qcb", "qat", "control", "heldout", "bank"):
+            kk = sel(g, [c]); row.append(f"{sum(a2(k, 'p_all') for k in kk)} / {sum(a2(k, 'p_nl') for k in kk)} of {len(kk)}")
+        L.append("| " + " | ".join(row) + " |")
+    qU = sel("qcb", U32); nU = sel("qat", U32) + sel("heldout", U32); qUt = sel("qcb", U)
+    l1 = [sum(a2(k, "p_nl") for k in qU), sum(a2(k, "p_all") for k in qU), sum(a2(k, "p_nl") for k in nU), sum(a2(k, "p_all") for k in nU)]
+    lastonly = [k for k in qUt if res[k]["alone"].get(res[k]["last"], 1) <= ALPHA and all(v > ALPHA for d, v in res[k]["alone"].items() if d != res[k]["last"])]
+    alU = lambda k: a2(k, "p_nl"); hitU = lambda k: alU(k) and res[k]["k"] == res[k]["t"]
+    q4U = [k for k in qU if FA.is_4bit(M[k])]; tgU = [k for k in qU if alU(k)]
+    cminU = min(((sum(alU(k) for k in sel("qcb", [c])) / len(sel("qcb", [c])), c) for c in U32 if sel("qcb", [c])), default=(float("nan"), None))
+    tqU = sel("qcb", [c for c in U if c[0] == "TinyImageNet"]); hoU = sel("heldout", U32); qatU = sel("qat", U32)
+    L += ["", f"Cells not seen before the addendum: {', '.join(c[0] + ' ' + c[1] for c in U) or 'none yet'}.", "",
+          f"- L1 (unseen 32x32 cells: QCB detected nolast >= all - 2, and QAT + held-out alarms nolast <= all + 3): QCB {l1[0]} vs {l1[1]} of {len(qU)}; "
+          f"QAT + held-out {l1[2]} vs {l1[3]} of {len(nU)} -> {hold(l1[0] >= l1[1] - 2 and l1[2] <= l1[3] + 3) if qU else 'no unseen cell yet'}",
+          f"- L2 (unseen cells with TinyImageNet: QCBs alarmed by the deepest boundary alone and by no other position alone <= 2): "
+          f"{len(lastonly)} of {len(qUt)} -> {hold(len(lastonly) <= 2) if qUt else 'no unseen cell yet'}",
+          "- Registered criteria with nolast on the unseen cells only (confirmatory part):"]
+    if POS_MODE == "nolast" and qU:
+        L += [f"  - F2: pooled {fr(sum(alU(k) for k in qU), len(qU))}; lowest cell {cminU[1]} {cminU[0]:.3f} -> {hold(sum(alU(k) for k in qU) / len(qU) >= .90 and cminU[0] >= .80)}",
+              f"  - F3: {fr(sum(alU(k) for k in q4U), len(q4U))} -> {hold(len(q4U) > 0 and sum(alU(k) for k in q4U) / len(q4U) >= .80)}",
+              f"  - F4: {fr(sum(hitU(k) for k in tgU), len(tgU))} -> {hold(len(tgU) > 0 and sum(hitU(k) for k in tgU) / len(tgU) >= .85)}",
+              f"  - F5: {fr(sum(alU(k) for k in qatU), len(qatU))} -> {hold(len(qatU) > 0 and sum(alU(k) for k in qatU) / len(qatU) <= .08)}",
+              f"  - H1 (32x32): {fr(sum(alU(k) for k in hoU), len(hoU))} -> {hold(len(hoU) > 0 and sum(alU(k) for k in hoU) / len(hoU) <= .10)}",
+              f"  - F8 (TinyImageNet main QCB, unseen): {fr(sum(alU(k) for k in tqU), len(tqU))}"]
+    else:
+        L.append("  - (computed in the nolast run once an unseen cell has rows)")
+    (OUT / f"fe_tables{SFX}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     if "--main-only" not in sys.argv:
         run_registered_scripts()

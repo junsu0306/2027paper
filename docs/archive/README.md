@@ -1,6 +1,6 @@
 # 보관 문서 (다른 문서에 합친 것)
 
-작성 2026-12-07T08:51Z, 2026-12-11T04:21Z에 MAIN 보관을 더함. 2026-12-14에 PRINCIPLE·PHENOMENA·Principals·Research_Plan 보관을 더함(사용자: "꼭 필요한것 만 남기고 싶어서"). 아래 문서들의 내용은 지금 문서에 합쳐져 있습니다. 출처와 결정 과정을 볼 때만 여기를 봅니다.
+작성 2026-12-07T08:51Z, 2026-12-11T04:21Z에 MAIN 보관을 더함. 2026-12-14에 PRINCIPLE·PHENOMENA·Principals·Research_Plan 보관을 더함(사용자: "꼭 필요한것 만 남기고 싶어서"). 2026-12-15에 이전 최종 문서 FINAL_20261211 보관을 더함. 아래 문서들의 내용은 지금 문서에 합쳐져 있습니다. 출처와 결정 과정을 볼 때만 여기를 봅니다.
 
 | 파일 | 무엇 | 어디에 합쳤나 |
 |---|---|---|
@@ -11,11 +11,13 @@
 | `PHENOMENA.md` | 1부 현상 종합(E01–E27)과 2부 초기 정리(12-08 동결; 옛 `docs/PHENOMENA.md`, 2026-12-14 보관) | 현상 → FINAL 2·6절, 실험별 수치 → 각 `experiments/<실험>/analysis.md`, 색인 → [EXPERIMENTS.md](../EXPERIMENTS.md) |
 | `Principals.md` | 처음의 이론·가설 A–I(사용자 문서, 11-24; 옛 저장소 맨 위, 2026-12-14 보관) | 가설별 판정 → FINAL 0·2절과 HISTORY. 원문은 고치지 않음(링크 경로만 고침) |
 | `Research_Plan.md` | 처음의 실험 계획 0–8(사용자 문서, 11-24; 옛 저장소 맨 위, 2026-12-14 보관) | 실험 상태 → EXPERIMENTS.md, 지킬 규칙 → README "규칙" 절. 원문은 고치지 않음(링크 경로만 고침) |
+| `FINAL_20261211.md` | 이전 최종 방법(2026-12-11 동결, 그 문서 안에서는 "최종 방법 v3.0")의 최종 문서와 그 최종 결과(옛 `docs/FINAL.md`, 커밋 6962b944 그대로; 2026-12-15 보관). 사용자(2026-12-15): "이전 결과는 따로 아카이브에 기록만해두고, 모든 레이어를 다봐야한다는 근거정도로만 활용하면 될것 같아" | 방법 → [FINAL.md](../FINAL.md)의 최종 방법(2026-12-15 동결, 판 번호 없음). 이 보관본의 결과(8절, 9.2)는 FINAL 0.2·5.3b·5.4·9.2에서 모든 위치를 보는 근거로만 가리킴. 판 이력은 FINAL_APPENDIX A절. 본문 안의 상대 링크는 `docs/` 기준이라 이 폴더에서는 열리지 않음 |
 
 - **2026-12-14 이동:** `docs/PRINCIPLE.md` → `docs/archive/PRINCIPLE.md`, `docs/PHENOMENA.md` → `docs/archive/PHENOMENA.md`, `Principals.md` → `docs/archive/Principals.md`, `Research_Plan.md` → `docs/archive/Research_Plan.md`. 옮긴 파일 안의 상대 링크는 새 위치에 맞게 경로만 고쳤습니다(본문은 그대로). 실험 기록(prediction·analysis·LOG·exp.py docstring 등, 13개 파일)에 남은 옛 경로와 "PRINCIPLE n절"·"PHENOMENA n절"은 고치지 않습니다. 위 경로로 바꿔 읽습니다.
 - 등록된 예측 문서(ST21·ST24·ST25 prediction.md, A5000 P4 REQUEST.md)에 남아 있는 `docs/REVISION_2.6.md`는 이제 `docs/archive/REVISION_2.6.md`입니다. 그 8절은 MAIN 6.7절(보관본)과 같은 내용입니다.
 - 2026-12-07 이전에 합쳐 지운 문서(보강 자료, 추가 작업지시서, BRIEF·CLAIMS·REPORT·PROGRESS·STAGED)는 git 기록에 있습니다(예: 보강 자료 914a6c4).
 - 사용자 SPD 문턱 정리(`SPD_임계값_정리_1207.md`)는 읽기 노트라 `docs/reading/2026-12-07_spd_threshold_protocol.md`로 옮겼습니다.
+- **2026-12-15 보관:** `docs/FINAL.md`를 `docs/archive/FINAL_20261211.md`로 복사하고(맨 위에 보관 메모만 더함), `docs/FINAL.md`는 최종 방법으로 덮어썼습니다. FINAL의 절 번호는 그대로이고 5.8만 더했습니다. 2026-12-15 이전의 실험 기록(prediction·analysis·LOG 등, 고치지 않음)이 가리키는 "FINAL n절"의 결과 수치(8절 등)와 "v3.0"의 설명은 이 보관본의 같은 절로 바꿔 읽습니다.
 
 ## 옛 경로를 그대로 적은 동결 기록 (고치지 않음, 2026-12-11)
 

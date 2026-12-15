@@ -3465,3 +3465,5 @@
 - 2026-12-15T03:53:54.253234+00:00 — Clarified live-maintenance scope: host helper extends process SIGALRM only; legacy in-memory per-stage36h guards are unchanged. Current slowest paired50 projection is about34h, so stage guards are not yet predicted to bind, but this remains a runtime risk if contention worsens. New v20 attempts receive72h throughout. No host receipt has appeared; no live extension success claimed.
 
 - 2026-12-15T04:57:46.043404+00:00 — Remaining-main inventory review:142 unfinished logical models including8 running: Tiny TQ25 (Tian8=3,Tian4=6,Quest4=4,QuANTI dual=6,QuANTI W4=6), NP49 (Blend14,WaNet15,SIG20), QT68 (C100 R18=13,VGG=15;C10 R18=6,VGG=12;GTSRB R18=13,VGG=9). Two exhausted/nonvalid terminal main slots and conditional spares are excluded from142. TB100,Ma8/4 six each and independent Tiny Quest8 six are complete. No live-alarm extension receipt exists yet; earliest legacy alarm remains2026-12-15 15:01KST approximately.
+
+- 2026-12-15T06:01:49.716007+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s1 attempt=2: GENERATION_FAILED; smoke_pass=False.

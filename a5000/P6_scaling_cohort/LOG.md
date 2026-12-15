@@ -3447,3 +3447,5 @@
 - 2026-12-15T03:46:59.853574+00:00 — Timer qualification retry PASS on disposable CPU child:45s alarm changed to90s,remaining timer verified,process continued after detach.3 real-proc identity checks pass, including wrong slot/ordinal/missing PID rejection. Read-only attach to existing worker1498886 denied by container ptrace policy; no worker timer changed. Host-side helper is prepared and requires its own self-test before live use. apt stale-index404 was resolved; existing packages were not upgraded.
 
 - 2026-12-15T03:47:34.750619+00:00 — v20 registration packaging attempt1 failed before seal/upload because a new host-identity test file was absent from the earlier adapted snapshot. Preserved partial payload in preseal_attempt0001. Registration diff now treats newly added controller files as empty originals, recording their full addition; no immutable source/plan/worker records changed. Retrying package; admissions remain paused.
+
+- 2026-12-15T03:47:34.955806+00:00 — P6 upload registration_plan_v20 attempt 1 started.

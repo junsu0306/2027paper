@@ -3449,3 +3449,5 @@
 - 2026-12-15T03:47:34.750619+00:00 — v20 registration packaging attempt1 failed before seal/upload because a new host-identity test file was absent from the earlier adapted snapshot. Preserved partial payload in preseal_attempt0001. Registration diff now treats newly added controller files as empty originals, recording their full addition; no immutable source/plan/worker records changed. Retrying package; admissions remain paused.
 
 - 2026-12-15T03:47:34.955806+00:00 — P6 upload registration_plan_v20 attempt 1 started.
+
+- 2026-12-15T03:49:04.174180+00:00 — P6 uploaded and remotely verified registration_plan_v20: 190 files.

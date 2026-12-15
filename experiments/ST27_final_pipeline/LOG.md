@@ -1078,3 +1078,4 @@
   - Rank-max over the same positions: QCB 34/39, bank 0/100, QAT 0/22, control 1/4, held-out 0/14 (ties at the top of the max-rank make it conservative in this cell).
   - Earlier final method on the same models: QCB 32/39 (31 with the target; 3 now-only, 3 earlier-only), QAT 1/22, control 1/4, held-out 1/14, bank 4/100.
   - The method stays frozen; these numbers enter the pooled analysis after FE.
+- 2026-12-15T15:16Z: Correction to the previous entry (the 7 CIFAR-100 VGG16-BN misses, rechecked line by line): raw-max .306–.451, not above the bank's 6th highest (.452; p = 6/101 at .451). Their maximum is at d0–b2 in 5 and at b5 with class 61 in 2. Each of the 7 has a position above that position's own bank 95th percentile (6 at d0–b2, 1 at b3), with the target there in 5 of 7 (not "peak at d0–b2, target in 4 of 7").

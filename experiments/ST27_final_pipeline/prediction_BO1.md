@@ -86,3 +86,7 @@ Written 2026-12-15T03:40Z, before any BO1 row. Design models only. v3.0 stays fr
   - About 12 GPU-h per value, 36 in all.
 - **Total:** about 190 GPU-h, about 38 h on 5 GPUs. An interim read (no verdict) when the 32×32 rows are done (about 11 h). GPUs 0–2 stay empty. ≥ 1,024 MiB stays free per GPU.
 - **Analysis:** bo1_analyze.py → bo1_tables.md, analysis_BO1.md.
+
+## Note 2026-12-15T04:28Z (operation only; no part-S row existed; predictions unchanged)
+- The 5 part-S workers at cap .25 hit CUDA out of memory on their first jobs (TinyImageNet QCBs, 04:22–04:26Z; 2.59 GB allocated). The smoke test had used a 32×32 model with 4 states. No screen row was written.
+- Their 5 claims were removed by name, and the workers restarted at cap .40 (part E at .30 beside them; about 8 GB per GPU, ≥ 1 GB free). Code and settings unchanged.

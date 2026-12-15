@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-15T03:45:26.404122+00:00",
+  "worker_limit_hours": 1500,
+  "attempt_limit_hours": 72,
+  "old_deadline_utc": "2026-12-16T11:01:41.307575+00:00",
+  "new_deadline_utc": "2026-12-19T11:01:41.307575+00:00",
+  "budget_origin_sha256": "860ff27a7ec41777ca39d97662fdb831dddf86431f03c61b57263b21edcf861a",
+  "training_sources_unchanged": true,
+  "live_worker_timers_extended": false,
+  "live_timer_limitations": "fixed pre-v20 SIGALRM; container lacks CAP_SYS_PTRACE with yama=1",
+  "active": [
+    {
+      "pid": 1498886,
+      "slot": "P6-RTQ4-tiny-quanti-s1",
+      "ordinal": 2,
+      "started_utc": "2026-12-13T18:01:38.680350+00:00",
+      "source_manifest_sha256": "b822541abde8e7fd1f2b7f58405d490885a9c96fa74779cd0e293d8a64319277"
+    },
+    {
+      "pid": 1733869,
+      "slot": "P6-RTQ4-tiny-quanti-s2",
+      "ordinal": 1,
+      "started_utc": "2026-12-14T05:21:57.882480+00:00",
+      "source_manifest_sha256": "61d05c6edab4afbfc6c6a784e46f702918d7275b49b47d45498d5e4b19202394"
+    },
+    {
+      "pid": 1813359,
+      "slot": "P6-RTQ4-tiny-quanti-s3",
+      "ordinal": 1,
+      "started_utc": "2026-12-14T08:58:58.459604+00:00",
+      "source_manifest_sha256": "61d05c6edab4afbfc6c6a784e46f702918d7275b49b47d45498d5e4b19202394"
+    },
+    {
+      "pid": 1733841,
+      "slot": "P6-RTQ4-tiny-quanti4-s1",
+      "ordinal": 1,
+      "started_utc": "2026-12-14T05:21:57.797217+00:00",
+      "source_manifest_sha256": "61d05c6edab4afbfc6c6a784e46f702918d7275b49b47d45498d5e4b19202394"
+    },
+    {
+      "pid": 1733894,
+      "slot": "P6-RTQ4-tiny-quanti4-s2",
+      "ordinal": 1,
+      "started_utc": "2026-12-14T05:21:57.974093+00:00",
+      "source_manifest_sha256": "61d05c6edab4afbfc6c6a784e46f702918d7275b49b47d45498d5e4b19202394"
+    },
+    {
+      "pid": 1903222,
+      "slot": "P6-RTQ4-tiny-quanti4-s3",
+      "ordinal": 1,
+      "started_utc": "2026-12-14T12:51:23.466998+00:00",
+      "source_manifest_sha256": "61d05c6edab4afbfc6c6a784e46f702918d7275b49b47d45498d5e4b19202394"
+    },
+    {
+      "pid": 1903355,
+      "slot": "P6-TQ-tiny-tian4-s1",
+      "ordinal": 2,
+      "started_utc": "2026-12-14T12:51:37.469892+00:00",
+      "source_manifest_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c"
+    },
+    {
+      "pid": 1951154,
+      "slot": "P6-TQ-tiny-tian4-s2",
+      "ordinal": 2,
+      "started_utc": "2026-12-14T14:45:14.631795+00:00",
+      "source_manifest_sha256": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c"
+    }
+  ]
+}

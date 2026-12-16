@@ -3503,3 +3503,5 @@
 - 2026-12-16T14:08:45.223172+00:00 — Status review: 8 active workers, VALID 140 and remotely verified 140; no additional successful models or uploads since the prior review. GPU utilization 99–100 percent; supervisor and uploader running, no auth/stop markers. Latest successful model upload 2026-12-13T20:34:55Z (Tiny Tian8 s1); latest metadata upload 2026-12-15T03:49:04Z (registration v20). Current stages: P6-RTQ4-tiny-quanti-s1: {'root': 200, 'qcb': 26}; P6-RTQ4-tiny-quanti-s2: {'root': 200, 'qcb': 5}; P6-RTQ4-tiny-quanti-s3: {'root': 187}; P6-RTQ4-tiny-quanti4-s1: {'root': 200, 'qcb': 4}; P6-RTQ4-tiny-quanti4-s2: {'root': 200, 'qcb': 4}; P6-RTQ4-tiny-quanti4-s3: {'root': 148}; P6-TQ-tiny-tian4-s1: ('49', '50'); P6-TQ-tiny-tian4-s2: ('35', '50'). Proposed Tian4 recipe comparisons remain unexecuted. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261216T140845.json.
 
 - 2026-12-16T14:33:45.742005+00:00 — TRAIN finished P6-TQ-tiny-tian4-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-16T14:33:48.873486+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s3 attempt=1 GPU=0.

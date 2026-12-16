@@ -2,15 +2,25 @@
 
 양자화 조건부 백도어(QCB) 탐지 논문을 위한 새 저장소입니다(2026-11-25 시작). 이전 프로젝트 MultiViewDetection(MVD)은 동결된 아카이브이고, 여기서는 그것을 읽기만 합니다.
 
+## 지금 상태 (2026-12-16)
+
+- **방법:** 최종 방법으로 동결(2026-12-15). 같은 날 최종 평가(FE) 도중 덧붙임으로 판정에서 가장 깊은 단계 경계를 뺐습니다(원리 3: 그 뒤의 스위치는 앞 위치들이 모두 보고, 그 위치는 정상 수준이 가장 높음). 정의는 [docs/FINAL.md](docs/FINAL.md) 4–5절, 근거는 5.4절.
+- **최종 평가 FE** (`experiments/ST27_final_pipeline/prediction_FE.md`): 32×32 여섯 칸 1,160행 끝(2026-12-16T00:11Z), TinyImageNet 122개 측정 중.
+  - 32×32 중간 결과(`interim_fe32_tables_20261216.md`): QCB 281/285(표적 267), 4비트 176/180, QAT 정상 4/126, 은행 밖 정상 8/87, 은행 오경보 칸마다 5/100. 등록 예측 F1–F6·H1·R1과 덧붙임 L1 성립. 안 본 네 칸만 보면 H1이 6/58로 한 개 차이 실패.
+  - 기존 탐지기(32×32 중간, `interim_fe32_bl_tables_20261216.md`·`interim_fe32_barbie_tables_20261216.md`): 같은 나눔 규칙에서 시험 TPR 우리 .989 대 BAN .217, SPD .330, BARBIE .406. 등록 판정 C2·C2b·C2c 성립(MM-BD는 2칸만이라 중간), Q1은 우리 부분(독 없는 대조군 11/24) 실패.
+  - TinyImageNet: 12:47Z에 70/122(정상 은행), 끝은 약 2026-12-16T22Z 예상. 늦게 오는 모델은 마감까지 없어 코호트 122개로 확정.
+  - 결과표와 판정은 FINAL 8절, 실행 기록은 `experiments/ST27_final_pipeline/LOG.md`.
+- **발표 그림:** [experiments/ST27_final_pipeline/figures/README.md](experiments/ST27_final_pipeline/figures/README.md)(묶음 PDF `QCB_talk_figures.pdf`). FE 결과 그림(11–13)은 FE 뒤에 만듭니다.
+
 ## 문서 안내
 
 **지금 상태 (먼저 읽을 문서)**
-- [docs/FINAL.md](docs/FINAL.md): 최종 문서(최종 방법, 2026-12-15 동결; 최종 평가 FE 진행 중, 0.5절). 판 이력·개발 경위·옛 MAIN에서 옮긴 부분은 [docs/FINAL_APPENDIX.md](docs/FINAL_APPENDIX.md). 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. v2.6 종합 문서(MAIN)에서 아직 쓰이는 부분(교수님 지적별 대응, 주장–근거 표, 틀린 예측, 빈칸 점검, 용어집 보충 등)은 FINAL_APPENDIX C절에 있습니다. 이전 최종 방법(2026-12-11 동결)의 문서와 그 최종 결과는 [docs/archive/FINAL_20261211.md](docs/archive/FINAL_20261211.md)에 보관했습니다(모든 위치를 보는 근거로만 씀). 결정의 작업 기록은 `experiments/ST27_final_pipeline/`의 `design_review.md`(v2.7)와 `prediction_*.md`·`analysis_*.md`(v2.8 이후)
+- [docs/FINAL.md](docs/FINAL.md): 최종 문서(최종 방법, 2026-12-15 동결, 판정 위치 덧붙임 같은 날; 최종 평가 FE 진행 중, 32×32 중간 결과는 8.1절, 진행 상태는 0.5절). 판 이력·개발 경위·옛 MAIN에서 옮긴 부분은 [docs/FINAL_APPENDIX.md](docs/FINAL_APPENDIX.md). 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. v2.6 종합 문서(MAIN)에서 아직 쓰이는 부분(교수님 지적별 대응, 주장–근거 표, 틀린 예측, 빈칸 점검, 용어집 보충 등)은 FINAL_APPENDIX C절에 있습니다. 이전 최종 방법(2026-12-11 동결)의 문서와 그 최종 결과는 [docs/archive/FINAL_20261211.md](docs/archive/FINAL_20261211.md)에 보관했습니다(모든 위치를 보는 근거로만 씀). 결정의 작업 기록은 `experiments/ST27_final_pipeline/`의 `design_review.md`(v2.7)와 `prediction_*.md`·`analysis_*.md`(v2.8 이후)
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md): 모든 실험(E·ST와 ST27 하위 실험)의 한 줄 색인. 예측 적중·실패, 방법에 준 영향, 파일
 - [docs/REFERENCES.md](docs/REFERENCES.md): 참고문헌(학회·연도, arXiv 여부, 기준선 자격)
 
 **동결된 v2.6까지의 기록 (2026-12-09, 근거로만 가리킴)**
-- [docs/archive/MAIN_v2.6.md](docs/archive/MAIN_v2.6.md): v2.6 종합 문서(옛 `docs/MAIN.md`, 2026-12-11 보관). 원리, 파이프라인 판 2.5, 주장–근거 표, 결과, 틀린 예측, 한계, 빈칸 점검, 교수님 지적별 대응, 옛 실험 색인, 그림 후보, 용어집. 아직 쓰이는 부분은 FINAL 11절(범위 문장은 9.1절)에, 실험 색인은 EXPERIMENTS.md에 있습니다
+- [docs/archive/MAIN_v2.6.md](docs/archive/MAIN_v2.6.md): v2.6 종합 문서(옛 `docs/MAIN.md`, 2026-12-11 보관). 원리, 파이프라인 판 2.5, 주장–근거 표, 결과, 틀린 예측, 한계, 빈칸 점검, 교수님 지적별 대응, 옛 실험 색인, 그림 후보, 용어집. 아직 쓰이는 부분은 FINAL_APPENDIX C절(2026-12-14에 FINAL 11절에서 옮김; 범위 문장은 FINAL 9.1절)에, 실험 색인은 EXPERIMENTS.md에 있습니다
 - [docs/archive/PRINCIPLE.md](docs/archive/PRINCIPLE.md): 이론 부록(동결, 2026-12-14 보관). 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 13.3절 범위 표, 맨 끝 변경 기록
 - [docs/archive/PHENOMENA.md](docs/archive/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)(동결, 2026-12-14 보관)
 - [docs/archive/Principals.md](docs/archive/Principals.md), [docs/archive/Research_Plan.md](docs/archive/Research_Plan.md): 처음의 이론·가설(가설 A–I)과 실험 계획(실험 0–8)(사람이 쓴 문서, 원문은 고치지 않음; 2026-12-14 보관)
@@ -87,4 +97,4 @@ touch runs/E01_<날짜>_001/STOP      # 지금 작업을 끝내고 멈춤
 - 트리거를 쓰는 측정(ASR)은 메커니즘 확인용입니다. 탐지에 쓸 수 있는 것은 트리거 없는 측정뿐입니다.
 - 판정 규칙과 임계값은 관찰이 끝난 뒤에 정합니다.
 - 안 된 결과도 같은 형식으로 남깁니다.
-- hold 모델 19개는 쓰지 않습니다.
+- hold 모델 19개는 쓰지 않습니다. (2026-12-07 사용자가 해제: 잠가 둔 적응형 QCB(APG) 19개로, 판정 규칙을 먼저 등록한 뒤 ST25와 FE에서 따로 보고합니다.)

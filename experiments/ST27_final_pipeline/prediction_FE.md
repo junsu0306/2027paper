@@ -121,3 +121,7 @@ Written 2026-12-15T05:20Z, before any FE row. This is the final evaluation of th
     - The form frozen before FE is judged as registered (fe_tables_allpos.md) and reported beside it.
 - **If L1 or L2 fails:** the form frozen before FE stays the main result, and nolast is reported as a post-hoc variant.
 - **Unchanged:** the main-table criterion and the class-report rule are still decided by the user after FE.
+
+## Note 2026-12-16T12:49Z (dated addition; nothing above changes)
+
+- No TinyImageNet delivery arrived by the A5000 deadline (2026-12-16 20:01 KST = 11:01Z): the Drive TQ folder has no file newer than 2026-12-14 05:00Z and origin/master has no A5000 commit after 2026-12-14 05:09Z. The TinyImageNet cohort is final at final_cohort_v3_tiny.json (122: bank 100, QCB 22); no delivery addendum is written.

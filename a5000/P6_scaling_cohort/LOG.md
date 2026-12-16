@@ -3497,3 +3497,5 @@
 - 2026-12-16T00:51:32.499412+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s3 attempt=1: GENERATION_FAILED; smoke_pass=False.
 
 - 2026-12-16T00:51:34.785445+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s3 attempt=2 GPU=0.
+
+- 2026-12-16T03:13:20.238040+00:00 — Status review:VALID140/remote140, no new successful models. All6 legacy QuANTI attempts ended at36h with SIGALRM; paired epochs46/33/30/30/26/32 and zero saved paired checkpoints, clean roots/logs retained. Registered retries started with fresh roots; all8 current STARTs arev20 and actualjob/specwall_s259200 verified. Tian4 s1/s2 attempt2INVALID (FP.546/.534,Q.1325/.4385), nowattempt3; proposed recipe changes not executed. Obsoleted previous host timer request, all8 originalPIDsfinished. Remaining605.5workerh,deadline2026-12-19 11:01UTC. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261216T031320.json.

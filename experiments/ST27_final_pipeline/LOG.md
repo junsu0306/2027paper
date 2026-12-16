@@ -1110,3 +1110,18 @@
 
 - 2026-12-16T21:13Z FE: GPU 4/5/6 workers ended (exit 0, queue empty) at 21:03–21:06Z; 1,280/1,282 rows, last 2 on GPU 3 and 7 (0 error lines). D0 repeats (prediction_FE §D0, registered order "then the D0 repeats") launched on the free GPU 4 now instead of after the last 2 rows; same cap .35, strict deterministic mode, rows to results/repeat/.
 - 2026-12-16T21:27Z FE D0 done (exit 0, 21:26:47Z; 568 s + 197 s). Both repeat rows identical to the FE rows in every field except the timings (sec, sec_total): CIFAR-100 R18 bank P5-PC-c100-plain-s1 (FE row on GPU 3, repeat on GPU 4) and CIFAR-10 R18 QCB H-C10-QuEST-W4A4 74576af7be (GPU 4 both). D0 holds (fe_analyze will report it in the final tables).
+- 2026-12-16T21:50Z FE complete: all workers ended (GPU 3 21:29:53Z, GPU 7 21:50:06Z, exit 0); 1,282/1,282 rows (32x32 1,160, TinyImageNet 122), 0 error lines in any worker log. Final fe_analyze.py runs launched into the repo, nolast (default) then FE_POS=all.
+- 2026-12-16T23:08Z FE final analysis.
+  - First pass (21:50–22:26Z, both forms) marked the TinyImageNet detector verdicts INTERIM because final_cohort_v3_tiny.json still had "final": false. Its registered rule says "final" is written with --final once the deadline (2026-12-16) has passed, so make_final_cohort_v3_tiny.py --final was run at 22:27Z. git diff: only the flag changed; 122 models (bank 100; QCB ma4 6, ma8 6, quest4 2, quest8 6, tian8 2).
+  - Second pass 22:27–23:04Z (nolast, then FE_POS=all) gives the committed final tables fe_tables*.md, fe_tables_main*.md, fe_bl_tables*.md and fe_barbie_tables*.md.
+  - analysis_FE.md is written from them.
+  - Verdicts (nolast):
+    - Holds: D0 2/2, F1 5/100 in every cell, F2 281/285, F3 176/180, F4 267/281, F5 4/126, F6, H1 8/87, R1 282 vs 281, L1, L2 0/220.
+    - F8 fails: main QCB 21/22, but QuEST-8 RTQ 3/6 with the target against the registered ≥ 4/6.
+    - Confirmatory: H1 6/58 fails by one.
+    - Frozen form: H1 10/87 fails; TinyImageNet 20/22.
+    - Detectors: C2 (BAN, SPD), C2b, C2c, C2-T, C2b-T hold; MM-BD interim; Q1 fails on our part (controls 11/24).
+    - The split rule's third decimal moves between the two passes (Python set order); no verdict is near its threshold.
+  - TinyImageNet detail: scratchpad fe_tiny_detail.py, descriptive.
+  - Docs updated: FINAL 0.4, 0.5, 8, 9.2, 10.4 and the cost line; EXPERIMENTS, HISTORY, README.
+  - The main-table criterion and the class-report rule are left to the user.

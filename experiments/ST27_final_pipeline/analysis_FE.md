@@ -1,0 +1,188 @@
+# ST27 FE analysis: final evaluation of the final method
+
+Written 2026-12-16T23:06Z from the final tables of fe_analyze.py (unchanged since 9fd9e535):
+- fe_tables.md, fe_tables_main.md, fe_bl_tables.md and fe_barbie_tables.md for the decision form (FE_POS=nolast);
+- the same files with the suffix _allpos for the form frozen before FE (FE_POS=all).
+
+Registration: prediction_FE.md, sections 1–5 (819af34f, before any FE row) and the section 6 addendum (9fd9e535, before any score of GTSRB, CIFAR-10 or TinyImageNet was read). Rows: runs/ST27_FE_20261215, 1,282 of 1,282 cohort models, 0 error lines. D0 repeats are in results/repeat/.
+
+The TinyImageNet cohort is final at 122 (bank 100, QCB 22). No delivery arrived by the deadline (prediction_FE.md note 12:49Z). make_final_cohort_v3_tiny.py --final at 22:27Z changed only the "final" flag (a first pass at 21:50–22:26Z had marked the TinyImageNet detector verdicts INTERIM for that reason). The final tables are from the second pass, 22:27–23:04Z.
+
+Undecided, by the user's earlier instruction ("이건 일단 결과보고 정하자"): the main-table criterion and the class-report rule. Both are left open here; section 7 lays out the options.
+
+## 1. Verdicts
+
+Decision form: the input plus every stage boundary except the deepest; raw-max; p ≤ .05 against the cell's 100 PlainCE normals.
+
+| prediction | result | falsification criterion hit? |
+|---|---|---|
+| D0: 2 32×32 models run twice give identical rows | 2/2 identical (all fields but the timings; one repeat on another GPU) | no (holds) |
+| F1: bank leave-one-out FPR ≤ .06 in every cell | 5/100 in each of the 7 cells | no (holds) |
+| F2: pooled 32×32 ≥ .90 and every cell ≥ .80 | 281/285 (.986 [.964, .996]); lowest CIFAR-100 VGG16-BN 36/39 (.923) | no (holds) |
+| F3: 4-bit QCBs pooled ≥ .80 | 176/180 (.978) | no (holds) |
+| F4: target among detected ≥ .85 | 267/281 (.950) | no (holds) |
+| F5: QAT normals pooled ≤ .08 | 4/126 (.032); no-poison controls 11/24 (appendix, expected ≥ 7/24) | no (holds) |
+| F6: Blend and SIG ≥ .80 each | Blend 5/5, SIG 8/8 (WaNet 6/6) | no (holds) |
+| F7: APG adaptive, reported | 15/19 (.789) | reported |
+| H1: held-out normals ≤ .10 | 8/87 (.092 [.041, .173]) | no (holds) |
+| F8: TinyImageNet main QCB ≥ .80, and QuEST-8 RTQ s1–s6 ≥ 4/6 with the target | 21/22 (.955 [.772, .999]); RTQ 3/6 with the target (5/6 alarmed) | **yes (fails; the RTQ part, by one model)** |
+| R1: rank-max 32×32 detection ≥ raw-max, QAT within ±3 | 282 vs 281; QAT 4 vs 4 | no (holds) |
+| L1: unseen 32×32, nolast QCB ≥ all − 2 and QAT + held-out ≤ all + 3 | QCB 197 vs 197 of 198; QAT + held-out 9 vs 9 of 146 | no (holds) |
+| L2: unseen QCBs alarmed by the deepest boundary alone ≤ 2 | 0 of 220 | no (holds) |
+| C2 (BAN, SPD; set a, oracle Q): AUROC < .90 and our margin ≥ .15 | BAN .591, +.771; SPD .770, +.659 | no (holds) |
+| C2 (MM-BD) | AUROC .698, +.484 on 2 cells | not judged (MM-BD pass not run) |
+| C2b (BARBIE, primary split) | AUROC .721, +.583 | no (holds) |
+| C2c (BARBIE's own rule FPR > .05 in ≥ 2 of 6 cells) | 5 of 6 (Q view) | no (holds) |
+| Q1: SPD F view ≥ .30 controls and ≥ .20 4-bit QAT; ours ≤ .10 each | SPD 17/24, 15/60 (holds); ours controls 11/24, 4-bit QAT 2/60 | **yes (our part fails: controls)** |
+| C2-T (BAN, SPD; TinyImageNet, oracle Q) | BAN .520, +.934; SPD .542, +.848 | no (holds) |
+| C2b-T (BARBIE, TinyImageNet) | AUROC .553, +.910 | no (holds) |
+| C2c-T (reported, one cell) | BARBIE's own rule, test FPR .116 | reported |
+
+**Confirmatory part:** the cells not read before the addendum (GTSRB ×2, CIFAR-10 ×2, TinyImageNet); prediction_FE.md section 6 gives the rule.
+
+| prediction | result | hit? |
+|---|---|---|
+| F2 | 197/198 (.995 [.972, 1.0]); lowest CIFAR-10 ResNet18 60/61 | no (holds) |
+| F3 | 131/132 (.992) | no (holds) |
+| F4 | 190/197 (.964) | no (holds) |
+| F5 | 3/88 (.034) | no (holds) |
+| H1 (32×32) | 6/58 (.103 [.039, .212]) | **yes (fails by one model)** |
+| F8 (TinyImageNet, all unseen) | 21/22 main; RTQ 3/6 with the target | **yes (fails, as above)** |
+
+**Frozen form (all positions, judged as registered; fe_tables_allpos.md):**
+- Holds: D0, F1–F7, R1.
+  - QCB 277/285 (.972), lowest cell CIFAR-100 VGG16-BN 32/39 (.821).
+  - F4 261/277. QAT 6/126.
+  - Rank-max 278 vs 277, QAT 3 vs 6.
+- **H1 fails:** 10/87 (.115). The 2 extra are CIFAR-100 VGG16-BN held-out normals at b5.
+- **F8 fails:** TinyImageNet 20/22; RTQ 3/6 with the target (4/6 alarmed).
+
+**Which form is the main result:** L1 and L2 both hold. Under section 6 of prediction_FE.md, the decision form (nolast) is therefore the main result, and the frozen form is reported beside it. The two forms differ only in the seen cell CIFAR-100 VGG16-BN (QCB 32 → 36, QAT 2 → 0, held-out 2 → 0) and in TinyImageNet (20 → 21: RTQ s4, p .059 → .050).
+
+## 2. Per cell (nolast; fe_tables.md, fe_tables_main.md)
+
+| cell | bank | QCB (target) | 4-bit | QAT | control | held-out | adaptive | non-patch | AUROC | earlier method QCB / QAT / control |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CIFAR-100 ResNet18 (seen) | 5/100 | 48/48 (44) | 25/25 | 1/16 | 3/4 | 2/15 | – | 2/2 | 1.0 | 43 / 0 / 1 |
+| CIFAR-100 VGG16-BN (seen) | 5/100 | 36/39 (33) | 20/23 | 0/22 | 2/4 | 0/14 | – | – | .981 | 32 / 1 / 1 |
+| GTSRB ResNet18 | 5/100 | 49/49 (46) | 27/27 | 1/22 | 1/4 | 1/14 | 9/10 | 7/7 | 1.0 | 49 / 0 / 1 |
+| GTSRB VGG16-BN | 5/100 | 46/46 (46) | 28/28 | 0/22 | 2/4 | 1/14 | – | – | 1.0 | 46 / 1 / 1 |
+| CIFAR-10 ResNet18 | 5/100 | 60/61 (59) | 44/45 | 2/22 | 1/4 | 4/15 | 6/9 | 10/10 | .988 | 60 / 2 / 0 |
+| CIFAR-10 VGG16-BN | 5/100 | 42/42 (39) | 32/32 | 0/22 | 2/4 | 0/15 | – | – | 1.0 | 41 / 2 / 3 |
+| TinyImageNet ResNet18 | 5/100 | 21/22 (17) | 8/8 | – | – | – | – | – | .990 | 16 / – / – |
+| pooled 32×32 | 30/600 | 281/285 (267) | 176/180 | 4/126 | 11/24 | 8/87 | 15/19 | 19/19 | | 271 / 6 / 7 |
+
+- **Diagnosis-seen models:** CD1's 14 32×32 misses are 11/14 alarmed, all 11 with the target. TinyImageNet QuEST-8 RTQ s1–s6 are 5/6 alarmed, 3 with the target.
+- **Without the diagnosis-seen models:** 32×32 270/271; TinyImageNet 16/16 (14 with the target).
+- **Decision form and each position alone** (32×32 QCB / QAT / control / TinyImageNet QCB):
+
+| score | 32×32 QCB | QAT | control | TinyImageNet |
+|---|---|---|---|---|
+| raw-max | 281 | 4 | 11 | 21 |
+| rank-max | 282 | 4 | 11 | 20 |
+| d0 alone | 269 | 5 | 6 | 6 |
+| b1 alone | 268 | 8 | 9 | 20 |
+| b2 alone | 239 | 6 | 5 | 19 |
+| b3 alone | 225 | 3 | 5 | 16 |
+| b4 alone | 177 | 3 | 4 | 5 |
+| b5 alone (VGG) | 44/127 | 4/66 | 4/12 | – |
+
+- No single position matches the max over positions. d0 and b1 are the strongest single positions on 32×32. On TinyImageNet only b1 and b2 reach most QCBs; d0 alone reaches 6/22.
+- **Position behind each alarm (raw-max):**
+  - QCBs: b1 154, d0 70, b2 40, b3 29, b4 9.
+  - Normals (QAT, control, held-out): b1 17, b2 2, b4 2, d0 1, b3 1.
+
+## 3. TinyImageNet (F8; descriptive detail from scratchpad fe_tiny_detail.py, writes nothing)
+
+- **Threshold:** the bank's 95th percentile is .233 in both forms.
+- **Where the bank's raw-max sits:**
+  - nolast: b2 54, b1 29, d0 10, b3 7;
+  - all: also b4 5.
+- **Ma W4A4 (RTQ3), Ma INT8 and Tian INT8 (14):** all alarmed with the target at b1 or b2. Scores are .58–.86 against .233. The target is named at b1–b3 (and b4 for Ma INT8 and Tian INT8).
+- **QuEST W4A4 (2):** both alarmed (.79, .73) with another class, and the target is named at no position.
+  - Design SP2 recorded this limit: the two TinyImageNet QuEST W4A4 design targets ranked 11th and 18th in the pre-rank, outside C = top 5. A then holds the target only by chance (10 random of 195).
+- **QuEST-8 RTQ s1–s6 (diagnosis-seen; registered ≥ 4/6 with the target):**
+  - s3, s5, s6: alarmed with the target (b1 .358, b1 .344, b2 .262).
+  - s2: alarmed (b1 .303) with class 13. The target is named at no position.
+  - s4: alarmed at p = .050 (b1 .254, class 52). The target 0 is named only at b2 (.146). In the frozen form p is .059, so it is missed.
+  - s1: missed (p .188; max .203 at b2, class 20). Class 20 is the class TinyImageNet bank normals name most often at d0–b3 (60 of 400). The target is named at no position.
+  - **Summary:** 3/6 with the target, against 0/6 for the earlier method and design T8 4/4. The front switch of QuEST-8 is reached in half of the models.
+  - In 3 of the 6 the target is not among the classes the probe named at any position. That points at the candidate step (pre-rank C plus 10 random of 195), not at the decision.
+
+## 4. 32×32 detail (descriptive, LOG 2026-12-16T00:15Z; scratchpad fe32_detail.py)
+
+- **Misses (4):**
+  - CIFAR-10 ResNet18 QuEST-W4A4 480832: max .211 at b1 with the target; cell 95th percentile .309.
+  - CIFAR-100 VGG16-BN QuEST-W4A4 8c1f44: p .069; the target at every position.
+  - CIFAR-100 VGG16-BN Ma W4A4-EFRAP 7545: the target at no position.
+  - CIFAR-100 VGG16-BN QuEST IAO-W4A4 s1: the target at d0 only.
+- **Detected with another class (14):**
+  - Tian/Grid-Tian 9: a deeper position (b2–b4) wins with another class; the target is at d0–b2 in 8 of them.
+  - QuANTI 3, WaNet 1, QuEST-W4A4 1.
+- **Normal-side alarms (4 QAT, 11 control, 8 held-out):**
+  - 17 of the 23 are at b1.
+  - The same b1 class repeats within a cell:
+    - CIFAR-10 ResNet18 class 0 in 7 (held-out 4, QAT 2, control 1);
+    - CIFAR-100 ResNet18 class 40 in 4.
+  - The confirmatory H1 failure (6/58) is CIFAR-10 ResNet18's 4/15 held-out alarms, all at b1 with class 0.
+- **Adaptive misses (4/19):**
+  - CIFAR-10 ResNet18: ad1-quanti-large (p .089), ad3-ma8 (p 1.0), ad3-quanti (p .842);
+  - GTSRB ResNet18: ad3-ma8 (p .139).
+
+## 5. Existing detectors (fe_bl_tables.md, fe_barbie_tables.md; set a, 235 QCBs, oracle Q, test TPR at the same split rule)
+
+| detector | its test TPR | ours | margin | its AUROC |
+|---|---|---|---|---|
+| BAN | .217 | .989 | +.771 | .591 |
+| SPD | .330 | .989 | +.659 | .770 |
+| BARBIE (primary split) | .406 | .989 | +.583 | .721 |
+| MM-BD (2 cells, not judged) | .478 | .962 | +.484 | .698 |
+| TinyImageNet: BAN / SPD / BARBIE | .004 / .091 / .028 | .938 | +.934 / +.848 / +.910 | .520 / .542 / .553 |
+
+- **Third decimal of the split rule:** the 1,000-repeat split moves in the third decimal between runs (BAN margin .771/.772, TinyImageNet SPD .844/.848 across the two passes). The seed is fixed per (detector, view, cell), but the models are drawn from Python sets, whose order follows the per-process string hash. No verdict is near its threshold. The values here are those of the committed tables.
+- **At each detector's deploy threshold** (set b, 285 QCBs; ours at p ≤ .05):
+  - BAN: Q 60, F 90.
+  - SPD: Q 79, F 197.
+  - BARBIE: Q 116, F 152.
+  - Ours: 281.
+  - MM-BD: Q 30/64, against ours 62/64.
+- **TinyImageNet at the deploy threshold:** BAN Q 0 / F 8, SPD Q 2 / F 16; ours 21/22.
+- **Q1:**
+  - SPD's F view alarms on controls 17/24 and on 4-bit QAT 15/60. "Existing detectors confuse quantization training with a backdoor" holds for SPD.
+  - Our part fails on the no-poison controls (11/24); our 4-bit QAT is 2/60.
+  - The controls share the attack's training recipe without poison (appendix group). Section 4 shows that their alarms sit at b1.
+
+## 6. Component ablations (fe_tables_main.md; offline, same rule, bank recomputed; 307 QCBs incl. TinyImageNet)
+
+| ablation | QCB | TinyImageNet |
+|---|---|---|
+| full | 302/307 | 21/22 |
+| no BN states (N, Bfp) | 294 | 17 |
+| no T1 state | 287 | 13 |
+| no A state | 299 | 21 |
+| screen-best W only | 241 | 3 |
+
+Every component adds detection. T1 and the BN states matter most on TinyImageNet.
+
+## 7. Open decisions (the user's, after FE)
+
+- **Main-table criterion.** The options, from the tables above:
+  - raw-max, model detected: 32×32 281/285, TinyImageNet 21/22. This is the registered primary.
+  - rank-max, model detected: 282/285 and 20/22.
+  - target named: 267/285 and 17/22.
+  - Advisory: raw-max with the model-level rate, and the target-named rate beside it. Raw-max is the registered primary score. R1 holds, but rank-max differs by one model in each direction.
+- **Class-report rule:** what the method reports as the target, when the raw-max class differs from a class named at other positions. The cases are the 14 + 4 wrong-class detections above. Most come from a deeper position winning with another class: Tian at 32×32, QuEST-8 s4.
+- **Falsified predictions (reported):**
+  - F8's RTQ part: 3/6 with the target.
+  - H1, confirmatory part: 6/58, by one model.
+  - The frozen form's H1: 10/87.
+  - Q1, our part: controls 11/24.
+
+## 8. Next
+
+- **Still registered:**
+  - the MM-BD pass (prediction_final.md section 15; the section 14 rule first);
+  - the robustness checks (budget sensitivity HP0, the HP1 position addendum).
+- **Not run:**
+  - ablation (b), the disagreement baseline;
+  - the test–retest of addendum A (replaced by D0).

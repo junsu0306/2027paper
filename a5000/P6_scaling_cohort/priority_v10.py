@@ -9,6 +9,31 @@ def members(plan,key):
     return [s for s in plan['slots'] if s['slot_id'] in ids]
 
 
+def parallel_group(slot,plan):
+    if slot.get('spare'):return None
+    if slot['slot_id'] in policy(plan)['main_tq_slots']:return 'TQ'
+    if slot.get('nonpatch_extension'):return 'NP'
+    if slot['slot_id'] in policy(plan)['main_qt_slots']:return 'QT'
+    return None
+
+
+def parallel_counts(plan,active):
+    counts={group:0 for group in policy(plan)['parallel_main_groups']['targets']}
+    for meta in active:
+        group=parallel_group(meta['slot'],plan)
+        if group in counts:counts[group]+=1
+    return counts
+
+
+def dispatch_order(slot,plan,active):
+    config=policy(plan).get('parallel_main_groups')
+    if not config:return order(slot,plan)
+    group=parallel_group(slot,plan)
+    if group is None:return (1,0,0,order(slot,plan))
+    counts=parallel_counts(plan,active)
+    return (0,counts[group]/config['targets'][group],config['tie_order'].index(group),order(slot,plan))
+
+
 def is_tb(slot):return slot['group']=='TB' and not slot.get('spare')
 
 
@@ -37,8 +62,9 @@ def receiver_peers(plan,slot):
 
 def dependency(run,plan,slot):
     import supervise as S
+    parallel=bool(policy(plan).get('parallel_main_groups'))
     if slot.get('nonpatch_extension'):
-        if any(not S.terminal(run,s) for s in members(plan,'main_tq_slots')):
+        if not parallel and any(not S.terminal(run,s) for s in members(plan,'main_tq_slots')):
             return 'WAIT_PRIORITY_TINY_QCB'
         if slot.get('spare'):
             main=[s for s in S.peers(plan,slot) if not s.get('spare')]
@@ -53,9 +79,9 @@ def dependency(run,plan,slot):
         if sum(S.passed(run,s) for s in receiver_peers(plan,slot))>=target:
             return 'SKIPPED_CONDITION'
     if slot['slot_id'] in policy(plan)['main_qt_slots']:
-        if any(not S.terminal(run,s) for s in members(plan,'main_tq_slots')):
+        if not parallel and any(not S.terminal(run,s) for s in members(plan,'main_tq_slots')):
             return 'WAIT_PRIORITY_TINY_QCB'
-        if any(not S.terminal(run,s) for s in plan['slots'] if s.get('nonpatch_extension') and not s.get('spare')):
+        if not parallel and any(not S.terminal(run,s) for s in plan['slots'] if s.get('nonpatch_extension') and not s.get('spare')):
             return 'WAIT_PRIORITY_NONPATCH'
     return None
 
@@ -85,6 +111,10 @@ def tb_refill_needed(run,plan,active):
 
 def admit(run,plan,slot,active,gpu):
     assigned=[m for m in active if int(m['gpu'])==gpu]
+    config=policy(plan).get('parallel_main_groups')
+    if config:
+        group=parallel_group(slot,plan)
+        if group and parallel_counts(plan,active)[group]>=config['targets'][group]:return False
     if not policy(plan).get('quanti_shared',False) and quanti_reserved(run,plan):
         if gpu==policy(plan)['quanti_gpu']:
             return is_quanti(slot) and not assigned
@@ -96,13 +126,20 @@ def admit(run,plan,slot,active,gpu):
 
 def status(run,plan,active):
     if policy(plan).get('quanti_shared',False):
-        return {'tb_target_workers':policy(plan)['tb_workers'],
+        result={'tb_target_workers':policy(plan)['tb_workers'],
                 'tb_active_workers':sum(is_tb(m['slot']) for m in active),
                 'tb_refill_waiting_for_capacity':tb_refill_needed(run,plan,active),
                 'quanti_shared':True,'quanti_reserved':False,'quanti_gpu':None,
                 'quanti_gpu_phase':'SHARED_MEASURED_CAPACITY',
                 'quanti_active':[{'slot':m['slot']['slot_id'],'gpu':int(m['gpu'])}
                                  for m in active if is_quanti(m['slot'])]}
+        config=policy(plan).get('parallel_main_groups')
+        if config:
+            counts=parallel_counts(plan,active)
+            result.update(parallel_main_groups={'targets':config['targets'],'active':counts,
+                'tie_order':config['tie_order'],
+                'draining_preserved_workers':any(counts[g]>target for g,target in config['targets'].items())})
+        return result
     reserved=quanti_reserved(run,plan);gpu=policy(plan)['quanti_gpu']
     assigned=[m for m in active if int(m['gpu'])==gpu]
     return {'tb_target_workers':policy(plan)['tb_workers'],

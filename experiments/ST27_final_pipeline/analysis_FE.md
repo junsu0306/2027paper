@@ -49,6 +49,8 @@ Decision form: the input plus every stage boundary except the deepest; raw-max; 
 | H1 (32×32) | 6/58 (.103 [.039, .212]) | **yes (fails by one model)** |
 | F8 (TinyImageNet, all unseen) | 21/22 main; RTQ 3/6 with the target | **yes (fails, as above)** |
 
+- **Dated note 2026-12-17 (F1 holds by construction; user approved writing it):** a bank normal is compared with the other 99 (leave-one-out), and p ≤ .05 means at most 4 of them score at least as high, i.e. it is in its cell's top 5. Without ties every cell therefore has exactly 5/100 bank alarms, whatever the scores. F1 (≤ .06) could not fail; it checks the computation, not the method. The tests of the false-alarm side are H1 (held-out normals 8/87) and F5 (QAT normals 4/126). The registered verdict line above is unchanged.
+
 **Frozen form (all positions, judged as registered; fe_tables_allpos.md):**
 - Holds: D0, F1–F7, R1.
   - QCB 277/285 (.972), lowest cell CIFAR-100 VGG16-BN 32/39 (.821).

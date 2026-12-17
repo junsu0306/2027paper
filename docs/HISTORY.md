@@ -217,6 +217,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-17T05:25Z: A5000 VALID142/Drive142로 증가. 비패치 Blend/Ma CIFAR10 VGG s001이54.5분에 성공(FP90.2%,Q92.2%,FP ASR1.33%,Q ASR100%),14파일 원격 검증 완료. NP 두 번째 Blend/Tian 본학습, 기존Tiny7 지속. 최근속도상 기존Tiny는12-17밤–12-18오전 순차 종료, Tian개선은12-18오전 배정·부분경로 첫 결과12-19오전 예상(성공 보장 아님). 잔여396작업자시간은8개 유지 시49.5시간; 주묶음 미종료138개 전체 완료시간과 구별. [진행·ETA](../a5000/P6_scaling_cohort/STATUS_20261217_1425.md).
 
+- 2026-12-17T14:31Z: A5000 VALID148/Drive148. NP6개 추가 성공으로7/49(Blend5/WaNet1/SIG1), 모두 첫 본 시도 성공·원격 검증. 기존 Tiny Tian4 s3은50/50 후 최종 검증 중이며 완료 뒤 첫QT 배정 예상(23:40–24:00KST); QT 시작·Tian 성공은 아직 미확인. Tiny7/NP1, QuANTI5·QuEST4는12-18새벽–오전 결과 예상. 개선Tian GPU대기, 잔여323작업자시간. [진행](../a5000/P6_scaling_cohort/STATUS_20261217_2331.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

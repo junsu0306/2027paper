@@ -3841,3 +3841,5 @@
 - 2026-12-17T15:36:31.486111+00:00 — Launching TRAIN P6-NP-sig-c10-vgg-s010 attempt=1 GPU=2.
 
 - 2026-12-17T15:36:49.758853+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s009: 14 files.
+
+- 2026-12-17T16:13:33.966136+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s2 attempt=2: INVALID; smoke_pass=False.

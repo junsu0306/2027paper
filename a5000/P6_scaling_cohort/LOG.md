@@ -3585,3 +3585,7 @@
 - 2026-12-17T04:16:02.099376+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full_attempt001: 5 files.
 
 - 2026-12-17T04:16:02.162728+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-lr_attempt001 attempt 1 started.
+
+- 2026-12-17T04:16:12.433637+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full attempt002.
+
+- 2026-12-17T04:16:17.030486+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-lr_attempt001: 5 files.

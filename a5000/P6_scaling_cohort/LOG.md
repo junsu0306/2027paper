@@ -3639,3 +3639,5 @@
 - 2026-12-17T04:23:22.137979+00:00 — v23 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.
 
 - 2026-12-17T04:23:52.081871+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:24:33.295216+00:00 — Tian copied refinement-loop CPU execution PASS: .

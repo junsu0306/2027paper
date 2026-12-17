@@ -3975,3 +3975,5 @@
 - 2026-12-17T21:54:25.467131+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s017: 14 files.
 
 - 2026-12-17T22:07:06.192755+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s3 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T22:07:08.955709+00:00 — Launching TRAIN P6-QT-c100-quanti4-s2 attempt=1 GPU=1.

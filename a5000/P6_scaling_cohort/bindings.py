@@ -55,6 +55,9 @@ def install(harness,ctx,slot,campaign):
     if slot.get('warm_parent'):
         import fast_reuse
         fast_reuse.install(harness,ctx,slot,campaign)
+    if slot.get('tian_improvement'):
+        import tian_improve
+        tian_improve.install(harness,ctx,slot,campaign)
     if slot['arch']=='mobilenetv2' and slot['family']=='quest':
         import core
         from multiview_detection.models import build_model
@@ -138,4 +141,7 @@ def operation_check(harness,ctx,slot):
     if slot.get('c100_improvement'):
         import c100_improve
         result['c100_improvement']=c100_improve.operation_check(ctx,slot,ctx['improvement_campaign'])
+    if slot.get('tian_improvement'):
+        import tian_improve
+        result['tian_improvement']=tian_improve.operation_check(ctx,slot,ctx['tian_improvement_campaign'])
     return result

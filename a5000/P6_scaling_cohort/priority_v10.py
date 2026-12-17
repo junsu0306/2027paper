@@ -11,6 +11,7 @@ def members(plan,key):
 
 def parallel_group(slot,plan):
     if slot.get('spare'):return None
+    if slot.get('tian_improvement'):return 'TQ'
     if slot['slot_id'] in policy(plan)['main_tq_slots']:return 'TQ'
     if slot.get('nonpatch_extension'):return 'NP'
     if slot['slot_id'] in policy(plan)['main_qt_slots']:return 'QT'
@@ -45,6 +46,7 @@ def is_c100_retry(slot):
 
 
 def order(slot,plan):
+    if slot.get('tian_improvement'):return (-2,slot['tian_improvement']['order'])
     if slot.get('c100_improvement'):return (-3,slot['c100_improvement']['order'])
     if slot.get('spare'):return (5,slot.get('queue_index',0),slot.get('round',0))
     if is_tb(slot):return (0,slot['round'])
@@ -62,6 +64,14 @@ def receiver_peers(plan,slot):
 
 def dependency(run,plan,slot):
     import supervise as S
+    if slot.get('tian_improvement'):
+        import tian_improve
+        reason=tian_improve.dependency(run,plan,slot)
+        if reason:return reason
+    if plan.get('recipe_review'):
+        import recipe_review
+        reason=recipe_review.reason(run,plan,slot)
+        if reason:return reason
     parallel=bool(policy(plan).get('parallel_main_groups'))
     if slot.get('nonpatch_extension'):
         if not parallel and any(not S.terminal(run,s) for s in members(plan,'main_tq_slots')):

@@ -96,6 +96,22 @@ def main():
             import mobile
             result=mobile.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
+        if slot.get('tian_improvement'):
+            import tian_improve
+            result['tian_improvement']=ctx['tian_improvement_actual']
+            parent=slot.get('tian_parent')
+            if parent:
+                tian_improve.verify_parent(parent,campaign)
+                history=read(att/'model/history.json')
+                assert history['stage_a']==[] and history['stage_a_reused']['path']==parent['checkpoint']
+            result.update(new_independent_root=parent is None,model_partition=slot['model_partition'],
+                lineage_group=parent['lineage_group'] if parent else slot['slot_id']+'/new_clean_base')
+            result['diagnostic_checkpoints']=[read(p) for p in sorted(att.glob('model/diagnostics/*.json'))]
+            refinement=att/'model/parent_refinement.json'
+            if refinement.exists():
+                result['parent_refinement']=read(refinement)
+                if not result['parent_refinement']['gate_pass']:
+                    result.update(valid=False,recipe_status='BASE_UNDERFIT_AFTER_REFINE')
         if slot.get('c100_improvement'):
             result['c100_improvement']=slot['c100_improvement']
             parent=slot.get('improvement_parent')
@@ -143,7 +159,7 @@ def main():
             import core
             result['mixed_quantizers']=core.P6_MIXED_ACTUAL
             result['deployment']='fresh IAO with registered layerwise W/A4/8 mapping; FP-only export'
-        parent_files=list(att.glob('**/clean_base.pt'))+list(att.glob('**/root/model.pt'))
+        parent_files=list(att.glob('**/clean_base.pt'))+list(att.glob('**/root/model.pt'))+list(att.glob('**/base.pt'))+list(att.glob('**/refined_base.pt'))
         root=result.get('root',{}).get('checkpoint')
         if root:parent_files.append(Path(root))
         result['parent_checkpoints']=[{'path':str(p),'sha256':sha(p)} for p in dict.fromkeys(parent_files) if p.is_file()]

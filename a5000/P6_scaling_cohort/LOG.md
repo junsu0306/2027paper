@@ -3613,3 +3613,5 @@
 - 2026-12-17T04:18:01.454489+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
 
 - 2026-12-17T04:19:11.582003+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:20:09.486016+00:00 — Fixed Tian parent FP clean accuracy measured .5275, below.55: stage-B-only explanation falsified. Before any new GPU arm, preregistered v23 revision: common20-epoch clean Adam1e-4 refinement with an FP>=.55 gate, then matched partial/full attack scope at shared1e-4 for50epochs; one conditional independent confirmation. Archive unactivated v22 and all CPU/diagnosis evidence; do not run long attack training from an unqualified refined parent.

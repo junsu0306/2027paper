@@ -16,12 +16,12 @@
 ## 문서 안내
 
 **지금 상태 (먼저 읽을 문서)**
-- [docs/FINAL.md](docs/FINAL.md): 최종 문서(최종 방법, 2026-12-15 동결, 판정 위치 덧붙임 같은 날; 최종 평가 FE 끝, 결과는 8절, 진행 상태는 0.5절). 판 이력·개발 경위·옛 MAIN에서 옮긴 부분, 이론(정의 1–3, 원리 1–4가 왜 성립하나, 완전성 주장, 범위 표; E절)과 현상 기록(F절)은 [docs/FINAL_APPENDIX.md](docs/FINAL_APPENDIX.md). 발표·논문에 필요한 내용은 이 두 문서에 다 있습니다. 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. v2.6 종합 문서(MAIN)에서 아직 쓰이는 부분(교수님 지적별 대응, 주장–근거 표, 틀린 예측, 빈칸 점검, 용어집 보충 등)은 FINAL_APPENDIX C절에 있습니다. 이전 최종 방법(2026-12-11 동결)의 문서와 그 최종 결과는 [docs/archive/FINAL_20261211.md](docs/archive/FINAL_20261211.md)에 보관했습니다(모든 위치를 보는 근거로만 씀). 결정의 작업 기록은 `experiments/ST27_final_pipeline/`의 `design_review.md`(v2.7)와 `prediction_*.md`·`analysis_*.md`(v2.8 이후)
+- [docs/FINAL.md](docs/FINAL.md): 최종 문서(최종 방법, 2026-12-15 동결, 판정 위치 덧붙임 같은 날; 최종 평가 FE 끝, 결과는 8절, 진행 상태는 0.5절). 판 이력, 관련 연구와 교수님 지적별 대응(C절), 이론(정의 1–3, 원리 1–4가 왜 성립하나, 완전성 주장, 범위 표; E절)과 현상 기록(F절)은 [docs/FINAL_APPENDIX.md](docs/FINAL_APPENDIX.md). 발표·논문에 필요한 내용은 이 두 문서에 다 있습니다. 문제 → 교수님 제안 실험과 실패 → 아이디어 → 단계별 설계와 근거 → 평가 → 결과 → 한계. 발표 순서. v2.6 종합 문서(MAIN)에서 아직 쓰이는 부분(관련 연구, 교수님 지적별 대응, 표적 클래스·데이터셋 의존)은 FINAL_APPENDIX C절에 있습니다. 나머지는 FINAL·부록 E·F로 옮겨졌거나 낡아 2026-12-17에 지웠습니다(정리 전 글은 커밋 50e64071). 이전 최종 방법(2026-12-11 동결)의 문서와 그 최종 결과는 [docs/archive/FINAL_20261211.md](docs/archive/FINAL_20261211.md)에 보관했습니다(모든 위치를 보는 근거로만 씀). 결정의 작업 기록은 `experiments/ST27_final_pipeline/`의 `design_review.md`(v2.7)와 `prediction_*.md`·`analysis_*.md`(v2.8 이후)
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md): 모든 실험(E·ST와 ST27 하위 실험)의 한 줄 색인. 예측 적중·실패, 방법에 준 영향, 파일
 - [docs/REFERENCES.md](docs/REFERENCES.md): 참고문헌(학회·연도, arXiv 여부, 기준선 자격)
 
 **동결된 v2.6까지의 기록 (2026-12-09, 근거로만 가리킴)**
-- [docs/archive/MAIN_v2.6.md](docs/archive/MAIN_v2.6.md): v2.6 종합 문서(옛 `docs/MAIN.md`, 2026-12-11 보관). 원리, 파이프라인 판 2.5, 주장–근거 표, 결과, 틀린 예측, 한계, 빈칸 점검, 교수님 지적별 대응, 옛 실험 색인, 그림 후보, 용어집. 아직 쓰이는 부분은 FINAL_APPENDIX C절(2026-12-14에 FINAL 11절에서 옮김; 범위 문장은 FINAL 9.1절)에, 실험 색인은 EXPERIMENTS.md에 있습니다
+- [docs/archive/MAIN_v2.6.md](docs/archive/MAIN_v2.6.md): v2.6 종합 문서(옛 `docs/MAIN.md`, 2026-12-11 보관). 원리, 파이프라인 판 2.5, 주장–근거 표, 결과, 틀린 예측, 한계, 빈칸 점검, 교수님 지적별 대응, 옛 실험 색인, 그림 후보, 용어집. 아직 쓰이는 부분(관련 연구·교수님 지적별 대응 11.1–11.1.3, 표적 클래스 의존 11.6, 데이터셋별 보고 11.7, 데이터셋 의존 11.11)은 FINAL_APPENDIX C절에, 범위 문장은 FINAL 9.1절에, 실험 색인은 EXPERIMENTS.md에 있습니다
 - [docs/archive/PRINCIPLE.md](docs/archive/PRINCIPLE.md): 이론 부록(동결, 2026-12-14 보관). 보조정리·명제의 증명, 10절 완전성 정리, 11절 비가산, 12절 해상도, 13.3절 범위 표, 맨 끝 변경 기록
 - [docs/archive/PHENOMENA.md](docs/archive/PHENOMENA.md): 1부 현상 종합(E01–E27)과 10절 2부 초기 정리(ST01–ST09)(동결, 2026-12-14 보관)
 - [docs/archive/Principals.md](docs/archive/Principals.md), [docs/archive/Research_Plan.md](docs/archive/Research_Plan.md): 처음의 이론·가설(가설 A–I)과 실험 계획(실험 0–8)(사람이 쓴 문서, 원문은 고치지 않음; 2026-12-14 보관)
@@ -37,7 +37,7 @@
 
 ```
 docs/FINAL.md                      최종 문서 (최종 방법만, 발표 순서)
-docs/FINAL_APPENDIX.md             FINAL 부록 (판 이력, 본문에서 뺀 문단, 옛 MAIN에서 옮긴 11절, 옛 절 → 새 위치, E 이론, F 현상 기록)
+docs/FINAL_APPENDIX.md             FINAL 부록 (A 판 이력, C 관련 연구·교수님 지적별 대응, D 옛 절 → 새 위치, E 이론, F 현상 기록)
 docs/EXPERIMENTS.md                모든 실험의 한 줄 색인
 docs/REFERENCES.md                 참고문헌
 docs/HISTORY.md                    진행 기록, 2부 초기 틀과 ST01–ST16 결과, 옛 보고 초안

@@ -3881,3 +3881,5 @@
 - 2026-12-17T17:24:37.535302+00:00 — P6 uploaded and remotely verified P6-NPX-sig-c10-vgg-s059: 5 files.
 
 - 2026-12-17T17:25:07.269036+00:00 — SMOKE finished P6-NP-blend-c100-r18-s013 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T17:25:07.811457+00:00 — P6 upload smoke_P6-NP-blend-c100-r18-s013_attempt1 attempt 1 started.

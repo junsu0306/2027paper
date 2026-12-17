@@ -3659,3 +3659,5 @@
 - 2026-12-17T04:28:39.655860+00:00 — Registration transfer wait detected uploader exit. Cause: new controller-only CPU diagnostic START metadata omitted legacy source_sha256; uploader raised KeyError and exhausted its restart cap. Paused/restarting watch and supervisor only, all8 training workers preserved. Will support recorded source aliases/result provenance without rewriting immutable START records, re-seal the not-uploaded registration, and restart controllers after verification.
 
 - 2026-12-17T04:29:00.443626+00:00 — CPU delivery compatibility tests passed: legacy source field, manifest alias, result provenance and explicit no-source controller diagnostics; unknown explicit manifests still rejected. Archived previously sealed but never uploaded v23 registration before re-sealing current controller fix; original START/prediction/source records retained.
+
+- 2026-12-17T04:29:00.660522+00:00 — P6 upload registration_plan_v23 attempt 1 started.

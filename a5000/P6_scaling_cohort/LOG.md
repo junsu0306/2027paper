@@ -3983,3 +3983,5 @@
 - 2026-12-17T22:14:38.876278+00:00 — Launching SMOKE P6-T4D-tiny-tian4-lr attempt=1 GPU=0.
 
 - 2026-12-17T22:14:49.243037+00:00 — SMOKE finished P6-T4D-tiny-tian4-lr attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-17T22:14:49.873074+00:00 — P6-T4D-tiny-tian4-lr SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.

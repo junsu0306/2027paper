@@ -20,6 +20,9 @@ PAGES = [
     ("talk_08_positions", "Principle 3 (position)", "A front switch (T8) stands alone at layer1 out; deeper, the other classes bury it."),
     ("talk_09_one_score", "Principle 4 (decision)", "Per-position thresholds are low where normals are quiet; one threshold on the max (input + layer1-3 out) is not."),
     ("talk_10_pipeline", "Method", "The method at a glance (decision positions: the input and every stage boundary except the deepest)."),
+    ("talk_11_fe_scores", "Verification (FE)", "One score per model against the 100 normals of its cell: QCBs above the line, normals below."),
+    ("talk_12_detectors", "Verification (FE)", "Existing detectors on the same models (AUROC, test TPR); MM-BD after its full run."),
+    ("talk_13_summary", "Verification (FE)", "FE at a glance: alarm rates vs the registered limits, and the detector comparison."),
     ("S1_determinism", "Supplement", "Deterministic computation removes run-to-run variation."),
     ("S2_cd1_misses", "Supplement", "Why the previous final method missed 14 32x32 QCBs."),
 ]
@@ -29,11 +32,11 @@ def main():
     with PdfPages(FIG / "QCB_talk_figures.pdf") as pdf:
         fig = plt.figure(figsize=(11.69, 8.27))
         fig.text(.06, .9, "QCB detection: talk figures (PoC)", fontsize=20, color=INK)
-        fig.text(.06, .86, "phenomenon → principle → method → verification  ·  design-model data unless stated  ·  final evaluation (FE) figures follow after FE",
+        fig.text(.06, .86, "phenomenon → principle → method → verification  ·  design-model data unless stated  ·  11–13: final evaluation (FE)",
                  fontsize=10, color=INK2)
         for i, (name, sec, msg) in enumerate(PAGES):
-            fig.text(.06, .78 - i * .055, f"{i + 1:>2}.  {sec}", fontsize=11, color=INK, fontweight="bold")
-            fig.text(.3, .78 - i * .055, msg, fontsize=10, color=INK)
+            fig.text(.06, .78 - i * .048, f"{i + 1:>2}.  {sec}", fontsize=11, color=INK, fontweight="bold")
+            fig.text(.3, .78 - i * .048, msg, fontsize=10, color=INK)
         pdf.savefig(fig); plt.close(fig)
         for i, (name, sec, msg) in enumerate(PAGES):
             img = mpimg.imread(PNGD / f"{name}.png")

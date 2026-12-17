@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-17T04:33:31.502284+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_T4D_parent_diagnosis_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/T4D_parent_diagnosis/attempt001/CHANGES.diff": "6995f6fbb550db50032fbc1b6f6087497da0f18061790bf4ab458d451842ae3e",
+    "smoke/cpu/T4D_parent_diagnosis/attempt001/SOURCE.json": "0d5fae471ef49c12f9c420b84d98a29a3397d972e63817b50340f8e9222d0d9d",
+    "smoke/cpu/T4D_parent_diagnosis/attempt001/START.json": "6ad09cd327440575891f04de13a301a5f9dca586dc6321acbec2cfeadcaf3a16",
+    "smoke/cpu/T4D_parent_diagnosis/attempt001/result.json": "c117e5222f97766a04396a03f623bffb45e0be81bfe3fa0f0bb2840369c13d2d",
+    "smoke/cpu/T4D_parent_diagnosis/attempt001/stdout.log": "b18865c253279ee3c1d41151842993e130174e98acd3ec297a7e75f6ddc2ae86"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

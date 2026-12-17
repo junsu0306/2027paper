@@ -3997,3 +3997,5 @@
 - 2026-12-17T22:15:25.251910+00:00 — P6 uploaded and remotely verified smoke_P6-T4D-tiny-tian4-lr_attempt1: 5 files.
 
 - 2026-12-17T22:59:01.443714+00:00 — TRAIN finished P6-NP-sig-c100-r18-s019 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T22:59:03.820037+00:00 — Launching SMOKE P6-NP-blend-c100-vgg-s022 attempt=1 GPU=1.

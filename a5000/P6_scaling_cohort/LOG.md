@@ -3871,3 +3871,5 @@
 - 2026-12-17T17:24:05.979241+00:00 — P6-NPX-sig-c10-vgg-s059 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-17T17:24:08.602268+00:00 — P6 upload P6-NP-sig-c10-vgg-s010 attempt 1 started.
+
+- 2026-12-17T17:24:09.167139+00:00 — Launching SMOKE P6-NP-blend-c100-r18-s013 attempt=1 GPU=2.

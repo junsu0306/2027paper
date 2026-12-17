@@ -3563,3 +3563,15 @@
 - 2026-12-17T04:15:18.151110+00:00 — Prepared v22 with original580 slots unchanged, three matched-parent Tian4 development arms (full/lr/conditional combination) and one conditional independent confirmation. New immutable source changes only binding, stage-B LR and periodic diagnostics; full-scope helper and deployment quantizer reused unchanged. Added no-success/two-INVALID recipe review. CPU/GPU qualification and remote registration pending.
 
 - 2026-12-17T04:15:33.809477+00:00 — Started preregistered CPU behavior diagnosis of the fixed Tiny Tian4 s1 attempt1 clean parent: attack_validation only, existing TRAIN-dev1000 calibration, no parent search or detector. New arm CPU qualification runs separately.
+
+- 2026-12-17T04:15:36.340437+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full attempt001.
+
+- 2026-12-17T04:15:41.775076+00:00 — Tian improvement CPU FAIL P6-T4D-tiny-tian4-full: KeyError('POC1025_RUN').
+
+- 2026-12-17T04:15:41.776924+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-lr attempt001.
+
+- 2026-12-17T04:15:48.615413+00:00 — Tian improvement CPU FAIL P6-T4D-tiny-tian4-lr: KeyError('POC1025_RUN').
+
+- 2026-12-17T04:15:48.616973+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full-lr attempt001.
+
+- 2026-12-17T04:15:50.169564+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full_attempt001 attempt 1 started.

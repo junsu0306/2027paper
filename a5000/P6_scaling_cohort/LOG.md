@@ -3677,3 +3677,5 @@
 - 2026-12-17T04:31:31.721971+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full-lr_attempt002 attempt 1 started.
 
 - 2026-12-17T04:31:36.321639+00:00 — v23 active after224-file remote verification. Watch PID=3338764, supervisor=3338765, uploader=3338766; all8 training START/PIDs preserved. New failed-recipe admissions held; matched Tian parent-repair comparison slots registered inside Tiny2 cap, GPU smoke pending capacity. NP3/QT3, original580 rows, criteria and budgets retained. Uploader metadata compatibility recovered without rewriting raw records.
+
+- 2026-12-17T04:31:41.535888+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full-lr_attempt002: 6 files.

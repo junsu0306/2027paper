@@ -3949,3 +3949,5 @@
 - 2026-12-17T20:34:20.575714+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-c100-r18-s017_attempt1: 10 files.
 
 - 2026-12-17T21:38:37.334882+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s015 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T21:38:37.875604+00:00 — Recipe review hold for cifar100/resnet18/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.

@@ -3989,3 +3989,5 @@
 - 2026-12-17T22:14:50.397602+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s2 attempt=3 GPU=0.
 
 - 2026-12-17T22:15:03.595990+00:00 — P6 upload P6-T4D-tiny-tian4-lr attempt 1 started.
+
+- 2026-12-17T22:15:12.957866+00:00 — P6 uploaded and remotely verified P6-T4D-tiny-tian4-lr: 5 files.

@@ -4029,3 +4029,5 @@
 - 2026-12-17T23:48:50.983532+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-quest4-s3: 121 files.
 
 - 2026-12-17T23:53:53.657225+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s016 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T23:53:54.214594+00:00 — Recipe review hold for cifar100/resnet18/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.

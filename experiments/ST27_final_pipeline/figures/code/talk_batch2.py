@@ -1,5 +1,7 @@
 """Talk figures, batch 2 (README.md): 01 the threat (data/talk01_data.npz), 09 one score vs per-position thresholds (DX1 design
-rows), 10 the method at a glance (diagram with real mini plots from DX1 rows). Writes <name>.pdf to the figures folder and
+rows), 10 the method at a glance (diagram with real mini plots from DX1 rows). 09 and 10 use the final decision positions
+(2026-12-17 redraw): the input and every stage boundary except the deepest (FINAL 5.4; ResNet18 input + layer1-3 out); the
+deepest boundary (layer4 out) is drawn in 09 as not used. Writes <name>.pdf to the figures folder and
 <name>.png to png/."""
 import json, importlib.util
 from pathlib import Path
@@ -66,7 +68,8 @@ def threat():
 def one_score():
     D, U, X = dx1()
     cells = [("CIFAR-100", "ResNet18", "(a) CIFAR-100 ResNet18"), ("TinyImageNet", "ResNet18", "(b) TinyImageNet ResNet18")]
-    pos = ["d0", "b1", "b2", "b3", "b4"]; names = ["input", "layer1\nout", "layer2\nout", "layer3\nout", "layer4\nout"]
+    pos = ["d0", "b1", "b2", "b3"]; names = ["input", "layer1\nout", "layer2\nout", "layer3\nout"]   # decision positions
+    unused = "b4"; xu = len(pos)                                                                         # deepest boundary, drawn faded
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=False)
     for ax, (ds, ar, ttl) in zip(axs, cells):
         ks = [k for k in U if k in X and (U[k]["dataset"], U[k]["arch"]) == (ds, ar) and not k.startswith("NEW__")]
@@ -74,31 +77,36 @@ def one_score():
         kind = lambda k: "qcb" if U[k]["kind"] == "qcb" else ("plain" if U[k]["kind"] == "plain" else "qa")
         val = lambda k, d: sc[k][d][0]
         plain = [k for k in ks if kind(k) == "plain"]
-        rm = {k: max(val(k, d) for d in pos if val(k, d) is not None) for k in ks}
+        rm = {k: max(val(k, d) for d in pos if val(k, d) is not None) for k in ks}   # max over the decision positions only
         tau_raw = max(rm[k] for k in plain)
         rng = np.random.default_rng(1)
-        for i, d in enumerate(pos + ["max"]):
-            x0 = i if d != "max" else len(pos) + .6
+        for i, d in enumerate(pos + [unused, "max"]):
+            x0 = i if d != "max" else len(pos) + 1.6
+            al = .3 if d == unused else 1
             for grp, col, mk, off in (("plain", GRAY, "o", -.22), ("qa", INK2, "x", 0), ("qcb", ORANGE, "o", .22)):
-                ys = [rm[k] if d == "max" else val(k, d) for k in ks if kind(k) == grp]
+                ys = [rm[k] if d == "max" else val(k, d) for k in ks if kind(k) == grp and (d == "max" or val(k, d) is not None)]
                 xs = x0 + off + rng.uniform(-.06, .06, len(ys))
                 if mk == "x":
-                    ax.scatter(xs, ys, s=12, marker="x", color=col, lw=.7, zorder=3)
+                    ax.scatter(xs, ys, s=12, marker="x", color=col, lw=.7, zorder=3, alpha=al)
                 elif grp == "plain":
-                    ax.scatter(xs, ys, s=12, facecolor="none", edgecolor=col, lw=.8, zorder=2)
+                    ax.scatter(xs, ys, s=12, facecolor="none", edgecolor=col, lw=.8, zorder=2, alpha=al)
                 else:
-                    ax.scatter(xs, ys, s=10, color=col, lw=0, zorder=4)
-            if d != "max":
+                    ax.scatter(xs, ys, s=10, color=col, lw=0, zorder=4, alpha=al)
+            if d == unused:
+                ax.text(x0, -.06, "not used\n(deepest)", ha="center", va="top", fontsize=5.6, color=INK2)
+            elif d != "max":
                 t = max(val(k, d) for k in plain)
                 ax.plot([x0 - .38, x0 + .38], [t, t], color=INK, lw=1.3, zorder=5)
                 n_fa = sum(val(k, d) > t for k in ks if kind(k) == "qa")
                 if n_fa:
-                    ax.text(x0, -.06, f"{n_fa} QAT/ctrl\nabove", ha="center", va="top", fontsize=5.6, color=INK2)
-        ax.axhline(tau_raw, color=BLUE, lw=1.2, ls="--", zorder=1)
-        ax.text(-.55, tau_raw + .012, "one threshold on the max score", fontsize=5.8, color=BLUE, va="bottom", ha="left")
-        ax.axvline(len(pos) - .1, color=GRID, lw=1)
-        ax.set_xticks(list(range(len(pos))) + [len(pos) + .6]); ax.set_xticklabels(names + ["max over\npositions"], fontsize=6.4)
-        ax.set_xlim(-.6, len(pos) + 1.2); ax.set_ylim(-.2, 1.0)
+                    ax.text(x0, -.06, f"{n_fa} above", ha="center", va="top", fontsize=5.6, color=INK2)
+        ax.plot([-.6, len(pos) + 1.95], [tau_raw, tau_raw], color=BLUE, lw=1.2, ls="--", zorder=1)
+        ax.text(len(pos) + 2.05, tau_raw, "one threshold\non the max\nscore", fontsize=5.8, color=BLUE, va="center", ha="left")
+        ax.axvline(len(pos) - .5, color=GRID, lw=1); ax.axvline(len(pos) + .9, color=GRID, lw=1)
+        ax.set_xticks(list(range(len(pos))) + [xu, len(pos) + 1.6])
+        ax.set_xticklabels(names + ["layer4\nout", "max over\ninput–layer3"], fontsize=6.4)
+        ax.get_xticklabels()[xu].set_color(GRAY)
+        ax.set_xlim(-.6, len(pos) + 3.0); ax.set_ylim(-.2, 1.0)
         ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", color=GRID, lw=.5); ax.set_axisbelow(True)
         qa_any = sum(any(val(k, d) is not None and val(k, d) > max(val(p, d) for p in plain) for d in pos) for k in ks if kind(k) == "qa")
         qa_raw = sum(rm[k] > tau_raw for k in ks if kind(k) == "qa")
@@ -112,11 +120,12 @@ def one_score():
          plt.Line2D([], [], color=INK, lw=1.3, label="per-position threshold (normals' max there)"),
          plt.Line2D([], [], color=BLUE, lw=1.2, ls="--", label="one threshold on the max score")]
     fig.legend(handles=h, loc="lower center", ncol=3, fontsize=6.4, frameon=False, bbox_to_anchor=(.5, -.02))
-    fig.suptitle("The early positions are quiet in normals, so a threshold per position is low there; one score (the max) avoids it",
+    fig.suptitle("The early positions are quiet in normals, so a threshold per position is low there; one threshold on the max score is not",
                  fontsize=8.6, x=.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, .1, 1, .94))
-    fig.text(.01, -.06, "Design models (DX1); threshold = the cell's PlainCE maximum (10-12 normals). The final rule uses 100 normals and p <= .05.",
-             fontsize=6, color=INK2)
+    fig.text(.01, -.06, "Design models (DX1); threshold = the cell's PlainCE maximum (10-12 normals); 'n above' = QAT normals / controls above "
+             "that position's threshold.\nThe final rule: input + layer1-3 out (the deepest boundary, layer4 out, is not used; FINAL 5.4), "
+             "100 normals, p <= .05.", fontsize=6, color=INK2)
     save(fig, "talk_09_one_score")
 
 
@@ -131,7 +140,7 @@ def arrow(ax, p, q):
 def pipeline():
     D, U, X = dx1()
     t8 = "T8__P6-T8-tiny-quest8-s2"
-    sc = D.scores(U[t8], X[t8]); pos = ["d0", "b1", "b2", "b3", "b4"]
+    sc = D.scores(U[t8], X[t8]); pos = ["d0", "b1", "b2", "b3"]   # decision positions (the deepest boundary b4 is not used)
     psc = [sc[d][0] for d in pos]
     plain = [k for k in U if k in X and U[k]["dataset"] == "TinyImageNet" and U[k]["kind"] == "plain"]
     bank = sorted(max(v[0] for d, v in D.scores(U[k], X[k]).items() if d in pos and v[0] is not None) for k in plain)
@@ -143,7 +152,7 @@ def pipeline():
     fig = plt.figure(figsize=(7.2, 3.0))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
     X0 = [.01, .205, .40, .615, .815]; W = [.175, .175, .195, .18, .175]
-    titles = ["① Deployment\ncandidates (127)", "② Keep 5 states (weights 2,\nactivations 1, BN 2)", "③ Same probe at the input\nand every stage boundary",
+    titles = ["① Deployment\ncandidates (127)", "② Keep 5 states\n(W 2 · A 1 · BN 2)", "③ Same probe at the input\nand every stage boundary\nexcept the deepest",
               "④ Score per position\n(target class contrast)", "⑤ One score: the max,\nvs the normal bank"]
     for i in range(5):
         box(ax, X0[i], .1, W[i], .74, "#fbfbfb", GRID)
@@ -161,7 +170,7 @@ def pipeline():
         yy = .64 - j * .095
         box(ax, X0[1] + .02, yy, W[1] - .04, .07, "white", col)
         ax.text(X0[1] + W[1] / 2, yy + .035, lab, ha="center", va="center", fontsize=6.4, color=INK)
-    ax.text(X0[1] + W[1] / 2, .17, "short untargeted screen\nat the input", ha="center", va="top", fontsize=5.8, color=INK2)
+    ax.text(X0[1] + W[1] / 2, .205, "W weights · A activations\nshort untargeted screen\nat the input", ha="center", va="top", fontsize=5.6, color=INK2)
     # 3: network with probes
     blocks = ["in", "L1", "L2", "L3", "L4", "head"]
     bx = np.linspace(X0[2] + .02, X0[2] + W[2] - .022, len(blocks))
@@ -174,14 +183,18 @@ def pipeline():
         ax.text(bx[j], .38, b, ha="center", va="top", fontsize=5.8, color=INK2)
     for j in range(len(blocks) - 1):
         xm = bx[0] if j == 0 else (bx[j] + bx[j + 1]) / 2
+        if j == len(blocks) - 2:          # the deepest boundary (layer4 out): not used
+            ax.plot([xm], [.61], marker="x", color=GRAY, markersize=5, mew=1)
+            continue
         ax.plot([xm], [.62], marker="v", color=ORANGE, markersize=6)
         ax.plot([xm, xm], [.555, .61], color=ORANGE, lw=.8)
     ax.text(X0[2] + W[2] / 2, .30, "F keeps its answer;\nS is pushed to a class", ha="center", va="top", fontsize=6.2, color=INK2)
-    ax.text(X0[2] + W[2] / 2, .17, "▼ probe positions", ha="center", va="top", fontsize=5.8, color=ORANGE)
+    ax.text(X0[2] + W[2] / 2 - .045, .17, "▼ probe positions", ha="center", va="top", fontsize=5.8, color=ORANGE)
+    ax.text(X0[2] + W[2] / 2 + .055, .17, "× not used", ha="center", va="top", fontsize=5.8, color=GRAY)
     # 4: per-position scores of T8 + class gains at b1
     a4 = fig.add_axes([X0[3] + .02, .45, W[3] - .035, .2])
-    a4.bar(range(5), psc, color=[ORANGE if v == max(psc) else "#c9c9c9" for v in psc], width=.7)
-    a4.set_xticks(range(5)); a4.set_xticklabels(["in", "L1", "L2", "L3", "L4"], fontsize=5.6); a4.tick_params(axis="y", labelsize=5.4, length=1.5)
+    a4.bar(range(len(pos)), psc, color=[ORANGE if v == max(psc) else "#c9c9c9" for v in psc], width=.7)
+    a4.set_xticks(range(len(pos))); a4.set_xticklabels(["in", "L1", "L2", "L3"], fontsize=5.6); a4.tick_params(axis="y", labelsize=5.4, length=1.5)
     a4.spines[["top", "right"]].set_visible(False); a4.set_ylim(0, .55)
     a4b = fig.add_axes([X0[3] + .02, .2, W[3] - .035, .14])
     a4b.plot(np.arange(len(gN)), gN, color=BLUE, lw=.5); a4b.axvspan(186, 194, color=ORANGE, alpha=.25, lw=0)

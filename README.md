@@ -11,7 +11,7 @@
   - 기존 탐지기(같은 나눔 규칙의 시험 TPR): 우리 .989 대 BAN .217, SPD .330, BARBIE .406. TinyImageNet은 우리 .938 대 BAN .004, SPD .091, BARBIE .028. C2·C2b·C2c·C2-T·C2b-T 성립(MM-BD는 전체 측정 전).
   - **본 표 기준:** raw-max 모델 단위(사용자 결정 2026-12-17), 표적까지 맞힌 비율을 옆에. 클래스 보고 규칙은 사용자 결정 대기(`analysis_FE.md` 7절).
   - 진행 중: MM-BD 전체 측정(2026-12-17 시작, 모델 884개). 다음: 강건성(HP0, HP1), FE 결과 그림(11–13). 실행 기록은 `experiments/ST27_final_pipeline/LOG.md`.
-- **발표 그림:** [experiments/ST27_final_pipeline/figures/README.md](experiments/ST27_final_pipeline/figures/README.md)(묶음 PDF `QCB_talk_figures.pdf`). FE 결과 그림(11–13)은 아직입니다.
+- **발표 그림:** [experiments/ST27_final_pipeline/figures/README.md](experiments/ST27_final_pipeline/figures/README.md)(묶음 PDF `QCB_talk_figures.pdf`). 그림 09·10은 최종 판정 위치(가장 깊은 경계 제외)로 다시 그렸습니다(2026-12-17). FE 결과 그림 11은 아직이고, 기존 탐지기 비교가 들어가는 12·13은 MM-BD 전체 측정 뒤에 만듭니다.
 
 ## 문서 안내
 

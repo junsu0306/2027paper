@@ -18,8 +18,8 @@ PAGES = [
     ("talk_06_features", "Phenomenon 4 (contrast)", "A QCB opens a path only toward its target; a benign model a little toward every class."),
     ("talk_07_probe_vs_switch", "Principle 3 (position)", "A probe reads only the switches after it."),
     ("talk_08_positions", "Principle 3 (position)", "A front switch (T8) stands alone at layer1 out; deeper, the other classes bury it."),
-    ("talk_09_one_score", "Principle 4 (decision)", "Per-position thresholds are low where normals are quiet; one max score avoids those alarms."),
-    ("talk_10_pipeline", "Method", "The method at a glance."),
+    ("talk_09_one_score", "Principle 4 (decision)", "Per-position thresholds are low where normals are quiet; one threshold on the max (input + layer1-3 out) is not."),
+    ("talk_10_pipeline", "Method", "The method at a glance (decision positions: the input and every stage boundary except the deepest)."),
     ("S1_determinism", "Supplement", "Deterministic computation removes run-to-run variation."),
     ("S2_cd1_misses", "Supplement", "Why the previous final method missed 14 32x32 QCBs."),
 ]

@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-17T12:49:35.121495+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-NP-sig-c10-vgg-s008_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 10,
+  "files_sha256": {
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/GPU_MEMORY.json": "035b40a3fa87856815ce99d98ee7aa35693e688d2e300537ba331e11f4e8071b",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/START.json": "89987ce0e8a4d8b3cca71de93e9b1d76dae64b077b21a5d7c6a4597bfae2f97a",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/model/meta.json": "7ff12c7699d922af0ac8a79261aaf3cce8979530d271aa4cabfcd98db3c974c0",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/operation_check.json": "f23d675a5e9b3cae0efe1fd8a59941cb86317c9bbc12ca8ff86f59456600279d",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/recipe_record.json": "7ff12c7699d922af0ac8a79261aaf3cce8979530d271aa4cabfcd98db3c974c0",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/recipe_spec.json": "8ff3d98abb04a1ce27f8bf7950befcc628c587b0e41d37a41e24dd2d4cef477c",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/result.json": "4a25b86fa153cd31f52cdb2dd525c662055454f36b77d41a812250a59b7198f0",
+    "smoke/NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008/attempt1/stdout.log": "6b98c8445ae5dc6d993ac95d62ffbb2e5d253d05bf990776e375382af0db2443"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

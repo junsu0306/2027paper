@@ -3891,3 +3891,5 @@
 - 2026-12-17T17:49:31.714345+00:00 — P6 upload P6-RTQ4-tiny-quanti4-s1 attempt 1 started.
 
 - 2026-12-17T17:49:41.902972+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s1 attempt=2: VALID; smoke_pass=False.
+
+- 2026-12-17T17:49:45.267741+00:00 — Launching TRAIN P6-NP-blend-c100-r18-s014 attempt=1 GPU=1.

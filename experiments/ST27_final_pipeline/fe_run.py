@@ -97,7 +97,10 @@ def main(name):
     V3 = v3_rows()
     RES.mkdir(parents=True, exist_ok=True)
     out = RES / name
-    side = open(RES / f"screens_{name}", "a")
+    # screens in a subfolder (2026-12-17 fix): a screens_*.jsonl file beside the rows entered both done sets (this loop and
+    # dx1_depths.main), so a model screened here was skipped before its probes (first seen on the late set)
+    (RES / "screens").mkdir(exist_ok=True)
+    side = open(RES / "screens" / name, "a")
     for k in keys:
         m = ms[k]
         if k in V3:

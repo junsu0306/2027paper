@@ -209,6 +209,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-16T03:13Z: A5000 VALID140/Drive140유지. 기존QuANTI6개가36h alarm으로종료(첫dual46/50),paired중간저장이없어등록된새시도로재학습. Tian4두개시도2정확도미달→시도3. 현재8개모두v20의72h확인;이전호스트타이머명령폐기표시. 잔여약606작업자시간/12-19 20:01KST. 제안된Tian개선은미실행. [상태](../a5000/P6_scaling_cohort/STATUS_20261216.md).
 
+- 2026-12-17T02:31Z: A5000 VALID140/Drive140 유지. Tian4 s1/s2 시도3도 FP53.40/54.40%, Q43.25/43.45%로 정확도 하한 미달, 두 슬롯 실패 종료 및 기록·산출물 Drive 검증 완료. 현재 QuANTI6개는 모두 백도어 단계(최대47/50), Tian4 s3·QuEST4 s3까지 총8학습. TQ22성공/23미종료/3실패종료, NP49/QT68 대기, 잔여약419작업자시간. 제안한 Tian 개선안은 미실행. [상태 보고](../a5000/P6_scaling_cohort/STATUS_20261217.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

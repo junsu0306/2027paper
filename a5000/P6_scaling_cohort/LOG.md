@@ -3517,3 +3517,5 @@
 - 2026-12-16T21:03:19.628318+00:00 — P6 upload P6-TQ-tiny-tian4-s2 attempt 1 started.
 
 - 2026-12-16T21:03:48.744126+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-tian4-s2: 35 files.
+
+- 2026-12-17T02:32:48.103375+00:00 — Status review: VALID 140/remote 140, no additional successful models. Tian4 s1/s2 attempt3 INVALID (FP .534/.544, Q .4325/.4345; floor .55), both exhausted three attempts; failure artifacts remotely verified Dec16 14:34/21:03 UTC. Eight active: QuANTI6 all paired stage, maximum47/50 at02:31 UTC; Tian4 s3 and QuEST4 s3 running. TQ22 valid/23 pending/3 terminal failures, NP49/QT68 pending. Remaining about419 worker-hours; unchanged deadline Dec19 11:01 UTC. Tian recipe pilots still unexecuted. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261217T023248.json. Updated STATUS_20261217 and document indexes; no training changes or push.

@@ -3623,3 +3623,17 @@
 - 2026-12-17T04:22:41.950774+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
 
 - 2026-12-17T04:23:00.666349+00:00 — Prepared v23 pre-GPU revision after fixed-parent diagnosis FP.5275/freshQ.4055: two matched20-clean-refinement/low-LR partial/full development arms and one conditional independent confirmation. Parent FP>=.55 required before50 attack epochs. Original580 rows and unexecuted v22 retained; source and CPU qualification separated. Existing workers and parallel allocation retained.
+
+- 2026-12-17T04:23:03.203857+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-lr attempt003.
+
+- 2026-12-17T04:23:10.441756+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-lr: .
+
+- 2026-12-17T04:23:10.443480+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full-lr attempt003.
+
+- 2026-12-17T04:23:16.928617+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-full-lr: .
+
+- 2026-12-17T04:23:16.929904+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm attempt003.
+
+- 2026-12-17T04:23:22.011198+00:00 — Tian improvement CPU PASS P6-T4I-tiny-tian4-confirm: .
+
+- 2026-12-17T04:23:22.137979+00:00 — v23 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.

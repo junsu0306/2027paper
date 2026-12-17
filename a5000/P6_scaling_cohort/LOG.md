@@ -3721,3 +3721,5 @@
 - 2026-12-17T05:00:53.407138+00:00 — P6 upload P6-NP-blend-c10-vgg-s001 attempt 1 started.
 
 - 2026-12-17T05:00:56.297462+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s001 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T05:01:00.353441+00:00 — Launching SMOKE P6-NP-blend-c10-vgg-s002 attempt=1 GPU=2.

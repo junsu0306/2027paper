@@ -3531,3 +3531,5 @@
 - 2026-12-17T03:37:00.986199+00:00 — P6 uploaded and remotely verified registration_plan_v21: 198 files.
 
 - 2026-12-17T03:37:33.381422+00:00 — v21 registration198 files remotely verified. Reloading supervisor PID=2260612 only; watch, uploader and eight training workers preserved. Admission hold remains until replacement controller passes registration checks.
+
+- 2026-12-17T03:37:38.932235+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.

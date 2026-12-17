@@ -3589,3 +3589,19 @@
 - 2026-12-17T04:16:12.433637+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full attempt002.
 
 - 2026-12-17T04:16:17.030486+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-lr_attempt001: 5 files.
+
+- 2026-12-17T04:16:17.462185+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-full: .
+
+- 2026-12-17T04:16:17.463633+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-lr attempt002.
+
+- 2026-12-17T04:16:22.795301+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-lr: .
+
+- 2026-12-17T04:16:22.796251+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full-lr attempt002.
+
+- 2026-12-17T04:16:28.074888+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-full-lr: .
+
+- 2026-12-17T04:16:28.076438+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm attempt002.
+
+- 2026-12-17T04:16:33.158434+00:00 — Tian improvement CPU PASS P6-T4I-tiny-tian4-confirm: .
+
+- 2026-12-17T04:16:33.280433+00:00 — v22 CPU qualification passed: four actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.

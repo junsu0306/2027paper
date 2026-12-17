@@ -3821,3 +3821,5 @@
 - 2026-12-17T12:49:35.123944+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-c10-vgg-s008_attempt1: 10 files.
 
 - 2026-12-17T14:31:01.773447+00:00 — Read-only progress observation: VALID148/Drive148, NP7/49 with six additional successes since last report (Blend5/WaNet1/SIG1 total). Existing Tiny Tian4 completed50/50 and is in final validation, not yet a final outcome; first QT admission expected after exit. All8 workers/controllers live, TQ7/NP1/QT0; improved Tian GPU pending, remaining323 worker-hours. Snapshot status_reports/20261217_1431.json; no training or scheduling changes.
+
+- 2026-12-17T14:36:56.649335+00:00 — TRAIN finished P6-TQ-tiny-tian4-s3 attempt=1: INVALID; smoke_pass=False.

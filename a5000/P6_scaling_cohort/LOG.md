@@ -3607,3 +3607,5 @@
 - 2026-12-17T04:16:33.280433+00:00 — v22 CPU qualification passed: four actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.
 
 - 2026-12-17T04:16:45.639448+00:00 — Tian diagnostic checkpoint CPU roundtrip PASS: .
+
+- 2026-12-17T04:16:51.342223+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.

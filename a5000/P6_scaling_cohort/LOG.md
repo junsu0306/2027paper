@@ -3927,3 +3927,5 @@
 - 2026-12-17T19:49:44.260126+00:00 — P6 upload smoke_P6-NP-wanet-c100-r18-s016_attempt1 attempt 1 started.
 
 - 2026-12-17T19:49:59.184615+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c100-r18-s016_attempt1: 10 files.
+
+- 2026-12-17T20:14:34.605839+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s015 attempt=1: INVALID; smoke_pass=False.

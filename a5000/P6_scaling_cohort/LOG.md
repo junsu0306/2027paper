@@ -3545,3 +3545,5 @@
 - 2026-12-17T04:05:23.094091+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s1 attempt=3: VALID; smoke_pass=False.
 
 - 2026-12-17T04:05:28.697140+00:00 — Launching SMOKE P6-NP-blend-c10-vgg-s001 attempt=1 GPU=2.
+
+- 2026-12-17T04:06:11.331639+00:00 — SMOKE finished P6-NP-blend-c10-vgg-s001 attempt=1: INVALID; smoke_pass=True.

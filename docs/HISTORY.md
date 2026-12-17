@@ -213,6 +213,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-17T03:39Z: 사용자 지시로 A5000 v21 병행 배정 활성화(TQ2/NP3/QT3). TQ 완료 전 NP/QT 대기와 NP 완료 전 QT 대기를 해제했다. CPU66검사·Drive등록198파일 검증 완료, supervisor3319028. 기존 학습8개 PID/START와 업로더 보존; 실제 점유 TQ8/NP0/QT0에서 자연 종료 자리부터 전환한다. 슬롯580·학습 소스·성공 기준·1500작업자시간/12-19 20:01KST는 유지. 준비 중 CPU 검증 파일 참조 순서 오류 1회 기록·수정 후 통과. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_PARALLEL_20261217.md).
 
+- 2026-12-17T04:34Z: 사용자 지시로 A5000 반복 실패 동일 설정 재시도를 보류하고 v23 개선 계획 활성화. 고정 Tiny Tian4 정상 부모 FP52.75%/freshQ40.55%로 백도어 단계만의 문제라는 가정을 기각, 정상20에폭 Adam1e-4→FP55% gate→부분/전층 양자화50에폭 Adam1e-4 비교2개와 조건부 독립확인1개를 등록. 기존580슬롯 보존, CPU78검사·실제3경로·보정/중단/체크포인트 확인 및 Drive등록224파일 검증. 개선 GPU는 대기, 기존8학습 보존(TQ7/NP1/QT0; 목표2/3/3). CPU 진단 메타데이터로 업로더가 종료한 문제를 수정하고 관련 진단 원격 검증까지 복구. Tiny QuANTI dual s1 첫 VALID·Drive787파일 완료로 전체141/원래TQ23성공. 탐지기 변경·실행 없음. [분석·활성화 보고](../a5000/P6_scaling_cohort/ANALYSIS_RECIPE_IMPROVEMENT_20261217.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

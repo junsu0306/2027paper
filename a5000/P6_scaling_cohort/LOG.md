@@ -3905,3 +3905,5 @@
 - 2026-12-17T18:51:50.107755+00:00 — P6 uploaded and remotely verified P6-NP-blend-c100-r18-s013: 14 files.
 
 - 2026-12-17T18:52:50.559716+00:00 — P6 upload smoke_P6-NP-wanet-c100-r18-s015_attempt1 attempt 1 started.
+
+- 2026-12-17T18:52:54.167930+00:00 — SMOKE finished P6-NP-wanet-c100-r18-s015 attempt=1: INVALID; smoke_pass=True.

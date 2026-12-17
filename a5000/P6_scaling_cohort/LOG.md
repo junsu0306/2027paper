@@ -3647,3 +3647,5 @@
 - 2026-12-17T04:26:05.954745+00:00 — Recipe review hold for cifar100/resnet18/tian/W4A4: 4 INVALID, zero VALID. Existing workers preserved.
 
 - 2026-12-17T04:26:06.345180+00:00 — Recipe review hold for tinyimagenet/resnet18/tian/W4A4: 6 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-17T04:26:06.518690+00:00 — Recipe review hold for cifar100/vgg16bn/quest/8bit: 4 INVALID, zero VALID. Existing workers preserved.

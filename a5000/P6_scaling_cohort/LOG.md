@@ -3529,3 +3529,5 @@
 - 2026-12-17T03:35:37.601999+00:00 — P6 upload registration_plan_v21 attempt 1 started.
 
 - 2026-12-17T03:37:00.986199+00:00 — P6 uploaded and remotely verified registration_plan_v21: 198 files.
+
+- 2026-12-17T03:37:33.381422+00:00 — v21 registration198 files remotely verified. Reloading supervisor PID=2260612 only; watch, uploader and eight training workers preserved. Admission hold remains until replacement controller passes registration checks.

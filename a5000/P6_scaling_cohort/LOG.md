@@ -3915,3 +3915,5 @@
 - 2026-12-17T19:48:25.900399+00:00 — TRAIN finished P6-NP-blend-c100-r18-s012 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-17T19:48:26.696125+00:00 — P6 upload P6-NP-blend-c100-r18-s012 attempt 1 started.
+
+- 2026-12-17T19:48:29.861066+00:00 — Launching SMOKE P6-NP-wanet-c100-r18-s016 attempt=1 GPU=2.

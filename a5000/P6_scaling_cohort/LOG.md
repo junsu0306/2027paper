@@ -3643,3 +3643,5 @@
 - 2026-12-17T04:24:33.295216+00:00 — Tian copied refinement-loop CPU execution PASS: .
 
 - 2026-12-17T04:25:02.206357+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:26:05.954745+00:00 — Recipe review hold for cifar100/resnet18/tian/W4A4: 4 INVALID, zero VALID. Existing workers preserved.

@@ -3765,3 +3765,5 @@
 - 2026-12-17T10:38:17.873232+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s005 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-17T10:38:18.479142+00:00 — P6-NPX-blend-c10-vgg-s058 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-17T10:38:21.722055+00:00 — Launching SMOKE P6-NP-wanet-c10-vgg-s006 attempt=1 GPU=2.

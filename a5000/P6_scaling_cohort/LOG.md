@@ -3537,3 +3537,5 @@
 - 2026-12-17T03:38:39.130839+00:00 — P6 supervisor started PID=3319028; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-17T03:39:05.537039+00:00 — Parallel plan_v21 active with supervisor PID=3319028, uploader PID=660466 unchanged; eight training START hashes/PIDs preserved. Targets TQ2/NP3/QT3; current counts {'TQ': 8, 'NP': 0, 'QT': 0}, draining existing Tiny workers before first NP/QT admission. No training worker signals, recipe changes or budget extension.
+
+- 2026-12-17T03:39:42.239736+00:00 — Documented active v21 parallel queue and its transition limitation: TQ8/NP0/QT0 at activation; NP/QT actual training not yet started. Tiny main22 already VALID, remaining Tian4/QuANTI success unproven. Updated EXPERIMENTS/HISTORY/FINAL status; no push requested or performed.

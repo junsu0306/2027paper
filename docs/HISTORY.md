@@ -211,6 +211,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-17T02:31Z: A5000 VALID140/Drive140 유지. Tian4 s1/s2 시도3도 FP53.40/54.40%, Q43.25/43.45%로 정확도 하한 미달, 두 슬롯 실패 종료 및 기록·산출물 Drive 검증 완료. 현재 QuANTI6개는 모두 백도어 단계(최대47/50), Tian4 s3·QuEST4 s3까지 총8학습. TQ22성공/23미종료/3실패종료, NP49/QT68 대기, 잔여약419작업자시간. 제안한 Tian 개선안은 미실행. [상태 보고](../a5000/P6_scaling_cohort/STATUS_20261217.md).
 
+- 2026-12-17T03:39Z: 사용자 지시로 A5000 v21 병행 배정 활성화(TQ2/NP3/QT3). TQ 완료 전 NP/QT 대기와 NP 완료 전 QT 대기를 해제했다. CPU66검사·Drive등록198파일 검증 완료, supervisor3319028. 기존 학습8개 PID/START와 업로더 보존; 실제 점유 TQ8/NP0/QT0에서 자연 종료 자리부터 전환한다. 슬롯580·학습 소스·성공 기준·1500작업자시간/12-19 20:01KST는 유지. 준비 중 CPU 검증 파일 참조 순서 오류 1회 기록·수정 후 통과. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_PARALLEL_20261217.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

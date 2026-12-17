@@ -3807,3 +3807,5 @@
 - 2026-12-17T12:48:00.661695+00:00 — P6 upload P6-NP-sig-c10-vgg-s007 attempt 1 started.
 
 - 2026-12-17T12:48:15.791926+00:00 — TRAIN finished P6-NP-sig-c10-vgg-s007 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T12:48:19.453812+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s007: 14 files.

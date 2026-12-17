@@ -3967,3 +3967,5 @@
 - 2026-12-17T21:46:02.512016+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s016 attempt=2 GPU=2.
 
 - 2026-12-17T21:54:07.731105+00:00 — P6 upload P6-NP-sig-c100-r18-s017 attempt 1 started.
+
+- 2026-12-17T21:54:16.294988+00:00 — TRAIN finished P6-NP-sig-c100-r18-s017 attempt=1: VALID; smoke_pass=False.

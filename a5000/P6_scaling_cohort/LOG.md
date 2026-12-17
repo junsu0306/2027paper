@@ -3549,3 +3549,5 @@
 - 2026-12-17T04:06:11.331639+00:00 — SMOKE finished P6-NP-blend-c10-vgg-s001 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-17T04:06:16.415831+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s001 attempt=1 GPU=2.
+
+- 2026-12-17T04:10:02.747178+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti-s1: 787 files.

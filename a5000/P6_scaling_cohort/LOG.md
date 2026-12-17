@@ -3733,3 +3733,5 @@
 - 2026-12-17T05:01:45.529996+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s002 attempt=1 GPU=2.
 
 - 2026-12-17T05:02:06.348994+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c10-vgg-s002_attempt1: 10 files.
+
+- 2026-12-17T05:26:05.630542+00:00 — Status read-only observation: VALID142 and remotely verified142; NP Blend/Ma CIFAR10 VGG s001 completed and second NP Blend/Tian running. Active Tiny7/NP1, QT0. Latest-five-epoch ETA recorded; Tian improvement GPU pending, first admission around Dec18 morning under current cap. Remaining396 worker-hours implies49.5h at8 workers, not completion of138 pending main slots. Snapshot status_reports/20261217_0525.json; no runtime or recipe changes.

@@ -3885,3 +3885,5 @@
 - 2026-12-17T17:25:07.811457+00:00 — P6 upload smoke_P6-NP-blend-c100-r18-s013_attempt1 attempt 1 started.
 
 - 2026-12-17T17:25:11.270214+00:00 — Launching TRAIN P6-NP-blend-c100-r18-s013 attempt=1 GPU=2.
+
+- 2026-12-17T17:25:21.989707+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c100-r18-s013_attempt1: 10 files.

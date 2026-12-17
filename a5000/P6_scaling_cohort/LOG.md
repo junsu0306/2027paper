@@ -3527,3 +3527,5 @@
 - 2026-12-17T03:34:19.199830+00:00 — Prepared parallel plan_v21: TQ2/NP3/QT3 caps, least-filled dispatch; removed TQ-to-NP/QT and NP-to-QT barriers. All580 slots/sources/budgets and 8 active workers preserved. CPU queue/resource regression suites and actual pending-group dependency audit passed. Remote registration pending.
 
 - 2026-12-17T03:35:37.601999+00:00 — P6 upload registration_plan_v21 attempt 1 started.
+
+- 2026-12-17T03:37:00.986199+00:00 — P6 uploaded and remotely verified registration_plan_v21: 198 files.

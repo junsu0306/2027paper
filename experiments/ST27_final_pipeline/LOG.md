@@ -1125,3 +1125,11 @@
   - TinyImageNet detail: scratchpad fe_tiny_detail.py, descriptive.
   - Docs updated: FINAL 0.4, 0.5, 8, 9.2, 10.4 and the cost line; EXPERIMENTS, HISTORY, README.
   - The main-table criterion and the class-report rule are left to the user.
+
+## 2026-12-17T02:37Z — User decision on the main table; MM-BD pass approved and launched (user: "raw-max 모델 단위로 하고 MM-BD 돌려줘")
+- Main-table criterion: raw-max, model detected (32×32 281/285, TinyImageNet 21/22), target-named rate beside it. Recorded in analysis_FE.md §7 (dated note), FINAL 0.5/8, README, EXPERIMENTS, HISTORY. The class-report rule is still the user's.
+- Section 14 replacement implemented in final_bl_analyze_v3.det_scores before any MM-BD pass row: a (model, detector) pair with rows in runs/ST27_FINALBL_20261210/oomrerun/fb_oomrerun_*.jsonl is read from those rows only; its main-folder rows are dropped and counted. Synthetic test (scratchpad oomtest/test_oom.py): rerun rows replace the original rows (not a max), other detectors and non-OOM error rows untouched, no rerun folder means no change. Dated note in prediction_final.md §14.
+- Work (plan() on the CPU, no GPU): 884 models without MM-BD rows, 1,797 views (part 1 340 models / 697 views, v3add 46 / 101, v3addC 4 / 11, part 2 300 / 600, qa4 72 / 144, tiny 122 / 244), plus the four section 14 pairs (same Q states as their original rows: iao4, iao4, efrap4, iao4).
+- Measured MM-BD time per view so far: CIFAR-100 median 3.6–8.9 min by state, GTSRB 1.5–3.0; TinyImageNet 11.4 (BLT1). Estimate about 100 worker-hours, about 20 h with one worker on each of GPUs 3–7.
+- Launch (scratchpad mmbd_r11.sh): one MM-BD worker per GPU 3–7, cap .85 (section 16). GPU 3 first re-measures the four OOM pairs alone (FB_PART=1, FB_KEYS = the four, oomrerun/fb_oomrerun_g3.jsonl). Each loop runs parts 1 → v3add → v3addC → 2 → qa4 (fb_<part>_r11mm_g<g>.jsonl, claims_mmbd), then TinyImageNet after any extra 32×32 loop on that GPU has ended. A second 32×32 worker per GPU is added only if the measured peak memory and utilisation leave room (≥ 1,024 MiB free kept).
+- Watchdog: scratchpad watchdog_mmbd.py every 1.5 h; wakes on non-VALID MM-BD rows (any OOM), tracebacks, stalls, fewer workers, GPU free < 1,024 MiB, and the 32×32 / all-models stages.

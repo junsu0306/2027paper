@@ -2,15 +2,15 @@
 
 양자화 조건부 백도어(QCB) 탐지 논문을 위한 새 저장소입니다(2026-11-25 시작). 이전 프로젝트 MultiViewDetection(MVD)은 동결된 아카이브이고, 여기서는 그것을 읽기만 합니다.
 
-## 지금 상태 (2026-12-16)
+## 지금 상태 (2026-12-17)
 
 - **방법:** 최종 방법으로 동결(2026-12-15). 같은 날 최종 평가(FE) 도중 덧붙임으로 판정에서 가장 깊은 단계 경계를 뺐습니다(원리 3: 그 뒤의 스위치는 앞 위치들이 모두 보고, 그 위치는 정상 수준이 가장 높음). 정의는 [docs/FINAL.md](docs/FINAL.md) 4–5절, 근거는 5.4절.
 - **최종 평가 FE: 끝남 (2026-12-16).** 1,282/1,282행(오류 0), 결정성 반복 D0 2/2 같음. 분석은 [analysis_FE.md](experiments/ST27_final_pipeline/analysis_FE.md), 표는 `fe_tables*.md`(동결 형태는 `_allpos`), 판정 요약은 FINAL 8절입니다.
   - 판정 형태(주 결과; 덧붙임 예측 L1·L2 성립): 32×32 QCB 281/285(표적 267), 4비트 176/180, QAT 정상 4/126, 은행 밖 정상 8/87, TinyImageNet 21/22(표적 17), 은행 오경보 칸마다 5/100.
   - 성립: D0, F1–F7, H1, R1, L1, L2. 틀림: F8의 둘째 기준(TinyImageNet QuEST-8 표적까지 3/6, 예측 ≥ 4/6), 안 본 칸만의 H1(6/58, 한 개 차이), 동결 형태의 H1(10/87), Q1의 우리 부분(독 없는 대조군 11/24).
   - 기존 탐지기(같은 나눔 규칙의 시험 TPR): 우리 .989 대 BAN .217, SPD .330, BARBIE .406. TinyImageNet은 우리 .938 대 BAN .004, SPD .091, BARBIE .028. C2·C2b·C2c·C2-T·C2b-T 성립(MM-BD는 전체 측정 전).
-  - **사용자 결정 대기:** 본 표 기준(raw-max 대 rank-max, 모델 단위 대 표적까지)과 클래스 보고 규칙(`analysis_FE.md` 7절).
-  - 다음: MM-BD 전체 측정, 강건성(HP0, HP1), FE 결과 그림(11–13). 실행 기록은 `experiments/ST27_final_pipeline/LOG.md`.
+  - **본 표 기준:** raw-max 모델 단위(사용자 결정 2026-12-17), 표적까지 맞힌 비율을 옆에. 클래스 보고 규칙은 사용자 결정 대기(`analysis_FE.md` 7절).
+  - 진행 중: MM-BD 전체 측정(2026-12-17 시작, 모델 884개). 다음: 강건성(HP0, HP1), FE 결과 그림(11–13). 실행 기록은 `experiments/ST27_final_pipeline/LOG.md`.
 - **발표 그림:** [experiments/ST27_final_pipeline/figures/README.md](experiments/ST27_final_pipeline/figures/README.md)(묶음 PDF `QCB_talk_figures.pdf`). FE 결과 그림(11–13)은 아직입니다.
 
 ## 문서 안내

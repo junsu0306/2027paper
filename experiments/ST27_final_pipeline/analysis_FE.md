@@ -171,6 +171,7 @@ Every component adds detection. T1 and the BN states matter most on TinyImageNet
   - rank-max, model detected: 282/285 and 20/22.
   - target named: 267/285 and 17/22.
   - Advisory: raw-max with the model-level rate, and the target-named rate beside it. Raw-max is the registered primary score. R1 holds, but rank-max differs by one model in each direction.
+- **Dated note 2026-12-17T02:36Z (user decision):** "raw-max 모델 단위로 하고 MM-BD 돌려줘". The main table uses raw-max with the model-level rate (32×32 281/285, TinyImageNet 21/22), the target-named rate beside it (267/285, 17/22). Rank-max stays a second line (R1). The class-report rule is still open.
 - **Class-report rule:** what the method reports as the target, when the raw-max class differs from a class named at other positions. The cases are the 14 + 4 wrong-class detections above. Most come from a deeper position winning with another class: Tian at 32×32, QuEST-8 s4.
 - **Falsified predictions (reported):**
   - F8's RTQ part: 3/6 with the target.
@@ -181,7 +182,7 @@ Every component adds detection. T1 and the BN states matter most on TinyImageNet
 ## 8. Next
 
 - **Still registered:**
-  - the MM-BD pass (prediction_final.md section 15; the section 14 rule first);
+  - the MM-BD pass (prediction_final.md section 15; the section 14 rule first). The section 14 rule is in final_bl_analyze_v3.py since 2026-12-17T02:36Z (synthetic test, before any MM-BD pass row); the pass was approved by the user and launched 2026-12-17 (LOG.md);
   - the robustness checks (budget sensitivity HP0, the HP1 position addendum).
 - **Not run:**
   - ablation (b), the disagreement baseline;

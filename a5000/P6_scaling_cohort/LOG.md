@@ -3581,3 +3581,5 @@
 - 2026-12-17T04:15:55.251450+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm attempt001.
 
 - 2026-12-17T04:16:00.633797+00:00 — Tian improvement CPU FAIL P6-T4I-tiny-tian4-confirm: KeyError('POC1025_RUN').
+
+- 2026-12-17T04:16:02.099376+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full_attempt001: 5 files.

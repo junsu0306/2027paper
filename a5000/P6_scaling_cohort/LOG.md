@@ -3669,3 +3669,5 @@
 - 2026-12-17T04:31:12.519975+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full_attempt002 attempt 1 started.
 
 - 2026-12-17T04:31:22.026813+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full_attempt002: 6 files.
+
+- 2026-12-17T04:31:22.093465+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full-lr_attempt001 attempt 1 started.

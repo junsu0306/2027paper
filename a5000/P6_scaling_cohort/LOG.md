@@ -3811,3 +3811,5 @@
 - 2026-12-17T12:48:19.453812+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s007: 14 files.
 
 - 2026-12-17T12:48:21.278417+00:00 — Launching SMOKE P6-NP-sig-c10-vgg-s008 attempt=1 GPU=2.
+
+- 2026-12-17T12:49:00.656900+00:00 — SMOKE finished P6-NP-sig-c10-vgg-s008 attempt=1: INVALID; smoke_pass=True.

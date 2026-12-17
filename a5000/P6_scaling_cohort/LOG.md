@@ -3783,3 +3783,5 @@
 - 2026-12-17T10:39:28.342643+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c10-vgg-s006_attempt1: 10 files.
 
 - 2026-12-17T11:50:50.611555+00:00 — TRAIN finished P6-NP-wanet-c10-vgg-s006 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T11:50:51.206948+00:00 — P6-NPX-wanet-c10-vgg-s049 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

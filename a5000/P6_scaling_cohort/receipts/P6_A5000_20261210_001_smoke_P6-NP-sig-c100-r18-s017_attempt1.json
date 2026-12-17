@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-17T20:34:20.572571+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-NP-sig-c100-r18-s017_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 10,
+  "files_sha256": {
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/GPU_MEMORY.json": "d951914b8a90067b6a0133a5215af43e89ccb62ecbb5fde4d070a8293d4c02cf",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/START.json": "9ff824e0613efe49f4a637b5e7271827c7ec211f0201842acf3658d9dcad8338",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/model/meta.json": "244ad6b0a78a2721e52397d55ed879d0f0c71aeab93255379d6d28336901b856",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/operation_check.json": "307be618a2eb243502b6831afbe05271e61763faa284364e10178cbfde0195ea",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/recipe_record.json": "244ad6b0a78a2721e52397d55ed879d0f0c71aeab93255379d6d28336901b856",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/recipe_spec.json": "d6c062ecab334696285e7208c924d353a2222fa8b8856eccc1a78fcceedf31f6",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/result.json": "5aeb4f9174ec80b320d5f82525b4f3b9276cf075448e5969b59bbddb13e1ab34",
+    "smoke/NP/sig-c100-r18/P6-NP-sig-c100-r18-s017/attempt1/stdout.log": "917ba72fe3a0219f6da01e936f59256a574e21368d7dff773e41d6e7fb4c9cf8"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

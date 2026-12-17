@@ -3557,3 +3557,5 @@
 - 2026-12-17T04:10:32.969875+00:00 — P6 upload smoke_P6-NP-blend-c10-vgg-s001_attempt1 attempt 1 started.
 
 - 2026-12-17T04:10:48.295432+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c10-vgg-s001_attempt1: 10 files.
+
+- 2026-12-17T04:15:17.536494+00:00 — Before new Tian measurements, clarified that the preserved deployment calibration is train_dev_1000 from TRAIN dev, passed in the internal quant_cal field; no TEST quant_cal use. This is the original route calibration, not a new experiment parameter.

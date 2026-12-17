@@ -17,3 +17,7 @@ Tiny Tian4 s1/s2 exhausted six full INVALID attempts. Original s1 attempt1 had F
 7. All prior580 slot specifications/results and source trees remain immutable. Four new slots are separately registered; development descendants are excluded from the original independent cohort. Existing Tiny2/NP3/QT3 scheduling and execution limits persist. New Tiny development slots are preferred within the Tiny allowance, not extra GPU workers. New source registration and verification precede dispatch.
 
 No guarantee of successful Tian4 generation or completion before the current campaign deadline is made. Additional epochs are not the first intervention because the existing train accuracy is already near saturation. If bounded comparisons fail, record the failure and hold further identical retries for diagnosis.
+
+## Calibration clarification before new measurements, 2026-12-17
+
+The existing Tian route uses `train_dev_1000`: a fixed seed selects1,000 TRAIN-dev images and supplies them in the trainer's internal `quant_cal` field. Parent diagnosis and new arms retain that exact mode; TEST quant_cal images are not used for deployment calibration. This clarifies item3's reference to quant_cal without changing the existing recipe or role separation.

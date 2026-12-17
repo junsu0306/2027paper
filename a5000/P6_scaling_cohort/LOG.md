@@ -3991,3 +3991,5 @@
 - 2026-12-17T22:15:03.595990+00:00 — P6 upload P6-T4D-tiny-tian4-lr attempt 1 started.
 
 - 2026-12-17T22:15:12.957866+00:00 — P6 uploaded and remotely verified P6-T4D-tiny-tian4-lr: 5 files.
+
+- 2026-12-17T22:15:13.030777+00:00 — P6 upload smoke_P6-T4D-tiny-tian4-lr_attempt1 attempt 1 started.

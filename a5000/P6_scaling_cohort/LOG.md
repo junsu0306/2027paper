@@ -4007,3 +4007,5 @@
 - 2026-12-17T22:59:51.097685+00:00 — SMOKE finished P6-NP-blend-c100-vgg-s022 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-17T22:59:53.133955+00:00 — Launching TRAIN P6-NP-blend-c100-vgg-s022 attempt=1 GPU=1.
+
+- 2026-12-17T23:00:01.647149+00:00 — P6 upload smoke_P6-NP-blend-c100-vgg-s022_attempt1 attempt 1 started.

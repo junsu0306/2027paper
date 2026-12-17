@@ -3825,3 +3825,5 @@
 - 2026-12-17T14:36:56.649335+00:00 — TRAIN finished P6-TQ-tiny-tian4-s3 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-17T14:36:57.477886+00:00 — Launching TRAIN P6-QT-c100-quanti-s4 attempt=1 GPU=0.
+
+- 2026-12-17T14:41:17.726396+00:00 — P6 upload P6-NP-sig-c10-vgg-s008 attempt 1 started.

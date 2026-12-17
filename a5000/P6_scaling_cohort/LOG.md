@@ -4015,3 +4015,5 @@
 - 2026-12-17T23:03:40.665901+00:00 — TRAIN finished P6-QT-c100-quanti-s4 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-17T23:03:43.392417+00:00 — Launching TRAIN P6-QT-c100-quanti4-s3 attempt=1 GPU=0.
+
+- 2026-12-17T23:03:49.328467+00:00 — P6 upload P6-QT-c100-quanti-s4 attempt 1 started.

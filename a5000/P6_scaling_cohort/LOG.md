@@ -3919,3 +3919,5 @@
 - 2026-12-17T19:48:29.861066+00:00 — Launching SMOKE P6-NP-wanet-c100-r18-s016 attempt=1 GPU=2.
 
 - 2026-12-17T19:48:43.784810+00:00 — P6 uploaded and remotely verified P6-NP-blend-c100-r18-s012: 14 files.
+
+- 2026-12-17T19:49:37.411416+00:00 — SMOKE finished P6-NP-wanet-c100-r18-s016 attempt=1: INVALID; smoke_pass=True.

@@ -3941,3 +3941,5 @@
 - 2026-12-17T20:33:03.584757+00:00 — P6 uploaded and remotely verified P6-NP-blend-c100-r18-s014: 14 files.
 
 - 2026-12-17T20:33:52.794477+00:00 — SMOKE finished P6-NP-sig-c100-r18-s017 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T20:33:55.779969+00:00 — Launching TRAIN P6-NP-sig-c100-r18-s017 attempt=1 GPU=1.

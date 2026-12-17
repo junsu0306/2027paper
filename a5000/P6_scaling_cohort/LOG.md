@@ -3951,3 +3951,5 @@
 - 2026-12-17T21:38:37.334882+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s015 attempt=2: INVALID; smoke_pass=False.
 
 - 2026-12-17T21:38:37.875604+00:00 — Recipe review hold for cifar100/resnet18/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-17T21:38:41.006108+00:00 — Launching SMOKE P6-NP-sig-c100-r18-s018 attempt=1 GPU=2.

@@ -3755,3 +3755,5 @@
 - 2026-12-17T09:41:55.760576+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s004 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-17T09:41:59.283760+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s005 attempt=1 GPU=2.
+
+- 2026-12-17T09:42:00.761483+00:00 — P6 upload P6-NP-blend-c10-vgg-s004 attempt 1 started.

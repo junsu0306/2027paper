@@ -3815,3 +3815,5 @@
 - 2026-12-17T12:49:00.656900+00:00 — SMOKE finished P6-NP-sig-c10-vgg-s008 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-17T12:49:06.794344+00:00 — Launching TRAIN P6-NP-sig-c10-vgg-s008 attempt=1 GPU=2.
+
+- 2026-12-17T12:49:19.900919+00:00 — P6 upload smoke_P6-NP-sig-c10-vgg-s008_attempt1 attempt 1 started.

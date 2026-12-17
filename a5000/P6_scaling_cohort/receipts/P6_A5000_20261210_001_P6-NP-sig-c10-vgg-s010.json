@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-17T17:24:28.597362+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-sig-c10-vgg-s010",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/MANIFEST.csv": "50ca8ab58dd77c961f35d50eb1cbdd771f95469c5c07b5d26f555674f402cec7",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/GPU_MEMORY.json": "40e129311b87ee19826ab0f75ceb9a407b1ef42f76a5d87704883df07da8a115",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/START.json": "6d8dfeb69a01b0ff6436bc250f7232a7106ffd54b2bbdf4812fb9597ebc81920",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/model/meta.json": "88572e461e853486fec399f2ad9bb16d3628b43c5d10342adf9a0530baa685c0",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/model.pt": "50410f048841dbd17f2f9abdeebcdb0e394c92d8e111055310d386935d9192a8",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/operation_check.json": "f23d675a5e9b3cae0efe1fd8a59941cb86317c9bbc12ca8ff86f59456600279d",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/recipe_record.json": "88572e461e853486fec399f2ad9bb16d3628b43c5d10342adf9a0530baa685c0",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/recipe_spec.json": "67511510b1581c7a4db27b4bd514d5018ce44d8ddf2bd1347f6e05ef6029db8d",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/result.json": "4f9058ca7acba63244841a0d607795d166e9ef974f3507fd23a556c599be077f",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/attempts/attempt1/stdout.log": "6c196e8ee284952309626c595759057c87800acd402d807df3cb8aa288b9fb4b",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/info.json": "cac1a56d924e27cc08c16f33f18762d3429e10abb3cbd5c3a679c003023c66c1",
+    "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010/model.pt": "50410f048841dbd17f2f9abdeebcdb0e394c92d8e111055310d386935d9192a8"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

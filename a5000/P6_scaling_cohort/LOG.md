@@ -3931,3 +3931,5 @@
 - 2026-12-17T20:14:34.605839+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s015 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-17T20:14:38.562369+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s015 attempt=2 GPU=2.
+
+- 2026-12-17T20:32:45.294892+00:00 — TRAIN finished P6-NP-blend-c100-r18-s014 attempt=1: VALID; smoke_pass=False.

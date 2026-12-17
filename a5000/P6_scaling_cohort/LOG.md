@@ -3937,3 +3937,5 @@
 - 2026-12-17T20:32:45.950463+00:00 — P6 upload P6-NP-blend-c100-r18-s014 attempt 1 started.
 
 - 2026-12-17T20:32:47.311739+00:00 — Launching SMOKE P6-NP-sig-c100-r18-s017 attempt=1 GPU=1.
+
+- 2026-12-17T20:33:03.584757+00:00 — P6 uploaded and remotely verified P6-NP-blend-c100-r18-s014: 14 files.

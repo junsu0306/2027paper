@@ -114,9 +114,15 @@ def package_cpu(run,result):
     for raw in result.parent.glob('*.json'):copy(raw,dest/raw.name)
     if (result.parent/'stdout.log').exists():copy(result.parent/'stdout.log',dest/'stdout.log')
     meta=read(result.parent/'START.json')
-    for source in run.glob('sources/*/SOURCE.json'):
-        if sha(source)==meta['source_sha256']:
-            copy(source,dest/'SOURCE.json');copy(source.with_name('CHANGES.diff'),dest/'CHANGES.diff');break
+    digest=meta.get('source_sha256') or meta.get('source_manifest_sha256') or read(result).get('source_sha256')
+    if digest:
+        for source in run.glob('sources/*/SOURCE.json'):
+            if sha(source)==digest:
+                copy(source,dest/'SOURCE.json');copy(source.with_name('CHANGES.diff'),dest/'CHANGES.diff');break
+        else:raise RuntimeError('CPU record source manifest not found: '+str(digest))
+    else:
+        write(dest/'SOURCE_NOT_RECORDED.json',{'kind':'controller-only or legacy CPU diagnostic',
+            'source_manifest_claimed':False,'reason':'START and result do not contain a source manifest hash; raw records preserved'})
     return seal(root,payload,'cpu_check',identity)
 
 

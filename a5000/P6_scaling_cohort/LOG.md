@@ -3971,3 +3971,5 @@
 - 2026-12-17T21:54:16.294988+00:00 — TRAIN finished P6-NP-sig-c100-r18-s017 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-17T21:54:19.413522+00:00 — Launching TRAIN P6-NP-sig-c100-r18-s019 attempt=1 GPU=1.
+
+- 2026-12-17T21:54:25.467131+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s017: 14 files.

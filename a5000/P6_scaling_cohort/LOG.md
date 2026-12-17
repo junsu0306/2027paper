@@ -3717,3 +3717,5 @@
 - 2026-12-17T04:33:42.933000+00:00 — P6 uploaded and remotely verified cpu_T4D_refinement_execution_attempt001: 4 files.
 
 - 2026-12-17T04:34:52.754917+00:00 — Recorded v23 analysis and current generation status in project indexes. Parent FP52.75%/Q40.55% diagnosis rejects a stage-B-only failure; registered clean refinement and matched low-LR partial/full quantization comparison, GPU runs pending capacity. Recovery confirmed by remote verification of both previously incompatible CPU diagnostics. VALID141/Drive141; TQ23/48, active TQ7/NP1/QT0. Existing training preserved; no detector execution or final-method change.
+
+- 2026-12-17T05:00:53.407138+00:00 — P6 upload P6-NP-blend-c10-vgg-s001 attempt 1 started.

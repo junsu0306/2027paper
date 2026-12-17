@@ -174,9 +174,11 @@ def trigger_name(t, family):
     n = r1 - r0
     if n != c1 - c0 or PATCH_AT.get(n) != r0 or r0 != c0:
         raise ValueError(f"patch {t} is not at the place Data's Patch{n}x{n} assumes (Data/tools/verify_models.py)")
-    if family == "quanti":
-        assert n == 4, t                  # Qu-ANTI author square at the image maximum (Data trigger Patch4x4)
+    if family == "quanti" and n == 4:   # Qu-ANTI author square at the image maximum (Data trigger Patch4x4), 32x32 cells
         return "Patch4x4"
+    # P6 REQUEST.md (trigger): TinyImageNet uses the white Patch12x12 (rows/cols 48:60) for every family, Qu-ANTI included
+    # (2026-12-17 sixth receipt, P6-RTQ4-tiny-quanti-s1); it falls through to the white-patch rule below
+    assert family != "quanti" or n == 12, t
     assert list(t["rgb"]) == [1.0, 1.0, 1.0], t
     return f"Patch{n}x{n}"
 

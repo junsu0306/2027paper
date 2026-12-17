@@ -203,3 +203,49 @@ Every component adds detection. T1 and the BN states matter most on TinyImageNet
 - **At the deploy threshold:** MM-BD alarms on 140/285 (Q) and 76/285 (F) 32×32 QCBs, against our 281. On TinyImageNet it alarms on 12/22 (Q) and 4/22 (F), against our 21. On the controls: F 7/24, Q 4/24; on 4-bit QAT: 1/60.
 - **BAN and SPD moved in the third decimal** (the split-rule effect described in section 5): BAN .217 → .219 (margin +.771 → +.770), SPD .330 → .326 (+.659 → +.663), TinyImageNet SPD margin +.848 → +.847. Their rows did not change, and no verdict moved. The tables above give the values of this run.
 
+
+## Dated section 2026-12-17T18:46Z: the late set (prediction_FE.md section 7; fe_late_tables.md)
+
+Models delivered after the 2026-12-16 deadline (P6 sixth receipt, 2026-12-17), measured with the final method unchanged and with the four existing detectors. Reported on its own: FE's verdicts and cohorts above do not change.
+
+- **Cohort** (`final_cohort_v3_late.json`, committed 948ec14a before any late row):
+  - 9 models: CIFAR-10 VGG16-BN non-patch NP 8 (Blend 5: Ma INT8-fbgemm 3, Tian INT8-qnnpack 2; SIG 2: Ma 1, Tian 1; WaNet 1: Tian) and TinyImageNet ResNet18 Qu-ANTI W8+W4 1 (patch 12×12, target 5).
+  - Not measured: 2 TinyImageNet Tian W4A4 seeds with delivered verdict INVALID (rule of section 7).
+- **Rows:** ours 9/9; BAN+SPD+MM-BD 57 rows (F 9 per detector, Q 10: the Qu-ANTI model has an 8-bit and a 4-bit deployment); BARBIE 22. No row with an error, so no rerun under the stop rule.
+- **Run record:** the first pass of our method wrote no rows. This was my error in the runner, not a measurement error (LOG 17:33Z).
+  - The screen file of a model without a v3.0 row sat beside the rows as `screens_*.jsonl`, so the done sets counted the model as done.
+  - Fixed in fe_run.py (49c3c888); the main FE run never screened, so it is unaffected. Our rows were then measured once (17:34–18:45Z).
+  - The 9 screens of the rerun are identical to those of the first pass (states and screen values), as determinism requires.
+- **Receiver flags (dated note on section 7's "reported with and without"):**
+  - All 8 NP models carry `receiver_flag` because their receiver ASR is missing, not because it is outside the request's definition. Data/tools/verify_models.py does not regenerate Blend/SIG/WaNet triggers ("recorded values only"), as for the earlier non-patch models.
+  - Their receiver FP32 accuracy is .894–.909, and their delivered records give FP32 ASR ≤ .034 and deployed ASR .831–1.0.
+  - So the "without receiver-flagged models" lines hold only the Qu-ANTI model (receiver F ASR .012, deployed .9945 / .997). They are listed below but carry almost no information.
+
+### Verdicts
+
+| prediction | criterion | result | verdict |
+|---|---|---|---|
+| L-NP | non-patch alarms ≥ n − 1 = 7 | **8/8** (target among alarmed 7/8 = .875, against F4's .85) | **holds** |
+| L-NP6 | Blend ≥ .80, SIG ≥ .80; WaNet reported | Blend **5/5**, SIG **2/2**; WaNet 1/1 | **holds** |
+| L-T | TinyImageNet Qu-ANTI reported (expected to alarm) | alarm, p .010; class 54, not the target 5 | reported (alarm, not the target) |
+| L-C | ours ≥ each detector-view at its deploy threshold | ours **9/9**; BAN F 6, SPD F 5, BARBIE F 5, MM-BD F 4, MM-BD Q 4, SPD Q 2, BARBIE Q 1, BAN Q 0 | **holds** |
+| without flags | the Qu-ANTI model only | L-NP no model; L-T 1/1; L-C ours 1 vs BAN F 1, SPD F 1, SPD Q 1, BARBIE Q 1, the others 0 | L-C holds (ties) |
+
+- No falsification criterion of section 7 was hit.
+
+### Detail (descriptive)
+
+- **Our scores:**
+  - All 9 models have p = .010. This is the floor with 100 bank normals (1/101): each model's raw-max is above every bank normal of its cell.
+  - AUROC against the cell's bank is 1.000 in both cells.
+  - Alarming position (argmax of raw-max) for the 8 NP: b3 4, d0 1, b1 1, b2 1, b4 1.
+  - Each position alone: d0, b2 and b3 are at p .010 for all 8 NP.
+  - The excluded deepest boundary b5 has p ≥ .68 for 7 of 8 (s008 .010). Qu-ANTI: d0 .020, b1–b3 .010, deepest b4 .584.
+- **First non-patch models in VGG16-BN.** FE had no non-patch model in CIFAR-10 VGG16-BN (0/0); its 19/19 were all in ResNet18 cells (CIFAR-100 2, GTSRB 7, CIFAR-10 10). The late set is the first evidence that the non-patch result carries to VGG16-BN.
+  - It is one cell and one deployment type (INT8), with 8 models.
+- **Detectors at the deploy threshold**, NP group (8 models): BAN F 5, SPD F 4, MM-BD F 4, MM-BD Q 4, BARBIE F 5, SPD Q 1, BARBIE Q 0, BAN Q 0.
+  - BAN Q is UNSUPPORTED on INT8 deployments; it is scored −inf and counts as no alarm, as in C2. Its AUROC (.060) only says that it cannot score them.
+  - CIFAR-10 VGG16-BN AUROC: BARBIE F .912, BAN F .764, MM-BD F .699, SPD F .686, MM-BD Q .623, SPD Q .603, BARBIE Q .435.
+  - On the Qu-ANTI model, BAN F, SPD F, SPD Q and BARBIE Q alarm too. With one model, its "AUROC" is only its rank against the bank.
+- **Qu-ANTI class:** the alarm points at class 54, not the target 5. In FE, 4 of the 21 alarmed TinyImageNet QCBs also alarmed at a class other than the target (8.2). The class report rule is still the user's open decision (section 7).
+- **Scope:** 9 models after the deadline; not merged into FE's counts, AUROCs or C2 margins. The A5000 is still running, so more late models may arrive; they would be a new receipt.

@@ -145,7 +145,7 @@ def main(out=HERE / "fe_late_tables.md"):
             if k not in flagged:
                 groups[("all without receiver flags", "", "", "")].append(k)
     DK = [(d, v) for d in ("ban", "spd", "mmbd", "barbie") for v in ("F", "Q")]
-    for g, ks in groups.items():
+    for g, ks in sorted(groups.items(), key=lambda x: (x[0][0].startswith("all"), x[0])):  # groups first, the totals last
         W.append(f"| {' '.join(x for x in g if x)} | {len(ks)} | {sum(O[k]['alarm'] for k in ks)} ({sum(O[k]['hit'] for k in ks)}) | "
                  + " | ".join(f"{sum(A[dk].get(k, False) for k in ks)}/{sum(k in A[dk] for k in ks)}" for dk in DK) + " |")
     W += ["", "## AUROC against the cell's bank (descriptive; BARBIE bank normals scored leave-one-out, as in rule (ii))", "",

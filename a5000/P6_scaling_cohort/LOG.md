@@ -3553,3 +3553,5 @@
 - 2026-12-17T04:10:02.747178+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti-s1: 787 files.
 
 - 2026-12-17T04:10:15.452689+00:00 — User authorized small evidence-based recipe changes rather than identical seed retries. Preregistered matched-parent Tiny Tian4 full-scope and low-LR comparisons, conditional combined arm and independent confirmation, unchanged validity, periodic diagnostic checkpoints, and no-success/two-INVALID review gate across recipes. Existing runs preserved by default; Tiny2/NP3/QT3 retained. QuANTI dual s1 attempt3 is now VALID for both8/4 bits; first NP smoke started. Temporarily holding new admissions while preparing v22; training and uploader remain active.
+
+- 2026-12-17T04:10:32.969875+00:00 — P6 upload smoke_P6-NP-blend-c10-vgg-s001_attempt1 attempt 1 started.

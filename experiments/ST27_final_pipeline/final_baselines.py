@@ -9,6 +9,8 @@ Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("s
   FB_PART=v3addC the P6 QT QCBs of final_cohort_v3_addC.json (addendum 2026-12-12, prediction_final.md section 12)
   FB_PART=tiny   the TinyImageNet cell, final_cohort_v3_tiny.json as written at start (prediction_final.md section 16); bank
                  normals get one fixed Q state: the registered 8-variant design mix (TINY_MIX) dealt exactly over the 100 TB slots
+  FB_PART=late   the FE late set, final_cohort_v3_late.json (prediction_FE.md section 7, 2026-12-17): QCBs and non-patch QCBs
+                 delivered after the deadline, with their oracle-Q states; no bank model (the cells' banks have rows already)
 Views: F; oracle Q = the QCB's own deployment state(s) (b1_baselines.qstates); each bank normal gets M_NULL = 1 Q state dealt
 round robin from the cell's evaluation-QCB states, weighted by how often the QCBs use them (B1's rule).
 Lock: bank normals run only if prediction_final.md is committed and unmodified and V27_OPEN_BANK=1 (final_v27.lock_open).
@@ -106,7 +108,9 @@ def plan():
                 out[m["model_key"]] = dict(m, q=[tiny_state(m["model_key"])], recipe_tag=info.get("recipe"))
         names = {n for n, _, _ in E4.ST16.w_space()} | {n for n, _, _ in E4.ST16.w_extended()}
         return out, sorted({s for m in out.values() for s in m["q"] if s.startswith("W:") and s not in names})
-    if part in ("v3add", "v3addC"):
+    if part == "late":    # prediction_FE.md section 7: every model of the late cohort file as written now
+        add = json.loads((HERE / "final_cohort_v3_late.json").read_text())["models"]
+    if part in ("v3add", "v3addC", "late"):
         out = {}
         for m in add:
             info = json.loads((env.DATA / m["data_dir"] / "info.json").read_text())

@@ -125,3 +125,51 @@ Written 2026-12-15T05:20Z, before any FE row. This is the final evaluation of th
 ## Note 2026-12-16T12:49Z (dated addition; nothing above changes)
 
 - No TinyImageNet delivery arrived by the A5000 deadline (2026-12-16 20:01 KST = 11:01Z): the Drive TQ folder has no file newer than 2026-12-14 05:00Z and origin/master has no A5000 commit after 2026-12-14 05:09Z. The TinyImageNet cohort is final at final_cohort_v3_tiny.json (122: bank 100, QCB 22); no delivery addendum is written.
+
+## 7. Addendum 2026-12-17T15:08Z: the late set (deliveries after the deadline), written before any row of these models
+
+- **User (2026-12-17):** "드라이브에 추가로 모델들이 올라왔으니깐 mm-bd 끝나면 다운받아서 검증하고 우리 탐지기법및 baseline까지 내가 말없어도 돌릴수있겠어?" This is the approval to run this section without a further report.
+- **What arrived (read-only Drive listing 14:33Z, delivered info.json read for status, family, trigger and target):**
+  - The A5000 kept working after the 2026-12-16 deadline (its registration plans v21/v23: NP in parallel, Tian parent repair).
+  - NP slots, CIFAR-10 VGG16-BN, INT8 (Ma fbgemm / Tian qnnpack), all delivered VALID:
+    - Blend: s001 (Ma), s002 (Tian), s003 (Ma), s004 (Tian), s005 (Ma);
+    - SIG: s007 (Ma), s008 (Tian);
+    - WaNet: s006 (Tian; delivered deployed ASR .83).
+  - TinyImageNet ResNet18 Qu-ANTI W8+W4, slot id P6-RTQ4-tiny-quanti-s1 (a recovery of P6-TQ-tiny-quanti-s1), delivered VALID.
+  - NPX s049 and s058: SKIPPED_CONDITION, not received.
+- **Status of FE:** sections 1–6, their verdicts and fe_tables*.md are not changed or re-judged. The TinyImageNet cohort stays final (note of 2026-12-16). The late set is reported on its own.
+- **Receipt:** the sixth P6 receipt (scripts/ingest_p6.py, DATE 2026-12-17):
+  - staging → SHA256 against the per-seed MANIFEST → new Data folders → Data/tools/verify_models.py on the GPU after the MM-BD pass → info.json and MODEL_MANIFEST rows (after a backup) → Data README section;
+  - the set is what was VALID on Drive at the download (2026-12-17 ~15Z). A later arrival goes to a later receipt, not to this set.
+- **Cohort:** make_final_cohort_v3_late.py → final_cohort_v3_late.json.
+  - Members: delivered VALID with a receiver verification without error.
+  - Roles: qcb (patch trigger) or nonpatch.
+  - Receiver flag (reported, not a filter): outside the request's QCB definition (F ASR ≤ .10, deployed ASR ≥ .80) on the receiver's values. The earlier cohorts used the delivered verdict only.
+- **Measurement (nothing in the method changes):**
+  - **Ours:** fe_late_run.py = fe_run.py with only the late cohort; rows in runs/ST27_FE_20261215/late/. Each model is screened in deterministic mode, since it has no v3.0 row.
+  - **BAN, SPD, MM-BD:** final_baselines.py FB_PART=late, F and oracle-Q views; rows in runs/ST27_FINALBL_20261210/late/.
+  - **BARBIE:** final_barbie.py FB_PART=late; rows in runs/ST27_FINALBARBIE_20261211/late/.
+  - **Banks:** the cells' banks are the rows already measured (CIFAR-10 VGG16-BN, TinyImageNet ResNet18).
+- **Resources:**
+  - after the MM-BD pass ends;
+  - on GPUs 3–7, one process at a time per GPU, cap .85 (prediction_final.md section 16 runs TinyImageNet MM-BD alone at .85), ≥ 1,024 MiB free;
+  - per GPU: its FE keys (static split, TinyImageNet models first, then round robin; screens are not claim-safe), then BAN+SPD+MM-BD (claim mode), then BARBIE (claim mode).
+- **Analysis:** fe_late_analyze.py (committed with this section) → fe_late_tables.md.
+  - Ours as section 6 (nolast), with p against all 100 normals of the cell's bank (a late model is not in it). The all-positions form is reported beside it.
+  - Detectors at their deploy thresholds: the ceil(.95 (n + 1))-th bank score (Q1's rule); BARBIE rule (ii), primary split.
+  - AUROC against the bank: descriptive.
+- **Predictions:**
+  - **L-NP:** ours alarms on at least n − 1 of the late non-patch QCBs (8 now → ≥ 7).
+    - Basis: F6 19/19 (Blend 5/5, SIG 8/8, WaNet 6/6); CIFAR-10 VGG16-BN QCBs 42/42.
+    - Risk stated in advance: these are the first VGG16-BN non-patch models (every earlier non-patch model is ResNet18). The allowance of 1 covers that.
+  - **L-NP6:** Blend ≥ .80 and SIG ≥ .80 (F6's criterion; now 5 and 2 models); WaNet reported.
+  - Among the alarmed: the class is the target, reported against F4's .85.
+  - **L-T:** the TinyImageNet Qu-ANTI QCB is reported, expected to alarm (TinyImageNet main QCBs 21/22). One model, so no criterion.
+  - **L-C:** on the late set, ours alarms on at least as many models as each detector-view at its deploy threshold.
+    - Basis: FE comparison (32×32 oracle-Q test TPR ours .989, BAN .217, SPD .330, BARBIE .406; TinyImageNet .938 vs ≤ .091).
+    - Falsified if any detector-view alarms on more late models than ours.
+  - Receiver-flagged models: every verdict is reported with and without them.
+- **Stop rules:**
+  - a row with an error → that model is rerun once (logged); a second error is reported as is;
+  - a model whose verification errors is not measured (listed in the cohort file);
+  - nothing in this section changes after the first late row exists.

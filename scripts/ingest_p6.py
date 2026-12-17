@@ -13,6 +13,9 @@ verification on the CPU (scratchpad verify_cpu.py = Data/tools/verify_models.run
 Fourth receipt 2026-12-13 (user: "drive에서 데이터도 만들어진거 가져오자"): the same per-seed mode and CPU verification.
 Fifth receipt 2026-12-14 (user: "Tian8 받아오고"): the same per-seed mode; TinyImageNet Tian8 TQ s1, s3 expected (INT8 qnnpack
 deployment runs on the CPU, so CPU verification).
+Sixth receipt 2026-12-17 (user: "드라이브에 추가로 모델들이 올라왔으니깐 mm-bd 끝나면 다운받아서 검증하고 … 돌릴수있겠어?"): the same
+per-seed mode; arrivals after the 2026-12-16 deadline (CIFAR-10 VGG16-BN NP non-patch QCBs, TinyImageNet Qu-ANTI RTQ2 s1);
+verification on the GPU after the MM-BD pass (VERIFY_DEVICE cuda).
 
 Usage: ingest_p6.py {survey|download|place|jobs|info|manifest} <stage> [<file>]
   survey <stage>              dry run: one line per staged seed (destination or the reason it is not received)
@@ -27,11 +30,11 @@ spec = importlib.util.spec_from_file_location("ip", REPO / "scripts/ingest_p3p4.
 M = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(M)
 
-DATE = "2026-12-14"   # fifth receipt (fourth: 2026-12-13; third: 2026-12-12; first and second: 2026-12-11)
+DATE = "2026-12-17"   # sixth receipt (fifth: 2026-12-14; fourth: 2026-12-13; third: 2026-12-12; first and second: 2026-12-11)
 GROUPS = None   # per-seed MANIFEST.csv mode (2026-12-11 second receipt: most P6 groups have no group MANIFEST; T8/T8F seeds also have per-seed ones and are already in Data, so they are skipped by SHA256)
 M.DATE = DATE
 M.CAT = M.DATA / f"catalogue_raw/late_deliveries_{DATE.replace('-', '')}_P6"
-M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}.csv"   # fifth receipt (earlier backups: ...20261211.csv, ...20261211b.csv, ...20261212.csv, ...20261213.csv)
+M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}.csv"   # sixth receipt (earlier backups: ...20261211.csv, ...20261211b.csv, ...20261212.csv, ...20261213.csv, ...20261214.csv)
 M.DELIVERIES = {"P6_scaling_cohort": ("jun2080ti:CCB/P6_scaling_cohort", "P6_A5000_20261210_001", "a5000/P6_scaling_cohort",
                                       GROUPS)}
 _info_record, _manifest_row = M.info_record, M.manifest_row

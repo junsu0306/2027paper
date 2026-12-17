@@ -1,5 +1,5 @@
 """ST27 final run, BARBIE (NDSS 2025) as a fourth existing detector (prediction_final.md section 9 addendum). Same models, parts
-and views as final_baselines.py (plan() reused: FB_PART = 1 / 2 / qa4; F view and oracle-Q view). Per model, view and split,
+and views as final_baselines.py (plan() reused: FB_PART = 1 / 2 / qa4, later v3add / v3addC / tiny / late; F view and oracle-Q view). Per model, view and split,
 src/qcbobs/barbie.run gives the 15 indicators and the RCS matrix. Reference ranges, scores and thresholds are computed
 offline (final_barbie_analyze.py), so every reference rule is applied to the same per-model indicators.
 Splits: ResNet18 layer2 output (primary, the paper) and layer1 output (second, the authors' code); VGG16-BN features.23

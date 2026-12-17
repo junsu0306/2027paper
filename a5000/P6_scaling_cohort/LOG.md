@@ -4027,3 +4027,5 @@
 - 2026-12-17T23:47:55.168248+00:00 — P6 upload P6-TQ-tiny-quest4-s3 attempt 1 started.
 
 - 2026-12-17T23:48:50.983532+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-quest4-s3: 121 files.
+
+- 2026-12-17T23:53:53.657225+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s016 attempt=2: INVALID; smoke_pass=False.

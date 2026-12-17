@@ -3559,3 +3559,5 @@
 - 2026-12-17T04:10:48.295432+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c10-vgg-s001_attempt1: 10 files.
 
 - 2026-12-17T04:15:17.536494+00:00 — Before new Tian measurements, clarified that the preserved deployment calibration is train_dev_1000 from TRAIN dev, passed in the internal quant_cal field; no TEST quant_cal use. This is the original route calibration, not a new experiment parameter.
+
+- 2026-12-17T04:15:18.151110+00:00 — Prepared v22 with original580 slots unchanged, three matched-parent Tian4 development arms (full/lr/conditional combination) and one conditional independent confirmation. New immutable source changes only binding, stage-B LR and periodic diagnostics; full-scope helper and deployment quantizer reused unchanged. Added no-success/two-INVALID recipe review. CPU/GPU qualification and remote registration pending.

@@ -2,10 +2,10 @@
   11 talk_11_fe_scores : per cell, the final method's model score s (raw-max over the input and every stage boundary except the
                          deepest) of every FE model by group, with the alarm line (p <= .05 against the cell's 100 PlainCE
                          normals). Scores from the FE rows with fe_analyze.py's own functions (same numbers as fe_tables.md).
-  12 talk_12_detectors : the existing detectors on the same models, read from the committed tables fe_bl_tables.md (BAN, SPD)
-                         and fe_barbie_tables.md (BARBIE, primary split): per-cell and pooled AUROC and test TPR (split rule,
-                         prediction_final.md section 4), set (a) = the registered 235 QCBs, and the TinyImageNet cell.
-                         MM-BD is left out until its full measurement is analysed (its table rows are not read here).
+  12 talk_12_detectors : the existing detectors on the same models, read from the committed tables fe_bl_tables.md (MM-BD, BAN,
+                         SPD; MM-BD after its full measurement, 2026-12-17) and fe_barbie_tables.md (BARBIE, primary split):
+                         per-cell and pooled AUROC and test TPR (split rule, prediction_final.md section 4), set (a) = the
+                         registered 235 QCBs, and the TinyImageNet cell.
   13 talk_13_summary   : FE at a glance: alarm rates with 95 % Clopper-Pearson intervals and the registered limits, and the
                          oracle-Q test TPR of every detector against ours.
 Writes <name>.pdf to the figures folder and <name>.png to png/. Usage (repository root): python .../talk_fe.py [11 12 13]"""
@@ -23,7 +23,7 @@ from matplotlib.legend_handler import HandlerTuple
 ROOT = Path("/workspace/etri_iitp/JS/2027paper")
 CODE = Path(__file__).resolve().parent; FIG = CODE.parent; PNGD = FIG / "png"; HERE = FIG.parent
 BLUE, ORANGE, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666", "#e7e7e7"
-DETC = {"ours": ORANGE, "ban": "#7a7a7a", "spd": "#4f4f4f", "barbie": "#a3a3a3"}
+DETC = {"ours": ORANGE, "mmbd": "#2b2b2b", "ban": "#7a7a7a", "spd": "#4f4f4f", "barbie": "#a3a3a3"}
 plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                      "savefig.dpi": 300, "figure.facecolor": "white", "font.family": "DejaVu Sans"})
 CELLS = [("CIFAR-100", "ResNet18"), ("CIFAR-100", "VGG16-BN"), ("GTSRB", "ResNet18"), ("GTSRB", "VGG16-BN"),
@@ -132,7 +132,7 @@ def fig11(D, banks):
 
 
 # ---------- tables of the detector comparison ----------
-ROW = re.compile(r"^\| (\**)(ban|spd|barbie)\** \| \**(Q|F)\** \| \**([^|]+?)\** \| (\d+) \| (\d+) \| ([0-9.]+) \| ([0-9.]+)[^|]*\| ([0-9.]+) \| ([0-9.]+) \| ([0-9.]+)[^|]*\|")
+ROW = re.compile(r"^\| (\**)(ban|spd|barbie|mmbd)\** \| \**(Q|F)\** \| \**([^|]+?)\** \| (\d+) \| (\d+) \| ([0-9.]+) \| ([0-9.]+)[^|]*\| ([0-9.]+) \| ([0-9.]+) \| ([0-9.]+)[^|]*\|")
 
 
 def parse(path, start, stop):
@@ -161,7 +161,7 @@ def det_tables():
 
 
 def fig12(T32, TT):
-    dets = [("ours", "final method"), ("ban", "BAN"), ("spd", "SPD"), ("barbie", "BARBIE"), ("mmbd", "MM-BD")]
+    dets = [("ours", "final method"), ("mmbd", "MM-BD"), ("ban", "BAN"), ("spd", "SPD"), ("barbie", "BARBIE")]
     cells32 = [f"{d} {a}" for d, a in CELLS[:6]]
     fig, axs = plt.subplots(2, 2, figsize=(9.0, 5.6), gridspec_kw={"width_ratios": [3, 1.25]})
     rng = np.random.default_rng(5)
@@ -175,11 +175,7 @@ def fig12(T32, TT):
                     x = i + (j - .5) * .36
                     src = "ban" if d == "ours" else d
                     k = okey if d == "ours" else key
-                    vals = [T[(src, view, c)][k] for c in cells if (src, view, c) in T] if d != "mmbd" else []
-                    if not vals:
-                        if view == "Q":
-                            ax.text(i, .5, "after the\nfull run", ha="center", va="center", fontsize=5.6, color=GRAY)
-                        continue
+                    vals = [T[(src, view, c)][k] for c in cells if (src, view, c) in T]
                     col_ = DETC[d]
                     if len(cells) > 1:
                         ax.scatter(x + rng.uniform(-.05, .05, len(vals)), vals, s=7, color=col_, alpha=.45, lw=0, zorder=2)
@@ -190,7 +186,8 @@ def fig12(T32, TT):
                     below = col == 1 and view == "F"          # one cell: no dots, so the F label goes under its bar
                     ax.text(x, pv - .03 if below else pv + (.035 if row == 0 else .045), f"{pv:.3f}".lstrip("0"), ha="center",
                             va="top" if below else "bottom", fontsize=5.2, color=INK)
-            ax.set_xticks(range(len(dets))); ax.set_xticklabels([n for _, n in dets], fontsize=6.6)
+            ax.set_xticks(range(len(dets)))
+            ax.set_xticklabels([n.replace(" ", "\n") if col == 1 else n for _, n in dets], fontsize=6.6)   # narrow panel: two lines
             ax.set_ylim(0 if row else .3, 1.08); ax.set_xlim(-.6, len(dets) - .4)
             if row == 0:
                 ax.axhline(.9, color=BLUE, lw=.8, ls=":", zorder=1)
@@ -207,9 +204,9 @@ def fig12(T32, TT):
     fig.suptitle("Existing detectors on the same models: our score separates QCBs from normals; theirs mostly do not",
                  fontsize=9, x=.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, .05, 1, .95))
-    fig.text(.01, -.05, "Committed tables fe_bl_tables.md (BAN, SPD) and fe_barbie_tables.md (BARBIE, primary split). Ours = the final method's "
-             "score on the same QCBs and normals (paired with BAN; SPD and BARBIE pairings give the same pooled values).\n"
-             "Our F and oracle-Q values are the same (our method never uses the true states). MM-BD is added after its full measurement.",
+    fig.text(.01, -.05, "Committed tables fe_bl_tables.md (MM-BD, BAN, SPD) and fe_barbie_tables.md (BARBIE, primary split). Ours = the final method's "
+             "score on the same QCBs and normals (paired with BAN; the other pairings give the same pooled values).\n"
+             "Our F and oracle-Q values are the same (our method never uses the true states).",
              fontsize=6, color=INK2)
     save(fig, "talk_12_detectors")
 
@@ -246,7 +243,7 @@ def fig13(D, T32, TT):
     a1.spines[["top", "right"]].set_visible(False); a1.grid(axis="x", color=GRID, lw=.5); a1.set_axisbelow(True)
     a1.set_title("Final method (p ≤ .05 against 100 PlainCE normals per cell)   ▏= registered limit", fontsize=7.2, loc="left", color=INK)
     # right: oracle-Q test TPR
-    dets = [("ours", "final method"), ("barbie", "BARBIE"), ("spd", "SPD"), ("ban", "BAN")]
+    dets = [("ours", "final method"), ("mmbd", "MM-BD"), ("barbie", "BARBIE"), ("spd", "SPD"), ("ban", "BAN")]
     for j, (T, nm, off) in enumerate(((T32, "32x32 (set a, six cells, mean)", .18), (TT, "TinyImageNet", -.18))):
         for i, (d, name) in enumerate(dets):
             src = "ban" if d == "ours" else d
@@ -260,7 +257,7 @@ def fig13(D, T32, TT):
     a2.set_yticks(range(len(dets))); a2.set_yticklabels([n for _, n in dets][::-1], fontsize=6.8)
     a2.set_xlim(0, 1.12); a2.set_xlabel("oracle-Q test TPR at FPR ≈ .05 (split rule)")
     a2.spines[["top", "right"]].set_visible(False); a2.grid(axis="x", color=GRID, lw=.5); a2.set_axisbelow(True)
-    a2.set_title("Existing detectors, given the true deployment states\n(MM-BD added after its full measurement)", fontsize=7.2, loc="left", color=INK)
+    a2.set_title("Existing detectors, given the true deployment states", fontsize=7.2, loc="left", color=INK)
     fig.suptitle("Final evaluation at a glance", fontsize=9.5, x=.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, .02, 1, .95))
     fig.text(.01, -.02, "Left: FE rows (fe_analyze.py functions; same counts as fe_tables.md). The 4-bit count is read from fe_tables.md (F3). "

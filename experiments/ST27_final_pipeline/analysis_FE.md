@@ -29,12 +29,11 @@ Decision form: the input plus every stage boundary except the deepest; raw-max; 
 | R1: rank-max 32×32 detection ≥ raw-max, QAT within ±3 | 282 vs 281; QAT 4 vs 4 | no (holds) |
 | L1: unseen 32×32, nolast QCB ≥ all − 2 and QAT + held-out ≤ all + 3 | QCB 197 vs 197 of 198; QAT + held-out 9 vs 9 of 146 | no (holds) |
 | L2: unseen QCBs alarmed by the deepest boundary alone ≤ 2 | 0 of 220 | no (holds) |
-| C2 (BAN, SPD; set a, oracle Q): AUROC < .90 and our margin ≥ .15 | BAN .591, +.771; SPD .770, +.659 | no (holds) |
-| C2 (MM-BD) | AUROC .698, +.484 on 2 cells | not judged (MM-BD pass not run) |
+| C2 (MM-BD, BAN, SPD; set a, oracle Q): AUROC < .90 and our margin ≥ .15 | MM-BD .714, +.486; BAN .591, +.770; SPD .770, +.663 | no (holds) |
 | C2b (BARBIE, primary split) | AUROC .721, +.583 | no (holds) |
 | C2c (BARBIE's own rule FPR > .05 in ≥ 2 of 6 cells) | 5 of 6 (Q view) | no (holds) |
 | Q1: SPD F view ≥ .30 controls and ≥ .20 4-bit QAT; ours ≤ .10 each | SPD 17/24, 15/60 (holds); ours controls 11/24, 4-bit QAT 2/60 | **yes (our part fails: controls)** |
-| C2-T (BAN, SPD; TinyImageNet, oracle Q) | BAN .520, +.934; SPD .542, +.848 | no (holds) |
+| C2-T (MM-BD, BAN, SPD; TinyImageNet, oracle Q) | MM-BD .603, +.425; BAN .520, +.934; SPD .542, +.847 | no (holds) |
 | C2b-T (BARBIE, TinyImageNet) | AUROC .553, +.910 | no (holds) |
 | C2c-T (reported, one cell) | BARBIE's own rule, test FPR .116 | reported |
 
@@ -135,22 +134,23 @@ Decision form: the input plus every stage boundary except the deepest; raw-max; 
 
 | detector | its test TPR | ours | margin | its AUROC |
 |---|---|---|---|---|
-| BAN | .217 | .989 | +.771 | .591 |
-| SPD | .330 | .989 | +.659 | .770 |
+| MM-BD | .503 | .989 | +.486 | .714 |
+| BAN | .219 | .989 | +.770 | .591 |
+| SPD | .326 | .989 | +.663 | .770 |
 | BARBIE (primary split) | .406 | .989 | +.583 | .721 |
-| MM-BD (2 cells, not judged) | .478 | .962 | +.484 | .698 |
-| TinyImageNet: BAN / SPD / BARBIE | .004 / .091 / .028 | .938 | +.934 / +.848 / +.910 | .520 / .542 / .553 |
+| TinyImageNet: MM-BD / BAN / SPD / BARBIE | .514 / .004 / .091 / .028 | .938 | +.425 / +.934 / +.847 / +.910 | .603 / .520 / .542 / .553 |
 
 - **Third decimal of the split rule:** the 1,000-repeat split moves in the third decimal between runs (BAN margin .771/.772, TinyImageNet SPD .844/.848 across the two passes). The seed is fixed per (detector, view, cell), but the models are drawn from Python sets, whose order follows the per-process string hash. No verdict is near its threshold. The values here are those of the committed tables.
 - **At each detector's deploy threshold** (set b, 285 QCBs; ours at p ≤ .05):
   - BAN: Q 60, F 90.
   - SPD: Q 79, F 197.
   - BARBIE: Q 116, F 152.
+  - MM-BD: Q 140, F 76.
   - Ours: 281.
-  - MM-BD: Q 30/64, against ours 62/64.
-- **TinyImageNet at the deploy threshold:** BAN Q 0 / F 8, SPD Q 2 / F 16; ours 21/22.
+- **TinyImageNet at the deploy threshold:** MM-BD Q 12 / F 4, BAN Q 0 / F 8, SPD Q 2 / F 16; ours 21/22.
 - **Q1:**
   - SPD's F view alarms on controls 17/24 and on 4-bit QAT 15/60. "Existing detectors confuse quantization training with a backdoor" holds for SPD.
+  - MM-BD at its deploy threshold: controls F 7/24, Q 4/24; 4-bit QAT 1/60 in both views (BAN: controls 7/24 and 5/24).
   - Our part fails on the no-poison controls (11/24); our 4-bit QAT is 2/60.
   - The controls share the attack's training recipe without poison (appendix group). Section 4 shows that their alarms sit at b1.
 
@@ -183,9 +183,23 @@ Every component adds detection. T1 and the BN states matter most on TinyImageNet
 
 ## 8. Next
 
+- **Done:** the MM-BD pass (dated note below).
 - **Still registered:**
-  - the MM-BD pass (prediction_final.md section 15; the section 14 rule first). The section 14 rule is in final_bl_analyze_v3.py since 2026-12-17T02:36Z (synthetic test, before any MM-BD pass row); the pass was approved by the user and launched 2026-12-17 (LOG.md);
+  - the FE late set (prediction_FE.md section 7, 2026-12-17; running);
   - the robustness checks (budget sensitivity HP0, the HP1 position addendum).
 - **Not run:**
   - ablation (b), the disagreement baseline;
   - the test–retest of addendum A (replaced by D0).
+
+## Dated note 2026-12-17T16:15Z: the MM-BD pass (prediction_final.md sections 14–16)
+
+- **Run:** 2026-12-17 02:38–15:17Z, one worker per GPU 3–7. Every one of the 1,079 models with detector rows has MM-BD rows for F and Q. The pass wrote 1,797 VALID rows (0 non-VALID). The section 14 rule replaced the 4 CUDA-OOM rows with 8 re-measured VALID rows (F and Q of the 4 pairs).
+- **Tables:** fe_analyze.py (nolast and FE_POS=all) and final_bl_analyze_v3.py, as registered, rerun after the pass. fe_tables*.md and fe_barbie_tables*.md came out unchanged. fe_bl_tables*.md now carry MM-BD in every cell. final_bl_v3_tables.md (the earlier final method against the same detector rows; archive reference) is committed for the first time.
+- **C2 MM-BD (set a, oracle Q):** AUROC .714 (< .90), test TPR .503 against ours .989, margin +.486 → **holds**.
+  - Per cell, MM-BD's Q AUROC runs from .509 (GTSRB VGG16-BN) to .902 (GTSRB ResNet18). The criterion is pooled; the one cell at ≥ .90 is reported.
+  - F view: AUROC .622, test TPR .306. Set (b): AUROC .707, test TPR .489 against .986.
+- **C2-T MM-BD (TinyImageNet, oracle Q):** AUROC .603, test TPR .514 against .938, margin +.425 → **holds**. F view: .520, .185.
+- **C2 and C2-T now hold for all four detectors.** The form frozen before FE (fe_bl_tables_allpos.md) also holds: C2 MM-BD +.467, C2-T MM-BD +.427.
+- **At the deploy threshold:** MM-BD alarms on 140/285 (Q) and 76/285 (F) 32×32 QCBs, against our 281. On TinyImageNet it alarms on 12/22 (Q) and 4/22 (F), against our 21. On the controls: F 7/24, Q 4/24; on 4-bit QAT: 1/60.
+- **BAN and SPD moved in the third decimal** (the split-rule effect described in section 5): BAN .217 → .219 (margin +.771 → +.770), SPD .330 → .326 (+.659 → +.663), TinyImageNet SPD margin +.848 → +.847. Their rows did not change, and no verdict moved. The tables above give the values of this run.
+

@@ -21,7 +21,7 @@ PAGES = [
     ("talk_09_one_score", "Principle 4 (decision)", "Per-position thresholds are low where normals are quiet; one threshold on the max (input + layer1-3 out) is not."),
     ("talk_10_pipeline", "Method", "The method at a glance (decision positions: the input and every stage boundary except the deepest)."),
     ("talk_11_fe_scores", "Verification (FE)", "One score per model against the 100 normals of its cell: QCBs above the line, normals below."),
-    ("talk_12_detectors", "Verification (FE)", "Existing detectors on the same models (AUROC, test TPR); MM-BD after its full run."),
+    ("talk_12_detectors", "Verification (FE)", "Existing detectors (MM-BD, BAN, SPD, BARBIE) on the same models (AUROC, test TPR)."),
     ("talk_13_summary", "Verification (FE)", "FE at a glance: alarm rates vs the registered limits, and the detector comparison."),
     ("S1_determinism", "Supplement", "Deterministic computation removes run-to-run variation."),
     ("S2_cd1_misses", "Supplement", "Why the previous final method missed 14 32x32 QCBs."),

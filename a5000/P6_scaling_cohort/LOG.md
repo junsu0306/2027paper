@@ -3535,3 +3535,5 @@
 - 2026-12-17T03:37:38.932235+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-17T03:38:39.130839+00:00 — P6 supervisor started PID=3319028; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-17T03:39:05.537039+00:00 — Parallel plan_v21 active with supervisor PID=3319028, uploader PID=660466 unchanged; eight training START hashes/PIDs preserved. Targets TQ2/NP3/QT3; current counts {'TQ': 8, 'NP': 0, 'QT': 0}, draining existing Tiny workers before first NP/QT admission. No training worker signals, recipe changes or budget extension.

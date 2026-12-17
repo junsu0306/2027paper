@@ -3907,3 +3907,5 @@
 - 2026-12-17T18:52:50.559716+00:00 — P6 upload smoke_P6-NP-wanet-c100-r18-s015_attempt1 attempt 1 started.
 
 - 2026-12-17T18:52:54.167930+00:00 — SMOKE finished P6-NP-wanet-c100-r18-s015 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T18:52:57.587642+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s015 attempt=1 GPU=2.

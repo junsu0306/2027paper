@@ -3541,3 +3541,5 @@
 - 2026-12-17T03:39:42.239736+00:00 — Documented active v21 parallel queue and its transition limitation: TQ8/NP0/QT0 at activation; NP/QT actual training not yet started. Tiny main22 already VALID, remaining Tian4/QuANTI success unproven. Updated EXPERIMENTS/HISTORY/FINAL status; no push requested or performed.
 
 - 2026-12-17T04:05:11.910376+00:00 — P6 upload P6-RTQ4-tiny-quanti-s1 attempt 1 started.
+
+- 2026-12-17T04:05:23.094091+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s1 attempt=3: VALID; smoke_pass=False.

@@ -3897,3 +3897,5 @@
 - 2026-12-17T17:52:38.430765+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti4-s1: 508 files.
 
 - 2026-12-17T18:51:31.667494+00:00 — P6 upload P6-NP-blend-c100-r18-s013 attempt 1 started.
+
+- 2026-12-17T18:51:42.040972+00:00 — TRAIN finished P6-NP-blend-c100-r18-s013 attempt=1: VALID; smoke_pass=False.

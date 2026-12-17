@@ -3655,3 +3655,5 @@
 - 2026-12-17T04:26:12.334139+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
 
 - 2026-12-17T04:27:22.450238+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:28:39.655860+00:00 — Registration transfer wait detected uploader exit. Cause: new controller-only CPU diagnostic START metadata omitted legacy source_sha256; uploader raised KeyError and exhausted its restart cap. Paused/restarting watch and supervisor only, all8 training workers preserved. Will support recorded source aliases/result provenance without rewriting immutable START records, re-seal the not-uploaded registration, and restart controllers after verification.

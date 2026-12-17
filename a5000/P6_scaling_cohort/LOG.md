@@ -3663,3 +3663,5 @@
 - 2026-12-17T04:29:00.660522+00:00 — P6 upload registration_plan_v23 attempt 1 started.
 
 - 2026-12-17T04:30:29.188151+00:00 — P6 uploaded and remotely verified registration_plan_v23: 224 files.
+
+- 2026-12-17T04:31:12.408721+00:00 — P6 supervisor started PID=3338765; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

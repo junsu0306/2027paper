@@ -3621,3 +3621,5 @@
 - 2026-12-17T04:21:31.831513+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
 
 - 2026-12-17T04:22:41.950774+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:23:00.666349+00:00 — Prepared v23 pre-GPU revision after fixed-parent diagnosis FP.5275/freshQ.4055: two matched20-clean-refinement/low-LR partial/full development arms and one conditional independent confirmation. Parent FP>=.55 required before50 attack epochs. Original580 rows and unexecuted v22 retained; source and CPU qualification separated. Existing workers and parallel allocation retained.

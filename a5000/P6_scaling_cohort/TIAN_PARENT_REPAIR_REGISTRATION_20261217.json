@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-17T04:23:00.546971+00:00",
+  "slots": [
+    "P6-T4D-tiny-tian4-lr",
+    "P6-T4D-tiny-tian4-full-lr",
+    "P6-T4I-tiny-tian4-confirm"
+  ],
+  "parent_diagnostic": {
+    "utc": "2026-12-17T04:18:41.508265+00:00",
+    "pass": true,
+    "slot": "T4D_parent_diagnosis",
+    "source_sha256": "0d5fae471ef49c12f9c420b84d98a29a3397d972e63817b50340f8e9222d0d9d",
+    "parent_sha256": "c275212785c21df7ed68e335076f0ac14d1fab8f5f04deaa6343eb725b687aa6",
+    "role": "attack_validation",
+    "count": 2000,
+    "calibration": {
+      "mode": "train_dev_1000",
+      "rng_seed": 2642080798,
+      "train_ids_sha256": "a9dfc428452acccafb8377c012bc717e31a2664b15d69ed688178797a8f7c40f",
+      "count": 1000,
+      "quant_cal_images_used": false
+    },
+    "fp_clean_accuracy": 0.5275,
+    "fresh_q_clean_accuracy": 0.4055,
+    "fp_floor_pass": false,
+    "q_floor_pass": false,
+    "detector_evaluated": false,
+    "reserved_roles_evaluated": false,
+    "interpretation": "one fixed development parent; no parent or checkpoint selection"
+  },
+  "source_manifest_sha256": "2eed025a4493c53db3dd424a738c33208f60d5c675dc16f18dc1421ed650f0fe",
+  "pre_execution_revision": true,
+  "prior_plan_sha256": "7b660ce84959584fd2ae0d1372bd7ca53bc580282617186c5e345b917ce80688",
+  "original580_slots_unchanged": true
+}

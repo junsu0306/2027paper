@@ -3851,3 +3851,5 @@
 - 2026-12-17T17:02:58.409675+00:00 — Launching TRAIN P6-QT-c100-quanti4-s1 attempt=1 GPU=3.
 
 - 2026-12-17T17:12:49.664370+00:00 — TRAIN finished P6-NP-sig-c10-vgg-s011 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T17:12:53.544225+00:00 — Launching SMOKE P6-NP-blend-c100-r18-s012 attempt=1 GPU=2.

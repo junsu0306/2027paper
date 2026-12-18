@@ -4911,3 +4911,5 @@
 - 2026-12-18T08:09:29.803547+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-gtsrb-vgg-s045_attempt1: 10 files.
 
 - 2026-12-18T08:24:26.566966+00:00 — TRAIN finished P6-QT-c100-tian8-vgg-s1 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-18T08:24:26.802794+00:00 — Recipe review hold for cifar100/vgg16bn/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.

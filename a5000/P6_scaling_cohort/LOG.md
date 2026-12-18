@@ -4291,3 +4291,15 @@
 - 2026-12-18T01:58:14.714737+00:00 — Preregistered explicit Tian engineering/full-mode repair after observing full runs incorrectly refine1 epoch and skip the FP gate. New frozen source and lineage-preserving recovery slots required; retain both interrupted results, six unrelated workers and QT ownership transfer. User-authorized error repair; full-run1/20 observation required before reporting recovery.
 
 - 2026-12-18T02:00:29.621765+00:00 — Prepared v26 explicit Tian full/smoke mode recovery, old584 slots/results unchanged and QT handoff retained. Two replacement development arms plus source-updated unstarted independent confirmation preserve parent/seed/target/recipe. Current comparison IDs exclude faulty interrupted refinement records. CPU and GPU checks pending; six other workers retained.
+
+- 2026-12-18T02:00:34.113196+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-lr-r2 attempt001.
+
+- 2026-12-18T02:00:40.143591+00:00 — Tian improvement CPU FAIL P6-T4R-tiny-tian4-lr-r2: FileExistsError(17, 'File exists').
+
+- 2026-12-18T02:00:40.144855+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-full-lr-r2 attempt001.
+
+- 2026-12-18T02:00:47.077448+00:00 — Tian improvement CPU FAIL P6-T4R-tiny-tian4-full-lr-r2: FileExistsError(17, 'File exists').
+
+- 2026-12-18T02:00:47.078987+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm-r2 attempt001.
+
+- 2026-12-18T02:00:53.508989+00:00 — Tian improvement CPU FAIL P6-T4I-tiny-tian4-confirm-r2: FileExistsError(17, 'File exists').

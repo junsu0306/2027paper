@@ -4151,3 +4151,5 @@
 - 2026-12-18T01:49:59.730150+00:00 — Launching SMOKE P6-T4D-tiny-tian4-full-lr attempt=1 GPU=3.
 
 - 2026-12-18T01:50:00.884107+00:00 — v25 active after238-file remote verification. Exactly2 user-selected Tiny retries stopped with raw records preserved;6 other workers preserved.91 pending/conditional QT sender entries transferred;3 live QT attempts drain without duplicate receiver starts. Tian GPU smoke admitted to the released Tiny positions; NP stays on A5000. Source recipes, validation criteria and budgets unchanged.
+
+- 2026-12-18T01:50:01.867197+00:00 — P6 uploaded and remotely verified P6-QTX-c100-ma8-s1: 5 files.

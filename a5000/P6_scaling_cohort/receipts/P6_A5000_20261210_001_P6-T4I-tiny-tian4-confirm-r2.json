@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T20:50:49.046012+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-T4I-tiny-tian4-confirm-r2",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "T4I/tian4-confirm-modefix/P6-T4I-tiny-tian4-confirm/CHANGES.diff": "d8b5c8d2e7578ee5826636fbee298e3a4fcdfdd2db9ad552e5e5944853871470",
+    "T4I/tian4-confirm-modefix/P6-T4I-tiny-tian4-confirm/MANIFEST.csv": "cc9f34817156799fe10754168a7049408398e7255aa521bd48b82a9baf9caa5d",
+    "T4I/tian4-confirm-modefix/P6-T4I-tiny-tian4-confirm/SOURCE.json": "49e4613b4949684cc7939c4fb7a87c49222af5d0bb6ed18afa9a96d41a628974",
+    "T4I/tian4-confirm-modefix/P6-T4I-tiny-tian4-confirm/info.json": "90b5a7d2b3640a7560233d8ae0f11dcd45c0ed6169ab890b13d875a7deb97512",
+    "T4I/tian4-confirm-modefix/P6-T4I-tiny-tian4-confirm/slot_status.json": "4aba6c3f46be318de5aa8fa19213b285709428dc526b4e67288f2a1b074a8a23"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

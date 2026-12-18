@@ -5049,3 +5049,5 @@
 - 2026-12-18T20:50:02.138483+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s3 attempt=3 GPU=0.
 
 - 2026-12-18T20:50:02.441366+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s3 attempt=3 GPU=2.
+
+- 2026-12-18T20:50:15.297197+00:00 — P6 upload P6-T4R-tiny-tian4-lr-r2 attempt 1 started.

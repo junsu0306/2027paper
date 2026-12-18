@@ -4715,3 +4715,5 @@
 - 2026-12-18T03:26:06.819766+00:00 — TRAIN finished P6-NP-wanet-c100-vgg-s024 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-18T03:26:09.554592+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s024 attempt=2 GPU=1.
+
+- 2026-12-18T04:10:36.186716+00:00 — TRAIN finished P6-NP-sig-c100-vgg-s029 attempt=1: VALID; smoke_pass=False.

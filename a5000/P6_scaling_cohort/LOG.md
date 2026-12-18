@@ -4339,3 +4339,5 @@
 - 2026-12-18T02:04:37.876902+00:00 — P6 upload P6-QT-gtsrb-tian4-s1 attempt 1 started.
 
 - 2026-12-18T02:04:40.104481+00:00 — P6-T4I-tiny-tian4-confirm SKIPPED_SUPERSEDED_RUNTIME_RECOVERY; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-18T02:04:41.034224+00:00 — Launching SMOKE P6-T4R-tiny-tian4-lr-r2 attempt=1 GPU=0.

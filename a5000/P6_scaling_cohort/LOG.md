@@ -4901,3 +4901,5 @@
 - 2026-12-18T08:08:19.472124+00:00 — Launching SMOKE P6-NP-sig-gtsrb-vgg-s045 attempt=1 GPU=2.
 
 - 2026-12-18T08:08:42.251140+00:00 — P6 uploaded and remotely verified P6-NP-blend-gtsrb-vgg-s037: 14 files.
+
+- 2026-12-18T08:08:57.249316+00:00 — SMOKE finished P6-NP-sig-gtsrb-vgg-s045 attempt=1: INVALID; smoke_pass=True.

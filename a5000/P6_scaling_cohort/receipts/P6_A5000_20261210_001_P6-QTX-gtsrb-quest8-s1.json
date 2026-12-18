@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:07:30.110251+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QTX-gtsrb-quest8-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QTX/quest8/P6-QTX-gtsrb-quest8-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QTX/quest8/P6-QTX-gtsrb-quest8-s1/MANIFEST.csv": "9ec88c5095b9c0b4adbd428ef0e3e9c6663a32964b63518debdb32bdd7cfd5a6",
+    "QTX/quest8/P6-QTX-gtsrb-quest8-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QTX/quest8/P6-QTX-gtsrb-quest8-s1/info.json": "a39b11b954b1b645d8c40302ec4c7e0492c30336a996ff85fdf8bb680db2407f",
+    "QTX/quest8/P6-QTX-gtsrb-quest8-s1/slot_status.json": "d1771ed1384ea1d9247864800675b18ecbe20372daef9fca00c5bb915202e7e7"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

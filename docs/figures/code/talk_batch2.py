@@ -12,7 +12,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 
 ROOT = Path("/workspace/etri_iitp/JS/2027paper")
-CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; PNGD = FIG / "png"; HERE = FIG.parent
+CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; HERE = FIG.parents[1] / "experiments/ST27_final_pipeline"
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); import figpaths as FP  # docs/figures layout (2026-12-18)
 BLUE, ORANGE, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666", "#e7e7e7"
 plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                      "savefig.dpi": 300, "figure.facecolor": "white", "font.family": "DejaVu Sans"})
@@ -20,7 +21,7 @@ C10 = ["plane", "car", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "t
 
 
 def save(fig, name):
-    fig.savefig(PNGD / f"{name}.png", bbox_inches="tight"); fig.savefig(FIG / f"{name}.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(FP.png(name), bbox_inches="tight"); fig.savefig(FP.pdf(name), bbox_inches="tight"); plt.close(fig)
 
 
 def dx1():

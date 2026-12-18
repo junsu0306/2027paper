@@ -21,7 +21,8 @@ from matplotlib.patches import Patch
 from matplotlib.legend_handler import HandlerTuple
 
 ROOT = Path("/workspace/etri_iitp/JS/2027paper")
-CODE = Path(__file__).resolve().parent; FIG = CODE.parent; PNGD = FIG / "png"; HERE = FIG.parent
+CODE = Path(__file__).resolve().parent; FIG = CODE.parent; HERE = FIG.parents[1] / "experiments/ST27_final_pipeline"
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); import figpaths as FP  # docs/figures layout (2026-12-18)
 BLUE, ORANGE, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666", "#e7e7e7"
 DETC = {"ours": ORANGE, "mmbd": "#2b2b2b", "ban": "#7a7a7a", "spd": "#4f4f4f", "barbie": "#a3a3a3"}
 plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
@@ -34,7 +35,7 @@ ALPHA = .05
 
 
 def save(fig, name):
-    fig.savefig(PNGD / f"{name}.png", bbox_inches="tight"); fig.savefig(FIG / f"{name}.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(FP.png(name), bbox_inches="tight"); fig.savefig(FP.pdf(name), bbox_inches="tight"); plt.close(fig)
 
 
 def cp(a, n):

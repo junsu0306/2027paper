@@ -10,7 +10,8 @@ from matplotlib.patches import FancyBboxPatch, Rectangle, FancyArrowPatch
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 
-CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"; PNGD = FIG / "png"; EXTRA = FIG / "extra"
+CODE = Path(__file__).resolve().parent; FIG = CODE.parent; DATA = FIG / "data"
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); import figpaths as FP  # docs/figures layout (2026-12-18)
 BLUE, ORANGE, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666", "#e7e7e7"
 CLASSES = ["plane", "car", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
 plt.rcParams.update({"font.size": 7, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
@@ -98,7 +99,7 @@ def main():
         gains(fig.add_axes([.785, ys[key] + .04, .205, mh - .04]), x["gains_eps25_dx1"], x["class"], col if key == "qcb" else "#8a8a8a", key == "normal")
     fig.text(.355, .015, "Rows: F's answer; columns: the deployed model's answer (images whose F answer is kept).\n"
              "Box: the class the probe aims at (QCB: its target; benign: its top class).", fontsize=6, color=INK2)
-    fig.savefig(PNGD / "extra_teaser.png", bbox_inches="tight"); fig.savefig(EXTRA / "extra_teaser.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(FP.png("extra_teaser"), bbox_inches="tight"); fig.savefig(FP.pdf("extra_teaser"), bbox_inches="tight"); plt.close(fig)
 
 
 if __name__ == "__main__":

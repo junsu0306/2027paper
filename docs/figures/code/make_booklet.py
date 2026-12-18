@@ -7,7 +7,8 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 import matplotlib.image as mpimg
 
-CODE = Path(__file__).resolve().parent; FIG = CODE.parent; PNGD = FIG / "png"
+CODE = Path(__file__).resolve().parent; FIG = CODE.parent
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); import figpaths as FP  # docs/figures layout (2026-12-18)
 INK, INK2 = "#191919", "#666666"
 PAGES = [
     ("talk_01_threat", "Problem", "A QCB is asleep in the full-precision model F and awake after standard INT8 deployment."),
@@ -39,7 +40,7 @@ def main():
             fig.text(.3, .78 - i * .048, msg, fontsize=10, color=INK)
         pdf.savefig(fig); plt.close(fig)
         for i, (name, sec, msg) in enumerate(PAGES):
-            img = mpimg.imread(PNGD / f"{name}.png")
+            img = mpimg.imread(FP.png(name))
             fig = plt.figure(figsize=(11.69, 8.27))
             fig.text(.04, .95, f"{i + 1}. {sec}", fontsize=13, color=INK, fontweight="bold")
             fig.text(.04, .915, msg, fontsize=10.5, color=INK2)

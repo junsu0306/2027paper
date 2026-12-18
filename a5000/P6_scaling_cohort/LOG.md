@@ -4099,3 +4099,5 @@
 - 2026-12-18T01:31:24.099473+00:00 — P6 uploaded and remotely verified registration_plan_v24: 231 files.
 
 - 2026-12-18T01:32:07.075358+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-18T01:33:07.279972+00:00 — P6 supervisor started PID=3825739; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

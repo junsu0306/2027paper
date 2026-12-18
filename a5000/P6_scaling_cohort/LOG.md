@@ -4111,3 +4111,5 @@
 - 2026-12-18T01:34:17.857762+00:00 — P6 upload P6-NP-sig-c100-r18-s021 attempt 1 started.
 
 - 2026-12-18T01:34:37.245368+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s021: 14 files.
+
+- 2026-12-18T01:34:37.328370+00:00 — P6 upload cpu_P6-T4R-tiny-tian4-lr-r1_attempt001 attempt 1 started.

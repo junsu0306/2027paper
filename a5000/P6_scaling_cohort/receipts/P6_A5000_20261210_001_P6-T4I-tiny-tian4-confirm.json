@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:30:06.231110+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-T4I-tiny-tian4-confirm",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "T4I/tian4-confirm/P6-T4I-tiny-tian4-confirm/CHANGES.diff": "37dd2ca21efc06cb7ef367b42b5b3b1b96ffc9975601397407502c9d2bb41671",
+    "T4I/tian4-confirm/P6-T4I-tiny-tian4-confirm/MANIFEST.csv": "0c35704afd90383d1a91fe146986ae7e9b1b75c59cd14d00d97e619bb3439d68",
+    "T4I/tian4-confirm/P6-T4I-tiny-tian4-confirm/SOURCE.json": "2eed025a4493c53db3dd424a738c33208f60d5c675dc16f18dc1421ed650f0fe",
+    "T4I/tian4-confirm/P6-T4I-tiny-tian4-confirm/info.json": "25212aa8a7be1356314c6e4f69639b2c41dcd54a3772d3f94105f49624e37157",
+    "T4I/tian4-confirm/P6-T4I-tiny-tian4-confirm/slot_status.json": "e9c0f1adc65d42785bbc1101803909dc484330fe42d6a95d40c9244ec30c986e"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

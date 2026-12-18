@@ -4347,3 +4347,5 @@
 - 2026-12-18T02:04:41.712509+00:00 — Activated v26 after source-matched CPU checks and remote registration. Corrected-mode Tian recovery GPU smokes admitted; all original6 worker START hashes preserved, QT handoff unchanged. Explicit20-epoch full refinement still requires live GPU confirmation.
 
 - 2026-12-18T02:04:46.392206+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-tian4-s1: 5 files.
+
+- 2026-12-18T02:04:46.455247+00:00 — P6 upload P6-QTX-gtsrb-tian4-s1 attempt 1 started.

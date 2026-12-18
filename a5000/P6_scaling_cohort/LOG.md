@@ -4283,3 +4283,7 @@
 - 2026-12-18T01:57:19.573948+00:00 — Stopped Tian full attempt P6-T4D-tiny-tian4-full-lr PID3839301 after detecting full-run engineering mode (1 refinement epoch and skipped FP gate instead of20+gate); no quality conclusion, other6 workers preserved.
 
 - 2026-12-18T01:57:21.014681+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-ma4-s2: 5 files.
+
+- 2026-12-18T01:57:28.098942+00:00 — TRAIN finished P6-T4D-tiny-tian4-full-lr attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-18T01:57:28.100647+00:00 — TRAIN finished P6-T4R-tiny-tian4-lr-r1 attempt=1: BUDGET_STOPPED; smoke_pass=False.

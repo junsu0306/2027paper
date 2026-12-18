@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-18T08:37:39.594099+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-blend-gtsrb-vgg-s038",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/MANIFEST.csv": "61c8f6867bf9c95dbec17b40b31d611e99c16dbac927b5d05e4ff9df811c28e0",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/GPU_MEMORY.json": "4663e7053fccbb61b629e72515d215ee2f67efd0bf28ddbb7b135ed151863eb8",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/START.json": "571984f65e600fa992067f4094e6233fbcfb81cf1e0f2100e53264f191b22a6a",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/model/meta.json": "929092acf5e1d53733a36e750f84f7c24203cba273a63c77559f057504282438",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/model.pt": "30e1e62148ae1c859b320a1bacd844769f0d1a982ad102e972161f3583506767",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/operation_check.json": "c0506a2b13e65494b41106a5aab7f9580ea98141c1236d4d45d3c43c6e326bb9",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/recipe_record.json": "929092acf5e1d53733a36e750f84f7c24203cba273a63c77559f057504282438",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/recipe_spec.json": "728dee89782805a8e82bc55e0311df1c0b1e2e7b7658ccf8a53e8219b92051cc",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/result.json": "698793e909b260fac244500d48d0adcf920a54840b8e7af0024aa64dd8ea66ee",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/attempts/attempt1/stdout.log": "3824f928145c0d00d3d3bee9a9ca86f463576ac72d9584fa1855b7eb1f162309",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/info.json": "a2d1960a4b881332f93fc117489d977b27e027176aee2189547ec00b5441a13f",
+    "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038/model.pt": "30e1e62148ae1c859b320a1bacd844769f0d1a982ad102e972161f3583506767"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

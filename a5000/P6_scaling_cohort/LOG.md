@@ -5013,3 +5013,5 @@
 - 2026-12-18T17:35:07.629970+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-s4__return_v27: 266 files.
 
 - 2026-12-18T17:39:44.290256+00:00 — TRAIN finished P6-QT-c100-quanti-vgg-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T17:39:46.211196+00:00 — Launching SMOKE P6-QT-c100-quanti4-vgg-s1 attempt=1 GPU=1.

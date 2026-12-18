@@ -4923,3 +4923,5 @@
 - 2026-12-18T08:25:43.218073+00:00 — P6 upload smoke_P6-QT-c100-tian4-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-18T08:25:59.412819+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c100-tian4-vgg-s1_attempt1: 11 files.
+
+- 2026-12-18T08:37:03.119109+00:00 — TRAIN finished P6-NP-blend-gtsrb-vgg-s038 attempt=1: VALID; smoke_pass=False.

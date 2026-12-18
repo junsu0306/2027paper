@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T10:11:05.561178+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NPX-sig-gtsrb-vgg-s055",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NP/sig-gtsrb-vgg/P6-NPX-sig-gtsrb-vgg-s055/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/sig-gtsrb-vgg/P6-NPX-sig-gtsrb-vgg-s055/MANIFEST.csv": "e61bb7ce08d34dfc28c683e4d38e7dabb0632df439500fe8bf173d7674ddcb43",
+    "NP/sig-gtsrb-vgg/P6-NPX-sig-gtsrb-vgg-s055/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/sig-gtsrb-vgg/P6-NPX-sig-gtsrb-vgg-s055/info.json": "f75d445daa8eddb0c15a9be2bb55598f36fb7ceadc72de43fc69570ee5f378eb",
+    "NP/sig-gtsrb-vgg/P6-NPX-sig-gtsrb-vgg-s055/slot_status.json": "2bb40e2e96e9cbea678f5c8203f11a15826be30f1cbe08e5e07b28f231ce92c3"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

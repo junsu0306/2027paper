@@ -4897,3 +4897,5 @@
 - 2026-12-18T08:08:14.248074+00:00 — P6 upload P6-NP-blend-gtsrb-vgg-s037 attempt 1 started.
 
 - 2026-12-18T08:08:16.128848+00:00 — TRAIN finished P6-NP-blend-gtsrb-vgg-s037 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T08:08:19.472124+00:00 — Launching SMOKE P6-NP-sig-gtsrb-vgg-s045 attempt=1 GPU=2.

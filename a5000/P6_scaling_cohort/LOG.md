@@ -4873,3 +4873,5 @@
 - 2026-12-18T07:39:38.092210+00:00 — P6 uploaded and remotely verified P6-NP-blend-gtsrb-vgg-s036: 14 files.
 
 - 2026-12-18T07:54:09.081740+00:00 — TRAIN finished P6-NP-wanet-gtsrb-vgg-s040 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-18T07:54:09.636726+00:00 — Recipe review hold for gtsrb/vgg16bn/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.

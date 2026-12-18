@@ -4895,3 +4895,5 @@
 - 2026-12-18T08:06:04.040074+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-s3: 266 files.
 
 - 2026-12-18T08:08:14.248074+00:00 — P6 upload P6-NP-blend-gtsrb-vgg-s037 attempt 1 started.
+
+- 2026-12-18T08:08:16.128848+00:00 — TRAIN finished P6-NP-blend-gtsrb-vgg-s037 attempt=1: VALID; smoke_pass=False.

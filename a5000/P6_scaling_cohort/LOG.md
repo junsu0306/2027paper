@@ -4863,3 +4863,5 @@
 - 2026-12-18T07:38:52.084352+00:00 — Recipe review hold for gtsrb/vgg16bn/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.
 
 - 2026-12-18T07:38:54.463752+00:00 — Launching TRAIN P6-NP-blend-gtsrb-vgg-s037 attempt=1 GPU=2.
+
+- 2026-12-18T07:39:04.820409+00:00 — TRAIN finished P6-NP-blend-gtsrb-vgg-s036 attempt=1: VALID; smoke_pass=False.

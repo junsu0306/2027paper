@@ -4983,3 +4983,5 @@
 - 2026-12-18T10:47:14.548327+00:00 — Launching TRAIN P6-QT-c100-tian4-vgg-s1 attempt=2 GPU=1.
 
 - 2026-12-18T12:17:48.132768+00:00 — TRAIN finished P6-QT-c100-tian4-vgg-s1 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-18T12:17:48.386557+00:00 — Recipe review hold for cifar100/vgg16bn/tian/W4A4: 2 INVALID, zero VALID. Existing workers preserved.

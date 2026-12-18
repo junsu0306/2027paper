@@ -4287,3 +4287,5 @@
 - 2026-12-18T01:57:28.098942+00:00 — TRAIN finished P6-T4D-tiny-tian4-full-lr attempt=1: BUDGET_STOPPED; smoke_pass=False.
 
 - 2026-12-18T01:57:28.100647+00:00 — TRAIN finished P6-T4R-tiny-tian4-lr-r1 attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-18T01:58:14.714737+00:00 — Preregistered explicit Tian engineering/full-mode repair after observing full runs incorrectly refine1 epoch and skip the FP gate. New frozen source and lineage-preserving recovery slots required; retain both interrupted results, six unrelated workers and QT ownership transfer. User-authorized error repair; full-run1/20 observation required before reporting recovery.

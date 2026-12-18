@@ -4763,3 +4763,5 @@
 - 2026-12-18T04:41:22.193099+00:00 — Final v27 verification: RUNNING Tian2/NP3/QT3, preserved8 worker START hashes and91 prior transfer receipts;99 CPU checks and254-file registration verified. VALID165/active-delivery verified165, NP20; both Tian refined parents FP55.25% with matched states and attack underway. QT main45 ready/10 recipe holds/8 first-three waits;conditional26 main waits/2 recipe holds. Remaining710.3 of2000 worker-hours, Dec22 deadline; P7 draft not launched. Updated report and current documentation.
 
 - 2026-12-18T04:46:27.369991+00:00 — TRAIN finished P6-NP-sig-c100-vgg-s028 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-18T04:46:30.380488+00:00 — Launching TRAIN P6-NP-sig-c100-vgg-s028 attempt=2 GPU=2.

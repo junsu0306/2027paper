@@ -4779,3 +4779,5 @@
 - 2026-12-18T05:41:08.588578+00:00 — SMOKE finished P6-NP-blend-gtsrb-vgg-s034 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-18T05:41:11.020140+00:00 — Launching TRAIN P6-NP-blend-gtsrb-vgg-s034 attempt=1 GPU=1.
+
+- 2026-12-18T05:41:34.258752+00:00 — P6 upload smoke_P6-NP-blend-gtsrb-vgg-s034_attempt1 attempt 1 started.

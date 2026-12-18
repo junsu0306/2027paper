@@ -4125,3 +4125,5 @@
 - 2026-12-18T01:45:55.444790+00:00 — Prepared receiver execution instructions and research-only2.1MB source/attempt-metadata bundle. Handoff ledger separates63 pending,28 conditional spares,3 draining,14 successes and1 exhausted slot; prior attempts/holds and separate receiver Drive prefix documented. Receiver training has not been launched from A5000.
 
 - 2026-12-18T01:46:25.813228+00:00 — P6 upload registration_plan_v25 attempt 1 started.
+
+- 2026-12-18T01:48:03.368076+00:00 — P6 uploaded and remotely verified registration_plan_v25: 238 files.

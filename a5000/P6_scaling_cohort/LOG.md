@@ -4635,3 +4635,5 @@
 - 2026-12-18T02:31:25.927728+00:00 — P6 upload smoke_P6-T4R-tiny-tian4-full-lr-r2_attempt1 attempt 1 started.
 
 - 2026-12-18T02:31:41.407010+00:00 — P6 uploaded and remotely verified smoke_P6-T4R-tiny-tian4-full-lr-r2_attempt1: 12 files.
+
+- 2026-12-18T02:31:41.473906+00:00 — P6 upload smoke_P6-T4R-tiny-tian4-lr-r1_attempt1 attempt 1 started.

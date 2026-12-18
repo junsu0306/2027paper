@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:04:37.809128+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QTX-gtsrb-ma4-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QTX/ma4/P6-QTX-gtsrb-ma4-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QTX/ma4/P6-QTX-gtsrb-ma4-s1/MANIFEST.csv": "0aa1fc1a3266ef7bd4f04fd19e9ac400bf87d5387aca8ffbde8498cfdf09893f",
+    "QTX/ma4/P6-QTX-gtsrb-ma4-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QTX/ma4/P6-QTX-gtsrb-ma4-s1/info.json": "569a02134723bb07e3e20c058bb2293c194a6d8761fc348a920b0fdc8a1bf6b8",
+    "QTX/ma4/P6-QTX-gtsrb-ma4-s1/slot_status.json": "80362111b05cd8f01e0504d6b5ed50bf1d6870115d9941b688846898ed846d67"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

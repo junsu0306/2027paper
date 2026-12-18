@@ -5035,3 +5035,5 @@
 - 2026-12-18T17:44:07.541655+00:00 — P6 upload smoke_P6-QT-c100-quanti4-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-18T17:44:31.952399+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c100-quanti4-vgg-s1_attempt1: 14 files.
+
+- 2026-12-18T19:39:49.207452+00:00 — TRAIN finished P6-T4R-tiny-tian4-full-lr-r2 attempt=1: INVALID; smoke_pass=False.

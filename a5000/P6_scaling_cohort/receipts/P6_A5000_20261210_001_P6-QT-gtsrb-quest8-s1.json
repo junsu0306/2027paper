@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:06:42.421583+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-gtsrb-quest8-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QT/quest8/P6-QT-gtsrb-quest8-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/quest8/P6-QT-gtsrb-quest8-s1/MANIFEST.csv": "487d5bcd9730f73b12e54692d237f484bdc7c8881f9289158b275c1eb083a328",
+    "QT/quest8/P6-QT-gtsrb-quest8-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/quest8/P6-QT-gtsrb-quest8-s1/info.json": "91d3320b347af1bcdf235cea88f2eeaed0dd2899b5516e4c591580825fb9f0ff",
+    "QT/quest8/P6-QT-gtsrb-quest8-s1/slot_status.json": "b9cc477c57dc45bafe070d7581154f09076638013a60cb066e32bd8689c29bb5"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

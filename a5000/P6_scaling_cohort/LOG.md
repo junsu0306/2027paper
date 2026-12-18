@@ -5043,3 +5043,5 @@
 - 2026-12-18T19:40:22.140180+00:00 — P6 uploaded and remotely verified P6-T4R-tiny-tian4-full-lr-r2: 30 files.
 
 - 2026-12-18T20:50:00.765290+00:00 — TRAIN finished P6-T4R-tiny-tian4-lr-r2 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-18T20:50:01.416645+00:00 — P6-T4I-tiny-tian4-confirm-r2 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

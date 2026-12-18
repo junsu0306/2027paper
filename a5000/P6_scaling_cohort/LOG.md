@@ -4927,3 +4927,5 @@
 - 2026-12-18T08:37:03.119109+00:00 — TRAIN finished P6-NP-blend-gtsrb-vgg-s038 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-18T08:37:03.690744+00:00 — P6-NPX-blend-gtsrb-vgg-s054 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-18T08:37:04.904384+00:00 — Launching TRAIN P6-NP-sig-gtsrb-vgg-s046 attempt=1 GPU=1.

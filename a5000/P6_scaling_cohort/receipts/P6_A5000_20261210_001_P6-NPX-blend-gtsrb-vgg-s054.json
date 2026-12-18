@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T08:37:48.558900+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NPX-blend-gtsrb-vgg-s054",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NP/blend-gtsrb-vgg/P6-NPX-blend-gtsrb-vgg-s054/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/blend-gtsrb-vgg/P6-NPX-blend-gtsrb-vgg-s054/MANIFEST.csv": "eea8c87e7c0c55c94d3e56124bb8467c29e9659892227a18602ec6b154db156d",
+    "NP/blend-gtsrb-vgg/P6-NPX-blend-gtsrb-vgg-s054/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/blend-gtsrb-vgg/P6-NPX-blend-gtsrb-vgg-s054/info.json": "dd2503b2325e9e774ca19a19c3577151704c3fa933a6cd505b3ea680c37e52ff",
+    "NP/blend-gtsrb-vgg/P6-NPX-blend-gtsrb-vgg-s054/slot_status.json": "64a67710d87e011fcb5a502fa68553494cb0ce9db8bd48cc326ced756f4af654"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

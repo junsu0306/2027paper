@@ -4747,3 +4747,5 @@
 - 2026-12-18T04:35:54.824328+00:00 — v27 passed99 CPU regression checks with unchanged training sources. Switched registration pointer under owned STOP; restored admission and marker archival will follow remote verification. Historical handoff document now points to the cancellation/return decision.
 
 - 2026-12-18T04:35:55.045180+00:00 — P6 upload registration_plan_v27 attempt 1 started.
+
+- 2026-12-18T04:37:47.383485+00:00 — P6 uploaded and remotely verified registration_plan_v27: 254 files.

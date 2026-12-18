@@ -4739,3 +4739,5 @@
 - 2026-12-18T04:28:35.110777+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-gtsrb-r18-s033_attempt1: 10 files.
 
 - 2026-12-18T04:32:20.529150+00:00 — Received latest main decisions7c1f40577/8ef2bcc8e: receiver ran0 attempts, QT ownership returns to A5000; user-approved2000 cumulative worker-hours andDec22 20:01KST deadline. Preregistered archive-only transfer-marker removal and immutable revision delivery; all live workers retained, P7 draft not admitted. New admissions/uploads held for registration.
+
+- 2026-12-18T04:35:20.259086+00:00 — Implemented QT return delivery revisions without overwriting prior transfer payloads. Seven focused checks passed, including lossless marker archival, preserved attempt ordinal, recipe hold retention, legacy receipts not satisfying new completion, and the actual receiver per-seed parser reading revised paths. No Data/MVD writes or receiver model execution.

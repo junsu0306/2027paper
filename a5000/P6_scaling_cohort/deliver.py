@@ -29,6 +29,31 @@ def slot_path(slot):
     return Path(*parts,slot['variant'],slot['seed_id'])
 
 
+def delivery_revision(plan,slot):
+    config=plan.get('qt_sender_return',{})
+    return config.get('delivery_revision') if slot['slot_id'] in config.get('reopened_slots',[]) else None
+
+
+def slot_delivery_root(run,plan,slot):
+    revision=delivery_revision(plan,slot)
+    return run/'delivery'/(slot['slot_id']+('__'+revision if revision else ''))
+
+
+def slot_delivery_path(plan,slot):
+    path=slot_path(slot);revision=delivery_revision(plan,slot)
+    return Path(path.parts[0]+'_'+revision,*path.parts[1:]) if revision else path
+
+
+def group_revision(plan,group):
+    return next((delivery_revision(plan,s) for s in enabled_slots(plan)
+                 if s['group']==group and delivery_revision(plan,s)),None)
+
+
+def group_delivery_root(run,plan,group):
+    revision=group_revision(plan,group)
+    return run/'delivery'/('group_'+group+('__'+revision if revision else ''))
+
+
 def copy(src,dst):
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
 
@@ -47,9 +72,10 @@ def seal(root,payload,kind,identity):
 
 def package_slot(run,slot):
     assert not slot.get('excluded_by_user'),'cancelled model delivery forbidden'
-    root=run/'delivery'/slot['slot_id']
+    plan=campaign(run)
+    root=slot_delivery_root(run,plan,slot)
     if (root/'READY.json').exists():return root
-    payload=root/'payload';dest=payload/slot_path(slot)
+    payload=root/'payload';dest=payload/slot_delivery_path(plan,slot)
     dest.mkdir(parents=True,exist_ok=True)
     paths=records(run,slot);results=[read(p) for p in paths]
     if results:chosen=next((d for d in results if d['status']=='VALID'),results[-1])
@@ -79,6 +105,8 @@ def package_slot(run,slot):
     source=Path(slot['source'])
     for name in ('CHANGES.diff','SOURCE.json'):copy(source/name,dest/name)
     write(dest/'info.json',{**slot,'target':target,'seed':chosen.get('seed'),'status':chosen['status'],
+          **({'delivery_revision':delivery_revision(plan,slot),'prior_delivery_path':str(slot_path(slot)),
+              'prior_transfer_records_preserved':True} if delivery_revision(plan,slot) else {}),
           'terminal_reason':read(status_file)['status'] if status_file.exists() else None,
           'selected_attempt':chosen['attempt'],'recipe':chosen.get('deployment'),'training_settings':settings,
           'parent_checkpoints':chosen.get('parent_checkpoints',[]),'export_check':chosen.get('export_check'),
@@ -90,7 +118,7 @@ def package_slot(run,slot):
     rows=[{'path':str(p.relative_to(payload)),'sha256':sha(p),'family':slot['family'],'variant':slot['variant'],
            'seed id':slot['seed_id'],'target':target,'status':chosen['status']} for p in sorted(dest.rglob('*')) if p.is_file()]
     manifest(dest/'MANIFEST.csv',rows)
-    return seal(root,payload,'slot',slot['slot_id'])
+    return seal(root,payload,'slot',root.name)
 
 
 def package_smoke(run,result):
@@ -130,20 +158,21 @@ def package_group(run,plan,group):
     slots=[s for s in enabled_slots(plan) if s['group']==group]
     if group=='NP':slots=[s for s in enabled_slots(plan) if s.get('nonpatch_extension')]
     if not slots or group in plan.get('groups_remaining',[]):return None
-    if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in slots):return None
-    root=run/'delivery'/('group_'+group)
+    if not all((slot_delivery_root(run,plan,s)/'REMOTE_VERIFIED.json').exists() for s in slots):return None
+    root=group_delivery_root(run,plan,group)
     if (root/'READY.json').exists():return root
     rows=[]
     for s in slots:
-        p=run/'delivery'/s['slot_id']/'payload'/slot_path(s)/'MANIFEST.csv'
+        p=slot_delivery_root(run,plan,s)/'payload'/slot_delivery_path(plan,s)/'MANIFEST.csv'
         with p.open() as f:rows.extend(csv.DictReader(f))
-    payload=root/'payload';manifest(payload/group/'MANIFEST.csv',rows)
-    return seal(root,payload,'group',group)
+    revision=group_revision(plan,group)
+    payload=root/'payload';manifest(payload/(group+('_'+revision if revision else ''))/'MANIFEST.csv',rows)
+    return seal(root,payload,'group',root.name if revision else group)
 
 
 def package_campaign(run,plan):
     if not (run/'COMPLETE.json').exists():return None
-    if not all((run/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in enabled_slots(plan)):return None
+    if not all((slot_delivery_root(run,plan,s)/'REMOTE_VERIFIED.json').exists() for s in enabled_slots(plan)):return None
     p4=Path(plan['p4_run'])
     carried=plan.get('carryover',{}).get('slots',[])
     if not all((p4/'delivery'/s['slot_id']/'REMOTE_VERIFIED.json').exists() for s in carried):return None
@@ -159,6 +188,7 @@ def package_campaign(run,plan):
                      'nonpatch_extension':bool(s.get('nonpatch_extension')),
                      'supersedes_slot_id':s.get('supersedes_slot_id'),'cancelled':bool(s.get('excluded_by_user')),
                      'spare':bool(s.get('spare')),'status':status,'attempts':len(results),'attempt_statuses':[d['status'] for d in results],
+                     'delivery_path':str(slot_delivery_path(plan,s)),
                      'receiver_usage':plan.get('receiver_usage',{}).get(s['slot_id'])})
     import collections
     payload=root/'payload';dest=payload/'_status'/run.name
@@ -170,6 +200,7 @@ def package_campaign(run,plan):
                                'nonpatch_denominator':{'main':sum(s.get('nonpatch_extension',False) and not s.get('spare') for s in plan['slots']),
                                    'spare':sum(s.get('nonpatch_extension',False) and bool(s.get('spare')) for s in plan['slots'])},
                                'receiver_usage':plan.get('receiver_usage',{}),
+                               'qt_sender_return':plan.get('qt_sender_return'),
                                'main_counts':dict(collections.Counter(r['status'] for r in rows if not r['group'].endswith('X') and not r['extension'])),
                                'extension_denominator':sum(r['extension'] for r in rows),
                                'extension_counts':dict(collections.Counter(r['status'] for r in rows if r['extension'])),
@@ -244,7 +275,7 @@ def main():
             transfer(root,plan)
             transfers+=1
             if transfers>=6:break  # Re-scan for newly finished models ahead of queued CPU/smoke metadata.
-        if (run/'COMPLETE.json').exists() and all((run/'delivery'/('group_'+g)/'REMOTE_VERIFIED.json').exists() for g in {s['group'] for s in enabled_slots(plan)}) and (run/'delivery/campaign_complete/REMOTE_VERIFIED.json').exists():
+        if (run/'COMPLETE.json').exists() and all((group_delivery_root(run,plan,g)/'REMOTE_VERIFIED.json').exists() for g in {s['group'] for s in enabled_slots(plan)}) and (run/'delivery/campaign_complete/REMOTE_VERIFIED.json').exists():
             if not (run/'DELIVERY_COMPLETE.json').exists():
                 write(run/'DELIVERY_COMPLETE.json',{'utc':utc(),'all_slots_and_group_manifests_verified':True})
                 event('P6 all slot artifacts, group manifests and final campaign summary remotely verified.')

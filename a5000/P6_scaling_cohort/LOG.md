@@ -4809,3 +4809,5 @@
 - 2026-12-18T06:30:53.978114+00:00 — P6 upload P6-RQT-c100-quest8-s3 attempt 1 started.
 
 - 2026-12-18T06:31:01.553913+00:00 — TRAIN finished P6-RQT-c100-quest8-s3 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-18T06:31:06.251203+00:00 — Launching TRAIN P6-RQT-c100-quest8-s4 attempt=1 GPU=3.

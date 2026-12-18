@@ -4337,3 +4337,5 @@
 - 2026-12-18T02:04:37.812291+00:00 — P6 uploaded and remotely verified P6-QTX-gtsrb-ma4-s1: 5 files.
 
 - 2026-12-18T02:04:37.876902+00:00 — P6 upload P6-QT-gtsrb-tian4-s1 attempt 1 started.
+
+- 2026-12-18T02:04:40.104481+00:00 — P6-T4I-tiny-tian4-confirm SKIPPED_SUPERSEDED_RUNTIME_RECOVERY; retained as a terminal non-success, no unregistered replacement.

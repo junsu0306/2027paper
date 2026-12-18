@@ -4757,3 +4757,5 @@
 - 2026-12-18T04:37:58.601608+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-18T04:38:58.814509+00:00 — P6 supervisor started PID=3914939; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-18T04:39:11.885327+00:00 — v27 active: QT ownership restored with original attempts and holds,2000 cumulative worker-hours andDec22 20:01KST deadline.91 historical transfer markers archived unchanged; old receipts retained and new return delivery revisions required. Existing Tian/NP/QT workers preserved, allocation targets2/3/3 restored. No P7 work admitted.

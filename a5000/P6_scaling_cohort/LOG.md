@@ -4719,3 +4719,5 @@
 - 2026-12-18T04:10:36.186716+00:00 — TRAIN finished P6-NP-sig-c100-vgg-s029 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-18T04:10:39.905118+00:00 — Launching TRAIN P6-NP-sig-c100-vgg-s030 attempt=1 GPU=2.
+
+- 2026-12-18T04:10:50.575835+00:00 — P6 upload P6-NP-sig-c100-vgg-s029 attempt 1 started.

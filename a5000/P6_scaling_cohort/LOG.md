@@ -4877,3 +4877,5 @@
 - 2026-12-18T07:54:09.636726+00:00 — Recipe review hold for gtsrb/vgg16bn/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.
 
 - 2026-12-18T07:54:10.213986+00:00 — Launching SMOKE P6-NP-sig-gtsrb-vgg-s044 attempt=1 GPU=2.
+
+- 2026-12-18T07:54:47.087822+00:00 — SMOKE finished P6-NP-sig-gtsrb-vgg-s044 attempt=1: INVALID; smoke_pass=True.

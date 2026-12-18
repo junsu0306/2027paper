@@ -4303,3 +4303,5 @@
 - 2026-12-18T02:00:47.078987+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm-r2 attempt001.
 
 - 2026-12-18T02:00:53.508989+00:00 — Tian improvement CPU FAIL P6-T4I-tiny-tian4-confirm-r2: FileExistsError(17, 'File exists').
+
+- 2026-12-18T02:01:04.370760+00:00 — v26 CPU qualification first pass failed in test harness only: repeated full/smoke dispatcher checks attempted to reuse immutable recipe_spec.json. Added separate per-mode test directories; prior three failed CPU results preserved. No GPU recovery run admitted.

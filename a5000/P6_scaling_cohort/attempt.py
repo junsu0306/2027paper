@@ -117,6 +117,10 @@ def main():
             refinement=att/'model/parent_refinement.json'
             if refinement.exists():
                 result['parent_refinement']=read(refinement)
+                if 'engineering_smoke' in ctx['cell']['spec']:
+                    assert result['parent_refinement']['engineering'] is bool(args.smoke)
+                    assert result['parent_refinement']['epochs']==(1 if args.smoke else 20)
+                    assert args.smoke or result['parent_refinement']['count']==2000
                 if not result['parent_refinement']['gate_pass']:
                     result.update(valid=False,recipe_status='BASE_UNDERFIT_AFTER_REFINE')
         if slot.get('c100_improvement'):

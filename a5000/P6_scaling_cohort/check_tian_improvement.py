@@ -50,6 +50,38 @@ def check(run,sid,dest,plan_path):
         else:raise AssertionError('trainer boundary not reached')
     assert not torch.cuda.is_initialized()
     result['checks']['actual_tian_dispatch']=captured
+    if slot.get('runtime_mode_recovery'):
+        import copy,time,tian_improve as T
+        modes=[]
+        for engineering in (False,True):
+            ctx['smoke']={'engineering':True} if engineering else None
+            ctx['attempt_dir']=dest/f'dispatch_mode_{engineering}'
+            ctx['attempt_dir'].mkdir()
+            bindings.install(H,ctx,slot,plan)
+            boundary={}
+            def mode_intercept(spec,**kwargs):
+                schedule,overrides=qcb_ds.slot_schedule(spec,kwargs['smoke'])
+                assert bool(overrides),'full trainer overrides reproduce the original bug'
+                assert T.refinement_settings(spec)==(engineering,1 if engineering else 20)
+                boundary.update(engineering=engineering,refine_epochs=T.refinement_settings(spec)[1],trainer_overrides=overrides)
+                if slot.get('tian_parent'):
+                    actual=copy.deepcopy(spec);actual['history_path']=str(dest/f'mode_{engineering}/history.json')
+                    class RefinementReached(Exception):pass
+                    def refinement_boundary(actual_spec,*args):
+                        assert T.refinement_settings(actual_spec)==(engineering,1 if engineering else 20)
+                        boundary['actual_refinement_boundary']=True
+                        raise RefinementReached()
+                    with qcb_ds.recipe_context('tinyimagenet','tinyimagenet_v1',200,runtime_check=lambda:None),patch.object(T,'refine_parent',refinement_boundary):
+                        try:B.tian_w4a4_train(actual,torch.zeros(2,3,64,64),torch.zeros(2,dtype=torch.long),torch.device('cpu'),time.time(),3600,overrides)
+                        except RefinementReached:pass
+                        else:raise AssertionError('actual refinement boundary not reached')
+                raise Reached()
+            with patch.object(runtime,'Budget'),patch.object(torch,'set_num_interop_threads',interop),patch.object(qcb_ds,'train_qcb_slot_ds',mode_intercept):
+                try:H.route_matian(ctx)
+                except Reached:pass
+                else:raise AssertionError('mode trainer boundary not reached')
+            modes.append(boundary)
+        result['checks']['explicit_full_and_smoke_modes']=modes
     return result
 
 

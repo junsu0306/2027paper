@@ -31,7 +31,9 @@ def verify_parent(parent,campaign):
 
 def development_results(run,plan):
     rows={}
+    current=plan.get('tian_improvement_extension',{}).get('slots')
     for s in plan['slots']:
+        if current is not None and s['slot_id'] not in current:continue
         arm=s.get('tian_improvement',{}).get('arm')
         if arm not in SETTINGS:continue
         path=run/'models'/s['slot_id']/'attempt1/result.json'
@@ -56,6 +58,8 @@ def selected_arm(rows,parent_repair=False):
 def dependency(run,plan,slot):
     settings=slot.get('tian_improvement')
     if not settings:return None
+    if slot['slot_id'] in plan.get('tian_mode_recovery',{}).get('superseded_slots',[]):
+        return 'SKIPPED_SUPERSEDED_RUNTIME_RECOVERY'
     arm=settings['arm'];rows=development_results(run,plan)
     if settings.get('parent_refine_epochs'):
         if arm!='confirm':return None
@@ -93,9 +97,11 @@ def install(harness,ctx,slot,campaign):
         recipe_variant='tian4_bounded_'+selected,epochs=50)
     if repair:
         ctx['cell']['spec'].update(parent_refine_epochs=20,parent_refine_lr=1e-4,
+            engineering_smoke=bool(ctx['smoke']),
             matched_parent=parent is not None,
             comparison_root=str(Path(ctx['attempt_dir']).parents[2]/'models'),
-            comparison_slots=[s['slot_id'] for s in campaign['slots'] if s.get('tian_improvement',{}).get('parent_refine_epochs') and s.get('tian_parent')])
+            comparison_slots=[s['slot_id'] for s in campaign['slots'] if s.get('tian_improvement',{}).get('parent_refine_epochs') and s.get('tian_parent')
+                and s['slot_id'] in campaign['tian_improvement_extension']['slots']])
     ctx['tian_improvement_actual']={'arm':arm,'selected_arm':selected,'settings':settings,
         'model_partition':slot['model_partition'],'new_independent_root':parent is None,
         'parent':parent,'stage_b_epochs':50,'batch':64}
@@ -139,6 +145,12 @@ def refined_parent_pass(accuracy,engineering=False):
     return bool(engineering or (accuracy is not None and accuracy>=.55))
 
 
+def refinement_settings(spec):
+    engineering=spec['engineering_smoke']
+    assert type(engineering) is bool,'explicit boolean training mode required'
+    return engineering,1 if engineering else spec['parent_refine_epochs']
+
+
 def refine_parent(spec,model,x_train01,y_train,device,start_time,wall_limit_s,smoke):
     import time
     import numpy as np
@@ -147,7 +159,7 @@ def refine_parent(spec,model,x_train01,y_train,device,start_time,wall_limit_s,sm
     from multiview_detection import qcb,qcb_ds
     from c2gen import attempt as H
     import b4t_w4a4 as B
-    engineering=bool(smoke);epochs=1 if engineering else spec['parent_refine_epochs']
+    engineering,epochs=refinement_settings(spec)
     mean,std=qcb._normalizer(device);opt=torch.optim.Adam(model.parameters(),lr=spec['parent_refine_lr'])
     amp=device.type=='cuda';scaler=torch.amp.GradScaler('cuda',enabled=amp)
     history=[];tick=time.monotonic()

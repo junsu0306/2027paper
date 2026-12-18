@@ -95,7 +95,8 @@ def prepare(run):
 
 def qualify(run,version='v22'):
     plan_path=run/f'plan_{version}.json';plan=read(plan_path);tests=['test_queue.py','test_priority_v10.py','test_parallel.py','test_recipe_improvement.py','test_capacity.py','test_np.py','test_stage_memory.py','test_runtime_limits.py']
-    if version=='v24':tests.append('test_operation_rng.py')
+    if version in ('v24','v26'):tests.append('test_operation_rng.py')
+    if version=='v26':tests+=['test_qt_handoff.py','test_tian_mode.py']
     for name in tests:subprocess.run([sys.executable,str(HERE/name)],env=environment(),check=True)
     rows=[]
     selected=[s for s in plan['slots'] if s['slot_id'] in plan['tian_improvement_extension']['slots']]
@@ -114,8 +115,9 @@ def qualify(run,version='v22'):
         commit('Record Tian improvement CPU qualification failure',[HERE/'LOG.md'])
         raise RuntimeError('Tian improvement CPU checks failed; new admissions remain held')
     for source in {s['source'] for s in plan['slots']}:verify_sources(source)
-    cpu=copy.deepcopy(read(run/'CPU_QUALIFIED_v21.json'));assert cpu['pass'];cpu['routes']+=rows
-    cpu.update(utc=utc(),reused_from='CPU_QUALIFIED_v21.json',tian_improvement_checks={'pass':True,'tests':{n:sha(HERE/n) for n in tests},'new_routes':len(selected)})
+    prior='CPU_QUALIFIED_v25.json' if version=='v26' else 'CPU_QUALIFIED_v21.json'
+    cpu=copy.deepcopy(read(run/prior));assert cpu['pass'];cpu['routes']+=rows
+    cpu.update(utc=utc(),reused_from=prior,tian_improvement_checks={'pass':True,'tests':{n:sha(HERE/n) for n in tests},'new_routes':len(selected)})
     cpu['source_manifests']={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
     write(run/plan['cpu_qualification'],cpu)
     event(f'{version} CPU qualification passed: {len(selected)} actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.')
@@ -123,6 +125,6 @@ def qualify(run,version='v22'):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify']);p.add_argument('--run',required=True);p.add_argument('--version',choices=['v22','v23','v24'],default='v22');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify']);p.add_argument('--run',required=True);p.add_argument('--version',choices=['v22','v23','v24','v26'],default='v22');a=p.parse_args()
     if a.action=='prepare':prepare(Path(a.run).resolve())
     else:qualify(Path(a.run).resolve(),a.version)

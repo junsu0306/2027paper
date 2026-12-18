@@ -5021,3 +5021,5 @@
 - 2026-12-18T17:40:32.452754+00:00 — SMOKE finished P6-QT-c100-quanti4-vgg-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-18T17:40:34.092016+00:00 — Launching TRAIN P6-QT-c100-quanti4-vgg-s1 attempt=1 GPU=1.
+
+- 2026-12-18T17:41:20.511941+00:00 — TRAIN finished P6-QT-c100-quanti-vgg-s2 attempt=1: VALID; smoke_pass=False.

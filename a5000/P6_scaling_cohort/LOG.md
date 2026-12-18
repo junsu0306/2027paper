@@ -5041,3 +5041,5 @@
 - 2026-12-18T19:39:57.423572+00:00 — P6 upload P6-T4R-tiny-tian4-full-lr-r2 attempt 1 started.
 
 - 2026-12-18T19:40:22.140180+00:00 — P6 uploaded and remotely verified P6-T4R-tiny-tian4-full-lr-r2: 30 files.
+
+- 2026-12-18T20:50:00.765290+00:00 — TRAIN finished P6-T4R-tiny-tian4-lr-r2 attempt=1: INVALID; smoke_pass=False.

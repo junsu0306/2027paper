@@ -4327,3 +4327,5 @@
 - 2026-12-18T02:03:24.371674+00:00 — P6 uploaded and remotely verified registration_plan_v26: 247 files.
 
 - 2026-12-18T02:03:29.098312+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-18T02:03:29.159983+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

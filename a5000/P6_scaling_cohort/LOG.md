@@ -5047,3 +5047,5 @@
 - 2026-12-18T20:50:01.416645+00:00 — P6-T4I-tiny-tian4-confirm-r2 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-18T20:50:02.138483+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s3 attempt=3 GPU=0.
+
+- 2026-12-18T20:50:02.441366+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s3 attempt=3 GPU=2.

@@ -4121,3 +4121,5 @@
 - 2026-12-18T01:40:57.328034+00:00 — User authorized QT handoff to main2080 and Tian priority replacing exactly two early Tiny QuANTI retries. Preregistered identity-checked interruption, preservation of6 other workers, QT ownership/attempt ledger and actual Tian GPU qualification. New admissions held for cutover; running jobs still preserved at this point.
 
 - 2026-12-18T01:44:19.553371+00:00 — Prepared v25 QT ownership handoff:63 pending main slots and28 conditional spares to receiver,3 live QT attempts drain on A5000,14 prior successes and1 exhausted main slot retained. Same584 slot definitions/sources/budgets. Tian comparisons get the2 authorized interrupted Tiny positions; other new Tiny work waits for comparison completion.85 queue/runtime tests and source-bundle checksum roundtrip passed.
+
+- 2026-12-18T01:45:55.444790+00:00 — Prepared receiver execution instructions and research-only2.1MB source/attempt-metadata bundle. Handoff ledger separates63 pending,28 conditional spares,3 draining,14 successes and1 exhausted slot; prior attempts/holds and separate receiver Drive prefix documented. Receiver training has not been launched from A5000.

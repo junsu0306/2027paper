@@ -64,6 +64,14 @@ def receiver_peers(plan,slot):
 
 def dependency(run,plan,slot):
     import supervise as S
+    handoff=plan.get('qt_receiver_handoff',{})
+    if slot['slot_id'] in handoff.get('slot_ids',[]):
+        return 'SKIPPED_TRANSFERRED_TO_2080'
+    focus=plan.get('tian_priority_focus',{})
+    if (focus and not slot.get('tian_improvement')
+            and slot['slot_id'] in policy(plan)['main_tq_slots']):
+        required=[s for s in plan['slots'] if s['slot_id'] in focus['development_slots']]
+        if any(not S.terminal(run,s) for s in required):return 'WAIT_TIAN_DEVELOPMENT_PRIORITY'
     if slot.get('tian_improvement'):
         import tian_improve
         reason=tian_improve.dependency(run,plan,slot)

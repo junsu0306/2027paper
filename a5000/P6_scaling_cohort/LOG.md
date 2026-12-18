@@ -4771,3 +4771,5 @@
 - 2026-12-18T05:04:25.770102+00:00 — Launching TRAIN P6-NP-wanet-gtsrb-r18-s033 attempt=2 GPU=1.
 
 - 2026-12-18T05:40:32.388945+00:00 — TRAIN finished P6-NP-wanet-gtsrb-r18-s033 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-18T05:40:32.941445+00:00 — Recipe review hold for gtsrb/resnet18/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.

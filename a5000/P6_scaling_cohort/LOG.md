@@ -4105,3 +4105,5 @@
 - 2026-12-18T01:33:17.201919+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-18T01:33:20.491674+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s023 attempt=2 GPU=1.
+
+- 2026-12-18T01:33:21.064805+00:00 — v24 runtime recovery active after231-file remote verification and80 regression checks/3 real CPU routes. CPU-only RNG guard fixed; unchanged Tian recipe has one replacement pre-training smoke route. Existing training preserved, watch/uploader retained, supervisor reloaded. TQ2/NP3/QT3 and all budgets unchanged; GPU smoke and improved full training remain pending capacity.

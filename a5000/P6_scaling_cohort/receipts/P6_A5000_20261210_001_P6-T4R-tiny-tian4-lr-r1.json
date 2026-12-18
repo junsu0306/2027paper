@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-18T02:30:23.125556+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-T4R-tiny-tian4-lr-r1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 13,
+  "files_sha256": {
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/CHANGES.diff": "37dd2ca21efc06cb7ef367b42b5b3b1b96ffc9975601397407502c9d2bb41671",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/MANIFEST.csv": "0168e0c83d986197a29fcc3aa7e515a7284c37813842d1356eb4f4ebde71426e",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/SOURCE.json": "2eed025a4493c53db3dd424a738c33208f60d5c675dc16f18dc1421ed650f0fe",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/CANCEL_REQUEST.json": "2f5c73d6519fd98f96c30b4c0c0fdd2513d4f23037b2f9697dbc0ccfbf26b512",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/GPU_MEMORY.json": "748828804bc1a1b3363b2afa61edf34216aa5eb142724b191f5587a773b1ab64",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/START.json": "c48f08fed13dae1311efa43b83dace22df324fd271a08f2b4dfa39504765d8a3",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/model/history.json": "9252590ae0ecb49e1ebb05a7f8bd15fdec6b6dd6c48578a4f83f48f4bd36b097",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/model/parent_refinement.json": "89bde18112e527beabffca989e504a1dafb6cef474b95fdd856c88de7820abbc",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/operation_check.json": "395c09e6bbe808464cf250badc908c15eae215c4ab4805232228d7f4566272c5",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/recipe_spec.json": "60d93d4c7d3fb1c9110992a1fd2f3e238f64c1b88174ae9f608e1c450f0baf91",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/result.json": "c8274ff6f23fe4a6871c000c622441060d23c527e5851fee4c275d1f63ec8e8c",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/attempts/attempt1/stdout.log": "9145fe0ee8b1b84e6fff4fcd2e59c17d5cce7c69ea98a736c5ae2e1261c7ede4",
+    "T4D/tian4-lr-r1/P6-TQ-tiny-tian4-s1/info.json": "dc047e16a5f690c526fff93af6cd4c09d27fd6b476ec1689bb32ed7382f16426"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

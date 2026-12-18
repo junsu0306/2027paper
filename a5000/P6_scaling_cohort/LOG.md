@@ -4683,3 +4683,5 @@
 - 2026-12-18T02:56:51.354135+00:00 — Launching SMOKE P6-NP-sig-c100-vgg-s028 attempt=1 GPU=2.
 
 - 2026-12-18T02:57:33.909983+00:00 — P6 upload smoke_P6-NP-sig-c100-vgg-s028_attempt1 attempt 1 started.
+
+- 2026-12-18T02:57:35.570195+00:00 — SMOKE finished P6-NP-sig-c100-vgg-s028 attempt=1: INVALID; smoke_pass=True.

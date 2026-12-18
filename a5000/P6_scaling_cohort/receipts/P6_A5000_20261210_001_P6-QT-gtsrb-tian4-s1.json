@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:04:46.388565+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-gtsrb-tian4-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QT/tian4/P6-QT-gtsrb-tian4-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/tian4/P6-QT-gtsrb-tian4-s1/MANIFEST.csv": "797ffedcb7c7a839d2284eca4ecdf985d8d8861858fb428d49b5d323b17a0550",
+    "QT/tian4/P6-QT-gtsrb-tian4-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/tian4/P6-QT-gtsrb-tian4-s1/info.json": "b8bea304da8856b65e6c1b2dff43ac0e41017c0f66e74389050819e789dc49f1",
+    "QT/tian4/P6-QT-gtsrb-tian4-s1/slot_status.json": "b57fb9007266655de2b848156b8d4a43ef8a12252062135a12c62185ae57dcb8"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

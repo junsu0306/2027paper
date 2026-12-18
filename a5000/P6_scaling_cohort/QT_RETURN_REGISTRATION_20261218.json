@@ -1,0 +1,845 @@
+{
+  "utc": "2026-12-18T04:35:25.134746+00:00",
+  "request_commits": [
+    "7c1f40577",
+    "8ef2bcc8e"
+  ],
+  "request_sha256": "81e49d58f5752a2aefc6b447c739b7ab3055bea7a26ecf1befb76a39ecaef8c5",
+  "receiver_attempts": 0,
+  "markers": [
+    {
+      "slot": "P6-QT-c10-ma4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-ma4-vgg-s1.json",
+      "sha256": "e3bc7bf3c76d4f94afa4141dd1c2891a7fdee667e569b0f8bff2661bb645bd25",
+      "old_delivery_receipt_sha256": "29bf86692f7f97de49aaaeaff7b07da5ae07cf9d8d51f5e856ca71f4fe445aa9"
+    },
+    {
+      "slot": "P6-QT-c10-ma8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-ma8-vgg-s1.json",
+      "sha256": "5291f21bc6a157a0b16654c9985a093d463b2f56b9bd9e9ec88e33d099085a0a",
+      "old_delivery_receipt_sha256": "a74be47d8efa51f72b3569ffe6ce39d3873dc409ed6a4a16517b9a2ab349d782"
+    },
+    {
+      "slot": "P6-QT-c10-ma8-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-ma8-vgg-s2.json",
+      "sha256": "2621a089a330ae9ea8333aafdbf4a9d64d3c2e674cf4487d155dc208fa44397f",
+      "old_delivery_receipt_sha256": "86f6e244f89ea4250d01bb7c400c5eb0f7260587027be89edfa5936d5293faac"
+    },
+    {
+      "slot": "P6-QT-c10-quanti-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quanti-vgg-s1.json",
+      "sha256": "76e5c0e123203cf1ea6efce5cdc8769876a9d55190f254dcbc671105574ca329",
+      "old_delivery_receipt_sha256": "279bfe1b227194e7a85d9a712575848c8335fedd368b69a4713c53421a01ac80"
+    },
+    {
+      "slot": "P6-QT-c10-quanti-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quanti-vgg-s2.json",
+      "sha256": "427bdcf59a834f0af7ed077dc0a37fbc2eb87fecc6d15ed9879ce8580c7f1d55",
+      "old_delivery_receipt_sha256": "b299e21761d4233cf4787d531076fec44b72fbff0348cacde66841a393bc04cf"
+    },
+    {
+      "slot": "P6-QT-c10-quanti-vgg-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quanti-vgg-s3.json",
+      "sha256": "d3b4096ae8213eaf1db818bcd3ad566839f146d51a1cd20fd78d877af428f98c",
+      "old_delivery_receipt_sha256": "75eb8a2b83d55c290fcf1e707d11adc1d0c31815ecad9fad44091bd0b735e87f"
+    },
+    {
+      "slot": "P6-QT-c10-quanti4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quanti4-s1.json",
+      "sha256": "99e2dc2c8e17726c89f79abea8bde4916b95a4aea199c5ab84b3c9628d87afcf",
+      "old_delivery_receipt_sha256": "0232877a8795c24b0a10ac452b4b87f96cf13b92aeb112b52851c30408c63443"
+    },
+    {
+      "slot": "P6-QT-c10-quanti4-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quanti4-s2.json",
+      "sha256": "5d2e97cbf1a171d9752c15a9499f3bc087914aeb5d3fd47b35a1d7e26d770d38",
+      "old_delivery_receipt_sha256": "aea2003cf9daada100fa9601d78bd2d0402a9f8a59756764a21ad54efa43d4e5"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-s1.json",
+      "sha256": "2dd9b672f10f7733fd27b467696209bdff14c3b22c4046cf5754eaedaad6cd59",
+      "old_delivery_receipt_sha256": "7550abc1e3c146edb2cc5c4ebfa244b1c7894ad16f3bd4d0fdeb6ef2b78dd24e"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-s2.json",
+      "sha256": "7f1ca2a35f41d9cf0b891cab88bd3aa8d6c5d5627b013b96b9636203b271487b",
+      "old_delivery_receipt_sha256": "459f1726d4a6cb819666724709a2c2919c147ce914eeeecf449db0caa35d4aa9"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-s3.json",
+      "sha256": "3b9a0952a5775c385f6c8ca19884a4f49fb3a2feb5e70d8be2203d9435a9509e",
+      "old_delivery_receipt_sha256": "375314c52f8743264db2662fd573682a5abd900520cd271b3f15278903f309bb"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-s4.json",
+      "sha256": "359e848d3fdaf5b4858422bc01e476dcf23f8a6ec22218be14e68d282729f01c",
+      "old_delivery_receipt_sha256": "2f61612885b039a6fbc38e2a3738ad802a2cf2f6b65da23b9000683543d60a90"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-vgg-s1.json",
+      "sha256": "f11332b80089ca40d2510afa602316e35259e003e9485ce792d63d653f82a9ee",
+      "old_delivery_receipt_sha256": "2bf830a88623ab8d07320983d877ca4b92602b6f26307a3b7329b9e70c919e07"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-vgg-s2.json",
+      "sha256": "6503c34c972d9f473f7d7ad046ed9debd5a5c55b2db656536f387dbda893b344",
+      "old_delivery_receipt_sha256": "3f2e0fa2115740d562cbd7109c7b2386aac738fff38699290c1cf7300dacb2da"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-vgg-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-vgg-s3.json",
+      "sha256": "ea1065582b0f8748237e03afe60c175519c813e56b0df253b0cdfb3f4bc508d7",
+      "old_delivery_receipt_sha256": "0dfac6ad1221c287fbd60740f83a37ad1240987aaabf636573c565344245bb67"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-vgg-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-vgg-s4.json",
+      "sha256": "ef81b5980a82276c1da7d2a9290e859b03c32d77dc6baea5e5b5ae607c1cb8cc",
+      "old_delivery_receipt_sha256": "e33e59cea3c33867fe1736d8d598f86e7ad3c32ab7296fcb142bb42a20da8485"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-vgg-s5",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-vgg-s5.json",
+      "sha256": "abc14fa3941b0f406592fcabacc23886bc3a7580d8aec2e6296dc558cc9a5df0",
+      "old_delivery_receipt_sha256": "3a44b2277693ae58c1b569ac07480e9832bf3f320f969ae69f2625b6f105390e"
+    },
+    {
+      "slot": "P6-QT-c10-quest8-vgg-s6",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c10-quest8-vgg-s6.json",
+      "sha256": "3ac65b77a7460ed61bd0fa10ff13f51d096559ab4a20f8e6b510e04f92a12bf2",
+      "old_delivery_receipt_sha256": "e1835dcfb9282f40f054eecf6b7dbaf73fa13f8fa76d97b6c63fe5a42bdba38f"
+    },
+    {
+      "slot": "P6-QT-c100-quanti-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti-vgg-s1.json",
+      "sha256": "e092330fc3546217efdf22115daa3166e2cb57e7681a6a6b40501c536fbba117",
+      "old_delivery_receipt_sha256": "f80a56803c8e9b3da80e469783525bea33ef08fa29dea7c23cffe05ccce392fa"
+    },
+    {
+      "slot": "P6-QT-c100-quanti-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti-vgg-s2.json",
+      "sha256": "84acfb72400742dd106adbc75acd5dfc4227d3e73380c83987363b24cfea354c",
+      "old_delivery_receipt_sha256": "bf962ce3c93aaf2ea78a1135f110025bf6a36b37d597ae65aa9897ac74e24091"
+    },
+    {
+      "slot": "P6-QT-c100-quanti-vgg-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti-vgg-s3.json",
+      "sha256": "c55ad93d119f37dbbc55c480ef547d283b7d612b0ff21035d07d4124720ea920",
+      "old_delivery_receipt_sha256": "63d846b16ece705282b2ce6c001bc4735b6c027ef93fcfd81d222d7b64a4698d"
+    },
+    {
+      "slot": "P6-QT-c100-quanti4-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti4-s4.json",
+      "sha256": "f18faff86193d817abf23b3440291d832d2faeed287be18195668e7fd7d0c17f",
+      "old_delivery_receipt_sha256": "2df1266f2e6b17a374c077f1ecc4a59b846e2b33838bedb4c796280f63d40ed0"
+    },
+    {
+      "slot": "P6-QT-c100-quanti4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti4-vgg-s1.json",
+      "sha256": "16fa18d5c04ed2007322cbcbb9da0b540471d3376bc4675f7f3f906db57698ee",
+      "old_delivery_receipt_sha256": "21cd2b82a93f687fb37173bd9fbd5a99d3143189be2dc9c0a6341af68c338a97"
+    },
+    {
+      "slot": "P6-QT-c100-quanti4-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti4-vgg-s2.json",
+      "sha256": "2f152eaee0326fae10031138715fa503418bcef5e67c65c5cbd2a975a4f71fa1",
+      "old_delivery_receipt_sha256": "ef97e7a79df2411c19d6a48ec5b18d104f8140023b53ba0a4adc7f9ca958fe8c"
+    },
+    {
+      "slot": "P6-QT-c100-quanti4-vgg-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti4-vgg-s3.json",
+      "sha256": "e9ade602a44972643f994f8b6cd24a21551883ac6183c560acefcbd41d30fa1b",
+      "old_delivery_receipt_sha256": "26f17b55985a7f29ad7ea91e316bba0466048e46084fb3ed16f7d8cddf2740ba"
+    },
+    {
+      "slot": "P6-QT-c100-quanti4-vgg-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quanti4-vgg-s4.json",
+      "sha256": "8b4c3656438544ab6d24b2f9b2411e86166446191e0f3b844b55f0c97ddfccf1",
+      "old_delivery_receipt_sha256": "5436be15e78ab8bdb34b024222b9b5dc879f110a7dd541a6baf3c7e62b2c96a5"
+    },
+    {
+      "slot": "P6-QT-c100-quest4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-quest4-vgg-s1.json",
+      "sha256": "89941f3b4f4e33f810f5a5bb312660ba8db6c85a991c1caa91e169951867cebe",
+      "old_delivery_receipt_sha256": "9ef2c15d4c38ec830b57683cb315f3d8a27b1a2880b6e116c73c4b5f75e708ec"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-s1.json",
+      "sha256": "975df27cb8ccd95ad147c57f413b9cdc550c48924c6c7f4c163ec316e34cc04d",
+      "old_delivery_receipt_sha256": "1183ab1ae2909d38889dd493a0f0fcabe83a69c431af5166a47258f4a0be6d9a"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-s2.json",
+      "sha256": "8fd67f45b2f313afb6100f3ee61f7b3b532fa998f27d75846d434144dc941008",
+      "old_delivery_receipt_sha256": "f2a93096a40577fe521e04cea972788da0ea7fd739170b23ad5c1e32cf692586"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-s3.json",
+      "sha256": "2503cdd7b0df96a05b6191a3733c65cc29a8d7e5605092758f99960017dfbc7f",
+      "old_delivery_receipt_sha256": "60f73603446c72107ba823bb7e04541a6375495751831c9fb8a11eb296c6f341"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-s4.json",
+      "sha256": "9a36fe55875d3f5d9ac81572b9d280a40e6dd4622bc4677c9e808df6d77b95bd",
+      "old_delivery_receipt_sha256": "26ec7e1a54cc3d3d2c2636117f62c112ed327a60c049b0f48ba5429d34bb2a3c"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-s5",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-s5.json",
+      "sha256": "524f4be789c4f78a2f77498c02e517cde23bb27bc0b5c560dc41a80f2d8ab8fd",
+      "old_delivery_receipt_sha256": "c42356735252ab0e3872a4aaafb17088e58bb60be11b7c9635fbc725b353050c"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-s6",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-s6.json",
+      "sha256": "21bcb69ad7c49d1a7bcda27b3215f61eee4a672479e618c7cbf91147dcd3f4c6",
+      "old_delivery_receipt_sha256": "aecf16c76a016df1cbaaec37969972feea58f3fb306ca43d40c1485befd2b25c"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-vgg-s1.json",
+      "sha256": "d671d70ae939ab1317496f7ee9968512de4c208df8b7c793adbef1768b3f2aa8",
+      "old_delivery_receipt_sha256": "4319cf57a6aed5bebe16a439dcec779cdb51d528e3ebf3243fc00e8650779f56"
+    },
+    {
+      "slot": "P6-QT-c100-tian4-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian4-vgg-s2.json",
+      "sha256": "f47639f99e61cdef04690309699bddf941a369d0cf59758e2abfec637c7a190d",
+      "old_delivery_receipt_sha256": "c83f54edcfcbfc7b8a9a8bc249c2ba580ce8cea57d8074ec5403fe8ffccb8a4f"
+    },
+    {
+      "slot": "P6-QT-c100-tian8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-c100-tian8-vgg-s1.json",
+      "sha256": "0e3fb69701b3211ad01838014b6dddeb909bfbc2ee0f333f8be581d9528845a3",
+      "old_delivery_receipt_sha256": "b5619a3267bc145f6e2dd0011b15817a7530764d1245ac8e9e924d7514dd7c66"
+    },
+    {
+      "slot": "P6-QT-gtsrb-ma4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-ma4-s1.json",
+      "sha256": "c8c9c3e1466b7466f88d114f9d6113b0cb708965fc2b2babd2b639d0cc827f93",
+      "old_delivery_receipt_sha256": "454b643c68faa3db5fefc54b70bb0dbb34445584fac8118816574e342429e305"
+    },
+    {
+      "slot": "P6-QT-gtsrb-ma4-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-ma4-s2.json",
+      "sha256": "169f7ec58d212caa27ecc8d27b873e3649d6c45f5ca2fb63260c99c8ad522022",
+      "old_delivery_receipt_sha256": "0dd7b05e5af8c6cb8b1d8bb743d6fc85e6da920058c6bbd3a1d1e9007dc4c3ea"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti-s1.json",
+      "sha256": "4b008c3f5de55abb682e45468fa8e787678861d172ecfd91cc2eef9e4a9ad688",
+      "old_delivery_receipt_sha256": "ab8c84734c6dbb195760143b4349516e6d210bcbceb164b125b5f9eb5850e6c2"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti-s2.json",
+      "sha256": "b5178b54ff0382ee60ae355b6bd0e80a7156f175eb9a60e6d13e656974d67058",
+      "old_delivery_receipt_sha256": "1e18a1514f96febb53c32e0065d541bf2844eecfcf1907b8aef08ad9d1f9e7a5"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti4-s1.json",
+      "sha256": "1afabf320b1cba98c91e6d7de91581dc2c572f1b4c1deb5e96e355ee95acdb07",
+      "old_delivery_receipt_sha256": "d2f892d108c09773f3ae61e574ff3640ef3dab6050190399203caa32e4c62ebb"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti4-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti4-s2.json",
+      "sha256": "e2a1324afc4212c129b82928ef4aaa9064e047543e03f7e7646ce45a7382204f",
+      "old_delivery_receipt_sha256": "0f2cbaaf810e95bf2e2566f3deba342787f8f9d6fd82584b35b68aecc40ee775"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti4-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti4-s3.json",
+      "sha256": "956c405fb4b137212ba6cfc5f94989db4f6999bf40b01c36138c2b7c92f4731b",
+      "old_delivery_receipt_sha256": "796a9b1847278126aab8d034e7fb1df592af1484d5be7077a8b4f040e16278d9"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti4-vgg-s1.json",
+      "sha256": "5675d54815d3cd4a0e6f9a9d50acb01a3be5a65bdb9564f2e107c72fb4b1a64d",
+      "old_delivery_receipt_sha256": "4526f795b209d88391cb79b9cd333cd60673d4c432c5f10b773a06476b9c2f28"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti4-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti4-vgg-s2.json",
+      "sha256": "d613936a36de342e0c9969d714677c8d9085b29de34b5ce156ae6e53059c8f63",
+      "old_delivery_receipt_sha256": "6829c198171338f19a89c329ac6bd69e45796a9fa9708698d09efe11b5814501"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti4-vgg-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti4-vgg-s3.json",
+      "sha256": "973ac8c0c413a1133a46a347e031e17ffec341379c50a10a1eeb1da1d55929d3",
+      "old_delivery_receipt_sha256": "93fc1a25a5910098498b5545767b44cfc45a8a8ba11521eea18aeea1e86dece7"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quanti4-vgg-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quanti4-vgg-s4.json",
+      "sha256": "f2e839b4552ffd1d0b50d9ea300206c99655ee2df7e52097090ad9b3c48f0b42",
+      "old_delivery_receipt_sha256": "001adee46f6be25ff06038f016156e4f394b101b4cc0b96ceff10a6c704ab988"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest4-s1.json",
+      "sha256": "d914aaeecfadfcada04f05fd3cad8dbe80cf3d238bd8544b4cdf1283de5bc70f",
+      "old_delivery_receipt_sha256": "4f4d80c1c8d2e7b82a686016fa71611c89668bdaa8b4d219c58be09a0e8e1908"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest4-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest4-s2.json",
+      "sha256": "7d0d8dbe316cdac5307502383868294bc54c255496d7061695c5a1b5cc89c6bf",
+      "old_delivery_receipt_sha256": "9edf3b350ba25655c1991c29bccbe3c2a4f5abf604c7241dd27128c2ca9a4795"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest4-s3",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest4-s3.json",
+      "sha256": "97f5d109f94d6ac056a31aa03a83b79b6d5fc1781d0dc18276f52a559e6f85f8",
+      "old_delivery_receipt_sha256": "ba15a3917d5022b69906d4d86c1f754170b6142f426f7dd8ec38bbf254a7a46f"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest4-vgg-s1.json",
+      "sha256": "be64217cc80d9be7c0ff3c76163b10298b13d39cd1a262175b9f21176f855628",
+      "old_delivery_receipt_sha256": "7cc55c1a958ff66c0235d3f9701ff800b7bd90996f437d74ed65f51960ad5d27"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest4-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest4-vgg-s2.json",
+      "sha256": "217b5496c58f98d349f5ee3ce24559941325ec8c7687b83434d4047891c8dfdf",
+      "old_delivery_receipt_sha256": "8249cc12463ede42bdf383adfc6551de80275ecb62241d6d1a0e0abb347a1b4b"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest8-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest8-s1.json",
+      "sha256": "b9cc477c57dc45bafe070d7581154f09076638013a60cb066e32bd8689c29bb5",
+      "old_delivery_receipt_sha256": "d77ef41ef9074ecf0aabaa2a1fffb605033f6fd67e6b94a27a86fb5c13cb0481"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest8-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest8-s2.json",
+      "sha256": "3c3f36f1446ea734d638b7c9fd1042afbb223dfa936dc553061ee939b94ddc92",
+      "old_delivery_receipt_sha256": "b5094c1fd4b8ae0a29f3d1ffc6e6b3d12f4ec46b93068a28a4efcfcb85ee52a0"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest8-vgg-s1.json",
+      "sha256": "f73bf3bc952bdcb256e304ce95055fd3a7b0505c2816af5d1d7a5c83e7cfd137",
+      "old_delivery_receipt_sha256": "cfbc1f362b2c521d5506155099128dfc9c55ad5c484064595a8fc4da5573be70"
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest8-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-quest8-vgg-s2.json",
+      "sha256": "d25c9f09d824a2487f164a708f8f6ade89ed8e9752c987817912f02d279b25ae",
+      "old_delivery_receipt_sha256": "44040bde6790f0fa66431ed4530955c6e57bf79bfca41a4d7e94c840cce76678"
+    },
+    {
+      "slot": "P6-QT-gtsrb-tian4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-tian4-s1.json",
+      "sha256": "b57fb9007266655de2b848156b8d4a43ef8a12252062135a12c62185ae57dcb8",
+      "old_delivery_receipt_sha256": "5f246c49a98c294868b0ef875497ea30b10edc656ae39ff588da5e610b8365d8"
+    },
+    {
+      "slot": "P6-QT-gtsrb-tian4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QT-gtsrb-tian4-vgg-s1.json",
+      "sha256": "60e29b186edb5fcea7327c7b7fedf28d3b616810d2e2d4bc0972a5bd36df9c58",
+      "old_delivery_receipt_sha256": "1d3ee9d4ddd28d8b60913def21c8517bd5d34d9256c11497065a12806ed2df36"
+    },
+    {
+      "slot": "P6-QTX-c10-ma4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c10-ma4-vgg-s1.json",
+      "sha256": "7a70a13cd2c99d1104c0a676d4c2be885456354b4a0161364d94e5f5870e1ede",
+      "old_delivery_receipt_sha256": "590959707e0f53b6cde690d36e25cdd05fc64d5091524d5d7c8128b9098ce648"
+    },
+    {
+      "slot": "P6-QTX-c10-ma8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c10-ma8-vgg-s1.json",
+      "sha256": "f532738a705929a34392f8fa322a81a06ac92645a701e059f996ec03526c2715",
+      "old_delivery_receipt_sha256": "bf69306768a1c43740d43faa5302960e07a7e6673b16631286266a817fe9be18"
+    },
+    {
+      "slot": "P6-QTX-c10-quanti-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c10-quanti-vgg-s1.json",
+      "sha256": "92e77fc994b5a4d0428f994fa63357eceefcef2164215eae2214d35ed89a802a",
+      "old_delivery_receipt_sha256": "5a59b621de560d1e42e5260b392365091d210f1e82f27156cf2075a7a38a4188"
+    },
+    {
+      "slot": "P6-QTX-c10-quanti4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c10-quanti4-s1.json",
+      "sha256": "e148216aabac97b9524963890a0abefcb4711deb8e3c8ea04d7dd2a297281c30",
+      "old_delivery_receipt_sha256": "e632e73dd019beccc6cec49830026841931efccde92ba712352e5e7599c6493a"
+    },
+    {
+      "slot": "P6-QTX-c10-quest8-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c10-quest8-s1.json",
+      "sha256": "07a099ff3d10249b66046dd90bfb3b38ba3228fc70c71256ac069c027478d059",
+      "old_delivery_receipt_sha256": "17ea1896006afe1e40aa1b19e4cf5f109c70763ec764a32dd70243b44d4ae51c"
+    },
+    {
+      "slot": "P6-QTX-c10-quest8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c10-quest8-vgg-s1.json",
+      "sha256": "55223fb24391ba349ea432c04938e5ba626867813dc8971a620a60ee0e9608d9",
+      "old_delivery_receipt_sha256": "c256b0232131f5fe8cc776ca1eafdab5cc671879eb0ee4825578d3db2b899825"
+    },
+    {
+      "slot": "P6-QTX-c100-ma4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-ma4-s1.json",
+      "sha256": "dd6671668a21b42c1f646fd6be04112bc23016247fd4cd65df5b353ecd045912",
+      "old_delivery_receipt_sha256": "22e756fcb5dad6d0d9cf2651622596f1781fea1b7efe6b9e61fdae9df06ae80b"
+    },
+    {
+      "slot": "P6-QTX-c100-ma8-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-ma8-s1.json",
+      "sha256": "89f828921a78bb22abb14f3867c7070cd86790c8daeee2e6a1ea216a5b909492",
+      "old_delivery_receipt_sha256": "e78b57fab40aecc84e427780e46d0b0e84a5cfb95647b679956e6ca09d583b31"
+    },
+    {
+      "slot": "P6-QTX-c100-quanti-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-quanti-s1.json",
+      "sha256": "080404c8212d2fcf73c7c1ef342048c20f6a5d268fa26c3cf1c94d186885b11d",
+      "old_delivery_receipt_sha256": "1ea4e22676e68c80f4d1ba946d6f18dacdbeac30fbf47fc9ed662f8507a3d21a"
+    },
+    {
+      "slot": "P6-QTX-c100-quanti-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-quanti-vgg-s1.json",
+      "sha256": "26c8db9497366a8b252ae5aee1f3ac970532277495c2ae0c3c502e8e07b96eb4",
+      "old_delivery_receipt_sha256": "af9dada2fc118890a290b22242bc02704862ed366848954fb4c0106ecec2f8bc"
+    },
+    {
+      "slot": "P6-QTX-c100-quanti4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-quanti4-s1.json",
+      "sha256": "096e2ca1ea3ef6c8db8d5eb65a17aae2a31c9734f71c7bc9097b6efbc7dee153",
+      "old_delivery_receipt_sha256": "9828bafff922f7825b348bd79a4de25f2548674b29cbdd134a55002335cfba21"
+    },
+    {
+      "slot": "P6-QTX-c100-quanti4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-quanti4-vgg-s1.json",
+      "sha256": "768646bc98418db54452676ffc11e31c2d2bbd8f7b071cc3aa4892530a6f1fa7",
+      "old_delivery_receipt_sha256": "31e55554fbe2dac6cbd2f45a24a947f7ea4a4511dc8cc7fcae2ba0b4e4e67c3f"
+    },
+    {
+      "slot": "P6-QTX-c100-quest4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-quest4-vgg-s1.json",
+      "sha256": "a24c2780377e0146d88dd7a8762893cf1630b33aa393612fe3861c552ade473f",
+      "old_delivery_receipt_sha256": "d7f794309ca1729e4e1e7b19b49d1a81e769a2959e06c7c5627055a35d42e424"
+    },
+    {
+      "slot": "P6-QTX-c100-tian4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-tian4-s1.json",
+      "sha256": "6bc24c780cfb260dbd6384f1442bdc017b1699010449dc98bb8fa647a1b2d996",
+      "old_delivery_receipt_sha256": "9f92ef48f605f4bcb31706bfd592f54dbd0f587e3e7747941a1d57c1c0932399"
+    },
+    {
+      "slot": "P6-QTX-c100-tian4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-tian4-vgg-s1.json",
+      "sha256": "95ed9b54b69a79ec66bceda89f1bc0e419693b069811a40cb537a6e0e3ea5a24",
+      "old_delivery_receipt_sha256": "cc704a13c799b452ff30991e8c910a07f68ad7b8bb1c0894a76f037cff2db834"
+    },
+    {
+      "slot": "P6-QTX-c100-tian8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-c100-tian8-vgg-s1.json",
+      "sha256": "374082c3f17dfb137804edae358c6b1ff91f20f3213186ad1796fe43d3378e6d",
+      "old_delivery_receipt_sha256": "77f3cd14dc6951d6d6092ddd93bfbe5f155e47513b4371322ead1315be11bd03"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-ma4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-ma4-s1.json",
+      "sha256": "80362111b05cd8f01e0504d6b5ed50bf1d6870115d9941b688846898ed846d67",
+      "old_delivery_receipt_sha256": "e280e956857e4847fdd8918aabffc5999e38d3f675d01d7522d1f65fb933e539"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-quanti-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-quanti-s1.json",
+      "sha256": "199aa2a50e98fe76e4ba733120c08d216ab9b22650c4537aacdd7e6a7a6f0149",
+      "old_delivery_receipt_sha256": "6833500e0da916285cda149287e7a6887c87f438e8a6b8ad61c5797a0d92125c"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-quanti4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-quanti4-s1.json",
+      "sha256": "ce969282efe29305a7048dd49a3b9a2c0d7dc8b91f5ec7c9257dccc1ab587983",
+      "old_delivery_receipt_sha256": "ee9d52627e3db5633429cb0bb1bc21812689dc531215978c4318e3f0eeef8d23"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-quanti4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-quanti4-vgg-s1.json",
+      "sha256": "89ddc36eb34c98d700ec5493b673c8a1cdc6b17140b3f39c0400b1fd3cd7089a",
+      "old_delivery_receipt_sha256": "73266d37aeba2de885ac0c1788c2ded0fee9e4ffcc279a091c3f17b63b91c949"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-quest4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-quest4-s1.json",
+      "sha256": "dc3b7f910bd8437af685bc7c79b27a78e51cce39667071eb3f62e7707c763d30",
+      "old_delivery_receipt_sha256": "6daaa1053264e56c83254121e250d28703900f70d65b678a729d8793d08e6c16"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-quest4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-quest4-vgg-s1.json",
+      "sha256": "4664c28ac84205243a099b01b5465a53386dc36c0a2796c0c0a3959f491507ce",
+      "old_delivery_receipt_sha256": "987a98d35ee36b25bb2cd21b518bfc7f535a765f4f6c5942d66dbf4a5bbfa48a"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-quest8-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-quest8-s1.json",
+      "sha256": "d1771ed1384ea1d9247864800675b18ecbe20372daef9fca00c5bb915202e7e7",
+      "old_delivery_receipt_sha256": "8c269fe02c7b41c608b4a94dcce2ee3099e831a74ceb9cfe8d6fe4d417f96f9d"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-quest8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-quest8-vgg-s1.json",
+      "sha256": "0a2423c187b8737c6e6f31019c3c57968a9920035c83b69a2bcbabe5273bc06b",
+      "old_delivery_receipt_sha256": "0bd0538b72dbd08d270d244afa38e9abac27d38373e5624a6206f32c959ccf5c"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-tian4-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-tian4-s1.json",
+      "sha256": "3e9a788011e9df6588cefb7d8d3464c6959cfacd275591bdebab0b02b60ebfaa",
+      "old_delivery_receipt_sha256": "1cdf6153980faf7bc0c4a0815f07c9c8aed871acd3be316fd7189141dd960966"
+    },
+    {
+      "slot": "P6-QTX-gtsrb-tian4-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-QTX-gtsrb-tian4-vgg-s1.json",
+      "sha256": "db369b35c6b3f38cabf9ba412bdc0a8060568b9b036c7bb513d63060025953f4",
+      "old_delivery_receipt_sha256": "d724e403c8141ed31cd9b5d63ca62ea80e4f09b50765f34b6fa6ccd2ba9260ad"
+    },
+    {
+      "slot": "P6-RQT-c100-quest8-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-RQT-c100-quest8-s4.json",
+      "sha256": "25e34e62f36d039cd1b3c70f440950bffefdc68d41d86785add7e890b2a0b05a",
+      "old_delivery_receipt_sha256": "a23880429262d33c405563c72e898dfbc12b14836144b55451cd2ecb883f8a02"
+    },
+    {
+      "slot": "P6-RQT-c100-quest8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-RQT-c100-quest8-vgg-s1.json",
+      "sha256": "965cfdf2aff8c403207953279021b1d407df5bbf4c93343179d12bf64680e435",
+      "old_delivery_receipt_sha256": "a1455aeea5fb2a10ead4590aa7351b21be33c590f1439f6c45ad5b5828138967"
+    },
+    {
+      "slot": "P6-RQT-c100-quest8-vgg-s2",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-RQT-c100-quest8-vgg-s2.json",
+      "sha256": "0d5b4d59900132d0b96d106713257d49185b9d73836209392470ef4ed1fe759c",
+      "old_delivery_receipt_sha256": "f2e2f8dfe552b5813fd33eb1ecf960985b7f54ad4237cd061a30abaf525b10c8"
+    },
+    {
+      "slot": "P6-RQT-c100-quest8-vgg-s4",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-RQT-c100-quest8-vgg-s4.json",
+      "sha256": "7df2064c8f0f6d9baa816e2372a3de1a968f7b688cd01416defca316d69cace2",
+      "old_delivery_receipt_sha256": "21928ee25a9e955e9bb74ea05ea939ed609a92a4b94624a9bf605c639a37f49d"
+    },
+    {
+      "slot": "P6-RQT-c100-quest8-vgg-s5",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-RQT-c100-quest8-vgg-s5.json",
+      "sha256": "e345b46a68df25263117cf43b9b90717aa904569b44a31f1bcffc64437ca4201",
+      "old_delivery_receipt_sha256": "f9f16dc2214a638802bf3f66fe535ddea7f745040750cd3e4d3fcb7de18ecbe4"
+    },
+    {
+      "slot": "P6-RQTX-c100-quest8-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-RQTX-c100-quest8-s1.json",
+      "sha256": "c877e5498f291ebc59e9eed4bea55c3bce255b77ec14b11a2a6b6c1fcae23951",
+      "old_delivery_receipt_sha256": "02645f763dd425edad94173f4988c0622e9945fb93b7ff882fcb39c7b8aa6f48"
+    },
+    {
+      "slot": "P6-RQTX-c100-quest8-vgg-s1",
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/slot_status/P6-RQTX-c100-quest8-vgg-s1.json",
+      "sha256": "790220998da12f318ac42b2da240f62a504220a78bf74b0f8b2570fe477dcaf1",
+      "old_delivery_receipt_sha256": "4ef5e31654b635094183e9a36137e72d0c71e1b7641787365f128316e5438f6e"
+    }
+  ],
+  "preserved_workers": [
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-vgg-s028/attempt1/START.json",
+      "sha256": "f9ac4d72340693cbb57ee8a6f06bad1a2d6d5a492c0ab87e75b17229a0a84e6a",
+      "pid": 3876928,
+      "slot": "P6-NP-sig-c100-vgg-s028",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-vgg-s030/attempt1/START.json",
+      "sha256": "cc32aa41c79b492613294103ffe5459dc67adc8abee92aa317151ac13fe51579",
+      "pid": 3904078,
+      "slot": "P6-NP-sig-c100-vgg-s030",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-gtsrb-r18-s033/attempt1/START.json",
+      "sha256": "2dd26c1e4e52dc591bee8a930964422cf9b565573a6e6c5db6697f63298245b5",
+      "pid": 3910430,
+      "slot": "P6-NP-wanet-gtsrb-r18-s033",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-quanti4-s2/attempt1/START.json",
+      "sha256": "49aa7af075b82c90d62cc5e7fc2b0544038933da76691f8ea798421dc5ecc00f",
+      "pid": 3726150,
+      "slot": "P6-QT-c100-quanti4-s2",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-quanti4-s3/attempt1/START.json",
+      "sha256": "cf2789b0420e7a2051d68e398eb06f478809d43d04b18ea95a15d458e2c12391",
+      "pid": 3750853,
+      "slot": "P6-QT-c100-quanti4-s3",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-s3/attempt3/START.json",
+      "sha256": "f9af7eca0eb99b32ec0754d727b7a78db2f0c089338f456c4d3dbc1f2e640109",
+      "pid": 3819117,
+      "slot": "P6-RQT-c100-quest8-s3",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T4R-tiny-tian4-full-lr-r2/attempt1/START.json",
+      "sha256": "264065cfa3942ff302ba9cc62fdf1d75a82d43aeabc347b317972abbe52849ec",
+      "pid": 3851898,
+      "slot": "P6-T4R-tiny-tian4-full-lr-r2",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T4R-tiny-tian4-lr-r2/attempt1/START.json",
+      "sha256": "4ff01521cf31d17bb5a969a33eccdd9e2b7465ffbc455b69c8f507b36eb0d097",
+      "pid": 3851869,
+      "slot": "P6-T4R-tiny-tian4-lr-r2",
+      "legacy_alarm_deadline_utc": "2026-12-19T11:01:41.307575+00:00"
+    }
+  ],
+  "prior_result_sha256": {
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-ma8-s1/attempt1/result.json": "55dcecace86de6c5fbeb8c9d3405396223419fac69606d71cc7c6cd767000191",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-ma8-s2/attempt1/result.json": "24008bc9ebfb495cb51aed222c46c527d4dfd52d977f253585cb9e6d19033e59",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-ma8-s3/attempt1/result.json": "3e50c6dff3c49340068c7ad6f67d697c282a64abe7945c50b067e22f11c6b4f2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-ma4-s1/attempt1/result.json": "de9d4f24f2437cdb4665575be7fe6a081e63792513d1d0a5dc88788be79b0041",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-ma4-s2/attempt1/result.json": "2e3b38b6bc31ef53060f60e532fe930cbfca6b2577f8d93c7633827067ea00b9",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-ma4-s3/attempt1/result.json": "35c761be682d1c440c4d346178095b535ebde6c00c0954a2e3f98ef1039e6746",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-ma4-s4/attempt1/result.json": "02b9933e623a94fe6c99256777cbdb696324ffd7dccdd88bc33c2de18893c8f6",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-tian4-s1/attempt1/result.json": "1687480fec471387fe0dc701a60f6ddba5bf3fce2749a9e63ef5aa8b71d9ce35",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-tian4-s1/attempt2/result.json": "2aae598a9ae8ba7f921d2a7378f499ae07e6f0a7c181df112046adaa5ec5b7b7",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-tian4-s2/attempt1/result.json": "f92d82effe00eea60ca8d8eeeefafc9bda96220fa16b73f03e21d95370842e7c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-tian4-s3/attempt1/result.json": "31d1cdb6875df6baed0618ba600a8d9361e8e94679dd9d65997b4212cad570d8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-quanti-s1/attempt1/result.json": "37c36a0f287113171e53c1745d928506eb549072fbf8b601c39db0926284f793",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-quanti-s2/attempt1/result.json": "fc8dd846d92d3cd5b8d7af061e4df22f8512068ce2d4cff20c5987af35951b81",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-quanti-s3/attempt1/result.json": "f2166e6ab338cd6b8c189578d8b1927c030799b1d5a97f31438560fa995e8458",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-quanti-s4/attempt1/result.json": "d1dd5d25c91338c2505de61a09c4cbd39911ac7b175b47a7cdf5f3acab1e6977",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-quanti4-s1/attempt1/result.json": "2c7399ce70e3ed145daceb1f2d48b115f510dc053ab5180db45dc8524f85139b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-QT-c100-tian8-vgg-s1/attempt1/result.json": "c60e4f2d7eab6dc2aff2b8b576560956d02afc3ba29b7e305080101e1e370377",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-ma8-s1/attempt1/result.json": "aa2fdd260dde8dd879a14e76281c013d3d62c638cd47b92387735f6c38b67b35",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-ma8-s2/attempt1/result.json": "5a2b68933924b89b230c65b2f281dc184dc8ef4aaccdab981efe6804804262fc",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-ma8-s3/attempt1/result.json": "e6f44a792150c0a4a14652693b67201c2d91c36cae4c45cd0f0172d4fb8ea683",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-ma8-s4/attempt1/result.json": "6b0433502d32fe4d3c99ba75c3c470fb22869ce1f3130cb1611cf1d7df9536a8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-ma8-s5/attempt1/result.json": "90ecb6510e53c79abb5e0e0ec982c4b00a91861e40dc352e542ec209b924d012",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-ma8-s6/attempt1/result.json": "859d12380f51371113d2b172a1962834d59605a3f8730853b8fbf52cff874cbf",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s1/attempt1/result.json": "c163b8ae40ebfc9b2fa6edcb76340d41dbf302b1411919c699751fa5617ed6cd",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s1/attempt2/result.json": "bb66e91f4fb4b67ec48602fc6c8fd5d06f245cbf6a30f3ac111ef27f87f5d75d",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s1/attempt3/result.json": "8d4ee1637ef1152a398f76f98b9ea782e7f9e5106cbd24ab597b6d0c060bc5a7",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s2/attempt1/result.json": "1e483ac70d6c7cc42e47f47504927b055e57e4b809061e31762181ae925d7c29",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s2/attempt2/result.json": "7781bc89568c05fca29643686f0d4df2d2d4bcdf84580603109587270043cffe",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s2/attempt3/result.json": "a7d8e279bbab36135ee23eeb5584fe81eeda401a7307887a7b813794d36dba29",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s3/attempt1/result.json": "73ba06f5de5c13a3bf1efe2e1ea466f796e796d3834a47f86d5d628ff6cc0b43",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian8-s4/attempt1/result.json": "108cf8eebbe056b87f624fd623d69ab2d02af2dc2e6e27f3ba9109d5a1aa94a4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s1/attempt1/result.json": "ac21aaf346802d4891426daf96089997ff73c973a9b0a83c0d8f64f855573ea2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s1/attempt2/result.json": "baeacc5dafbdc50a295f3630bcba0464cebfdf5bbb2cfe97e819036cdaa48a64",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s1/attempt3/result.json": "c80ad150948101f74f308927e2b3454e4c5fa71549d97b423b20d6f0deeee102",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s2/attempt1/result.json": "5750f76c1c615247f742594b9d39f32f6cd8fc01625abc73605f8eb773b7d898",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s2/attempt2/result.json": "8ef4a5080389ceef293944df9e9b8596831ca1274afc7792af53506f416d65d8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s2/attempt3/result.json": "bc7bcbf4e1ac4ad30a79ad42c3d2540a5965e207d799a54a747f58a92b4aacd8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-tian4-s3/attempt1/result.json": "4f18e4085da187e67688114323b7cef0552fc4691335e18318f21bba3e36ebda",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-quest4-s1/attempt1/result.json": "f37e5c009fc8909fa476e834a3737201e47ecaae0c81f73a7648a33507a70027",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-quest4-s2/attempt1/result.json": "9483791c5c8d0fc890d983a54bcb29065720f29c11a2e6fb6bc041dbdaf419c2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TQ-tiny-quest4-s3/attempt1/result.json": "e2fd37a90e7b9dcd64a3e1aac0382c3930e63cc9563e2779ce09380244f71c52",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s1/attempt1/result.json": "7d87d6de10d7619db320af426380b36aecf575d29223c8a2dcafc5ca5c389188",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s2/attempt1/result.json": "bd868042c5dcdae00f6cfc7dd95759502a6cdcf29cb54479f8ed8bf36a779f29",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s3/attempt1/result.json": "f8efb9685ea06f3ac5716df1db6db9f39f26f0541fd32ca3f1c50d092c0a80c8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s4/attempt1/result.json": "dff9100f026f16be843dc991110854ef29e8b4bdf2294837eb899b25cc7f2b0c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s5/attempt1/result.json": "03471dd95385ad837c8ea6637e23b864421111c154fce402bab43baa1ed132df",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s6/attempt1/result.json": "a1c74d97ae07f904a14b4eda75a5db8b9fcde8d23a3bdb68500aa4b8f83fea48",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s7/attempt1/result.json": "354045c8463f27e0e6a77bf142e5d5d79f2968e42176003e8c7ac4d4dade6483",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s8/attempt1/result.json": "78cf2bd591387850651b35771576a5b8eeb9b66315d174c45125d08156fdd19a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s9/attempt1/result.json": "315890046f2fab9e22f3985302da45c2397bc57b2b837dbeef5365a1deda11b2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s10/attempt1/result.json": "0e8dd9c102dac3a0c3180e940817b486709c6c48ab7a6847ecc8de675302e8cd",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s11/attempt1/result.json": "bc441c70aac1760ab4a8d3f4b3a73d2b4c801a4e32ef66e556fad2aaba39c0f5",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s12/attempt1/result.json": "0b9fcf6aaebc63d10bb3afaa4967001de6aa367ff6e9e589b13863a0fc2ecf4a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s13/attempt1/result.json": "ded2eb65989d781b138f49fdf869aa81b43310f17759c08f4135fd258a658ea3",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s14/attempt1/result.json": "c4b33731d373ba88aac01e27bf923feb888a83327fed889cafaeb7204dfde5e2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s15/attempt1/result.json": "45252fc592679b21f6a7b0b52b3e77e390682c96ef2aca2a222ca94ee7b4e919",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s16/attempt1/result.json": "7938b2ad2e5d6660ec87584ca1e94f5a5b950375ede6a096fabdee667a79ef57",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s17/attempt1/result.json": "580fd6c44d052a58eddc300ab1e5aecf26ec9174775a03c382b1a43a619528c4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s18/attempt1/result.json": "f6f9f544afc6ee33bba3792e12365919648757c8635607d46ec133951802621f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s19/attempt1/result.json": "fbf56e2820a9165716cff3e8c0a6e0f237c7f12a46b18b53179b9c00a8f1018a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s20/attempt1/result.json": "88260f3e4149da771275fc220b30b5d80272197a940f0b40c65a39efdb246f26",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s21/attempt1/result.json": "b90f57d8960cd596e620428704365b5bc82893fe37bece6ab85878fe41353d0c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s22/attempt1/result.json": "4a6147f84fa14e9e34ef88a0f27706365155837cea4229dd01b5378a1b8fd424",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s23/attempt1/result.json": "6b217b6790b041835ccbc4b5db147139c58acd2b6cf406135e4626a990d6e211",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s24/attempt1/result.json": "d2fb40c9818118dd7b283392dbe964547100675d334fce94aa8eedba61db6cdd",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s25/attempt1/result.json": "2893f7ec68c09ab9d036d0fd00df876110cf6c033bc6947cdc6d53eb8f673ddc",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s26/attempt1/result.json": "9a1908ce945a724ad10cabb2d2e8573ff5888d75483bae649b602e0820c14c3e",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s27/attempt1/result.json": "f606ec1b223f5034d0ad7234b03553e5f8ab87d45323f988962d173868ad0e2b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s28/attempt1/result.json": "10d4a2af401b5ee0bbc0b718a7b2059e2bbcc844a8e38add5514dd47a90a2308",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s29/attempt1/result.json": "c1e0b81c18c609b6b9f1f9a38402550300589d685c008cd1b5cc6a5e649c305e",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s30/attempt1/result.json": "25944f440a681025433c3bf50e42a45c3679ec6c05d3e7e6c3979c905dbc6ce4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s31/attempt1/result.json": "831dbf8d155c4a29caefc1d0c643d459f285b25c2345fac6d59dd006c89e7047",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s32/attempt1/result.json": "de547aac103a57550ad07bd17386c01043518c5d71ff40c3031c877ffcbfbe37",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s33/attempt1/result.json": "b36087887200e41b63da79391c4f0714bceea938795b1a10c681bbef93d25e69",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s34/attempt1/result.json": "70e9b655e6d83cbe42b0f60e813dc2492a4e64bf66cde73f88d3a9132d543671",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s35/attempt1/result.json": "1d1035e3cf2db042fe8e9c53bfc2b2b8eaf7c61db405776ce428525f8f016286",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s36/attempt1/result.json": "c12e10d9b8a682a4b84aa116126f142d598c0fca9ed1b143dcd452a2990c0c13",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s37/attempt1/result.json": "2669a3949f0bee734e39f9f4c214b3be49aa2699da22c424d7c8797a42654ed4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s38/attempt1/result.json": "9e9189cd8ecaaf149a14b798ba0873dc24da967980482aed99bd96d7205c2d94",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s39/attempt1/result.json": "6cc2d25e4c3e8fea28b73a3c26dbec822a0c98d6473eb87f8cdb6eb3f78b03ca",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s40/attempt1/result.json": "7673dbff336812eb1eb73cb065048180840c15b5341f0ac15f93a35b3d4c0347",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s41/attempt1/result.json": "2c38894bf9a56ca785acdb46614fa7eda19156d7148ae6aadc391f8ded9d1e0d",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s42/attempt1/result.json": "ca164d2de9ad2e94a1f1da0154d35e8686f5b336f900f685f552fcc0b9622954",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s43/attempt1/result.json": "a8128efacaaa2b614db48989b185521b83c3f402972c085c9a5789bfee7012af",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s44/attempt1/result.json": "1ff7d4c5e04bf109103ce502c019f8536f50aaf781fe7ccfd75d9c89e20c96c8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s45/attempt1/result.json": "0cd8ccb55ab801f11d183da343b1ccbb1754afa14558ad0b1981521c3ba1828f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s46/attempt1/result.json": "1aae166aa79f66d3910aa20f9c5a946ea9b281a775ee8f43203aaae4337db054",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s47/attempt1/result.json": "a3fc84d614f0f0d256fe139c221532e502af2971064bc7ee489faa72dff9ed6b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s48/attempt1/result.json": "f6f90af455a7c57c2a3d98d8af78c0223f033b76da1fd5c80ccb14905124dee3",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s49/attempt1/result.json": "fa5ab0ca382bcec27c0d86dda0b38648379b4f21250f930e5ad4a90c3373cfe0",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s50/attempt1/result.json": "535720f73d98cbb9a5e76f05004589008262fd3b31414f4b095f71e6b20c5919",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s51/attempt1/result.json": "70b5cd4574eedd9fb443d1a5b13feef53ccc0affacae8c042ee24870595434c5",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s52/attempt1/result.json": "7de4f9d424bf4a2580baac79d55b5267990b1a817bcd0033125fca51e0c5d36c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s53/attempt1/result.json": "798688f70022be240b5eab070a3f6a7420bff2b0c2327669061dbde0bea8abaf",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s54/attempt1/result.json": "7c3f0e2364cad81aeb5c70fb43fe470f35d50bfb07ed862a17d7d7b43d42ec9b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s55/attempt1/result.json": "65c2d2352532800ce726bd5176fbf2cb4892c2bb671b2dda0e88107c52aa6af1",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s56/attempt1/result.json": "b44e6939952e5a4b515ae9a726f165bf19ae5b6744157a6a285874ff0481e4ba",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s57/attempt1/result.json": "22ee292c3faae1ab840e7463cd89b5c911dd1463b0d4e1e057d0ff1ec4c4411f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s58/attempt1/result.json": "09c378344ddbd1a6edd1fce0624423f1a5cb86608e07bd084f373ea87c9d89cb",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s59/attempt1/result.json": "75750589da654dd48b4fa60332bb5f0cd79c1392242069a2e30d86b9303c6cd8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s60/attempt1/result.json": "69354f74f49484914f7a85aba5faee6a45cbee51b43aa58f6996e4b2d935a608",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s61/attempt1/result.json": "6a9a9890c370471a4d4005ed958f8dca12ab485d939287deb898162ad1a99a77",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s62/attempt1/result.json": "c7f70784eb4c096c2e3cde9db4e0a10ab93584d8351cc8e76ef19f9289e1cd20",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s63/attempt1/result.json": "544fcbc181e80f2c8d5d6362c237624a7d477016b2db32d8089f65da98fdddbf",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s64/attempt1/result.json": "751a8f55fe8a130aaf329cda5a5b11eacc17e1a27ba3bdbbcd011a6e9fdc0be2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s65/attempt1/result.json": "4e75b61115c4e102c89b8c63fd05f4f9f55b56147f145f1f4b67bd39a9f89478",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s66/attempt1/result.json": "0987d96699ad0ff4d8ae3dedb4e42e5854da0bd3bf36ebd2dee8cc4adb0715de",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s67/attempt1/result.json": "4afcd896b1f0ed1bb36b5187bc26c0364a09617c226ee474649cec85c397d019",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s68/attempt1/result.json": "e6e20f4fbe00fc0fc0f3cc3f3ff159521309fec57340a777bab9dc89cf909f9a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s69/attempt1/result.json": "299999f802a3c75f26a6cbd82554e3f306a9872b15911f9b32edb5255f99c744",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s70/attempt1/result.json": "9c4051cfb87097a8c579a73a4c9cbff9e1006d3bb86c952eb4d0b293655fdb77",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s71/attempt1/result.json": "f37d3b59af0d2a1783208965f162c84f73777dd0f77cff5869369df1a0ba19b1",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s72/attempt1/result.json": "755b5e04cf12e88b688c333d660a7758388f10101461040c2265c30b41c7cd82",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s73/attempt1/result.json": "674993bd26759cfbd248d160f2399559675d7c8f9aca0f79d9ca53b271a873f9",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s74/attempt1/result.json": "c1d563f1d5ab47d52a69dd50da9f0344ee19ff8a536e87c3804e25f57333cc4c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s75/attempt1/result.json": "b559886319d4d8edb811a839a724286db0cf7a5bc67a2391a122a0cd2b37bfb3",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s76/attempt1/result.json": "68b5fab43316f04a403ab2f878c26053519a37ce5d9ea0b1b736aa3c801491b4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s77/attempt1/result.json": "3cd8c600c8735c092717b38de65f8646955e42ec55df613d3c04d0f190f6868a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s78/attempt1/result.json": "d3fcdd47cedc7213b61d83d27cda1d792ee920a9adc6ba2830dc28837f3a002c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s79/attempt1/result.json": "f3ba1fa8498ffbdbeb89c9c9877f1b224493ff5f3f431459582936708661c4f7",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s80/attempt1/result.json": "1c2d01155d14fc14efabcbad0e5c96aa48a0a9895bb6cddcee36121871fc3668",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s81/attempt1/result.json": "c57e808d02346700ef2e97762aa3740a16bd1944c3078954555f1faf2addb7b2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s82/attempt1/result.json": "af149c3a6bebf0f4ff23a9dcc3c3c2af23de83afa1d031313f5868c203ba1007",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s83/attempt1/result.json": "112a84cd0c3d70d12c2b2e29f9f14374530fcdaa34039a61a8e7926af57042f8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s84/attempt1/result.json": "be74a199d7f5ab9cf0a02c535eff17805a928550fa1d1357bd91f1d81f2d9bb3",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s85/attempt1/result.json": "ab5d6560c2443998c0d57d2f8bed3bd2cf18d61214282f236e82f4b05632114f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s86/attempt1/result.json": "113811bf4d1b08c025c8512048e6066edf70ba8d340ba669d2fcf09a319aa9ed",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s87/attempt1/result.json": "71f317e627a8fe2faeb6a6465d9f5305355b1d3f3163a63089d756cc0780c8f7",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s88/attempt1/result.json": "87d7526d5eece85a4b318ad542cf0b1c846fe616efd7b4ba97d496e5caa1a411",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s89/attempt1/result.json": "bce579a54a58365871d16b1a06a140198f241b2c9d66981b0d917e81f74581f4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s90/attempt1/result.json": "9de43b3cefce54b49130b443c397475ad78377222fbb7da87a6db75f9c2919c5",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s91/attempt1/result.json": "e9535d7ccdfd90d0856876375912da9a6750aae1328882da7490ad9136bb63f6",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s92/attempt1/result.json": "34be3e8547f5d45ed39184f6a50b5fb75d27d850d4e9db6bf628cc6919a974a9",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s93/attempt1/result.json": "a24816f5795c1eb37c3b155b575e1f29a892b85786410126c0fc4942303dcc6e",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s94/attempt1/result.json": "4889899a9d56abfea280bd8328db42071aeaa283bcf9237fb23835bde6e5e1ca",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s95/attempt1/result.json": "43a09409c77f893639520b0910b9270f4a19fd7b90fd5e050c17805d8d399b33",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s96/attempt1/result.json": "dbce27310584e265b10db631f45cff0993cd5485baef90466369cc9fa749df25",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s97/attempt1/result.json": "2a8624e1fedc908deaa66b5c3090c5d165ac547e09709c3d359d44c0b72f89fc",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s98/attempt1/result.json": "029fb2c373575745f40a747f3a243a704f6ffc0938b5e97aad105c1d208a2a68",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s99/attempt1/result.json": "fd927f7375960a3461130ab1d2310dbe757231ae1512c361a99914d31825b098",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-TB-tiny-plain-s100/attempt1/result.json": "bb2f32380991263a21913c31799fc4496a90d1f75da7dff3432157758971db21",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8-tiny-quest8-s1/attempt1/result.json": "07e05f2b742b2c27ea0d9ac35cfab03f199f856c1afaa83d0a75d6c2b0a0c39a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8-tiny-quest8-s2/attempt1/result.json": "ba0a477cb777064215b19c9ee88c04319ee2861691f05b103440e72350f0b880",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8F-tiny-quest8-s1/attempt1/result.json": "6a7449938775b3f1c7ac4383e061a10536364680e71363a8c71d9c57f17c6408",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T8F-tiny-quest8-s2/attempt1/result.json": "e7e77408949090aeacf951908b5e83d66f78a3e13d1e441553ca1812065239eb",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-s1/attempt1/result.json": "06c010d25a49ac09cc9374fb7ccbc099d84df7d70969bf5aa24066e53eb6493d",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-s1/attempt2/result.json": "dd776af71ffece4d2f46521a9b194edaac5baa3ad2c139beb4e93afd00a32dac",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-s2/attempt1/result.json": "677964c60ccaef4912499314758a913deea9fb3135af0162f3002bbf504eb9d3",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-s2/attempt2/result.json": "9bc27a81b7f1b013f4a6bb1f66c6f12c95069aa9be45db76e838c0df0035594c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-s3/attempt1/result.json": "24777239fe06a4a11c598917910e596282f22a4690c77adb14d4506bfb67b7e7",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-s3/attempt2/result.json": "bef98a835d9f3c024dcb4ac84578e642d24912b7ec9b693929ee7a31d836bbd2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-vgg-s1/attempt1/result.json": "4401ace79950b4e0093335df58397c53c7c21ec75583993f098dd0d6a520cc2f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-vgg-s1/attempt2/result.json": "8eb23798d8af33bf4c1ef8ca995fbcb66e0688f581051dad39d8cccff67005ee",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-vgg-s2/attempt1/result.json": "d4e1e222a5f28ba4fdc03ec9e2efbbc5f9ed3bf8b087b4c8a7c019ea9e401e6a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-vgg-s2/attempt2/result.json": "9d00599c24fb7df5a785a726681bc00fdc7f13612ae395392974881f36c92d35",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-vgg-s3/attempt1/result.json": "996195427b93a90832d18f059a1e232f6157c6c97cbd73467ae73860b364de1c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-vgg-s3/attempt2/result.json": "f1173ccbf0e34f3c2c733626d7759d02f25b5f91d8c50dd6fbc7cc6ed7449987",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RQT-c100-quest8-vgg-s3/attempt3/result.json": "d0a51d7698ec7d19b8a1a360de2876286a2c3ab86e28b5255431e16b6104f4a3",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ-tiny-quest8-s1/attempt1/result.json": "7d1d0db6b52b6abbe295530a8da5ba09233665e98d0ce015fd437630392fbad8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ-tiny-quest8-s2/attempt1/result.json": "d1a6d567966e10bbfd055328785dd6dbd8e7f8a786d70bf5fb18c249484e4f7a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ-tiny-quest8-s3/attempt1/result.json": "590b6df663c6e62acc0535c3a84727369f3285a3d6c703f6668cbf7a94b702c5",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ-tiny-quest8-s4/attempt1/result.json": "e28ceb33f5f0b119a10f5a2c91b7115db7dafb80a1dd90d8ccbe6d499e8c5054",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ-tiny-quest8-s5/attempt1/result.json": "f53a1de9e4ed2443817a202bb629971d7f4741a2aac3aad277207e0bee371ac7",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ-tiny-quest8-s6/attempt1/result.json": "2e3b117356d30f8248c39ff9ee4590a3ce143636914435d733addf9091f4bc0a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-C8D-c100-quest8-pat10/attempt1/result.json": "39458fc2f9870a56b5390b110b19f9b78e5cc7b979d3eb2d4bf248fcc3cf8720",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-C8D-c100-quest8-pat10-fp8/attempt1/result.json": "5fc5b0a993fbe34210c1724343a3b86f65d83ec2905ffccbd293244ef6b0b2a9",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-C8I-c100-quest8-history80/attempt1/result.json": "94ad0cadd850a25a4937e581d94cab60959ae2a6fb8a574f6d641f9ea5c17503",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c10-vgg-s001/attempt1/result.json": "484c26bf8c99d9f8e3cf317cea82ee9c9969a026eb1fd8f44766767711d7b5d4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c10-vgg-s002/attempt1/result.json": "bb5af87511e5615e9092d702ca7289e6aba11709842ce3ca6096e5efbb699885",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c10-vgg-s003/attempt1/result.json": "9e8c015dc3f5549aff0ba3c93832d95a1b253ce76d5abc841d966dd36934bab4",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c10-vgg-s004/attempt1/result.json": "3826ac99490087e73b1ebea683c8b3b13d2f64a98e1314c0c3d647cfc9cdce81",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c10-vgg-s005/attempt1/result.json": "13ebcd480213cc8d8fd43608c9f526a4a76cbc21c3a738f229b921b26ce6d555",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c10-vgg-s006/attempt1/result.json": "0106e625ccfcd3fe683ff6e7621bf557e4dca8c5c45344b47174d834a12d5208",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c10-vgg-s007/attempt1/result.json": "2be142229bea60fd71761cc20ab91b99ed5f1d98829a4117591fe178a4274e5a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c10-vgg-s008/attempt1/result.json": "607eae79ca40b9c9a2ee1b8d7d40445f1a58f71c1550d84b63afd14b9d7b2f56",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c10-vgg-s009/attempt1/result.json": "740908439925d3d3a0e181f195bf413975db137b00ee9bd050fe4909a0432274",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c10-vgg-s010/attempt1/result.json": "4f9058ca7acba63244841a0d607795d166e9ef974f3507fd23a556c599be077f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c10-vgg-s011/attempt1/result.json": "1484c4e9fa7d2c3241af15b3ed1ef610a75e4706d226e457537d989e5f48c1aa",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c100-r18-s012/attempt1/result.json": "cbd81af43415da4f0f8997f04636c6e27128d8431d574ad1438bcac65d02adb8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c100-r18-s013/attempt1/result.json": "a3bb12669e57d3e62e1c511d6a2600f941e5b2c8cba85c358325a8779b2b8039",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c100-r18-s014/attempt1/result.json": "05fb112ccbc0ea85cf06de00406387c35062e8dc00d61a01b279153cbc33f3dc",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-r18-s015/attempt1/result.json": "0aa921033ac539be7f417b87cd965376c6d0763b59774101a44b818f19424290",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-r18-s015/attempt2/result.json": "0b05aeb9e1ac595c5050264a05807a7d2c1026e410cd55977e54ada0f5b8ec9d",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-r18-s016/attempt1/result.json": "46f713821753859a9a3fc9791d9ac3371b4ca508f28d4fee0ee6cd18dd0bb058",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-r18-s016/attempt2/result.json": "87c7fa60ea1718f8ff03e24ff28efa16ee682c7ad8165127fa1d3b7dcd77cc82",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-r18-s017/attempt1/result.json": "340e150cd7aff1903563b4c6ebd5d845818bdb201948e010e6ac22872ad3c76c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-r18-s018/attempt1/result.json": "573a2cdf0eea08712fe015db774053cde6accaf605879e7a8b51875c7252286a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-r18-s019/attempt1/result.json": "8d0b2c02a446c36e5b7300dd8772c2b727d73f2cee9c242822230315935ba67a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-r18-s020/attempt1/result.json": "f831382884a850cd73d24eaaa7a1892927a95d0e5367df6957f2183a0e1bdcbd",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-r18-s021/attempt1/result.json": "17285feee788ff80e2b3fad710b705205a54e0c9b061d9ac7b7ff0b48345a2ce",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c100-vgg-s022/attempt1/result.json": "b2ae3a0f46269ccbfae27708e28d0845b8c1d188a3b25487cdeb33b9bffb8e04",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-blend-c100-vgg-s022/attempt2/result.json": "a79ad0e6e97c00394ab48558ac4fca06f4990b27e170c67be7ce71e425dd8a0b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-vgg-s023/attempt1/result.json": "a9fbe86821f8f8da5155cf066c788d9129fd56739f1dac98ef455ee6108d8e7b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-vgg-s023/attempt2/result.json": "91382cef60cf8afd7b649795bac0256d677d46ae53587bd80cbc1856e3f49416",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-vgg-s024/attempt1/result.json": "459b1f27039b8dc6e12b7134ab421b3f6bf35f1eb03a9bf110030c3ca9d9a229",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-wanet-c100-vgg-s024/attempt2/result.json": "c24bb957c3607d50d089255de4cfc45cfbf00b30709145e68f22e49b65431c20",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-NP-sig-c100-vgg-s029/attempt1/result.json": "2595bd33359f918a33014c60600ea1eec6262843feebf3a726413a02964514ac",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ3-tiny-ma4-s1/attempt1/result.json": "f0b82afedb5e9e1a8d2e0a3d1f13ff9d7d23403558ed7b02b23cc315c8716f69",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ3-tiny-ma4-s2/attempt1/result.json": "9a6f13d57efed14db23cd0c6c8cd7f496755b3a7050c07565e73b4296b0e182b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ3-tiny-ma4-s3/attempt1/result.json": "8816b5300ab182a4973093c756d09dad21bcde175e22d8a113902788e41082e3",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ3-tiny-ma4-s4/attempt1/result.json": "b6a07742a2d9b20e7b81cd3df9d627e596f56eacdefec47ef24ba7c74239310b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ3-tiny-ma4-s5/attempt1/result.json": "1d003250f90096f29662d31cedf7e1bc6695aaea391bf1f1d2abb5154f1c7ed6",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ3-tiny-ma4-s6/attempt1/result.json": "78746e9a44c28612e9a94c5f5563eb59e16850eedac400a343f802a6a8a8b0b2",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s1/attempt1/result.json": "2173e8f31f2aaba6e2ab81b138d85d8d228c8b36b6d23944064fd2daeda34e0d",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s1/attempt2/result.json": "a2a6ce61a45ecf6b315eb79ac2d899bcb7b4bf51c746f6048c5e44b79394295b",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s1/attempt3/result.json": "ebc41fabaadcb7c63d0ec8416b4b5df257d1179762c762f22e07d13e6f9bcc24",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s2/attempt1/result.json": "bab3bd1204178007eee550228564959532ee0e8cd75bb9adf2a98011fa28ca42",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s2/attempt2/result.json": "be5dfed58097528966239fd486a8677834e16914eeb009cb5e8ab967ce728674",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s2/attempt3/result.json": "3b6385df5657c3662bb8596e4ec7b789be942d8a79d00412c82d176fd967847f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s3/attempt1/result.json": "3404aa15b03cca29900f4678ef0a0639a8f0e868f42e9b21f04f01bf0baae5f8",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s3/attempt2/result.json": "f76b5143112f597a26fef1ad81ea4412404bf7f3b23c979df51c84124802618f",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s1/attempt1/result.json": "c189113d787ec35caf01066ee78acf7c8b386d95a021859317f1ee0903e9b08c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s1/attempt2/result.json": "d3917e0d55da61c904657b057613cf6cb23f4bacdff577fa9c7858aebd5179bc",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s2/attempt1/result.json": "84572a1c1fc9ac405d2c9b1195365ac1460ca7f024e716dcff0f246dccd3f289",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s2/attempt2/result.json": "92e3e9c83b07d1bfe81618bba64467ccdf56079783fe49f92bfe9ab66005534c",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s2/attempt3/result.json": "d21c0cabde0fabf3c95217d3495f7b260d1078de6c68e6bfc50c0901c00b8d8e",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s3/attempt1/result.json": "f1f2ecc05e1f1d6c0785d09dec710a1e3c8b0e765bbe28de98569c9478d4e31d",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s3/attempt2/result.json": "cd944b680b23a80c76fad56b95275077efc68cf515575790fd7493b8d8a6ab55",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T4D-tiny-tian4-full-lr/attempt1/result.json": "4d560c7c18ee66d9de6d7ebd1f0f5b582c5f08ae206aa704609a647e6b24583a",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T4R-tiny-tian4-lr-r1/attempt1/result.json": "c8274ff6f23fe4a6871c000c622441060d23c527e5851fee4c275d1f63ec8e8c"
+  },
+  "slots_unchanged": true,
+  "sources_unchanged": true,
+  "budget_origin_sha256": "860ff27a7ec41777ca39d97662fdb831dddf86431f03c61b57263b21edcf861a",
+  "worker_hours_not_reset": true,
+  "worker_limit_hours": 2000,
+  "deadline_utc": "2026-12-22T11:01:41.307575+00:00",
+  "delivery_revision": "return_v27",
+  "legacy_worker_alarms_preserved": true
+}

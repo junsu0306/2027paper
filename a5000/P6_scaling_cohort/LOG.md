@@ -4585,3 +4585,5 @@
 - 2026-12-18T02:21:16.066340+00:00 — P6 upload P6-RQT-c100-quest8-vgg-s4 attempt 1 started.
 
 - 2026-12-18T02:21:16.066705+00:00 — TRAIN finished P6-NP-wanet-c100-vgg-s023 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-18T02:21:16.383593+00:00 — Recipe review hold for cifar100/vgg16bn/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.

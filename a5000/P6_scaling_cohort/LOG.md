@@ -4323,3 +4323,5 @@
 - 2026-12-18T02:01:40.068931+00:00 — v26 passed90 regression checks and three real CPU dispatch checks in both full/smoke modes, including actual dev trainer-to-refinement boundaries: full overrides epochs50 with refinement20 and no engineering bypass. Activating registration pointer under STOP; GPU qualification pending.
 
 - 2026-12-18T02:01:40.295944+00:00 — P6 upload registration_plan_v26 attempt 1 started.
+
+- 2026-12-18T02:03:24.371674+00:00 — P6 uploaded and remotely verified registration_plan_v26: 247 files.

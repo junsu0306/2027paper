@@ -4677,3 +4677,5 @@
 - 2026-12-18T02:34:24.003509+00:00 — P6 uploaded and remotely verified RQTX: 1 files.
 
 - 2026-12-18T02:56:48.794821+00:00 — TRAIN finished P6-NP-blend-c100-vgg-s022 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-18T02:56:49.122408+00:00 — Recipe review hold for cifar100/vgg16bn/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.

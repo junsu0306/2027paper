@@ -4753,3 +4753,5 @@
 - 2026-12-18T04:37:50.709661+00:00 — Applied v27:91 transfer statuses archived unchanged, original attempts/seeds retained, old receipts preserved; dependency counts{'WAIT_MAIN_GROUPS': 26, 'WAIT_RECIPE_REVIEW': 12, 'WAIT_FIRST_THREE': 8, 'READY': 45}. Active workers preserved; supervisor reload pending, no training process interrupted.
 
 - 2026-12-18T04:37:58.530655+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-18T04:37:58.601608+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

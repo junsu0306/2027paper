@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-18T12:19:10.429167+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-QT-c100-quanti-vgg-s1_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/GPU_MEMORY.json": "c3d2012cc2cf3a6f685a216088bd99441c2852167cfdf1844dd1b067f0244835",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/START.json": "eada08c1564f805b9a0ed3b915f7ad28bbb4bf35a9ebcb6ef9821b334b6e225d",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/generation_validity.json": "83a3dbc57fda5bde04dd06cb30052d62f701b1f331dc00ee9d1941f9488607af",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/jobs.json": "00e2c03cba7c2c7f4ba9ef192d27eac1fbfa6a5d9eb7665b667c86b8ca1861c8",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/models/qcb/epoch_001.json": "421cdeb8173222ffa587982c9b03321cd43edb95eb3a24102499b5c613244477",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/models/root/epoch_001.json": "68b1289e6cb31f9ad6a0a99ef089c182760f87f03d4c0c7cda5252105a610b29",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/operation_check.json": "c5427ec4bcdeecb721fee86ace5b5a4e4928c05c0623200f1ad8dda31c406d39",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/plan.json": "bfb3be538c6b016191acfc70f0fb97024300c87fcd793b6abb8043e88f453f14",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/records/qcb.json": "7a6c5588dfedb2318af5bb99c428b4f008c832d3a024153138e4dbe5c479d021",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/records/root.json": "726066b398e22b9e4ea5dd48c7d1aadc5b4ff6e691eeb3963f0ea284f97490f5",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/result.json": "032ea11e6c751d508848acfa2897abff6370014d1f5c7e7c80f289f24dcc8565",
+    "smoke/QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1/attempt1/stdout.log": "9a41d4de3f1ab7d5bf76f3d2c3e23215d333b374106c427a2d57fafd18081cdd"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -4331,3 +4331,5 @@
 - 2026-12-18T02:03:29.159983+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-18T02:04:29.358706+00:00 — P6 supervisor started PID=3846530; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-18T02:04:29.502286+00:00 — P6 upload P6-QTX-gtsrb-ma4-s1 attempt 1 started.

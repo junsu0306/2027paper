@@ -4729,3 +4729,5 @@
 - 2026-12-18T04:27:04.380643+00:00 — Recipe review hold for cifar100/vgg16bn/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.
 
 - 2026-12-18T04:27:04.895506+00:00 — Launching SMOKE P6-NP-wanet-gtsrb-r18-s033 attempt=1 GPU=1.
+
+- 2026-12-18T04:28:02.499531+00:00 — SMOKE finished P6-NP-wanet-gtsrb-r18-s033 attempt=1: INVALID; smoke_pass=True.

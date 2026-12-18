@@ -4963,3 +4963,5 @@
 - 2026-12-18T10:10:04.518862+00:00 — TRAIN finished P6-NP-sig-gtsrb-vgg-s047 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-18T10:10:15.536345+00:00 — TRAIN finished P6-NP-sig-gtsrb-vgg-s048 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T10:10:16.090168+00:00 — P6-NPX-sig-gtsrb-vgg-s055 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

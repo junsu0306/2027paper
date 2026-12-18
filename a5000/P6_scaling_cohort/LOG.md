@@ -4977,3 +4977,5 @@
 - 2026-12-18T10:10:56.358388+00:00 — P6 upload P6-NPX-sig-gtsrb-vgg-s055 attempt 1 started.
 
 - 2026-12-18T10:11:05.563662+00:00 — P6 uploaded and remotely verified P6-NPX-sig-gtsrb-vgg-s055: 5 files.
+
+- 2026-12-18T10:47:11.904822+00:00 — TRAIN finished P6-QT-c100-tian4-vgg-s1 attempt=1: INVALID; smoke_pass=False.

@@ -4117,3 +4117,5 @@
 - 2026-12-18T01:34:47.642307+00:00 — P6 uploaded and remotely verified cpu_P6-T4R-tiny-tian4-lr-r1_attempt001: 6 files.
 
 - 2026-12-18T01:35:18.339447+00:00 — Final v24 recovery/status verification: VALID163/Drive163, NP18/49, TQ25/48, QT14/81; actual Tiny2/NP3/QT3. Supervisor3825739 and uploader3826436 healthy; latest successful NP SIG s021 delivered after restart. Clarification to activation entry: watch PID retained, uploader PID replaced after STOP_UPLOAD exit, no training worker interrupted. Improved Tian GPU smoke/full training still pending; previous morning-start ETA no longer applicable. Snapshot status_reports/20261218_0135.json.
+
+- 2026-12-18T01:40:57.328034+00:00 — User authorized QT handoff to main2080 and Tian priority replacing exactly two early Tiny QuANTI retries. Preregistered identity-checked interruption, preservation of6 other workers, QT ownership/attempt ledger and actual Tian GPU qualification. New admissions held for cutover; running jobs still preserved at this point.

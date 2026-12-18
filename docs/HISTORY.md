@@ -219,6 +219,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-17T14:31Z: A5000 VALID148/Drive148. NP6개 추가 성공으로7/49(Blend5/WaNet1/SIG1), 모두 첫 본 시도 성공·원격 검증. 기존 Tiny Tian4 s3은50/50 후 최종 검증 중이며 완료 뒤 첫QT 배정 예상(23:40–24:00KST); QT 시작·Tian 성공은 아직 미확인. Tiny7/NP1, QuANTI5·QuEST4는12-18새벽–오전 결과 예상. 개선Tian GPU대기, 잔여323작업자시간. [진행](../a5000/P6_scaling_cohort/STATUS_20261217_2331.md).
 
+- 2026-12-18T01:35:18.339042+00:00: A5000 VALID163/Drive163(TQ25/48·NP18/49·QT14/81·TB100/100), 실제Tiny2/NP3/QT3 병행. Tian 개선 GPU smoke의학습전실패 원인은CPU operation check를감싼기본fork_rng의CUDA초기화였다. v24로CPU RNG만보존하도록수정하고이전실패·583슬롯·학습소스보존,동일부모/seed/target의복구슬롯1개등록.80회귀검사·실제CPU3경로·등록231파일원격검증후활성화. 기존학습보존,supervisor3825739/uploader3826436정상. 개선GPU재검증/본학습은대기,기존Tian4정확도미달·QuANTI W4일부실패기록포함. [진행·복구](../a5000/P6_scaling_cohort/STATUS_20261218.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

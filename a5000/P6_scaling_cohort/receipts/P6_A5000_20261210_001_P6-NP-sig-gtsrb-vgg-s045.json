@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-18T08:42:30.368914+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-sig-gtsrb-vgg-s045",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/MANIFEST.csv": "3706209332fcaddee32837738b60b1bccb5dfb4808b73f977659ba99007304e9",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/GPU_MEMORY.json": "4e2f83e9802e5b394a16e60b87b23f8f6d42f3d664516c0381275999e3d860ed",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/START.json": "58e02a81e2485069d59d8908743831c36f890120b992c7c862729db8454a5f23",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/model/meta.json": "b3255a70c6fae11d5b98e240e6a78eeee1cbc4ca7429feef83e83c2807cde172",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/model.pt": "31224c39233d8444fb7afa1bb9fe850816fb5261f1bc7ae5013e3468978cc405",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/operation_check.json": "391f6ebb07bf0648174363487dbe017b28b664c6baedb802767632ad883ba119",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/recipe_record.json": "b3255a70c6fae11d5b98e240e6a78eeee1cbc4ca7429feef83e83c2807cde172",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/recipe_spec.json": "e5a425f22a877f7e42557ed9708d13a21745a1c006e0b23660c6c8d134a4b29a",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/result.json": "74cbc269943cadd8df8600f779f2b274d977beeb1f6c1c2bc4cf48976e32ac30",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/attempts/attempt1/stdout.log": "06d88be907f08728ea0d81c489c1b06f691b0c86764242c2d0524d8e0a806d5e",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/info.json": "eab3a15e6afc824a3c328f05866585c884589e6196e1cd1bbd8b5bbfd8171c5d",
+    "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045/model.pt": "31224c39233d8444fb7afa1bb9fe850816fb5261f1bc7ae5013e3468978cc405"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

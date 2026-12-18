@@ -4783,3 +4783,5 @@
 - 2026-12-18T05:41:34.258752+00:00 — P6 upload smoke_P6-NP-blend-gtsrb-vgg-s034_attempt1 attempt 1 started.
 
 - 2026-12-18T05:41:49.888802+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-gtsrb-vgg-s034_attempt1: 10 files.
+
+- 2026-12-18T06:10:02.777086+00:00 — TRAIN finished P6-NP-sig-c100-vgg-s030 attempt=1: INVALID; smoke_pass=False.

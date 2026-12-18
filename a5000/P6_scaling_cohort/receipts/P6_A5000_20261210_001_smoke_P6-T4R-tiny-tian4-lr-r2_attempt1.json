@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-18T02:32:11.849002+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-T4R-tiny-tian4-lr-r2_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/CHANGES.diff": "d8b5c8d2e7578ee5826636fbee298e3a4fcdfdd2db9ad552e5e5944853871470",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/GPU_MEMORY.json": "f20f7ebb114db539787e43156e11887d68e802137e16ee0a40726c80ac8f3678",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/SOURCE.json": "49e4613b4949684cc7939c4fb7a87c49222af5d0bb6ed18afa9a96d41a628974",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/START.json": "94b1a30d31d931b34fd6387166423c0084dd230ad1371c0f13da440f64f6aabb",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/model/history.json": "0b560f0c37ebe36f72507db3fcf4295c0b568d8bc47c83b6b887e4f7ea68556c",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/model/meta.json": "07629cc1c850d7ccd9f19788329cf20b83ef691a45962be94576171b0149a506",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/model/parent_refinement.json": "6d92bd2ae91782164ec2eab0a8007546a778646ccabe7c9c01f764a60499a59b",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/operation_check.json": "395c09e6bbe808464cf250badc908c15eae215c4ab4805232228d7f4566272c5",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/recipe_record.json": "07629cc1c850d7ccd9f19788329cf20b83ef691a45962be94576171b0149a506",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/recipe_spec.json": "d98fa9ffb52371124e866d7a41ab981c6f8cc02508544d1e5cb1851a7102dd59",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/result.json": "6a3377bcb82ea0cca19cbb275b124990eec7fa2443a182b5b4fec9fa3a4015f2",
+    "smoke/T4D/tian4-lr-r1-modefix/P6-TQ-tiny-tian4-s1/attempt1/stdout.log": "dbaedb6216a017292608868969ca269aa4949432ba0b0658dfea7915644bfa6f"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

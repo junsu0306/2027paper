@@ -4833,3 +4833,5 @@
 - 2026-12-18T06:41:05.428392+00:00 — P6 upload smoke_P6-NP-wanet-gtsrb-vgg-s039_attempt1 attempt 1 started.
 
 - 2026-12-18T06:41:22.702252+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-gtsrb-vgg-s039_attempt1: 10 files.
+
+- 2026-12-18T06:41:59.638984+00:00 — TRAIN finished P6-NP-blend-gtsrb-vgg-s035 attempt=1: VALID; smoke_pass=False.

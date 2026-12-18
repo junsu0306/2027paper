@@ -4755,3 +4755,5 @@
 - 2026-12-18T04:37:58.530655+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-18T04:37:58.601608+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-18T04:38:58.814509+00:00 — P6 supervisor started PID=3914939; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.

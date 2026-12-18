@@ -4787,3 +4787,5 @@
 - 2026-12-18T06:10:02.777086+00:00 — TRAIN finished P6-NP-sig-c100-vgg-s030 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-18T06:10:03.320034+00:00 — Recipe review hold for cifar100/vgg16bn/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-18T06:10:04.566493+00:00 — Launching SMOKE P6-NP-blend-gtsrb-vgg-s035 attempt=1 GPU=2.

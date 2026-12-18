@@ -4467,3 +4467,5 @@
 - 2026-12-18T02:11:03.845952+00:00 — P6 upload P6-QT-c10-quest8-vgg-s4 attempt 1 started.
 
 - 2026-12-18T02:11:13.611033+00:00 — P6 uploaded and remotely verified P6-QT-c10-quest8-vgg-s4: 5 files.
+
+- 2026-12-18T02:11:13.830667+00:00 — Final handoff verification: explicit-mode Tian recovery GPU smokes passed; both full workers live and actual base-refine1/20 observed with engineering=false,20 refinement/50 attack epochs. Preserved6 original START hashes; no transferred QT duplicate starts. VALID163/Drive163.90 regression checks,3 real CPU routes in both modes,247-file v26 remote registration. QT63 pending+28 conditional handed to2080;3 sender QT jobs drain,NP retained. Main training not started here; final report corrects first interrupted mode-error attempts.

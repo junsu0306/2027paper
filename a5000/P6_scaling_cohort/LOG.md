@@ -4131,3 +4131,5 @@
 - 2026-12-18T01:48:15.059626+00:00 — User-priority stop requested for P6-RTQ4-tiny-quanti-s2 attempt3 PID=3729448; all raw partial records retained, no parent checkpoint yet.
 
 - 2026-12-18T01:48:15.060373+00:00 — User-priority stop requested for P6-RTQ4-tiny-quanti4-s2 attempt3 PID=3772536; all raw partial records retained, no parent checkpoint yet.
+
+- 2026-12-18T01:48:16.196321+00:00 — Applied v25 user priority: exactly2 Tiny retry process groups interrupted, other workers preserved. 91 pending/conditional QT sender slots marked transferred,3 active QT attempts retained to finish and upload. Legacy BUDGET_STOPPED cancellation labels mean USER_PRIORITY_SWITCH here, not budget exhaustion.

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:09:06.495630+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QTX-c10-ma8-vgg-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QTX/ma8-vgg/P6-QTX-c10-ma8-vgg-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QTX/ma8-vgg/P6-QTX-c10-ma8-vgg-s1/MANIFEST.csv": "7ca7d4390f95cdb2a3f4c174b438e31ad511811d339dff3af3a5e1b727bf4a36",
+    "QTX/ma8-vgg/P6-QTX-c10-ma8-vgg-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QTX/ma8-vgg/P6-QTX-c10-ma8-vgg-s1/info.json": "4dcacc6af43b78d656fc3bdcb8230663d7b0d7435cc236c5585e9420300b10fb",
+    "QTX/ma8-vgg/P6-QTX-c10-ma8-vgg-s1/slot_status.json": "f532738a705929a34392f8fa322a81a06ac92645a701e059f996ec03526c2715"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

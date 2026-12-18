@@ -4103,3 +4103,5 @@
 - 2026-12-18T01:33:07.279972+00:00 — P6 supervisor started PID=3825739; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-18T01:33:17.201919+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-18T01:33:20.491674+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s023 attempt=2 GPU=1.

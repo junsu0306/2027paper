@@ -4589,3 +4589,5 @@
 - 2026-12-18T02:21:16.383593+00:00 — Recipe review hold for cifar100/vgg16bn/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.
 
 - 2026-12-18T02:21:18.233739+00:00 — Launching SMOKE P6-NP-wanet-c100-vgg-s024 attempt=1 GPU=1.
+
+- 2026-12-18T02:21:24.126226+00:00 — P6 uploaded and remotely verified P6-RQT-c100-quest8-vgg-s4: 5 files.

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:16:09.404251+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QTX-c10-quanti4-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QTX/quanti4/P6-QTX-c10-quanti4-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QTX/quanti4/P6-QTX-c10-quanti4-s1/MANIFEST.csv": "a68dd21a035f34e5dd33cfc039f443b4b452f5bce8b2a7e76621d5a3ba9bba9d",
+    "QTX/quanti4/P6-QTX-c10-quanti4-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QTX/quanti4/P6-QTX-c10-quanti4-s1/info.json": "ac81924257a9fa1ef9b8fdd666d510da347174aabcfe3b21a82e564223f42529",
+    "QTX/quanti4/P6-QTX-c10-quanti4-s1/slot_status.json": "e148216aabac97b9524963890a0abefcb4711deb8e3c8ea04d7dd2a297281c30"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

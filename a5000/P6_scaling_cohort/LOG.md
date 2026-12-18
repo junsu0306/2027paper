@@ -4229,3 +4229,5 @@
 - 2026-12-18T01:54:32.568106+00:00 — SMOKE finished P6-T4R-tiny-tian4-lr-r1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-18T01:54:33.938446+00:00 — Launching TRAIN P6-T4R-tiny-tian4-lr-r1 attempt=1 GPU=0.
+
+- 2026-12-18T01:54:53.653324+00:00 — P6 upload P6-QT-c100-quanti-vgg-s2 attempt 1 started.

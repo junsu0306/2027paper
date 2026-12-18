@@ -4065,3 +4065,5 @@
 - 2026-12-18T01:21:02.895244+00:00 — P6 upload P6-QT-c100-quanti4-s1 attempt 1 started.
 
 - 2026-12-18T01:22:53.543007+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-s1: 266 files.
+
+- 2026-12-18T01:27:51.529869+00:00 — Observed Tian v23 GPU smoke failure before training: default torch.random.fork_rng initialized CUDA, violating CPU-only operation-check assertion. Preregistered CPU RNG-only launcher fix and one lineage-preserving recovery slot, old raw records/payload retained. New admissions briefly held; all running workers preserved.

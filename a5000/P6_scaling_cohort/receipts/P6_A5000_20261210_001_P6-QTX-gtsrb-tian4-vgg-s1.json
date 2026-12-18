@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:12:28.908147+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QTX-gtsrb-tian4-vgg-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QTX/tian4-vgg/P6-QTX-gtsrb-tian4-vgg-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QTX/tian4-vgg/P6-QTX-gtsrb-tian4-vgg-s1/MANIFEST.csv": "14ba42f7996e97504d4be8cd612a5362a49fe04d349e80ce5488732203b3ea4f",
+    "QTX/tian4-vgg/P6-QTX-gtsrb-tian4-vgg-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QTX/tian4-vgg/P6-QTX-gtsrb-tian4-vgg-s1/info.json": "cae67c309ed71629b68a9fcc9ae5e8978e52c035985988168418c1905087be42",
+    "QTX/tian4-vgg/P6-QTX-gtsrb-tian4-vgg-s1/slot_status.json": "db369b35c6b3f38cabf9ba412bdc0a8060568b9b036c7bb513d63060025953f4"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

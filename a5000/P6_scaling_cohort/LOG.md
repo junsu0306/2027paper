@@ -4109,3 +4109,5 @@
 - 2026-12-18T01:33:21.064805+00:00 — v24 runtime recovery active after231-file remote verification and80 regression checks/3 real CPU routes. CPU-only RNG guard fixed; unchanged Tian recipe has one replacement pre-training smoke route. Existing training preserved, watch/uploader retained, supervisor reloaded. TQ2/NP3/QT3 and all budgets unchanged; GPU smoke and improved full training remain pending capacity.
 
 - 2026-12-18T01:34:17.857762+00:00 — P6 upload P6-NP-sig-c100-r18-s021 attempt 1 started.
+
+- 2026-12-18T01:34:37.245368+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s021: 14 files.

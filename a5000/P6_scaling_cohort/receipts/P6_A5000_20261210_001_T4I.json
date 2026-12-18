@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-18T20:51:32.379400+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "T4I",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "T4I/MANIFEST.csv": "606c8a4de9e0d02f81560a3b50b8d16b6ea052f04110b1ee88ce2d46fcc94dfd"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

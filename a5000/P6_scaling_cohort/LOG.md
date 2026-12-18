@@ -4925,3 +4925,5 @@
 - 2026-12-18T08:25:59.412819+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c100-tian4-vgg-s1_attempt1: 11 files.
 
 - 2026-12-18T08:37:03.119109+00:00 — TRAIN finished P6-NP-blend-gtsrb-vgg-s038 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T08:37:03.690744+00:00 — P6-NPX-blend-gtsrb-vgg-s054 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

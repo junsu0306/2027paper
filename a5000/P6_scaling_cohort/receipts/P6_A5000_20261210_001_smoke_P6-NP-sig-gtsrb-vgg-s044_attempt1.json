@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-18T07:55:02.474741+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-NP-sig-gtsrb-vgg-s044_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 10,
+  "files_sha256": {
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/GPU_MEMORY.json": "e794e337a6867ef2a10b0f49024ba919af3c49e8747eabc97032b75acbc5a3a9",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/START.json": "9078fc4e7bf44cd3237c8a7cdc8d38310d442e4f50ea90f89fcd58f1056a69d9",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/model/meta.json": "33f45679e7227be40319a1cab60feed1b1a610d887e1f420f8d2ea098a809509",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/operation_check.json": "391f6ebb07bf0648174363487dbe017b28b664c6baedb802767632ad883ba119",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/recipe_record.json": "33f45679e7227be40319a1cab60feed1b1a610d887e1f420f8d2ea098a809509",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/recipe_spec.json": "81374cb92faecd4172fa30a91dc94f862b8890dca986c84a58a6b4c2d4cd6ee1",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/result.json": "15879c310a25378cf75853ec2b3eac6c0149ed1f1d8385484a7df7e68d39ab62",
+    "smoke/NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044/attempt1/stdout.log": "4b53b26e882b5afbec0a671f0eb0faf78c509b443351f576070089f450d6632c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

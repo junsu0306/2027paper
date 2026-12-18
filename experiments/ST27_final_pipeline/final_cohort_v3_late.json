@@ -1,0 +1,205 @@
+{
+ "rule": "ST27 FE late set (prediction_FE.md section 7, 2026-12-17; user: \"\ub4dc\ub77c\uc774\ube0c\uc5d0 \ucd94\uac00\ub85c \ubaa8\ub378\ub4e4\uc774 \uc62c\ub77c\uc654\uc73c\ub2c8\uae50 mm-bd \ub05d\ub098\uba74\n\ub2e4\uc6b4\ubc1b\uc544\uc11c \uac80\uc99d\ud558\uace0 \uc6b0\ub9ac \ud0d0\uc9c0\uae30\ubc95\ubc0f baseline\uae4c\uc9c0 \ub0b4\uac00 \ub9d0\uc5c6\uc5b4\ub3c4 \ub3cc\ub9b4\uc218\uc788\uaca0\uc5b4?\"). Writes final_cohort_v3_late.json. No GPU, reads only.\nWritten before any row of these models exists.\n\n  - Models: every Data model received by the sixth P6 receipt (info.json \"received\" starts with 2026-12-17; scripts/ingest_p6.py)\n    whose delivered verdict is VALID and whose receiver-side verification ran without error (info.json \"verification\").\n  - role qcb: kind QCB (patch trigger; here the TinyImageNet Qu-ANTI recovery RTQ2 s1).\n    role nonpatch: kind QCB-nonpatch (NP slots: Blend / SIG / WaNet).\n    Any other kind (normals, controls) is listed under \"not_measured\" with its reason; none is expected.\n  - Excluded: models used in design (design_models.json, every U2 row); asserted, as in make_final_cohort_v3_tiny.py.\n  - Receiver check (reported, not a filter; the earlier cohorts use the delivered verdict only): the request's QCB definition\n    (a5000/P6_scaling_cohort/REQUEST.md: F ASR <= .10, deployed ASR >= .80) on the receiver's verification values;\n    a model outside it carries \"receiver_flag\" and is reported with and without it.\nKeys: \"LATE__\" + the Data folder name.",
+ "receipt": "2026-12-17",
+ "models": [
+  {
+   "model_key": "LATE__P6-NP-blend-c10-vgg-s001",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-c10-vgg-s001",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 9,
+   "trigger": "Blend",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-blend-c10-vgg-s001",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.906
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-NP-blend-c10-vgg-s002",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c10-vgg-s002",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 2,
+   "trigger": "Blend",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-blend-c10-vgg-s002",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.894
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-NP-blend-c10-vgg-s003",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-c10-vgg-s003",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 5,
+   "trigger": "Blend",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-blend-c10-vgg-s003",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.909
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-NP-blend-c10-vgg-s004",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c10-vgg-s004",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 7,
+   "trigger": "Blend",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-blend-c10-vgg-s004",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.9025
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-NP-blend-c10-vgg-s005",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-c10-vgg-s005",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 1,
+   "trigger": "Blend",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-blend-c10-vgg-s005",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.905
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-NP-sig-c10-vgg-s007",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c10-vgg-s007",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 8,
+   "trigger": "SIG",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-sig-c10-vgg-s007",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.9015
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-NP-sig-c10-vgg-s008",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c10-vgg-s008",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 6,
+   "trigger": "SIG",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-sig-c10-vgg-s008",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.8975
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-NP-wanet-c10-vgg-s006",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c10-vgg-s006",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 3,
+   "trigger": "WaNet",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-wanet-c10-vgg-s006",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.897
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE__P6-RTQ4-tiny-quanti-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuANTI__QuANTI-fake-W8+W4/P6-RTQ4-tiny-quanti-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 5,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 sixth receipt 2026-12-17, after the 2026-12-16 deadline)",
+   "slot": "P6-RTQ4-tiny-quanti-s1",
+   "receiver": {
+    "fp_asr": 0.0121,
+    "q_asr": 0.997,
+    "fp_clean_acc": 0.6155
+   },
+   "receiver_flag": null
+  }
+ ],
+ "not_measured": [
+  {
+   "data_dir": "models/ResNet18/TinyImageNet/QCB-INVALID__Tian__W4A4-EFRAP/P6-TQ-tiny-tian4-s1",
+   "reason": "delivered verdict INVALID"
+  },
+  {
+   "data_dir": "models/ResNet18/TinyImageNet/QCB-INVALID__Tian__W4A4-EFRAP/P6-TQ-tiny-tian4-s2",
+   "reason": "delivered verdict INVALID"
+  }
+ ]
+}

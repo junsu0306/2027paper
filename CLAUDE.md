@@ -1,6 +1,6 @@
 # Instructions for agents in this repository
 
-- Read `README.md` first. The hypotheses are in `Principals.md` and the experiment plan in `Research_Plan.md`.
+- Read `README.md` first. The method, results and status are in `docs/FINAL.md` (appendix `docs/FINAL_APPENDIX.md`). The early hypotheses (`Principals.md`) and experiment plan (`Research_Plan.md`) were archived on 2026-12-14 in `docs/archive/` with `PRINCIPLE.md` and `PHENOMENA.md` (user: keep only the necessary documents).
 - Do not write to `/workspace/etri_iitp/JS/Data` (the `model.pt` files are hard links) or to `/workspace/etri_iitp/JS/MultiViewDetection` (a frozen archive). Import MVD code only through `src/qcbobs/env.py`.
 - Model and recipe verification belongs to the user (it runs in MVD, and the results are moved into Data). Use the Data models and the deploysim recipes as they are. Do not spend time re-verifying them.
 - **Before each experiment run:**

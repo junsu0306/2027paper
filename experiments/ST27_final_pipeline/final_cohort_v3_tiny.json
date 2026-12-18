@@ -1,6 +1,6 @@
 {
  "rule": "ST27 final v3.0, TinyImageNet cell (prediction_final_v3.md section 2 \"added by a dated addendum with the same rules when it\narrives\"; section 8 addendum B, 2026-12-12). Writes final_cohort_v3_tiny.json. No GPU, reads only. Re-run after each receipt\ninto Data; every re-run is a dated LOG line. The rule is fixed here, before any TinyImageNet row of the final cohort exists.\n\n  - role bank: VALID A5000 P6 TB PlainCE normals (slots P6-TB-*), the TinyImageNet counterpart of the P5 bank. A TBX spare\n    enters only while fewer than 100 TB slots are VALID in Data, in slot order, up to 100 in total.\n  - role qcb: VALID A5000 P6 TQ QCBs (model_partition final_evaluation): 8 variants x 6 (Ma W4A4 / INT8, Tian W4A4 / INT8,\n    Qu-ANTI W8+W4 / W4, QuEST W4A4 / W8A8). A slot may be delivered under a recovery id that supersedes it\n    (a5000/P6_scaling_cohort RECOVERY_MAPPING.json, QUANTI_FIX_MAPPING.json: P6-TQ-tiny-quanti-s1 -> P6-RTQ-\u2026 -> P6-RTQ2-\u2026);\n    per (variant, seed index) the latest VALID generation counts. A spare (TQX, RTQX, RTQ2X, \u2026) of a variant enters only while\n    that variant has fewer than 6 VALID main slots, in seed order.\n  - excluded: every model used in design (design_models.json, every U2 row: TinyImageNet design, T8/T8F, TN1, NEW); asserted.\n  - \"final\": true only when written with --final (all slots resolved or the 2026-12-16 deadline passed); F8 is judged then.\nKeys: \"V3T__\" + the Data folder name.",
- "final": false,
+ "final": true,
  "models": [
   {
    "model_key": "V3T__P6-TB-tiny-plain-s1",
@@ -1801,6 +1801,36 @@
    "mech_seen": false,
    "v3_source": "TinyImageNet cell (addendum B)",
    "slot": "P6-RTQ-tiny-quest8-s6"
+  },
+  {
+   "model_key": "V3T__P6-TQ-tiny-tian8-s1",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Tian__INT8-qnnpack/P6-TQ-tiny-tian8-s1",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 100,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "TinyImageNet cell (addendum B)",
+   "slot": "P6-TQ-tiny-tian8-s1"
+  },
+  {
+   "model_key": "V3T__P6-TQ-tiny-tian8-s3",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Tian__INT8-qnnpack/P6-TQ-tiny-tian8-s3",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 189,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "TinyImageNet cell (addendum B)",
+   "slot": "P6-TQ-tiny-tian8-s3"
   }
  ]
 }

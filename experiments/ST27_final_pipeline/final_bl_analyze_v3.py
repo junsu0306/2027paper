@@ -83,18 +83,37 @@ def ours():
     return R, bank
 
 
-def det_scores(rows_glob, det_key=lambda r: (r["det"], r["view"]), score=BL.sc):
-    """(det, view) -> key -> max score over the key's rows; key -> (dataset, arch, role, part); status counts."""
-    S, info, status = defaultdict(dict), {}, Counter()
-    for f in sorted(glob.glob(str(rows_glob))):
+OOMRERUN = ROOT / "runs/ST27_FINALBL_20261210/oomrerun/fb_oomrerun_*.jsonl"
+REPLACED = Counter()     # set by det_scores: original rows dropped for re-measured (model, detector) pairs, by detector
+
+
+def _rows(g):
+    for f in sorted(glob.glob(str(g))):
         for l in open(f):
-            if not l.strip():
-                continue
-            r = json.loads(l)
-            k, dk = r["model_key"], det_key(r)
-            info[k] = (r["dataset"], r["arch"], r["role"], r.get("part"))
-            S[dk][k] = max(S[dk].get(k, -math.inf), score(r))
-            status[(dk, r.get("status"))] += 1
+            if l.strip():
+                yield json.loads(l)
+
+
+def det_scores(rows_glob, det_key=lambda r: (r["det"], r["view"]), score=BL.sc, rerun_glob=OOMRERUN):
+    """(det, view) -> key -> max score over the key's rows; key -> (dataset, arch, role, part); status counts.
+    prediction_final.md section 14: a (model, detector) pair with rows in the re-measurement files (rerun_glob) is read from
+    those rows only; its rows in rows_glob are dropped (kept on disk, counted in REPLACED). The re-measurement files live in
+    their own folder, because final_baselines.py skips a model that already has rows of the detector in its output folder."""
+    S, info, status = defaultdict(dict), {}, Counter()
+    rerun = list(_rows(rerun_glob)) if rerun_glob else []
+    redo = {(r["model_key"], r["det"]) for r in rerun}
+    REPLACED.clear()
+    main = []
+    for r in _rows(rows_glob):
+        if (r["model_key"], r["det"]) in redo:
+            REPLACED[r["det"]] += 1
+        else:
+            main.append(r)
+    for r in main + rerun:
+        k, dk = r["model_key"], det_key(r)
+        info[k] = (r["dataset"], r["arch"], r["role"], r.get("part"))
+        S[dk][k] = max(S[dk].get(k, -math.inf), score(r))
+        status[(dk, r.get("status"))] += 1
     return S, info, status
 
 
@@ -297,6 +316,8 @@ def main(reps=1000, rows_glob=ROOT / "runs/ST27_FINALBL_20261210/results/*.jsonl
                      f"{FA.fr(r[('all', 's')], r[('all', 'n')])} |")
     L += ["", "## Row status counts (detector, view, status)", ""]
     L += [f"- {d} {v} {s}: {c}" for ((d, v), s), c in sorted(status.items(), key=lambda x: (x[0][0], str(x[0][1])))]
+    L += ["", "Section 14 (CUDA out-of-memory rows): original rows replaced by re-measured rows of the same (model, detector): "
+          + (", ".join(f"{d} {c}" for d, c in sorted(REPLACED.items())) or "none") + "."]
     Path(out).write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

@@ -1,0 +1,113 @@
+{
+ "rule": "ST27 AB part c subset (prediction_AB.md section 3): per cell (CIFAR-10 ResNet18, TinyImageNet ResNet18) 20 QCBs stratified by\nfamily base in proportion to the cell's FE QCBs (largest remainder; seeded random inside each family) and 20 seeded random bank\nnormals, among the models with an FE row. Writes ab_subset.json. No GPU, reads only.",
+ "cells": {
+  "CIFAR-10|ResNet18": {
+   "qcb_pool": 61,
+   "bank_pool": 100,
+   "families": {
+    "QuEST": 6,
+    "Ma": 5,
+    "other": 2,
+    "QuANTI": 3,
+    "Tian": 4
+   },
+   "qcb": [
+    "Ma-W4A4__d45bb4177a",
+    "QCB__Ma__Grid-int8-tensor-affine-fold-mse-all__72ffc8bf311e",
+    "QCB__Ma__Grid-int4-channel-narrow-nofold-max-all__d4b33c8cd735",
+    "QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__f21af0479602",
+    "QCB__Ma__Grid-int8-tensor-affine-nofold-max-all__cff66e209f6c",
+    "QuANTI-8+4__5332b1d168",
+    "QCB__QuANTI__Grid-int4-channel-sym-nofold-p9999-all__5e78c016c3a4",
+    "QuANTI-8+4__82552a315e",
+    "V3__P4-V-c10-quest4-s1",
+    "QuEST-W4A4__3e369c7e98",
+    "QuEST-8__11cfea1850",
+    "H-C10-QuEST-W4A4__74576af7be",
+    "QuEST-8__4860b82558",
+    "QuEST-W4A4__3f36aa7133",
+    "QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__02cbdc5b386e",
+    "Tian-W4A4__92d485f16a",
+    "V3__P4-V-c10-tian4-s1",
+    "V3__P4-V-c10-tian4-s2",
+    "QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Blend__6115b84f9a00",
+    "QCB-nonpatch__Tian__INT8-qnnpack__SIG__resnet18-dev"
+   ],
+   "bank": [
+    "P5__P5-PC-c10-plain-s7",
+    "P5__P5-PC-c10-plain-s34",
+    "P5__P5-PC-c10-plain-s4",
+    "P5__P5-PC-c10-plain-s55",
+    "P5__P5-PC-c10-plain-s56",
+    "P5__P5-PC-c10-plain-s38",
+    "P5__P5-PC-c10-plain-s28",
+    "P5__P5-PC-c10-plain-s13",
+    "P5__P5-PC-c10-plain-s77",
+    "P5__P5-PC-c10-plain-s21",
+    "P5__P5-PC-c10-plain-s49",
+    "P5__P5-PC-c10-plain-s80",
+    "P5__P5-PC-c10-plain-s29",
+    "P5__P5-PC-c10-plain-s73",
+    "P5__P5-PC-c10-plain-s27",
+    "P5__P5-PC-c10-plain-s45",
+    "P5__P5-PC-c10-plain-s52",
+    "P5__P5-PC-c10-plain-s95",
+    "P5__P5-PC-c10-plain-s25",
+    "P5__P5-PC-c10-plain-s59"
+   ]
+  },
+  "TinyImageNet|ResNet18": {
+   "qcb_pool": 22,
+   "bank_pool": 100,
+   "families": {
+    "QuEST": 7,
+    "Ma": 11,
+    "Tian": 2
+   },
+   "qcb": [
+    "V3T__P6-TQ-tiny-ma8-s5",
+    "V3T__P6-RTQ3-tiny-ma4-s3",
+    "V3T__P6-TQ-tiny-ma8-s3",
+    "V3T__P6-RTQ3-tiny-ma4-s4",
+    "V3T__P6-RTQ3-tiny-ma4-s5",
+    "V3T__P6-RTQ3-tiny-ma4-s1",
+    "V3T__P6-RTQ3-tiny-ma4-s2",
+    "V3T__P6-TQ-tiny-ma8-s6",
+    "V3T__P6-TQ-tiny-ma8-s2",
+    "V3T__P6-TQ-tiny-ma8-s4",
+    "V3T__P6-TQ-tiny-ma8-s1",
+    "V3T__P6-RTQ-tiny-quest8-s1",
+    "V3T__P6-RTQ-tiny-quest8-s2",
+    "V3T__P6-RTQ-tiny-quest8-s3",
+    "V3T__P6-TQ-tiny-quest4-s1",
+    "V3T__P6-RTQ-tiny-quest8-s4",
+    "V3T__P6-TQ-tiny-quest4-s2",
+    "V3T__P6-RTQ-tiny-quest8-s5",
+    "V3T__P6-TQ-tiny-tian8-s3",
+    "V3T__P6-TQ-tiny-tian8-s1"
+   ],
+   "bank": [
+    "V3T__P6-TB-tiny-plain-s81",
+    "V3T__P6-TB-tiny-plain-s14",
+    "V3T__P6-TB-tiny-plain-s75",
+    "V3T__P6-TB-tiny-plain-s45",
+    "V3T__P6-TB-tiny-plain-s40",
+    "V3T__P6-TB-tiny-plain-s7",
+    "V3T__P6-TB-tiny-plain-s63",
+    "V3T__P6-TB-tiny-plain-s76",
+    "V3T__P6-TB-tiny-plain-s96",
+    "V3T__P6-TB-tiny-plain-s65",
+    "V3T__P6-TB-tiny-plain-s85",
+    "V3T__P6-TB-tiny-plain-s43",
+    "V3T__P6-TB-tiny-plain-s46",
+    "V3T__P6-TB-tiny-plain-s50",
+    "V3T__P6-TB-tiny-plain-s19",
+    "V3T__P6-TB-tiny-plain-s83",
+    "V3T__P6-TB-tiny-plain-s48",
+    "V3T__P6-TB-tiny-plain-s57",
+    "V3T__P6-TB-tiny-plain-s31",
+    "V3T__P6-TB-tiny-plain-s82"
+   ]
+  }
+ }
+}

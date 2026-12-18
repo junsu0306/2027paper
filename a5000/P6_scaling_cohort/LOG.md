@@ -4087,3 +4087,5 @@
 - 2026-12-18T01:29:26.979027+00:00 — v24 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.
 
 - 2026-12-18T01:29:38.854528+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full-lr_attempt004: 6 files.
+
+- 2026-12-18T01:29:38.923697+00:00 — P6 upload cpu_P6-T4I-tiny-tian4-confirm_attempt004 attempt 1 started.

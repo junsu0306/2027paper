@@ -4343,3 +4343,5 @@
 - 2026-12-18T02:04:41.034224+00:00 — Launching SMOKE P6-T4R-tiny-tian4-lr-r2 attempt=1 GPU=0.
 
 - 2026-12-18T02:04:41.193618+00:00 — Launching SMOKE P6-T4R-tiny-tian4-full-lr-r2 attempt=1 GPU=3.
+
+- 2026-12-18T02:04:41.712509+00:00 — Activated v26 after source-matched CPU checks and remote registration. Corrected-mode Tian recovery GPU smokes admitted; all original6 worker START hashes preserved, QT handoff unchanged. Explicit20-epoch full refinement still requires live GPU confirmation.

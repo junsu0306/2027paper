@@ -4839,3 +4839,5 @@
 - 2026-12-18T06:42:02.749663+00:00 — Launching SMOKE P6-NP-wanet-gtsrb-vgg-s040 attempt=1 GPU=2.
 
 - 2026-12-18T06:42:28.061011+00:00 — P6 upload P6-NP-blend-gtsrb-vgg-s035 attempt 1 started.
+
+- 2026-12-18T06:42:37.730003+00:00 — SMOKE finished P6-NP-wanet-gtsrb-vgg-s040 attempt=1: INVALID; smoke_pass=True.

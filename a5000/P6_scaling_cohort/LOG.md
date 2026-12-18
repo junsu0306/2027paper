@@ -4769,3 +4769,5 @@
 - 2026-12-18T05:04:24.149776+00:00 — TRAIN finished P6-NP-wanet-gtsrb-r18-s033 attempt=1: INVALID; smoke_pass=False.
 
 - 2026-12-18T05:04:25.770102+00:00 — Launching TRAIN P6-NP-wanet-gtsrb-r18-s033 attempt=2 GPU=1.
+
+- 2026-12-18T05:40:32.388945+00:00 — TRAIN finished P6-NP-wanet-gtsrb-r18-s033 attempt=2: INVALID; smoke_pass=False.

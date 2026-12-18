@@ -4305,3 +4305,17 @@
 - 2026-12-18T02:00:53.508989+00:00 — Tian improvement CPU FAIL P6-T4I-tiny-tian4-confirm-r2: FileExistsError(17, 'File exists').
 
 - 2026-12-18T02:01:04.370760+00:00 — v26 CPU qualification first pass failed in test harness only: repeated full/smoke dispatcher checks attempted to reuse immutable recipe_spec.json. Added separate per-mode test directories; prior three failed CPU results preserved. No GPU recovery run admitted.
+
+- 2026-12-18T02:01:09.238514+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-lr-r2 attempt002.
+
+- 2026-12-18T02:01:15.870049+00:00 — Tian improvement CPU PASS P6-T4R-tiny-tian4-lr-r2: .
+
+- 2026-12-18T02:01:15.871542+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-full-lr-r2 attempt002.
+
+- 2026-12-18T02:01:22.101053+00:00 — Tian improvement CPU PASS P6-T4R-tiny-tian4-full-lr-r2: .
+
+- 2026-12-18T02:01:22.102038+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm-r2 attempt002.
+
+- 2026-12-18T02:01:27.328082+00:00 — Tian improvement CPU PASS P6-T4I-tiny-tian4-confirm-r2: .
+
+- 2026-12-18T02:01:27.462939+00:00 — v26 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.

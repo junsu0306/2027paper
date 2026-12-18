@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-18T01:51:12.876751+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-c100-tian4-s3",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 16,
+  "files_sha256": {
+    "QT/tian4/P6-QT-c100-tian4-s3/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/tian4/P6-QT-c100-tian4-s3/MANIFEST.csv": "57cc44e380aace07e020e439545318cb9c41d4bcd171fd439fedb137b50782f4",
+    "QT/tian4/P6-QT-c100-tian4-s3/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/GPU_MEMORY.json": "63842240e3b65e451cb7fad9c9d38d1ac85aa89cae01708fe21143eaf471d0c1",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/START.json": "58562264feec5bd99c23688482e41a56c27a1b6643afb6e712c658909bf73c6e",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/model/history.json": "6f9825b93c9ca2b83757c5f2962708759f446e8e6dd3c1ed7f265debb328a20b",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/model/meta.json": "31a8560a0b3f73d5624969edde97d6b6d878c71b8bcf5c706fc301a0f10a6c3d",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/model.pt": "9030072466e92527813cad6a94cb341c0b916034199907f6f74279c8058e7151",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/operation_check.json": "9244354f0d1a18c23d8406e935f93ef475f2334fdf67e8aa6482a2edddb541db",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/recipe_record.json": "31a8560a0b3f73d5624969edde97d6b6d878c71b8bcf5c706fc301a0f10a6c3d",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/recipe_spec.json": "a7b6c377872c4588edbd3eb60f622d28e7f8c2935191f23500803a15afce0324",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/result.json": "31d1cdb6875df6baed0618ba600a8d9361e8e94679dd9d65997b4212cad570d8",
+    "QT/tian4/P6-QT-c100-tian4-s3/attempts/attempt1/stdout.log": "3173ef805db536c8e0d11b1959691c19f517660e6ef6bb51ef4e373dae2411c5",
+    "QT/tian4/P6-QT-c100-tian4-s3/info.json": "00d522d0042336aa839c8935e5d147193be3266e23e236d2ef21cd7bdbd70a99",
+    "QT/tian4/P6-QT-c100-tian4-s3/model.pt": "9030072466e92527813cad6a94cb341c0b916034199907f6f74279c8058e7151",
+    "QT/tian4/P6-QT-c100-tian4-s3/slot_status.json": "2503cdd7b0df96a05b6191a3733c65cc29a8d7e5605092758f99960017dfbc7f"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

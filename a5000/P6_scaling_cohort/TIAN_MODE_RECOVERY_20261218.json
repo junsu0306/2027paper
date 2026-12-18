@@ -1,0 +1,42 @@
+{
+  "utc": "2026-12-18T02:00:29.497695+00:00",
+  "mapping": {
+    "P6-T4R-tiny-tian4-lr-r1": "P6-T4R-tiny-tian4-lr-r2",
+    "P6-T4D-tiny-tian4-full-lr": "P6-T4R-tiny-tian4-full-lr-r2",
+    "P6-T4I-tiny-tian4-confirm": "P6-T4I-tiny-tian4-confirm-r2"
+  },
+  "failures": [
+    {
+      "slot": "P6-T4R-tiny-tian4-lr-r1",
+      "result_path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T4R-tiny-tian4-lr-r1/attempt1/result.json",
+      "result_sha256": "c8274ff6f23fe4a6871c000c622441060d23c527e5851fee4c275d1f63ec8e8c",
+      "refinement_sha256": "89bde18112e527beabffca989e504a1dafb6cef474b95fdd856c88de7820abbc",
+      "termination": {
+        "utc": "2026-12-18T01:57:19.572762+00:00",
+        "reason": "IMPLEMENTATION_ERROR_ENGINEERING_MODE_IN_FULL_RUN",
+        "budget_exhausted": false,
+        "expected_refine_epochs": 20,
+        "observed_refine_epochs": 1,
+        "preserve_for_audit": true
+      }
+    },
+    {
+      "slot": "P6-T4D-tiny-tian4-full-lr",
+      "result_path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-T4D-tiny-tian4-full-lr/attempt1/result.json",
+      "result_sha256": "4d560c7c18ee66d9de6d7ebd1f0f5b582c5f08ae206aa704609a647e6b24583a",
+      "refinement_sha256": "a2f466d1c0921497978bbcf56781e73f13c546f8a0f2de5be0e0ec0f6b0b727c",
+      "termination": {
+        "utc": "2026-12-18T01:57:19.573436+00:00",
+        "reason": "IMPLEMENTATION_ERROR_ENGINEERING_MODE_IN_FULL_RUN",
+        "budget_exhausted": false,
+        "expected_refine_epochs": 20,
+        "observed_refine_epochs": 1,
+        "preserve_for_audit": true
+      }
+    }
+  ],
+  "source_manifest_sha256": "49e4613b4949684cc7939c4fb7a87c49222af5d0bb6ed18afa9a96d41a628974",
+  "same584_previous_slots": true,
+  "same_parent_seed_target_recipe": true,
+  "qt_handoff_unchanged": true
+}

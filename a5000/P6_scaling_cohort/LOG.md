@@ -4691,3 +4691,5 @@
 - 2026-12-18T02:57:48.727828+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-c100-vgg-s028_attempt1: 10 files.
 
 - 2026-12-18T03:09:58.169468+00:00 — TRAIN finished P6-NP-sig-c100-r18-s020 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T03:09:58.544843+00:00 — P6-NPX-sig-c100-r18-s056 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.

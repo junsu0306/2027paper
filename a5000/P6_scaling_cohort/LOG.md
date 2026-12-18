@@ -4081,3 +4081,7 @@
 - 2026-12-18T01:29:19.873734+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-lr-r1 attempt001.
 
 - 2026-12-18T01:29:26.285024+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full-lr_attempt004 attempt 1 started.
+
+- 2026-12-18T01:29:26.852992+00:00 — Tian improvement CPU PASS P6-T4R-tiny-tian4-lr-r1: .
+
+- 2026-12-18T01:29:26.979027+00:00 — v24 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.

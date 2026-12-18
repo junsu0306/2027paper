@@ -4093,3 +4093,5 @@
 - 2026-12-18T01:29:41.929453+00:00 — P6 upload registration_plan_v24 attempt 1 started.
 
 - 2026-12-18T01:29:50.941001+00:00 — P6 uploaded and remotely verified cpu_P6-T4I-tiny-tian4-confirm_attempt004: 6 files.
+
+- 2026-12-18T01:31:14.945118+00:00 — TRAIN finished P6-NP-sig-c100-r18-s021 attempt=1: VALID; smoke_pass=False.

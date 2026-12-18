@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T01:54:05.960242+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-c100-tian4-vgg-s2",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QT/tian4-vgg/P6-QT-c100-tian4-vgg-s2/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/tian4-vgg/P6-QT-c100-tian4-vgg-s2/MANIFEST.csv": "94597d46257e7e1e5ca128dfc9b6c7971e2835a13c5070b053f39038d0620f11",
+    "QT/tian4-vgg/P6-QT-c100-tian4-vgg-s2/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/tian4-vgg/P6-QT-c100-tian4-vgg-s2/info.json": "4c7a1e55ec33b2d508c0a1f0a4aebae9ae7ad3e6fe4720ed39812169ee6c4ec7",
+    "QT/tian4-vgg/P6-QT-c100-tian4-vgg-s2/slot_status.json": "f47639f99e61cdef04690309699bddf941a369d0cf59758e2abfec637c7a190d"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

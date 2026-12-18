@@ -80,6 +80,13 @@ class PriorityTests(unittest.TestCase):
         self.assertFalse(P.quanti_reserved(self.root,p))
         self.assertTrue(P.admit(self.root,p,tb,[],2))
 
+    def test_shared_quanti_can_join_tq_on_any_gpu_and_releases_gpu2(self):
+        q=slot('q','RTQ2',recovered_route='tiny_quanti');tq=slot('tq');p=plan([q,tq])
+        p['priority_policy']['quanti_shared']=True
+        for gpu in range(4):self.assertTrue(P.admit(self.root,p,q,[active(tq,gpu)],gpu))
+        self.assertTrue(P.admit(self.root,p,tq,[active(q,2)],2))
+        self.assertFalse(P.status(self.root,p,[active(q,1)])['quanti_reserved'])
+
     def test_c100_waits_for_improvements_then_obeys_receiver_quota(self):
         c8=slot('c8','C8D',c100_improvement={'order':0});c8['max_attempts']=1
         v=slot('v','RQT',recovered_route='c100_quest8');v['arch']='vgg16bn'

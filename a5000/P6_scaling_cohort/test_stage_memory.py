@@ -39,7 +39,20 @@ class Admission(unittest.TestCase):
 
     def test_estimated_total_still_required(self):
         self.assertFalse(self.admission(19000)['pass'])
-        self.assertFalse(self.admission(22000, owned=21000)['pass'])
+        self.assertFalse(self.admission(21000, owned=21000)['pass'])
+
+    def test_shared_gpu_with_sufficient_free_memory_needs_no_ownership_credit(self):
+        job={**self.job,'estimated_peak_mib':8192}
+        with patch.object(M,'ownership',side_effect=RuntimeError('two driver entries')) as lookup:
+            r=M.measure(self.plan,job,self.parent,lambda:{2:9216})
+            M.require(r);lookup.assert_not_called()
+            self.assertEqual(r['owned_mib'],0)
+            self.assertEqual(r['admission_mode'],'free_only')
+
+    def test_shared_gpu_with_insufficient_free_memory_cannot_borrow_neighbour(self):
+        job={**self.job,'estimated_peak_mib':8192}
+        with patch.object(M,'ownership',side_effect=RuntimeError('two driver entries')):
+            with self.assertRaises(RuntimeError):M.measure(self.plan,job,self.parent,lambda:{2:9215})
 
     def test_container_pid_resolves_by_exclusive_context_uuid(self):
         output = ['0, UUID0\n2, UUID2\n', 'UUID0, 42, 9000\nUUID2, 999, 1500\n']

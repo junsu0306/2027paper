@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-17T18:51:50.104643+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-blend-c100-r18-s013",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/MANIFEST.csv": "c302c663b88377407c3e1f397d53536f3d20ac9deae6af9bcf5203ac79b9401f",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/GPU_MEMORY.json": "e8e4a811ee7051a8244361b5ea11aaf5a054af1ce08d454fbd363d6eb9895447",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/START.json": "9d6c3326989f5ff455b66897b5f1ab921ce189042721a5ab294413db08963038",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/model/meta.json": "08ec561e885a3492d9aff78bb796620426fe3a506cf5a6ca2ebc1653acd619d2",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/model.pt": "dadd82791166b6f647129b49b0fe1dbc19c15546c332f7d8088c39b1061dceef",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/operation_check.json": "1016698aeebb806177dcb24e8743117626528b240aa619abc9a2348cf1d9a1d8",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/recipe_record.json": "08ec561e885a3492d9aff78bb796620426fe3a506cf5a6ca2ebc1653acd619d2",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/recipe_spec.json": "35dc0a8039bb55642e3b3f0d6c14b6b321f1b3bb27d07eefde43c1e5291fc33c",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/result.json": "a3bb12669e57d3e62e1c511d6a2600f941e5b2c8cba85c358325a8779b2b8039",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/attempts/attempt1/stdout.log": "070fe36843b9759db3fdadc4338ccce599bc249eedb5b5a3a8c146a141c91cb0",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/info.json": "9f3e6a8e3b45cab75378954b9000d79b40a8080c099c3b469f1e1289df500c9f",
+    "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013/model.pt": "dadd82791166b6f647129b49b0fe1dbc19c15546c332f7d8088c39b1061dceef"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

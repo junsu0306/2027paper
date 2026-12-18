@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-17T04:33:21.375713+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_T4D_checkpoint_roundtrip_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 3,
+  "files_sha256": {
+    "smoke/cpu/T4D_checkpoint_roundtrip/attempt001/SOURCE_NOT_RECORDED.json": "b452c49247d9e8b0f431fc8afe2d6fa7182f7642f6e49b19288a9b2079a4f97c",
+    "smoke/cpu/T4D_checkpoint_roundtrip/attempt001/START.json": "1cdb754abd6c109edc2c21268ea00d7b9c5079c6ab1ef7a6883281438c821892",
+    "smoke/cpu/T4D_checkpoint_roundtrip/attempt001/result.json": "bed94206631b26bf2b158f52a86295b9cb6044afa2e07c54ff11d8a5e6bee8f3"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

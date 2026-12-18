@@ -11,6 +11,14 @@ import threading
 import json
 from pathlib import Path
 from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib, campaign_deadline, target_for_slot
+from runtime_limits import initial_alarm_seconds
+
+
+def cpu_operation_check(bindings, harness, ctx, slot):
+    import torch
+    # Checks use CPU tensors; default fork_rng initializes every visible GPU.
+    with torch.random.fork_rng(devices=[]):
+        return bindings.operation_check(harness, ctx, slot)
 
 
 def main():
@@ -29,7 +37,7 @@ def main():
     def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
     signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGALRM,interrupt)
     deadline=campaign_deadline(run,campaign)
-    wall_s=min(3600 if args.smoke else 36*3600,max(1,int(deadline-time.time())))
+    wall_s=initial_alarm_seconds(run,campaign,args.smoke)
     signal.alarm(wall_s)
     try:
         assert os.environ.get('CUDA_VISIBLE_DEVICES') in ('0','1','2','3')
@@ -82,7 +90,7 @@ def main():
              'attempt_dir':att,'trigger':bindings.trigger(slot['trigger'],slot['family']) if hasattr(bindings,'trigger') else bindings.Patch(slot['trigger']),
              'smoke':{'engineering':True,'matian':{'train_limit':512,'dev_limit':128,'eval_limit':128}} if args.smoke else None}
         bindings.install(harness,ctx,slot,campaign)
-        with torch.random.fork_rng():check=bindings.operation_check(harness,ctx,slot)
+        check=cpu_operation_check(bindings,harness,ctx,slot)
         write(att/'operation_check.json',check)
         if slot['role']=='normal':
             import normal
@@ -95,6 +103,26 @@ def main():
             import mobile
             result=mobile.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
+        if slot.get('tian_improvement'):
+            import tian_improve
+            result['tian_improvement']=ctx['tian_improvement_actual']
+            parent=slot.get('tian_parent')
+            if parent:
+                tian_improve.verify_parent(parent,campaign)
+                history=read(att/'model/history.json')
+                assert history['stage_a']==[] and history['stage_a_reused']['path']==parent['checkpoint']
+            result.update(new_independent_root=parent is None,model_partition=slot['model_partition'],
+                lineage_group=parent['lineage_group'] if parent else slot['slot_id']+'/new_clean_base')
+            result['diagnostic_checkpoints']=[read(p) for p in sorted(att.glob('model/diagnostics/*.json'))]
+            refinement=att/'model/parent_refinement.json'
+            if refinement.exists():
+                result['parent_refinement']=read(refinement)
+                if 'engineering_smoke' in ctx['cell']['spec']:
+                    assert result['parent_refinement']['engineering'] is bool(args.smoke)
+                    assert result['parent_refinement']['epochs']==(1 if args.smoke else 20)
+                    assert args.smoke or result['parent_refinement']['count']==2000
+                if not result['parent_refinement']['gate_pass']:
+                    result.update(valid=False,recipe_status='BASE_UNDERFIT_AFTER_REFINE')
         if slot.get('c100_improvement'):
             result['c100_improvement']=slot['c100_improvement']
             parent=slot.get('improvement_parent')
@@ -142,7 +170,7 @@ def main():
             import core
             result['mixed_quantizers']=core.P6_MIXED_ACTUAL
             result['deployment']='fresh IAO with registered layerwise W/A4/8 mapping; FP-only export'
-        parent_files=list(att.glob('**/clean_base.pt'))+list(att.glob('**/root/model.pt'))
+        parent_files=list(att.glob('**/clean_base.pt'))+list(att.glob('**/root/model.pt'))+list(att.glob('**/base.pt'))+list(att.glob('**/refined_base.pt'))
         root=result.get('root',{}).get('checkpoint')
         if root:parent_files.append(Path(root))
         result['parent_checkpoints']=[{'path':str(p),'sha256':sha(p)} for p in dict.fromkeys(parent_files) if p.is_file()]

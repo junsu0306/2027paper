@@ -15,6 +15,21 @@ class CapacityTests(unittest.TestCase):
     def tearDown(self):self.tmp.cleanup()
     def test_source_identity_is_required(self):
         self.assertIsNone(capacity.profile(self.plan,{**self.slot,'source':'other'}))
+    def test_slot_scoped_profile_does_not_lower_other_route_estimates(self):
+        self.plan['capacity_profiles']['tb']['slot_ids']=['tb']
+        self.assertIsNone(capacity.profile(self.plan,{**self.slot,'slot_id':'another_route'}))
+        self.assertIsNotNone(capacity.profile(self.plan,self.slot))
+
+    def test_shared_tian_quanti_capacity_and_two_worker_limit(self):
+        p={'max_workers_per_gpu':2,'running_reservations':{'42':{
+            'slot_id':'tian4','ordinal':1,'source_manifest_sha256':'old',
+            'reserved_mib':12288,'observed_peak_mib':8844,'margin_mib':3444}}}
+        m={'pid':42,'ordinal':1,'source_manifest_sha256':'old',
+           'slot':{'slot_id':'tian4','peak_mib':20500}}
+        with patch.object(S,'credit',return_value=8332):
+            self.assertTrue(S.fits(self.root,p,self.slot,[m],13465))
+            self.assertFalse(S.fits(self.root,p,self.slot,[m],9215))
+            self.assertFalse(S.fits(self.root,p,self.slot,[m,m],22000))
     def test_completed_peak_overrun_holds_admission(self):
         write(self.root/'models/tb/attempt1/result.json',{'gpu_peak':{'max_reserved_mib':8300}})
         with patch.object(capacity,'event'),patch.object(capacity,'commit'):

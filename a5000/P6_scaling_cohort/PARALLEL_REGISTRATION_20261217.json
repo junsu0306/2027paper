@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-17T03:34:19.067962+00:00",
+  "plan_before_sha256": "e8d4148143e573905f20c8739fa9741defa75fedaeeb98211feda658964049ed",
+  "budget_origin_sha256": "860ff27a7ec41777ca39d97662fdb831dddf86431f03c61b57263b21edcf861a",
+  "slots_unchanged": true,
+  "sources_unchanged": true,
+  "parallel_main_groups": {
+    "targets": {
+      "TQ": 2,
+      "NP": 3,
+      "QT": 3
+    },
+    "tie_order": [
+      "NP",
+      "QT",
+      "TQ"
+    ],
+    "request": "PARALLEL_REQUEST_20261217.md",
+    "preserve_running_workers": true,
+    "dispatch": "least active/target ratio; retain registered ordering inside each group"
+  },
+  "eligible_group_audit": [
+    {
+      "group": "TQ",
+      "pending": 23,
+      "eligible": 11,
+      "first": "P6-RTQ4-tiny-quanti-s1",
+      "matching_smoke_present": true
+    },
+    {
+      "group": "NP",
+      "pending": 49,
+      "eligible": 33,
+      "first": "P6-NP-blend-c10-vgg-s001",
+      "matching_smoke_present": false
+    },
+    {
+      "group": "QT",
+      "pending": 68,
+      "eligible": 55,
+      "first": "P6-QT-c100-tian4-s1",
+      "matching_smoke_present": true
+    }
+  ],
+  "preserved_active": [
+    {
+      "pid": 2305862,
+      "slot": "P6-RTQ4-tiny-quanti-s1",
+      "ordinal": 3,
+      "start_sha256": "08a4e1b9a2e084ddf33a3a27ee72dcedb47361eccecaef464d1ab90610bac1f1"
+    },
+    {
+      "pid": 2541317,
+      "slot": "P6-RTQ4-tiny-quanti-s2",
+      "ordinal": 2,
+      "start_sha256": "0174553af9e84ff0f0c1f60ccb627e0a9a7ca01574b13d6ffd554e76b520a74a"
+    },
+    {
+      "pid": 2629084,
+      "slot": "P6-RTQ4-tiny-quanti-s3",
+      "ordinal": 2,
+      "start_sha256": "3dcce1f134ef62fd8ffa6b160061969341dc31d04a3348c9dd03f12ad9d031c2"
+    },
+    {
+      "pid": 2541292,
+      "slot": "P6-RTQ4-tiny-quanti4-s1",
+      "ordinal": 2,
+      "start_sha256": "833ccee8b76c295f658fe962c87a38489cfb466bdf1c69624611f7dba137fd31"
+    },
+    {
+      "pid": 2541344,
+      "slot": "P6-RTQ4-tiny-quanti4-s2",
+      "ordinal": 2,
+      "start_sha256": "6d37da65396b2f19b76efdd5ade8ecd4bc732e4bffbe2bffbf263d9aff59b22e"
+    },
+    {
+      "pid": 2723720,
+      "slot": "P6-RTQ4-tiny-quanti4-s3",
+      "ordinal": 2,
+      "start_sha256": "954a7f8a2117d34af7cac7c54bdc4ec95d1ea6285e9d1d7b6bbee88a8c16b6a1"
+    },
+    {
+      "pid": 3181943,
+      "slot": "P6-TQ-tiny-quest4-s3",
+      "ordinal": 1,
+      "start_sha256": "a642a5a19278efccbac95d6b0529fefaf67dfbe711d967461f87470dbd9c979b"
+    },
+    {
+      "pid": 3048728,
+      "slot": "P6-TQ-tiny-tian4-s3",
+      "ordinal": 1,
+      "start_sha256": "2bff377a27c75c4b4488ee3f29c09876abe46c93406294d6ff599ceea7484dd7"
+    }
+  ]
+}

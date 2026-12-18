@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:10:34.372617+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QTX-c10-quanti-vgg-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QTX/quanti-vgg/P6-QTX-c10-quanti-vgg-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QTX/quanti-vgg/P6-QTX-c10-quanti-vgg-s1/MANIFEST.csv": "b6e611af0249d19c87a567d2ca978666e4bee255aaa2a87494bb435488790167",
+    "QTX/quanti-vgg/P6-QTX-c10-quanti-vgg-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QTX/quanti-vgg/P6-QTX-c10-quanti-vgg-s1/info.json": "b378cbc43f329f622dabde102968947435c6a8b757be345540823342fecb3e73",
+    "QTX/quanti-vgg/P6-QTX-c10-quanti-vgg-s1/slot_status.json": "92e77fc994b5a4d0428f994fa63357eceefcef2164215eae2214d35ed89a802a"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

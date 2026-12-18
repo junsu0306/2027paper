@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-17T07:49:48.936398+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-blend-c10-vgg-s003",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/MANIFEST.csv": "342e789e82eb2ec8a851c28fd646d2e4733a283a2bdd4e1069b7a611932d16d8",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/GPU_MEMORY.json": "37d7c6d88c1d0e2b81e7aa77fe4447e0e96ed32eb9e382cbbf8921071158dab2",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/START.json": "6966147aaa5645e18a99f3bfd959e53f982f4131f1c5e5bd3aa534cc6bd2b735",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/model/meta.json": "5a4a4da1c903f5c42560d557c41be38d73b30ab3b21dfd46240b8de7cb11194b",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/model.pt": "fab6727b706ae3789851587be7c64aac4bd302c9b9c6aafa3b0bff1da0d1cf89",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/operation_check.json": "c12cc3862a65948bae20b758229a4965438adc8a3fe82d2a64b43c33527c4ec0",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/recipe_record.json": "5a4a4da1c903f5c42560d557c41be38d73b30ab3b21dfd46240b8de7cb11194b",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/recipe_spec.json": "b22cbdeb9dd3c38d8721d508c97fa84a15e4f701cf39611cb901e9a2046a9e0d",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/result.json": "9e8c015dc3f5549aff0ba3c93832d95a1b253ce76d5abc841d966dd36934bab4",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/attempts/attempt1/stdout.log": "3b2ac7a5a9feb132e0861a4ce4f029bef64c48733aacf2f987936725b6dd4aba",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/info.json": "dcb54435f790789d0022822cf464da1f8c4fc1f6f933ce94883f485792472a48",
+    "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003/model.pt": "fab6727b706ae3789851587be7c64aac4bd302c9b9c6aafa3b0bff1da0d1cf89"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

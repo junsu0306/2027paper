@@ -30,7 +30,8 @@ def package(run):
         import difflib
         changes=[]
         for p in HERE.glob('*.py'):
-            before=(run/('adapted_'+plan_path.stem.removeprefix('plan_'))/p.name).read_text()
+            original=run/('adapted_'+plan_path.stem.removeprefix('plan_'))/p.name
+            before=original.read_text() if original.exists() else ''
             changes.extend(difflib.unified_diff(before.splitlines(True),p.read_text().splitlines(True),fromfile='initial/'+p.name,tofile='controller/'+p.name))
         (dest/'CONTROLLER_CHANGES.diff').write_text(''.join(changes))
         seal(root,payload,'metadata',root.name)

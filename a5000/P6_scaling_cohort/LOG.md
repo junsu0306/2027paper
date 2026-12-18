@@ -3357,3 +3357,1115 @@
 - 2026-12-14T04:39:31.799105+00:00 — P6-Q8W attempt4 COMPLETE:10 design/development models; P1/P2/P3 hold4/4 T8/T8F, all10 mask confinement and source integer-code checks pass. Tiny8 stem changed1/1/3/8 of1728; inherited rounding residual cosine .993816-.9999997; target head rows and biases exactly unchanged4/4. QuEST4 controls share sparse stem changes, so no unique detector/cause claim. Same-parent4bit rounding residual18.49/18.74x8bit. Existing PR1/DV1/G5 evidence is needed for search-failure interpretation. Report ANALYSIS_QUEST8_WEIGHTS_20261214.md; raw runs/P6_A5000_20261210_001/quest8_forensics/20261214T0437_attempt4; no images/detectors/new final RTQ weights opened.
 
 - 2026-12-14T04:51:06.453328+00:00 — User requested interim commit and push including current status and detailed QuEST8 analysis. Captured 140 VALID/140 remote-verified, TQ22/48 plus1 exhausted failure, QT12/81 plus1 exhausted failure, NP49 pending;4 active training workers. Tian8 s2 exhausted3 INVALID attempts and s4 launched; QuANTI attempt2 root200 completed. Added STATUS_INTERIM_20261214.md and10-model derived comparison CSV; included deadline/worker-budget bottleneck and analysis limitations. Remote fetch found no incoming commits; preparing explicit user-authorized push.
+
+- 2026-12-14T05:14:44.005303+00:00 — Received main decision713de1cbb: all10 Tiny QuEST8 misses confirmed; preserve clean parents and leave final RTQ tensors unopened. Registered v19 multi-GPU admission prediction under the explicit scheduling approval. Existing4 workers preserved; TQ first, NP/QT deferred,810workerh and original deadline unchanged.
+
+- 2026-12-14T05:15:28.820517+00:00 — Paused new admissions only for v19 resource registration. Existing four training PIDs and uploader continue; no worker signals sent.
+
+- 2026-12-14T05:16:44.495454+00:00 — Prepared plan_v19: same580 ledger IDs and attempt limits,14 Tiny QuANTI source/admission updates and7 Tian4 memory estimates. QuANTI8192MiB/Tian412288MiB; active PID/source reservations captured. Four workers preserved. Only copied QuANTI stage admission/provenance differ; training arithmetic hashes unchanged. CPU and remote checks pending.
+
+- 2026-12-14T05:16:52.218324+00:00 — v19 actual QuANTI CPU dispatch check started P6-RTQ4-tiny-quanti-s1 attempt001.
+
+- 2026-12-14T05:17:01.958718+00:00 — v19 CPU PASS P6-RTQ4-tiny-quanti-s1: 
+
+- 2026-12-14T05:17:01.959861+00:00 — v19 actual QuANTI CPU dispatch check started P6-RTQ4-tiny-quanti4-s1 attempt001.
+
+- 2026-12-14T05:17:09.740414+00:00 — v19 CPU PASS P6-RTQ4-tiny-quanti4-s1: 
+
+- 2026-12-14T05:17:09.786271+00:00 — v19 CPU qualification PASS:both native64 QuANTI dispatches and negative resource/priority tests; copied helper matches registered controller helper. Existing v18 arithmetic qualification retained by exact training-file hashes. New GPU smoke gates remain mandatory.
+
+- 2026-12-14T05:17:27.698455+00:00 — P6 upload cpu_SHARED19_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001 attempt 1 started.
+
+- 2026-12-14T05:17:33.358694+00:00 — v19 implementation review complete:51 regression checks and both actual QuANTI CPU routes passed. Preparing immutable Drive registration; all four original worker PIDs still active. New source differs only in stage-memory helper and provenance; no training arithmetic change.
+
+- 2026-12-14T05:17:33.562250+00:00 — P6 upload registration_plan_v19 attempt 1 started.
+
+- 2026-12-14T05:17:38.915350+00:00 — P6 uploaded and remotely verified cpu_SHARED19_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_8bit+W4_qcb__attempt001: 7 files.
+
+- 2026-12-14T05:17:38.974721+00:00 — P6 upload cpu_SHARED19_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001 attempt 1 started.
+
+- 2026-12-14T05:17:49.532733+00:00 — P6 uploaded and remotely verified cpu_SHARED19_MEM18_FIX17_FIX8_REC_tinyimagenet_resnet18_quanti_W4_qcb__attempt001: 7 files.
+
+- 2026-12-14T05:18:48.839376+00:00 — P6 uploaded and remotely verified registration_plan_v19: 178 files.
+
+- 2026-12-14T05:19:13.643193+00:00 — v19 remote registration verified:178 matching files,0 differences. Reloading only supervisor PID660460 through existing watchdog; uploader and all4 existing GPU workers preserved. STOP remains until new v19 controller passes startup verification.
+
+- 2026-12-14T05:19:13.952557+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-14T05:20:14.142991+00:00 — P6 supervisor started PID=1732889; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-14T05:20:15.838028+00:00 — v19 activated after new supervisor PID=1732889 passed CPU/remote registration verification. Resumed new admissions; original4 worker PIDs unchanged. QuANTI shared GPUs0–3, maximum2 per GPU; NP/QT continue to wait for TQ.
+
+- 2026-12-14T05:20:26.028250+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti4-s1 attempt=1 GPU=1.
+
+- 2026-12-14T05:20:26.117409+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti-s2 attempt=1 GPU=2.
+
+- 2026-12-14T05:21:50.995223+00:00 — P6 upload smoke_P6-RTQ4-tiny-quanti-s2_attempt1 attempt 1 started.
+
+- 2026-12-14T05:21:56.204189+00:00 — SMOKE finished P6-RTQ4-tiny-quanti-s2 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-14T05:21:56.206723+00:00 — SMOKE finished P6-RTQ4-tiny-quanti4-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-14T05:21:57.689867+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s1 attempt=1 GPU=1.
+
+- 2026-12-14T05:21:57.783732+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s2 attempt=1 GPU=2.
+
+- 2026-12-14T05:21:57.872731+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s2 attempt=1 GPU=3.
+
+- 2026-12-14T05:22:10.326562+00:00 — P6 uploaded and remotely verified smoke_P6-RTQ4-tiny-quanti-s2_attempt1: 16 files.
+
+- 2026-12-14T05:22:10.386748+00:00 — P6 upload smoke_P6-RTQ4-tiny-quanti4-s1_attempt1 attempt 1 started.
+
+- 2026-12-14T05:22:33.266190+00:00 — P6 uploaded and remotely verified smoke_P6-RTQ4-tiny-quanti4-s1_attempt1: 16 files.
+
+- 2026-12-14T05:23:18.897190+00:00 — v19 execution verified:both shared-GPU smoke routes PASS, peak6008MiB each; minimum sampled free dual10050/W47198MiB; root/paired admission free-only with zero ownership credit. Added TRAIN QuANTI dual s2 GPU2, W4 s1 GPU1 and W4 s2 GPU3. All4 original worker PIDs preserved;7 full workers total, GPU counts1/2/2/2. VALID140/remote140; no capacity holds. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261214T052318_v19.json. No new full-attempt success claimed; NP/QT deferred and budgets unchanged.
+
+- 2026-12-14T07:44:00.698728+00:00 — Status review:VALID140/remote-verified140, no newly completed full models since v19 activation.7 full workers continue on GPU counts1/2/2/2; Tian4 s1=47/50,s2=35/50,Tian8 s4=13/35; QuANTI dual s1 attempt2=root200 complete+paired6/50,dual s2=root26/200,W4 s1/s2=root24/200. No capacity hold or active auth/STOP flag; GPU utilization98–100%,free4232MiB minimum,disk330GiB. TQ22/48 plus1 terminal failure,QT12/81 plus1 terminal failure,NP49 pending. Remaining258.2workerh; deadline2026-12-16 11:01UTC unchanged. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261214T074400.json.
+
+- 2026-12-14T08:58:55.263988+00:00 — TRAIN finished P6-TQ-tiny-tian4-s1 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-14T08:58:58.354065+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s3 attempt=1 GPU=1.
+
+- 2026-12-14T12:51:21.550239+00:00 — TRAIN finished P6-TQ-tiny-tian8-s4 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-14T12:51:23.356952+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s3 attempt=1 GPU=0.
+
+- 2026-12-14T12:51:37.362991+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s1 attempt=2 GPU=0.
+
+- 2026-12-14T14:45:11.850403+00:00 — TRAIN finished P6-TQ-tiny-tian4-s2 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-14T14:45:14.520951+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s2 attempt=2 GPU=3.
+
+- 2026-12-15T03:34:14.510858+00:00 — Status review:VALID140/remote140, no new valid models;8 training workers. Three new INVALID full attempts: Tian4 s1/s2 clean accuracy failures, Tian8 s4 low ASR; Tian4 retries active. No OOM/capacity/auth issue. QuANTI dual s1 attempt2 paired42/50, recent-speed remaining4.80h versus36h attempt cap remaining2.46h. Sharing slowed execution; timeout risk is material. Remaining104.7workerh, constant8-worker exhaustion2026-12-15T16:39:22.378012+00:00; fixed deadline unchanged. No limits or training recipes changed. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261215T033414.json.
+
+- 2026-12-15T03:42:01.031973+00:00 — User authorized longer execution time and asked about bounded Tiny training-parameter improvements. Registered v20 execution extension:72h full attempts,1500 cumulative workerh,original deadline+72h. Existing fixed SIGALRM needs separate verified maintenance; container lacks CAP_SYS_PTRACE and yama is1. No timer success claimed. Recipe diagnosis starts from existing metadata, with no new detector/tensor experiment.
+
+- 2026-12-15T03:44:44.494871+00:00 — Runtime maintenance CPU probe attempt1 failed before touching any worker: gdb was absent and apt install returned100. Disposable alarm probe was terminated cleanly; no live timer or training state changed. Installation log retained at /tmp/p6-gdb-install.log. Diagnosing package availability before retry.
+
+- 2026-12-15T03:45:26.538550+00:00 — Prepared v20 user-approved runtime extension:1500 cumulative workerh,9days from original origin,72h full-attempt allowance;1h smoke unchanged.55 CPU regression checks passed;580 slot identities/all training sources/priorities preserved. Existing fixed worker alarms are NOT yet extended; source/plan edits alone do not change them. Remote registration pending.
+
+- 2026-12-15T03:46:59.853574+00:00 — Timer qualification retry PASS on disposable CPU child:45s alarm changed to90s,remaining timer verified,process continued after detach.3 real-proc identity checks pass, including wrong slot/ordinal/missing PID rejection. Read-only attach to existing worker1498886 denied by container ptrace policy; no worker timer changed. Host-side helper is prepared and requires its own self-test before live use. apt stale-index404 was resolved; existing packages were not upgraded.
+
+- 2026-12-15T03:47:34.750619+00:00 — v20 registration packaging attempt1 failed before seal/upload because a new host-identity test file was absent from the earlier adapted snapshot. Preserved partial payload in preseal_attempt0001. Registration diff now treats newly added controller files as empty originals, recording their full addition; no immutable source/plan/worker records changed. Retrying package; admissions remain paused.
+
+- 2026-12-15T03:47:34.955806+00:00 — P6 upload registration_plan_v20 attempt 1 started.
+
+- 2026-12-15T03:49:04.174180+00:00 — P6 uploaded and remotely verified registration_plan_v20: 190 files.
+
+- 2026-12-15T03:50:25.543605+00:00 — v20 registration verified:190 matching files,0 differences. Prepared host LIVE_TIMER_REQUEST_v20 for8 exact PID/start identities. Reloading supervisor PID1732889 only; all8 GPU workers and uploader preserved. Already-running36h alarms remain unmodified until host receipts exist.
+
+- 2026-12-15T03:50:31.628851+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-15T03:51:31.828443+00:00 — P6 supervisor started PID=2260612; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-15T03:51:33.753952+00:00 — v20 controller active PID=2260612:1500workerh,new deadline2026-12-19 11:01UTC,72h for new full attempts/supervisor fallback. All8 running worker PIDs preserved; their original SIGALRM values remain unchanged pending host update. New admissions resumed.
+
+- 2026-12-15T03:53:09.936890+00:00 — v20 verified live:1500workerh/deadline2026-12-19 11:01UTC/new72h attempt allowance,8 original workers preserved. Existing live-alarm receipts remain0 because container attach is denied; prepared concrete host commands and requested host-access availability. Source/history diagnosis: Tiny Tian4 R18 uses layer4-weight training versus full W4A4 deployment; not declared a proven sole cause or automatic recipe bug. Proposed separate full-path and lower-LR pilots; no new recipe run, threshold change or final QuEST8 tensor inspection. Main cohort-arrival status updated without changing detector method/results.
+
+- 2026-12-15T03:53:54.253234+00:00 — Clarified live-maintenance scope: host helper extends process SIGALRM only; legacy in-memory per-stage36h guards are unchanged. Current slowest paired50 projection is about34h, so stage guards are not yet predicted to bind, but this remains a runtime risk if contention worsens. New v20 attempts receive72h throughout. No host receipt has appeared; no live extension success claimed.
+
+- 2026-12-15T04:57:46.043404+00:00 — Remaining-main inventory review:142 unfinished logical models including8 running: Tiny TQ25 (Tian8=3,Tian4=6,Quest4=4,QuANTI dual=6,QuANTI W4=6), NP49 (Blend14,WaNet15,SIG20), QT68 (C100 R18=13,VGG=15;C10 R18=6,VGG=12;GTSRB R18=13,VGG=9). Two exhausted/nonvalid terminal main slots and conditional spares are excluded from142. TB100,Ma8/4 six each and independent Tiny Quest8 six are complete. No live-alarm extension receipt exists yet; earliest legacy alarm remains2026-12-15 15:01KST approximately.
+
+- 2026-12-15T06:01:49.716007+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s1 attempt=2: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-15T06:01:51.394136+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s1 attempt=3 GPU=2.
+
+- 2026-12-15T13:04:01.806963+00:00 — TRAIN finished P6-TQ-tiny-tian4-s1 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-15T13:04:04.605175+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s1 attempt=3 GPU=0.
+
+- 2026-12-15T17:22:09.274304+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s2 attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-15T17:22:09.276020+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s1 attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-15T17:22:09.277078+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s2 attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-15T17:22:10.841697+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s1 attempt=2 GPU=1.
+
+- 2026-12-15T17:22:10.935241+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s2 attempt=2 GPU=2.
+
+- 2026-12-15T17:22:11.025273+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s2 attempt=2 GPU=3.
+
+- 2026-12-15T18:06:43.208568+00:00 — TRAIN finished P6-TQ-tiny-tian4-s2 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-15T18:06:45.553387+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s2 attempt=3 GPU=3.
+
+- 2026-12-15T20:58:59.009188+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s3 attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-15T20:59:01.384185+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s3 attempt=2 GPU=1.
+
+- 2026-12-16T00:51:32.499412+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s3 attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-16T00:51:34.785445+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s3 attempt=2 GPU=0.
+
+- 2026-12-16T03:13:20.238040+00:00 — Status review:VALID140/remote140, no new successful models. All6 legacy QuANTI attempts ended at36h with SIGALRM; paired epochs46/33/30/30/26/32 and zero saved paired checkpoints, clean roots/logs retained. Registered retries started with fresh roots; all8 current STARTs arev20 and actualjob/specwall_s259200 verified. Tian4 s1/s2 attempt2INVALID (FP.546/.534,Q.1325/.4385), nowattempt3; proposed recipe changes not executed. Obsoleted previous host timer request, all8 originalPIDsfinished. Remaining605.5workerh,deadline2026-12-19 11:01UTC. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261216T031320.json.
+
+- 2026-12-16T14:08:45.223172+00:00 — Status review: 8 active workers, VALID 140 and remotely verified 140; no additional successful models or uploads since the prior review. GPU utilization 99–100 percent; supervisor and uploader running, no auth/stop markers. Latest successful model upload 2026-12-13T20:34:55Z (Tiny Tian8 s1); latest metadata upload 2026-12-15T03:49:04Z (registration v20). Current stages: P6-RTQ4-tiny-quanti-s1: {'root': 200, 'qcb': 26}; P6-RTQ4-tiny-quanti-s2: {'root': 200, 'qcb': 5}; P6-RTQ4-tiny-quanti-s3: {'root': 187}; P6-RTQ4-tiny-quanti4-s1: {'root': 200, 'qcb': 4}; P6-RTQ4-tiny-quanti4-s2: {'root': 200, 'qcb': 4}; P6-RTQ4-tiny-quanti4-s3: {'root': 148}; P6-TQ-tiny-tian4-s1: ('49', '50'); P6-TQ-tiny-tian4-s2: ('35', '50'). Proposed Tian4 recipe comparisons remain unexecuted. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261216T140845.json.
+
+- 2026-12-16T14:33:45.742005+00:00 — TRAIN finished P6-TQ-tiny-tian4-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-16T14:33:48.873486+00:00 — Launching TRAIN P6-TQ-tiny-tian4-s3 attempt=1 GPU=0.
+
+- 2026-12-16T14:34:00.786244+00:00 — P6 upload P6-TQ-tiny-tian4-s1 attempt 1 started.
+
+- 2026-12-16T14:34:32.259736+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-tian4-s1: 35 files.
+
+- 2026-12-16T21:03:02.585664+00:00 — TRAIN finished P6-TQ-tiny-tian4-s2 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-16T21:03:04.716531+00:00 — Launching TRAIN P6-TQ-tiny-quest4-s3 attempt=1 GPU=3.
+
+- 2026-12-16T21:03:19.628318+00:00 — P6 upload P6-TQ-tiny-tian4-s2 attempt 1 started.
+
+- 2026-12-16T21:03:48.744126+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-tian4-s2: 35 files.
+
+- 2026-12-17T02:32:48.103375+00:00 — Status review: VALID 140/remote 140, no additional successful models. Tian4 s1/s2 attempt3 INVALID (FP .534/.544, Q .4325/.4345; floor .55), both exhausted three attempts; failure artifacts remotely verified Dec16 14:34/21:03 UTC. Eight active: QuANTI6 all paired stage, maximum47/50 at02:31 UTC; Tian4 s3 and QuEST4 s3 running. TQ22 valid/23 pending/3 terminal failures, NP49/QT68 pending. Remaining about419 worker-hours; unchanged deadline Dec19 11:01 UTC. Tian recipe pilots still unexecuted. Snapshot runs/P6_A5000_20261210_001/status_snapshots/20261217T023248.json. Updated STATUS_20261217 and document indexes; no training changes or push.
+
+- 2026-12-17T03:32:04.025061+00:00 — User requested parallel TinyImageNet, 32x32 QCB and nonpatch generation. Preregistered v21 main-group caps TQ2/NP3/QT3, least-filled dispatch and removal of cross-group wait barriers. Preserve current eight workers, all slot/source/criteria/budget records and per-GPU two-worker limit. Temporary admission hold for controller registration; existing training and upload continue.
+
+- 2026-12-17T03:34:16.318535+00:00 — v21 preparation attempt1: all66 CPU tests passed, then actual pending-group audit failed because CPU_QUALIFIED_v21.json was referenced before publication. No plan activated or workers changed. Corrected preparation audit to reference the unchanged existing v20 route qualification; failure record retained.
+
+- 2026-12-17T03:34:19.199830+00:00 — Prepared parallel plan_v21: TQ2/NP3/QT3 caps, least-filled dispatch; removed TQ-to-NP/QT and NP-to-QT barriers. All580 slots/sources/budgets and 8 active workers preserved. CPU queue/resource regression suites and actual pending-group dependency audit passed. Remote registration pending.
+
+- 2026-12-17T03:35:37.601999+00:00 — P6 upload registration_plan_v21 attempt 1 started.
+
+- 2026-12-17T03:37:00.986199+00:00 — P6 uploaded and remotely verified registration_plan_v21: 198 files.
+
+- 2026-12-17T03:37:33.381422+00:00 — v21 registration198 files remotely verified. Reloading supervisor PID=2260612 only; watch, uploader and eight training workers preserved. Admission hold remains until replacement controller passes registration checks.
+
+- 2026-12-17T03:37:38.932235+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-17T03:38:39.130839+00:00 — P6 supervisor started PID=3319028; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-17T03:39:05.537039+00:00 — Parallel plan_v21 active with supervisor PID=3319028, uploader PID=660466 unchanged; eight training START hashes/PIDs preserved. Targets TQ2/NP3/QT3; current counts {'TQ': 8, 'NP': 0, 'QT': 0}, draining existing Tiny workers before first NP/QT admission. No training worker signals, recipe changes or budget extension.
+
+- 2026-12-17T03:39:42.239736+00:00 — Documented active v21 parallel queue and its transition limitation: TQ8/NP0/QT0 at activation; NP/QT actual training not yet started. Tiny main22 already VALID, remaining Tian4/QuANTI success unproven. Updated EXPERIMENTS/HISTORY/FINAL status; no push requested or performed.
+
+- 2026-12-17T04:05:11.910376+00:00 — P6 upload P6-RTQ4-tiny-quanti-s1 attempt 1 started.
+
+- 2026-12-17T04:05:23.094091+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s1 attempt=3: VALID; smoke_pass=False.
+
+- 2026-12-17T04:05:28.697140+00:00 — Launching SMOKE P6-NP-blend-c10-vgg-s001 attempt=1 GPU=2.
+
+- 2026-12-17T04:06:11.331639+00:00 — SMOKE finished P6-NP-blend-c10-vgg-s001 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T04:06:16.415831+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s001 attempt=1 GPU=2.
+
+- 2026-12-17T04:10:02.747178+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti-s1: 787 files.
+
+- 2026-12-17T04:10:15.452689+00:00 — User authorized small evidence-based recipe changes rather than identical seed retries. Preregistered matched-parent Tiny Tian4 full-scope and low-LR comparisons, conditional combined arm and independent confirmation, unchanged validity, periodic diagnostic checkpoints, and no-success/two-INVALID review gate across recipes. Existing runs preserved by default; Tiny2/NP3/QT3 retained. QuANTI dual s1 attempt3 is now VALID for both8/4 bits; first NP smoke started. Temporarily holding new admissions while preparing v22; training and uploader remain active.
+
+- 2026-12-17T04:10:32.969875+00:00 — P6 upload smoke_P6-NP-blend-c10-vgg-s001_attempt1 attempt 1 started.
+
+- 2026-12-17T04:10:48.295432+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c10-vgg-s001_attempt1: 10 files.
+
+- 2026-12-17T04:15:17.536494+00:00 — Before new Tian measurements, clarified that the preserved deployment calibration is train_dev_1000 from TRAIN dev, passed in the internal quant_cal field; no TEST quant_cal use. This is the original route calibration, not a new experiment parameter.
+
+- 2026-12-17T04:15:18.151110+00:00 — Prepared v22 with original580 slots unchanged, three matched-parent Tian4 development arms (full/lr/conditional combination) and one conditional independent confirmation. New immutable source changes only binding, stage-B LR and periodic diagnostics; full-scope helper and deployment quantizer reused unchanged. Added no-success/two-INVALID recipe review. CPU/GPU qualification and remote registration pending.
+
+- 2026-12-17T04:15:33.809477+00:00 — Started preregistered CPU behavior diagnosis of the fixed Tiny Tian4 s1 attempt1 clean parent: attack_validation only, existing TRAIN-dev1000 calibration, no parent search or detector. New arm CPU qualification runs separately.
+
+- 2026-12-17T04:15:36.340437+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full attempt001.
+
+- 2026-12-17T04:15:41.775076+00:00 — Tian improvement CPU FAIL P6-T4D-tiny-tian4-full: KeyError('POC1025_RUN').
+
+- 2026-12-17T04:15:41.776924+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-lr attempt001.
+
+- 2026-12-17T04:15:48.615413+00:00 — Tian improvement CPU FAIL P6-T4D-tiny-tian4-lr: KeyError('POC1025_RUN').
+
+- 2026-12-17T04:15:48.616973+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full-lr attempt001.
+
+- 2026-12-17T04:15:50.169564+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full_attempt001 attempt 1 started.
+
+- 2026-12-17T04:15:55.249797+00:00 — Tian improvement CPU FAIL P6-T4D-tiny-tian4-full-lr: KeyError('POC1025_RUN').
+
+- 2026-12-17T04:15:55.251450+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm attempt001.
+
+- 2026-12-17T04:16:00.633797+00:00 — Tian improvement CPU FAIL P6-T4I-tiny-tian4-confirm: KeyError('POC1025_RUN').
+
+- 2026-12-17T04:16:02.099376+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full_attempt001: 5 files.
+
+- 2026-12-17T04:16:02.162728+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-lr_attempt001 attempt 1 started.
+
+- 2026-12-17T04:16:12.433637+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full attempt002.
+
+- 2026-12-17T04:16:17.030486+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-lr_attempt001: 5 files.
+
+- 2026-12-17T04:16:17.462185+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-full: .
+
+- 2026-12-17T04:16:17.463633+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-lr attempt002.
+
+- 2026-12-17T04:16:22.795301+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-lr: .
+
+- 2026-12-17T04:16:22.796251+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full-lr attempt002.
+
+- 2026-12-17T04:16:28.074888+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-full-lr: .
+
+- 2026-12-17T04:16:28.076438+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm attempt002.
+
+- 2026-12-17T04:16:33.158434+00:00 — Tian improvement CPU PASS P6-T4I-tiny-tian4-confirm: .
+
+- 2026-12-17T04:16:33.280433+00:00 — v22 CPU qualification passed: four actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.
+
+- 2026-12-17T04:16:45.639448+00:00 — Tian diagnostic checkpoint CPU roundtrip PASS: .
+
+- 2026-12-17T04:16:51.342223+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:18:01.454489+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:19:11.582003+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:20:09.486016+00:00 — Fixed Tian parent FP clean accuracy measured .5275, below.55: stage-B-only explanation falsified. Before any new GPU arm, preregistered v23 revision: common20-epoch clean Adam1e-4 refinement with an FP>=.55 gate, then matched partial/full attack scope at shared1e-4 for50epochs; one conditional independent confirmation. Archive unactivated v22 and all CPU/diagnosis evidence; do not run long attack training from an unqualified refined parent.
+
+- 2026-12-17T04:20:21.705478+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:21:31.831513+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:22:41.950774+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:23:00.666349+00:00 — Prepared v23 pre-GPU revision after fixed-parent diagnosis FP.5275/freshQ.4055: two matched20-clean-refinement/low-LR partial/full development arms and one conditional independent confirmation. Parent FP>=.55 required before50 attack epochs. Original580 rows and unexecuted v22 retained; source and CPU qualification separated. Existing workers and parallel allocation retained.
+
+- 2026-12-17T04:23:03.203857+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-lr attempt003.
+
+- 2026-12-17T04:23:10.441756+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-lr: .
+
+- 2026-12-17T04:23:10.443480+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full-lr attempt003.
+
+- 2026-12-17T04:23:16.928617+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-full-lr: .
+
+- 2026-12-17T04:23:16.929904+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm attempt003.
+
+- 2026-12-17T04:23:22.011198+00:00 — Tian improvement CPU PASS P6-T4I-tiny-tian4-confirm: .
+
+- 2026-12-17T04:23:22.137979+00:00 — v23 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.
+
+- 2026-12-17T04:23:52.081871+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:24:33.295216+00:00 — Tian copied refinement-loop CPU execution PASS: .
+
+- 2026-12-17T04:25:02.206357+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:26:05.954745+00:00 — Recipe review hold for cifar100/resnet18/tian/W4A4: 4 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-17T04:26:06.345180+00:00 — Recipe review hold for tinyimagenet/resnet18/tian/W4A4: 6 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-17T04:26:06.518690+00:00 — Recipe review hold for cifar100/vgg16bn/quest/8bit: 4 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-17T04:26:06.856037+00:00 — Actual v23 pending-queue audit holds 17 identical failed-recipe slots (including any active slot only for future attempts); no live worker stopped. Fixed-parent diagnosis complete: FP.5275, freshW4A4.4055, both below.55. New source passed78 CPU regression checks,3 actual dispatches and synthetic refinement/early-stop execution with equal matched parent states.
+
+- 2026-12-17T04:26:12.334139+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:27:22.450238+00:00 — P6 deliver controller exited with code 1; restart scheduled with backoff.
+
+- 2026-12-17T04:28:39.655860+00:00 — Registration transfer wait detected uploader exit. Cause: new controller-only CPU diagnostic START metadata omitted legacy source_sha256; uploader raised KeyError and exhausted its restart cap. Paused/restarting watch and supervisor only, all8 training workers preserved. Will support recorded source aliases/result provenance without rewriting immutable START records, re-seal the not-uploaded registration, and restart controllers after verification.
+
+- 2026-12-17T04:29:00.443626+00:00 — CPU delivery compatibility tests passed: legacy source field, manifest alias, result provenance and explicit no-source controller diagnostics; unknown explicit manifests still rejected. Archived previously sealed but never uploaded v23 registration before re-sealing current controller fix; original START/prediction/source records retained.
+
+- 2026-12-17T04:29:00.660522+00:00 — P6 upload registration_plan_v23 attempt 1 started.
+
+- 2026-12-17T04:30:29.188151+00:00 — P6 uploaded and remotely verified registration_plan_v23: 224 files.
+
+- 2026-12-17T04:31:12.408721+00:00 — P6 supervisor started PID=3338765; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-17T04:31:12.519975+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full_attempt002 attempt 1 started.
+
+- 2026-12-17T04:31:22.026813+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full_attempt002: 6 files.
+
+- 2026-12-17T04:31:22.093465+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full-lr_attempt001 attempt 1 started.
+
+- 2026-12-17T04:31:31.656725+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full-lr_attempt001: 5 files.
+
+- 2026-12-17T04:31:31.721971+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full-lr_attempt002 attempt 1 started.
+
+- 2026-12-17T04:31:36.321639+00:00 — v23 active after224-file remote verification. Watch PID=3338764, supervisor=3338765, uploader=3338766; all8 training START/PIDs preserved. New failed-recipe admissions held; matched Tian parent-repair comparison slots registered inside Tiny2 cap, GPU smoke pending capacity. NP3/QT3, original580 rows, criteria and budgets retained. Uploader metadata compatibility recovered without rewriting raw records.
+
+- 2026-12-17T04:31:41.535888+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full-lr_attempt002: 6 files.
+
+- 2026-12-17T04:31:41.598699+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full-lr_attempt003 attempt 1 started.
+
+- 2026-12-17T04:31:51.005037+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full-lr_attempt003: 6 files.
+
+- 2026-12-17T04:31:51.065766+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-lr_attempt002 attempt 1 started.
+
+- 2026-12-17T04:32:00.824990+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-lr_attempt002: 6 files.
+
+- 2026-12-17T04:32:00.881759+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-lr_attempt003 attempt 1 started.
+
+- 2026-12-17T04:32:10.185348+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-lr_attempt003: 6 files.
+
+- 2026-12-17T04:32:40.399830+00:00 — P6 upload cpu_P6-T4I-tiny-tian4-confirm_attempt001 attempt 1 started.
+
+- 2026-12-17T04:32:50.967860+00:00 — P6 uploaded and remotely verified cpu_P6-T4I-tiny-tian4-confirm_attempt001: 5 files.
+
+- 2026-12-17T04:32:51.024430+00:00 — P6 upload cpu_P6-T4I-tiny-tian4-confirm_attempt002 attempt 1 started.
+
+- 2026-12-17T04:33:00.630414+00:00 — P6 uploaded and remotely verified cpu_P6-T4I-tiny-tian4-confirm_attempt002: 6 files.
+
+- 2026-12-17T04:33:00.691949+00:00 — P6 upload cpu_P6-T4I-tiny-tian4-confirm_attempt003 attempt 1 started.
+
+- 2026-12-17T04:33:11.305925+00:00 — P6 uploaded and remotely verified cpu_P6-T4I-tiny-tian4-confirm_attempt003: 6 files.
+
+- 2026-12-17T04:33:11.372135+00:00 — P6 upload cpu_T4D_checkpoint_roundtrip_attempt001 attempt 1 started.
+
+- 2026-12-17T04:33:21.379504+00:00 — P6 uploaded and remotely verified cpu_T4D_checkpoint_roundtrip_attempt001: 3 files.
+
+- 2026-12-17T04:33:21.442882+00:00 — P6 upload cpu_T4D_parent_diagnosis_attempt001 attempt 1 started.
+
+- 2026-12-17T04:33:31.504966+00:00 — P6 uploaded and remotely verified cpu_T4D_parent_diagnosis_attempt001: 5 files.
+
+- 2026-12-17T04:33:31.568167+00:00 — P6 upload cpu_T4D_refinement_execution_attempt001 attempt 1 started.
+
+- 2026-12-17T04:33:42.933000+00:00 — P6 uploaded and remotely verified cpu_T4D_refinement_execution_attempt001: 4 files.
+
+- 2026-12-17T04:34:52.754917+00:00 — Recorded v23 analysis and current generation status in project indexes. Parent FP52.75%/Q40.55% diagnosis rejects a stage-B-only failure; registered clean refinement and matched low-LR partial/full quantization comparison, GPU runs pending capacity. Recovery confirmed by remote verification of both previously incompatible CPU diagnostics. VALID141/Drive141; TQ23/48, active TQ7/NP1/QT0. Existing training preserved; no detector execution or final-method change.
+
+- 2026-12-17T05:00:53.407138+00:00 — P6 upload P6-NP-blend-c10-vgg-s001 attempt 1 started.
+
+- 2026-12-17T05:00:56.297462+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s001 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T05:01:00.353441+00:00 — Launching SMOKE P6-NP-blend-c10-vgg-s002 attempt=1 GPU=2.
+
+- 2026-12-17T05:01:15.209442+00:00 — P6 uploaded and remotely verified P6-NP-blend-c10-vgg-s001: 14 files.
+
+- 2026-12-17T05:01:39.690701+00:00 — SMOKE finished P6-NP-blend-c10-vgg-s002 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T05:01:45.458934+00:00 — P6 upload smoke_P6-NP-blend-c10-vgg-s002_attempt1 attempt 1 started.
+
+- 2026-12-17T05:01:45.529996+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s002 attempt=1 GPU=2.
+
+- 2026-12-17T05:02:06.348994+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c10-vgg-s002_attempt1: 10 files.
+
+- 2026-12-17T05:26:05.630542+00:00 — Status read-only observation: VALID142 and remotely verified142; NP Blend/Ma CIFAR10 VGG s001 completed and second NP Blend/Tian running. Active Tiny7/NP1, QT0. Latest-five-epoch ETA recorded; Tian improvement GPU pending, first admission around Dec18 morning under current cap. Remaining396 worker-hours implies49.5h at8 workers, not completion of138 pending main slots. Snapshot status_reports/20261217_0525.json; no runtime or recipe changes.
+
+- 2026-12-17T06:54:13.873753+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s002 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T06:54:17.239513+00:00 — P6 upload P6-NP-blend-c10-vgg-s002 attempt 1 started.
+
+- 2026-12-17T06:54:19.488547+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s003 attempt=1 GPU=2.
+
+- 2026-12-17T06:54:38.290262+00:00 — P6 uploaded and remotely verified P6-NP-blend-c10-vgg-s002: 14 files.
+
+- 2026-12-17T07:49:24.916309+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s003 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T07:49:28.898440+00:00 — P6 upload P6-NP-blend-c10-vgg-s003 attempt 1 started.
+
+- 2026-12-17T07:49:30.247888+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s004 attempt=1 GPU=2.
+
+- 2026-12-17T07:49:48.940185+00:00 — P6 uploaded and remotely verified P6-NP-blend-c10-vgg-s003: 14 files.
+
+- 2026-12-17T09:41:55.760576+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s004 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T09:41:59.283760+00:00 — Launching TRAIN P6-NP-blend-c10-vgg-s005 attempt=1 GPU=2.
+
+- 2026-12-17T09:42:00.761483+00:00 — P6 upload P6-NP-blend-c10-vgg-s004 attempt 1 started.
+
+- 2026-12-17T09:42:21.355843+00:00 — P6 uploaded and remotely verified P6-NP-blend-c10-vgg-s004: 14 files.
+
+- 2026-12-17T10:38:12.450487+00:00 — P6 upload P6-NP-blend-c10-vgg-s005 attempt 1 started.
+
+- 2026-12-17T10:38:17.873232+00:00 — TRAIN finished P6-NP-blend-c10-vgg-s005 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T10:38:18.479142+00:00 — P6-NPX-blend-c10-vgg-s058 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-17T10:38:21.722055+00:00 — Launching SMOKE P6-NP-wanet-c10-vgg-s006 attempt=1 GPU=2.
+
+- 2026-12-17T10:38:34.049279+00:00 — P6 uploaded and remotely verified P6-NP-blend-c10-vgg-s005: 14 files.
+
+- 2026-12-17T10:39:01.025217+00:00 — SMOKE finished P6-NP-wanet-c10-vgg-s006 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T10:39:04.325869+00:00 — P6 upload P6-NPX-blend-c10-vgg-s058 attempt 1 started.
+
+- 2026-12-17T10:39:05.801964+00:00 — Launching TRAIN P6-NP-wanet-c10-vgg-s006 attempt=1 GPU=2.
+
+- 2026-12-17T10:39:12.833737+00:00 — P6 uploaded and remotely verified P6-NPX-blend-c10-vgg-s058: 5 files.
+
+- 2026-12-17T10:39:12.902422+00:00 — P6 upload smoke_P6-NP-wanet-c10-vgg-s006_attempt1 attempt 1 started.
+
+- 2026-12-17T10:39:28.342643+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c10-vgg-s006_attempt1: 10 files.
+
+- 2026-12-17T11:50:50.611555+00:00 — TRAIN finished P6-NP-wanet-c10-vgg-s006 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T11:50:51.206948+00:00 — P6-NPX-wanet-c10-vgg-s049 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-17T11:50:54.656446+00:00 — Launching SMOKE P6-NP-sig-c10-vgg-s007 attempt=1 GPU=2.
+
+- 2026-12-17T11:50:55.468569+00:00 — P6 upload P6-NP-wanet-c10-vgg-s006 attempt 1 started.
+
+- 2026-12-17T11:51:16.765070+00:00 — P6 uploaded and remotely verified P6-NP-wanet-c10-vgg-s006: 14 files.
+
+- 2026-12-17T11:51:16.826832+00:00 — P6 upload P6-NPX-wanet-c10-vgg-s049 attempt 1 started.
+
+- 2026-12-17T11:51:25.089923+00:00 — P6 uploaded and remotely verified P6-NPX-wanet-c10-vgg-s049: 5 files.
+
+- 2026-12-17T11:51:34.118021+00:00 — SMOKE finished P6-NP-sig-c10-vgg-s007 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T11:51:38.265289+00:00 — Launching TRAIN P6-NP-sig-c10-vgg-s007 attempt=1 GPU=2.
+
+- 2026-12-17T11:51:55.337047+00:00 — P6 upload smoke_P6-NP-sig-c10-vgg-s007_attempt1 attempt 1 started.
+
+- 2026-12-17T11:52:09.601049+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-c10-vgg-s007_attempt1: 10 files.
+
+- 2026-12-17T12:48:00.661695+00:00 — P6 upload P6-NP-sig-c10-vgg-s007 attempt 1 started.
+
+- 2026-12-17T12:48:15.791926+00:00 — TRAIN finished P6-NP-sig-c10-vgg-s007 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T12:48:19.453812+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s007: 14 files.
+
+- 2026-12-17T12:48:21.278417+00:00 — Launching SMOKE P6-NP-sig-c10-vgg-s008 attempt=1 GPU=2.
+
+- 2026-12-17T12:49:00.656900+00:00 — SMOKE finished P6-NP-sig-c10-vgg-s008 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T12:49:06.794344+00:00 — Launching TRAIN P6-NP-sig-c10-vgg-s008 attempt=1 GPU=2.
+
+- 2026-12-17T12:49:19.900919+00:00 — P6 upload smoke_P6-NP-sig-c10-vgg-s008_attempt1 attempt 1 started.
+
+- 2026-12-17T12:49:35.123944+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-c10-vgg-s008_attempt1: 10 files.
+
+- 2026-12-17T14:31:01.773447+00:00 — Read-only progress observation: VALID148/Drive148, NP7/49 with six additional successes since last report (Blend5/WaNet1/SIG1 total). Existing Tiny Tian4 completed50/50 and is in final validation, not yet a final outcome; first QT admission expected after exit. All8 workers/controllers live, TQ7/NP1/QT0; improved Tian GPU pending, remaining323 worker-hours. Snapshot status_reports/20261217_1431.json; no training or scheduling changes.
+
+- 2026-12-17T14:36:56.649335+00:00 — TRAIN finished P6-TQ-tiny-tian4-s3 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-17T14:36:57.477886+00:00 — Launching TRAIN P6-QT-c100-quanti-s4 attempt=1 GPU=0.
+
+- 2026-12-17T14:41:17.726396+00:00 — P6 upload P6-NP-sig-c10-vgg-s008 attempt 1 started.
+
+- 2026-12-17T14:41:20.962000+00:00 — TRAIN finished P6-NP-sig-c10-vgg-s008 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T14:41:26.586241+00:00 — Launching TRAIN P6-NP-sig-c10-vgg-s009 attempt=1 GPU=2.
+
+- 2026-12-17T14:41:38.230085+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s008: 14 files.
+
+- 2026-12-17T15:36:27.126787+00:00 — TRAIN finished P6-NP-sig-c10-vgg-s009 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T15:36:29.217563+00:00 — P6 upload P6-NP-sig-c10-vgg-s009 attempt 1 started.
+
+- 2026-12-17T15:36:31.486111+00:00 — Launching TRAIN P6-NP-sig-c10-vgg-s010 attempt=1 GPU=2.
+
+- 2026-12-17T15:36:49.758853+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s009: 14 files.
+
+- 2026-12-17T16:13:33.966136+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s2 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T16:13:37.468174+00:00 — Launching TRAIN P6-NP-sig-c10-vgg-s011 attempt=1 GPU=2.
+
+- 2026-12-17T17:02:52.738763+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s2 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T17:02:58.409675+00:00 — Launching TRAIN P6-QT-c100-quanti4-s1 attempt=1 GPU=3.
+
+- 2026-12-17T17:12:49.664370+00:00 — TRAIN finished P6-NP-sig-c10-vgg-s011 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T17:12:53.544225+00:00 — Launching SMOKE P6-NP-blend-c100-r18-s012 attempt=1 GPU=2.
+
+- 2026-12-17T17:12:56.494798+00:00 — P6 upload P6-NP-sig-c10-vgg-s011 attempt 1 started.
+
+- 2026-12-17T17:13:16.992842+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s011: 14 files.
+
+- 2026-12-17T17:13:47.254285+00:00 — P6 upload smoke_P6-NP-blend-c100-r18-s012_attempt1 attempt 1 started.
+
+- 2026-12-17T17:13:51.514176+00:00 — SMOKE finished P6-NP-blend-c100-r18-s012 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T17:13:55.824492+00:00 — Launching TRAIN P6-NP-blend-c100-r18-s012 attempt=1 GPU=2.
+
+- 2026-12-17T17:14:04.195043+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c100-r18-s012_attempt1: 10 files.
+
+- 2026-12-17T17:24:05.377431+00:00 — TRAIN finished P6-NP-sig-c10-vgg-s010 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T17:24:05.979241+00:00 — P6-NPX-sig-c10-vgg-s059 SKIPPED_CONDITION; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-17T17:24:08.602268+00:00 — P6 upload P6-NP-sig-c10-vgg-s010 attempt 1 started.
+
+- 2026-12-17T17:24:09.167139+00:00 — Launching SMOKE P6-NP-blend-c100-r18-s013 attempt=1 GPU=2.
+
+- 2026-12-17T17:24:28.601106+00:00 — P6 uploaded and remotely verified P6-NP-sig-c10-vgg-s010: 14 files.
+
+- 2026-12-17T17:24:28.669953+00:00 — P6 upload P6-NPX-sig-c10-vgg-s059 attempt 1 started.
+
+- 2026-12-17T17:24:37.535302+00:00 — P6 uploaded and remotely verified P6-NPX-sig-c10-vgg-s059: 5 files.
+
+- 2026-12-17T17:25:07.269036+00:00 — SMOKE finished P6-NP-blend-c100-r18-s013 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T17:25:07.811457+00:00 — P6 upload smoke_P6-NP-blend-c100-r18-s013_attempt1 attempt 1 started.
+
+- 2026-12-17T17:25:11.270214+00:00 — Launching TRAIN P6-NP-blend-c100-r18-s013 attempt=1 GPU=2.
+
+- 2026-12-17T17:25:21.989707+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c100-r18-s013_attempt1: 10 files.
+
+- 2026-12-17T17:49:31.714345+00:00 — P6 upload P6-RTQ4-tiny-quanti4-s1 attempt 1 started.
+
+- 2026-12-17T17:49:41.902972+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s1 attempt=2: VALID; smoke_pass=False.
+
+- 2026-12-17T17:49:45.267741+00:00 — Launching TRAIN P6-NP-blend-c100-r18-s014 attempt=1 GPU=1.
+
+- 2026-12-17T17:52:38.430765+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti4-s1: 508 files.
+
+- 2026-12-17T18:51:31.667494+00:00 — P6 upload P6-NP-blend-c100-r18-s013 attempt 1 started.
+
+- 2026-12-17T18:51:42.040972+00:00 — TRAIN finished P6-NP-blend-c100-r18-s013 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T18:51:46.989285+00:00 — Launching SMOKE P6-NP-wanet-c100-r18-s015 attempt=1 GPU=2.
+
+- 2026-12-17T18:51:50.107755+00:00 — P6 uploaded and remotely verified P6-NP-blend-c100-r18-s013: 14 files.
+
+- 2026-12-17T18:52:50.559716+00:00 — P6 upload smoke_P6-NP-wanet-c100-r18-s015_attempt1 attempt 1 started.
+
+- 2026-12-17T18:52:54.167930+00:00 — SMOKE finished P6-NP-wanet-c100-r18-s015 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T18:52:57.587642+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s015 attempt=1 GPU=2.
+
+- 2026-12-17T18:53:04.795733+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c100-r18-s015_attempt1: 10 files.
+
+- 2026-12-17T19:48:25.900399+00:00 — TRAIN finished P6-NP-blend-c100-r18-s012 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T19:48:26.696125+00:00 — P6 upload P6-NP-blend-c100-r18-s012 attempt 1 started.
+
+- 2026-12-17T19:48:29.861066+00:00 — Launching SMOKE P6-NP-wanet-c100-r18-s016 attempt=1 GPU=2.
+
+- 2026-12-17T19:48:43.784810+00:00 — P6 uploaded and remotely verified P6-NP-blend-c100-r18-s012: 14 files.
+
+- 2026-12-17T19:49:37.411416+00:00 — SMOKE finished P6-NP-wanet-c100-r18-s016 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T19:49:41.016703+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s016 attempt=1 GPU=2.
+
+- 2026-12-17T19:49:44.260126+00:00 — P6 upload smoke_P6-NP-wanet-c100-r18-s016_attempt1 attempt 1 started.
+
+- 2026-12-17T19:49:59.184615+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c100-r18-s016_attempt1: 10 files.
+
+- 2026-12-17T20:14:34.605839+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s015 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-17T20:14:38.562369+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s015 attempt=2 GPU=2.
+
+- 2026-12-17T20:32:45.294892+00:00 — TRAIN finished P6-NP-blend-c100-r18-s014 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T20:32:45.950463+00:00 — P6 upload P6-NP-blend-c100-r18-s014 attempt 1 started.
+
+- 2026-12-17T20:32:47.311739+00:00 — Launching SMOKE P6-NP-sig-c100-r18-s017 attempt=1 GPU=1.
+
+- 2026-12-17T20:33:03.584757+00:00 — P6 uploaded and remotely verified P6-NP-blend-c100-r18-s014: 14 files.
+
+- 2026-12-17T20:33:52.794477+00:00 — SMOKE finished P6-NP-sig-c100-r18-s017 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T20:33:55.779969+00:00 — Launching TRAIN P6-NP-sig-c100-r18-s017 attempt=1 GPU=1.
+
+- 2026-12-17T20:34:04.047561+00:00 — P6 upload smoke_P6-NP-sig-c100-r18-s017_attempt1 attempt 1 started.
+
+- 2026-12-17T20:34:20.575714+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-c100-r18-s017_attempt1: 10 files.
+
+- 2026-12-17T21:38:37.334882+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s015 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T21:38:37.875604+00:00 — Recipe review hold for cifar100/resnet18/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-17T21:38:41.006108+00:00 — Launching SMOKE P6-NP-sig-c100-r18-s018 attempt=1 GPU=2.
+
+- 2026-12-17T21:39:45.788482+00:00 — P6 upload smoke_P6-NP-sig-c100-r18-s018_attempt1 attempt 1 started.
+
+- 2026-12-17T21:39:49.175790+00:00 — SMOKE finished P6-NP-sig-c100-r18-s018 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T21:39:53.879239+00:00 — Launching TRAIN P6-NP-sig-c100-r18-s018 attempt=1 GPU=2.
+
+- 2026-12-17T21:40:01.772905+00:00 — P6 uploaded and remotely verified smoke_P6-NP-sig-c100-r18-s018_attempt1: 10 files.
+
+- 2026-12-17T21:45:58.385446+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s016 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-17T21:46:02.512016+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s016 attempt=2 GPU=2.
+
+- 2026-12-17T21:54:07.731105+00:00 — P6 upload P6-NP-sig-c100-r18-s017 attempt 1 started.
+
+- 2026-12-17T21:54:16.294988+00:00 — TRAIN finished P6-NP-sig-c100-r18-s017 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T21:54:19.413522+00:00 — Launching TRAIN P6-NP-sig-c100-r18-s019 attempt=1 GPU=1.
+
+- 2026-12-17T21:54:25.467131+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s017: 14 files.
+
+- 2026-12-17T22:07:06.192755+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s3 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T22:07:08.955709+00:00 — Launching TRAIN P6-QT-c100-quanti4-s2 attempt=1 GPU=1.
+
+- 2026-12-17T22:14:37.093712+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s3 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T22:14:38.876278+00:00 — Launching SMOKE P6-T4D-tiny-tian4-lr attempt=1 GPU=0.
+
+- 2026-12-17T22:14:49.243037+00:00 — SMOKE finished P6-T4D-tiny-tian4-lr attempt=1: GENERATION_FAILED; smoke_pass=False.
+
+- 2026-12-17T22:14:49.873074+00:00 — P6-T4D-tiny-tian4-lr SKIPPED_SMOKE_FAILED; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-17T22:14:50.397602+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s2 attempt=3 GPU=0.
+
+- 2026-12-17T22:15:03.595990+00:00 — P6 upload P6-T4D-tiny-tian4-lr attempt 1 started.
+
+- 2026-12-17T22:15:12.957866+00:00 — P6 uploaded and remotely verified P6-T4D-tiny-tian4-lr: 5 files.
+
+- 2026-12-17T22:15:13.030777+00:00 — P6 upload smoke_P6-T4D-tiny-tian4-lr_attempt1 attempt 1 started.
+
+- 2026-12-17T22:15:25.251910+00:00 — P6 uploaded and remotely verified smoke_P6-T4D-tiny-tian4-lr_attempt1: 5 files.
+
+- 2026-12-17T22:59:01.443714+00:00 — TRAIN finished P6-NP-sig-c100-r18-s019 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T22:59:03.820037+00:00 — Launching SMOKE P6-NP-blend-c100-vgg-s022 attempt=1 GPU=1.
+
+- 2026-12-17T22:59:12.788317+00:00 — P6 upload P6-NP-sig-c100-r18-s019 attempt 1 started.
+
+- 2026-12-17T22:59:31.377939+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s019: 14 files.
+
+- 2026-12-17T22:59:51.097685+00:00 — SMOKE finished P6-NP-blend-c100-vgg-s022 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T22:59:53.133955+00:00 — Launching TRAIN P6-NP-blend-c100-vgg-s022 attempt=1 GPU=1.
+
+- 2026-12-17T23:00:01.647149+00:00 — P6 upload smoke_P6-NP-blend-c100-vgg-s022_attempt1 attempt 1 started.
+
+- 2026-12-17T23:00:17.481784+00:00 — P6 uploaded and remotely verified smoke_P6-NP-blend-c100-vgg-s022_attempt1: 10 files.
+
+- 2026-12-17T23:03:40.665901+00:00 — TRAIN finished P6-QT-c100-quanti-s4 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T23:03:43.392417+00:00 — Launching TRAIN P6-QT-c100-quanti4-s3 attempt=1 GPU=0.
+
+- 2026-12-17T23:03:49.328467+00:00 — P6 upload P6-QT-c100-quanti-s4 attempt 1 started.
+
+- 2026-12-17T23:05:37.976072+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti-s4: 266 files.
+
+- 2026-12-17T23:47:49.650208+00:00 — TRAIN finished P6-TQ-tiny-quest4-s3 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-17T23:47:52.208523+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti4-s2 attempt=3 GPU=3.
+
+- 2026-12-17T23:47:55.168248+00:00 — P6 upload P6-TQ-tiny-quest4-s3 attempt 1 started.
+
+- 2026-12-17T23:48:50.983532+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-quest4-s3: 121 files.
+
+- 2026-12-17T23:53:53.657225+00:00 — TRAIN finished P6-NP-wanet-c100-r18-s016 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-17T23:53:54.214594+00:00 — Recipe review hold for cifar100/resnet18/tian/8bit: 2 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-17T23:53:56.358444+00:00 — Launching SMOKE P6-NP-wanet-c100-vgg-s023 attempt=1 GPU=2.
+
+- 2026-12-17T23:54:32.972195+00:00 — SMOKE finished P6-NP-wanet-c100-vgg-s023 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-17T23:54:35.947125+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s023 attempt=1 GPU=2.
+
+- 2026-12-17T23:54:53.475434+00:00 — P6 upload smoke_P6-NP-wanet-c100-vgg-s023_attempt1 attempt 1 started.
+
+- 2026-12-17T23:55:08.748618+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c100-vgg-s023_attempt1: 10 files.
+
+- 2026-12-18T00:23:10.488275+00:00 — TRAIN finished P6-NP-sig-c100-r18-s018 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T00:23:12.418447+00:00 — Launching TRAIN P6-NP-sig-c100-r18-s020 attempt=1 GPU=2.
+
+- 2026-12-18T00:23:20.163294+00:00 — P6 upload P6-NP-sig-c100-r18-s018 attempt 1 started.
+
+- 2026-12-18T00:23:39.803704+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s018: 14 files.
+
+- 2026-12-18T00:29:20.261290+00:00 — TRAIN finished P6-NP-blend-c100-vgg-s022 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-18T00:29:22.723693+00:00 — Launching TRAIN P6-NP-sig-c100-r18-s021 attempt=1 GPU=1.
+
+- 2026-12-18T00:52:57.684521+00:00 — TRAIN finished P6-NP-wanet-c100-vgg-s023 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-18T00:52:59.380773+00:00 — Launching TRAIN P6-NP-blend-c100-vgg-s022 attempt=2 GPU=2.
+
+- 2026-12-18T01:20:55.126490+00:00 — TRAIN finished P6-QT-c100-quanti4-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T01:20:58.652550+00:00 — Launching TRAIN P6-RQT-c100-quest8-s3 attempt=3 GPU=3.
+
+- 2026-12-18T01:21:02.895244+00:00 — P6 upload P6-QT-c100-quanti4-s1 attempt 1 started.
+
+- 2026-12-18T01:22:53.543007+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-s1: 266 files.
+
+- 2026-12-18T01:27:51.529869+00:00 — Observed Tian v23 GPU smoke failure before training: default torch.random.fork_rng initialized CUDA, violating CPU-only operation-check assertion. Preregistered CPU RNG-only launcher fix and one lineage-preserving recovery slot, old raw records/payload retained. New admissions briefly held; all running workers preserved.
+
+- 2026-12-18T01:29:00.804863+00:00 — Prepared v24 CPU RNG-only launcher recovery. Original583 slots and source trees unchanged; one replacement partial Tian development slot retains exact parent/seed/target/recipe. Failed pre-training smoke and remote payload remain immutable; new source-matched smoke required. Existing workers, allocation and budget preserved.
+
+- 2026-12-18T01:29:05.408473+00:00 — Tian improvement CPU qualification started P6-T4D-tiny-tian4-full-lr attempt004.
+
+- 2026-12-18T01:29:12.539830+00:00 — Tian improvement CPU PASS P6-T4D-tiny-tian4-full-lr: .
+
+- 2026-12-18T01:29:12.540889+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm attempt004.
+
+- 2026-12-18T01:29:19.872176+00:00 — Tian improvement CPU PASS P6-T4I-tiny-tian4-confirm: .
+
+- 2026-12-18T01:29:19.873734+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-lr-r1 attempt001.
+
+- 2026-12-18T01:29:26.285024+00:00 — P6 upload cpu_P6-T4D-tiny-tian4-full-lr_attempt004 attempt 1 started.
+
+- 2026-12-18T01:29:26.852992+00:00 — Tian improvement CPU PASS P6-T4R-tiny-tian4-lr-r1: .
+
+- 2026-12-18T01:29:26.979027+00:00 — v24 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.
+
+- 2026-12-18T01:29:38.854528+00:00 — P6 uploaded and remotely verified cpu_P6-T4D-tiny-tian4-full-lr_attempt004: 6 files.
+
+- 2026-12-18T01:29:38.923697+00:00 — P6 upload cpu_P6-T4I-tiny-tian4-confirm_attempt004 attempt 1 started.
+
+- 2026-12-18T01:29:41.929453+00:00 — P6 upload registration_plan_v24 attempt 1 started.
+
+- 2026-12-18T01:29:50.941001+00:00 — P6 uploaded and remotely verified cpu_P6-T4I-tiny-tian4-confirm_attempt004: 6 files.
+
+- 2026-12-18T01:31:14.945118+00:00 — TRAIN finished P6-NP-sig-c100-r18-s021 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-18T01:31:24.099473+00:00 — P6 uploaded and remotely verified registration_plan_v24: 231 files.
+
+- 2026-12-18T01:32:07.075358+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-18T01:33:07.279972+00:00 — P6 supervisor started PID=3825739; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-18T01:33:17.201919+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-18T01:33:20.491674+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s023 attempt=2 GPU=1.
+
+- 2026-12-18T01:33:21.064805+00:00 — v24 runtime recovery active after231-file remote verification and80 regression checks/3 real CPU routes. CPU-only RNG guard fixed; unchanged Tian recipe has one replacement pre-training smoke route. Existing training preserved, watch/uploader retained, supervisor reloaded. TQ2/NP3/QT3 and all budgets unchanged; GPU smoke and improved full training remain pending capacity.
+
+- 2026-12-18T01:34:17.857762+00:00 — P6 upload P6-NP-sig-c100-r18-s021 attempt 1 started.
+
+- 2026-12-18T01:34:37.245368+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-r18-s021: 14 files.
+
+- 2026-12-18T01:34:37.328370+00:00 — P6 upload cpu_P6-T4R-tiny-tian4-lr-r1_attempt001 attempt 1 started.
+
+- 2026-12-18T01:34:47.642307+00:00 — P6 uploaded and remotely verified cpu_P6-T4R-tiny-tian4-lr-r1_attempt001: 6 files.
+
+- 2026-12-18T01:35:18.339447+00:00 — Final v24 recovery/status verification: VALID163/Drive163, NP18/49, TQ25/48, QT14/81; actual Tiny2/NP3/QT3. Supervisor3825739 and uploader3826436 healthy; latest successful NP SIG s021 delivered after restart. Clarification to activation entry: watch PID retained, uploader PID replaced after STOP_UPLOAD exit, no training worker interrupted. Improved Tian GPU smoke/full training still pending; previous morning-start ETA no longer applicable. Snapshot status_reports/20261218_0135.json.
+
+- 2026-12-18T01:40:57.328034+00:00 — User authorized QT handoff to main2080 and Tian priority replacing exactly two early Tiny QuANTI retries. Preregistered identity-checked interruption, preservation of6 other workers, QT ownership/attempt ledger and actual Tian GPU qualification. New admissions held for cutover; running jobs still preserved at this point.
+
+- 2026-12-18T01:44:19.553371+00:00 — Prepared v25 QT ownership handoff:63 pending main slots and28 conditional spares to receiver,3 live QT attempts drain on A5000,14 prior successes and1 exhausted main slot retained. Same584 slot definitions/sources/budgets. Tian comparisons get the2 authorized interrupted Tiny positions; other new Tiny work waits for comparison completion.85 queue/runtime tests and source-bundle checksum roundtrip passed.
+
+- 2026-12-18T01:45:55.444790+00:00 — Prepared receiver execution instructions and research-only2.1MB source/attempt-metadata bundle. Handoff ledger separates63 pending,28 conditional spares,3 draining,14 successes and1 exhausted slot; prior attempts/holds and separate receiver Drive prefix documented. Receiver training has not been launched from A5000.
+
+- 2026-12-18T01:46:25.813228+00:00 — P6 upload registration_plan_v25 attempt 1 started.
+
+- 2026-12-18T01:48:03.368076+00:00 — P6 uploaded and remotely verified registration_plan_v25: 238 files.
+
+- 2026-12-18T01:48:15.059626+00:00 — User-priority stop requested for P6-RTQ4-tiny-quanti-s2 attempt3 PID=3729448; all raw partial records retained, no parent checkpoint yet.
+
+- 2026-12-18T01:48:15.060373+00:00 — User-priority stop requested for P6-RTQ4-tiny-quanti4-s2 attempt3 PID=3772536; all raw partial records retained, no parent checkpoint yet.
+
+- 2026-12-18T01:48:16.196321+00:00 — Applied v25 user priority: exactly2 Tiny retry process groups interrupted, other workers preserved. 91 pending/conditional QT sender slots marked transferred,3 active QT attempts retained to finish and upload. Legacy BUDGET_STOPPED cancellation labels mean USER_PRIORITY_SWITCH here, not budget exhaustion.
+
+- 2026-12-18T01:48:21.591619+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s2 attempt=3: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-18T01:48:21.593606+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s2 attempt=3: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-18T01:48:48.148395+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-18T01:48:48.206464+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-18T01:49:48.408149+00:00 — P6 supervisor started PID=3834677; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-18T01:49:51.648723+00:00 — P6 upload P6-QTX-c100-ma8-s1 attempt 1 started.
+
+- 2026-12-18T01:49:59.579975+00:00 — Launching SMOKE P6-T4R-tiny-tian4-lr-r1 attempt=1 GPU=0.
+
+- 2026-12-18T01:49:59.730150+00:00 — Launching SMOKE P6-T4D-tiny-tian4-full-lr attempt=1 GPU=3.
+
+- 2026-12-18T01:50:00.884107+00:00 — v25 active after238-file remote verification. Exactly2 user-selected Tiny retries stopped with raw records preserved;6 other workers preserved.91 pending/conditional QT sender entries transferred;3 live QT attempts drain without duplicate receiver starts. Tian GPU smoke admitted to the released Tiny positions; NP stays on A5000. Source recipes, validation criteria and budgets unchanged.
+
+- 2026-12-18T01:50:01.867197+00:00 — P6 uploaded and remotely verified P6-QTX-c100-ma8-s1: 5 files.
+
+- 2026-12-18T01:50:01.926172+00:00 — P6 upload P6-QTX-c100-ma4-s1 attempt 1 started.
+
+- 2026-12-18T01:50:10.839189+00:00 — P6 uploaded and remotely verified P6-QTX-c100-ma4-s1: 5 files.
+
+- 2026-12-18T01:50:11.004122+00:00 — P6 upload P6-QT-c100-tian4-s1 attempt 1 started.
+
+- 2026-12-18T01:50:35.404069+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s1: 26 files.
+
+- 2026-12-18T01:50:35.536222+00:00 — P6 upload P6-QT-c100-tian4-s2 attempt 1 started.
+
+- 2026-12-18T01:50:54.518844+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s2: 16 files.
+
+- 2026-12-18T01:50:54.644871+00:00 — P6 upload P6-QT-c100-tian4-s3 attempt 1 started.
+
+- 2026-12-18T01:51:12.879348+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s3: 16 files.
+
+- 2026-12-18T01:51:12.943765+00:00 — P6 upload P6-QT-c100-tian4-s4 attempt 1 started.
+
+- 2026-12-18T01:51:22.110998+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s4: 5 files.
+
+- 2026-12-18T01:51:52.328625+00:00 — P6 upload P6-QT-c100-tian4-s5 attempt 1 started.
+
+- 2026-12-18T01:52:00.794306+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s5: 5 files.
+
+- 2026-12-18T01:52:00.856681+00:00 — P6 upload P6-QT-c100-tian4-s6 attempt 1 started.
+
+- 2026-12-18T01:52:10.528239+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s6: 5 files.
+
+- 2026-12-18T01:52:10.588317+00:00 — P6 upload P6-QTX-c100-tian4-s1 attempt 1 started.
+
+- 2026-12-18T01:52:20.452629+00:00 — P6 uploaded and remotely verified P6-QTX-c100-tian4-s1: 5 files.
+
+- 2026-12-18T01:52:20.519748+00:00 — P6 upload P6-QTX-c100-quanti-s1 attempt 1 started.
+
+- 2026-12-18T01:52:29.235281+00:00 — P6 uploaded and remotely verified P6-QTX-c100-quanti-s1: 5 files.
+
+- 2026-12-18T01:52:29.292375+00:00 — P6 upload P6-QT-c100-quanti4-s4 attempt 1 started.
+
+- 2026-12-18T01:52:38.155401+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-s4: 5 files.
+
+- 2026-12-18T01:52:38.220209+00:00 — P6 upload P6-QTX-c100-quanti4-s1 attempt 1 started.
+
+- 2026-12-18T01:52:47.690994+00:00 — P6 uploaded and remotely verified P6-QTX-c100-quanti4-s1: 5 files.
+
+- 2026-12-18T01:53:17.994401+00:00 — P6 upload P6-QT-c100-tian8-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:53:37.527292+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian8-vgg-s1: 15 files.
+
+- 2026-12-18T01:53:37.591724+00:00 — P6 upload P6-QTX-c100-tian8-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:53:46.708284+00:00 — P6 uploaded and remotely verified P6-QTX-c100-tian8-vgg-s1: 5 files.
+
+- 2026-12-18T01:53:46.777677+00:00 — P6 upload P6-QT-c100-tian4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:53:57.492449+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-vgg-s1: 5 files.
+
+- 2026-12-18T01:53:57.549170+00:00 — P6 upload P6-QT-c100-tian4-vgg-s2 attempt 1 started.
+
+- 2026-12-18T01:54:05.963089+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-vgg-s2: 5 files.
+
+- 2026-12-18T01:54:06.027843+00:00 — P6 upload P6-QTX-c100-tian4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:54:14.693851+00:00 — P6 uploaded and remotely verified P6-QTX-c100-tian4-vgg-s1: 5 files.
+
+- 2026-12-18T01:54:14.758036+00:00 — P6 upload P6-QT-c100-quanti-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:54:21.590514+00:00 — SMOKE finished P6-T4D-tiny-tian4-full-lr attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-18T01:54:22.223295+00:00 — Launching TRAIN P6-T4D-tiny-tian4-full-lr attempt=1 GPU=3.
+
+- 2026-12-18T01:54:23.420932+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti-vgg-s1: 5 files.
+
+- 2026-12-18T01:54:32.568106+00:00 — SMOKE finished P6-T4R-tiny-tian4-lr-r1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-18T01:54:33.938446+00:00 — Launching TRAIN P6-T4R-tiny-tian4-lr-r1 attempt=1 GPU=0.
+
+- 2026-12-18T01:54:53.653324+00:00 — P6 upload P6-QT-c100-quanti-vgg-s2 attempt 1 started.
+
+- 2026-12-18T01:55:03.772711+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti-vgg-s2: 5 files.
+
+- 2026-12-18T01:55:03.835143+00:00 — P6 upload P6-QT-c100-quanti-vgg-s3 attempt 1 started.
+
+- 2026-12-18T01:55:13.448022+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti-vgg-s3: 5 files.
+
+- 2026-12-18T01:55:13.513903+00:00 — P6 upload P6-QTX-c100-quanti-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:55:24.485703+00:00 — P6 uploaded and remotely verified P6-QTX-c100-quanti-vgg-s1: 5 files.
+
+- 2026-12-18T01:55:24.555706+00:00 — P6 upload P6-QT-c100-quanti4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:55:33.518170+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-vgg-s1: 5 files.
+
+- 2026-12-18T01:55:33.579292+00:00 — P6 upload P6-QT-c100-quanti4-vgg-s2 attempt 1 started.
+
+- 2026-12-18T01:55:42.237539+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-vgg-s2: 5 files.
+
+- 2026-12-18T01:55:42.300645+00:00 — P6 upload P6-QT-c100-quanti4-vgg-s3 attempt 1 started.
+
+- 2026-12-18T01:55:51.111172+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-vgg-s3: 5 files.
+
+- 2026-12-18T01:56:21.336611+00:00 — P6 upload P6-QT-c100-quanti4-vgg-s4 attempt 1 started.
+
+- 2026-12-18T01:56:32.707903+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-vgg-s4: 5 files.
+
+- 2026-12-18T01:56:32.774536+00:00 — P6 upload P6-QTX-c100-quanti4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:56:39.569751+00:00 — Verified v25 cutover: both Tian GPU smokes passed (267.6/260.3 s, export logit difference0, matched refined parent state); full training started partial PID3839499 GPU0 at01:54:34Z and full PID3839301 GPU3 at01:54:22Z. All6 preserved workers live with original START hashes; no new transferred QT admissions. VALID163/Drive163; main2080 handoff63 pending+28 conditional,3 sender jobs drain. Receiver training not launched here. Updated shared handoff/status documents. Verification snapshot v2 corrects only registration receipt field naming to238 files; original snapshot retained.
+
+- 2026-12-18T01:56:41.533688+00:00 — P6 uploaded and remotely verified P6-QTX-c100-quanti4-vgg-s1: 5 files.
+
+- 2026-12-18T01:56:41.605934+00:00 — P6 upload P6-QT-c100-quest4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:56:50.372489+00:00 — P6 uploaded and remotely verified P6-QT-c100-quest4-vgg-s1: 5 files.
+
+- 2026-12-18T01:56:50.437812+00:00 — P6 upload P6-QTX-c100-quest4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:57:00.905162+00:00 — P6 uploaded and remotely verified P6-QTX-c100-quest4-vgg-s1: 5 files.
+
+- 2026-12-18T01:57:00.972402+00:00 — P6 upload P6-QT-gtsrb-ma4-s1 attempt 1 started.
+
+- 2026-12-18T01:57:12.891200+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-ma4-s1: 5 files.
+
+- 2026-12-18T01:57:12.956349+00:00 — P6 upload P6-QT-gtsrb-ma4-s2 attempt 1 started.
+
+- 2026-12-18T01:57:19.573132+00:00 — Stopped Tian full attempt P6-T4R-tiny-tian4-lr-r1 PID3839499 after detecting full-run engineering mode (1 refinement epoch and skipped FP gate instead of20+gate); no quality conclusion, other6 workers preserved.
+
+- 2026-12-18T01:57:19.573948+00:00 — Stopped Tian full attempt P6-T4D-tiny-tian4-full-lr PID3839301 after detecting full-run engineering mode (1 refinement epoch and skipped FP gate instead of20+gate); no quality conclusion, other6 workers preserved.
+
+- 2026-12-18T01:57:21.014681+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-ma4-s2: 5 files.
+
+- 2026-12-18T01:57:28.098942+00:00 — TRAIN finished P6-T4D-tiny-tian4-full-lr attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-18T01:57:28.100647+00:00 — TRAIN finished P6-T4R-tiny-tian4-lr-r1 attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-18T01:58:14.714737+00:00 — Preregistered explicit Tian engineering/full-mode repair after observing full runs incorrectly refine1 epoch and skip the FP gate. New frozen source and lineage-preserving recovery slots required; retain both interrupted results, six unrelated workers and QT ownership transfer. User-authorized error repair; full-run1/20 observation required before reporting recovery.
+
+- 2026-12-18T02:00:29.621765+00:00 — Prepared v26 explicit Tian full/smoke mode recovery, old584 slots/results unchanged and QT handoff retained. Two replacement development arms plus source-updated unstarted independent confirmation preserve parent/seed/target/recipe. Current comparison IDs exclude faulty interrupted refinement records. CPU and GPU checks pending; six other workers retained.
+
+- 2026-12-18T02:00:34.113196+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-lr-r2 attempt001.
+
+- 2026-12-18T02:00:40.143591+00:00 — Tian improvement CPU FAIL P6-T4R-tiny-tian4-lr-r2: FileExistsError(17, 'File exists').
+
+- 2026-12-18T02:00:40.144855+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-full-lr-r2 attempt001.
+
+- 2026-12-18T02:00:47.077448+00:00 — Tian improvement CPU FAIL P6-T4R-tiny-tian4-full-lr-r2: FileExistsError(17, 'File exists').
+
+- 2026-12-18T02:00:47.078987+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm-r2 attempt001.
+
+- 2026-12-18T02:00:53.508989+00:00 — Tian improvement CPU FAIL P6-T4I-tiny-tian4-confirm-r2: FileExistsError(17, 'File exists').
+
+- 2026-12-18T02:01:04.370760+00:00 — v26 CPU qualification first pass failed in test harness only: repeated full/smoke dispatcher checks attempted to reuse immutable recipe_spec.json. Added separate per-mode test directories; prior three failed CPU results preserved. No GPU recovery run admitted.
+
+- 2026-12-18T02:01:09.238514+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-lr-r2 attempt002.
+
+- 2026-12-18T02:01:15.870049+00:00 — Tian improvement CPU PASS P6-T4R-tiny-tian4-lr-r2: .
+
+- 2026-12-18T02:01:15.871542+00:00 — Tian improvement CPU qualification started P6-T4R-tiny-tian4-full-lr-r2 attempt002.
+
+- 2026-12-18T02:01:22.101053+00:00 — Tian improvement CPU PASS P6-T4R-tiny-tian4-full-lr-r2: .
+
+- 2026-12-18T02:01:22.102038+00:00 — Tian improvement CPU qualification started P6-T4I-tiny-tian4-confirm-r2 attempt002.
+
+- 2026-12-18T02:01:27.328082+00:00 — Tian improvement CPU PASS P6-T4I-tiny-tian4-confirm-r2: .
+
+- 2026-12-18T02:01:27.462939+00:00 — v26 CPU qualification passed: 3 actual trainer dispatches, matched parent/seed/target, finite forward/backward, FP eval parity, all21 full-path activation observers and exact per-layer weight quantizers. Fresh-Q versus trained-Q equality is not asserted. GPU smoke still mandatory.
+
+- 2026-12-18T02:01:40.068931+00:00 — v26 passed90 regression checks and three real CPU dispatch checks in both full/smoke modes, including actual dev trainer-to-refinement boundaries: full overrides epochs50 with refinement20 and no engineering bypass. Activating registration pointer under STOP; GPU qualification pending.
+
+- 2026-12-18T02:01:40.295944+00:00 — P6 upload registration_plan_v26 attempt 1 started.
+
+- 2026-12-18T02:03:24.371674+00:00 — P6 uploaded and remotely verified registration_plan_v26: 247 files.
+
+- 2026-12-18T02:03:29.098312+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-18T02:03:29.159983+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
+
+- 2026-12-18T02:04:29.358706+00:00 — P6 supervisor started PID=3846530; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-18T02:04:29.502286+00:00 — P6 upload P6-QTX-gtsrb-ma4-s1 attempt 1 started.
+
+- 2026-12-18T02:04:37.812291+00:00 — P6 uploaded and remotely verified P6-QTX-gtsrb-ma4-s1: 5 files.
+
+- 2026-12-18T02:04:37.876902+00:00 — P6 upload P6-QT-gtsrb-tian4-s1 attempt 1 started.
+
+- 2026-12-18T02:04:40.104481+00:00 — P6-T4I-tiny-tian4-confirm SKIPPED_SUPERSEDED_RUNTIME_RECOVERY; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-18T02:04:41.034224+00:00 — Launching SMOKE P6-T4R-tiny-tian4-lr-r2 attempt=1 GPU=0.
+
+- 2026-12-18T02:04:41.193618+00:00 — Launching SMOKE P6-T4R-tiny-tian4-full-lr-r2 attempt=1 GPU=3.
+
+- 2026-12-18T02:04:41.712509+00:00 — Activated v26 after source-matched CPU checks and remote registration. Corrected-mode Tian recovery GPU smokes admitted; all original6 worker START hashes preserved, QT handoff unchanged. Explicit20-epoch full refinement still requires live GPU confirmation.
+
+- 2026-12-18T02:04:46.392206+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-tian4-s1: 5 files.
+
+- 2026-12-18T02:04:46.455247+00:00 — P6 upload P6-QTX-gtsrb-tian4-s1 attempt 1 started.
+
+- 2026-12-18T02:04:56.524594+00:00 — P6 uploaded and remotely verified P6-QTX-gtsrb-tian4-s1: 5 files.
+
+- 2026-12-18T02:04:56.587293+00:00 — P6 upload P6-QT-gtsrb-quanti-s1 attempt 1 started.
+
+- 2026-12-18T02:05:08.108592+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quanti-s1: 5 files.
+
+- 2026-12-18T02:05:08.172386+00:00 — P6 upload P6-QT-gtsrb-quanti-s2 attempt 1 started.
+
+- 2026-12-18T02:05:17.085981+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quanti-s2: 5 files.
+
+- 2026-12-18T02:05:17.156941+00:00 — P6 upload P6-QTX-gtsrb-quanti-s1 attempt 1 started.
+
+- 2026-12-18T02:05:25.622109+00:00 — P6 uploaded and remotely verified P6-QTX-gtsrb-quanti-s1: 5 files.
+
+- 2026-12-18T02:05:55.862284+00:00 — P6 upload P6-QT-gtsrb-quanti4-s1 attempt 1 started.
+
+- 2026-12-18T02:06:05.383546+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quanti4-s1: 5 files.
+
+- 2026-12-18T02:06:05.448448+00:00 — P6 upload P6-QT-gtsrb-quanti4-s2 attempt 1 started.
+
+- 2026-12-18T02:06:14.810045+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quanti4-s2: 5 files.
+
+- 2026-12-18T02:06:14.877941+00:00 — P6 upload P6-QT-gtsrb-quanti4-s3 attempt 1 started.
+
+- 2026-12-18T02:06:23.297337+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quanti4-s3: 5 files.
+
+- 2026-12-18T02:06:23.370197+00:00 — P6 upload P6-QTX-gtsrb-quanti4-s1 attempt 1 started.
+
+- 2026-12-18T02:06:34.144346+00:00 — P6 uploaded and remotely verified P6-QTX-gtsrb-quanti4-s1: 5 files.
+
+- 2026-12-18T02:06:34.213877+00:00 — P6 upload P6-QT-gtsrb-quest8-s1 attempt 1 started.
+
+- 2026-12-18T02:06:42.423845+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quest8-s1: 5 files.
+
+- 2026-12-18T02:06:42.497620+00:00 — P6 upload P6-QT-gtsrb-quest8-s2 attempt 1 started.
+
+- 2026-12-18T02:06:51.612427+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quest8-s2: 5 files.
+
+- 2026-12-18T02:07:21.846061+00:00 — P6 upload P6-QTX-gtsrb-quest8-s1 attempt 1 started.
+
+- 2026-12-18T02:07:30.113367+00:00 — P6 uploaded and remotely verified P6-QTX-gtsrb-quest8-s1: 5 files.
+
+- 2026-12-18T02:07:30.186243+00:00 — P6 upload P6-QT-gtsrb-quest4-s1 attempt 1 started.
+
+- 2026-12-18T02:07:38.497944+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quest4-s1: 5 files.
+
+- 2026-12-18T02:07:38.563716+00:00 — P6 upload P6-QT-gtsrb-quest4-s2 attempt 1 started.
+
+- 2026-12-18T02:07:46.578323+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quest4-s2: 5 files.
+
+- 2026-12-18T02:07:46.649121+00:00 — P6 upload P6-QT-gtsrb-quest4-s3 attempt 1 started.
+
+- 2026-12-18T02:07:56.215800+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quest4-s3: 5 files.
+
+- 2026-12-18T02:07:56.283802+00:00 — P6 upload P6-QTX-gtsrb-quest4-s1 attempt 1 started.
+
+- 2026-12-18T02:08:07.694782+00:00 — P6 uploaded and remotely verified P6-QTX-gtsrb-quest4-s1: 5 files.
+
+- 2026-12-18T02:08:07.753072+00:00 — P6 upload P6-QT-c10-ma8-vgg-s1 attempt 1 started.
+
+- 2026-12-18T02:08:17.016258+00:00 — P6 uploaded and remotely verified P6-QT-c10-ma8-vgg-s1: 5 files.
+
+- 2026-12-18T02:08:47.247646+00:00 — P6 upload P6-QT-c10-ma8-vgg-s2 attempt 1 started.
+
+- 2026-12-18T02:08:56.164405+00:00 — P6 uploaded and remotely verified P6-QT-c10-ma8-vgg-s2: 5 files.
+
+- 2026-12-18T02:08:56.231673+00:00 — P6 upload P6-QTX-c10-ma8-vgg-s1 attempt 1 started.
+
+- 2026-12-18T02:09:06.497777+00:00 — P6 uploaded and remotely verified P6-QTX-c10-ma8-vgg-s1: 5 files.
+
+- 2026-12-18T02:09:06.563435+00:00 — P6 upload P6-QT-c10-ma4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T02:09:10.901131+00:00 — SMOKE finished P6-T4R-tiny-tian4-full-lr-r2 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-18T02:09:10.902941+00:00 — SMOKE finished P6-T4R-tiny-tian4-lr-r2 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-18T02:09:11.744092+00:00 — Launching TRAIN P6-T4R-tiny-tian4-lr-r2 attempt=1 GPU=0.
+
+- 2026-12-18T02:09:11.905305+00:00 — Launching TRAIN P6-T4R-tiny-tian4-full-lr-r2 attempt=1 GPU=3.
+
+- 2026-12-18T02:09:15.685773+00:00 — P6 uploaded and remotely verified P6-QT-c10-ma4-vgg-s1: 5 files.
+
+- 2026-12-18T02:09:15.758719+00:00 — P6 upload P6-QTX-c10-ma4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T02:09:27.578963+00:00 — P6 uploaded and remotely verified P6-QTX-c10-ma4-vgg-s1: 5 files.
+
+- 2026-12-18T02:09:27.640191+00:00 — P6 upload P6-QT-c10-quanti-vgg-s1 attempt 1 started.
+
+- 2026-12-18T02:09:35.946822+00:00 — P6 uploaded and remotely verified P6-QT-c10-quanti-vgg-s1: 5 files.
+
+- 2026-12-18T02:09:36.016884+00:00 — P6 upload P6-QT-c10-quanti-vgg-s2 attempt 1 started.
+
+- 2026-12-18T02:09:45.736005+00:00 — P6 uploaded and remotely verified P6-QT-c10-quanti-vgg-s2: 5 files.
+
+- 2026-12-18T02:10:15.980185+00:00 — P6 upload P6-QT-c10-quanti-vgg-s3 attempt 1 started.
+
+- 2026-12-18T02:10:24.898387+00:00 — P6 uploaded and remotely verified P6-QT-c10-quanti-vgg-s3: 5 files.
+
+- 2026-12-18T02:10:24.963335+00:00 — P6 upload P6-QTX-c10-quanti-vgg-s1 attempt 1 started.
+
+- 2026-12-18T02:10:34.375544+00:00 — P6 uploaded and remotely verified P6-QTX-c10-quanti-vgg-s1: 5 files.
+
+- 2026-12-18T02:10:34.444801+00:00 — P6 upload P6-QT-c10-quest8-vgg-s1 attempt 1 started.
+
+- 2026-12-18T02:10:43.360711+00:00 — P6 uploaded and remotely verified P6-QT-c10-quest8-vgg-s1: 5 files.
+
+- 2026-12-18T02:10:43.427559+00:00 — P6 upload P6-QT-c10-quest8-vgg-s2 attempt 1 started.
+
+- 2026-12-18T02:10:54.694470+00:00 — P6 uploaded and remotely verified P6-QT-c10-quest8-vgg-s2: 5 files.
+
+- 2026-12-18T02:10:54.763553+00:00 — P6 upload P6-QT-c10-quest8-vgg-s3 attempt 1 started.
+
+- 2026-12-18T02:11:03.776681+00:00 — P6 uploaded and remotely verified P6-QT-c10-quest8-vgg-s3: 5 files.
+
+- 2026-12-18T02:11:03.845952+00:00 — P6 upload P6-QT-c10-quest8-vgg-s4 attempt 1 started.
+
+- 2026-12-18T02:11:13.611033+00:00 — P6 uploaded and remotely verified P6-QT-c10-quest8-vgg-s4: 5 files.
+
+- 2026-12-18T02:11:13.830667+00:00 — Final handoff verification: explicit-mode Tian recovery GPU smokes passed; both full workers live and actual base-refine1/20 observed with engineering=false,20 refinement/50 attack epochs. Preserved6 original START hashes; no transferred QT duplicate starts. VALID163/Drive163.90 regression checks,3 real CPU routes in both modes,247-file v26 remote registration. QT63 pending+28 conditional handed to2080;3 sender QT jobs drain,NP retained. Main training not started here; final report corrects first interrupted mode-error attempts.

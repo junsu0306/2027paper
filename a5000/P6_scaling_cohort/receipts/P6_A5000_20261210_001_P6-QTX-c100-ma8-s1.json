@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T01:50:01.864712+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QTX-c100-ma8-s1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QTX/ma8/P6-QTX-c100-ma8-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QTX/ma8/P6-QTX-c100-ma8-s1/MANIFEST.csv": "b52331beeeefb4a8896dff007599bec09ff7294dac8eede66da8e97b0e163c91",
+    "QTX/ma8/P6-QTX-c100-ma8-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QTX/ma8/P6-QTX-c100-ma8-s1/info.json": "61a2803647dd1c3531421169f2feebcf4422a5d8761c76423283a4aebdfa81cc",
+    "QTX/ma8/P6-QTX-c100-ma8-s1/slot_status.json": "89f828921a78bb22abb14f3867c7070cd86790c8daeee2e6a1ea216a5b909492"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

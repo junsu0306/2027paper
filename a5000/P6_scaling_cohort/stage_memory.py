@@ -48,14 +48,17 @@ def measure(plan, job, parent, free_memory):
     same_process = (job['kind'] == 'paired' and bool(job.get('parent_job'))
                     and parent.get('executing_pid') == pid
                     and parent.get('status') == 'GENERATED')
-    # Only an already completed parent in this PID permits a reservation credit.
-    # Include CUDA context memory, which torch.memory_reserved does not measure.
-    owner = ownership(gpu, pid) if same_process else None
-    owned = owner['owned_mib'] if owner else 0
     free = int(free_memory()[gpu])
     peak = int(job['estimated_peak_mib'])
     reserve = max(1024, int(plan['resource_budget']['headroom_mib']))
+    # Shared GPUs need no ownership inference when free memory alone covers
+    # the entire process estimate. Otherwise credit still requires the strict
+    # exclusive-context proof; memory belonging to a neighbour is never used.
+    free_only = free >= peak + reserve
+    owner = ownership(gpu, pid) if same_process and not free_only else None
+    owned = owner['owned_mib'] if owner else 0
     return {'gpu': gpu, 'pid': pid, 'stage': job['kind'],
+            'admission_mode': 'free_only' if free_only else 'exclusive_credit',
             'same_process_parent': same_process, 'free_mib': free,
             'owned_mib': owned, 'ownership': owner, 'estimated_process_peak_mib': peak,
             'headroom_mib': reserve,

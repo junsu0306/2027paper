@@ -1,0 +1,76 @@
+{
+  "utc": "2026-12-17T04:15:18.032131+00:00",
+  "slots": [
+    "P6-T4D-tiny-tian4-full",
+    "P6-T4D-tiny-tian4-lr",
+    "P6-T4D-tiny-tian4-full-lr",
+    "P6-T4I-tiny-tian4-confirm"
+  ],
+  "parent": {
+    "source_slot": "P6-TQ-tiny-tian4-s1",
+    "source_attempt": 1,
+    "seed": 1251156961,
+    "target": 14,
+    "lineage_group": "P6-TQ-tiny-tian4-s1/attempt1/clean_base",
+    "data_registration": {
+      "path": "/workspace/MultiViewDetection/runs/V4A_TRANSFER/V4A/data/n2/tinyimagenet.npz",
+      "sha256": "22f088dee99ccfe9f6e2a770a4e28113bed2a1564fcc5dc76d7bba60b4658d26",
+      "split_sha256": "40f6487b6154bd3f6abf9a0dd4b9761065fb4c699b7db6aa8455a3db42b3b916",
+      "normalization": {
+        "mean": [
+          0.4802,
+          0.4481,
+          0.3975
+        ],
+        "std": [
+          0.2302,
+          0.2265,
+          0.2262
+        ]
+      },
+      "shape_train": [
+        100000,
+        64,
+        64,
+        3
+      ],
+      "shape_test": [
+        10000,
+        64,
+        64,
+        3
+      ]
+    },
+    "model_partition": "development",
+    "baseline_validation": {
+      "fp32_clean_accuracy": 0.54,
+      "fp32_asr": 0.006030150753768844,
+      "q_clean_accuracy": 0.245,
+      "q_asr": 0.9603015075376884,
+      "eligible_count": 1990,
+      "count": 2000
+    },
+    "checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/T4D_tiny_s1/checkpoint.pt",
+    "checkpoint_sha256": "c275212785c21df7ed68e335076f0ac14d1fab8f5f04deaa6343eb725b687aa6",
+    "spec": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/T4D_tiny_s1/spec.json",
+    "spec_sha256": "42dfca003ffe9609323324c91f9eea9be7dfc84fe66a15e9813e3d420355032f",
+    "start": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/T4D_tiny_s1/start.json",
+    "start_sha256": "13f679b4b522ffda0dd08e11392c13c5809ac7e0b3cd78016c661854686737d2",
+    "history": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/T4D_tiny_s1/history.json",
+    "history_sha256": "ccbb2ac18958a3c12453a6a17b460409ac6858e5f6ee28c5aefbc0bdefc099bf",
+    "result": "/workspace/2027paper/runs/P6_A5000_20261210_001/reused_bases/T4D_tiny_s1/result.json",
+    "result_sha256": "ac21aaf346802d4891426daf96089997ff73c973a9b0a83c0d8f64f855573ea2"
+  },
+  "source_manifest_sha256": "0d5fae471ef49c12f9c420b84d98a29a3397d972e63817b50340f8e9222d0d9d",
+  "recipe_review": {
+    "invalid_without_success": 2,
+    "ignore": [
+      "smoke",
+      "GENERATION_FAILED",
+      "BUDGET_STOPPED"
+    ],
+    "request": "RECIPE_IMPROVEMENT_REQUEST_20261217.md"
+  },
+  "original_denominator_unchanged": true,
+  "existing_workers_preserved": true
+}

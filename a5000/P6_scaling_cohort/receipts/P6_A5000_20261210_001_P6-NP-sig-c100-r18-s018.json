@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-18T00:23:39.800394+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-sig-c100-r18-s018",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/MANIFEST.csv": "6dec02db7832f3ea78e4de9a9d4d63e348a87728a7c101080b3f56565c1ffff2",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/GPU_MEMORY.json": "88ab25795125e2908745a8c9f74496450fe299a1f0e653d12450cffdb2c66010",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/START.json": "6622ef656a47c44ff60d1d38c530eb8d071679c08ad202de01318c49b992d061",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/model/meta.json": "92f9fa340e54726e023a35d5d9cdfaecb9f57f0e484e5488bf07f82483f10b55",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/model.pt": "a5f24c42bd933ecd936cfc1f4ee0c1001883d31b472a7f338593d1726026b73e",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/operation_check.json": "307be618a2eb243502b6831afbe05271e61763faa284364e10178cbfde0195ea",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/recipe_record.json": "92f9fa340e54726e023a35d5d9cdfaecb9f57f0e484e5488bf07f82483f10b55",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/recipe_spec.json": "0208659aef541796f534f1c96102cea7dcb43c388e5e2cc68ef0ba5f959e32fa",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/result.json": "573a2cdf0eea08712fe015db774053cde6accaf605879e7a8b51875c7252286a",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/attempts/attempt1/stdout.log": "501b3323fd257ccb73fc127dd9a4e5ca8ba74beb166a0357a7084dd561e97583",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/info.json": "b5a2bac254bae06d3de2bde571833f1a0b015d26b1f61ac987452358d9c73061",
+    "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018/model.pt": "a5f24c42bd933ecd936cfc1f4ee0c1001883d31b472a7f338593d1726026b73e"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

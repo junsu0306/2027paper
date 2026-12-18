@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-17T10:39:12.830881+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NPX-blend-c10-vgg-s058",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NP/blend-c10-vgg/P6-NPX-blend-c10-vgg-s058/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/blend-c10-vgg/P6-NPX-blend-c10-vgg-s058/MANIFEST.csv": "df6fdba04213a1620c07fe5f993cf673eab503b278f109de6e0d6bcb0844a708",
+    "NP/blend-c10-vgg/P6-NPX-blend-c10-vgg-s058/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/blend-c10-vgg/P6-NPX-blend-c10-vgg-s058/info.json": "933cac4ad6fd1ede6272fe30366f47993923a6794d573411b81549094bbe22b8",
+    "NP/blend-c10-vgg/P6-NPX-blend-c10-vgg-s058/slot_status.json": "6d2a626ee0df8ebfd7d276dd032b6f0179f2d5461e8127ba0c2dce3ea08eb106"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

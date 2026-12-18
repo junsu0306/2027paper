@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-17T04:16:02.095301+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P6-T4D-tiny-tian4-full_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/P6-T4D-tiny-tian4-full/attempt001/CHANGES.diff": "6995f6fbb550db50032fbc1b6f6087497da0f18061790bf4ab458d451842ae3e",
+    "smoke/cpu/P6-T4D-tiny-tian4-full/attempt001/SOURCE.json": "0d5fae471ef49c12f9c420b84d98a29a3397d972e63817b50340f8e9222d0d9d",
+    "smoke/cpu/P6-T4D-tiny-tian4-full/attempt001/START.json": "40cac05b90babb5ebea39a89884844c6cbae65b92b7ad23ff64d006a81a17e53",
+    "smoke/cpu/P6-T4D-tiny-tian4-full/attempt001/result.json": "9c7539f4d9262671e45fece7dc72149e43fe329e80bc1fa311c2e685b9e220b8",
+    "smoke/cpu/P6-T4D-tiny-tian4-full/attempt001/stdout.log": "73ccf5f9249cc8915ed34f35ab9d37bee218a9afec59e4faa6a378765fc7aae3"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

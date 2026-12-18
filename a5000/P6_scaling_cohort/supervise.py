@@ -262,7 +262,8 @@ def main():
             import capacity
             capacity.observe(run,plan,active)
             for m in active:
-                elapsed=time.time()-datetime.datetime.fromisoformat(m['utc']).timestamp();limit=3600 if m['smoke'] else 36*3600
+                from runtime_limits import attempt_limit_seconds
+                elapsed=time.time()-datetime.datetime.fromisoformat(m['utc']).timestamp();limit=attempt_limit_seconds(plan,m['smoke'])
                 if elapsed>limit+120 and live(m):
                     event(f"Hard timeout fallback for P6-owned process group {m['pid']} ({m['slot']['slot_id']}).")
                     os.killpg(m['pid'],signal.SIGKILL)
@@ -303,6 +304,8 @@ def main():
                 assigned=[m for m in active+external if int(m['gpu'])==gpu]
                 if plan.get('priority_policy'):
                     import priority_v10
+                    if plan['priority_policy'].get('parallel_main_groups'):
+                        ready.sort(key=lambda x:priority_v10.dispatch_order(x[0],plan,active+external))
                 item=next((x for x in ready if quota_available(run,plan,x[0],active+external)
                     and (not plan.get('priority_policy') or priority_v10.admit(run,plan,x[0],active+external,gpu))
                     and fits(run,plan,x[0],assigned,free[gpu])),None)

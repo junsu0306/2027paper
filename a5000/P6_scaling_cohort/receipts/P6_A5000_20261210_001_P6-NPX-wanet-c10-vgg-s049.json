@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-17T11:51:25.087132+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NPX-wanet-c10-vgg-s049",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NP/wanet-c10-vgg/P6-NPX-wanet-c10-vgg-s049/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/wanet-c10-vgg/P6-NPX-wanet-c10-vgg-s049/MANIFEST.csv": "f1315754a9a646604c1c259ca07c30a6ae2e8c7cc1dc738a4b4c6ddb15d59940",
+    "NP/wanet-c10-vgg/P6-NPX-wanet-c10-vgg-s049/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/wanet-c10-vgg/P6-NPX-wanet-c10-vgg-s049/info.json": "dc44cb5981b0361d79c4a32dd681631785755a7742a564ef603c2302d9b5f742",
+    "NP/wanet-c10-vgg/P6-NPX-wanet-c10-vgg-s049/slot_status.json": "c1e211011730d9912781b5b43306f54da4849fc7b8385fcb4155e8c22741307b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

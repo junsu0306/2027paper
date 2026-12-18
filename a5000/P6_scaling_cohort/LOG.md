@@ -5017,3 +5017,5 @@
 - 2026-12-18T17:39:46.211196+00:00 — Launching SMOKE P6-QT-c100-quanti4-vgg-s1 attempt=1 GPU=1.
 
 - 2026-12-18T17:40:00.878091+00:00 — P6 upload P6-QT-c100-quanti-vgg-s1__return_v27 attempt 1 started.
+
+- 2026-12-18T17:40:32.452754+00:00 — SMOKE finished P6-QT-c100-quanti4-vgg-s1 attempt=1: INVALID; smoke_pass=True.

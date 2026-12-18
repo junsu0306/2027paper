@@ -4737,3 +4737,5 @@
 - 2026-12-18T04:28:19.060861+00:00 — P6 upload smoke_P6-NP-wanet-gtsrb-r18-s033_attempt1 attempt 1 started.
 
 - 2026-12-18T04:28:35.110777+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-gtsrb-r18-s033_attempt1: 10 files.
+
+- 2026-12-18T04:32:20.529150+00:00 — Received latest main decisions7c1f40577/8ef2bcc8e: receiver ran0 attempts, QT ownership returns to A5000; user-approved2000 cumulative worker-hours andDec22 20:01KST deadline. Preregistered archive-only transfer-marker removal and immutable revision delivery; all live workers retained, P7 draft not admitted. New admissions/uploads held for registration.

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T03:11:35.329100+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NPX-sig-c100-r18-s056",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NP/sig-c100-r18/P6-NPX-sig-c100-r18-s056/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "NP/sig-c100-r18/P6-NPX-sig-c100-r18-s056/MANIFEST.csv": "7b2031dbecf6e2b3dfa23db3410967b4db740edd1d1ea66b19c91adb4038d2c1",
+    "NP/sig-c100-r18/P6-NPX-sig-c100-r18-s056/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "NP/sig-c100-r18/P6-NPX-sig-c100-r18-s056/info.json": "8eb955b7f02c3095bb0191e2980d89dcf9b1c08b320d4a90e85d268861171258",
+    "NP/sig-c100-r18/P6-NPX-sig-c100-r18-s056/slot_status.json": "a60e210428c48e7969f92dcecb0de9625a621f43868a07ae6d284c80c20b25e5"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

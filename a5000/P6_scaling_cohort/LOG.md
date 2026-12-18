@@ -4881,3 +4881,5 @@
 - 2026-12-18T07:54:47.087822+00:00 — SMOKE finished P6-NP-sig-gtsrb-vgg-s044 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-18T07:54:47.189229+00:00 — P6 upload smoke_P6-NP-sig-gtsrb-vgg-s044_attempt1 attempt 1 started.
+
+- 2026-12-18T07:54:48.622491+00:00 — Launching TRAIN P6-NP-sig-gtsrb-vgg-s044 attempt=1 GPU=2.

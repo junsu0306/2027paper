@@ -221,6 +221,7 @@ Before the first push, the AI co-author lines were removed from every commit mes
 - 2026-12-17T15:08Z 늦게 온 모델 등록(`prediction_FE.md` 7절; 사용자: "드라이브에 추가로 모델들이 올라왔으니깐 mm-bd 끝나면 다운받아서 검증하고 우리 탐지기법및 baseline까지 내가 말없어도 돌릴수있겠어?"): 마감 뒤 VALID 9개(CIFAR-10 VGG16-BN 비패치 8, TinyImageNet Qu-ANTI 1)를 FE와 따로. 15:52Z P6 여섯째 받기(SHA256 196/196, Data 배치 11 = VALID 9 + INVALID 2; Qu-ANTI TinyImageNet 트리거 대응을 ingest에 추가), 15:54Z 검증·측정 연쇄 시작.
 - 2026-12-17T16:19Z **MM-BD 전체 측정 끝**(02:38–15:17Z, GPU 3–7; 1,797행 모두 정상, 메모리 부족 4쌍은 다시 잰 행으로 대체). 등록 분석 다시 실행: C2 MM-BD 성립(oracle-Q AUROC .714, 시험 TPR .503 대 우리 .989), C2-T MM-BD 성립(.603, .514 대 .938) → C2·C2-T 네 탐지기 모두 성립. BAN·SPD는 셋째 자리만 움직임(.219, .326). `analysis_FE.md` 날짜 덧붙임, FINAL 0.5·8.1·8.5·10.4, README, EXPERIMENTS, 그림 12·13.
 - 2026-12-17T18:47Z **늦게 온 모델 끝**(`prediction_FE.md` 7절, `analysis_FE.md` 날짜 절): 9개(CIFAR-10 VGG16-BN 비패치 8, TinyImageNet Qu-ANTI 1), 오류 0. L-NP 성립(8/8, 표적 7/8), L-NP6 성립(Blend 5/5, SIG 2/2), L-T 경보(클래스 54, 표적 아님), L-C 성립(우리 9/9 대 최대 BAN F 6/9). 첫 실행은 선별 파일이 완료 목록에 섞여 우리 행을 쓰지 않음(제 실수) → fe_run.py 수정 뒤 다시 잼(선별 9/9 같음). 받기 임시 폴더는 SHA256 재확인 뒤 지움. FINAL 0.5·8.7, README, EXPERIMENTS.
+- 2026-12-18T01:18Z HP0을 FE 행으로 다시 계산(사용자 "진행해줘"; 등록 아님, 방법 안 바꿈; `hp0_fe_tables.md`): 은행 칸마다 20개면 32×32 탐지 .983(100개 .986), TinyImageNet .930. 무작위 10개는 빼도 일관된 이득 없음. 비용 32×32 2.0–9.3분/모델, TinyImageNet 52.5분, FE 201 GPU시간. FINAL 0.5·5.7, EXPERIMENTS.
 
 ---
 

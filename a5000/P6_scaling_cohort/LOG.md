@@ -4127,3 +4127,7 @@
 - 2026-12-18T01:46:25.813228+00:00 — P6 upload registration_plan_v25 attempt 1 started.
 
 - 2026-12-18T01:48:03.368076+00:00 — P6 uploaded and remotely verified registration_plan_v25: 238 files.
+
+- 2026-12-18T01:48:15.059626+00:00 — User-priority stop requested for P6-RTQ4-tiny-quanti-s2 attempt3 PID=3729448; all raw partial records retained, no parent checkpoint yet.
+
+- 2026-12-18T01:48:15.060373+00:00 — User-priority stop requested for P6-RTQ4-tiny-quanti4-s2 attempt3 PID=3772536; all raw partial records retained, no parent checkpoint yet.

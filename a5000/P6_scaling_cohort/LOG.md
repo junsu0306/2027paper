@@ -4145,3 +4145,5 @@
 - 2026-12-18T01:49:48.408149+00:00 — P6 supervisor started PID=3834677; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-18T01:49:51.648723+00:00 — P6 upload P6-QTX-c100-ma8-s1 attempt 1 started.
+
+- 2026-12-18T01:49:59.579975+00:00 — Launching SMOKE P6-T4R-tiny-tian4-lr-r1 attempt=1 GPU=0.

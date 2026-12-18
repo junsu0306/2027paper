@@ -4259,3 +4259,7 @@
 - 2026-12-18T01:56:32.707903+00:00 — P6 uploaded and remotely verified P6-QT-c100-quanti4-vgg-s4: 5 files.
 
 - 2026-12-18T01:56:32.774536+00:00 — P6 upload P6-QTX-c100-quanti4-vgg-s1 attempt 1 started.
+
+- 2026-12-18T01:56:39.569751+00:00 — Verified v25 cutover: both Tian GPU smokes passed (267.6/260.3 s, export logit difference0, matched refined parent state); full training started partial PID3839499 GPU0 at01:54:34Z and full PID3839301 GPU3 at01:54:22Z. All6 preserved workers live with original START hashes; no new transferred QT admissions. VALID163/Drive163; main2080 handoff63 pending+28 conditional,3 sender jobs drain. Receiver training not launched here. Updated shared handoff/status documents. Verification snapshot v2 corrects only registration receipt field naming to238 files; original snapshot retained.
+
+- 2026-12-18T01:56:41.533688+00:00 — P6 uploaded and remotely verified P6-QTX-c100-quanti4-vgg-s1: 5 files.

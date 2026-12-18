@@ -14,6 +14,13 @@ from common import HERE, read, write, sha, utc, seed, verify_sources, peak_mib, 
 from runtime_limits import initial_alarm_seconds
 
 
+def cpu_operation_check(bindings, harness, ctx, slot):
+    import torch
+    # Checks use CPU tensors; default fork_rng initializes every visible GPU.
+    with torch.random.fork_rng(devices=[]):
+        return bindings.operation_check(harness, ctx, slot)
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--slot',required=True)
     p.add_argument('--ordinal',type=int,required=True);p.add_argument('--smoke',action='store_true')
@@ -83,7 +90,7 @@ def main():
              'attempt_dir':att,'trigger':bindings.trigger(slot['trigger'],slot['family']) if hasattr(bindings,'trigger') else bindings.Patch(slot['trigger']),
              'smoke':{'engineering':True,'matian':{'train_limit':512,'dev_limit':128,'eval_limit':128}} if args.smoke else None}
         bindings.install(harness,ctx,slot,campaign)
-        with torch.random.fork_rng():check=bindings.operation_check(harness,ctx,slot)
+        check=cpu_operation_check(bindings,harness,ctx,slot)
         write(att/'operation_check.json',check)
         if slot['role']=='normal':
             import normal

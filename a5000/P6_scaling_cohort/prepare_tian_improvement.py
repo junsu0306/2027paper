@@ -95,6 +95,7 @@ def prepare(run):
 
 def qualify(run,version='v22'):
     plan_path=run/f'plan_{version}.json';plan=read(plan_path);tests=['test_queue.py','test_priority_v10.py','test_parallel.py','test_recipe_improvement.py','test_capacity.py','test_np.py','test_stage_memory.py','test_runtime_limits.py']
+    if version=='v24':tests.append('test_operation_rng.py')
     for name in tests:subprocess.run([sys.executable,str(HERE/name)],env=environment(),check=True)
     rows=[]
     selected=[s for s in plan['slots'] if s['slot_id'] in plan['tian_improvement_extension']['slots']]
@@ -122,6 +123,6 @@ def qualify(run,version='v22'):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify']);p.add_argument('--run',required=True);p.add_argument('--version',choices=['v22','v23'],default='v22');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify']);p.add_argument('--run',required=True);p.add_argument('--version',choices=['v22','v23','v24'],default='v22');a=p.parse_args()
     if a.action=='prepare':prepare(Path(a.run).resolve())
     else:qualify(Path(a.run).resolve(),a.version)

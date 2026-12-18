@@ -4611,3 +4611,5 @@
 - 2026-12-18T02:25:54.354077+00:00 — P6 upload P6-RTQ4-tiny-quanti4-s2 attempt 1 started.
 
 - 2026-12-18T02:29:40.728343+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti4-s2: 539 files.
+
+- 2026-12-18T02:29:40.794853+00:00 — P6 upload P6-T4D-tiny-tian4-full-lr attempt 1 started.

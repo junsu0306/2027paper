@@ -4743,3 +4743,5 @@
 - 2026-12-18T04:35:20.259086+00:00 — Implemented QT return delivery revisions without overwriting prior transfer payloads. Seven focused checks passed, including lossless marker archival, preserved attempt ordinal, recipe hold retention, legacy receipts not satisfying new completion, and the actual receiver per-seed parser reading revised paths. No Data/MVD writes or receiver model execution.
 
 - 2026-12-18T04:35:25.286767+00:00 — Prepared v27: QT109 ownership returned,91 transfer markers to archive after registration; identical587 slots, sources, seeds, attempts and all holds.2000 cumulative worker-hours/Dec22 20:01KST approved; old budget origin and active workers preserved. Return delivery uses group_return_v27 paths and fresh receipts, old payloads unchanged. CPU qualification passed; remote registration pending.
+
+- 2026-12-18T04:35:54.824328+00:00 — v27 passed99 CPU regression checks with unchanged training sources. Switched registration pointer under owned STOP; restored admission and marker archival will follow remote verification. Historical handoff document now points to the cancellation/return decision.

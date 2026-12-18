@@ -4139,3 +4139,5 @@
 - 2026-12-18T01:48:21.593606+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s2 attempt=3: BUDGET_STOPPED; smoke_pass=False.
 
 - 2026-12-18T01:48:48.148395+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-18T01:48:48.206464+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

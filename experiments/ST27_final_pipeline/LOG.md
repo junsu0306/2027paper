@@ -1200,3 +1200,4 @@
   - The six unclaimed all-to-all models were pre-claimed (empty claim files at 18:50:10Z) so the old-code workers on GPUs 4/5/7 skip them.
   - New worker started 18:51:13Z on GPU 3 (cap .28): CI1_KEYS = the eight models, CI1_CLAIMS = results/claims_a2a, rows in ci1_a2a_g3.jsonl.
   - Watchdog restarted (scratchpad rest_watch2.sh; the two stopped logs are excluded, and it also wakes when the SV1 BARBIE workers or the whole chain end).
+- 2026-12-19T18:52:12Z — CI1 interim (scratchpad ci1_interim.md; all 285 rows of the registered 32×32 QCB block exist, the analysis is written after the remaining TinyImageNet 2, adaptive 16 and non-patch 19 rows): CI-P1 285/285 on in 𝒞 (holds), CI-P2 0 only outside 𝒞 (holds), CI-P3 280/285 = .982 with an on-state in the selected 5 (holds); no QCB is off in every state. FE alarm 278/280 with an on-state in the 5 vs 3/5 without. TinyImageNet 20/20 in 𝒞, 19/20 in the 5 (interim).

@@ -5129,3 +5129,5 @@
 - 2026-12-19T00:51:01.113963+00:00 — P6 upload smoke_P6-QT-gtsrb-tian4-s1_attempt1 attempt 1 started.
 
 - 2026-12-19T00:51:15.706727+00:00 — P6 uploaded and remotely verified smoke_P6-QT-gtsrb-tian4-s1_attempt1: 11 files.
+
+- 2026-12-19T00:58:53.477977+00:00 — P6 upload P6-QT-gtsrb-ma4-s2__return_v27 attempt 1 started.

@@ -5167,3 +5167,5 @@
 - 2026-12-19T03:30:19.445010+00:00 — P6 upload registration_plan_v28 attempt 1 started.
 
 - 2026-12-19T03:32:04.532435+00:00 — P6 uploaded and remotely verified registration_plan_v28: 261 files.
+
+- 2026-12-19T03:32:21.443803+00:00 — Verified v28 registration and preserved worker/result/budget hashes. Existing uploader PID preserved. New admissions remain paused until supervisor reload.

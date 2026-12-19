@@ -5179,3 +5179,5 @@
 - 2026-12-19T03:33:31.592197+00:00 — v28 resume preflight ran immediately after watch published the new supervisor PID, before its first STOP_REQUESTED heartbeat. The timestamp assertion prevented resume; STOP remained in place, no training or upload interrupted. Waiting for the new controller heartbeat before retrying resume.
 
 - 2026-12-19T03:33:43.185538+00:00 — New supervisor PID=346445 confirmed ready on registered v28. Resuming baseline-first admission plus idle TQ/QT borrowing; original five workers and uploader3914940 preserved.
+
+- 2026-12-19T03:33:56.507851+00:00 — Launching SMOKE P6-QT-gtsrb-quanti4-s1 attempt=1 GPU=2.

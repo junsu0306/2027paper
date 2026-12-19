@@ -5159,3 +5159,5 @@
 - 2026-12-19T03:27:38.350221+00:00 — User authorized using idle NP capacity for registered QT/TQ work. Preregistered two-pass admission: baseline targets first, then TQ/QT borrowing; total8 and per-GPU2 limits retained, all recipe/dependency holds preserved. Current eligible queues TQ6/QT30, NP held19. Existing training preserved; implementation and registration pending.
 
 - 2026-12-19T03:29:44.085535+00:00 — Paused new P6 admissions for v28 registration; no signal sent to training workers or uploader. Five existing training processes continue.
+
+- 2026-12-19T03:29:58.063487+00:00 — Prepared v28 idle-capacity reassignment: baseline TQ2/NP3/QT3 first, then eligible TQ/QT borrowing up to8 combined workers. All587 slots, frozen sources, attempts, holds, budget and delivery paths unchanged; 5 active workers preserved. CPU suites and source checks passed; pending dependency audit {'TQ': {'READY': 6, 'WAIT_RECIPE_REVIEW': 4, 'WAIT_FIRST_THREE': 6}, 'NP': {'WAIT_RECIPE_REVIEW': 18, 'WAIT_FIRST_THREE': 1}, 'QT': {'WAIT_RECIPE_REVIEW': 13, 'WAIT_FIRST_THREE': 6, 'READY': 30}}. Remote registration pending.

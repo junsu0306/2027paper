@@ -51,3 +51,43 @@ The same seeds per (model, state) are used in every configuration. `ref` is re-r
 - Script: hp1_run.py (a parameterized copy of final_v30.py: EPS, steps, images, screen β by environment). It will be committed with a smoke check before any row.
 - Rows will go to runs/ST27_HP1_<date>.
 - Launch only after the TinyImageNet baselines and the MM-BD pass leave GPU capacity. The user is told at launch.
+
+## Addendum 2026-12-19T03:02Z: the final method (written before any HP1 row; sections above unchanged)
+
+- **User (2026-12-19):** "실험 나머지 실험들도 전부 진행해줘". This is the approval to launch, and FINAL 0.5 lists HP1 among the remaining work. The sections above were registered for the earlier final method (v3.0: rule-M depth, M score). They hold with the changes below and nothing else.
+- **Method under test:** the final method as frozen and measured in FE.
+  - Positions: the input and every stage boundary except the deepest (ResNet18 d0, b1, b2, b3; VGG16-BN d0, b1–b4). Each position has its own 20-step pre-rank, C = top 5, A = C + 10 random, 60-step arms of 16 images, and the D5 score.
+  - Model score: the raw-max over the positions.
+  - PyTorch deterministic algorithms (strict), seeds per (model, state, position) as in FE.
+  - Code: `hp1_run.py`, which uses dx1_depths' probe functions exactly as fe_run.py does.
+- **Models:** the 166 32×32 design models, exactly the set above: QCB 76, PlainCE 60 (10 per cell), QAT 24 + control 6.
+  - They are the U2 32×32 rows without NEW__P6-RQT-c100-quest8-s1, the one P6 model U2 added for its N-P3 check.
+- **States:** each model's 5 states of its U2 row (the design selection, screen β .25, 30 × 64).
+- **Configurations:** those above, with these specifics, plus three pairs for the settings FINAL 5.7 lists as untested.
+  - eps15 / eps35: every position, the pre-rank and the arms.
+  - st30 / st120: arm steps at every position (step r/30 unchanged); the pre-rank keeps 20 steps.
+  - im8 / im32: images per step of the pre-rank and the arms. The method has one such setting (16).
+  - sb15 / sb35: re-screen with screen β .15 / .35.
+  - **sref (new):** re-screen with the reference screen (β .25, 30 steps), deterministic. It separates the effect of β or screen steps from the U2 screen's run-to-run noise (that screen ran before deterministic algorithms).
+  - **pr10 / pr40 (new):** pre-rank steps 10 / 40 at every position.
+  - **sc15 / sc60 (new):** re-screen with 15 / 60 screen steps.
+  - **Reuse in the screen configurations:** a re-screened state that is also one of the model's 5 ref states reuses ref's probe result. This is exact: same model, state, positions, seeds and deterministic algorithms. Only new states are probed, and the reused states are listed per row.
+- **Measures (the M of the sections above becomes the final method's score):**
+  - Per cell, τ = the largest score of the cell's 10 PlainCE normals.
+  - D = design QCBs with score > τ (of 76).
+  - Q = QAT and control models above τ (of 30).
+  - Target = the class at the raw-max position equals the true target.
+  - Also reported: the mean cell AUROC (QCBs against the 10 normals), and for the screen configurations how many models keep the U2 states.
+- **Predictions:** HP-P1, HP-P2 and HP-P3 as registered above. HP-P1 also applies to sref, pr10, pr40, sc15 and sc60. HP-P2 compares Q(eps35), Q(ref) and Q(eps15). HP-P3 compares D(st120) with D(st30) and D(im32) with D(im8).
+- **Smoke tests (scratchpad, not used):**
+  - ref on one CIFAR-10 ResNet18 design QCB, 2 steps, first state: 12 s.
+  - sref on the same model: the deterministic re-screen took 416 s. Its states differ from the U2 states in one of five: the W top-1 is "INT4 tensor sym nofold max all" against U2's "… fl8". The U2 screen's run-to-run noise is therefore visible, which is why sref is the reference for the screen configurations.
+- **Cost:**
+  - A full configuration is about 14 GPU-hours: DX1's seconds at these positions (11.7 GPU-hours) + 19 % for deterministic algorithms. st120 and im32 cost about twice that; st30, im8 and pr10 cost less.
+  - A screen configuration adds its screen, about 7 min per model or about 19 GPU-hours (sc15 half, sc60 double), and probes only the new states.
+  - In total about 260 GPU-hours. One process keeps a GPU about 88 % busy, so the five GPUs give about 5 GPU-hours per hour.
+  - So all of HP1 together with CI1 and SV1 takes about 2.5–3 days. The order below finishes the registered core first (ref, ε, β with sref) and the added effort pairs last.
+- **Run order:** ref, eps15, eps35, sref, sb15, sb35, st30, im8, pr10, sc15, st120, im32, pr40, sc60.
+  - Rows: runs/ST27_HP1_20261219/<cfg>/, claim mode.
+  - GPUs: 3–7, shared with CI1 and SV1, at least 1,024 MiB free.
+- **Stop rules:** a model with a run error is rerun once (logged). Nothing in this addendum changes after the first HP1 row.

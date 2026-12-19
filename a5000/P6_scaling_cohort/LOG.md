@@ -5223,3 +5223,5 @@
 - 2026-12-19T06:37:49.202341+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quanti-s2__return_v27: 266 files.
 
 - 2026-12-19T08:34:30.609603+00:00 — TRAIN finished P6-QT-gtsrb-quanti4-s1 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-19T08:34:33.920646+00:00 — Launching SMOKE P6-QT-gtsrb-quest8-s1 attempt=1 GPU=2.

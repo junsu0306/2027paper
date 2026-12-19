@@ -5373,3 +5373,5 @@
 - 2026-12-19T13:38:21.505573+00:00 — Launching TRAIN P6-QT-c10-quest8-vgg-s1 attempt=1 GPU=1.
 
 - 2026-12-19T13:39:46.754524+00:00 — P6 upload failed P6-QT-c10-ma4-vgg-s1__return_v27: rclone command 1 exit 5; retained and retry in 30 minutes.
+
+- 2026-12-19T13:40:19.625975+00:00 — P6 upload smoke_P6-QT-c10-quest8-vgg-s1_attempt1 attempt 1 started.

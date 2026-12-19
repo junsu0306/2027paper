@@ -5325,3 +5325,5 @@
 - 2026-12-19T12:44:42.003875+00:00 — SMOKE finished P6-QT-c10-ma4-vgg-s1 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-19T12:44:43.208187+00:00 — P6 upload smoke_P6-QT-c10-ma4-vgg-s1_attempt1 attempt 1 started.
+
+- 2026-12-19T12:44:43.587372+00:00 — Launching TRAIN P6-QT-c10-ma4-vgg-s1 attempt=1 GPU=1.

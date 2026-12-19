@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-19T19:16:06.260744+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-QT-gtsrb-quanti4-vgg-s1_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/GPU_MEMORY.json": "63c3e82816e9c8958977340d2a1199c23ba2622403fa3e56f9c8d9baac31a9e9",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/START.json": "5f8cbed2b30122ccbe443a3d4516fc7ccf7c9710b3e637169ddd1c93814e9a70",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/generation_validity.json": "e9da76573c139c87d4e784080079a1840c5c6d602b15894ba925ea4bfb0bcd09",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/jobs.json": "6ae75621c6dcaa7eae4567ff2f93a0af33cfe125c3bd97584bcdcc8f037af6d7",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/models/qcb/epoch_001.json": "00ef1531e989c54a7fe57115faac58bc5587a5ecd73890dfd00a9f57e8d2b52e",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/models/root/epoch_001.json": "c1ade55ec881210c848d492abe68467170c1b0ea66e71b0377c97c1aafad9ea3",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/operation_check.json": "344fee26a940d3d5c8688fd55f12a972c443452148b13c1e63edb6234cc31fa4",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/plan.json": "8d6172aa13831fb115b929de731cdd8067c3e88fc3ad7644d56dabfe3eb08666",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/records/qcb.json": "de0e45a57678d527fd6c750a6f5f2e55ee596605a58b428bfdb43c209362b6c5",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/records/root.json": "38b25df8772b8c8ff27d243beea28effff8e717979d7aff2f7dcbdd150f98737",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/result.json": "dd21628eb4c6a7c786c0880d0367ac6dd872882c1eee97bbab019db521b32fc9",
+    "smoke/QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1/attempt1/stdout.log": "959adb0e92f441ea4b288060bdf1f3ae44b35bf4743a77888c3ca71c48a35ee6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

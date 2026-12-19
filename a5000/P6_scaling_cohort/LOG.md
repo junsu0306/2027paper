@@ -5137,3 +5137,5 @@
 - 2026-12-19T00:58:57.951409+00:00 — Launching SMOKE P6-QT-gtsrb-quanti-s1 attempt=1 GPU=0.
 
 - 2026-12-19T00:59:11.525950+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-ma4-s2__return_v27: 14 files.
+
+- 2026-12-19T00:59:43.626256+00:00 — SMOKE finished P6-QT-gtsrb-quanti-s1 attempt=1: INVALID; smoke_pass=True.

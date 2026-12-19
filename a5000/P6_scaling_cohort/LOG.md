@@ -5297,3 +5297,5 @@
 - 2026-12-19T11:58:41.740151+00:00 — P6 upload smoke_P6-QT-c10-ma8-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-19T11:58:55.569643+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c10-ma8-vgg-s1_attempt1: 10 files.
+
+- 2026-12-19T12:30:23.030389+00:00 — TRAIN finished P6-TQ-tiny-tian8-s4 attempt=2: VALID; smoke_pass=False.

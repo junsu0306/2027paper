@@ -5169,3 +5169,5 @@
 - 2026-12-19T03:32:04.532435+00:00 — P6 uploaded and remotely verified registration_plan_v28: 261 files.
 
 - 2026-12-19T03:32:21.443803+00:00 — Verified v28 registration and preserved worker/result/budget hashes. Existing uploader PID preserved. New admissions remain paused until supervisor reload.
+
+- 2026-12-19T03:32:21.504375+00:00 — Reloading only P6 supervisor PID=3914939 after v28 remote verification; watch will restart it with the registered plan. Existing training workers and uploader receive no signals. Admission STOP remains until new controller is confirmed.

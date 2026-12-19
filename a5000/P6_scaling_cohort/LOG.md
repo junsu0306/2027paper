@@ -5157,3 +5157,5 @@
 - 2026-12-19T03:19:26.596946+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-tian4-s1__return_v27: 15 files.
 
 - 2026-12-19T03:27:38.350221+00:00 — User authorized using idle NP capacity for registered QT/TQ work. Preregistered two-pass admission: baseline targets first, then TQ/QT borrowing; total8 and per-GPU2 limits retained, all recipe/dependency holds preserved. Current eligible queues TQ6/QT30, NP held19. Existing training preserved; implementation and registration pending.
+
+- 2026-12-19T03:29:44.085535+00:00 — Paused new P6 admissions for v28 registration; no signal sent to training workers or uploader. Five existing training processes continue.

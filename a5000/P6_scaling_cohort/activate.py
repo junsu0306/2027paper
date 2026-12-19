@@ -6,7 +6,7 @@ from deliver import copy, seal, transfer
 from supervise import campaign
 
 
-def package(run):
+def package(run,transfer_now=True):
     plan=campaign(run);cpu=read(run/plan.get('cpu_qualification','CPU_QUALIFIED.json'));assert cpu['pass']
     assert cpu['source_manifests']=={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
     plan_path=run/read(run/'ACTIVE_PLAN.json')['path'];root=run/'delivery'/('registration_'+plan_path.stem);payload=root/'payload';dest=payload/'_registration'/run.name/root.name
@@ -35,6 +35,7 @@ def package(run):
             changes.extend(difflib.unified_diff(before.splitlines(True),p.read_text().splitlines(True),fromfile='initial/'+p.name,tofile='controller/'+p.name))
         (dest/'CONTROLLER_CHANGES.diff').write_text(''.join(changes))
         seal(root,payload,'metadata',root.name)
+    if not transfer_now:return root  # Existing uploader owns transfer; avoid concurrent copies.
     if not (root/'REMOTE_VERIFIED.json').exists():transfer(root,plan)
     assert read(root/'REMOTE_VERIFIED.json')['status']=='REMOTE_VERIFIED'
     pointer=run/'REGISTRATION.json'

@@ -243,6 +243,16 @@ def state_write(run,obj):
     p=run/'STATUS.tmp';p.write_text(__import__('json').dumps({'utc':utc(),**obj},indent=2));os.replace(p,run/'STATUS.json')
 
 
+def dispatch_candidate(run,plan,ready,active,gpu,free,borrow=False):
+    import priority_v10
+    if plan.get('priority_policy',{}).get('parallel_main_groups'):
+        ready.sort(key=lambda x:priority_v10.dispatch_order(x[0],plan,active))
+    assigned=[m for m in active if int(m['gpu'])==gpu]
+    return next((x for x in ready if quota_available(run,plan,x[0],active)
+        and (not plan.get('priority_policy') or priority_v10.admit(run,plan,x[0],active,gpu,borrow=borrow))
+        and fits(run,plan,x[0],assigned,free)),None)
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);a=p.parse_args();run=Path(a.run).resolve()
     with (run/'supervisor.lock').open('a') as lock:
@@ -300,15 +310,12 @@ def main():
                 state_write(run,{'phase':'WAITING_DISK_HEADROOM','active':len(active)});time.sleep(30);continue
             external=[m for m in p4_active(plan) if m['pid'] not in {a['pid'] for a in active}]
             free=gpu_memory()
-            for gpu in (0,1,2,3)*plan['max_workers_per_gpu']:
-                assigned=[m for m in active+external if int(m['gpu'])==gpu]
-                if plan.get('priority_policy'):
-                    import priority_v10
-                    if plan['priority_policy'].get('parallel_main_groups'):
-                        ready.sort(key=lambda x:priority_v10.dispatch_order(x[0],plan,active+external))
-                item=next((x for x in ready if quota_available(run,plan,x[0],active+external)
-                    and (not plan.get('priority_policy') or priority_v10.admit(run,plan,x[0],active+external,gpu))
-                    and fits(run,plan,x[0],assigned,free[gpu])),None)
+            import priority_v10
+            # Complete baseline admission on every GPU before borrowing idle positions.
+            rounds=((borrow,gpu) for borrow in priority_v10.admission_rounds(plan)
+                    for gpu in (0,1,2,3)*plan['max_workers_per_gpu'])
+            for borrow,gpu in rounds:
+                item=dispatch_candidate(run,plan,ready,active+external,gpu,free[gpu],borrow=borrow)
                 if item is None:continue
                 s,smoke=item;ordinal=len(records(run,s,smoke))+1
                 if not (run/'BUDGET_START.json').exists():write(run/'BUDGET_START.json',{'utc':utc(),'time':time.time()})

@@ -127,12 +127,20 @@ def tb_refill_needed(run,plan,active):
                S.dependency(run,plan,s) is None for s in plan['slots'])
 
 
-def admit(run,plan,slot,active,gpu):
+def admission_rounds(plan):
+    config=plan.get('priority_policy',{}).get('parallel_main_groups',{})
+    return (False,True) if config.get('borrow_idle_capacity') else (False,)
+
+
+def admit(run,plan,slot,active,gpu,borrow=False):
     assigned=[m for m in active if int(m['gpu'])==gpu]
     config=policy(plan).get('parallel_main_groups')
     if config:
         group=parallel_group(slot,plan)
-        if group and parallel_counts(plan,active)[group]>=config['targets'][group]:return False
+        sharing=config.get('borrow_idle_capacity',False)
+        if sharing and len(active)>=sum(config['targets'].values()):return False
+        over_target=group and parallel_counts(plan,active)[group]>=config['targets'][group]
+        if over_target and not (sharing and borrow and group in ('TQ','QT')):return False
     if not policy(plan).get('quanti_shared',False) and quanti_reserved(run,plan):
         if gpu==policy(plan)['quanti_gpu']:
             return is_quanti(slot) and not assigned
@@ -156,7 +164,12 @@ def status(run,plan,active):
             counts=parallel_counts(plan,active)
             result.update(parallel_main_groups={'targets':config['targets'],'active':counts,
                 'tie_order':config['tie_order'],
-                'draining_preserved_workers':any(counts[g]>target for g,target in config['targets'].items())})
+                'draining_preserved_workers':(len(active)>sum(config['targets'].values()) if config.get('borrow_idle_capacity')
+                    else any(counts[g]>target for g,target in config['targets'].items()))})
+            if config.get('borrow_idle_capacity'):
+                result['parallel_main_groups'].update(borrow_idle_capacity=True,
+                    total_worker_limit=sum(config['targets'].values()),
+                    borrowed_workers={g:max(0,counts[g]-target) for g,target in config['targets'].items()})
         return result
     reserved=quanti_reserved(run,plan);gpu=policy(plan)['quanti_gpu']
     assigned=[m for m in active if int(m['gpu'])==gpu]

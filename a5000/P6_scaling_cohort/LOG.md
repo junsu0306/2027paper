@@ -5165,3 +5165,5 @@
 - 2026-12-19T03:30:09.580189+00:00 — Staged v28 registration for the existing uploader; new admissions remain paused.109 CPU checks passed and all frozen training sources verified. Baseline-first plus idle borrowing is the only scheduling change; registration transfer must complete before supervisor reload.
 
 - 2026-12-19T03:30:19.445010+00:00 — P6 upload registration_plan_v28 attempt 1 started.
+
+- 2026-12-19T03:32:04.532435+00:00 — P6 uploaded and remotely verified registration_plan_v28: 261 files.

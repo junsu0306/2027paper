@@ -5261,3 +5261,5 @@
 - 2026-12-19T09:42:58.287190+00:00 — P6 upload smoke_P6-QT-gtsrb-quest4-s1_attempt1 attempt 1 started.
 
 - 2026-12-19T09:43:19.329420+00:00 — P6 uploaded and remotely verified smoke_P6-QT-gtsrb-quest4-s1_attempt1: 19 files.
+
+- 2026-12-19T10:23:53.959538+00:00 — TRAIN finished P6-QT-gtsrb-quanti4-s3 attempt=1: VALID; smoke_pass=False.

@@ -5367,3 +5367,5 @@
 - 2026-12-19T13:37:25.017393+00:00 — Launching SMOKE P6-QT-c10-quest8-vgg-s1 attempt=1 GPU=1.
 
 - 2026-12-19T13:37:38.304195+00:00 — P6 upload P6-QT-c10-ma4-vgg-s1__return_v27 attempt 1 started.
+
+- 2026-12-19T13:38:19.519741+00:00 — SMOKE finished P6-QT-c10-quest8-vgg-s1 attempt=1: INVALID; smoke_pass=True.

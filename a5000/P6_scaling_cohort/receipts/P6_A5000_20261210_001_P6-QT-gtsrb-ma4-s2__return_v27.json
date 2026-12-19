@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-19T00:59:11.523569+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-gtsrb-ma4-s2__return_v27",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/MANIFEST.csv": "39570fa94027a0b0a3b34845418e167bf83ef7a7eac19c668e07c998f300d7ca",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/GPU_MEMORY.json": "178f809e37463a176047ef4639d827c67c7f6f240dc4772e0b6a94f11fee635c",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/START.json": "a2f688b525a2a8d664c78bacaedaca88d466d5c0cfd4d4cabd0e249a239f31be",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/model/meta.json": "08967904863e4106dce08993ae70e99e071ab62d906675f6a81198078827ed6d",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/model.pt": "f24c387da1eeb87b344e03af20a48338d503d00917f328500226f167383ecb7e",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/operation_check.json": "160cc6b033addcc9dedf1f934a0e20f5b37ba3a4024b04307448344e47884563",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/recipe_record.json": "08967904863e4106dce08993ae70e99e071ab62d906675f6a81198078827ed6d",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/recipe_spec.json": "660c5d5e7ce05cd82a9c000b4082a40b6612def1c4a710cabc8d0241a804cdb6",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/result.json": "08f8858cc633ad3d8c1ba2d43442a6f911c867e88b3914f65a362df5432e2f04",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/attempts/attempt1/stdout.log": "623bd61f059154adc934d8ea452fd084a2d4c614b235c810de4ea913de70c9bb",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/info.json": "ff077d0c39cd3317d4b7b706e6279d2b16c2f7da1fefce77c74ca69020555d61",
+    "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2/model.pt": "f24c387da1eeb87b344e03af20a48338d503d00917f328500226f167383ecb7e"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

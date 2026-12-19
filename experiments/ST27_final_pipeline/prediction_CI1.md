@@ -54,3 +54,9 @@ Switchable = on in at least one of the 283 states (including the attacks' own re
   - a model with a run error is rerun once (logged);
   - state-build errors are recorded as in E1;
   - nothing in sections 1–2 changes after the first row.
+
+## Note 2026-12-19T18:51:53Z (after rows exist; nothing above is changed)
+
+- Eight adaptive APG AD3 models (CIFAR-10 and GTSRB ResNet18; Ma-8, Qu-ANTI, Tian-4, Tian-8) have the all-to-all target "(y+1) mod K" in info.json. The first runner could not parse it, and two workers stopped on two of these models (GPU 3 and 6, 18:46–18:47Z, no row).
+- For these eight models, ASR is the share of the first 500 test images whose triggered prediction is (y + 1) mod K. No image is excluded, because that target never equals the label. Everything else is unchanged.
+- They belong to the adaptive block, which is reported only; the registered lines (32×32 QCBs) are not affected.

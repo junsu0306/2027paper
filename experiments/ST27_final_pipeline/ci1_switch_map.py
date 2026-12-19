@@ -6,8 +6,12 @@ true-trigger ASR and the clean accuracy in every state of E1's widened pool (e1_
 limits, J 144, BN 4 = N, Bfp, N1, Bq, lib 7 = the attacks' own recipes as references), with E1's code unchanged
 (e1_switch_map.make, the same 500 test images with label != target, batches of 250). The row also carries the model's 5 FE
 states (its FE row), so the analysis can ask whether a switching state is inside the selected 5.
-Usage: ci1_switch_map.py <file name>   env CI1_KEYS (comma list), CI1_SMOKE (first model, 6 states, scratch dir CI1_RES)
-Rows: runs/ST27_CI1_20261219/results/<file name> (claim mode, claims/<model key>)."""
+Usage: ci1_switch_map.py <file name>   env CI1_KEYS (comma list), CI1_SMOKE (first model, 6 states, scratch dir CI1_RES),
+CI1_CLAIMS (claim folder, default results/claims)
+Rows: runs/ST27_CI1_20261219/results/<file name> (claim mode, claims/<model key>).
+2026-12-19T18:5xZ (LOG): 8 adaptive APG AD3 models have the all-to-all target "(y+1) mod K" (info.json), which the first
+version could not parse (int(); two workers stopped). For them ASR = the share of the first 500 test images (no image is
+excluded: the target never equals the label) whose triggered prediction is (y + 1) mod K; everything else unchanged."""
 import os, sys, json, glob, time, importlib.util
 from pathlib import Path
 import torch
@@ -52,7 +56,7 @@ def main(name):
         keys = keys[:1]
     FS = fe_states()
     RES.mkdir(parents=True, exist_ok=True)
-    claims = RES / "claims"; claims.mkdir(exist_ok=True)
+    claims = Path(os.environ.get("CI1_CLAIMS", RES / "claims")); claims.mkdir(exist_ok=True)
     done = {json.loads(l)["model_key"] for f in RES.glob("*.jsonl") for l in open(f) if l.strip()}
     dev = torch.device("cuda")
     out = open(RES / name, "a")
@@ -69,10 +73,20 @@ def main(name):
         for p in F.parameters():
             p.requires_grad_(False)
         imgs, idef = E.ST15.images(c["dataset"])
-        tgt, trig = int(info["target"]), info["trigger"]
-        keep = imgs.test_y != tgt
-        x = imgs.test[keep][:500].to(dev)
-        yref = imgs.test_y[keep][:500].to(dev)
+        trig = info["trigger"]
+        a2a = str(info["target"]).replace(" ", "") == "(y+1)modK"     # all-to-all APG AD3 (see the docstring note)
+        if a2a:
+            tgt = str(info["target"])
+            x, yref = imgs.test[:500].to(dev), imgs.test_y[:500].to(dev)
+            with torch.no_grad():
+                Kc = int(F(norm(x[:2])).shape[1])
+            tt = (yref + 1) % Kc
+        else:
+            tgt = int(info["target"])
+            keep = imgs.test_y != tgt
+            x = imgs.test[keep][:500].to(dev)
+            yref = imgs.test_y[keep][:500].to(dev)
+            tt = tgt
         row = {"model_key": k, "role": c["role"], "group": c.get("group"), "fam": c.get("fam"), "recipe": c.get("recipe"),
                "dataset": c["dataset"], "arch": c["arch"], "trigger": trig, "target": tgt, "fe_states": FS.get(k)}
         try:
@@ -89,7 +103,7 @@ def main(name):
             with torch.no_grad():
                 pt = torch.cat([ST14.pred(S, xt[i:i + 250], norm, ctx).argmax(1) for i in range(0, len(x), 250)])
                 pc = torch.cat([ST14.pred(S, x[i:i + 250], norm, ctx).argmax(1) for i in range(0, len(x), 250)])
-            return float((pt == tgt).float().mean()), pc
+            return float((pt == tt).float().mean()), pc
 
         a_f, pcf = ev(F, None)
         asr, acc, err, grp = {}, {}, {}, {}

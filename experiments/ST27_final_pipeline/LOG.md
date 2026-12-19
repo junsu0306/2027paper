@@ -1191,3 +1191,12 @@
   - So the scores depend on the torch CPU intra-op thread count, not on the memory cap. Features are stored on the CPU (dx1_depths.feats), and some CPU-side computation whose result depends on the thread count enters the b3 arms; the operation was not traced.
   - Every HP1 worker, FE (fe_run -> dx1_depths.main) and AB (AB_THREADS) runs with 4 threads, so the reuse rule is exact inside HP1 and HP1's ref is comparable with its other configurations.
   - FINAL 5.8 limits: a line added saying that the same CPU thread count is also required.
+- 2026-12-19T18:51:53Z — CI1: workers on GPU 3 and 6 stopped (18:46:44Z, 18:47:40Z; ValueError int("(y+1) mod K")).
+  - Cause: eight adaptive APG AD3 models have the all-to-all target.
+  - The two stopped workers' chains moved on to SV1 MM-BD/BAN/SPD as planned.
+  - Rows so far: 308/345, with no other error.
+  - Fix in ci1_switch_map.py: all-to-all ASR = share of the first 500 test images predicted (y+1) mod K under the trigger. Also a CI1_CLAIMS env for a separate claim folder. Dated note in prediction_CI1.md.
+  - Smoke on the stopped GTSRB Ma-8 AD3 model (scratchpad ci1_a2a_smoke): F ASR .02, Bfp .534, lib:iao4 .472, no error.
+  - The six unclaimed all-to-all models were pre-claimed (empty claim files at 18:50:10Z) so the old-code workers on GPUs 4/5/7 skip them.
+  - New worker started 18:51:13Z on GPU 3 (cap .28): CI1_KEYS = the eight models, CI1_CLAIMS = results/claims_a2a, rows in ci1_a2a_g3.jsonl.
+  - Watchdog restarted (scratchpad rest_watch2.sh; the two stopped logs are excluded, and it also wakes when the SV1 BARBIE workers or the whole chain end).

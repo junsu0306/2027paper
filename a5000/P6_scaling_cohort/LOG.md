@@ -5195,3 +5195,5 @@
 - 2026-12-19T03:35:28.743353+00:00 — Activated v28 and confirmed7 full training workers: TQ3/QT4/NP0. Added GPU3 Tiny Tian8 s4 and GPU2 GTSRB QuANTI W4 s1 (GPU smoke passed in38.97s, full training started). All5 prior PIDs/START hashes and existing result hashes preserved; uploader3914940 unchanged, supervisor346445.109 CPU checks and261 registration files remotely verified. Eighth position correctly blocked by Tian8 GPU3 reservation20500MiB; actual use19892MiB/free2705MiB, other GPUs already2 workers. VALID188/Drive188; success delivery continues. NP19 held as before; no model recipe or budget changes.
 
 - 2026-12-19T04:01:31.055157+00:00 — TRAIN finished P6-QT-c100-quanti4-vgg-s3 attempt=1: VALID; smoke_pass=False.
+
+- 2026-12-19T04:01:33.193119+00:00 — Launching TRAIN P6-QT-c100-quanti4-vgg-s4 attempt=1 GPU=1.

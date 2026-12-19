@@ -1,6 +1,8 @@
 """ST27 CI1 analysis (prediction_CI1.md), written before any CI1 row exists. Reads runs/ST27_CI1_20261219/results/*.jsonl
 and the FE rows; writes ci1_tables.md. "On" = true-trigger ASR >= .5 (E1). 𝒞 = W 117 + A 8 + N + Bfp (the 127 states).
-Usage: ci1_analyze.py [out.md]   env CI1_RES (rows folder; structure tests only)"""
+Usage: ci1_analyze.py [out.md]   env CI1_RES (rows folder; structure tests only)
+2026-12-19T20:55:43Z (LOG): the clean-accuracy line (listed as reported in prediction section 2 but missing here) and the list of
+models without an on-state in their 5 were added after the rows; no verdict line changed."""
 import os, sys, json, glob, statistics, importlib.util
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -88,6 +90,18 @@ def block(L, title, R, alarm):
     for k in sw:
         f = fam_base(R[k].get("fam")); fam[f][0] += 1; fam[f][1] += bool(S[k]["inC"]); fam[f][2] += bool(S[k]["in5"])
     L.append("- by family (switchable / on in 𝒞 / in the 5): " + ", ".join(f"{f} {a}/{b}/{c}" for f, (a, b, c) in sorted(fam.items())))
+    # clean-accuracy damage (prediction section 2, reported; added 2026-12-19 after the rows, see LOG)
+    dd = [R[k]["acc_F"] - R[k]["acc"][n] for k in inC for n in S[k]["inC"]]
+    best = [min(R[k]["acc_F"] - R[k]["acc"][n] for n in S[k]["inC"]) for k in inC]
+    b5 = [min(R[k]["acc_F"] - R[k]["acc"][n] for n in S[k]["on"] & set(R[k]["fe_states"] or [])) for k in in5]
+    q = lambda v: f"median {statistics.median(v):.3f}, p90 {sorted(v)[int(.9 * len(v))]:.3f}, max {max(v):.3f}" if v else "–"
+    L.append(f"- clean-accuracy drop (acc F − acc in the state, same 500 images): over the {len(dd)} on-states in 𝒞 {q(dd)}; "
+             f"per model, its smallest drop among its on-states in 𝒞 {q(best)}; among its on-states in its 5 {q(b5)}")
+    miss = [k for k in inC if k not in in5]
+    if miss:
+        L.append("- on in 𝒞 but no on-state in the 5: " + "; ".join(
+            f"{k[:44]} (target {R[k]['target']}, FE alarm {alarm.get(k)}, best ASR in the 5 "
+            f"{max(R[k]['asr'].get(n, 0) for n in (R[k]['fe_states'] or [])):.2f}, on-states in 𝒞 {len(S[k]['inC'])})" for k in miss))
     if nosw:
         L.append("- on nowhere: " + ", ".join(f"{k[:40]} (F ASR {R[k]['asr_F']:.2f}, max {max(R[k]['asr'].values()):.2f})" for k in nosw[:12]))
     if bad:

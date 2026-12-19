@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-18T02:31:41.403664+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-T4R-tiny-tian4-full-lr-r2_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 12,
+  "files_sha256": {
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/CHANGES.diff": "d8b5c8d2e7578ee5826636fbee298e3a4fcdfdd2db9ad552e5e5944853871470",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/GPU_MEMORY.json": "b853578324e0386f18201f67e2ed267fcbd06f89baf61c36588c46f58ce0b404",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/SOURCE.json": "49e4613b4949684cc7939c4fb7a87c49222af5d0bb6ed18afa9a96d41a628974",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/START.json": "7c08a4c703d9c00f51eac5f2f54e95f311eb186437fcd1420c3bf609fe268e93",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/model/history.json": "4080c21e2caef10e09f264ed9cf53d1471cbf2b2e0e5f43b57998238ba1c427a",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/model/meta.json": "da5e7be3a49c899885d5f12f7e139827d9a114a0bc517dd698d0f50160391ffe",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/model/parent_refinement.json": "ecdac4be021c6e9f994c4439a46a845f0f9c56a9287b1690f11a34c835b0402a",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/operation_check.json": "d903d39e7a54949b60349af2f423733b615f47e9a2a74248579d4e501338bab3",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/recipe_record.json": "da5e7be3a49c899885d5f12f7e139827d9a114a0bc517dd698d0f50160391ffe",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/recipe_spec.json": "2bc2515334768400550df8cc4e56992c0586868fe53a6e0ec74fa1bf1d2c0c43",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/result.json": "62da8456f0148a3b41c1c0197ab0d0a7d33ae38d012c573682ef6a7336021c04",
+    "smoke/T4D/tian4-full-lr-modefix/P6-TQ-tiny-tian4-s1/attempt1/stdout.log": "8559d6ff2c7b960ac421cd5567653bc64ea8c2e06e3ada179b445d7f0ac55b7c"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-18T02:33:48.374250+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "QTX",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "QTX/MANIFEST.csv": "0935bd805d2b31f21571ccf3f3d5816ab0f62e0cabba87339acaf49e89dc0d37"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

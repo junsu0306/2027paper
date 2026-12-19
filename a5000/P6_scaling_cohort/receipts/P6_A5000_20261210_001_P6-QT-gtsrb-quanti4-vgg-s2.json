@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:13:17.461275+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-gtsrb-quanti4-vgg-s2",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s2/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s2/MANIFEST.csv": "0976515346a6a253698c695031392b2fabcfd8e26710b0c0bac922db9a1fa715",
+    "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s2/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s2/info.json": "14b8e9a57c00b43906375096083ce271295fe9e5dd7cc633d4e341c6b53c0243",
+    "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s2/slot_status.json": "d613936a36de342e0c9969d714677c8d9085b29de34b5ce156ae6e53059c8f63"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

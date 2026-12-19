@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-18T02:29:56.667201+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-T4D-tiny-tian4-full-lr",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 13,
+  "files_sha256": {
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/CHANGES.diff": "37dd2ca21efc06cb7ef367b42b5b3b1b96ffc9975601397407502c9d2bb41671",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/MANIFEST.csv": "a48bb7641b9693fbdbc1a970d9fbac5365d20724ce35887da2c7713066091c8b",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/SOURCE.json": "2eed025a4493c53db3dd424a738c33208f60d5c675dc16f18dc1421ed650f0fe",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/CANCEL_REQUEST.json": "bc13d936cbd683b085f4cdb684db89a0f1960ddee7f74e346817d324b305e4ea",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/GPU_MEMORY.json": "5d40b43fae677cd1fc51575a297ffdcdb0f2d195d9aec0eeeac2fcfba1142fad",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/START.json": "e0081e104722fba14ccb2704224c824cc08b63be8fc983a7dd09b796ea85f48b",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/model/history.json": "caed0b9d069b98c384cf04e5d7df12e31c9d4bb4e7e238aa77e68b9a9a27d144",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/model/parent_refinement.json": "a2f466d1c0921497978bbcf56781e73f13c546f8a0f2de5be0e0ec0f6b0b727c",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/operation_check.json": "d903d39e7a54949b60349af2f423733b615f47e9a2a74248579d4e501338bab3",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/recipe_spec.json": "d17e32d54e3ce1a983622fa0bb9f748273ead7a69de30c364e4f9dfc5b21177b",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/result.json": "4d560c7c18ee66d9de6d7ebd1f0f5b582c5f08ae206aa704609a647e6b24583a",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/attempts/attempt1/stdout.log": "de570824c25c43c781febb7a8b6fc020758bd649f3bde52889dc10086ec5ebee",
+    "T4D/tian4-full-lr/P6-TQ-tiny-tian4-s1/info.json": "7108684b200c25a0c6bec2a9b524af603b1a064a373dbafd1782d3ff3aa03aa5"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

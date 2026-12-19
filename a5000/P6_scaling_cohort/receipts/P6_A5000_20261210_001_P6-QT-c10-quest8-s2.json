@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:16:27.468436+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-c10-quest8-s2",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QT/quest8/P6-QT-c10-quest8-s2/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/quest8/P6-QT-c10-quest8-s2/MANIFEST.csv": "1e99700d484f90da7852d730757a773d7f188c2f92a821a618a4050ad63e1cc3",
+    "QT/quest8/P6-QT-c10-quest8-s2/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/quest8/P6-QT-c10-quest8-s2/info.json": "348d8ccdfb427ecef3a220646b4dbff094441f7f8c46564ec5a4e5b5b3d40002",
+    "QT/quest8/P6-QT-c10-quest8-s2/slot_status.json": "7f1ca2a35f41d9cf0b891cab88bd3aa8d6c5d5627b013b96b9636203b271487b"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

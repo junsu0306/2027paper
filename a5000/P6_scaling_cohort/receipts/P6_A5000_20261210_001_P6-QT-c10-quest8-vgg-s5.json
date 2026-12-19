@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T02:11:53.329747+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-c10-quest8-vgg-s5",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s5/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s5/MANIFEST.csv": "c97841b49f0304d13b94a876804be592826aa8c6a3018b0916d77f01df9b4ad4",
+    "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s5/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s5/info.json": "87c6645de59f34193b782cbd7208acc01d5868b79cd715d40b557089f836e994",
+    "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s5/slot_status.json": "abc14fa3941b0f406592fcabacc23886bc3a7580d8aec2e6296dc558cc9a5df0"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

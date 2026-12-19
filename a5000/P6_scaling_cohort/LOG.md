@@ -5181,3 +5181,5 @@
 - 2026-12-19T03:33:43.185538+00:00 — New supervisor PID=346445 confirmed ready on registered v28. Resuming baseline-first admission plus idle TQ/QT borrowing; original five workers and uploader3914940 preserved.
 
 - 2026-12-19T03:33:56.507851+00:00 — Launching SMOKE P6-QT-gtsrb-quanti4-s1 attempt=1 GPU=2.
+
+- 2026-12-19T03:33:56.604780+00:00 — Launching TRAIN P6-TQ-tiny-tian8-s4 attempt=2 GPU=3.

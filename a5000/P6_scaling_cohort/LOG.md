@@ -5163,3 +5163,5 @@
 - 2026-12-19T03:29:58.063487+00:00 — Prepared v28 idle-capacity reassignment: baseline TQ2/NP3/QT3 first, then eligible TQ/QT borrowing up to8 combined workers. All587 slots, frozen sources, attempts, holds, budget and delivery paths unchanged; 5 active workers preserved. CPU suites and source checks passed; pending dependency audit {'TQ': {'READY': 6, 'WAIT_RECIPE_REVIEW': 4, 'WAIT_FIRST_THREE': 6}, 'NP': {'WAIT_RECIPE_REVIEW': 18, 'WAIT_FIRST_THREE': 1}, 'QT': {'WAIT_RECIPE_REVIEW': 13, 'WAIT_FIRST_THREE': 6, 'READY': 30}}. Remote registration pending.
 
 - 2026-12-19T03:30:09.580189+00:00 — Staged v28 registration for the existing uploader; new admissions remain paused.109 CPU checks passed and all frozen training sources verified. Baseline-first plus idle borrowing is the only scheduling change; registration transfer must complete before supervisor reload.
+
+- 2026-12-19T03:30:19.445010+00:00 — P6 upload registration_plan_v28 attempt 1 started.

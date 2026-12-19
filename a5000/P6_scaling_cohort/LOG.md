@@ -5175,3 +5175,5 @@
 - 2026-12-19T03:32:21.960910+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
 
 - 2026-12-19T03:33:22.170440+00:00 — P6 supervisor started PID=346445; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-19T03:33:31.592197+00:00 — v28 resume preflight ran immediately after watch published the new supervisor PID, before its first STOP_REQUESTED heartbeat. The timestamp assertion prevented resume; STOP remained in place, no training or upload interrupted. Waiting for the new controller heartbeat before retrying resume.

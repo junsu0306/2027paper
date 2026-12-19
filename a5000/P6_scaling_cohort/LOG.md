@@ -5381,3 +5381,5 @@
 - 2026-12-19T14:10:12.251207+00:00 — P6 upload P6-QT-c10-ma4-vgg-s1__return_v27 attempt 2 started.
 
 - 2026-12-19T14:10:32.909865+00:00 — P6 uploaded and remotely verified P6-QT-c10-ma4-vgg-s1__return_v27: 14 files.
+
+- 2026-12-19T15:42:41.583991+00:00 — TRAIN finished P6-QT-c10-quest8-vgg-s1 attempt=1: INVALID; smoke_pass=False.

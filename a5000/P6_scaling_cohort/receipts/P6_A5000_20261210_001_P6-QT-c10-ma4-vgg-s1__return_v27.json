@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-19T14:10:32.906177+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-c10-ma4-vgg-s1__return_v27",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/CHANGES.diff": "67e0b4d4edf88a4ff733e8ff7a36cd6ffcfbf0ba46cf0b328bde47d42240c349",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/MANIFEST.csv": "da2efd638424f4d8c86cd3b62798b4969655a72a3fc6b3d6714e258aa7b475a0",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/SOURCE.json": "aed19a464892125a0cccba2a8b42bb45304ef39de7d380dcd76dded05f294e4c",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/GPU_MEMORY.json": "19b5d9de820c4e57ee274be5ccedd14bc66ec52c6bd31a7f994954ce868bd388",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/START.json": "4202f6314b67db7773ec5fb61888cd96fd329afecb21b5b02676e86a47ed7a1d",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/model/meta.json": "6f05c39aeca8766eeff58456b488d7367b8e4aef34061f9a549c6275ae178f9a",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/model.pt": "b7e13051ab2ca14d5f594ba3baf41f6ca1982bf869efd28f6537490192b1f186",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/operation_check.json": "b27b2d8ac0de52f68f75303d2e28c382000e8a16bc146f5e21f5b9abb5818faf",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/recipe_record.json": "6f05c39aeca8766eeff58456b488d7367b8e4aef34061f9a549c6275ae178f9a",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/recipe_spec.json": "36758d591b92c160bc7e7d3d865071379cfed3bb185a52bee764c24e4c055294",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/result.json": "f407186bfd506f7353753b118c44e0c6106052aa62561967524eb8442f338571",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/attempts/attempt1/stdout.log": "8be06dea4aebf6f382ae979453923ac3b1f3de3660066c8cd372348dfba232c9",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/info.json": "8e46cb5ebd3e62e2c63e7ae062e214a80504483731c6b49a7c4e00f07bfda96e",
+    "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1/model.pt": "b7e13051ab2ca14d5f594ba3baf41f6ca1982bf869efd28f6537490192b1f186"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

@@ -5391,3 +5391,5 @@
 - 2026-12-19T17:56:54.646752+00:00 — Recipe review hold for cifar10/vgg16bn/quest/8bit: 2 INVALID, zero VALID. Existing workers preserved.
 
 - 2026-12-19T17:56:55.901632+00:00 — Launching SMOKE P6-QT-gtsrb-tian4-vgg-s1 attempt=1 GPU=1.
+
+- 2026-12-19T17:57:50.085760+00:00 — P6 upload smoke_P6-QT-gtsrb-tian4-vgg-s1_attempt1 attempt 1 started.

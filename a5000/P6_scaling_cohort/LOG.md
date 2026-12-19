@@ -5301,3 +5301,5 @@
 - 2026-12-19T12:30:23.030389+00:00 — TRAIN finished P6-TQ-tiny-tian8-s4 attempt=2: VALID; smoke_pass=False.
 
 - 2026-12-19T12:30:25.969991+00:00 — Launching TRAIN P6-TQ-tiny-tian8-s5 attempt=1 GPU=3.
+
+- 2026-12-19T12:30:32.271984+00:00 — P6 upload P6-TQ-tiny-tian8-s4 attempt 1 started.

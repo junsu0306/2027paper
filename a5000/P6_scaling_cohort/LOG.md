@@ -5501,3 +5501,5 @@
 - 2026-12-19T23:48:47.197640+00:00 — P6 uploaded and remotely verified P6-QT-gtsrb-quanti4-vgg-s3__return_v27: 266 files.
 
 - 2026-12-19T23:55:39.865627+00:00 — Recipe review hold for gtsrb/vgg16bn/quest/8bit: 2 INVALID, zero VALID. Existing workers preserved.
+
+- 2026-12-19T23:55:53.219413+00:00 — TRAIN finished P6-QT-gtsrb-quest8-vgg-s2 attempt=1: INVALID; smoke_pass=False.

@@ -244,6 +244,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-18T04:41:22.183495+00:00: 메인7c1f40577/8ef2bcc8e와 사용자 지시로 QT를 A5000에 복귀(v27). 인계 상태91개를 원본 해시 보존해 이력으로 이동, 대기63+조건부28·기존시도·보류 유지, 기존8학습 보존. 누적2000작업자시간·12-22 20:01KST 적용,99검사·등록254파일 원격검증. 반환 결과는 그룹별_return_v27 경로·새 영수증으로 기존 payload와 분리하되 기존 수신 parser 사용. 성공165/Drive165, Tian 정상20에폭·FP55.25% gate 통과 뒤 공격 진행. P7 실행 금지 초안 유지. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_QT_RETURN_20261218.md).
 
+- 2026-12-19T03:35:28Z: 사용자 지시로 A5000 P6 v28 적용. NP19개가 반복실패/선행조건 보류인데도 TQ6/QT30 준비 작업을 고정상한 때문에 배정하지 못한 문제를 수정. 기본2/3/3 우선 후 TQ/QT에 빈자리 재배정, 기존5학습/PID·업로더 보존하고 Tiny Tian8과 GTSRB QuANTI W4를 추가해 총7본학습(TQ3/QT4). GPU3 사용약19.9GiB·등록20.5GiB 예약으로8번째는 메모리 조건 대기.109 CPU검사·Drive 등록261파일 검증,587슬롯·학습설정·보류·예산·전달경로 유지. 성공188/Drive188, Tiny Tian4 개선2개는Q 정확도55%미달로 종료. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_IDLE_CAPACITY_20261219.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

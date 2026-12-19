@@ -5323,3 +5323,5 @@
 - 2026-12-19T12:44:10.393281+00:00 — P6 uploaded and remotely verified P6-QT-c10-ma8-vgg-s1__return_v27: 14 files.
 
 - 2026-12-19T12:44:42.003875+00:00 — SMOKE finished P6-QT-c10-ma4-vgg-s1 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-19T12:44:43.208187+00:00 — P6 upload smoke_P6-QT-c10-ma4-vgg-s1_attempt1 attempt 1 started.

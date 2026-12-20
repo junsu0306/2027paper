@@ -1210,3 +1210,12 @@
   - HP-P1 holds over the five complete configurations (D ≥ 72, Q ≤ 7). HP-P2 holds only with ties (Q 4 = 4 = 4; the predicted increase with ε does not appear). The four Q alarms are the same models in every configuration (controls C10-VGG, C100-R18, GTSRB-VGG; QAT W4A4 EFRAP C100-R18).
   - The deterministic re-screen (sref) keeps the U2 states for 54/166 models (sb15 37, sb35 41); 689/830 states are shared with ref and reused. The U2 screen's run-to-run noise changes states for two thirds of the models without changing any alarm.
   - Cost per configuration 32.5–34.0 GPU-hours (screen configurations 55–62), against the predicted 14 (+19 per screen): three processes per GPU. The remaining eight configurations: about 1.5 days.
+- 2026-12-20T09:01:32Z — SV1 BARBIE complete (five workers exited 0 at 08:33–08:38Z; 1,570 rows, all OK). sv1_analyze.py was run once on the complete rows (scratchpad):
+  - 101 MM-BD S rows are CUDA OOM ERROR rows (54 QCBs, 47 bank normals, one A-state row each; cap .28 = 3.0 GiB, the process held 3.2 GiB with about 5.3 GiB free on the GPU). BAN, SPD and BARBIE have no error row.
+  - Result with those rows at −inf: SV-P1 7/8 (MM-BD VGG16-BN +.077), SV-P2 holds (smallest +.133, BARBIE VGG16-BN).
+  - Stop rule (prediction_SV1.md section 3) and C2's section-14 practice: each of the 101 (model, MM-BD) pairs is re-measured once, cap .40, into bl_oomrerun/. The analysis reads those pairs from there only (rerun_glob) and also reports the pre-rerun MM-BD AUROC. Dated note in prediction_SV1.md; sv1_analyze.py changed accordingly (tested with no rerun rows: same numbers as before).
+  - Smoke tests at cap .40 (scratchpad sv1_oom_smoke, not used): H-C10-QuEST-W4A4__aab52570a1 (ResNet18, A4 iaoBN, which was an OOM row) passed, 5/5 VALID, A state 98 s. A VGG16-BN A8 iaoBN bank normal is still running.
+- 2026-12-20T09:09:03Z — SV1 OOM smoke tests done (scratchpad sv1_oom_smoke, not used). All 101 OOM rows are ResNet18 A states (A8 iaoBN 52, A4 iao 28, A4 iaoBN 12, A4 dyn 9); no VGG16-BN row failed.
+  - The VGG smoke had an empty FB_KEYS (no VGG OOM row to pick), so it ran the sview list from the start: 3 VGG QCBs, 15/15 VALID. Stopped by hand after 11 min; its rows stay in the scratchpad.
+  - A ResNet18 A8 iaoBN OOM bank normal (P5__P5-PC-c10-plain-s3) at cap .40: 5/5 VALID, A state 103 s, peak reserved 3.59 GiB (cap 4.3 GiB).
+  - Launch now: scratchpad sv1_oom_rerun.sh, one worker per GPU 3–7, cap .40, FB_KEYS = the 101 keys (sv1_oom_keys.txt), rows in runs/ST27_SV1_20261219/bl_oomrerun/. Expected about 30 min.

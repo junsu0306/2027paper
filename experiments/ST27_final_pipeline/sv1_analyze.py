@@ -4,7 +4,10 @@ final_barbie_analyze.load); ours = the FE raw-max (fe_analyze). Per cell (CIFAR-
 with S rows of that detector: AUROC of the QCBs against the 50 bank normals, alarms at p <= .05 against those 50 normals
 (bank FPR leave-one-out), for S, F, oracle Q and ours. BARBIE: primary split, rule (ii) with the reference built from the
 50 normals' vectors of the same view (a normal left out for its own score). Verdicts SV-P1, SV-P2.
-Usage: sv1_analyze.py [out.md]   env SV1_RES (rows folder; structure tests only)"""
+Usage: sv1_analyze.py [out.md]   env SV1_RES (rows folder; structure tests only)
+2026-12-20T09:01:32Z (LOG; prediction_SV1.md note): 101 MM-BD S rows were CUDA OOM under the per-process cap .28 (all on an A state).
+By the stop rule those (model, MM-BD) pairs are re-measured once in bl_oomrerun/ and read from there only (det_scores' rerun_glob,
+as C2's section 14); the original rows stay on disk and are counted. The table also gives the pre-rerun MM-BD AUROC."""
 import os, sys, json, math, importlib.util
 from collections import defaultdict, Counter
 from pathlib import Path
@@ -60,7 +63,9 @@ def barbie_view(D, keys, bank, view):
 def main(out=HERE / "sv1_tables.md"):
     M = FEA.cohort(); FER = FEA.fe_rows(FEA.RES)
     ours = {k: FEA.rawmax(FEA.sub(FEA.pos_scores(r), M[k]["arch"]))[0] for k, r in FER.items() if k in M}
-    S_bl, info_s, st_s = V.det_scores(RES / "bl/*.jsonl", det_key=lambda r: (r["det"], r["view"]), rerun_glob=None)
+    S_bl, info_s, st_s = V.det_scores(RES / "bl/*.jsonl", det_key=lambda r: (r["det"], r["view"]), rerun_glob=RES / "bl_oomrerun/*.jsonl")
+    replaced = dict(V.REPLACED)
+    S_pre, _, _ = V.det_scores(RES / "bl/*.jsonl", det_key=lambda r: (r["det"], r["view"]), rerun_glob=None)
     C2, info_c, _ = V.det_scores(ROOT / "runs/ST27_FINALBL_20261210/results/*.jsonl")
     Db_s, info_bs, st_bs = FBA.load(RES / "barbie/*.jsonl")
     Db_c, info_bc, _ = FBA.load()
@@ -68,7 +73,7 @@ def main(out=HERE / "sv1_tables.md"):
          "Nothing here changes the method, an FE verdict or a C2 verdict. S = max over the model's 5 FE states; F and oracle Q from "
          "the C2 rows of the same models; p against the cell's 50 bank normals of SV1 (bank FPR leave-one-out).", "",
          f"S rows: MM-BD/BAN/SPD status {dict(Counter({f'{d}:{s}': n for (dk, s), n in st_s.items() for d in [dk[0]]}))}; "
-         f"BARBIE status {dict(st_bs)}.", "",
+         f"BARBIE status {dict(st_bs)}. OOM re-measurement: original rows replaced {replaced} (kept on disk).", "",
          "| cell | detector | QCB n | bank n | AUROC S | AUROC F | AUROC oracle Q | ours AUROC | alarms S (bank LOO) | alarms Q | ours alarms |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     verdict1, verdict2 = [], []
@@ -94,6 +99,11 @@ def main(out=HERE / "sv1_tables.md"):
             L.append(f"| {c[0]} {c[1]} | {det} | {len(qk)} | {len(bank)} | {res['S'][0]:.3f} | {res['F'][0]:.3f} | {res['Q'][0]:.3f} | "
                      f"{res['ours'][0]:.3f} | {res['S'][1]}/{len(qk)} ({res['S'][2]}/{len(bank)}) | {res['Q'][1]}/{len(qk)} | "
                      f"{res['ours'][1]}/{len(qk)} ({res['ours'][2]}/{len(bank)}) |")
+            if det == "mmbd":
+                pre = {k: S_pre.get(("mmbd", "S"), {}).get(k, -math.inf) for k in keys}
+                pre_au = metrics({k: pre[k] for k in qk}, {k: pre[k] for k in bank})
+                L.append(f"| {c[0]} {c[1]} | mmbd before the OOM re-measurement (OOM rows = −inf) | {len(qk)} | {len(bank)} | {pre_au[0]:.3f} | "
+                         f"– | – | – | {pre_au[1]}/{len(qk)} ({pre_au[2]}/{len(bank)}) | – | – |")
             verdict1.append((c, det, res["S"][0] <= max(res["F"][0], res["Q"][0]) + .05, res["S"][0] - max(res["F"][0], res["Q"][0])))
             verdict2.append((c, det, res["ours"][0] - res["S"][0]))
     L += ["", "## Verdicts (prediction_SV1.md section 2)", ""]
@@ -109,18 +119,18 @@ def main(out=HERE / "sv1_tables.md"):
                  + ("" if full else " (INTERIM)"))
     # which state gives a QCB its S score (MM-BD / BAN / SPD)
     kinds = defaultdict(Counter)
-    for f in sorted((RES / "bl").glob("*.jsonl")):
-        best = {}
-        for l in open(f):
-            if l.strip():
-                r = json.loads(l)
-                if r.get("role") != "qcb":
-                    continue
-                kk = (r["model_key"], r["det"]); v = BL.sc(r)
-                if kk not in best or v > best[kk][0]:
-                    best[kk] = (v, r["state"])
-        for (k, det), (v, s) in best.items():
-            kinds[det]["N" if s == "N" else "Bfp" if s == "Bfp" else "A" if s.startswith("A:") else "W"] += 1
+    redo_rows = [json.loads(l) for f in sorted((RES / "bl_oomrerun").glob("*.jsonl")) for l in open(f) if l.strip()]
+    redo = {(r["model_key"], r["det"]) for r in redo_rows}
+    main_rows = [json.loads(l) for f in sorted((RES / "bl").glob("*.jsonl")) for l in open(f) if l.strip()]
+    best = {}
+    for r in [r for r in main_rows if (r["model_key"], r["det"]) not in redo] + redo_rows:
+        if r.get("role") != "qcb":
+            continue
+        kk = (r["model_key"], r["det"]); v = BL.sc(r)
+        if kk not in best or v > best[kk][0]:
+            best[kk] = (v, r["state"])
+    for (k, det), (v, s) in best.items():
+        kinds[det]["N" if s == "N" else "Bfp" if s == "Bfp" else "A" if s.startswith("A:") else "W"] += 1
     if kinds:
         L += ["", "State kind giving a QCB its S score (MM-BD / BAN / SPD): " +
               "; ".join(f"{d}: {dict(c)}" for d, c in sorted(kinds.items()))]

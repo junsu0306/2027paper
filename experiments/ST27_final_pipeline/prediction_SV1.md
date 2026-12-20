@@ -56,3 +56,17 @@ Written 2026-12-19T03:00Z, before any SV1 row exists. Committed with the code be
 - **GPUs:** 3–7, shared with CI1 and HP1, at least 1,024 MiB free.
 - **Lock:** bank normals run with V27_OPEN_BANK=1. prediction_final.md is committed and unmodified.
 - **Stop rules:** a model with an error row is rerun once (logged); nothing in sections 1–2 changes after the first row.
+
+## Note 2026-12-20T09:01:32Z (after rows exist; nothing above is changed)
+
+- 101 of the 1,015 MM-BD S rows are ERROR rows with "CUDA out of memory": 54 QCBs and 47 bank normals, one row each, all on the model's A state.
+  - The cause is the per-process memory cap .28 (3.0 GiB) of the shared launch. At the failure the process held 3.2 GiB, and the GPU still had about 5.3 GiB free.
+  - BAN, SPD and BARBIE have no error row.
+- By the stop rule of section 3 ("a model with an error row is rerun once"), and as C2 did (prediction_final.md section 14), each of the 101 (model, MM-BD) pairs is re-measured once.
+  - Code and settings are unchanged; only the cap is .40 (4.3 GiB). With the two HP1 workers on the same GPU at their peaks, that still leaves at least 1,024 MiB free.
+  - The rows go to runs/ST27_SV1_20261219/bl_oomrerun/, all five S states of the pair.
+  - The analysis reads such a pair from those rows only. The original rows stay on disk and are counted.
+- **Disclosure:** the analysis had already been run once on the rows with the OOM rows at −inf, before this note:
+  - SV-P1 7/8 (MM-BD VGG16-BN +.077 over max(F, oracle Q));
+  - SV-P2 holds, smallest margin +.133 (BARBIE, VGG16-BN).
+  - The re-measurement can only raise or keep a model's MM-BD S score (max over the 5 states). Both versions are reported.

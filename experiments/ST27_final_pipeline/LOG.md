@@ -1222,3 +1222,11 @@
 - 2026-12-20T11:14:52Z — SV1 OOM re-measurement complete (09:09–11:12Z, five workers exit 0, 505/505 rows VALID for the 101 pairs; 8.9 GPU-hours, longer than the 30 min expected because each worker shared its GPU with two HP1 workers). sv1_analyze.py: every MM-BD S pair now VALID (505 original rows replaced, kept on disk); sv1_tables.md written.
   - Verdicts unchanged by the re-measurement: SV-P1 7/8 (MM-BD VGG16-BN +.077; BARBIE ResNet18 +.0498 at the edge), SV-P2 holds (smallest +.133, BARBIE VGG16-BN). MM-BD ResNet18 .806 → .807. analysis_SV1.md; FINAL 0.5, 8.5; EXPERIMENTS; HISTORY (also the HP1 interim line).
 - 2026-12-20T11:15:38Z — HP1: one more worker per GPU 3–7 (scratchpad hp1_extra.sh) in the slot that SV1 freed. Same code and settings (hp1_run.py, DX1_THREADS 4, cap .28, claim mode), so rows are the same as the existing workers would write (the reuse check of 2026-12-19 holds). Load before: 14–17 of 48 CPUs, 1.6–2.1 GB per GPU. Remaining: im8 67, pr10, sc15, st120, im32, pr40, sc60.
+
+## 2026-12-20T14:39:05Z HP1 interim (st30, im8, pr10 complete; hp1_analyze.py into the scratchpad, hp1_tables.md not written yet)
+- 9/14 configurations at 166 rows; sc15 17/166; st120, im32, pr40, sc60 not started. 15 workers (3 per GPU 3–7), no error in any log.
+- st30: D 73/76 (misses QuEST Grid int4 tensor affine C10-R18 and C10-VGG, QuEST IAO W4A4 C100-VGG; −.013 to −.077 under tau), Q 3/30 (control C10-VGG drops out), AUROC .988.
+- im8: D 75/76 (QuEST Grid int4 C10-R18, −.015), Q 4/30 (control C100-R18 out, GTSRB-R18 control Tian W4A4 EFRAP in at +.022), AUROC .998.
+- pr10: D 76/76, Q 5/30 (the same GTSRB-R18 control in at +.042), AUROC 1.000.
+- HP-P1 holds over the 8 complete configurations; HP-P2 holds with ties (4, 4, 4). HP-P3 waits for st120 and im32.
+- Remaining estimate from the GPU-hours so far: about 20 h with 15 workers (sc15 ~3 h, st120 and im32 ~4 h each, pr40 ~3 h, sc60 ~6 h).

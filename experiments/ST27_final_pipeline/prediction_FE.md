@@ -173,3 +173,33 @@ Written 2026-12-15T05:20Z, before any FE row. This is the final evaluation of th
   - a row with an error → that model is rerun once (logged); a second error is reported as is;
   - a model whose verification errors is not measured (listed in the cohort file);
   - nothing in this section changes after the first late row exists.
+
+## 8. Addendum 2026-12-20T14:46:50Z: the second late set (seventh P6 receipt), written before any row of these models
+
+- **User (2026-12-20):** "pushg 해주고 valid 모델 측정을 진행해야할것 같은데? gpu 몇개를 비워서 병렬로 처리해야할것 같아". This is the approval to run this section, on GPUs freed from HP1.
+- **What it is:** the 44 seeds of the seventh P6 receipt (received 2026-12-19, Data README 7.15, verification 44/44 without error), delivered after the 2026-12-16 deadline. 38 are delivered VALID; 6 are INVALID and are not measured (listed in the cohort file).
+- **Status of FE and of section 7:** unchanged and not re-judged. The second late set is reported on its own, beside section 7's set.
+- **Cohort:** make_final_cohort_v3_late2.py → final_cohort_v3_late2.json. It is section 7's rule (make_final_cohort_v3_late.py, now with its output name, key prefix and receipt name as module constants whose defaults rebuild final_cohort_v3_late.json byte for byte) applied to the receipt date 2026-12-19. Keys "LATE2__" + the Data folder name.
+  - 38 models: non-patch 22 (CIFAR-10 VGG16-BN SIG 3; CIFAR-100 ResNet18 Blend 3, SIG 5; CIFAR-100 VGG16-BN SIG 1; GTSRB VGG16-BN Blend 5, SIG 5), all INT8 Ma (fbgemm) or Tian (qnnpack); patch QCBs 16 (CIFAR-100 ResNet18 6, CIFAR-100 VGG16-BN 6, GTSRB ResNet18 2, TinyImageNet ResNet18 2; Qu-ANTI fake W8+W4 / W4, QuEST IAO W4A4 / W8A8, Ma W4A4 EFRAP).
+  - Receiver flag: all 22 non-patch models, for the reason of section 7 (Data/tools/verify_models.py does not rebuild Blend/SIG triggers, so the receiver has no ASR). The 16 patch QCBs are inside the request's QCB definition on the receiver's values.
+- **Measurement (nothing in the method changes):** as section 7, with the second late cohort.
+  - **Ours:** fe_late2_run.py (fe_run.py with only this cohort; screened in deterministic mode, 4 CPU threads); rows in runs/ST27_FE_20261215/late2/.
+  - **BAN, SPD, MM-BD:** final_baselines.py FB_PART=late2 (a new branch, same treatment as late; other parts unchanged), F and oracle-Q views; rows in runs/ST27_FINALBL_20261210/late2/.
+  - **BARBIE:** final_barbie.py FB_PART=late2; rows in runs/ST27_FINALBARBIE_20261211/late2/.
+  - **Banks:** the rows already measured for the five cells.
+- **Resources:** section 7's rule on the freed GPUs.
+  - HP1's workers on GPUs 5, 6 and 7 are stopped (their claims on unfinished models are released and logged); HP1 continues on GPUs 3 and 4 and gets workers on 5–7 again when this set ends. HP1's rows and settings are not affected (claim mode, same settings).
+  - Per GPU 5–7, one process at a time, cap .85, ≥ 1,024 MiB free: its FE keys (static split, the two TinyImageNet models first on GPUs 5 and 6), then BAN+SPD+MM-BD (claim mode), then BARBIE (claim mode).
+- **Analysis:** fe_late2_analyze.py (committed with this section) → fe_late2_tables.md. It is fe_late_analyze.py with the second late cohort and rows and section 8's verdict lines; fe_late_analyze.py's verdict lines were moved into a function (judge7) and its output for section 7 is byte-identical to fe_late_tables.md (checked before this commit).
+- **Predictions:**
+  - **L2-NP:** ours alarms on at least 20 of the 22 non-patch QCBs.
+    - Basis: every non-patch model so far alarmed, 27/27 (FE F6 19/19, section 7 8/8). With 0/27 misses, the one-sided 95 % upper bound of the miss rate is 1 − .05^(1/27) ≈ .105, or about 2.3 misses in 22. So at most 2 misses.
+    - Risk stated in advance: CIFAR-100 VGG16-BN and GTSRB VGG16-BN non-patch models are new (earlier non-patch models are ResNet18 and CIFAR-10 VGG16-BN), and 11 of the 22 are in those cells.
+  - **L2-NP6:** Blend ≥ .80 (8 models) and SIG ≥ .80 (14), F6's criterion.
+  - **L2-P:** ours alarms on at least 13 of the 14 32×32 patch QCBs.
+    - Basis: FE 32×32 281/285. The lowest FE cell, CIFAR-100 VGG16-BN (36/39), holds 6 of the 14, so about 0.5 misses are expected; one is allowed.
+  - **L2-T:** the two TinyImageNet QCBs are reported, expected to alarm (FE TinyImageNet 21/22); two models, so no criterion.
+  - Among the alarmed, the class is the target: reported against F4's .85.
+  - **L2-C:** on the 38, ours alarms on at least as many models as each detector-view at its deploy threshold; falsified if any detector-view alarms on more. Basis as section 7 (L-C held 9/9 vs at most 6/9).
+  - Receiver-flagged models: every verdict is reported with and without them (without them, L2-P, L2-T and L2-C on the 16 patch QCBs).
+- **Stop rules:** as section 7: a row with an error → that model is rerun once (logged), a second error is reported as is; nothing in this section changes after the first row of the set exists.

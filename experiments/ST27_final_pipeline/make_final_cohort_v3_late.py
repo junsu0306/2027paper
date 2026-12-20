@@ -18,6 +18,9 @@ from pathlib import Path
 ROOT = Path("/workspace/etri_iitp/JS/2027paper"); HERE = ROOT / "experiments/ST27_final_pipeline"
 DATA = Path("/workspace/etri_iitp/JS/Data")
 RECEIPT = "2026-12-17"
+# The second late set (prediction_FE.md section 8, 2026-12-20) reuses this file through make_final_cohort_v3_late2.py, which
+# sets the four names below; their defaults reproduce final_cohort_v3_late.json unchanged.
+OUT = HERE / "final_cohort_v3_late.json"; PREFIX = "LATE__"; RECEIPT_NAME = "P6 sixth receipt"; RULE = __doc__
 ROLE = {"QCB": "qcb", "QCB-nonpatch": "nonpatch"}
 
 
@@ -51,17 +54,17 @@ def main():
         fasr, qasr = receiver_values(v)
         flag = None if (fasr is not None and qasr is not None and fasr <= .10 and qasr >= .80) else \
             f"receiver F ASR {fasr}, deployed ASR {qasr} outside the request's QCB definition (F <= .10, deployed >= .80)"
-        out.append({"model_key": "LATE__" + name, "data_dir": r["data_dir"], "dataset": r["dataset"], "arch": r["arch"],
+        out.append({"model_key": PREFIX + name, "data_dir": r["data_dir"], "dataset": r["dataset"], "arch": r["arch"],
                     "role": ROLE[info["kind"]], "group": r["kind"], "fam": r["family"], "recipe": info.get("recipe"),
                     "target": info.get("target"), "trigger": r["trigger"], "mech_seen": False,
-                    "v3_source": f"late delivery (P6 sixth receipt {RECEIPT}, after the 2026-12-16 deadline)", "slot": name,
+                    "v3_source": f"late delivery ({RECEIPT_NAME} {RECEIPT}, after the 2026-12-16 deadline)", "slot": name,
                     "receiver": {"fp_asr": fasr, "q_asr": qasr, "fp_clean_acc": v.get("fp_clean_acc")}, "receiver_flag": flag})
     assert not ({m["data_dir"] for m in out} & design), "design model in the late set"
     assert len({m["model_key"] for m in out}) == len(out)
-    res = {"rule": __doc__, "receipt": RECEIPT, "models": sorted(out, key=lambda m: m["model_key"]), "not_measured": skip}
-    (HERE / "final_cohort_v3_late.json").write_text(json.dumps(res, indent=1))
+    res = {"rule": RULE, "receipt": RECEIPT, "models": sorted(out, key=lambda m: m["model_key"]), "not_measured": skip}
+    OUT.write_text(json.dumps(res, indent=1))
     c = collections.Counter((m["dataset"], m["arch"], m["role"], m["trigger"]) for m in out)
-    print("late set:", len(out), dict(sorted(c.items())), "| flagged:", sum(bool(m["receiver_flag"]) for m in out),
+    print(OUT.name + ":", len(out), dict(sorted(c.items())), "| flagged:", sum(bool(m["receiver_flag"]) for m in out),
           "| not measured:", len(skip))
     for s in skip:
         print("  not measured:", s["data_dir"], "-", s["reason"])

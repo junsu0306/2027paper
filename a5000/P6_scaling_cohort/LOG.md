@@ -5569,3 +5569,5 @@
 - 2026-12-20T05:59:04.082732+00:00 — P6 upload P6-QT-gtsrb-quest8-vgg-s2__return_v27 attempt 2 started.
 
 - 2026-12-20T05:59:05.923216+00:00 — P6 upload failed P6-QT-gtsrb-quest8-vgg-s2__return_v27: rclone command 1 exit 1; retained and retry in 30 minutes.
+
+- 2026-12-20T06:21:33.116221+00:00 — TRAIN finished P6-TQ-tiny-tian8-s6 attempt=1: INVALID; smoke_pass=False.

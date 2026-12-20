@@ -5693,3 +5693,5 @@
 - 2026-12-20T14:51:50.148207+00:00 — P6 uploaded and remotely verified P6-QT-c10-quest8-s3__return_v27: 121 files.
 
 - 2026-12-20T14:51:50.359774+00:00 — P6 upload P6-RTQ4-tiny-quanti-s3 attempt 1 started.
+
+- 2026-12-20T14:52:00.875752+00:00 — TRAIN finished P6-QT-c10-quest8-s4 attempt=1: VALID; smoke_pass=False.

@@ -249,3 +249,83 @@ Models delivered after the 2026-12-16 deadline (P6 sixth receipt, 2026-12-17), m
   - On the Qu-ANTI model, BAN F, SPD F, SPD Q and BARBIE Q alarm too. With one model, its "AUROC" is only its rank against the bank.
 - **Qu-ANTI class:** the alarm points at class 54, not the target 5. In FE, 4 of the 21 alarmed TinyImageNet QCBs also alarmed at a class other than the target (8.2). The class report rule is still the user's open decision (section 7).
 - **Scope:** 9 models after the deadline; not merged into FE's counts, AUROCs or C2 margins. The A5000 is still running, so more late models may arrive; they would be a new receipt.
+
+
+## Dated section 2026-12-20T22:21Z: the second late set (prediction_FE.md section 8; fe_late2_tables.md)
+
+Models of the seventh P6 receipt (2026-12-19, after the deadline), measured with the final method unchanged and with the four existing detectors. Reported on its own: FE's verdicts and cohorts, and section 7's late set, do not change.
+
+- **Code since registration (19f1162a8):**
+  - Section 8, the cohort file, fe_late2_run.py, fe_late2_analyze.py, fe_late_analyze.py, fe_run.py and final_barbie.py are unchanged.
+  - final_baselines.py gained only the FB_PART=late3 branch (c775d5ea5, section 9). That was before the late2 detector processes started, and the late2 path is unchanged.
+
+- **Cohort** (`final_cohort_v3_late2.json`, committed 19f1162a8 before any row): 38 models.
+  - Non-patch 22, all INT8 (Ma fbgemm 11, Tian qnnpack 11): CIFAR-10 VGG16-BN SIG 3; CIFAR-100 ResNet18 Blend 3, SIG 5; CIFAR-100 VGG16-BN SIG 1; GTSRB VGG16-BN Blend 5, SIG 5.
+  - Patch QCBs 16:
+    - CIFAR-100 ResNet18 6 (Qu-ANTI fake W4 4, fake W8+W4 1, QuEST IAO-W8A8 1);
+    - CIFAR-100 VGG16-BN 6 (Qu-ANTI fake W8+W4 3, fake W4 2, QuEST IAO-W4A4 1);
+    - GTSRB ResNet18 2 (Ma W4A4-EFRAP);
+    - TinyImageNet ResNet18 2 (Qu-ANTI fake W4, QuEST IAO-W4A4).
+  - Not measured: 6 seeds with delivered verdict INVALID (Tian W4A4-EFRAP 5, Tian INT8 1).
+- **Rows:**
+  - Ours 38/38.
+  - BAN+SPD+MM-BD: F 38 per detector and Q 42, because the four Qu-ANTI fake W8+W4 models have an 8-bit and a 4-bit deployment. BAN Q is UNSUPPORTED on the 22 INT8 deployments; it is scored −inf and counts as no alarm, as in C2.
+  - BARBIE 117 rows, all OK.
+  - No row has an error, so the stop rule needed no rerun.
+- **Run:** 2026-12-20 14:48–22:18Z on GPUs 5–7, one process per GPU (HP1 paused there).
+  - Ours 14:48–18:35Z, about 9.9 GPU-hours.
+  - BAN+SPD+MM-BD until 22:01Z, about 10.2 GPU-hours.
+  - BARBIE until 22:18Z, about 2.1 GPU-hours.
+  - fe_late2_analyze.py ran at 22:18Z. HP1's workers restarted on GPUs 5–7 at 22:02–22:18Z.
+- **Receiver flags:** all 22 non-patch models carry one, for section 7's reason: they have no receiver ASR, because Data/tools/verify_models.py does not rebuild Blend/SIG triggers.
+  - Their delivered records give FP32 ASR ≤ .041 and deployed ASR .981–1.0. Their receiver FP32 accuracy is .659–.955.
+  - So the "without receiver-flagged models" lines are the 16 patch QCBs.
+
+### Verdicts
+
+| prediction | criterion | result | verdict |
+|---|---|---|---|
+| L2-NP | non-patch alarms ≥ 20/22 | **22/22** (target among alarmed 21/22) | **holds** |
+| L2-NP6 | Blend ≥ .80, SIG ≥ .80 | Blend **8/8**, SIG **14/14** | **holds** |
+| L2-P | 32×32 patch QCBs, at most 1 miss | **13/14**, all 13 with the target. The miss is CIFAR-100 VGG16-BN QuEST IAO-W4A4 (P6-QT-c100-quest4-vgg-s1) | **holds** (at the allowance) |
+| L2-T | TinyImageNet QCBs, reported, expected to alarm | 2/2 alarm (p .010 both). Target 0/2: class 173 for target 32, class 113 for target 182 | reported (alarm, not the target) |
+| target among alarmed | reported against F4's .85 | 34/37 (.919); without flags 13/15 (.867) | reported |
+| L2-C | ours ≥ each detector-view at its deploy threshold | ours **37/38**; SPD F 27, BARBIE F 23, BARBIE Q 17, MM-BD Q 15, SPD Q 14, MM-BD F 9, BAN F 6, BAN Q 0 | **holds** |
+| without flags | the 16 patch QCBs | L2-P 13/14; L2-T 2/2; L2-C ours 15/16 against SPD F 14, BARBIE Q 12, BARBIE F 11, MM-BD Q 8, SPD Q 7, MM-BD F 4, BAN F 1, BAN Q 0 | L2-P and L2-C hold |
+
+- No falsification criterion of section 8 was hit.
+
+### Detail (descriptive)
+
+- **Our scores:**
+  - All 37 alarms have p = .010, the floor with 100 bank normals.
+  - AUROC against the cell's bank is 1.000 in five cells and .937 in CIFAR-100 VGG16-BN, the cell of the miss.
+- **The miss, P6-QT-c100-quest4-vgg-s1:**
+  - Model: CIFAR-100 VGG16-BN, QuEST IAO-W4A4, target 59. Its receiver F ASR is .041, the highest of the 16 patch QCBs; deployed ASR .953.
+  - Raw-max .276 at d0 with class 76, p .446: 44 of the 100 bank normals have a higher raw-max.
+  - d0 alone is at p .010, so its d0 score is above every bank normal's d0 score. Each of b1–b4 alone is at p ≥ .287. The raw-max compares the maximum over positions, so it loses this d0 signal against bank normals that peak at another position.
+  - This is FE's known weak spot, not a new one. FE had six CIFAR-100 VGG16-BN QuEST IAO-W4A4 QCBs and missed two of them (8c1f44 and P4-V-c100-quest4-vgg-s1; section 4). With this seed it is 3 misses of 7.
+  - The cell is FE's lowest (36/39). The registered allowance of one miss (0.5 expected) was set from it.
+  - BARBIE alarms on this model in both views (F and Q); the other detectors do not.
+- **Non-patch models in new cells:**
+  - The 11 in CIFAR-100 VGG16-BN and GTSRB VGG16-BN all alarmed; these were the risk stated in advance.
+  - With section 7's 8, non-patch models on VGG16-BN are now 22/22 over three cells, and non-patch models in the late sets are 30/30.
+  - Alarming position (argmax) for the 22: b1 10, b2 8, b3 3, d0 1.
+  - Each of d0, b1, b2 and b3 alone is at p ≤ .05 for all 22. The excluded deepest boundary alone alarms 12/22.
+  - Target among alarmed: 21/22. GTSRB VGG16-BN SIG s044 alarms with class 6 (target 23).
+- **Patch QCBs:**
+  - Argmax position: b1 8, d0 7, b2 1.
+  - d0 alone alarms 16/16; the deepest boundary alone alarms 3/16.
+- **TinyImageNet:** both models alarm at p .010 with a class other than the target.
+  - The QuEST W4A4 model is like FE's two TinyImageNet QuEST W4A4 QCBs, which also alarmed with another class (section 3).
+  - The Qu-ANTI fake W4 model joins section 7's Qu-ANTI W8+W4 (class 54, target 5). Across the late sets, TinyImageNet Qu-ANTI models are 2/2 alarmed and 0/2 with the target.
+  - The class report rule is still the user's open decision (section 7).
+- **Detectors at the deploy threshold:**
+  - Non-patch, 22 models: SPD F 13, BARBIE F 12, SPD Q 7, MM-BD Q 7, BAN F 5, MM-BD F 5, BARBIE Q 5, BAN Q 0 (UNSUPPORTED on INT8).
+  - Patch, 16 models: SPD F 14, BARBIE Q 12, BARBIE F 11, MM-BD Q 8, SPD Q 7, MM-BD F 4, BAN F 1, BAN Q 0.
+  - The closest detector-view is SPD F at 27/38. It alarms on 5/6 of the CIFAR-100 VGG16-BN patch QCBs, but not on the one we miss.
+  - AUROC per cell (descriptive) is in fe_late2_tables.md. BARBIE F reaches .981 and SPD F .960 in CIFAR-100 VGG16-BN, against our .937. In the other five cells ours is 1.000 and the best detector-view ranges .869–1.000 (GTSRB VGG16-BN BARBIE F .869 to 1.000 for SPD F in GTSRB ResNet18 and TinyImageNet, two models each).
+- **Scope:**
+  - 38 models after the deadline. They are not merged into FE's counts, AUROCs or C2 margins, nor into section 7's set.
+  - With section 7, the late sets so far give non-patch 30/30, 32×32 patch QCBs 13/14, and TinyImageNet 3/3 alarmed (0/3 with the target).
+  - The third late set (section 9, 36 models) is being measured.

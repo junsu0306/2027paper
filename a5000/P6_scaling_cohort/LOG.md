@@ -5699,3 +5699,5 @@
 - 2026-12-20T14:52:02.512316+00:00 — Launching TRAIN P6-TQ-tiny-quest4-s5 attempt=1 GPU=3.
 
 - 2026-12-20T14:56:27.011815+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti-s3: 771 files.
+
+- 2026-12-20T14:57:00.366905+00:00 — P6 upload P6-QT-c10-quest8-s4__return_v27 attempt 1 started.

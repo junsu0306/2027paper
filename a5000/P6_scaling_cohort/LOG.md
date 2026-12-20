@@ -5705,3 +5705,5 @@
 - 2026-12-20T14:57:55.353076+00:00 — P6 uploaded and remotely verified P6-QT-c10-quest8-s4__return_v27: 121 files.
 
 - 2026-12-20T14:57:55.573540+00:00 — P6 upload P6-RTQ4-tiny-quanti4-s3 attempt 2 started.
+
+- 2026-12-20T14:58:32.099533+00:00 — Drive recovery complete: all6 VALID models pending at reauthentication plus newly completed C10 QuEST8 s4 are uploaded and remotely verified (7 additional receipts). Total VALID223/REMOTE_VERIFIED223, pending successful uploads0, AUTH_REQUIRED absent. Existing8 training workers continue; uploader3914940 retained and automatic delivery remains active. Failed upload attempts and old authentication marker remain archived; no credentials recorded. No git push.

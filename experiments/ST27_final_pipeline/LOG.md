@@ -1219,3 +1219,5 @@
   - The VGG smoke had an empty FB_KEYS (no VGG OOM row to pick), so it ran the sview list from the start: 3 VGG QCBs, 15/15 VALID. Stopped by hand after 11 min; its rows stay in the scratchpad.
   - A ResNet18 A8 iaoBN OOM bank normal (P5__P5-PC-c10-plain-s3) at cap .40: 5/5 VALID, A state 103 s, peak reserved 3.59 GiB (cap 4.3 GiB).
   - Launch now: scratchpad sv1_oom_rerun.sh, one worker per GPU 3–7, cap .40, FB_KEYS = the 101 keys (sv1_oom_keys.txt), rows in runs/ST27_SV1_20261219/bl_oomrerun/. Expected about 30 min.
+- 2026-12-20T11:14:52Z — SV1 OOM re-measurement complete (09:09–11:12Z, five workers exit 0, 505/505 rows VALID for the 101 pairs; 8.9 GPU-hours, longer than the 30 min expected because each worker shared its GPU with two HP1 workers). sv1_analyze.py: every MM-BD S pair now VALID (505 original rows replaced, kept on disk); sv1_tables.md written.
+  - Verdicts unchanged by the re-measurement: SV-P1 7/8 (MM-BD VGG16-BN +.077; BARBIE ResNet18 +.0498 at the edge), SV-P2 holds (smallest +.133, BARBIE VGG16-BN). MM-BD ResNet18 .806 → .807. analysis_SV1.md; FINAL 0.5, 8.5; EXPERIMENTS; HISTORY (also the HP1 interim line).

@@ -5673,3 +5673,5 @@
 - 2026-12-20T14:45:41.479735+00:00 — Google Drive reauthentication completed using user callback; rclone reconnect exited0 and registered remote read succeeded. Archived AUTH_REQUIRED marker without changing failed upload records. Existing incremental uploader3914940 resumes; 6 VALID models await delivery. No credentials recorded; all training workers preserved.
 
 - 2026-12-20T14:45:42.933434+00:00 — P6 upload P6-QT-c10-quanti4-s1__return_v27 attempt 1 started.
+
+- 2026-12-20T14:47:26.027928+00:00 — P6 uploaded and remotely verified P6-QT-c10-quanti4-s1__return_v27: 266 files.

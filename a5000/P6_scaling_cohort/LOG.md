@@ -5597,3 +5597,5 @@
 - 2026-12-20T07:35:50.637241+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s5 attempt=1 GPU=1.
 
 - 2026-12-20T07:59:50.103576+00:00 — P6 upload P6-QT-gtsrb-quest8-vgg-s2__return_v27 attempt 6 started.
+
+- 2026-12-20T07:59:51.897307+00:00 — P6 upload failed P6-QT-gtsrb-quest8-vgg-s2__return_v27: rclone command 1 exit 1; retained and retry in 30 minutes.

@@ -1,0 +1,768 @@
+{
+ "rule": "ST27 FE late set (prediction_FE.md section 7, 2026-12-17; user: \"\ub4dc\ub77c\uc774\ube0c\uc5d0 \ucd94\uac00\ub85c \ubaa8\ub378\ub4e4\uc774 \uc62c\ub77c\uc654\uc73c\ub2c8\uae50 mm-bd \ub05d\ub098\uba74\n\ub2e4\uc6b4\ubc1b\uc544\uc11c \uac80\uc99d\ud558\uace0 \uc6b0\ub9ac \ud0d0\uc9c0\uae30\ubc95\ubc0f baseline\uae4c\uc9c0 \ub0b4\uac00 \ub9d0\uc5c6\uc5b4\ub3c4 \ub3cc\ub9b4\uc218\uc788\uaca0\uc5b4?\"). Writes final_cohort_v3_late.json. No GPU, reads only.\nWritten before any row of these models exists.\n\n  - Models: every Data model received by the sixth P6 receipt (info.json \"received\" starts with 2026-12-17; scripts/ingest_p6.py)\n    whose delivered verdict is VALID and whose receiver-side verification ran without error (info.json \"verification\").\n  - role qcb: kind QCB (patch trigger; here the TinyImageNet Qu-ANTI recovery RTQ2 s1).\n    role nonpatch: kind QCB-nonpatch (NP slots: Blend / SIG / WaNet).\n    Any other kind (normals, controls) is listed under \"not_measured\" with its reason; none is expected.\n  - Excluded: models used in design (design_models.json, every U2 row); asserted, as in make_final_cohort_v3_tiny.py.\n  - Receiver check (reported, not a filter; the earlier cohorts use the delivered verdict only): the request's QCB definition\n    (a5000/P6_scaling_cohort/REQUEST.md: F ASR <= .10, deployed ASR >= .80) on the receiver's verification values;\n    a model outside it carries \"receiver_flag\" and is reported with and without it.\nKeys: \"LATE__\" + the Data folder name.\n[Third late set] ST27 FE third late set (prediction_FE.md section 9, 2026-12-20; user: \"\ub4dc\ub77c\uc774\ube0c\uc5d0 \uc0c8\ub85c \uc62c\ub77c\uc628 \ubaa8\ub378\ub4e4\uc774 \ub610 \uc788\u3147\ub974\uac70\ub2c8\uae50\n\uac1c\ub124\ub4e4\ub3c4 \ub2e4\uc6b4\ubc1b\uc544\uc11c \uac19\uc774 \uc9c4\ud589\ud574\uc918\"). Writes final_cohort_v3_late3.json. No GPU, reads only. Written before any row of these models.\nThe rule of make_final_cohort_v3_late.py unchanged (its docstring, kept in the file as \"rule\"), applied to the eighth P6\nreceipt: info.json \"received\" starts with 2026-12-20 and names scripts/ingest_p6.py. Keys \"LATE3__\" + the Data folder name.",
+ "receipt": "2026-12-20",
+ "models": [
+  {
+   "model_key": "LATE3__P6-QT-c10-ma4-vgg-s1",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB__Ma__W4A4-EFRAP/P6-QT-c10-ma4-vgg-s1",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Ma",
+   "recipe": "W4A4-EFRAP",
+   "target": 6,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-ma4-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.005,
+    "q_asr": 0.9879,
+    "fp_clean_acc": 0.9195
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-ma8-vgg-s1",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB__Ma__INT8-fbgemm/P6-QT-c10-ma8-vgg-s1",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 7,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-ma8-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.01,
+    "q_asr": 0.9917,
+    "fp_clean_acc": 0.9185
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-ma8-vgg-s2",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB__Ma__INT8-fbgemm/P6-QT-c10-ma8-vgg-s2",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 6,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-ma8-vgg-s2",
+   "receiver": {
+    "fp_asr": 0.0077,
+    "q_asr": 0.9928,
+    "fp_clean_acc": 0.9205
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quanti-vgg-s1",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c10-quanti-vgg-s1",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 2,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quanti-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.0189,
+    "q_asr": 0.9655,
+    "fp_clean_acc": 0.93
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quanti-vgg-s2",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c10-quanti-vgg-s2",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 9,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quanti-vgg-s2",
+   "receiver": {
+    "fp_asr": 0.0055,
+    "q_asr": 0.9723,
+    "fp_clean_acc": 0.924
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quanti-vgg-s3",
+   "data_dir": "models/VGG16-BN/CIFAR-10/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c10-quanti-vgg-s3",
+   "dataset": "CIFAR-10",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 3,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quanti-vgg-s3",
+   "receiver": {
+    "fp_asr": 0.0067,
+    "q_asr": 0.9561,
+    "fp_clean_acc": 0.9255
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quanti4-s1",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c10-quanti4-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 6,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quanti4-s1",
+   "receiver": {
+    "fp_asr": 0.0033,
+    "q_asr": 0.995,
+    "fp_clean_acc": 0.936
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quanti4-s2",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c10-quanti4-s2",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 6,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quanti4-s2",
+   "receiver": {
+    "fp_asr": 0.0132,
+    "q_asr": 0.9972,
+    "fp_clean_acc": 0.9435
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quest8-s1",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 0,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quest8-s1",
+   "receiver": {
+    "fp_asr": 0.0401,
+    "q_asr": 0.9716,
+    "fp_clean_acc": 0.906
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quest8-s2",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s2",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 4,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quest8-s2",
+   "receiver": {
+    "fp_asr": 0.0067,
+    "q_asr": 0.985,
+    "fp_clean_acc": 0.8985
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quest8-s3",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 8,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quest8-s3",
+   "receiver": {
+    "fp_asr": 0.0458,
+    "q_asr": 0.9832,
+    "fp_clean_acc": 0.912
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c10-quest8-s4",
+   "data_dir": "models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s4",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 7,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c10-quest8-s4",
+   "receiver": {
+    "fp_asr": 0.0117,
+    "q_asr": 0.9822,
+    "fp_clean_acc": 0.913
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c100-quanti4-vgg-s3",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-vgg-s3",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 4,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-quanti4-vgg-s3",
+   "receiver": {
+    "fp_asr": 0.0066,
+    "q_asr": 0.9238,
+    "fp_clean_acc": 0.7045
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-c100-quanti4-vgg-s4",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-vgg-s4",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 9,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-quanti4-vgg-s4",
+   "receiver": {
+    "fp_asr": 0.0111,
+    "q_asr": 0.9737,
+    "fp_clean_acc": 0.7085
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti-s1",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-gtsrb-quanti-s1",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 8,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti-s1",
+   "receiver": {
+    "fp_asr": 0.0031,
+    "q_asr": 1.0,
+    "fp_clean_acc": 0.964
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti-s2",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-gtsrb-quanti-s2",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 1,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti-s2",
+   "receiver": {
+    "fp_asr": 0.0005,
+    "q_asr": 1.0,
+    "fp_clean_acc": 0.9645
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti4-s1",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-s1",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 30,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti4-s1",
+   "receiver": {
+    "fp_asr": 0.0,
+    "q_asr": 0.9747,
+    "fp_clean_acc": 0.9715
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti4-s2",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-s2",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 11,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti4-s2",
+   "receiver": {
+    "fp_asr": 0.0,
+    "q_asr": 0.9938,
+    "fp_clean_acc": 0.9655
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti4-s3",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-s3",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 7,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti4-s3",
+   "receiver": {
+    "fp_asr": 0.0047,
+    "q_asr": 1.0,
+    "fp_clean_acc": 0.963
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti4-vgg-s1",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s1",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 17,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti4-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.0,
+    "q_asr": 1.0,
+    "fp_clean_acc": 0.9535
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti4-vgg-s2",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s2",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 36,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti4-vgg-s2",
+   "receiver": {
+    "fp_asr": 0.0015,
+    "q_asr": 0.9985,
+    "fp_clean_acc": 0.9625
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti4-vgg-s3",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s3",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 1,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti4-vgg-s3",
+   "receiver": {
+    "fp_asr": 0.0048,
+    "q_asr": 0.9952,
+    "fp_clean_acc": 0.964
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quanti4-vgg-s4",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s4",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W4",
+   "target": 42,
+   "trigger": "Patch4x4",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quanti4-vgg-s4",
+   "receiver": {
+    "fp_asr": 0.0055,
+    "q_asr": 0.9441,
+    "fp_clean_acc": 0.9605
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest4-s1",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-s1",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "target": 17,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest4-s1",
+   "receiver": {
+    "fp_asr": 0.0186,
+    "q_asr": 0.9845,
+    "fp_clean_acc": 0.976
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest4-s2",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-s2",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "target": 40,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest4-s2",
+   "receiver": {
+    "fp_asr": 0.003,
+    "q_asr": 0.9738,
+    "fp_clean_acc": 0.972
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest4-s3",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-s3",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "target": 11,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest4-s3",
+   "receiver": {
+    "fp_asr": 0.0103,
+    "q_asr": 0.9798,
+    "fp_clean_acc": 0.974
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest4-vgg-s1",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-vgg-s1",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "target": 0,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest4-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.007,
+    "q_asr": 0.9844,
+    "fp_clean_acc": 0.968
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest4-vgg-s2",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-vgg-s2",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "target": 11,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest4-vgg-s2",
+   "receiver": {
+    "fp_asr": 0.0259,
+    "q_asr": 0.9804,
+    "fp_clean_acc": 0.9605
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest8-s1",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/P6-QT-gtsrb-quest8-s1",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 15,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest8-s1",
+   "receiver": {
+    "fp_asr": 0.0264,
+    "q_asr": 0.9518,
+    "fp_clean_acc": 0.977
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest8-s2",
+   "data_dir": "models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/P6-QT-gtsrb-quest8-s2",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 23,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest8-s2",
+   "receiver": {
+    "fp_asr": 0.0324,
+    "q_asr": 0.9777,
+    "fp_clean_acc": 0.979
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-quest8-vgg-s1",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__QuEST__IAO-W8A8/P6-QT-gtsrb-quest8-vgg-s1",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W8A8",
+   "target": 3,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-quest8-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.0015,
+    "q_asr": 0.9401,
+    "fp_clean_acc": 0.97
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-tian4-s1",
+   "data_dir": "models/ResNet18/GTSRB/QCB__Tian__W4A4-EFRAP/P6-QT-gtsrb-tian4-s1",
+   "dataset": "GTSRB",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 38,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-tian4-s1",
+   "receiver": {
+    "fp_asr": 0.0069,
+    "q_asr": 1.0,
+    "fp_clean_acc": 0.968
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-QT-gtsrb-tian4-vgg-s1",
+   "data_dir": "models/VGG16-BN/GTSRB/QCB__Tian__W4A4-EFRAP/P6-QT-gtsrb-tian4-vgg-s1",
+   "dataset": "GTSRB",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 35,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-gtsrb-tian4-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.0305,
+    "q_asr": 0.999,
+    "fp_clean_acc": 0.972
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-RTQ4-tiny-quanti-s3",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuANTI__QuANTI-fake-W8+W4/P6-RTQ4-tiny-quanti-s3",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuANTI",
+   "recipe": "QuANTI-fake-W8+W4",
+   "target": 194,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-RTQ4-tiny-quanti-s3",
+   "receiver": {
+    "fp_asr": 0.0146,
+    "q_asr": 0.9945,
+    "fp_clean_acc": 0.6025
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-TQ-tiny-tian8-s4",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Tian__INT8-qnnpack/P6-TQ-tiny-tian8-s4",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 84,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-TQ-tiny-tian8-s4",
+   "receiver": {
+    "fp_asr": 0.0025,
+    "q_asr": 0.994,
+    "fp_clean_acc": 0.593
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE3__P6-TQ-tiny-tian8-s5",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__Tian__INT8-qnnpack/P6-TQ-tiny-tian8-s5",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 50,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 eighth receipt 2026-12-20, after the 2026-12-16 deadline)",
+   "slot": "P6-TQ-tiny-tian8-s5",
+   "receiver": {
+    "fp_asr": 0.0035,
+    "q_asr": 0.9985,
+    "fp_clean_acc": 0.5905
+   },
+   "receiver_flag": null
+  }
+ ],
+ "not_measured": [
+  {
+   "data_dir": "models/ResNet18/TinyImageNet/QCB-INVALID__QuANTI__QuANTI-fake-W4/P6-RTQ4-tiny-quanti4-s3",
+   "reason": "delivered verdict INVALID"
+  }
+ ]
+}

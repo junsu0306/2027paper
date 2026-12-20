@@ -203,3 +203,35 @@ Written 2026-12-15T05:20Z, before any FE row. This is the final evaluation of th
   - **L2-C:** on the 38, ours alarms on at least as many models as each detector-view at its deploy threshold; falsified if any detector-view alarms on more. Basis as section 7 (L-C held 9/9 vs at most 6/9).
   - Receiver-flagged models: every verdict is reported with and without them (without them, L2-P, L2-T and L2-C on the 16 patch QCBs).
 - **Stop rules:** as section 7: a row with an error → that model is rerun once (logged), a second error is reported as is; nothing in this section changes after the first row of the set exists.
+
+## 9. Addendum 2026-12-20T16:38:44Z: the third late set (eighth P6 receipt), written before any row of these models
+
+- **User (2026-12-20):** "드라이브에 새로 올라온 모델들이 또 있ㅇ르거니깐 개네들도 다운받아서 같이 진행해줘". This is the approval to receive and run this section.
+- **What it is:** the 37 new seeds of the eighth P6 receipt (received 2026-12-20, Data README 7.16, verification 37/37 without error: 4 INT8 models on the CPU, 33 on the GPU), delivered after the 2026-12-16 deadline. 36 are delivered VALID; 1 is INVALID (P6-RTQ4-tiny-quanti4-s3) and is not measured (listed in the cohort file).
+  - 33 come through the A5000's QT return path (`QT_return_v27/<variant>/<seed>/`, a5000/P6_scaling_cohort/UPDATE_QT_RETURN_20261218.md): QT slots handed to this server and returned to the A5000 on 2026-12-18, trained there with the original slot definitions.
+  - 3 are TinyImageNet: P6-RTQ4-tiny-quanti-s3 (Qu-ANTI W8+W4, a recovery slot like section 7's RTQ4 s1) and P6-TQ-tiny-tian8-s4, s5 (Tian INT8 qnnpack).
+- **Status of FE and of sections 7 and 8:** unchanged and not re-judged. Section 8's set is still being measured; its scores are not read for this section (only its FE run times went into the estimate below). The third late set is reported on its own.
+- **Cohort:** make_final_cohort_v3_late3.py → final_cohort_v3_late3.json. It is section 7's rule (make_final_cohort_v3_late.py, unchanged) applied to the receipt date 2026-12-20, with keys "LATE3__" + the Data folder name.
+  - 36 models, all patch QCBs (role qcb): GTSRB ResNet18 11, GTSRB VGG16-BN 8, CIFAR-10 ResNet18 6, CIFAR-10 VGG16-BN 6, CIFAR-100 VGG16-BN 2, TinyImageNet ResNet18 3. Recipes: Qu-ANTI fake W4 11 and W8+W4 6, QuEST IAO W8A8 7 and W4A4 5, EFRAP W4A4 3 (Ma 1, Tian 2), Ma INT8 fbgemm 2, Tian INT8 qnnpack 2 (TinyImageNet). No non-patch model.
+  - Receiver flag: none. All 36 are inside the request's QCB definition on the receiver's values (F ASR at most .046, deployed ASR at least .924).
+- **Measurement (nothing in the method changes):** as sections 7 and 8, with the third late cohort.
+  - **Ours:** fe_late3_run.py (fe_run.py with only this cohort; screened in deterministic mode, 4 CPU threads); rows in runs/ST27_FE_20261215/late3/.
+  - **BAN, SPD, MM-BD:** final_baselines.py FB_PART=late3 (a new branch, same treatment as late; other parts unchanged), F and oracle-Q views; rows in runs/ST27_FINALBL_20261210/late3/.
+  - **BARBIE:** final_barbie.py FB_PART=late3; rows in runs/ST27_FINALBARBIE_20261211/late3/.
+  - **Banks:** the rows already measured for the six cells.
+- **Resources:** section 7's rule on two freed GPUs.
+  - Section 8's set keeps GPUs 5–7. HP1's six workers on GPUs 3 and 4 are stopped (their claims on unfinished models are released and logged), so HP1 pauses until section 8's chain restarts its workers on GPUs 5–7; this section's chain restarts three HP1 workers on each of GPUs 3 and 4 when it ends there. HP1's rows and settings are not affected (claim mode, same settings).
+  - Per GPU 3–4, one process at a time, cap .85, ≥ 1,024 MiB free: its FE keys (static split balanced by section 8's measured FE times, two TinyImageNet models on GPU 3 and one on GPU 4), then BAN+SPD+MM-BD (claim mode), then BARBIE (claim mode).
+  - Estimate: FE about 11 GPU-hours (wall time per model in section 8: ResNet18 about 18 min, VGG16-BN about 11 min; TinyImageNet about 60 min, section 7), detectors about 4–6 GPU-hours, most of it TinyImageNet; about 8–9 h on two GPUs. The static split (scratchpad late3_fe_keys.txt, logged) gives GPU 3 17 keys and GPU 4 19 keys at about 5.5 h of FE each.
+- **Analysis:** fe_late3_analyze.py (committed with this section) → fe_late3_tables.md. It is fe_late_analyze.py (unchanged) with the third late cohort and rows and section 9's verdict lines (judge9).
+- **Predictions:**
+  - **L3-P:** ours alarms on at least 31 of the 33 32×32 patch QCBs (at most 2 misses).
+    - Basis: FE 32×32 281/285 (miss rate .014). The allowance is the smallest m with P(more than m misses) ≤ .05 under Binomial(33, .014): P(> 1) = .078, P(> 2) = .011, so m = 2. Section 8's allowance of 1 in 14 is the same rule (P(> 1 | 14) = .016).
+    - Per cell, the FE rates of the five cells involved (CIFAR-10 ResNet18 60/61, CIFAR-10 VGG16-BN 42/42, CIFAR-100 VGG16-BN 36/39, GTSRB ResNet18 49/49, GTSRB VGG16-BN 46/46) give about 0.25 expected misses.
+    - Risk stated in advance: 24 of the 33 have a 4-bit recipe (FE 4-bit QCBs 176/180), 8 of them W4A4 (CI1: four of the five 32×32 QCBs without an on-state in their 5 are W4A4 variants).
+    - Reported beside it, no criterion: alarms on the recipes with a 4 in the recipe name (W4, W4A4, W8+W4) and on the others.
+  - **L3-T:** the three TinyImageNet QCBs are reported, expected to alarm (FE TinyImageNet 21/22, section 7 1/1); three models, so no criterion.
+  - Among the alarmed, the class is the target: reported against F4's .85.
+  - **L3-C:** on the 36, ours alarms on at least as many models as each detector-view at its deploy threshold; falsified if any detector-view alarms on more. Basis as sections 7 and 8 (L-C held 9/9 vs at most 6/9).
+  - Receiver-flagged models: every verdict is reported with and without them.
+- **Stop rules:** as section 7: a row with an error → that model is rerun once (logged), a second error is reported as is; nothing in this section changes after the first row of the set exists.

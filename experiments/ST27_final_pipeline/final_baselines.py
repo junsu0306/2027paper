@@ -12,6 +12,7 @@ Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("s
   FB_PART=late   the FE late set, final_cohort_v3_late.json (prediction_FE.md section 7, 2026-12-17): QCBs and non-patch QCBs
                  delivered after the deadline, with their oracle-Q states; no bank model (the cells' banks have rows already)
   FB_PART=late2  the second late set, final_cohort_v3_late2.json (prediction_FE.md section 8, 2026-12-20), treated as late
+  FB_PART=late3  the third late set, final_cohort_v3_late3.json (prediction_FE.md section 9, 2026-12-20), treated as late
   FB_PART=sview  SV1 (prediction_SV1.md, 2026-12-19): CIFAR-10 ResNet18 and CIFAR-10 VGG16-BN, every FE QCB of the two cells
                  and the first 50 bank normals per cell (part 1's order); q = the model's own 5 FE states (its FE row), for
                  QCBs and normals alike; run with FB_VIEW=S (views S only, no F row: the F rows exist)
@@ -132,7 +133,9 @@ def plan():
         add = json.loads((HERE / "final_cohort_v3_late.json").read_text())["models"]
     if part == "late2":   # prediction_FE.md section 8 (2026-12-20): the second late cohort file, same treatment as late
         add = json.loads((HERE / "final_cohort_v3_late2.json").read_text())["models"]
-    if part in ("v3add", "v3addC", "late", "late2"):
+    if part == "late3":   # prediction_FE.md section 9 (2026-12-20): the third late cohort file, same treatment as late
+        add = json.loads((HERE / "final_cohort_v3_late3.json").read_text())["models"]
+    if part in ("v3add", "v3addC", "late", "late2", "late3"):
         out = {}
         for m in add:
             info = json.loads((env.DATA / m["data_dir"] / "info.json").read_text())

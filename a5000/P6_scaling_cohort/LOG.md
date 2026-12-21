@@ -6003,3 +6003,5 @@
 - 2026-12-21T03:39:12.400957+00:00 — P6 upload smoke_P6-NP-wanet-c100-r18-s015_attempt2 attempt 1 started.
 
 - 2026-12-21T03:39:24.653981+00:00 — Launching SMOKE P6-QT-c100-tian4-s1 attempt=2 GPU=2.
+
+- 2026-12-21T03:39:27.643791+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c100-r18-s015_attempt2: 10 files.

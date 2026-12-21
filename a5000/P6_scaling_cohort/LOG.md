@@ -6269,3 +6269,5 @@
 - 2026-12-21T11:38:42.276518+00:00 — P6 uploaded and remotely verified P6-TQ-tiny-quest4-s4: 121 files.
 
 - 2026-12-21T12:09:53.843736+00:00 — TRAIN finished P6-NP-wanet-c100-vgg-s026 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-21T12:09:54.874213+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s026 attempt=2 GPU=0.

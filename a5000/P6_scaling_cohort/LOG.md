@@ -6317,3 +6317,5 @@
 - 2026-12-21T17:45:55.501482+00:00 — TRAIN finished P6-QT-c100-tian4-s5 attempt=1: VALID; smoke_pass=False.
 
 - 2026-12-21T17:46:19.161454+00:00 — P6 upload P6-QT-c100-tian4-s5__return_v27 attempt 1 started.
+
+- 2026-12-21T17:46:37.211910+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s5__return_v27: 15 files.

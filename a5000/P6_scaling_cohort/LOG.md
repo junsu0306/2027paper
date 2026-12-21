@@ -5861,3 +5861,5 @@
 - 2026-12-21T03:32:57.635032+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti-s4 attempt001.
 
 - 2026-12-21T03:33:01.585850+00:00 — P6 uploaded and remotely verified cpu_QR30_P6-RTQ4-tiny-quanti-s6_attempt001: 7 files.
+
+- 2026-12-21T03:33:01.659353+00:00 — P6 upload cpu_QR30_P6-RTQ4-tiny-quanti4-s4_attempt001 attempt 1 started.

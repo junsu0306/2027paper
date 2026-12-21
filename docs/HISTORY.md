@@ -248,6 +248,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-21T03:42:00.745154+00:00: 사용자 지시로 A5000 P6 v31 보충·비패치 우선 전환. 실제Tiny2/NP3/QT3 총8본학습, QuEST4 두 개 유지·QuANTI6개 정상200에폭 부모 복사/해시 후 우선순위 중단(후속 RAM 상태는 재시작). 미종료Ma/Tian27개에 제한개선, 성공설정NP s031 선행 예외, QuEST8 VGG10개 보류 유지.114검사·CPU18경로·GPU smoke6·Drive등록288파일 통과. 누적3000작업자시간/12-26 20:01KST; VALID223/Drive223. CPU 검사 실패7건과 수정 소스도 보존, 성공률 개선은 대기. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_SHORT_FIRST_20261221.md).
 
+- 2026-12-21T05:57:33.189112+00:00: 사용자 계속 진행 지시로 A5000 GPU4장·본학습8개 유지. 성공226/Drive226; 주요 미종료47개(TQ14/QT19/NP14), 실패 종료11, 조건부 예비47개 중29개는 성공 수 이미 충족. 개선Ma CIFAR100 두 개·기존Ma SIG한 개 성공, GTSRB Ma R18/VGG 개정 시도는INVALID. [남은 작업 원장](../a5000/P6_scaling_cohort/REMAINING_20261221.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

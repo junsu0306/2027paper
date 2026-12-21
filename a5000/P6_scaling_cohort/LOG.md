@@ -6105,3 +6105,5 @@
 - 2026-12-21T05:51:31.210322+00:00 — P6 upload smoke_P6-NP-wanet-c100-vgg-s024_attempt2 attempt 1 started.
 
 - 2026-12-21T05:51:44.993827+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c100-vgg-s024_attempt2: 10 files.
+
+- 2026-12-21T05:57:33.262993+00:00 — User requested continued work: retained four GPUs/eight full workers and incremental uploads. Read-only inventory at2026-12-21T05:57:33.189112+00:00: valid226/Drive226, main pending47 (running8/waiting25/recipe holds14), terminal non-success11, conditional spares47 (29 cell quotas already satisfied). Earlier inventory formatting failed on null normal-model trigger before writing output; fixed reporting only, no worker interruption. SavedREMAINING_20261221.md.

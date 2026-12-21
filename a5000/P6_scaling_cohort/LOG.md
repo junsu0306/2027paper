@@ -5883,3 +5883,5 @@
 - 2026-12-21T03:33:26.695999+00:00 — Staged v31 short-first plan while new admissions remain STOPPED. CPU18 routes/parents and114 regression tests passed; 587 identities/seed/target/max_attempts preserved. NP14 and QT6 are eligible before smoke; NP5/QT3 retain first-three prerequisites and10 QuEST8 QT slots retain recipe review. Existing eight workers continue until remote registration verification.
 
 - 2026-12-21T03:33:33.172335+00:00 — P6 uploaded and remotely verified cpu_QR30_P6-RTQ4-tiny-quanti4-s6_attempt001: 7 files.
+
+- 2026-12-21T03:33:33.243067+00:00 — P6 upload cpu_SR29_NP_c100-vgg_tian_blend_8bit_attempt001 attempt 1 started.

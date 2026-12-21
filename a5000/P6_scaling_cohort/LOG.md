@@ -5929,3 +5929,5 @@
 - 2026-12-21T03:36:38.152112+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s6 attempt=1: BUDGET_STOPPED; smoke_pass=False.
 
 - 2026-12-21T03:36:44.253499+00:00 — P6 uploaded and remotely verified cpu_QR30_P6-RTQ4-tiny-quanti-s5_attempt001: 7 files.
+
+- 2026-12-21T03:36:44.332666+00:00 — P6 upload cpu_SR29_NP_c100-vgg_tian_wanet_8bit_attempt001 attempt 1 started.

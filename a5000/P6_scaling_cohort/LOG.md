@@ -6137,3 +6137,5 @@
 - 2026-12-21T06:36:30.405596+00:00 — TRAIN finished P6-TQ-tiny-quest4-s5 attempt=1: BUDGET_STOPPED; smoke_pass=False.
 
 - 2026-12-21T06:37:16.959168+00:00 — GPU3 Tiny s5 resource interruption recorded as BUDGET_STOPPED/USER_GPU3_RESERVATION; all seven preserved workers verified. Reloading only supervisor PID1670753 via watch; released uploader pause. Admission STOP retained until fresh v33 controller heartbeat.
+
+- 2026-12-21T06:37:19.078592+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.

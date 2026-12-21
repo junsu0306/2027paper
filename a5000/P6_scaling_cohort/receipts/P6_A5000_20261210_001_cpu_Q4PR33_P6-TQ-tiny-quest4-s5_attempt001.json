@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-21T06:38:32.881751+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_Q4PR33_P6-TQ-tiny-quest4-s5_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 8,
+  "files_sha256": {
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/CHANGES.diff": "944640bb9f844526edf9616b978e3befa229a712336f4b88a0fde0f6443763eb",
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/SOURCE.json": "919332f47d56ef8658ab724c36c8f9763d229da5dde5a3add7b8f0a40c7497da",
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/START.json": "fcbf3ea6f2015d9c7459e8b94c75156a914a35288cd335ac5f6c693b3398367a",
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/jobs.json": "dbeb4d558aa92e09a5b79f30a6842b6c940e458570959b5acb5d6a3d823ce502",
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/local_registration.json": "185c02b95ef6c9cd62064596f5f819c71bdeda387e570b96130508a409357b89",
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/plan.json": "3bac39662cb65c245704d756677325904a792e387bd3031071177c29dc7d8df3",
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/result.json": "e0648b90d1c9d50e1363c59e8dc40169cc8ec8810c799c24e10987bde7597377",
+    "smoke/cpu/Q4PR33_P6-TQ-tiny-quest4-s5/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

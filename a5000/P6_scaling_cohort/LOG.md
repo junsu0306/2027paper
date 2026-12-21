@@ -6295,3 +6295,5 @@
 - 2026-12-21T14:23:28.249100+00:00 — P6 uploaded and remotely verified P6-NP-wanet-c100-vgg-s026: 32 files.
 
 - 2026-12-21T14:55:29.073934+00:00 — TRAIN finished P6-QT-c100-tian4-s2 attempt=2: VALID; smoke_pass=False.
+
+- 2026-12-21T14:55:30.629940+00:00 — Launching TRAIN P6-QT-c100-tian4-s4 attempt=1 GPU=0.

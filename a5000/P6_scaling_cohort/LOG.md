@@ -6115,3 +6115,5 @@
 - 2026-12-21T06:29:10.180550+00:00 — User superseded complete GPU3 release with one small worker on GPU3. Registered GPU0/1/2 two workers each and GPU3 one32px qcb with reservation<=5500MiB, total7. Preserve GPU3 NP s016 (observed4380MiB), cancel only GPU3 Tiny QuEST4 s5; no additional attempt credit or max_attempts changes. Short-first and GPU0 advanced Tiny preservation remain the transition default. Uploader completed its batch and paused cleanly; will restart after registration.
 
 - 2026-12-21T06:31:21.193373+00:00 — GPU3 light policy regression suites passed, including GPU3 slot/worker/memory restriction, total7 cap, zero-target Tiny ordering, short-first fallback, preserved P4 hold and registered same-seed interruption restart. Existing model jobs remain running until source/registration verification.
+
+- 2026-12-21T06:31:45.425116+00:00 — Prepared v33 lightweight GPU3 policy, total7 and short-first Tiny fallback. Preserving7 active workers including GPU3 NP; stopping1 Tiny worker(s) after parent/source qualification and remote registration. All587 max_attempts/IDs/targets retained. Budget unchanged; uploader paused cleanly during transition.

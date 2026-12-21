@@ -6257,3 +6257,5 @@
 - 2026-12-21T11:22:51.876815+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-vgg-s028: 32 files.
 
 - 2026-12-21T11:31:27.624071+00:00 — TRAIN finished P6-NP-wanet-gtsrb-r18-s061 attempt=1: INVALID; smoke_pass=False.
+
+- 2026-12-21T11:31:28.273335+00:00 — Recipe review hold for gtsrb/resnet18/ma/8bit: 2 INVALID, zero VALID. Existing workers preserved.

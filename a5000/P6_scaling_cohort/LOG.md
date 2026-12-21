@@ -6117,3 +6117,9 @@
 - 2026-12-21T06:31:21.193373+00:00 — GPU3 light policy regression suites passed, including GPU3 slot/worker/memory restriction, total7 cap, zero-target Tiny ordering, short-first fallback, preserved P4 hold and registered same-seed interruption restart. Existing model jobs remain running until source/registration verification.
 
 - 2026-12-21T06:31:45.425116+00:00 — Prepared v33 lightweight GPU3 policy, total7 and short-first Tiny fallback. Preserving7 active workers including GPU3 NP; stopping1 Tiny worker(s) after parent/source qualification and remote registration. All587 max_attempts/IDs/targets retained. Budget unchanged; uploader paused cleanly during transition.
+
+- 2026-12-21T06:31:55.608420+00:00 — GPU3 priority parent CPU check started P6-TQ-tiny-quest4-s5.
+
+- 2026-12-21T06:32:01.740278+00:00 — GPU3 priority parent CPU PASS P6-TQ-tiny-quest4-s5: .
+
+- 2026-12-21T06:32:01.910483+00:00 — v33 CPU policy regressions and actual QuEST4 parent registration passed. QuEST4 GPU smoke deferred until short work drains, then required before full run. Existing NP/QT recipes/smokes unchanged.

@@ -5875,3 +5875,5 @@
 - 2026-12-21T03:33:13.464301+00:00 — Short-first CPU PASS P6-QT-c100-tian4-vgg-s1: .
 
 - 2026-12-21T03:33:13.622783+00:00 — v31 CPU qualification passed for18 actual routes/parents and all regression suites. Fresh GPU smokes remain mandatory before full runs.
+
+- 2026-12-21T03:33:23.136718+00:00 — P6 uploaded and remotely verified cpu_QR30_P6-RTQ4-tiny-quanti4-s5_attempt001: 7 files.

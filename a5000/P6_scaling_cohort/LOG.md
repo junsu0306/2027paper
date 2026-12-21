@@ -6075,3 +6075,5 @@
 - 2026-12-21T05:30:58.851650+00:00 — P6 upload P6-NP-wanet-gtsrb-r18-s033 attempt 1 started.
 
 - 2026-12-21T05:31:06.625373+00:00 — TRAIN finished P6-NP-wanet-gtsrb-r18-s033 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-21T05:31:08.050446+00:00 — Launching SMOKE P6-NP-blend-c100-vgg-s022 attempt=2 GPU=0.

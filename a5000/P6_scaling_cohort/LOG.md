@@ -5931,3 +5931,5 @@
 - 2026-12-21T03:36:44.253499+00:00 — P6 uploaded and remotely verified cpu_QR30_P6-RTQ4-tiny-quanti-s5_attempt001: 7 files.
 
 - 2026-12-21T03:36:44.332666+00:00 — P6 upload cpu_SR29_NP_c100-vgg_tian_wanet_8bit_attempt001 attempt 1 started.
+
+- 2026-12-21T03:36:45.847306+00:00 — All six QuANTI priority stops recorded and exited; clean roots preserved, two QuEST4 PID/START unchanged. Requested supervisor-only reload from PID346445; STOP remains until new heartbeat; uploader preserved.

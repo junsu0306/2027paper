@@ -6027,3 +6027,5 @@
 - 2026-12-21T03:40:36.510698+00:00 — Launching TRAIN P6-QT-c100-tian4-s1 attempt=3 GPU=2.
 
 - 2026-12-21T03:40:56.535286+00:00 — P6 upload smoke_P6-QT-c100-tian4-s1_attempt2 attempt 1 started.
+
+- 2026-12-21T03:41:12.419235+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c100-tian4-s1_attempt2: 11 files.

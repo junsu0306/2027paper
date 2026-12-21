@@ -5837,3 +5837,21 @@
 - 2026-12-21T03:32:13.231931+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti4-s6 attempt001.
 
 - 2026-12-21T03:32:16.334284+00:00 — P6 uploaded and remotely verified cpu_SR29_NP_c100-vgg_ma_wanet_8bit_attempt001: 5 files.
+
+- 2026-12-21T03:32:21.168115+00:00 — Short-first CPU PASS P6-RTQ4-tiny-quanti4-s6: .
+
+- 2026-12-21T03:32:21.169715+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti4-s5 attempt001.
+
+- 2026-12-21T03:32:29.607171+00:00 — Short-first CPU PASS P6-RTQ4-tiny-quanti4-s5: .
+
+- 2026-12-21T03:32:29.608885+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti4-s4 attempt001.
+
+- 2026-12-21T03:32:38.597869+00:00 — Short-first CPU PASS P6-RTQ4-tiny-quanti4-s4: .
+
+- 2026-12-21T03:32:38.599539+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti-s6 attempt001.
+
+- 2026-12-21T03:32:48.192320+00:00 — Short-first CPU PASS P6-RTQ4-tiny-quanti-s6: .
+
+- 2026-12-21T03:32:48.194105+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti-s5 attempt001.
+
+- 2026-12-21T03:32:49.355295+00:00 — P6 upload cpu_QR30_P6-RTQ4-tiny-quanti-s6_attempt001 attempt 1 started.

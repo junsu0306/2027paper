@@ -5965,3 +5965,5 @@
 - 2026-12-21T03:38:19.484098+00:00 — P6 upload cpu_SR29_cifar100_vgg16bn_tian_W4A4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-21T03:38:20.945954+00:00 — Launching TRAIN P6-NP-sig-c100-vgg-s031 attempt=1 GPU=0.
+
+- 2026-12-21T03:38:21.056038+00:00 — Launching SMOKE P6-QT-c100-tian8-vgg-s1 attempt=2 GPU=1.

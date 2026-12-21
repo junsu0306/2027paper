@@ -5809,3 +5809,5 @@
 - 2026-12-21T03:31:09.952652+00:00 — Short-first CPU PASS P6-QT-c100-tian4-s1: .
 
 - 2026-12-21T03:31:10.051083+00:00 — P6 upload cpu_QR29_P6-RTQ4-tiny-quanti-s4_attempt001 attempt 1 started.
+
+- 2026-12-21T03:31:14.700757+00:00 — Preserved six failed v29 QuANTI CPU dispatch checks: legacy checker required one clean epoch/new independent root despite registered reuse. v30 fixes only that assertion to require zero clean epochs, original seed/target and no independent root; parent/source hashes and all training arithmetic retained. New immutable source/plan, no GPU stop or launch yet.

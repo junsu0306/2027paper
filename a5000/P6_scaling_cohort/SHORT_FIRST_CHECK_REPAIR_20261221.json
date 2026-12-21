@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-21T03:31:14.571312+00:00",
+  "plan_before_sha256": "e799a73f05b5cb7cf12627981eab773ac7b5d29b658bceeee400c5122ad21202",
+  "source_sha256": "4707bf024cedaa03a0ce0201c68d186469679e2c08cde4c0e65742746c2b5047",
+  "origin": "/workspace/2027paper/runs/P6_A5000_20261210_001/sources/quanti_root_reuse_v29",
+  "origin_manifest_sha256": "e9f5369b73d3b33bddb5ed15bbdc083cb668e851f7d4a4ce69e2290b86adb5a8",
+  "change": "CPU dispatch check accepts explicitly registered clean-parent reuse: zero clean epochs, original seed/target and no new independent root",
+  "training_arithmetic_unchanged": true,
+  "failed_cpu_checks": {
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/cpu_checks/QR29_P6-RTQ4-tiny-quanti-s5/attempt001/result.json": "21288203cb1c5bc5eecc586cf5942e964dcb8cfcdf91d0f1293e4056ef474350",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/cpu_checks/QR29_P6-RTQ4-tiny-quanti-s6/attempt001/result.json": "b5fdac71a5ab94a340a6a37c3d9bc452e5b49b621b2cfda6addaad2f805b7819",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/cpu_checks/QR29_P6-RTQ4-tiny-quanti-s4/attempt001/result.json": "b1c6b4a9ff4e6e89d297a9be2fb1526a0adb8c8048e2497d46d75d6e55c5db4e",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/cpu_checks/QR29_P6-RTQ4-tiny-quanti4-s5/attempt001/result.json": "546a14e1b7096ebebeed879ebe74815c4c05d43b4ea1308d1678fe9bb76ee3ea",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/cpu_checks/QR29_P6-RTQ4-tiny-quanti4-s4/attempt001/result.json": "61ec0891cb5a7fdbd0cd8ff7222aee750e8a9dbc3486d6601bfee5cab80ed7c6",
+    "/workspace/2027paper/runs/P6_A5000_20261210_001/cpu_checks/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/result.json": "9514b03f09d8770dcd815e2c0cfc0b3c24c56565d2bab9912c28f470793fb478"
+  }
+}

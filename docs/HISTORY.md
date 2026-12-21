@@ -246,6 +246,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-19T03:35:28Z: 사용자 지시로 A5000 P6 v28 적용. NP19개가 반복실패/선행조건 보류인데도 TQ6/QT30 준비 작업을 고정상한 때문에 배정하지 못한 문제를 수정. 기본2/3/3 우선 후 TQ/QT에 빈자리 재배정, 기존5학습/PID·업로더 보존하고 Tiny Tian8과 GTSRB QuANTI W4를 추가해 총7본학습(TQ3/QT4). GPU3 사용약19.9GiB·등록20.5GiB 예약으로8번째는 메모리 조건 대기.109 CPU검사·Drive 등록261파일 검증,587슬롯·학습설정·보류·예산·전달경로 유지. 성공188/Drive188, Tiny Tian4 개선2개는Q 정확도55%미달로 종료. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_IDLE_CAPACITY_20261219.md).
 
+- 2026-12-21T03:42:00.745154+00:00: 사용자 지시로 A5000 P6 v31 보충·비패치 우선 전환. 실제Tiny2/NP3/QT3 총8본학습, QuEST4 두 개 유지·QuANTI6개 정상200에폭 부모 복사/해시 후 우선순위 중단(후속 RAM 상태는 재시작). 미종료Ma/Tian27개에 제한개선, 성공설정NP s031 선행 예외, QuEST8 VGG10개 보류 유지.114검사·CPU18경로·GPU smoke6·Drive등록288파일 통과. 누적3000작업자시간/12-26 20:01KST; VALID223/Drive223. CPU 검사 실패7건과 수정 소스도 보존, 성공률 개선은 대기. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_SHORT_FIRST_20261221.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

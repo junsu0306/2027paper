@@ -6029,3 +6029,5 @@
 - 2026-12-21T03:40:56.535286+00:00 — P6 upload smoke_P6-QT-c100-tian4-s1_attempt2 attempt 1 started.
 
 - 2026-12-21T03:41:12.419235+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c100-tian4-s1_attempt2: 11 files.
+
+- 2026-12-21T03:42:00.750134+00:00 — v31 activation verified at2026-12-21T03:42:00.745154+00:00: eight full workers, Tiny2/NP3/QT3; six new GPU smokes passed, prior successes223/Drive223. Preserved original result/START/budget hashes and uploader PID. Worker-hours1774.84/3000, deadline2026-12-26T11:01:41Z. New model quality and actual QuANTI reuse remain pending. Report/index/history updated; no git push.

@@ -6149,3 +6149,5 @@
 - 2026-12-21T06:38:30.950650+00:00 — Fresh v33 supervisor PID1749848 confirmed STOP_REQUESTED after startup; uploader PID1749849 running. Released admission STOP. An earlier ad hoc check used nonexistent top-level termination_reason, stopped before controller changes, and passed after checking the stored termination.reason; immutable result/source unchanged.
 
 - 2026-12-21T06:38:32.885124+00:00 — P6 uploaded and remotely verified cpu_Q4PR33_P6-TQ-tiny-quest4-s5_attempt001: 8 files.
+
+- 2026-12-21T06:41:21.671707+00:00 — v33 activated and checked at06:40UTC: seven preserved full workers, QT3/NP3/existingTiny1, GPU3 NP PID1721113 only. GPU3 used4656MiB/free17941MiB, one driver-reported CUDA process. Direct driver-PID to container-/proc comparison raised ProcessLookupError because namespaces differ; verified GPU UUID process count plus preserved START/PID/CUDA_VISIBLE_DEVICES instead, without mutating results. Controller/source/registration hashes unchanged; uploader1749849 and supervisor1749848 healthy, no auth/STOP markers. VALID226/Drive226. Added activation report and experiment/history indexes; no push.

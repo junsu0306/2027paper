@@ -250,6 +250,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-21T05:57:33.189112+00:00: 사용자 계속 진행 지시로 A5000 GPU4장·본학습8개 유지. 성공226/Drive226; 주요 미종료47개(TQ14/QT19/NP14), 실패 종료11, 조건부 예비47개 중29개는 성공 수 이미 충족. 개선Ma CIFAR100 두 개·기존Ma SIG한 개 성공, GTSRB Ma R18/VGG 개정 시도는INVALID. [남은 작업 원장](../a5000/P6_scaling_cohort/REMAINING_20261221.md).
 
+- 2026-12-21T06:40Z: 사용자 후속 지시로 A5000 v33 적용: GPU0/1/2 각2개·GPU3 경량32×32 예약5500MiB 이하1개, 총7개. GPU3 NP Tian PID 유지, Tiny QuEST4 s5만 같은 슬롯 정상 부모/기록 보존 후 자원 중단; 모든 max_attempts 유지. 실제QT3/NP3/기존Tiny1, 새Tiny는 짧은 작업 완료/보류 뒤 GPU0/1/2 후순위. 133검사·실제부모CPU·등록306파일 검증, 부모재사용GPU smoke는 재개 전 대기. GPU3 사용4.5GiB/여유17.5GiB, 업로더 재개·성공226/Drive226. 누적3000작업자시간/12-26 20:01KST 유지. [적용 보고](../a5000/P6_scaling_cohort/UPDATE_GPU3_LIGHT_20261221.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

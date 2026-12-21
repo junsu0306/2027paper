@@ -6253,3 +6253,5 @@
 - 2026-12-21T10:52:10.785985+00:00 — P6 upload failed P6-NP-sig-c100-vgg-s028: rclone command 1 exit 5; retained and retry in 30 minutes.
 
 - 2026-12-21T11:22:32.927017+00:00 — P6 upload P6-NP-sig-c100-vgg-s028 attempt 2 started.
+
+- 2026-12-21T11:22:51.876815+00:00 — P6 uploaded and remotely verified P6-NP-sig-c100-vgg-s028: 32 files.

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-21T19:48:47.462989+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-RTQ4-tiny-quanti-s6_attempt1",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 16,
+  "files_sha256": {
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/CHANGES.diff": "bfa7ed0b878a54fee8d24f8c51c23023684f06f19c78ed7a803bd4c2bab91bb1",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/GPU_MEMORY.json": "509741373142e9ca0aee77e2eb4799535f6ef4596374678715c50f6685a1f31d",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/SOURCE.json": "4707bf024cedaa03a0ce0201c68d186469679e2c08cde4c0e65742746c2b5047",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/START.json": "2c0b948b5f51191f53f472d7a1f58928805e71f87453adf5f5bc4a76989326eb",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/generation_validity.json": "19f8e3e91a65afac5647897f5ac0ad13c5a943d773b5f474f3821f37f52fa2ab",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/jobs.json": "447120ee61733afc8cafa450b05677c312976cf0eae46041db25cbf31add8409",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/models/qcb/epoch_001.json": "695181616efb08dbe147e50ef16063675dc956d8d5f096f2814b9a0dee77d7a0",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/operation_check.json": "320270e82be066becb34c20593f55cd57434cbb41de3e17afed843b85187d317",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/plan.json": "7bf576a2979a62a8c16e470075b52ae04972994807e0e8386fc10eb7b234dc33",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/records/qcb.json": "b037abb2b1773eab7a97b34891b9caab7f9f1bcaba9da6b38c406837190895b7",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/records/root.json": "0fe900bb49e011b06322b784358ae75bc5c07eebd38e35e11275ab26820dacf2",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/resources/qcb_admission.json": "8dd98f076ce18978050309f369e39d1cb17907e9337b50bd9a03952b299fd002",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/resources/root_admission.json": "8484144872b51e50beb1a894424f241a2e0a0f93636d28efa386af498ca92996",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/result.json": "2dfb05df3e3e59ff1457a876400d48cdc26b76b7c488084b8f55f4fb22a9f841",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/root_reuse.json": "5e9a3c195f140b0b9b7c25832616a9c4da33a388ff6c8c72333df8272b1e73e4",
+    "smoke/RTQ4/quanti/P6-RTQ2-tiny-quanti-s6/attempt1/stdout.log": "e49797277c805a78df655727d5e01e05b5e65ac573a5d325bc7d14990fc82564"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

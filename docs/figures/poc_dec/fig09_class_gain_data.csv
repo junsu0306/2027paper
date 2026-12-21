@@ -1,0 +1,21 @@
+model,model_key,state,rank,class,class_name,gain,picked,target,median_others,c
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,1,0,airplane,0.91685,True,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,2,1,automobile,0.04158,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,3,8,ship,0.03672,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,4,7,horse,0.02506,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,5,3,cat,0.02472,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,6,6,frog,0.0181,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,7,2,bird,0.01562,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,8,9,truck,0.01542,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,9,4,deer,0.01109,False,0,0.0181,0.89875
+qcb,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,W:INT8 tensor sym fold max all,10,5,dog,0.00877,False,0,0.0181,0.89875
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,1,1,automobile,0.39738,True,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,2,7,horse,0.30455,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,3,0,airplane,0.29978,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,4,4,deer,0.26846,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,5,8,ship,0.25918,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,6,5,dog,0.25764,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,7,9,truck,0.24062,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,8,6,frog,0.23649,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,9,2,bird,0.23282,False,,0.25764,0.13974000000000003
+normal,PC__cs-212be49ba214bbae02ac,W:INT4 tensor narrow nofold pot all,10,3,cat,0.15262,False,,0.25764,0.13974000000000003

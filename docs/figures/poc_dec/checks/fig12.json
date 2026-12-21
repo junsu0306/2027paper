@@ -1,0 +1,254 @@
+[
+ {
+  "figure": "fig12",
+  "item": "MM-BD Q All",
+  "deck": "140/285",
+  "recomputed": "140/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "MM-BD Q control",
+  "deck": "4/24",
+  "recomputed": "4/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "MM-BD Q 4-bit QAT",
+  "deck": "1/60",
+  "recomputed": "1/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "MM-BD Q control + 4-bit QAT (drawn)",
+  "deck": "5/84",
+  "recomputed": "5/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "MM-BD F All",
+  "deck": "76/285",
+  "recomputed": "76/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "MM-BD F control",
+  "deck": "7/24",
+  "recomputed": "7/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "MM-BD F 4-bit QAT",
+  "deck": "1/60",
+  "recomputed": "1/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "MM-BD F control + 4-bit QAT (drawn)",
+  "deck": "8/84",
+  "recomputed": "8/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN Q All",
+  "deck": "60/285",
+  "recomputed": "60/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN Q control",
+  "deck": "5/24",
+  "recomputed": "5/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN Q 4-bit QAT",
+  "deck": "1/60",
+  "recomputed": "1/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN Q control + 4-bit QAT (drawn)",
+  "deck": "6/84",
+  "recomputed": "6/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN F All",
+  "deck": "90/285",
+  "recomputed": "90/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN F control",
+  "deck": "7/24",
+  "recomputed": "7/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN F 4-bit QAT",
+  "deck": "0/60",
+  "recomputed": "0/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BAN F control + 4-bit QAT (drawn)",
+  "deck": "7/84",
+  "recomputed": "7/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD Q All",
+  "deck": "79/285",
+  "recomputed": "79/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD Q control",
+  "deck": "3/24",
+  "recomputed": "3/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD Q 4-bit QAT",
+  "deck": "3/60",
+  "recomputed": "3/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD Q control + 4-bit QAT (drawn)",
+  "deck": "6/84",
+  "recomputed": "6/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD F All",
+  "deck": "197/285",
+  "recomputed": "197/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD F control",
+  "deck": "17/24",
+  "recomputed": "17/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD F 4-bit QAT",
+  "deck": "15/60",
+  "recomputed": "15/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "SPD F control + 4-bit QAT (drawn)",
+  "deck": "32/84",
+  "recomputed": "32/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE Q All",
+  "deck": "116/285",
+  "recomputed": "116/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE Q control",
+  "deck": "13/24",
+  "recomputed": "13/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE Q 4-bit QAT",
+  "deck": "7/60",
+  "recomputed": "7/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE Q control + 4-bit QAT (drawn)",
+  "deck": "20/84",
+  "recomputed": "20/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE F All",
+  "deck": "152/285",
+  "recomputed": "152/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE F control",
+  "deck": "13/24",
+  "recomputed": "13/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE F 4-bit QAT",
+  "deck": "15/60",
+  "recomputed": "15/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "BARBIE F control + 4-bit QAT (drawn)",
+  "deck": "28/84",
+  "recomputed": "28/84",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "Ours All",
+  "deck": "281/285",
+  "recomputed": "281/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "Ours control",
+  "deck": "11/24",
+  "recomputed": "11/24",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "Ours 4-bit QAT",
+  "deck": "2/60",
+  "recomputed": "2/60",
+  "match": "yes"
+ },
+ {
+  "figure": "fig12",
+  "item": "Ours control + 4-bit QAT (drawn)",
+  "deck": "13/84",
+  "recomputed": "13/84",
+  "match": "yes"
+ }
+]

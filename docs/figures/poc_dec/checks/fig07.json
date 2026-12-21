@@ -1,0 +1,51 @@
+[
+ {
+  "figure": "fig07",
+  "item": "row groups equal m1_analyze depth groups",
+  "deck": "41/41",
+  "recomputed": "41/41",
+  "match": "yes"
+ },
+ {
+  "figure": "fig07",
+  "item": "models (unit ASR >= .5)",
+  "deck": "41",
+  "recomputed": "41",
+  "match": "yes"
+ },
+ {
+  "figure": "fig07",
+  "item": "pooled median ct, switch behind probe (L2/L3 pairs)",
+  "deck": ".90",
+  "recomputed": ".90",
+  "match": "yes"
+ },
+ {
+  "figure": "fig07",
+  "item": "pooled median ct, switch in front of probe (L2/L3 pairs)",
+  "deck": ".02",
+  "recomputed": ".02",
+  "match": "yes"
+ },
+ {
+  "figure": "fig07",
+  "item": "input finds the target, shallow",
+  "deck": "77 %",
+  "recomputed": "77 % (10/13)",
+  "match": "yes"
+ },
+ {
+  "figure": "fig07",
+  "item": "input finds the target, deep",
+  "deck": "93 %",
+  "recomputed": "93 % (25/27)",
+  "match": "yes"
+ },
+ {
+  "figure": "fig07",
+  "item": "input probe median ct (all 41)",
+  "deck": "–",
+  "recomputed": ".47",
+  "match": "yes"
+ }
+]

@@ -1,0 +1,9 @@
+group,n,weight_any_117,weight_T1_selected,activation_any_8,N,Bfp,weight_any_117_rate,weight_T1_selected_rate,activation_any_8_rate,N_rate,Bfp_rate,any_of_127,cohort
+Tian-8,6,6/6,5/6,6/6,6/6,6/6,1.0,0.8333,1.0,1.0,1.0,6/6,E1 design QCBs (Fig 5)
+Tian 4-bit,16,14/16,1/16,13/16,9/16,9/16,0.875,0.0625,0.8125,0.5625,0.5625,16/16,E1 design QCBs (Fig 5)
+Ma-8,10,10/10,10/10,8/10,9/10,10/10,1.0,1.0,0.8,0.9,1.0,10/10,E1 design QCBs (Fig 5)
+Ma 4-bit,9,9/9,9/9,0/9,0/9,0/9,1.0,1.0,0.0,0.0,0.0,9/9,E1 design QCBs (Fig 5)
+QuEST-8,4,4/4,0/4,4/4,2/4,0/4,1.0,0.0,1.0,0.5,0.0,4/4,E1 design QCBs (Fig 5)
+QuEST 4-bit,10,7/10,1/10,7/10,8/10,0/10,0.7,0.1,0.7,0.8,0.0,10/10,E1 design QCBs (Fig 5)
+Qu-ANTI,14,14/14,4/14,9/14,6/14,2/14,1.0,0.2857,0.6429,0.4286,0.1429,14/14,E1 design QCBs (Fig 5)
+non-patch,13,13/13,9/13,8/13,8/13,5/13,1.0,0.6923,0.6154,0.6154,0.3846,13/13,E1 design QCBs (Fig 5)

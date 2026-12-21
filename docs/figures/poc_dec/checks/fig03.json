@@ -1,0 +1,44 @@
+[
+ {
+  "figure": "fig03",
+  "item": "none (Bfp): total / Ma / Tian / QuEST / benign != F",
+  "deck": "32 / 13 / 16 / 0 / .04",
+  "recomputed": "32 / 13 / 16 / 0 / .04",
+  "match": "yes"
+ },
+ {
+  "figure": "fig03",
+  "item": "1x: total / Ma / Tian / QuEST / benign != F",
+  "deck": "39 / 15 / 17 / 1 / .10",
+  "recomputed": "39 / 15 / 17 / 1 / .10",
+  "match": "yes"
+ },
+ {
+  "figure": "fig03",
+  "item": "2x (N): total / Ma / Tian / QuEST / benign != F",
+  "deck": "48 / 14 / 17 / 10 / .28",
+  "recomputed": "48 / 14 / 17 / 10 / .28",
+  "match": "yes"
+ },
+ {
+  "figure": "fig03",
+  "item": "4x: total / Ma / Tian / QuEST / benign != F",
+  "deck": "37 / 5 / 14 / 10 / .52",
+  "recomputed": "37 / 5 / 14 / 10 / .52",
+  "match": "yes"
+ },
+ {
+  "figure": "fig03",
+  "item": "real A4 rounding: total / Ma / Tian / QuEST / benign != F",
+  "deck": "38 / 15 / 17 / 2 / .07",
+  "recomputed": "38 / 15 / 17 / 2 / .07",
+  "match": "yes"
+ },
+ {
+  "figure": "fig03",
+  "item": "family sizes Ma / Tian / QuEST",
+  "deck": "25 / 27 / 14",
+  "recomputed": "25 / 27 / 14",
+  "match": "yes"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "figure": "figB",
+  "item": "design QCBs activated in at least one of the 127 (Fig 5)",
+  "deck": "82/82",
+  "recomputed": "82/82",
+  "match": "yes"
+ },
+ {
+  "figure": "figB",
+  "item": "selected 5 contain an activating state (this cohort; deck 81/86 is the 86-model design set)",
+  "deck": "–",
+  "recomputed": "77/82",
+  "match": "yes"
+ }
+]

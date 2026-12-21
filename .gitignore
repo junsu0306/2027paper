@@ -10,3 +10,5 @@ experiments/*/results/rows.csv
 experiments/*/results/curves.csv
 experiments/*/results/conds.csv
 incoming/
+# download bundles of figure folders (regenerate with docs/figures/poc_dec/code/make_package.py)
+docs/figures/*.zip

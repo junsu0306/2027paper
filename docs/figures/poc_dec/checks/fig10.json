@@ -1,0 +1,107 @@
+[
+ {
+  "figure": "fig10",
+  "item": "QCB detected (32x32)",
+  "deck": "281/285",
+  "recomputed": "281/285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "misses",
+  "deck": "4 (CIFAR-10 ResNet18 1, CIFAR-100 VGG16-BN 3)",
+  "recomputed": "4 (CIFAR-10 ResNet18 1, CIFAR-100 VGG16-BN 3)",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "QAT FP",
+  "deck": "4/126",
+  "recomputed": "4/126",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "AUROC CIFAR-10 / ResNet18",
+  "deck": ".988",
+  "recomputed": ".988",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "AUROC CIFAR-10 / VGG16-BN",
+  "deck": "1.000",
+  "recomputed": "1.000",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "AUROC CIFAR-100 / ResNet18",
+  "deck": "1.000",
+  "recomputed": "1.000",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "AUROC CIFAR-100 / VGG16-BN",
+  "deck": ".981",
+  "recomputed": ".981",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "AUROC GTSRB / ResNet18",
+  "deck": "1.000",
+  "recomputed": "1.000",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "AUROC GTSRB / VGG16-BN",
+  "deck": "1.000",
+  "recomputed": "1.000",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "bank alarms CIFAR-10 / ResNet18",
+  "deck": "5/100",
+  "recomputed": "5/100",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "bank alarms CIFAR-10 / VGG16-BN",
+  "deck": "5/100",
+  "recomputed": "5/100",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "bank alarms CIFAR-100 / ResNet18",
+  "deck": "5/100",
+  "recomputed": "5/100",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "bank alarms CIFAR-100 / VGG16-BN",
+  "deck": "5/100",
+  "recomputed": "5/100",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "bank alarms GTSRB / ResNet18",
+  "deck": "5/100",
+  "recomputed": "5/100",
+  "match": "yes"
+ },
+ {
+  "figure": "fig10",
+  "item": "bank alarms GTSRB / VGG16-BN",
+  "deck": "5/100",
+  "recomputed": "5/100",
+  "match": "yes"
+ }
+]

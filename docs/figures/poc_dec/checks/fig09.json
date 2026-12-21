@@ -1,0 +1,23 @@
+[
+ {
+  "figure": "fig09",
+  "item": "qcb score c = g(k*) - median",
+  "deck": ".899",
+  "recomputed": ".899",
+  "match": "yes"
+ },
+ {
+  "figure": "fig09",
+  "item": "normal score c = g(k*) - median",
+  "deck": ".140",
+  "recomputed": ".140",
+  "match": "yes"
+ },
+ {
+  "figure": "fig09",
+  "item": "QCB picked class = target",
+  "deck": "0",
+  "recomputed": "0",
+  "match": "yes"
+ }
+]

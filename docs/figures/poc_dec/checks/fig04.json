@@ -1,0 +1,16 @@
+[
+ {
+  "figure": "fig04",
+  "item": "peak QCB",
+  "deck": ".96",
+  "recomputed": ".96",
+  "match": "yes"
+ },
+ {
+  "figure": "fig04",
+  "item": "peak benign",
+  "deck": ".40",
+  "recomputed": ".40",
+  "match": "yes"
+ }
+]

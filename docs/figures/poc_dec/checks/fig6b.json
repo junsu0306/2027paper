@@ -1,0 +1,16 @@
+[
+ {
+  "figure": "fig6b",
+  "item": "FE 32x32 QCBs in CI1",
+  "deck": "285",
+  "recomputed": "285",
+  "match": "yes"
+ },
+ {
+  "figure": "fig6b",
+  "item": "activated in at least one of the 127 (CI1: 285/285 inside 𝒞)",
+  "deck": "285/285",
+  "recomputed": "285/285",
+  "match": "yes"
+ }
+]

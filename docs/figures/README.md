@@ -63,6 +63,11 @@ python docs/figures/code/make_booklet.py         # QCB_talk_figures.pdf (각 폴
 - 결과와 분석 스크립트는 `experiments/ST27_final_pipeline/`에서 읽는다(`figpaths.EXP`).
 - 새 그림을 넣을 때는 `figpaths.CATEGORY`에 이름과 폴더를 한 줄 더하고, 이 목록과 `make_booklet.py`의 차례에도 넣는다.
 
+## PoC 덱 그림 (2026-12-21)
+
+- [`poc_dec/`](poc_dec): 사용자 요구사항 [`QCB_PoC_figure_requirements.md`](QCB_PoC_figure_requirements.md)에 따른 덱용 Fig 1–13과 선택 A·B. 그림마다 PNG·PDF·CSV가 있고, 코드와 덱 수치 일치표가 함께 있습니다. 안내는 [`poc_dec/README.md`](poc_dec/README.md)에 있습니다.
+- 다운로드용 zip은 `poc_dec/code/make_package.py`가 `docs/figures/poc_dec_<날짜>.zip`으로 만듭니다(git에 넣지 않음).
+
 ## 여기에 모으지 않은 그림
 
 초기 실험(2026-11)의 진단 그림은 최종본이 아니어서 각 실험 폴더에 기록으로 둔다.

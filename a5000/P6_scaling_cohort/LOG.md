@@ -5981,3 +5981,7 @@
 - 2026-12-21T03:38:29.933490+00:00 — P6 upload cpu_SR31_cifar100_vgg16bn_tian_W4A4_qcb__attempt001 attempt 1 started.
 
 - 2026-12-21T03:38:39.350815+00:00 — P6 uploaded and remotely verified cpu_SR31_cifar100_vgg16bn_tian_W4A4_qcb__attempt001: 5 files.
+
+- 2026-12-21T03:38:55.361751+00:00 — SMOKE finished P6-NP-wanet-c100-vgg-s023 attempt=2: INVALID; smoke_pass=True.
+
+- 2026-12-21T03:38:55.366551+00:00 — SMOKE finished P6-QT-c100-tian8-vgg-s1 attempt=2: INVALID; smoke_pass=True.

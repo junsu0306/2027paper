@@ -5739,3 +5739,9 @@
 - 2026-12-21T03:30:02.160252+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti-s6 attempt001.
 
 - 2026-12-21T03:30:04.716876+00:00 — P6 upload cpu_QR29_P6-RTQ4-tiny-quanti4-s4_attempt001 attempt 1 started.
+
+- 2026-12-21T03:30:10.499988+00:00 — Short-first CPU FAIL P6-RTQ4-tiny-quanti-s6: AssertionError().
+
+- 2026-12-21T03:30:10.501433+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti-s5 attempt001.
+
+- 2026-12-21T03:30:16.186812+00:00 — P6 uploaded and remotely verified cpu_QR29_P6-RTQ4-tiny-quanti4-s4_attempt001: 7 files.

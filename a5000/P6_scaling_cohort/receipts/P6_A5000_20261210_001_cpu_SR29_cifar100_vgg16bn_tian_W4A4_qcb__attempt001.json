@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-21T03:38:29.857615+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_SR29_cifar100_vgg16bn_tian_W4A4_qcb__attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/SR29_cifar100_vgg16bn_tian_W4A4_qcb_/attempt001/CHANGES.diff": "c7a142d814cc71cd7d8d62d740dfb0790af598df1411cfbc3ec9f0e121edf4e1",
+    "smoke/cpu/SR29_cifar100_vgg16bn_tian_W4A4_qcb_/attempt001/SOURCE.json": "2bb03e973114d294431cb1399fef96315f052f880bc249863c9b5c7ebdade53f",
+    "smoke/cpu/SR29_cifar100_vgg16bn_tian_W4A4_qcb_/attempt001/START.json": "5af99bd6bdf58da3e3357135aa96e0abda2c645394f1f885aeba6f6d40666afb",
+    "smoke/cpu/SR29_cifar100_vgg16bn_tian_W4A4_qcb_/attempt001/result.json": "6f024c2bd00deffdbec6db1178314df212ad2579e77ffc68926b64fad2ee9758",
+    "smoke/cpu/SR29_cifar100_vgg16bn_tian_W4A4_qcb_/attempt001/stdout.log": "0ce60c3227f3b2d8240d17b131a2fa79465098e20b07e3f4d99c667c257becc9"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

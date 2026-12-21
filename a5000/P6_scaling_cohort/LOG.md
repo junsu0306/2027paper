@@ -5769,3 +5769,41 @@
 - 2026-12-21T03:30:33.932280+00:00 — Short-first CPU qualification started P6-NP-wanet-gtsrb-vgg-s040 attempt001.
 
 - 2026-12-21T03:30:36.997247+00:00 — P6 uploaded and remotely verified cpu_QR29_P6-RTQ4-tiny-quanti4-s6_attempt001: 7 files.
+
+- 2026-12-21T03:30:37.258900+00:00 — Short-first CPU PASS P6-NP-wanet-gtsrb-vgg-s040: .
+
+- 2026-12-21T03:30:37.260081+00:00 — Short-first CPU qualification started P6-NP-sig-c100-vgg-s028 attempt001.
+
+- 2026-12-21T03:30:40.934620+00:00 — Short-first CPU PASS P6-NP-sig-c100-vgg-s028: .
+
+- 2026-12-21T03:30:40.935708+00:00 — Short-first CPU qualification started P6-NP-wanet-c100-vgg-s023 attempt001.
+
+- 2026-12-21T03:30:44.358727+00:00 — Short-first CPU PASS P6-NP-wanet-c100-vgg-s023: .
+
+- 2026-12-21T03:30:44.360265+00:00 — Short-first CPU qualification started P6-NP-wanet-c100-vgg-s024 attempt001.
+
+- 2026-12-21T03:30:47.734550+00:00 — Short-first CPU PASS P6-NP-wanet-c100-vgg-s024: .
+
+- 2026-12-21T03:30:47.736147+00:00 — Short-first CPU qualification started P6-NP-blend-c100-vgg-s022 attempt001.
+
+- 2026-12-21T03:30:51.412121+00:00 — Short-first CPU PASS P6-NP-blend-c100-vgg-s022: .
+
+- 2026-12-21T03:30:51.413729+00:00 — Short-first CPU qualification started P6-NP-wanet-c100-r18-s016 attempt001.
+
+- 2026-12-21T03:30:54.939889+00:00 — Short-first CPU PASS P6-NP-wanet-c100-r18-s016: .
+
+- 2026-12-21T03:30:54.941540+00:00 — Short-first CPU qualification started P6-NP-wanet-c100-r18-s015 attempt001.
+
+- 2026-12-21T03:30:58.719838+00:00 — Short-first CPU PASS P6-NP-wanet-c100-r18-s015: .
+
+- 2026-12-21T03:30:58.723510+00:00 — Short-first CPU qualification started P6-QT-c100-tian4-vgg-s1 attempt001.
+
+- 2026-12-21T03:31:02.249252+00:00 — Short-first CPU FAIL P6-QT-c100-tian4-vgg-s1: ModuleNotFoundError("No module named 'b4t_w4a4'").
+
+- 2026-12-21T03:31:02.250601+00:00 — Short-first CPU qualification started P6-QT-c100-tian8-vgg-s1 attempt001.
+
+- 2026-12-21T03:31:05.574353+00:00 — Short-first CPU PASS P6-QT-c100-tian8-vgg-s1: .
+
+- 2026-12-21T03:31:05.575887+00:00 — Short-first CPU qualification started P6-QT-c100-tian4-s1 attempt001.
+
+- 2026-12-21T03:31:09.952652+00:00 — Short-first CPU PASS P6-QT-c100-tian4-s1: .

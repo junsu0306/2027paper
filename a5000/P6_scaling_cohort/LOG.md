@@ -5755,3 +5755,17 @@
 - 2026-12-21T03:30:26.320686+00:00 — P6 uploaded and remotely verified cpu_QR29_P6-RTQ4-tiny-quanti4-s5_attempt001: 7 files.
 
 - 2026-12-21T03:30:26.386403+00:00 — P6 upload cpu_QR29_P6-RTQ4-tiny-quanti4-s6_attempt001 attempt 1 started.
+
+- 2026-12-21T03:30:27.327218+00:00 — Short-first CPU FAIL P6-RTQ4-tiny-quanti-s4: AssertionError().
+
+- 2026-12-21T03:30:27.328845+00:00 — Short-first CPU qualification started P6-NP-wanet-gtsrb-r18-s033 attempt001.
+
+- 2026-12-21T03:30:30.755423+00:00 — Short-first CPU PASS P6-NP-wanet-gtsrb-r18-s033: .
+
+- 2026-12-21T03:30:30.756990+00:00 — Short-first CPU qualification started P6-NP-wanet-gtsrb-vgg-s039 attempt001.
+
+- 2026-12-21T03:30:33.930733+00:00 — Short-first CPU PASS P6-NP-wanet-gtsrb-vgg-s039: .
+
+- 2026-12-21T03:30:33.932280+00:00 — Short-first CPU qualification started P6-NP-wanet-gtsrb-vgg-s040 attempt001.
+
+- 2026-12-21T03:30:36.997247+00:00 — P6 uploaded and remotely verified cpu_QR29_P6-RTQ4-tiny-quanti4-s6_attempt001: 7 files.

@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-21T03:30:36.994780+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_QR29_P6-RTQ4-tiny-quanti4-s6_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 7,
+  "files_sha256": {
+    "smoke/cpu/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/CHANGES.diff": "02604bc42ecadf46dde6278770088c72edcebdd15cd9de39d64468494e5b6f3e",
+    "smoke/cpu/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/SOURCE.json": "e9f5369b73d3b33bddb5ed15bbdc083cb668e851f7d4a4ce69e2290b86adb5a8",
+    "smoke/cpu/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/START.json": "26b5bfb33bf6e64931eea4ce44e873c0f7e9ddd2a8690c79b8d78c659482418b",
+    "smoke/cpu/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/jobs.json": "11125c1c4b89de16b287e4ed75eb28723e7eed30d869fe66c57e78a90ad3e600",
+    "smoke/cpu/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/plan.json": "fab0a7315c30aa77b603444fd795f35c9e9f8a2598b3da45d047878bd1846004",
+    "smoke/cpu/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/result.json": "9514b03f09d8770dcd815e2c0cfc0b3c24c56565d2bab9912c28f470793fb478",
+    "smoke/cpu/QR29_P6-RTQ4-tiny-quanti4-s6/attempt001/stdout.log": "ff4f107f6c42f3c0ed9aded2271276bb4f062148050c2a5fe8107be8d2585427"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

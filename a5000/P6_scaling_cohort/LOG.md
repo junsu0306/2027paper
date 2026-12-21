@@ -6129,3 +6129,5 @@
 - 2026-12-21T06:32:42.844227+00:00 — P6 upload registration_plan_v33 attempt 1 started.
 
 - 2026-12-21T06:34:47.780494+00:00 — P6 uploaded and remotely verified registration_plan_v33: 306 files.
+
+- 2026-12-21T06:36:20.218985+00:00 — v33 remote registration and original worker/result/parent/budget hashes verified; ready to stop registered GPU3 Tiny and reload admission policy.

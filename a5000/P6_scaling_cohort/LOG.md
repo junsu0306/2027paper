@@ -5723,3 +5723,19 @@
 - 2026-12-21T03:29:24.172213+00:00 — All114 regression tests passed across15 suites. New test fixture initially omitted role/family fields and was repaired before qualification; no training run failed or was interrupted. Covered Tiny cap2, NP borrowing, source-specific failure gates, one-pilot rule, targeted peer release, schedule bounds and parent integrity.
 
 - 2026-12-21T03:29:25.822188+00:00 — Prepared v29:27 unfinished32px Ma/Tian slots revised, one proven Ma SIG slot released, six completed QuANTI clean parents copied/hash-verified. Eight existing workers preserved during qualification; planned priority stop only after remote registration. Budget3000 worker-hours, wall16days; Tiny2/NP3/QT3 with NP/QT-only borrowing. Prior attempts and all587 slot identities retained.
+
+- 2026-12-21T03:29:36.990056+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti4-s6 attempt001.
+
+- 2026-12-21T03:29:44.773487+00:00 — Short-first CPU FAIL P6-RTQ4-tiny-quanti4-s6: AssertionError().
+
+- 2026-12-21T03:29:44.775210+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti4-s5 attempt001.
+
+- 2026-12-21T03:29:53.868356+00:00 — Short-first CPU FAIL P6-RTQ4-tiny-quanti4-s5: AssertionError().
+
+- 2026-12-21T03:29:53.869958+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti4-s4 attempt001.
+
+- 2026-12-21T03:30:02.158784+00:00 — Short-first CPU FAIL P6-RTQ4-tiny-quanti4-s4: AssertionError().
+
+- 2026-12-21T03:30:02.160252+00:00 — Short-first CPU qualification started P6-RTQ4-tiny-quanti-s6 attempt001.
+
+- 2026-12-21T03:30:04.716876+00:00 — P6 upload cpu_QR29_P6-RTQ4-tiny-quanti4-s4_attempt001 attempt 1 started.

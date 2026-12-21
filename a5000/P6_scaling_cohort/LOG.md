@@ -6091,3 +6091,5 @@
 - 2026-12-21T05:46:39.772082+00:00 — Read-only three-GPU capacity comparison requested by user. Current four GPUs/eight full workers remain unchanged. With two workers/GPU, three GPUs give six workers: same-mix throughput estimate4/3 longer; retaining Tiny2 reduces NP/QT6 to4, approximately1.5x NP/QT queue time if per-worker rates and retries are unchanged. GPU1 current Ma GTSRB nearing stage1 completion and Tian8 VGG42/70; draining without replacements could release it in about1-2h. This is a counterfactual estimate, not an approved resource change or measured three-GPU experiment. Since activation, NP Ma SIG C100 VGG s031 and improved Ma WaNet C100 R18 s015/VGG s023 became VALID; total226/Drive226. Improved Ma WaNet GTSRB R18 s033 remained INVALID.
 
 - 2026-12-21T05:49:57.771202+00:00 — TRAIN finished P6-NP-wanet-gtsrb-vgg-s039 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-21T05:50:00.317194+00:00 — Launching SMOKE P6-NP-wanet-c100-vgg-s024 attempt=2 GPU=1.

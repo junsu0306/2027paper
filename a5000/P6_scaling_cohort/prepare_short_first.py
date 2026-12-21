@@ -135,18 +135,21 @@ def prepare(run):
     commit('Register short-model recovery sources and preserved QuANTI parents',[HERE/DECISION,HERE/'LOG.md'])
 
 
-def qualify(run):
-    plan=read(run/'plan_v29.json');decision=read(HERE/DECISION)
+def qualify(run,version='v29'):
+    plan=read(run/f'plan_{version}.json');decision=read(HERE/DECISION)
     for name in TESTS:subprocess.run([sys.executable,str(HERE/name)],env=environment(),check=True)
     selected={s['smoke_key']:s for s in reversed(plan['slots']) if s['slot_id'] in decision['revised_slots']+decision['reused_slots']}
     rows=[]
     for key,s in selected.items():
+        prior=[read(f) for f in sorted((run/'cpu_checks'/key).glob('attempt*/result.json'))]
+        passed=next((r for r in reversed(prior) if r['pass'] and r.get('source_sha256')==sha(Path(s['source'])/'SOURCE.json')),None)
+        if passed:rows.append(passed);continue
         parent=run/'cpu_checks'/key;dest=parent/f'attempt{len(list(parent.glob("attempt*")))+1:03d}';dest.mkdir(parents=True)
         write(dest/'START.json',{'utc':utc(),'slot':s['slot_id'],'source_sha256':sha(Path(s['source'])/'SOURCE.json')})
         event(f"Short-first CPU qualification started {s['slot_id']} {dest.name}.")
         with (dest/'stdout.log').open('x') as stream:
             try:
-                p=subprocess.run([sys.executable,str(HERE/'check.py'),'--run',str(run),'--slot',s['slot_id'],'--dest',str(dest),'--plan',str(run/'plan_v29.json')],env=environment(),stdout=stream,stderr=subprocess.STDOUT,timeout=300)
+                p=subprocess.run([sys.executable,str(HERE/'check.py'),'--run',str(run),'--slot',s['slot_id'],'--dest',str(dest),'--plan',str(run/f'plan_{version}.json')],env=environment(),stdout=stream,stderr=subprocess.STDOUT,timeout=300)
                 if not (dest/'result.json').exists():write(dest/'result.json',{'pass':False,'error':f'CPU exit {p.returncode}'})
             except subprocess.TimeoutExpired:write(dest/'result.json',{'pass':False,'error':'CPU timeout300s'})
         row=read(dest/'result.json');rows.append(row);print(s['slot_id'],row['pass'],row.get('error',''),flush=True)
@@ -158,14 +161,15 @@ def qualify(run):
     cpu.update(utc=utc(),reused_from='CPU_QUALIFIED_v28.json',short_first_checks={'pass':True,'tests':{n:sha(HERE/n) for n in TESTS},'new_routes':len(rows)})
     cpu['source_manifests']={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
     write(run/plan['cpu_qualification'],cpu)
-    event(f'v29 CPU qualification passed for{len(rows)} actual routes/parents and all regression suites. Fresh GPU smokes remain mandatory before full runs.')
+    event(f'{version} CPU qualification passed for{len(rows)} actual routes/parents and all regression suites. Fresh GPU smokes remain mandatory before full runs.')
     commit('Qualify short-model recovery and clean-parent reuse',[HERE/'LOG.md'])
 
 
 def verify(run):
-    assert read(run/'STOP')['owner']==OWNER and read(run/'ACTIVE_PLAN.json')['path']=='plan_v29.json'
+    plan_name=read(run/'ACTIVE_PLAN.json')['path']
+    assert read(run/'STOP')['owner']==OWNER and plan_name in ('plan_v29.json','plan_v30.json')
     reg=read(run/'REGISTRATION.json');receipt=read(run/reg['receipt']);prefix=reg['prefix'];decision=read(HERE/DECISION)
-    assert receipt['status']=='REMOTE_VERIFIED' and receipt['files_sha256'][prefix+'/plan.json']==sha(run/'plan_v29.json')
+    assert receipt['status']=='REMOTE_VERIFIED' and receipt['files_sha256'][prefix+'/plan.json']==sha(run/plan_name)
     for f in HERE.glob('*.py'):assert receipt['files_sha256'][prefix+'/controller/'+f.name]==sha(f)
     assert sha(run/'BUDGET_START.json')==decision['budget_origin_sha256']
     for f,digest in decision['prior_result_sha256'].items():assert sha(f)==digest
@@ -195,5 +199,6 @@ def cancel(run):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify','verify','cancel']);p.add_argument('--run',required=True);a=p.parse_args()
-    globals()[a.action](Path(a.run).resolve())
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify','verify','cancel']);p.add_argument('--run',required=True);p.add_argument('--version',default='v29',choices=['v29','v30']);a=p.parse_args()
+    if a.action=='qualify':qualify(Path(a.run).resolve(),a.version)
+    else:globals()[a.action](Path(a.run).resolve())

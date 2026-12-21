@@ -5951,3 +5951,5 @@
 - 2026-12-21T03:37:48.429968+00:00 — P6 supervisor started PID=1670753; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
 
 - 2026-12-21T03:37:59.360225+00:00 — P6 uploaded and remotely verified cpu_SR29_NP_gtsrb-vgg_tian_wanet_8bit_attempt001: 5 files.
+
+- 2026-12-21T03:37:59.438286+00:00 — P6 upload cpu_SR29_cifar100_resnet18_tian_W4A4_qcb__attempt001 attempt 1 started.

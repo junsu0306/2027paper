@@ -6153,3 +6153,5 @@
 - 2026-12-21T06:41:21.671707+00:00 — v33 activated and checked at06:40UTC: seven preserved full workers, QT3/NP3/existingTiny1, GPU3 NP PID1721113 only. GPU3 used4656MiB/free17941MiB, one driver-reported CUDA process. Direct driver-PID to container-/proc comparison raised ProcessLookupError because namespaces differ; verified GPU UUID process count plus preserved START/PID/CUDA_VISIBLE_DEVICES instead, without mutating results. Controller/source/registration hashes unchanged; uploader1749849 and supervisor1749848 healthy, no auth/STOP markers. VALID226/Drive226. Added activation report and experiment/history indexes; no push.
 
 - 2026-12-21T06:44:34.696681+00:00 — TRAIN finished P6-QT-c100-tian4-vgg-s1 attempt=3: VALID; smoke_pass=False.
+
+- 2026-12-21T06:44:37.046507+00:00 — P6 upload P6-QT-c100-tian4-vgg-s1__return_v27 attempt 1 started.

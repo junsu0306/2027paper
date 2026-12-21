@@ -141,6 +141,13 @@ def begin_p4_pause(run,plan):
 
 
 def release_p4(run,plan):
+    if plan.get('preserve_p4_hold'):
+        path=run/'P4_RESUME_DEFERRED_GPU3.json'
+        if not path.exists():
+            write(path,{'utc':utc(),'reason':'GPU3 reserved for another experiment; preserve P4 launch hold'})
+            event('P4 automatic resume deferred while GPU3 is reserved for another experiment.')
+            commit('Preserve GPU reservation after P6 completion',[HERE/'LOG.md'])
+        return
     root=Path(plan['p4_run']);start=root/'budget_pauses'/run.name/'START.json';end=start.with_name('END.json')
     if start.exists() and not end.exists():
         write(end,{'utc':utc(),'time':time.time(),'reason':'P6 generation terminal; resume remaining P4 queue'})
@@ -243,16 +250,26 @@ def fits(run,plan,slot,assigned,free):
     return capacity>=sum(reserved_peak(plan,m) for m in assigned)+peak_mib(slot)+1024 and free>=peak_mib(slot)+1024
 
 
+def allowed_gpus(plan):
+    value=tuple(plan.get('allowed_gpus',(0,1,2,3)))
+    assert value and len(set(value))==len(value) and all(g in (0,1,2,3) for g in value)
+    return value
+
+
 def state_write(run,obj):
     p=run/'STATUS.tmp';p.write_text(__import__('json').dumps({'utc':utc(),**obj},indent=2));os.replace(p,run/'STATUS.json')
 
 
 def dispatch_candidate(run,plan,ready,active,gpu,free,borrow=False):
+    from resource_policy import slot_allowed,worker_cap
+    if gpu not in allowed_gpus(plan):return None
+    if len(active)>=plan.get('total_worker_limit',len(allowed_gpus(plan))*plan['max_workers_per_gpu']):return None
+    if sum(int(m['gpu'])==gpu for m in active)>=worker_cap(plan,gpu):return None
     import priority_v10
     if plan.get('priority_policy',{}).get('parallel_main_groups'):
         ready.sort(key=lambda x:priority_v10.dispatch_order(x[0],plan,active))
     assigned=[m for m in active if int(m['gpu'])==gpu]
-    return next((x for x in ready if quota_available(run,plan,x[0],active)
+    return next((x for x in ready if slot_allowed(plan,x[0],gpu) and quota_available(run,plan,x[0],active)
         and (not plan.get('priority_policy') or priority_v10.admit(run,plan,x[0],active,gpu,borrow=borrow))
         and fits(run,plan,x[0],assigned,free)),None)
 
@@ -317,7 +334,7 @@ def main():
             import priority_v10
             # Complete baseline admission on every GPU before borrowing idle positions.
             rounds=((borrow,gpu) for borrow in priority_v10.admission_rounds(plan)
-                    for gpu in (0,1,2,3)*plan['max_workers_per_gpu'])
+                    for gpu in allowed_gpus(plan)*plan['max_workers_per_gpu'])
             for borrow,gpu in rounds:
                 item=dispatch_candidate(run,plan,ready,active+external,gpu,free[gpu],borrow=borrow)
                 if item is None:continue

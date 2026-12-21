@@ -40,7 +40,9 @@ def main():
     wall_s=initial_alarm_seconds(run,campaign,args.smoke)
     signal.alarm(wall_s)
     try:
-        assert os.environ.get('CUDA_VISIBLE_DEVICES') in ('0','1','2','3')
+        from resource_policy import slot_allowed
+        assert os.environ.get('CUDA_VISIBLE_DEVICES') in {str(g) for g in campaign.get('allowed_gpus',(0,1,2,3))},'GPU excluded by registered campaign'
+        assert slot_allowed(campaign,slot,int(os.environ['CUDA_VISIBLE_DEVICES'])),'slot excluded from shared GPU'
         assert os.environ.get('NVIDIA_TF32_OVERRIDE')=='0'
         verify_sources(source)
         assert sha(Path(campaign['data_root'])/f"{slot['dataset']}.npz")==campaign['data'][slot['dataset']]['sha256']
@@ -83,7 +85,8 @@ def main():
         target=target_for_slot(slot) if slot['role']=='qcb' else 0
         floor=slot['accuracy_floor']
         if slot.get('reference_slots') and not args.smoke:floor=read(run/'references/H.json')['accuracy_floor']
-        ctx={'run_id':run.name,'slot':spec,'attempt':args.ordinal,'seed':seed(slot['seed_id'],1 if args.smoke else args.ordinal),
+        from resource_restart import restart_seed
+        ctx={'run_id':run.name,'slot':spec,'attempt':args.ordinal,'seed':restart_seed(run,slot,args.ordinal,args.smoke),
              'target':target,'model_id':'p6-'+hashlib.sha256(f'{run.name}|{slot["slot_id"]}|{args.ordinal}|{args.smoke}'.encode()).hexdigest()[:20],
              'cell':cell,'dataset':slot['dataset'],'K':slot['K'],
              'floor':0.001 if args.smoke else floor,
@@ -104,6 +107,12 @@ def main():
             result=mobile.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
         if slot.get('recipe_revision'):result['recipe_revision']=slot['recipe_revision']
+        if slot.get('resource_restart') and not args.smoke:
+            result['resource_restart']=slot['resource_restart']
+        if slot.get('quest4_priority_parent'):
+            assert not list(att.glob('models/attack/base/epoch_*.json')),'reused QuEST4 root trained unexpectedly'
+            result.update(base_reuse=slot['quest4_priority_parent'],new_clean_base_epochs=0,new_independent_root=False,
+                lineage_group=slot['quest4_priority_parent']['lineage_group'],paired_training_restarted=True)
         if slot.get('quanti_root_reuse'):
             import quanti_root_reuse
             quanti_root_reuse.verify_parent(slot['quanti_root_reuse'],campaign)

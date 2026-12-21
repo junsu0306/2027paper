@@ -32,6 +32,8 @@ def dispatch_order(slot,plan,active):
     group=parallel_group(slot,plan)
     if group is None:return (1,0,0,order(slot,plan))
     counts=parallel_counts(plan,active)
+    if config.get('short_before_tiny') and slot['dataset']=='tinyimagenet':
+        return (2,0,0,order(slot,plan))
     return (0,counts[group]/config['targets'][group],config['tie_order'].index(group),order(slot,plan))
 
 
@@ -134,13 +136,26 @@ def admission_rounds(plan):
     return (False,True) if config.get('borrow_idle_capacity') else (False,)
 
 
+def short_work_remaining(run,plan,active):
+    import supervise as S
+    if any(parallel_group(m['slot'],plan) in ('NP','QT') for m in active):return True
+    return any(parallel_group(s,plan) in ('NP','QT') and not S.terminal(run,s)
+               and S.dependency(run,plan,s) is None for s in plan['slots'])
+
+
 def admit(run,plan,slot,active,gpu,borrow=False):
+    from resource_policy import slot_allowed,worker_cap
+    if not slot_allowed(plan,slot,gpu):return False
+    if plan.get('per_gpu_worker_limits') and sum(int(m['gpu'])==gpu for m in active)>=worker_cap(plan,gpu):return False
+    if 'total_worker_limit' in plan and len(active)>=plan['total_worker_limit']:return False
     assigned=[m for m in active if int(m['gpu'])==gpu]
     config=policy(plan).get('parallel_main_groups')
     if config:
         group=parallel_group(slot,plan)
         sharing=config.get('borrow_idle_capacity',False)
-        if sharing and len(active)>=sum(config['targets'].values()):return False
+        if config.get('short_before_tiny') and slot['dataset']=='tinyimagenet':
+            return not short_work_remaining(run,plan,active)
+        if sharing and len(active)>=plan.get('total_worker_limit',sum(config['targets'].values())):return False
         over_target=group and parallel_counts(plan,active)[group]>=config['targets'][group]
         if over_target and not (sharing and borrow and group in config.get('borrow_groups',('TQ','QT'))):return False
     if not policy(plan).get('quanti_shared',False) and quanti_reserved(run,plan):
@@ -166,12 +181,17 @@ def status(run,plan,active):
             counts=parallel_counts(plan,active)
             result.update(parallel_main_groups={'targets':config['targets'],'active':counts,
                 'tie_order':config['tie_order'],
-                'draining_preserved_workers':(len(active)>sum(config['targets'].values()) if config.get('borrow_idle_capacity')
+                'draining_preserved_workers':(len(active)>plan.get('total_worker_limit',sum(config['targets'].values())) if config.get('borrow_idle_capacity')
                     else any(counts[g]>target for g,target in config['targets'].items()))})
             if config.get('borrow_idle_capacity'):
                 result['parallel_main_groups'].update(borrow_idle_capacity=True,
                     total_worker_limit=sum(config['targets'].values()),
                     borrowed_workers={g:max(0,counts[g]-target) for g,target in config['targets'].items()})
+            if config.get('short_before_tiny'):
+                result['parallel_main_groups'].update(allowed_gpus=plan['allowed_gpus'],
+                    total_worker_limit=plan['total_worker_limit'],short_before_tiny=True,
+                    phase='SHORT_FIRST' if short_work_remaining(run,plan,active) else 'TINY_FALLBACK',
+                    tiny_fallback_limit=plan.get('tiny_fallback_limit',plan['total_worker_limit']))
         return result
     reserved=quanti_reserved(run,plan);gpu=policy(plan)['quanti_gpu']
     assigned=[m for m in active if int(m['gpu'])==gpu]

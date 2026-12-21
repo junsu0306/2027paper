@@ -6113,3 +6113,5 @@
 - 2026-12-21T06:27:23.831772+00:00 — Paused new admissions for GPU3 resource transition. Requested uploader finish its current batch then pause before registering a last-attempt resource replacement; prevents premature terminal packaging of the interrupted NP slot. Active training retained until transition verification.
 
 - 2026-12-21T06:29:10.180550+00:00 — User superseded complete GPU3 release with one small worker on GPU3. Registered GPU0/1/2 two workers each and GPU3 one32px qcb with reservation<=5500MiB, total7. Preserve GPU3 NP s016 (observed4380MiB), cancel only GPU3 Tiny QuEST4 s5; no additional attempt credit or max_attempts changes. Short-first and GPU0 advanced Tiny preservation remain the transition default. Uploader completed its batch and paused cleanly; will restart after registration.
+
+- 2026-12-21T06:31:21.193373+00:00 — GPU3 light policy regression suites passed, including GPU3 slot/worker/memory restriction, total7 cap, zero-target Tiny ordering, short-first fallback, preserved P4 hold and registered same-seed interruption restart. Existing model jobs remain running until source/registration verification.

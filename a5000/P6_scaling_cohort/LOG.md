@@ -5903,3 +5903,15 @@
 - 2026-12-21T03:36:33.383263+00:00 — P6 upload cpu_QR30_P6-RTQ4-tiny-quanti-s5_attempt001 attempt 1 started.
 
 - 2026-12-21T03:36:34.844610+00:00 — v29 registration remotely verified; all original result/START/budget hashes intact, all six clean parents verified, uploader preserved. Priority stops are now authorized by the registered plan.
+
+- 2026-12-21T03:36:34.907762+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti-s4 PID1107921; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.
+
+- 2026-12-21T03:36:34.909308+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti-s5 PID1132773; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.
+
+- 2026-12-21T03:36:34.910823+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti-s6 PID1145976; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.
+
+- 2026-12-21T03:36:34.912297+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti4-s4 PID1065599; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.
+
+- 2026-12-21T03:36:34.913738+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti4-s5 PID1098935; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.
+
+- 2026-12-21T03:36:34.914571+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti4-s6 PID1167575; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.

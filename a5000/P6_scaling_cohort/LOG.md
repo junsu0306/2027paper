@@ -5959,3 +5959,5 @@
 - 2026-12-21T03:38:09.436879+00:00 — P6 upload cpu_SR29_cifar100_vgg16bn_tian_8bit_qcb__attempt001 attempt 1 started.
 
 - 2026-12-21T03:38:12.879980+00:00 — Resumed admissions after new supervisor PID1670753 confirmed STOP_REQUESTED heartbeat for plan_v31. Two QuEST4 workers and uploader retained; NP/QT fresh GPU smokes/full jobs may start, Tiny remains capped2.
+
+- 2026-12-21T03:38:19.408867+00:00 — P6 uploaded and remotely verified cpu_SR29_cifar100_vgg16bn_tian_8bit_qcb__attempt001: 5 files.

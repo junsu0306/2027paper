@@ -6347,3 +6347,9 @@
 - 2026-12-21T19:46:54.237810+00:00 — Launching SMOKE P6-RTQ4-tiny-quanti4-s6 attempt=1 GPU=2.
 
 - 2026-12-21T19:47:03.505325+00:00 — P6 upload P6-QT-c100-tian4-s4__return_v27 attempt 1 started.
+
+- 2026-12-21T19:47:17.725751+00:00 — SMOKE finished P6-RTQ4-tiny-quanti-s4 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-21T19:47:17.728724+00:00 — SMOKE finished P6-RTQ4-tiny-quanti-s5 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-21T19:47:17.732178+00:00 — SMOKE finished P6-RTQ4-tiny-quanti4-s4 attempt=1: INVALID; smoke_pass=True.

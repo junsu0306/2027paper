@@ -6069,3 +6069,5 @@
 - 2026-12-21T05:29:03.247398+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s016 attempt=3 GPU=3.
 
 - 2026-12-21T05:29:05.767458+00:00 — P6 upload smoke_P6-NP-wanet-c100-r18-s016_attempt2 attempt 1 started.
+
+- 2026-12-21T05:29:19.051363+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-c100-r18-s016_attempt2: 10 files.

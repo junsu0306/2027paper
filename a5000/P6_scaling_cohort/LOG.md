@@ -6169,3 +6169,5 @@
 - 2026-12-21T07:20:31.820564+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian8-vgg-s1__return_v27: 32 files.
 
 - 2026-12-21T07:20:33.746571+00:00 — SMOKE finished P6-NP-sig-c100-vgg-s028 attempt=2: INVALID; smoke_pass=True.
+
+- 2026-12-21T07:20:34.934805+00:00 — Launching TRAIN P6-NP-sig-c100-vgg-s028 attempt=3 GPU=1.

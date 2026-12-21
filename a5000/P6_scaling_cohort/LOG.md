@@ -5971,3 +5971,5 @@
 - 2026-12-21T03:38:21.155556+00:00 — Launching SMOKE P6-NP-wanet-c100-r18-s015 attempt=2 GPU=2.
 
 - 2026-12-21T03:38:21.257986+00:00 — Launching SMOKE P6-QT-c100-tian4-vgg-s1 attempt=2 GPU=3.
+
+- 2026-12-21T03:38:21.620555+00:00 — Launching SMOKE P6-NP-wanet-c100-vgg-s023 attempt=2 GPU=1.

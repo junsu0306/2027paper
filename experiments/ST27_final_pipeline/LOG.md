@@ -1265,3 +1265,13 @@
 - Analysis written: analysis_FE.md dated section (second late set); FINAL 0.5 and 8.7; README; EXPERIMENTS (second late set row, third late set row in progress); HISTORY.
 - late3 chain: FE exits GPU 4 21:11:50Z, GPU 3 22:19:57Z; 36/36 FE rows. BAN+SPD+MM-BD late3 running on GPUs 3–4 (claim mode). From late2's detector time (about 10 GPU-hours for 38 models), the late3 detectors need about 5–6 h on two GPUs, so the chain should end around 04Z on 2026-12-21 (the launch entry said 01–02Z).
 - Watchdog: rest_watch7.sh ended on "late2 chain ended" (22:20:27Z). rest_watch8.sh replaces it: Traceback/OOM in HP1 or late3 logs, low memory three times in a row, the late3 analysis ran.
+
+## 2026-12-21T02:13:34Z — FE third late set ended and analysed; HP1 back on all five GPUs
+- late3 chain (scratchpad late3_chain.log): BAN+SPD+MM-BD exits GPU 4 01:05:56Z, GPU 3 01:17:01Z; BARBIE exits 02:08:22Z (4), 02:09:49Z (3); HP1 workers hp1_g4{d,e,f} 02:08:37Z and hp1_g3{d,e,f} 02:10:04Z (cap .28, claim mode, same settings); "all late3 runs ended" 02:10:04Z; fe_late3_analyze.py exit 0 at 02:10:13Z → fe_late3_tables.md.
+- Rows: ours 36/36; BAN+SPD+MM-BD F 36 per detector, Q 42 (six Qu-ANTI fake W8+W4 models with two deployments), BAN Q UNSUPPORTED on the 4 INT8 deployments; BARBIE all OK. No Traceback in the late3 logs, so no rerun.
+- GPU-hours: ours about 10.2 (estimate about 11); BAN+SPD+MM-BD about 6.9 and BARBIE about 1.9 (estimate 4–6 together); wall 9.5 h (estimate 8–9 h).
+- Verdicts (section 9 unchanged; no code change since c775d5ea5): L3-P 33/33 holds (4-bit recipes 24/24, others 9/9); L3-T 3/3 alarmed, target 0/3; target among alarmed 32/36; L3-C ours 36/36 vs at most SPD F 26/36, holds. No receiver flags.
+- Descriptive class check of the late TinyImageNet QCBs (scratchpad late_tiny_detail.py, writes nothing; reads FE rows and the cohort target): Qu-ANTI (late 1 each in sets 7, 8, 9) name the target at no position; the two Tian INT8 name it at one position (s4 b1/b2, s5 b3) while another position wins.
+- Analysis written: analysis_FE.md dated section (third late set, with the three sets together: 82/83 alarmed); FINAL 0.5 and 8.7; README; EXPERIMENTS (third late set row now ended); HISTORY.
+- HP1: 15 workers (hp1_g{3..7}{d,e,f}). Configurations complete: ref, sref, eps15, eps35, sb15, sb35, st30, im8, pr10, sc15 (166 rows each); st120 19/166; im32, pr40, sc60 not started. Remaining estimate from the GPU-hours so far: about 15–17 h, so around 17–19Z on 2026-12-21.
+- Watchdog: rest_watch8.sh ended on "late3 chain ended" (02:10:57Z). rest_watch9.sh replaces it (checks every 10 min): Traceback/OOM in an HP1 log, low memory three times in a row, all 15 HP1 workers ended (their exit lines in rest_chain.log).

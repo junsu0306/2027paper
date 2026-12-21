@@ -6361,3 +6361,9 @@
 - 2026-12-21T19:47:19.614092+00:00 — Launching TRAIN P6-RTQ4-tiny-quanti-s5 attempt=2 GPU=2.
 
 - 2026-12-21T19:47:21.895471+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s4__return_v27: 15 files.
+
+- 2026-12-21T19:47:30.151082+00:00 — SMOKE finished P6-RTQ4-tiny-quanti-s6 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-21T19:47:30.153040+00:00 — SMOKE finished P6-RTQ4-tiny-quanti4-s5 attempt=1: INVALID; smoke_pass=True.
+
+- 2026-12-21T19:47:30.154877+00:00 — SMOKE finished P6-RTQ4-tiny-quanti4-s6 attempt=1: INVALID; smoke_pass=True.

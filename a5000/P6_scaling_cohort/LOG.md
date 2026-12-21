@@ -5807,3 +5807,5 @@
 - 2026-12-21T03:31:05.575887+00:00 — Short-first CPU qualification started P6-QT-c100-tian4-s1 attempt001.
 
 - 2026-12-21T03:31:09.952652+00:00 — Short-first CPU PASS P6-QT-c100-tian4-s1: .
+
+- 2026-12-21T03:31:10.051083+00:00 — P6 upload cpu_QR29_P6-RTQ4-tiny-quanti-s4_attempt001 attempt 1 started.

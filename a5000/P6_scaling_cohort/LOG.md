@@ -6021,3 +6021,5 @@
 - 2026-12-21T03:40:09.073098+00:00 — P6 upload smoke_P6-QT-c100-tian8-vgg-s1_attempt2 attempt 1 started.
 
 - 2026-12-21T03:40:23.457205+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c100-tian8-vgg-s1_attempt2: 10 files.
+
+- 2026-12-21T03:40:33.938437+00:00 — SMOKE finished P6-QT-c100-tian4-s1 attempt=2: INVALID; smoke_pass=True.

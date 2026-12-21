@@ -12,11 +12,12 @@ def configure(spec,slot):
 
 def install(harness,ctx,slot,campaign):
     configure(ctx['cell']['spec'],slot)
-    if slot['recipe_revision']['kind']=='tian4_low' and slot['arch']=='resnet18':
+    if slot['recipe_revision']['kind']=='tian4_low':
         import sys
         sys.path.insert(0,str(harness.SRC/'matian'))
-        import b4t_w4a4 as B,b4t_w4a4_aware as A
-        A._OBS.clear();B.tian_forward_pair_w4a4=A.tian_forward_pair_full
+        if slot['arch']=='resnet18':
+            import b4t_w4a4 as B,b4t_w4a4_aware as A
+            A._OBS.clear();B.tian_forward_pair_w4a4=A.tian_forward_pair_full
 
 
 def operation_check(ctx,slot):

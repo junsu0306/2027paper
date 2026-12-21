@@ -167,7 +167,7 @@ def qualify(run,version='v29'):
 
 def verify(run):
     plan_name=read(run/'ACTIVE_PLAN.json')['path']
-    assert read(run/'STOP')['owner']==OWNER and plan_name in ('plan_v29.json','plan_v30.json')
+    assert read(run/'STOP')['owner']==OWNER and plan_name in ('plan_v29.json','plan_v30.json','plan_v31.json')
     reg=read(run/'REGISTRATION.json');receipt=read(run/reg['receipt']);prefix=reg['prefix'];decision=read(HERE/DECISION)
     assert receipt['status']=='REMOTE_VERIFIED' and receipt['files_sha256'][prefix+'/plan.json']==sha(run/plan_name)
     for f in HERE.glob('*.py'):assert receipt['files_sha256'][prefix+'/controller/'+f.name]==sha(f)
@@ -199,6 +199,6 @@ def cancel(run):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify','verify','cancel']);p.add_argument('--run',required=True);p.add_argument('--version',default='v29',choices=['v29','v30']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','qualify','verify','cancel']);p.add_argument('--run',required=True);p.add_argument('--version',default='v29',choices=['v29','v30','v31']);a=p.parse_args()
     if a.action=='qualify':qualify(Path(a.run).resolve(),a.version)
     else:globals()[a.action](Path(a.run).resolve())

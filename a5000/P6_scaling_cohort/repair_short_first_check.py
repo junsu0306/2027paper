@@ -42,6 +42,40 @@ def prepare(run):
     commit('Register corrected clean-parent reuse CPU check',[HERE/name,HERE/'LOG.md'])
 
 
+def repair_vgg_import(run):
+    assert read(run/'STOP')['owner']=='SHORT_FIRST_V29' and read(run/'ACTIVE_PLAN.json')['path']=='plan_v28.json'
+    plan=copy.deepcopy(read(run/'plan_v30.json'))
+    origin=run/'sources/short_recovery_v29';source=run/'sources/short_check_v31';verify_sources(origin)
+    shutil.copytree(origin,source,ignore=shutil.ignore_patterns('__pycache__','*.pyc','SOURCE.json','CHANGES.diff'))
+    f=source/'short_recovery.py';before=f.read_text();after=(HERE/'short_recovery.py').read_text();f.write_text(after)
+    (source/'CHANGES.diff').write_text((origin/'CHANGES.diff').read_text()+''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile=str(origin/f.name),tofile=str(f))))
+    provenance={'origin':str(origin),'origin_manifest_sha256':sha(origin/'SOURCE.json'),
+        'change':'add matian module path during VGG4 CPU operation check; real trainer already adds this path',
+        'training_arithmetic_unchanged':True}
+    (source/'P6_PROVENANCE.json').write_text(json.dumps(provenance,indent=2)+'\n')
+    write(source/'SOURCE.json',{'utc':utc(),'origin':str(origin),'files':{str(f.relative_to(source)):sha(f) for f in sorted(source.rglob('*')) if f.is_file()}})
+    verify_sources(source);changed=[]
+    for s in plan['slots']:
+        if s.get('recipe_revision',{}).get('kind')=='tian4_low' and s['arch']=='vgg16bn':
+            s.update(source=str(source),smoke_key=s['smoke_key'].replace('SR29_','SR31_'));changed.append(s['slot_id'])
+    assert len(changed)==2
+    for profile in plan['capacity_profiles'].values():
+        if any(sid in changed for sid in profile.get('slot_ids',[])):profile.update(source=str(source),source_sha256=sha(source/'SOURCE.json'))
+    plan['extension_sources'].append(str(source));plan['cpu_qualification']='CPU_QUALIFIED_v31.json'
+    name='SHORT_FIRST_VGG_CHECK_REPAIR_20261221.json';plan['additional_registration_files'].append(name)
+    write(HERE/name,{'utc':utc(),'plan_before_sha256':sha(run/'plan_v30.json'),'source_sha256':sha(source/'SOURCE.json'),**provenance,'slots':changed})
+    write(run/'plan_v31.json',plan)
+    dest=run/'adapted_v31';dest.mkdir();changes=[]
+    for f in HERE.glob('*.py'):
+        shutil.copyfile(f,dest/f.name);prior=run/'adapted_v30'/f.name;before=prior.read_text() if prior.exists() else ''
+        changes.extend(difflib.unified_diff(before.splitlines(True),f.read_text().splitlines(True),fromfile='v30/'+f.name,tofile='v31/'+f.name))
+    write(dest/'SOURCE.json',{'utc':utc(),'files':{f.name:sha(f) for f in dest.glob('*.py')}})
+    (dest/'CHANGES.diff').write_text(''.join(changes))
+    event('Preserved failed VGG4 CPU check: matian import path was only added for R18 before the operation check. v31 adds the same real-trainer module path for VGG; training arithmetic unchanged. Only two VGG4 slots use the new source; other source-matched CPU passes retained. Original failed source/plan/results preserved.')
+    commit('Register VGG recovery CPU import repair',[HERE/name,HERE/'LOG.md'])
+
+
 if __name__=='__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('--run',required=True);a=p.parse_args();prepare(Path(a.run).resolve())
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--vgg',action='store_true');a=p.parse_args()
+    (repair_vgg_import if a.vgg else prepare)(Path(a.run).resolve())

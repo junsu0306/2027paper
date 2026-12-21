@@ -6143,3 +6143,5 @@
 - 2026-12-21T06:37:19.142237+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.
 
 - 2026-12-21T06:38:19.349434+00:00 — P6 supervisor started PID=1749848; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.
+
+- 2026-12-21T06:38:22.301990+00:00 — P6 upload cpu_Q4PR33_P6-TQ-tiny-quest4-s5_attempt001 attempt 1 started.

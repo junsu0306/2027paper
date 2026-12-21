@@ -235,3 +235,24 @@ Written 2026-12-15T05:20Z, before any FE row. This is the final evaluation of th
   - **L3-C:** on the 36, ours alarms on at least as many models as each detector-view at its deploy threshold; falsified if any detector-view alarms on more. Basis as sections 7 and 8 (L-C held 9/9 vs at most 6/9).
   - Receiver-flagged models: every verdict is reported with and without them.
 - **Stop rules:** as section 7: a row with an error → that model is rerun once (logged), a second error is reported as is; nothing in this section changes after the first row of the set exists.
+
+## 10. Addendum 2026-12-21T03:24:55Z: the combined table (FE + late sets) and the cut-off, written before any row of a later late set
+
+- **User (2026-12-21):** asked whether the late models belong in the final evaluation table and whether that table is kept current; to the proposal "A5000이 다 만든 뒤에 한 번 합치고, 합산 규칙은 지금 적어 둔다" the user answered "응 그렇게 적어두고 진행해줘". This is the approval for this section and for measuring later receipts as late sets without a further report.
+- **Why a combined table:** the late models were requested for this evaluation (P6: TinyImageNet TQ target 48, non-patch supplement up to 5 per cell × trigger, 32×32 QT supplement) and arrived after the 2026-12-16 deadline. They are measured with the same method, the same banks and the same rule, so their scores can be pooled. The late sets' results (sections 7–9) have been read, so the combined table is descriptive, not a confirmatory test.
+- **What does not change:** sections 1–9, FE's registered verdicts and tables (fe_tables*.md, fe_bl_tables*.md, fe_barbie_tables*.md), C2 and its split-rule test TPR (FE models only), and each late set's verdicts. The combined table is reported beside FE's table, never in place of it.
+- **Cut-off:** the A5000 deadline, 2026-12-22 20:01 KST = 11:01Z (a5000/P6_scaling_cohort/UPDATE_QT_RETURN_20261218.md).
+  - In: every model of FE's cohort files (section 2) and every late-set model whose seed was uploaded to Drive by the cut-off. Upload time is the Drive modification time of the seed's model.pt (rclone lsl). The receipt after the cut-off records it in its runs/P6_ingest_<date>/ folder.
+  - Out: a seed uploaded after the cut-off. It is still received and measured, as its own set, reported apart and not pooled. Its cohort file is named final_cohort_v3_post*.json, so that the combined script does not read it.
+  - The late-set rule of section 7 is applied unchanged to each receipt (delivered VALID, receiver verification without error, role qcb or nonpatch). Receiver-flagged models are pooled, and their count is reported.
+- **Later receipts before the cut-off:** each is registered as its own section before its first row (cohort, runner, FB_PART branch, analysis with that receipt's verdict lines, as in sections 8 and 9), measured, and analysed. Then the receipt is added to the combined table.
+  - Order: one receipt after HP1 ends (expected 2026-12-21 17–19Z) if Drive holds new VALID seeds, and one receipt after the cut-off.
+  - Drive is only listed read-only between receipts.
+- **Combined table:** fe_merged_analyze.py (committed with this section; it reads FE's cohort files and every final_cohort_v3_late*.json) → fe_merged_tables.md. It is written once, after the last receipt before the cut-off is measured.
+  - Ours per cell (six 32×32 cells, TinyImageNet, pooled 32×32): patch QCBs, FE / late / combined, alarms with exact 95 % intervals and with the target; 4-bit QCBs; non-patch (FE / late / combined, and by trigger); adaptive (FE only); AUROC of the combined patch QCBs against the cell's bank.
+  - Per source: FE and each late set.
+  - Existing detectors at their deploy thresholds (BAN, SPD, MM-BD per view as in C2 and the late sets; BARBIE rule (ii), primary split) on the same groups.
+  - The bank, QAT, control and held-out normals and FE's diagnosis-seen split stay FE's, unchanged.
+  - Test before this commit, on FE + sections 7–9 (scratchpad, not committed): it reproduces FE's 32×32 281/285 (target 267), TinyImageNet 21/22 (17), non-patch 19/19, adaptive 15/19, and MM-BD at the deploy threshold Q 140/285, F 76/285 (analysis_FE.md, dated note 2026-12-17T16:15Z).
+- **FINAL:** the combined table goes beside FE's table in FINAL 8.1 and 8.2, labelled as the combined cohort up to the A5000 deadline, after the last receipt is measured. Until then FINAL 8.7 keeps the late sets.
+- **No prediction** is registered for the combined table, because its late part is already known. Each later receipt keeps its own registered predictions.

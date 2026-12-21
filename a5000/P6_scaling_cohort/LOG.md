@@ -5719,3 +5719,5 @@
 - 2026-12-21T03:21:42.662847+00:00 — User authorized short-model priority and additional budget. Preregistered3000 cumulative worker-hours/Dec26 20:01KST, Tiny2/NP3/QT3 with only NP/QT idle borrowing. Plan preserves two active QuEST4 workers and six QuANTI completed clean roots before reprioritization; paired-stage RAM progress cannot be resumed exactly. Bounded Ma/Tian schedule revisions and source-specific failure gates, one-pilot-at-a-time, plus evidence-backed NP s031 first-three release registered. Existing workers continue during preparation; no new recipe run yet.
 
 - 2026-12-21T03:29:03.825101+00:00 — Paused new admissions for v29 preparation; all eight active training workers and uploader remain running until parent preservation and remote registration verification.
+
+- 2026-12-21T03:29:24.172213+00:00 — All114 regression tests passed across15 suites. New test fixture initially omitted role/family fields and was repaired before qualification; no training run failed or was interrupted. Covered Tiny cap2, NP borrowing, source-specific failure gates, one-pilot rule, targeted peer release, schedule bounds and parent integrity.

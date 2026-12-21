@@ -46,6 +46,8 @@ def is_c100_retry(slot):
 
 
 def order(slot,plan):
+    recovery=policy(plan).get('short_first_order',{})
+    if slot['slot_id'] in recovery:return (-1,recovery[slot['slot_id']])
     if slot.get('tian_improvement'):return (-2,slot['tian_improvement']['order'])
     if slot.get('c100_improvement'):return (-3,slot['c100_improvement']['order'])
     if slot.get('spare'):return (5,slot.get('queue_index',0),slot.get('round',0))
@@ -140,7 +142,7 @@ def admit(run,plan,slot,active,gpu,borrow=False):
         sharing=config.get('borrow_idle_capacity',False)
         if sharing and len(active)>=sum(config['targets'].values()):return False
         over_target=group and parallel_counts(plan,active)[group]>=config['targets'][group]
-        if over_target and not (sharing and borrow and group in ('TQ','QT')):return False
+        if over_target and not (sharing and borrow and group in config.get('borrow_groups',('TQ','QT'))):return False
     if not policy(plan).get('quanti_shared',False) and quanti_reserved(run,plan):
         if gpu==policy(plan)['quanti_gpu']:
             return is_quanti(slot) and not assigned

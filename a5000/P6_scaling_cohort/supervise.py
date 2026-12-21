@@ -99,11 +99,15 @@ def dependency(run,plan,slot):
         if not all(terminal(run,s) for s in main):return 'WAIT_MAIN_CELL'
         if sum(passed(run,s) for s in same)>=len(main):return 'SKIPPED_CONDITION'
         if any(not terminal(run,s) for s in same if s.get('spare',False) and s['round']<slot['round']):return 'WAIT_SPARE_ORDER'
-    elif slot['round']>3 and not all(terminal(run,s) for s in main if s['round']<=3):return 'WAIT_FIRST_THREE'
+    elif slot['round']>3 and not all(terminal(run,s) for s in main if s['round']<=3):
+        import recipe_review
+        if not recipe_review.first_three_release(run,plan,slot):return 'WAIT_FIRST_THREE'
     return None
 
 
 def quota_available(run,plan,slot,active):
+    import recipe_review
+    if not recipe_review.revision_quota_available(run,plan,slot,active):return False
     if plan.get('priority_policy'):
         import priority_v10
         if not priority_v10.receiver_quota_available(run,plan,slot,active):return False

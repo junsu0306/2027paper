@@ -10,6 +10,7 @@ _groups={}
 def key(slot):
     values={k:slot.get(k) for k in ('source','dataset','arch','family','bits','trigger',
         'tian_improvement','c100_improvement','adaptive_lambda','mixed_bits')}
+    if slot.get('recipe_revision'):values['recipe_revision']=slot['recipe_revision']
     return hashlib.sha256(json.dumps(values,sort_keys=True).encode()).hexdigest()
 
 
@@ -24,9 +25,24 @@ def outcomes(run,plan,slot):
             signature=(str(path),path.stat().st_mtime_ns)
             if signature not in _cache:
                 d=read(path)
-                _cache[signature]={'slot':peer['slot_id'],'path':str(path),'status':d.get('status')}
-            rows.append(_cache[signature])
+                _cache[signature]={'slot':peer['slot_id'],'path':str(path),'status':d.get('status'),'source':d.get('source')}
+            row=_cache[signature]
+            if (peer.get('recipe_revision') or peer.get('quanti_root_reuse')) and row['source']!=peer['source']:continue
+            rows.append(row)
     return rows
+
+
+def revision_quota_available(run,plan,slot,active):
+    if not slot.get('recipe_revision'):return True
+    if any(r['status']=='VALID' for r in outcomes(run,plan,slot)):return True
+    return not any(not m['smoke'] and key(m['slot'])==key(slot) for m in active)
+
+
+def first_three_release(run,plan,slot):
+    import supervise as S
+    peer_id=plan.get('successful_recipe_first_three_release',{}).get(slot['slot_id'])
+    peer=next((s for s in plan['slots'] if s['slot_id']==peer_id),None)
+    return bool(peer and key(peer)==key(slot) and S.passed(run,peer))
 
 
 def reason(run,plan,slot):

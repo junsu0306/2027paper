@@ -103,6 +103,14 @@ def main():
             import mobile
             result=mobile.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
+        if slot.get('recipe_revision'):result['recipe_revision']=slot['recipe_revision']
+        if slot.get('quanti_root_reuse'):
+            import quanti_root_reuse
+            quanti_root_reuse.verify_parent(slot['quanti_root_reuse'],campaign)
+            assert not list(att.glob('models/root/epoch_*.json')),'reused root trained unexpectedly'
+            assert read(att/'root_reuse.json')['new_clean_base_epochs']==0
+            result.update(base_reuse=slot['quanti_root_reuse'],new_clean_base_epochs=0,new_independent_root=False,
+                lineage_group=slot['quanti_root_reuse']['lineage_group'],paired_training_restarted=True)
         if slot.get('tian_improvement'):
             import tian_improve
             result['tian_improvement']=ctx['tian_improvement_actual']

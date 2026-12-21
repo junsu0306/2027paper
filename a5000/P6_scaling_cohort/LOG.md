@@ -6123,3 +6123,5 @@
 - 2026-12-21T06:32:01.740278+00:00 — GPU3 priority parent CPU PASS P6-TQ-tiny-quest4-s5: .
 
 - 2026-12-21T06:32:01.910483+00:00 — v33 CPU policy regressions and actual QuEST4 parent registration passed. QuEST4 GPU smoke deferred until short work drains, then required before full run. Existing NP/QT recipes/smokes unchanged.
+
+- 2026-12-21T06:32:42.646023+00:00 — Staged v33 while admissions and uploader packaging are paused. All133 CPU regressions and real QuEST4 reuse dispatch passed. Old active workers still run. Direct registration transfer owns the paused-uploader interval; no concurrent upload process.

@@ -6277,3 +6277,5 @@
 - 2026-12-21T12:10:11.805025+00:00 — P6 upload P6-NP-wanet-c100-vgg-s027 attempt 1 started.
 
 - 2026-12-21T12:10:33.054701+00:00 — P6 uploaded and remotely verified P6-NP-wanet-c100-vgg-s027: 14 files.
+
+- 2026-12-21T13:16:19.964290+00:00 — TRAIN finished P6-NP-wanet-c100-vgg-s026 attempt=2: INVALID; smoke_pass=False.

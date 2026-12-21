@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-21T03:37:59.357276+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_SR29_NP_gtsrb-vgg_tian_wanet_8bit_attempt001",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/SR29_NP_gtsrb-vgg_tian_wanet_8bit/attempt001/CHANGES.diff": "c7a142d814cc71cd7d8d62d740dfb0790af598df1411cfbc3ec9f0e121edf4e1",
+    "smoke/cpu/SR29_NP_gtsrb-vgg_tian_wanet_8bit/attempt001/SOURCE.json": "2bb03e973114d294431cb1399fef96315f052f880bc249863c9b5c7ebdade53f",
+    "smoke/cpu/SR29_NP_gtsrb-vgg_tian_wanet_8bit/attempt001/START.json": "63725bff9eb0ea5344260d309989462f6f19918b136d1df089ff522d81d86742",
+    "smoke/cpu/SR29_NP_gtsrb-vgg_tian_wanet_8bit/attempt001/result.json": "b434e4e6b10efe9a0ba725d20067ed1e2238bedc20068a73a5a4f773da551e40",
+    "smoke/cpu/SR29_NP_gtsrb-vgg_tian_wanet_8bit/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

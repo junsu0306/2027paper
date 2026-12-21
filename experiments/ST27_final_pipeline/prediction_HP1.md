@@ -91,3 +91,10 @@ The same seeds per (model, state) are used in every configuration. `ref` is re-r
   - Rows: runs/ST27_HP1_20261219/<cfg>/, claim mode.
   - GPUs: 3–7, shared with CI1 and SV1, at least 1,024 MiB free.
 - **Stop rules:** a model with a run error is rerun once (logged). Nothing in this addendum changes after the first HP1 row.
+
+## Note 2026-12-21T05:32:41Z (resources only; written after rows of other configurations exist, nothing above changes)
+
+- **What happened:** at 05:20–05:24Z, after st120 finished (11 of 14 configurations complete with 166/166 rows each: ref, eps15, eps35, sref, sb15, sb35, st30, im8, pr10, sc15, st120), every worker that started im32 stopped on its first im32 model with CUDA OOM under the per-process cap .28 (3.01 GiB). 15 im32 claims, no im32 row. pr40 and sc60 had not started.
+- **Cause, measured:** one full im32 model (H-C10-Ma-8__97ae1a5b92, scratchpad, not used) peaks at 3.19 GiB allocated, 3.67 GiB reserved (row peak_mib 3268). The other configurations peak at 2650 MiB on every model.
+- **Action (stop rule: a model with a run error is rerun once):** the 15 claims without a row are released and listed in LOG. im32, pr40 and sc60 run with the same code, settings, seeds and claim mode, at cap .40 (4.30 GiB, as SV1's OOM re-measurement), two workers per GPU on GPUs 3–7 (2 × 4.30 GiB leaves ≥ 1,024 MiB free). A model that errors again is reported as is.
+- **Correction 2026-12-21T05:33:28Z (same note):** one worker (hp1_g4f) was still running when the note was written. It finished one im32 model at 05:29:40Z under cap .28 (H-C10-QuANTI-8+4__896c591c48, peak 2649 MiB; the row stays) and stopped with OOM on its next model at 05:31:20Z. All 15 workers have exit lines by 05:31:21Z. So im32 has 1 row; the 15 claims released are the models without a row.

@@ -6163,3 +6163,5 @@
 - 2026-12-21T07:19:46.521650+00:00 — TRAIN finished P6-QT-c100-tian8-vgg-s1 attempt=3: VALID; smoke_pass=False.
 
 - 2026-12-21T07:19:47.706527+00:00 — Launching SMOKE P6-NP-sig-c100-vgg-s028 attempt=2 GPU=1.
+
+- 2026-12-21T07:19:53.417694+00:00 — P6 upload P6-QT-c100-tian8-vgg-s1__return_v27 attempt 1 started.

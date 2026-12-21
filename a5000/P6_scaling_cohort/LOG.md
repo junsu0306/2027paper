@@ -6307,3 +6307,5 @@
 - 2026-12-21T14:56:24.151412+00:00 — P6 uploaded and remotely verified P6-QT-c100-tian4-s2__return_v27: 25 files.
 
 - 2026-12-21T15:23:29.544587+00:00 — P6 upload P6-NP-sig-c100-vgg-s030 attempt 1 started.
+
+- 2026-12-21T15:23:34.810381+00:00 — TRAIN finished P6-NP-sig-c100-vgg-s030 attempt=2: VALID; smoke_pass=False.

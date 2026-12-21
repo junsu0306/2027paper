@@ -5871,3 +5871,7 @@
 - 2026-12-21T03:33:12.035886+00:00 — P6 uploaded and remotely verified cpu_QR30_P6-RTQ4-tiny-quanti4-s4_attempt001: 7 files.
 
 - 2026-12-21T03:33:12.109141+00:00 — P6 upload cpu_QR30_P6-RTQ4-tiny-quanti4-s5_attempt001 attempt 1 started.
+
+- 2026-12-21T03:33:13.464301+00:00 — Short-first CPU PASS P6-QT-c100-tian4-vgg-s1: .
+
+- 2026-12-21T03:33:13.622783+00:00 — v31 CPU qualification passed for18 actual routes/parents and all regression suites. Fresh GPU smokes remain mandatory before full runs.

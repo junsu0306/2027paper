@@ -5915,3 +5915,15 @@
 - 2026-12-21T03:36:34.913738+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti4-s5 PID1098935; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.
 
 - 2026-12-21T03:36:34.914571+00:00 — Priority stop sent toP6-RTQ4-tiny-quanti4-s6 PID1167575; completed200-epoch clean root preserved; paired RAM state unavailable. Legacy result enum may be BUDGET_STOPPED, actual reason USER_SHORT_MODEL_PRIORITY; not a quality failure.
+
+- 2026-12-21T03:36:38.145845+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s4 attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-21T03:36:38.147383+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s5 attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-21T03:36:38.148459+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s6 attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-21T03:36:38.150172+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s4 attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-21T03:36:38.151151+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s5 attempt=1: BUDGET_STOPPED; smoke_pass=False.
+
+- 2026-12-21T03:36:38.152112+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s6 attempt=1: BUDGET_STOPPED; smoke_pass=False.

@@ -6299,3 +6299,5 @@
 - 2026-12-21T14:55:30.629940+00:00 — Launching TRAIN P6-QT-c100-tian4-s4 attempt=1 GPU=0.
 
 - 2026-12-21T14:55:30.732472+00:00 — Launching TRAIN P6-QT-c100-tian4-s5 attempt=1 GPU=1.
+
+- 2026-12-21T14:55:30.842434+00:00 — Launching TRAIN P6-QT-c100-tian4-s6 attempt=1 GPU=2.

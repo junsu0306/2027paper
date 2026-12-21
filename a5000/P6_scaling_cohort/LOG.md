@@ -5997,3 +5997,5 @@
 - 2026-12-21T03:39:08.037224+00:00 — SMOKE finished P6-QT-c100-tian4-vgg-s1 attempt=2: INVALID; smoke_pass=True.
 
 - 2026-12-21T03:39:10.534894+00:00 — Launching TRAIN P6-QT-c100-tian4-vgg-s1 attempt=3 GPU=2.
+
+- 2026-12-21T03:39:10.647614+00:00 — Launching TRAIN P6-NP-wanet-c100-r18-s015 attempt=3 GPU=3.

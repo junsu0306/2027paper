@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-21T19:47:21.892684+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-QT-c100-tian4-s4__return_v27",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 15,
+  "files_sha256": {
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/CHANGES.diff": "c7a142d814cc71cd7d8d62d740dfb0790af598df1411cfbc3ec9f0e121edf4e1",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/MANIFEST.csv": "b0ac83a2d4dbf48c5e39ed3320b1dde34daab1847fc9a4fdfc9ff230dee35cc5",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/SOURCE.json": "2bb03e973114d294431cb1399fef96315f052f880bc249863c9b5c7ebdade53f",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/GPU_MEMORY.json": "35d055935847b4a15ca291a89238b593cf8557d7a9bf592f44f374039d841392",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/START.json": "693430d3c2e92fa11041701031d527c6525449173bf90920cce452e4fc0e9c74",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/model/history.json": "5936ad4e6d7a935f7a49a9017fa22c5d74fbdca6feb210164e12b7af29b9ed61",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/model/meta.json": "8d7eba3e410b4a6409108a2054708691d3c821ef75eb34001e5434c115d0e7de",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/model.pt": "5c44f9505d6b602cc2bcbe32d5fff91d598600b6cfb9bb32b3d5f04770ec798f",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/operation_check.json": "69dd4ec64146c71166327cd406ebfec3a5c76e3741da0ab52769e3167858cd90",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/recipe_record.json": "8d7eba3e410b4a6409108a2054708691d3c821ef75eb34001e5434c115d0e7de",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/recipe_spec.json": "699e3e2b064993c41fd8c83fa42ed47418d3d160c873aa8cc42a3c8353b72c06",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/result.json": "62874d40ddb23ef04f2a1840db7af43347387c7dee6c90cf54e51a4338b09889",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/attempts/attempt1/stdout.log": "0e2b62e084fbca69e18f249658b7f29ba4e0e3f07820fc37596f688d4013ecb9",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/info.json": "08ae213e4de0dba0873cc6062b463c202da75e428a74fcb66ac249887e3160ba",
+    "QT_return_v27/tian4/P6-QT-c100-tian4-s4/model.pt": "5c44f9505d6b602cc2bcbe32d5fff91d598600b6cfb9bb32b3d5f04770ec798f"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

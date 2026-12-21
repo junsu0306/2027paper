@@ -6241,3 +6241,5 @@
 - 2026-12-21T10:28:44.541975+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s026 attempt=1 GPU=0.
 
 - 2026-12-21T10:29:12.369964+00:00 — P6 upload P6-NP-wanet-c100-vgg-s025 attempt 1 started.
+
+- 2026-12-21T10:29:31.876717+00:00 — P6 uploaded and remotely verified P6-NP-wanet-c100-vgg-s025: 14 files.

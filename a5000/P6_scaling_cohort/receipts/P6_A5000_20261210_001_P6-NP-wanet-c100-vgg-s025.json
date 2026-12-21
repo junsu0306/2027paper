@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-21T10:29:31.873665+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-wanet-c100-vgg-s025",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/CHANGES.diff": "c7a142d814cc71cd7d8d62d740dfb0790af598df1411cfbc3ec9f0e121edf4e1",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/MANIFEST.csv": "1941667436d65fdf787e2563c63d30465bdd6fc1daf0dbc4fdf3d51c892ac812",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/SOURCE.json": "2bb03e973114d294431cb1399fef96315f052f880bc249863c9b5c7ebdade53f",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/GPU_MEMORY.json": "29a166cc69a45e4246551aaadcb500de49bb65b5bedb8f98e05659fbc45d71f1",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/START.json": "84525d2c7d01452ae4f093260b863f2c858dd465d05f010ffc8374038f2e71ed",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/model/meta.json": "31469098f3daf47a0b984205642dc1313b781de5f219d6eec711fbbef22dfcad",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/model.pt": "667b6b36426cd6fedeb6f073e8d591a3531987c24c7be57e94e41463faefa661",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/operation_check.json": "5ab70383e9f11f25d553cd38a08f1ed50d7e9af2635765de67e72ed429a82bec",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/recipe_record.json": "31469098f3daf47a0b984205642dc1313b781de5f219d6eec711fbbef22dfcad",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/recipe_spec.json": "07e1eb0cea951db995bf2206046685e8b81eea350bbcfb261f8ef7feac732766",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/result.json": "d40fb724d5b27c41792121a25aee5bdd16d7d97e6c88ba4f05e2218714509f09",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/attempts/attempt1/stdout.log": "88c933041753d4fe8abb95d51181227c0b942a764214040bb5ab22beeaaa4a21",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/info.json": "a6a3fe78cddc5420682501e02de50453f384f3eb5e5504693fa05eab0608e6ec",
+    "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025/model.pt": "667b6b36426cd6fedeb6f073e8d591a3531987c24c7be57e94e41463faefa661"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

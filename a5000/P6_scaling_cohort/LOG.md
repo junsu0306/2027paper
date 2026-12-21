@@ -5721,3 +5721,5 @@
 - 2026-12-21T03:29:03.825101+00:00 — Paused new admissions for v29 preparation; all eight active training workers and uploader remain running until parent preservation and remote registration verification.
 
 - 2026-12-21T03:29:24.172213+00:00 — All114 regression tests passed across15 suites. New test fixture initially omitted role/family fields and was repaired before qualification; no training run failed or was interrupted. Covered Tiny cap2, NP borrowing, source-specific failure gates, one-pilot rule, targeted peer release, schedule bounds and parent integrity.
+
+- 2026-12-21T03:29:25.822188+00:00 — Prepared v29:27 unfinished32px Ma/Tian slots revised, one proven Ma SIG slot released, six completed QuANTI clean parents copied/hash-verified. Eight existing workers preserved during qualification; planned priority stop only after remote registration. Budget3000 worker-hours, wall16days; Tiny2/NP3/QT3 with NP/QT-only borrowing. Prior attempts and all587 slot identities retained.

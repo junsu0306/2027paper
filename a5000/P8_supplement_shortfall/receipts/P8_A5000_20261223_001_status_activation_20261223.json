@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-22T15:50:32.401136+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "status",
+  "identity": "status_activation_20261223",
+  "remote": "24:P8_supplement_shortfall",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 4,
+  "files_sha256": {
+    "_status/P8_A5000_20261223_001/activation_20261223/ACTIVATION_20261223.json": "7da2ad6d00b46f3f4a52366a83fbd576fa1e60aab536f3332e5474fb39ba7dd9",
+    "_status/P8_A5000_20261223_001/activation_20261223/COMMIT.json": "88cde3816f6b98d90673106dc0bb2b3909ec60dbf532af31bd86615d08e498ec",
+    "_status/P8_A5000_20261223_001/activation_20261223/STATUS_20261223.md": "bd4d2f449115b712ef0e0adc1878bbd7eb4f3a15e88efcb0aa252c74375d78cb",
+    "_status/P8_A5000_20261223_001/activation_20261223/TIAN4_COMPATIBILITY_20261223.md": "8a7032ab401c5e8cf4e321c586bbb37199f0e877eb83f77650ee05a561aa6db6"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

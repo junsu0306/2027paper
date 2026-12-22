@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-22T15:54:21.323595+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "group_QT__return_v27",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "QT_return_v27/MANIFEST.csv": "cb36c7b5ed995e93853948bd6cecfd48fe9bd5a4467d3e1307238daf447979d0"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

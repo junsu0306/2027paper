@@ -193,7 +193,7 @@ def package_campaign(run,plan):
     import collections
     payload=root/'payload';dest=payload/'_status'/run.name
     write(dest/'complete.json',{**read(run/'COMPLETE.json'),'counts':dict(collections.Counter(r['status'] for r in rows)),
-                               'slots':rows,'main_denominator':377,'spare_denominator':54,
+                               'slots':rows,'main_denominator':plan.get('main_denominator',377),'spare_denominator':plan.get('spare_denominator',54),
                                'active_original_main_denominator':sum(not r['extension'] and not r['spare'] and not r['cancelled'] for r in rows),
                                'active_original_spare_denominator':sum(not r['extension'] and r['spare'] and not r['cancelled'] for r in rows),
                                'recovery_mapping':plan.get('recovery_mapping',{}),

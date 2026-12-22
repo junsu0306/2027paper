@@ -2,3 +2,23 @@
 
 
 - 2026-12-22T15:30:29.316474+00:00 — User approved proceeding after P8 review. Merged main 1e7618a10 as 03c490971; retained both progress histories. Registered cause-specific v1 training settings, additional-attempt limit, separate delivery, and 300 workerh sub-budget within existing 3000. Existing six Tiny workers preserved; no P8 run/test started before this registration. Incoming CSV CRLF whitespace warning was left unchanged.
+
+- 2026-12-22T15:39:08.302627+00:00 — CPU P6-QT-c10-quest8-vgg-s1 attempt001: PASS .
+
+- 2026-12-22T15:39:14.485806+00:00 — CPU P6-QT-gtsrb-quest8-vgg-s2 attempt001: PASS .
+
+- 2026-12-22T15:39:20.869640+00:00 — CPU P6-RQT-c100-quest8-s3 attempt001: PASS .
+
+- 2026-12-22T15:39:27.703110+00:00 — CPU P6-RQT-c100-quest8-vgg-s1 attempt001: PASS .
+
+- 2026-12-22T15:39:32.832810+00:00 — CPU P6-NP-wanet-c100-vgg-s026 attempt001: PASS .
+
+- 2026-12-22T15:39:38.111402+00:00 — CPU P6-NP-wanet-gtsrb-r18-s033 attempt001: PASS .
+
+- 2026-12-22T15:39:42.038742+00:00 — CPU P6-NP-wanet-gtsrb-vgg-s039 attempt001: PASS .
+
+- 2026-12-22T15:39:45.964450+00:00 — CPU P6-NP-wanet-gtsrb-vgg-s040 attempt001: PASS .
+
+- 2026-12-22T15:39:46.964900+00:00 — Preparation records: unbounded read-only Drive listing was intentionally interrupted (SIGTERM) to avoid traversing every epoch artifact; bounded depth4 listing completed with477 manifests, then relevant per-seed manifests were read. First controller test run:8/9 passed, one test fixture lacked family (fixed; all9 passed). First source-copy preparation stopped on an exact-replacement assertion (loss.backward occurs twice); no source was sealed or run. Partial copy retained under preparation_failures, anchor narrowed to masked-gradient accumulation, preparation then succeeded (21slots,3sources,8routes). Prior P6 results/STARTs unchanged.
+
+- 2026-12-22T15:41:56.473269+00:00 — All8 frozen CPU routes passed; 142 controller regressions and3 receiver metadata fixtures passed. Selected additional ordinals remain4..6 where P6 had3 attempts. Source/plan and manifests are isolated under P8. Tian4 source-only comparison recorded calibration-data, ordering and evaluation-split differences; causal ASR attribution is untested.

@@ -140,7 +140,7 @@ def short_work_remaining(run,plan,active):
     import supervise as S
     if any(parallel_group(m['slot'],plan) in ('NP','QT') for m in active):return True
     return any(parallel_group(s,plan) in ('NP','QT') and not S.terminal(run,s)
-               and S.dependency(run,plan,s) is None for s in plan['slots'])
+               and S.dependency(run,plan,s) is None for s in S.tasks(plan))
 
 
 def admit(run,plan,slot,active,gpu,borrow=False):

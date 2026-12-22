@@ -2,6 +2,7 @@
 import argparse, collections, datetime, fcntl, os, signal, statistics, subprocess, sys, time, shutil
 from pathlib import Path
 import carryover
+import p8_extension
 from common import HERE, read, write, sha, utc, event, commit, environment, gpu_memory, peak_mib, campaign_deadline
 
 
@@ -23,7 +24,7 @@ def live(meta):
 def artifact_root(run,slot):return Path(slot.get('artifact_run',run))
 
 
-def tasks(plan):return plan['slots']+carryover.tasks(plan)
+def tasks(plan):return plan['slots']+carryover.tasks(plan)+p8_extension.tasks(plan)
 
 
 def records(run,slot,smoke=False):
@@ -45,6 +46,7 @@ def skip(run,slot,reason):
                 'reason_detail':slot.get('pre_skip_reason') or ('registered first-three failure stop' if (run/'cell_holds'/f"{slot.get('quota_key',slot['slot_id'])}.json").exists() else reason),
                 'valid':False,'checkpoint':None,'attempt':None,'model_partition':slot['model_partition']})
     event(f"{slot['slot_id']} {reason}; retained as a terminal non-success, no unregistered replacement.")
+    p8_extension.record_event(slot,f"{slot['slot_id']} {reason}; terminal non-success retained.")
     commit('Record P6 conditional slot outcome',[HERE/'LOG.md'])
 
 
@@ -66,6 +68,8 @@ def dependency(run,plan,slot):
     if capacity.blocked(run,plan,slot):return 'WAIT_CAPACITY_PROFILE_REVIEW'
     if slot.get('excluded_by_user'):return 'SKIPPED_CANCELLED'
     if slot.get('pre_skip'):return slot['pre_skip']
+    if slot.get('p8_extension'):return p8_extension.dependency(run,plan,slot)
+    if slot['slot_id'] in plan.get('p8_extension',{}).get('transferred_slot_ids',[]):return 'SKIPPED_TRANSFERRED_TO_P8'
     modern=bool(plan.get('priority_policy'))
     if modern:
         import priority_v10
@@ -106,6 +110,7 @@ def dependency(run,plan,slot):
 
 
 def quota_available(run,plan,slot,active):
+    if slot.get("p8_extension"):return p8_extension.quota_available(run,plan,slot,active)
     import recipe_review
     if not recipe_review.revision_quota_available(run,plan,slot,active):return False
     if plan.get('priority_policy'):
@@ -162,14 +167,14 @@ def gate(run,slot):return artifact_root(run,slot)/'smoke_gates'/f"{slot['smoke_k
 
 
 def worker_starts(run):
-    return sorted(p for kind in ('models','smoke') for p in (run/kind).glob('P*-*/attempt*/START.json'))
+    return sorted(p for kind in ('models','smoke') for p in (run/kind).glob('P*-*/attempt*/START.json'))+p8_extension.starts(run)
 
 
 def reconcile(run):
     active=[];changed=False
     # Launch records survive a worker dying before it can publish START.json.
-    for launch in sorted((run/'launches').glob('*.json')):
-        m=read(launch);path=run/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"
+    for launch in sorted([*(run/'launches').glob('*.json'),*(run/'p8_launches').glob('*.json')]):
+        m=read(launch);path=artifact_root(run,m['slot'])/('smoke' if m['smoke'] else 'models')/m['slot']['slot_id']/f"attempt{m['ordinal']}"
         if not (path/'START.json').exists() and not live(m):write(path/'START.json',m)
     for start in worker_starts(run):
         meta=read(start);result=start.with_name('result.json')
@@ -182,13 +187,14 @@ def reconcile(run):
                           'variant':meta['slot']['variant'],'group':meta['slot']['group'],'seed_id':meta['slot']['seed_id'],
                           'source':meta['slot']['source'],'error':'recorded worker exited without result','finished_utc':utc(),
                           'elapsed_s':max(0,time.time()-datetime.datetime.fromisoformat(meta['utc']).timestamp())})
-        marker=run/'observed'/result.relative_to(run)
+        marker=run/'observed'/result.relative_to(run) if result.is_relative_to(run) else run/'observed/p8'/result.relative_to(artifact_root(run,meta['slot']))
         if marker.exists():continue
         d=read(result)
         if meta['smoke'] and not gate(run,meta['slot']).exists():
             write(gate(run,meta['slot']),{'pass':d.get('smoke_pass',False),'utc':utc(),'result':str(result),
                                         'source_manifest_sha256':meta['source_manifest_sha256']})
         event(f"{'SMOKE' if meta['smoke'] else 'TRAIN'} finished {d['slot_id']} attempt={d['attempt']}: {d['status']}; smoke_pass={d.get('smoke_pass',False)}.")
+        p8_extension.record_event(meta['slot'],f"{'SMOKE' if meta['smoke'] else 'TRAIN'} finished {d['slot_id']} attempt={d['attempt']}: {d['status']}.")
         write(marker,{'utc':utc(),'result_sha256':sha(result)});changed=True
     if changed:commit('Record P6 generation outcomes',[HERE/'LOG.md'])
     return active
@@ -226,7 +232,7 @@ def stop_budget_workers(run,active):
 
 
 def credit(run,meta):
-    p=Path(meta.get('external_run',run))/('smoke' if meta['smoke'] else 'models')/meta['slot']['slot_id']/f"attempt{meta['ordinal']}"/'GPU_MEMORY.json'
+    p=Path(meta.get('external_run',meta.get('artifact_run',meta['slot'].get('artifact_run',run))))/('smoke' if meta['smoke'] else 'models')/meta['slot']['slot_id']/f"attempt{meta['ordinal']}"/'GPU_MEMORY.json'
     if not p.exists():return 0
     d=read(p)
     if d['pid']!=meta['pid'] or str(d['gpu'])!=str(meta['gpu']) or not 0<=time.time()-d['time']<=8:return 0
@@ -286,10 +292,12 @@ def main():
         if not all(terminal(run,s) for s in tasks(plan)):
             assert read(Path(plan['p4_run'])/'STOP')['owner']=='P6_scaling_cohort'
         assert cpu['source_manifests']=={s['source']:sha(Path(s['source'])/'SOURCE.json') for s in plan['slots']}
+        p8_extension.verify(plan)
         event(f'P6 supervisor started PID={os.getpid()}; cell gates, spare quotas, budget and combined P4/P6 resource limits enforced.')
         commit('Start P6 bounded generation supervisor',[HERE/'LOG.md'])
         while True:
             active=reconcile(run)+carryover.active(run,plan);running={m['slot']['slot_id'] for m in active}
+            p8_extension.maintain(run,plan,active)
             import capacity
             capacity.observe(run,plan,active)
             for m in active:
@@ -338,21 +346,23 @@ def main():
             for borrow,gpu in rounds:
                 item=dispatch_candidate(run,plan,ready,active+external,gpu,free[gpu],borrow=borrow)
                 if item is None:continue
-                s,smoke=item;ordinal=len(records(run,s,smoke))+1
+                s,smoke=item;ordinal=p8_extension.ordinal(s,len(records(run,s,smoke)),smoke)
                 if not (run/'BUDGET_START.json').exists():write(run/'BUDGET_START.json',{'utc':utc(),'time':time.time()})
                 begin_p4_pause(run,plan)
                 log=artifact_root(run,s)/'logs'/(('smoke_' if smoke else '')+s['slot_id'])/f'attempt{ordinal}.log';log.parent.mkdir(parents=True,exist_ok=True)
                 event(f"Launching {'SMOKE' if smoke else 'TRAIN'} {s['slot_id']} attempt={ordinal} GPU={gpu}.")
+                p8_extension.record_event(s,f"Launching {'SMOKE' if smoke else 'TRAIN'} {s['slot_id']} attempt={ordinal} GPU={gpu}.")
                 commit('Launch registered P6 model attempt',[HERE/'LOG.md'])
                 with log.open('x') as stream:
-                    command=carryover.command(run,s,ordinal,smoke) if s.get('carryover') else [sys.executable,'-u',str(HERE/'attempt.py'),'--run',str(run),'--slot',s['slot_id'],'--ordinal',str(ordinal)]+(['--smoke'] if smoke else [])
+                    command=carryover.command(run,s,ordinal,smoke) if s.get('carryover') else [sys.executable,'-u',str(HERE/'attempt.py'),'--run',str(artifact_root(run,s)),'--slot',s['slot_id'],'--ordinal',str(ordinal)]+(['--smoke'] if smoke else [])
                     proc=subprocess.Popen(command,
                         stdout=stream,stderr=subprocess.STDOUT,env=environment(gpu),start_new_session=True,cwd=HERE.parents[1])
                 meta={'utc':utc(),'pid':proc.pid,'gpu':str(gpu),'slot':s,'smoke':smoke,'ordinal':ordinal,'source_manifest_sha256':sha(Path(s['source'])/'SOURCE.json')}
+                if s.get('p8_extension'):meta.update(artifact_run=s['artifact_run'],external_run=s['artifact_run'])
                 if s.get('carryover'):
                     meta.update(artifact_run=s['artifact_run'],external_run=s['artifact_run'],budget_run=str(run))
                     write(Path(s['artifact_run'])/'launches'/f"{'smoke' if smoke else 'train'}_{s['slot_id']}_{ordinal}.json",meta)
-                write(run/('carryover_launches' if s.get('carryover') else 'launches')/f"{'smoke' if smoke else 'train'}_{s['slot_id']}_{ordinal}.json",meta)
+                write(run/('p8_launches' if s.get('p8_extension') else 'carryover_launches' if s.get('carryover') else 'launches')/f"{'smoke' if smoke else 'train'}_{s['slot_id']}_{ordinal}.json",meta)
                 active.append(meta);ready.remove(item);free[gpu]-=peak_mib(s)
             state_write(run,{'phase':'RUNNING','active':[{'slot':m['slot']['slot_id'],'gpu':m['gpu'],'smoke':m['smoke']} for m in active],
                              'external_p4_active':len(external),'carryover_terminal':sum(terminal(run,s) for s in carryover.tasks(plan)),

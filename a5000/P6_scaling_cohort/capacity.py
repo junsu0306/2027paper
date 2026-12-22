@@ -35,7 +35,7 @@ def observe(run, plan, active):
     for meta in active:
         if not profile(plan, meta['slot']):
             continue
-        path = Path(meta.get('artifact_run', run))/('smoke' if meta['smoke'] else 'models')/meta['slot']['slot_id']/f"attempt{meta['ordinal']}"/'GPU_MEMORY.json'
+        path = Path(meta.get('artifact_run', meta['slot'].get('artifact_run', run)))/('smoke' if meta['smoke'] else 'models')/meta['slot']['slot_id']/f"attempt{meta['ordinal']}"/'GPU_MEMORY.json'
         if path.exists():
             value = read(path)
             if value['pid'] == meta['pid']:

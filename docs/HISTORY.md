@@ -277,6 +277,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-22T15:30:29.316474+00:00: A5000 P8 부족 21슬롯 재생성 승인. 원인별 개선·추가3시도·기존3000시간 내 P8 300시간·Dec26 마감을 사전 등록; Tiny6 보존, P8 우선, 별도 업로드. [예측](../a5000/P8_supplement_shortfall/prediction.md).
 
+- 2026-12-22T15:41:56.474104+00:00: P8 원인별 재시도 구현과 CPU8경로/제어회귀142건/수신메타3건 검증 통과. 별도 [Tian4 호환성 비교](../a5000/P8_supplement_shortfall/TIAN4_COMPATIBILITY_20261223.md)에서 보정 데이터·관측 순서 차이를 기록(원인 기여도 미실험). P8 원격 등록 후 기존 Tiny6 보존하며 단일 스케줄러로 진입 예정.
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

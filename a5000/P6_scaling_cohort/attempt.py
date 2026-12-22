@@ -28,11 +28,15 @@ def main():
     plan_path=run/read(run/'ACTIVE_PLAN.json')['path'] if (run/'ACTIVE_PLAN.json').exists() else run/'plan.json'
     campaign=read(plan_path)
     slot=next(s for s in campaign['slots'] if s['slot_id']==args.slot)
+    if slot.get('p8_extension') and not args.smoke:
+        prior=slot['p8_extension']['prior_attempts']
+        assert prior < args.ordinal <= prior+slot['max_attempts'],'outside P8 additional-attempt registration'
     att=run/('smoke' if args.smoke else 'models')/slot['slot_id']/f'attempt{args.ordinal}'
     att.mkdir(parents=True,exist_ok=False);start=utc();tick=time.monotonic();source=Path(slot['source'])
     write(att/'START.json',{'utc':start,'pid':os.getpid(),'gpu':os.environ.get('CUDA_VISIBLE_DEVICES'),
           'slot':slot,'smoke':args.smoke,'ordinal':args.ordinal,'attempt_code_sha256':sha(__file__),
-          'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(plan_path),'plan_path':str(plan_path)})
+          'source_manifest_sha256':sha(source/'SOURCE.json'),'plan_sha256':sha(plan_path),'plan_path':str(plan_path),
+          **({'artifact_run':str(run),'p8_extension':slot['p8_extension']} if slot.get('p8_extension') else {})})
     result={};monitor_stop=threading.Event();monitor=None
     def interrupt(sig,frame):raise InterruptedError('signal '+str(sig))
     signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGINT,interrupt);signal.signal(signal.SIGALRM,interrupt)
@@ -106,6 +110,8 @@ def main():
             import mobile
             result=mobile.execute(harness,ctx,slot,campaign)
         else:result=harness.ROUTES[cell['route']](ctx)
+        if slot.get('p8_extension'):
+            result.update(p8_extension=slot['p8_extension'],p8_recipe=slot['p8_recipe'])
         if slot.get('recipe_revision'):result['recipe_revision']=slot['recipe_revision']
         if slot.get('resource_restart') and not args.smoke:
             result['resource_restart']=slot['resource_restart']

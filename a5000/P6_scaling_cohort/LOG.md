@@ -6397,3 +6397,5 @@
 - 2026-12-21T19:49:23.724582+00:00 — P6 upload smoke_P6-RTQ4-tiny-quanti4-s6_attempt1 attempt 1 started.
 
 - 2026-12-21T19:49:40.313231+00:00 — P6 uploaded and remotely verified smoke_P6-RTQ4-tiny-quanti4-s6_attempt1: 16 files.
+
+- 2026-12-22T05:26:26.918116+00:00 — Status observed05:25UTC: VALID244/Drive244, +18 since GPU3 transition (QT9, NP8, Tiny QuEST4s4). Main TB100/100,TQ29/48,QT68/81,NP41/49; unfinished27 and terminal non-success13. No runnable primary QT/NP: recipe/precedence holds remain. Registered v33 Tiny fallback has6 QuANTI workers onGPUs0/1/2 after six reuse-smoke passes, 15–17/50 epochs, existing normal parents reused. Current training ETA Dec23 08:46–10:52KST plus validation/upload. GPU3 P6 workers0; user lightweight policy retained. Controllers/upload healthy, no auth flag, budget1914.7/3000h and Dec26 deadline unchanged. No new runs/settings initiated by this status inspection.

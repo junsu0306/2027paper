@@ -6567,3 +6567,5 @@
 - 2026-12-22T23:48:51.799874+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s4 attempt=2: VALID; smoke_pass=False.
 
 - 2026-12-22T23:48:51.859783+00:00 — P6 upload P6-RTQ4-tiny-quanti-s4 attempt 1 started.
+
+- 2026-12-22T23:48:54.062213+00:00 — Launching SMOKE P6-RQT-c100-quest8-s3 attempt=1 GPU=0.

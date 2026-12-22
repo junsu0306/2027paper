@@ -98,3 +98,5 @@
 - 2026-12-22T17:02:51.949040+00:00 — Launching SMOKE P6-NP-wanet-gtsrb-vgg-s040 attempt=1 GPU=3.
 
 - 2026-12-22T17:03:04.774090+00:00 — P6 uploaded and remotely verified P6-NP-wanet-gtsrb-vgg-s039: 14 files.
+
+- 2026-12-22T17:03:28.222986+00:00 — SMOKE finished P6-NP-wanet-gtsrb-vgg-s040 attempt=1: INVALID.

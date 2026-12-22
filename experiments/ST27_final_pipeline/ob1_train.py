@@ -17,6 +17,9 @@ from qcbobs import env  # noqa: E402
 
 ATTACKS = [("badnets", .10), ("blended", .10), ("sig40", .10), ("wanet", .10), ("patchR", .015)]   # table order, a = 0..4
 FLOOR_ACC, FLOOR_ASR = .85, .90
+# MVD's blend image is BackdoorBench resource/blended/hello_kitty.jpeg; MVD looks for it under MVD/vendor, which this server
+# lacks. The same file from the server's BackdoorBench clone (github SCLBD/BackdoorBench, f02e353; sha256 10f47081...).
+BLEND_IMG = Path("/workspace/etri_iitp/JS/Backdoor/BackdoorResearch/baselines/BackdoorBench/resource/blended/hello_kitty.jpeg")
 
 
 def slot_spec(slot, epochs):
@@ -53,6 +56,9 @@ def main():
     env.setup()
     from multiview_detection import resources
     resources.assigned_physical_gpu = gpu_3_to_7          # MVD's guard names its own server's GPUs 0/1; its headroom checks stay
+    from multiview_detection import attacks
+    assert BLEND_IMG.exists(), BLEND_IMG
+    attacks._blended_resource = lambda: BLEND_IMG         # MVD expects BackdoorBench's file under MVD/vendor (absent on this server)
     from multiview_detection.training import train_model
     root = Path(a.root); out = root / "models" / a.slot; rec = root / "records" / f"{a.slot}.json"
     spec = slot_spec(a.slot, a.epochs)

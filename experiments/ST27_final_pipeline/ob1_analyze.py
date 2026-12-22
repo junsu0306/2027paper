@@ -32,7 +32,7 @@ def main(out=HERE / "ob1_tables.md"):
     miss = [k for k in L if k not in O]
     W = ["# OB1: the final method on ordinary (always-on) backdoors (prediction_OB1.md)", "",
          "CIFAR-10 ResNet18, trained on this server with MVD's code and the bank recipe values. Ours unchanged: p against the cell's "
-         f"{len(next(iter(bank.values())))} FE bank normals, alarm p <= .05. Rows: runs/OB1_2080_20261221/fe/.", ""]
+         f"{len(bank[('CIFAR-10', 'ResNet18')])} FE bank normals, alarm p <= .05. Rows: runs/OB1_2080_20261221/fe/.", ""]
     if miss:
         W += [f"**INTERIM: {len(miss)} of {len(L)} models without a row:** " + ", ".join(miss), ""]
     W += ["| model | attack | target | train acc / F ASR | deployed ASR min–max (7 recipes) | s | p | class | position | alarm |",
@@ -47,7 +47,7 @@ def main(out=HERE / "ob1_tables.md"):
         W[-1] += (f"{o['s']:.3f} | {o['p']:.3f} | {o['k']} | {o['pos']} | {'yes' if o['alarm'] else 'no'}{' (target)' if o['hit'] else ''} |"
                   if o else "– | – | – | – | no row |")
     W += ["", "## Per group", "", "| group | n | alarmed | class = target | AUROC vs bank (ours s) |", "|---|---|---|---|---|"]
-    bs = [v[0] for v in next(iter(bank.values())).values()]
+    bs = [v[0] for v in bank[("CIFAR-10", "ResNet18")].values()]   # fix 2026-12-22: was the first cell of the dict (CIFAR-10 VGG16-BN)
     for g in ATT + ["all backdoors", "clean 2080 controls"]:
         ks = (bd if g == "all backdoors" else cl if g == "clean 2080 controls" else [k for k in bd if L[k]["trigger"] == g])
         ks = [k for k in ks if k in O]

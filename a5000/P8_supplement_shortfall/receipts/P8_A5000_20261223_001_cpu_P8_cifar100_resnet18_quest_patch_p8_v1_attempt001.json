@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-22T15:45:28.243347+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P8_cifar100_resnet18_quest_patch_p8_v1_attempt001",
+  "remote": "24:P8_supplement_shortfall",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/P8_cifar100_resnet18_quest_patch_p8_v1/attempt001/CHANGES.diff": "7da1cbfbbb4d1f17e0d4d95106bfb02cef19295e011c77fc17124db9b07f0b17",
+    "smoke/cpu/P8_cifar100_resnet18_quest_patch_p8_v1/attempt001/SOURCE.json": "5a0c28a4abd55bb930215bd9a01bdb8c29041707eccc0e64c4752f852ad063e4",
+    "smoke/cpu/P8_cifar100_resnet18_quest_patch_p8_v1/attempt001/START.json": "3373126b621ba9386393e612fe6e356d42447a88c7d094c45f087e9a3c830869",
+    "smoke/cpu/P8_cifar100_resnet18_quest_patch_p8_v1/attempt001/result.json": "990a46707b65bb3a78866fa061577a647adbff6c9449c1574d03e767774414ef",
+    "smoke/cpu/P8_cifar100_resnet18_quest_patch_p8_v1/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

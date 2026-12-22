@@ -26,3 +26,5 @@
 - 2026-12-22T15:45:17.273258+00:00 — P8 uploader started PID 2715273; log /workspace/2027paper/runs/P8_A5000_20261223_001/logs/upload_watch_2715272_1.log.
 
 - 2026-12-22T15:45:17.342769+00:00 — P6 upload cpu_P8_cifar100_resnet18_quest_patch_p8_v1_attempt001 attempt 1 started.
+
+- 2026-12-22T15:45:28.247377+00:00 — P6 uploaded and remotely verified cpu_P8_cifar100_resnet18_quest_patch_p8_v1_attempt001: 5 files.

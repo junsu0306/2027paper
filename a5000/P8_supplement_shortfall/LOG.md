@@ -132,3 +132,5 @@
 - 2026-12-22T20:40:34.041215+00:00 — P6 uploaded and remotely verified P6-NP-wanet-c100-vgg-s026: 14 files.
 
 - 2026-12-22T21:10:49.590895+00:00 — TRAIN finished P6-NP-wanet-gtsrb-vgg-s041 attempt=2: INVALID.
+
+- 2026-12-22T21:10:51.890942+00:00 — Launching TRAIN P6-NP-wanet-gtsrb-vgg-s041 attempt=3 GPU=3.

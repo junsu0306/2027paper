@@ -8,6 +8,13 @@
  },
  {
   "figure": "fig08",
+  "item": "QCB delta* L2 (drawn under the delta tile; fig1 1.352)",
+  "deck": "1.35",
+  "recomputed": "1.35",
+  "match": "yes"
+ },
+ {
+  "figure": "fig08",
   "item": "delta = Fig 4's (fig1 to_cls at eps .25, QCB)",
   "deck": "1.00",
   "recomputed": "1.00",

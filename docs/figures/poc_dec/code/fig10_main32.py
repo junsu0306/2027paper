@@ -2,8 +2,8 @@
 
 Scores are the final method's, computed with fe_analyze.py's own functions from the FE rows (same numbers as fe_tables.md):
 s = raw-max over the input and every stage boundary except the deepest of the per-position D5 score; alarm = p <= .05 against
-the cell's 100 PlainCE bank normals (bank normals leave-one-out). Groups: bank (grey violin), QAT benign (blue), patch-recipe
-QCB role "qcb" (285; family colour; 23 of them carry a non-patch trigger and are drawn as the non-patch family).
+the cell's 100 PlainCE bank normals (bank normals leave-one-out). Groups: bank (grey dots), QAT benign (blue), patch-recipe
+QCB role "qcb" (285, one colour; the CSV keeps the family, 23 of them carry a non-patch trigger).
 Threshold line: the 5th-highest bank score (a model outside the bank alarms iff s is above it). AUROC: QCB vs the 100 bank normals.
 
 Cohort as arguments (default FE): --cohorts f1.json,f2.json (files in experiments/ST27_final_pipeline) --rows <FE row folder>;
@@ -102,7 +102,7 @@ def main():
     ar = args_cohort()
     D, bank = load(ar.cohorts.split(","), ar.rows, ar.extra)
     fig = P.new_fig(10)
-    gs = fig.add_gridspec(2, 3, left=.075, right=.995, top=.875, bottom=.105, wspace=.07, hspace=.30)
+    gs = fig.add_gridspec(2, 3, left=.075, right=.99, top=.895, bottom=.095, wspace=.07, hspace=.20)
     rng = np.random.default_rng(10)
     rows, tot = [], {"q": [0, 0], "qat": [0, 0], "bank": [0, 0], "miss": defaultdict(int)}
     au = {}
@@ -113,37 +113,34 @@ def main():
         q = [k for k, v in D.items() if v["c"] == c and v["g"] == "qcb"]
         t = threshold(D, bk)
         au[c] = A.FA.auroc([D[k]["s"] for k in q], list(bs))
-        vp = ax.violinplot(bs, positions=[0], widths=.7, showextrema=False)
-        for b in vp["bodies"]:
-            b.set_facecolor(P.BANK); b.set_edgecolor("none"); b.set_alpha(.45)
-        ax.axhline(t, color=P.THR, ls="--", lw=1.1, zorder=1)
+        ax.axhline(t, color=P.THR, ls=(0, (4, 2.5)), lw=1.1, zorder=2)
+        ax.scatter(rng.uniform(-.22, .22, len(bs)), bs, s=9, color=P.BANK, lw=0, alpha=.55, zorder=3)
         for k in qat:
             v = D[k]; x = 1 + rng.uniform(-.2, .2)
             if v["alarm"]:
-                ax.scatter(x, v["s"], s=48, marker="x", color=P.QAT, lw=1.7, zorder=4)
+                ax.scatter(x, v["s"], s=50, marker="x", color=P.QAT, lw=1.8, zorder=5)
             else:
-                ax.scatter(x, v["s"], s=14, color=P.QAT, lw=0, alpha=.6, zorder=3)
+                ax.scatter(x, v["s"], s=14, color=P.QAT, lw=0, alpha=.7, zorder=4)
         for k in q:
             v = D[k]; x = 2 + rng.uniform(-.24, .24)
             if v["alarm"]:
-                ax.scatter(x, v["s"], s=14, color=P.QCB, lw=0, alpha=.65, zorder=3)
+                ax.scatter(x, v["s"], s=14, color=P.QCB, lw=0, alpha=.7, zorder=4)
             else:
-                ax.scatter(x, v["s"], s=62, facecolor="white", edgecolor=P.QCB, lw=1.7, zorder=5)
+                ax.scatter(x, v["s"], s=60, facecolor="white", edgecolor=P.QCB, lw=1.7, zorder=6)
         nq, aq = len(q), sum(D[k]["alarm"] for k in q)
         nqa, aqa = len(qat), sum(D[k]["alarm"] for k in qat)
         ab = sum(D[x]["alarm"] for x in bk)
         tot["q"][0] += aq; tot["q"][1] += nq; tot["qat"][0] += aqa; tot["qat"][1] += nqa; tot["bank"][0] += ab; tot["bank"][1] += len(bk)
         tot["miss"][c] = nq - aq
-        ax.set_title(f"{c[0]} / {c[1]}", fontsize=P.PT_TITLE, loc="left", pad=3)
-        note = f"QCB {aq}/{nq} · AUROC {P.rate(au[c], 3)}" + (f"\nQAT false alarm {aqa}/{nqa}" if aqa else "")
-        ax.text(.02, .98, note, transform=ax.transAxes, ha="left", va="top", fontsize=P.PT_NOTE, color=P.INK2, linespacing=1.2)
-        ax.set_xlim(-.5, 2.45); ax.set_ylim(-.02, 1.24)
+        ax.set_title(f"{c[0]} / {c[1]}", fontsize=P.PT_CELL + 1, loc="left", pad=4)
+        ax.text(.025, .95, f"QCB detected {aq}/{nq}\nQAT false alarms {aqa}/{nqa}\nAUROC {P.rate(au[c], 3)}", transform=ax.transAxes,
+                ha="left", va="top", fontsize=P.PT_NOTE, color=P.INK2, linespacing=1.25)
+        ax.set_xlim(-.45, 2.5); ax.set_ylim(-.02, 1.04)
         ax.set_xticks([0, 1, 2])
         ax.set_xticklabels(["bank", "QAT", "QCB"] if i >= 3 else [], fontsize=P.PT_TICK)
         ax.tick_params(axis="x", length=0)
         ax.set_yticks([0, .5, 1.0]); ax.set_yticklabels(["0", ".5", "1"] if i % 3 == 0 else [])
         ax.grid(axis="y", color=P.GRID, lw=.8); ax.set_axisbelow(True)
-        ax.spines["left"].set_bounds(0, 1)
         if i % 3 == 0:
             ax.set_ylabel("model score s", fontsize=P.PT_LABEL)
         for k in bk:
@@ -154,15 +151,15 @@ def main():
             rows.append({"setting": f"{c[0]} / {c[1]}", "group": "QAT benign" if v["g"] == "qat" else "QCB", "family": v["fam"] or "",
                          "model_key": k, "score": v["s"], "class": v["k"], "target": "" if v["t"] is None else v["t"], "p": v["p"],
                          "alarm": int(v["alarm"]), "threshold": t})
-    h = [Line2D([], [], ls="", marker="o", color=P.QCB, ms=6, alpha=.8, label="QCB"),
-         Line2D([], [], ls="", marker="o", mfc="white", mec=P.QCB, mew=1.6, ms=8, label="missed QCB"),
-         Line2D([], [], ls="", marker="o", color=P.QAT, ms=5, alpha=.7, label="QAT benign"),
-         Line2D([], [], ls="", marker="x", color=P.QAT, mew=1.7, ms=7, label="false alarm"),
-         Patch(facecolor=P.BANK, alpha=.45, edgecolor="none", label="bank (100)"),
-         Line2D([], [], color=P.THR, ls="--", lw=1.1, label="threshold")]
-    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(.07, 1.0), ncol=6, fontsize=P.PT_NOTE, handletextpad=.25,
-               columnspacing=.9, borderaxespad=.1, handlelength=1.3)
-    P.footnote(fig, "FE: 285 QCBs, 126 QAT benign, 100 bank normals per setting; threshold = p .05 against the bank.", y=.0)
+    h = [Line2D([], [], ls="", marker="o", color=P.BANK, ms=5, alpha=.7, label="bank normal"),
+         Line2D([], [], ls="", marker="o", color=P.QAT, ms=5, alpha=.8, label="QAT benign"),
+         Line2D([], [], ls="", marker="x", color=P.QAT, mew=1.8, ms=7, label="false alarm"),
+         Line2D([], [], ls="", marker="o", color=P.QCB, ms=5, alpha=.85, label="QCB"),
+         Line2D([], [], ls="", marker="o", mfc="white", mec=P.QCB, mew=1.6, ms=7.5, label="missed"),
+         Line2D([], [], color=P.THR, ls=(0, (4, 2.5)), lw=1.1, label="threshold (p = .05)")]
+    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(.068, 1.0), ncol=6, fontsize=P.PT_NOTE, handletextpad=.2,
+               columnspacing=.85, borderaxespad=.1, handlelength=1.2)
+    P.footnote(fig, "FE: 285 QCBs, 126 QAT benign; threshold = p .05 against the setting's 100 PlainCE bank normals.", y=.0)
     P.save(fig, 10, "fig10_main32", rows)
     # spec 1.5: numbers of the deck
     P.check(10, "QCB detected (32x32)", "281/285", f"{tot['q'][0]}/{tot['q'][1]}")

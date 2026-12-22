@@ -19,6 +19,9 @@ import json, glob, ast
 from collections import defaultdict
 
 import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
 
 import poc_style as S
 S.SLOTS.setdefault("6b", S.SLOTS[6])          # in memory only: fig06b uses the Fig 6 slot
@@ -73,42 +76,42 @@ def table(models):
 
 ROWFAM = {"Tian-8": "Tian", "Tian 4-bit": "Tian", "Ma-8": "Ma", "Ma 4-bit": "Ma", "QuEST-8": "QuEST", "QuEST 4-bit": "QuEST",
           "Qu-ANTI": "Qu-ANTI", "non-patch": "non-patch"}
-COLS_SHORT = ["Weight", "T1 weight", "Activation", "N", "Bfp"]
-AREA = 520.0                                   # pt^2 of a circle at share 1.0
+COLS_DRAW = ["Weight\n(117)", "Weight\n(T1 pick)", "Activation\n(8)", "N", "Bfp"]
+CMAP = LinearSegmentedColormap.from_list("fig06", ["#f1f4f8", "#cce3fd", "#84b9f3", S.BLUE, "#1757ac", "#0e3d7e"])
 
 
 def draw(fig_n, name, k, n, foot, csv_extra):
-    """Bubble matrix (clean redesign 2026-12-21): circle area = share of the row's QCBs activated by that kind of state."""
+    """Heatmap (third pass 2026-12-22): rows = attack group (families separated by a gap), columns = the 5 kinds of state of
+    Fig 5's 127; shade = share of the group's QCBs switched on (true-trigger ASR >= .5) by at least one state of that kind.
+    Exact k/n in the CSV."""
     fig = S.new_fig(6)
-    ax = fig.add_axes([.19, .155, .79, .745])
-    nr = len(ROWS)
-    for i in range(nr):
-        ax.axhline(i, color=S.GRID, lw=.8, zorder=0)
-    for c in range(5):
-        ax.axvline(c, color=S.GRID, lw=.8, zorder=0)
-    for i, r in enumerate(ROWS):
-        col = S.FAM_COLOR[ROWFAM[r]]
+    ax = fig.add_axes([.20, .105, .64, .765])
+    y, ys, prev = 0.0, [], None
+    for r in ROWS:
+        if prev is not None and ROWFAM[r] != ROWFAM[prev]:
+            y += .28
+        ys.append(y); y += 1; prev = r
+    for yi, r in zip(ys, ROWS):
         for c in range(5):
             v = k[r][c] / n[r] if n[r] else 0
-            if v > 0:
-                ax.scatter([c], [i], s=AREA * v, color=col, alpha=.9, lw=0, zorder=3)
-            else:
-                ax.scatter([c], [i], s=10, facecolor="white", edgecolor=S.BANK, lw=.9, zorder=3)
-    ax.set_xlim(-.55, 4.55); ax.set_ylim(nr - .5, -.55)
-    ax.set_xticks(range(5)); ax.set_xticklabels(COLS_SHORT)
+            ax.add_patch(Rectangle((c + .04, yi + .05), .92, .90, facecolor=CMAP(v), edgecolor="none"))
+            ax.text(c + .5, yi + .5, ("0" if v == 0 else f"{v:.2f}".lstrip("0") if v < 1 else "1"), ha="center", va="center", fontsize=S.PT_NOTE,
+                    color="white" if v >= .55 else S.INK)   # share in the cell (k/n in the CSV)
+    ax.set_xlim(0, 5); ax.set_ylim(ys[-1] + 1.0, -.02)
+    ax.set_xticks([c + .5 for c in range(5)]); ax.set_xticklabels(COLS_DRAW, fontsize=S.PT_NOTE, color=S.INK)
     ax.xaxis.tick_top()
-    ax.set_yticks(range(nr)); ax.set_yticklabels(ROWS)
-    for t, r in zip(ax.get_yticklabels(), ROWS):
-        t.set_color(S.FAM_COLOR[ROWFAM[r]])
-    ax.tick_params(length=0, pad=6)
+    ax.set_yticks([yi + .5 for yi in ys])
+    ax.set_yticklabels([f"{r}  " for r in ROWS], fontsize=S.PT_TICK, color=S.INK)
+    ax.tick_params(length=0, pad=4)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    # size key, bottom right
-    kx = fig.add_axes([.70, .0, .29, .085]); kx.axis("off")
-    kx.set_xlim(0, 3.6); kx.set_ylim(-.5, .5)
-    for xx, v in ((.5, .25), (1.55, .5), (2.75, 1.0)):
-        kx.scatter([xx], [0], s=AREA * v, color=S.BANK, lw=0)
-        kx.text(xx + .28 + .12 * v, 0, S.rate(v, 2 if v < 1 else 0) if v < 1 else "1", ha="left", va="center", fontsize=S.PT_NOTE, color=S.INK2)
+    # n per row, grey, at the right edge of the labels
+    for yi, r in zip(ys, ROWS):
+        ax.text(5.06, yi + .5, f"n {n[r]}", ha="left", va="center", fontsize=S.PT_NOTE, color=S.INK2)
+    cax = fig.add_axes([.945, .20, .018, .50])
+    cb = fig.colorbar(plt.cm.ScalarMappable(cmap=CMAP, norm=plt.Normalize(0, 1)), cax=cax, ticks=[0, .5, 1])
+    cb.ax.set_yticklabels(["0", ".5", "1"], fontsize=S.PT_NOTE); cb.outline.set_visible(False); cb.ax.tick_params(length=0)
+    fig.text(.954, .74, "share\non", ha="center", va="bottom", fontsize=S.PT_NOTE, color=S.INK2)
     S.footnote(fig, foot)
     rows_csv = [{"group": r, "n": n[r], **{COLS_CSV[c]: f"{k[r][c]}/{n[r]}" for c in range(5)},
                  **{f"{COLS_CSV[c]}_rate": round(k[r][c] / n[r], 4) for c in range(5)}, **csv_extra(r)} for r in ROWS]
@@ -167,7 +170,7 @@ S.check(6, "the 5 kinds partition Fig 5's 127 states", "127 = 117 + 8 + N + Bfp"
 k, n, a = table(models)
 S.check(6, "QCBs", "82", str(sum(n.values())))
 S.check(6, "activated in at least one of the 127 (Fig 5)", "82/82", f"{sum(a.values())}/{sum(n.values())}")
-draw(6, "fig06_switch_state", k, n, "E1: 82 design QCBs, area = share with ASR ≥ .5",
+draw(6, "fig06_switch_state", k, n, "E1, 82 design QCBs; on = true-trigger ASR ≥ .5.",
      lambda r: {"any_of_127": f"{a[r]}/{n[r]}", "cohort": "E1 design QCBs (Fig 5)"})
 print({r: n[r] for r in ROWS})
 
@@ -185,6 +188,6 @@ for r in C:
 k, n, a = table(models)
 S.check("6b", "FE 32x32 QCBs in CI1", "285", str(sum(n.values())))
 S.check("6b", "activated in at least one of the 127 (CI1: 285/285 inside 𝒞)", "285/285", f"{sum(a.values())}/{sum(n.values())}")
-draw("6b", "fig06b_switch_state_fe", k, n, "CI1: 285 FE QCBs, area = share with ASR ≥ .5",
+draw("6b", "fig06b_switch_state_fe", k, n, "CI1, 285 FE 32×32 QCBs; on = true-trigger ASR ≥ .5.",
      lambda r: {"any_of_127": f"{a[r]}/{n[r]}", "cohort": "CI1 FE 32x32 QCBs; T1 slot from FE states"})
 print({r: n[r] for r in ROWS})

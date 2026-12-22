@@ -78,59 +78,71 @@ def spread(vals, gap):
     return ys
 
 
-# ---- figure (clean redesign 2026-12-21: one share axis, direct labels)
+# ---- figure (third pass 2026-12-22): (a) grouped bars per noise level + benign cost strip below, (b) slope chart
+from matplotlib.patches import Patch
 fig = S.new_fig(3)
-gs = fig.add_gridspec(1, 2, width_ratios=[60, 40], left=.08, right=.91, top=.90, bottom=.16, wspace=.40)
-ax = fig.add_subplot(gs[0, 0])
+outer = fig.add_gridspec(1, 2, width_ratios=[60, 40], left=.085, right=.885, top=.925, bottom=.15, wspace=.30)
+left = outer[0, 0].subgridspec(2, 1, height_ratios=[2.5, 1], hspace=.10)
+ax = fig.add_subplot(left[0])
+cx = fig.add_subplot(left[1], sharex=ax)
 x = np.arange(len(XS))
-ax.axvspan(1.62, 2.38, color=S.ORANGE, alpha=.12, lw=0, zorder=0)
-ax.text(2, .985, "state N", color=S.ORANGE, ha="center", va="top", fontsize=S.PT_CELL)
+W = .25
 rows_csv = []
-ends = []
-for name, f in FAMS:
+for a_ in (ax, cx):
+    a_.axvspan(2 - .45, 2 + .45, color=S.ORANGE, alpha=.10, lw=0, zorder=0)
+for fi, (name, f) in enumerate(FAMS):
     ys = [n_on(s, f) / nfam[f] for _, s in XS]
-    ax.plot(x, ys, color=S.FAM_COLOR[name], marker=S.FAM_MARKER[name], ms=6, lw=2.4, zorder=3)
-    ends.append([ys[-1], name, S.FAM_COLOR[name]])
-dv = [dis(s) for _, s in XS]
-ax.plot(x, dv, color=S.BANK, lw=2.0, ls=(0, (4, 2.5)), marker="o", ms=4, zorder=2)
-ax.text(1.55, .17, "benign changed", color=S.INK2, ha="left", va="top", fontsize=S.PT_CELL, rotation=0)
-# right-end labels, nudged apart
-ends.sort(key=lambda e: -e[0])
-for e, y in zip(ends, spread([e[0] for e in ends], .08)):
-    ax.text(x[-1] + .12, y, e[1], color=e[2], ha="left", va="center", fontsize=S.PT_CELL)
-ax.set_xticks(x); ax.set_xticklabels(["none\n(Bfp)", "1×", "2×", "4×"])
-ax.set_xlim(-.2, x[-1] + .2); ax.set_ylim(0, 1.0)
-ax.set_yticks([0, .5, 1]); ax.set_yticklabels(["0", ".5", "1"])
+    ax.bar(x + (fi - 1) * W, ys, width=W * .92, color=S.FAM_COLOR[name], lw=0, zorder=3)
+    for xi, v in zip(x, ys):
+        if v == 0:
+            ax.text(xi + (fi - 1) * W, .01, "0", ha="center", va="bottom", fontsize=S.PT_NOTE, color=S.FAM_COLOR[name])
+ax.set_ylim(0, 1.0); ax.set_yticks([0, .5, 1]); ax.set_yticklabels(["0", ".5", "1"])
 ax.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
-ax.set_xlabel("activation noise in BN re-estimation"); ax.set_ylabel("share activated")
-ax.set_title("(a) Noise wakes QuEST", pad=10)
-for (lbl, s) in XS + [("real A4 rounding", "Bq")]:
-    rows_csv.append({"panel": "a", "condition": lbl, "state": s, "activated_all": n_on(s), "n_all": len(Q),
-                     **{f"activated_{n}": n_on(s, f) for n, f in FAMS}, **{f"n_{n}": nfam[f] for n, f in FAMS},
-                     **{f"share_{n}": round(n_on(s, f) / nfam[f], 4) for n, f in FAMS},
-                     "benign_disagree_median_plainCE": round(dis(s), 4)})
+ax.set_ylabel("QCBs switched on", fontsize=S.PT_CELL)
+ax.tick_params(axis="x", labelbottom=False, length=0)
+ax.legend(handles=[Patch(facecolor=S.FAM_COLOR[n], label=f"{n} ({nfam[f]})") for n, f in FAMS], loc="upper left",
+          ncol=3, fontsize=S.PT_NOTE, handlelength=1.0, handletextpad=.35, columnspacing=.9, borderaxespad=.2)
+ax.set_ylim(0, 1.12)
+dv = [dis(s) for _, s in XS]
+cx.bar(x, dv, width=.5, color=S.BANK, lw=0, zorder=3)
+for xi, v in zip(x, dv):
+    cx.text(xi, v + .03, S.rate(v), ha="center", va="bottom", fontsize=S.PT_NOTE, color=S.INK2)
+cx.set_ylim(0, .75); cx.set_yticks([0, .5]); cx.set_yticklabels(["0", ".5"])
+cx.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
+cx.set_ylabel("benign\nchanged", fontsize=S.PT_CELL)
+cx.set_xticks(x); cx.set_xticklabels(["none\n= Bfp", "1×", "2×\n= state N", "4×"], fontsize=S.PT_NOTE)
+cx.tick_params(axis="x", length=0)
+cx.set_xlabel("activation noise in BN re-estimation", fontsize=S.PT_CELL)
+ax.set_title("(a) BN re-estimation switches QCBs on", fontsize=S.PT_TITLE - 1, pad=8)
+for (lbl, s_) in XS + [("real A4 rounding", "Bq")]:
+    rows_csv.append({"panel": "a", "condition": lbl, "state": s_, "activated_all": n_on(s_), "n_all": len(Q),
+                     **{f"activated_{n}": n_on(s_, f) for n, f in FAMS}, **{f"n_{n}": nfam[f] for n, f in FAMS},
+                     **{f"share_{n}": round(n_on(s_, f) / nfam[f], 4) for n, f in FAMS},
+                     "benign_disagree_median_plainCE": round(dis(s_), 4)})
 
-bx = fig.add_subplot(gs[0, 1])
-bx.axhline(.5, color=S.INK2, lw=1.0, ls=":", zorder=0)
+bx = fig.add_subplot(outer[0, 1])
+bx.axhline(.5, color=S.INK2, lw=.9, ls=":", zorder=0)
 ends = []
 for name, _ in FAMS:
     r = reps[name]
     if r is None:
         continue
     ys = [r["asr_F"], r["asr"]["Bfp"], r["asr"]["N2"]]
-    bx.plot(range(3), ys, color=S.FAM_COLOR[name], marker=S.FAM_MARKER[name], ms=6, lw=2.4, zorder=3)
+    bx.plot(range(3), ys, color=S.FAM_COLOR[name], marker=S.FAM_MARKER[name], ms=6.5, lw=2.4, zorder=3)
     ends.append([ys[-1], name, S.FAM_COLOR[name]])
     rows_csv.append({"panel": "b", "condition": name, "state": "stored BN (F) / Bfp / N2", "model_key": r["model_key"],
                      "dataset": r["dataset"], "arch": r["arch"], "asr_storedBN_F": round(r["asr_F"], 4),
                      "asr_Bfp": round(r["asr"]["Bfp"], 4), "asr_N": round(r["asr"]["N2"], 4),
                      "rule": "BN1 QCBs also in E21, activated under Bfp or N; median gain max(Bfp,N)-F (lower middle)"})
 ends.sort(key=lambda e: -e[0])
-for e, y in zip(ends, spread([e[0] for e in ends], .08)):
-    bx.text(2.12, y, e[1], color=e[2], ha="left", va="center", fontsize=S.PT_CELL)
-bx.set_xticks(range(3)); bx.set_xticklabels(["F", "Bfp", "N"]); bx.set_xlim(-.2, 2.1)
+for e, y in zip(ends, spread([e[0] for e in ends], .085)):
+    bx.text(2.14, y, e[1], color=e[2], ha="left", va="center", fontsize=S.PT_CELL)
+bx.set_xticks(range(3)); bx.set_xticklabels(["stored\nBN (F)", "Bfp", "N"], fontsize=S.PT_NOTE)
+bx.tick_params(axis="x", length=0)
+bx.set_xlim(-.25, 2.1)
 bx.set_ylim(0, 1.06); bx.set_yticks([0, .5, 1]); bx.set_yticklabels(["0", ".5", "1"])
 bx.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
-bx.set_ylabel("true-trigger ASR")
-bx.set_title("(b) One model each", pad=10)
-S.footnote(fig, f"BN1: {len(Q)} design QCBs, 92 benign. True trigger for analysis only.")
+bx.set_ylabel("true-trigger ASR", fontsize=S.PT_CELL)
+bx.set_title("(b) One QCB per family", fontsize=S.PT_TITLE - 1, pad=8)
+S.footnote(fig, f"BN1: {len(Q)} design QCBs, 92 benign; switched on = true-trigger ASR ≥ .5 (analysis only).")
 S.save(fig, 3, "fig03_bn_reestimation", rows_csv)

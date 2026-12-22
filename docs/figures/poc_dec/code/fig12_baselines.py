@@ -9,8 +9,9 @@ threshold", set (b) = 285 QCBs) and fe_late_analyze.detectors:
   - BARBIE: final_barbie_analyze.deploy, rule (ii), primary split (ResNet18 layer2, VGG16-BN features.23); alarm = score > tau.
   - Ours: the FE score (fig10_main32.load), p <= .05 against the cell's 100 PlainCE bank normals.
   - Right: the qa4 benign models (poison-free controls /24, 4-bit QAT /60) at the same thresholds (Q1 tables).
-Drawn (2026-12-21 redesign, cleaner): two dot panels, (a) detection rate on the 285 QCBs, (b) false-alarm rate on the 84 qa4
-models pooled; F-view hollow, Q-view filled, ours crimson. The CSV keeps the full table (families, control and QAT apart).
+Drawn (third pass 2026-12-22): paired bars per detector, F-view light and Q-view (deployed states given) dark, ours crimson;
+(a) detection on the 285 QCBs, (b) false alarms on the 84 qa4 models pooled. The CSV keeps the full table (families, control and
+QAT apart).
 Cohort as fig10_main32 (--cohorts / --rows / --extra; detector rows are read for the models that have them)."""
 import os, sys, math
 from pathlib import Path
@@ -22,6 +23,7 @@ import numpy as np
 import fig10_main32 as F
 P = F.P
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 
 BLV = F._mod("blv3_poc", "final_bl_analyze_v3.py")
 BB = F._mod("bb_poc", "final_barbie_analyze.py")
@@ -99,42 +101,36 @@ def main():
     rate = {(r["row"], r["column"]): r["rate"] for r in rows_csv}
 
     fig = P.new_fig(12)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.55, 1], left=.13, right=.985, top=.82, bottom=.21, wspace=.10)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1], left=.125, right=.985, top=.78, bottom=.20, wspace=.10)
     names = [name for _, name in DETS] + ["Ours"]
-    ys = [0, 1, 2, 3, 4.35]
-    for pi, (col, ttl, xmax, ticks) in enumerate((("All", "(a) QCBs detected", 1.0, [0, .5, 1]),
-                                                  ("control + 4-bit QAT", "(b) False alarms", .5, [0, .25, .5]))):
+    LF, DQ = "#c4c4c4", "#6a6a6a"
+    for pi, (col, ttl, xmax, ticks, xl) in enumerate((
+            ("All", "(a) QCBs detected", 1.0, [0, .5, 1], "of 285 QCBs"),
+            ("control + 4-bit QAT", "(b) False alarms", .5, [0, .25, .5], "of 84 benign"))):
         ax = fig.add_subplot(gs[pi])
-        for y, name in zip(ys, names):
-            if name == "Ours":
-                x = rate[("Ours", col)]
-                ax.scatter(x, y, s=95, color=P.QCB, zorder=4)
-                ax.text(x - .035 * xmax, y, P.rate(x), ha="right", va="center", fontsize=P.PT_NOTE, color=P.QCB)
-                continue
-            xf, xq = rate[(f"{name} F", col)], rate[(f"{name} Q", col)]
-            ax.plot([xf, xq], [y, y], color=P.BANK, lw=1.6, zorder=2)
-            ax.scatter(xf, y, s=80, facecolor="white", edgecolor=P.INK2, lw=1.6, zorder=4)
-            ax.scatter(xq, y, s=80, color=P.INK2, zorder=4)
-            gap = .035 * xmax
-            if abs(xf - xq) < .10 * xmax:                 # close pair: one label to the right ("F .10, Q .06")
-                ax.text(max(xf, xq) + gap, y, f"F {P.rate(xf)}, Q {P.rate(xq)}", ha="left", va="center", fontsize=P.PT_NOTE, color=P.INK2)
-            else:
-                for x, other in ((xf, xq), (xq, xf)):
-                    right = x >= other
-                    ax.text(x + (gap if right else -gap), y, P.rate(x), ha="left" if right else "right", va="center",
-                            fontsize=P.PT_NOTE, color=P.INK2)
-        ax.axhline(3.68, color=P.GRID, lw=1.2)
-        ax.set_xlim(-.03 * xmax, xmax * 1.06); ax.set_ylim(4.8, -.55)
+        for y, name in enumerate(names):
+            bars = [("Ours", rate[("Ours", col)], P.QCB, 0)] if name == "Ours" else \
+                [("F", rate[(f"{name} F", col)], LF, -.19), ("Q", rate[(f"{name} Q", col)], DQ, .19)]
+            for v, x, c_, dy in bars:
+                hgt = .5 if name == "Ours" else .34
+                ax.barh(y + dy, x, height=hgt, color=c_, lw=0, zorder=3)
+                ax.text(x + .015 * xmax, y + dy, P.rate(x), ha="left", va="center", fontsize=P.PT_NOTE,
+                        color=P.QCB if name == "Ours" else P.INK2)
+        ax.axhline(3.6, color=P.GRID, lw=1.0)
+        ax.set_ylim(len(names) - .45, -.6)
+        ax.set_xlim(0, xmax * 1.12)
         ax.set_xticks(ticks); ax.set_xticklabels([{0: "0", 1: "1", .5: ".5", .25: ".25"}[t] for t in ticks])
         ax.grid(axis="x", color=P.GRID, lw=.8); ax.set_axisbelow(True)
-        ax.set_yticks(ys); ax.set_yticklabels(names if pi == 0 else [], fontsize=P.PT_TICK)
-        ax.tick_params(axis="y", length=0)
-        ax.spines["left"].set_visible(False)
-        ax.set_title(ttl, fontsize=P.PT_TITLE, loc="left", pad=6)
-        ax.set_xlabel("of 285 QCBs" if pi == 0 else "of 84 controls + 4-bit QAT", fontsize=P.PT_NOTE, color=P.INK2, labelpad=2)
-    fig.text(.985, .975, "○ F-view   ● Q-view (deployed states given)", ha="right", va="top", fontsize=P.PT_NOTE, color=P.INK2)
+        ax.set_yticks(range(len(names))); ax.set_yticklabels(names if pi == 0 else [], fontsize=P.PT_TICK)
+        ax.tick_params(axis="y", length=0); ax.spines["left"].set_visible(False)
+        ax.set_title(ttl, fontsize=P.PT_TITLE - 1, loc="left", pad=5)
+        ax.set_xlabel(xl, fontsize=P.PT_NOTE, color=P.INK2, labelpad=2)
+    h = [Patch(facecolor=LF, label="F only"), Patch(facecolor=DQ, label="deployed states given (Q)"),
+         Patch(facecolor=P.QCB, label="Ours (F only)")]
+    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(.12, .975), ncol=3, fontsize=P.PT_NOTE, handletextpad=.4,
+               columnspacing=1.2, borderaxespad=.2, handlelength=1.2)
     nb = len(noscore[("ban", "Q")])
-    P.footnote(fig, f"FE 32x32, deployment thresholds. BAN Q: {nb} QCBs unscored (no alarm).", y=.0)
+    P.footnote(fig, f"FE 32x32, deployment thresholds. Benign: 24 controls + 60 4-bit QAT. BAN Q: {nb} unscored.", y=.0)
     P.save(fig, 12, "fig12_baselines", rows_csv)
     deck = {("mmbd", "Q"): (140, "4", "1"), ("mmbd", "F"): (76, "7", "1"), ("ban", "Q"): (60, "5", "1"), ("ban", "F"): (90, "7", "0"),
             ("spd", "Q"): (79, "3", "3"), ("spd", "F"): (197, "17", "15"), ("barbie", "Q"): (116, "13", "7"),

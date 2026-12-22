@@ -43,6 +43,7 @@ fig07,"input finds the target, shallow",77 %,77 % (10/13),yes
 fig07,"input finds the target, deep",93 %,93 % (25/27),yes
 fig07,input probe median ct (all 41),–,.47,yes
 fig08,QCB target = picked class,0,0,yes
+fig08,QCB delta* L2 (drawn under the delta tile; fig1 1.352),1.35,1.35,yes
 fig08,"delta = Fig 4's (fig1 to_cls at eps .25, QCB)",1.00,1.00,yes
 fig08,benign delta vs Fig 4 (fig1 to_cls .667),.67,.67,yes
 fig09,qcb score c = g(k*) - median,.899,.899,yes

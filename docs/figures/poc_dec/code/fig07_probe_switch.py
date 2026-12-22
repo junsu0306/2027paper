@@ -65,26 +65,36 @@ for i in range(3):
                     "median_target_contrast": round(M[i, j], 4), "n": len(v), "switch_behind_probe": bool(DOWN[i, j]),
                     "target_hit": f"{sum(hit(r, a) for r in rs)}/{len(rs)}"})
 
-# ---- figure (clean redesign 2026-12-21): per-QCB target contrast by where the switch is relative to the probe
-inp = [ct(r, "IN") for r in valid]
-cols = [("layer2/3 probe,\nswitch behind", dn, S.QCB), ("layer2/3 probe,\nswitch in front", up, S.BANK), ("input probe\n(all behind)", inp, S.QCB)]
+# ---- figure (third pass 2026-12-22): one panel per probe position; x = where the switch is; dots = QCBs
 fig = S.new_fig(7)
-ax = fig.add_axes([.15, .20, .83, .76])
-rng = np.random.default_rng(20261221)
-for j, (lab, v, col) in enumerate(cols):
-    xs = j + rng.uniform(-.17, .17, len(v))
-    ax.scatter(xs, v, s=22, color=col, alpha=.6, lw=0, zorder=3)
-    m = st.median(v)
-    ax.plot([j - .28, j + .28], [m, m], color=S.INK, lw=2.2, zorder=4)
-    ax.text(j + .31, m, S.rate(0.0 if round(m, 2) == 0 else m), ha="left", va="center", fontsize=S.PT_CELL, color=S.INK)
-ax.set_xticks(range(3)); ax.set_xticklabels([c[0] for c in cols], fontsize=S.PT_NOTE)
-ax.tick_params(axis="x", length=0, pad=6)
-ax.set_xlim(-.5, 2.62); ax.set_ylim(-.12, 1.05)
-ax.set_yticks([0, .5, 1]); ax.set_yticklabels(["0", ".5", "1"])
-ax.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
-ax.set_ylabel("target contrast")
+gs = fig.add_gridspec(1, 3, left=.115, right=.99, top=.855, bottom=.255, wspace=.08)
+rng = np.random.default_rng(20261222)
+PT = ["probe at input", "probe at layer2 out", "probe at layer3 out"]
+XL = ["shallow", "mid", "deep"]
+inp = [ct(r, "IN") for r in valid]
+for j, a in enumerate(A):
+    ax = fig.add_subplot(gs[j])
+    for i in range(3):
+        rs = [r for r in valid if rowgroup(r) == i]
+        behind = True if a == "IN" else all(r["downstream"][a] for r in rs)
+        if behind:
+            ax.axvspan(i - .45, i + .45, color=S.QCB, alpha=.07, lw=0, zorder=0)
+        v = [ct(r, a) for r in rs]
+        ax.scatter(i + rng.uniform(-.2, .2, len(v)), v, s=13, color=S.QCB if behind else S.BANK, alpha=.7, lw=0, zorder=3)
+        ax.plot([i - .3, i + .3], [st.median(v)] * 2, color=S.INK, lw=2.0, zorder=4)
+    ax.set_xticks(range(3)); ax.set_xticklabels([f"{x}\n({sum(rowgroup(r) == i for r in valid)})" for i, x in enumerate(XL)], fontsize=S.PT_NOTE)
+    ax.tick_params(axis="x", length=0, pad=3)
+    ax.set_xlim(-.55, 2.55); ax.set_ylim(-.08, 1.05)
+    ax.set_yticks([0, .5, 1]); ax.set_yticklabels(["0", ".5", "1"] if j == 0 else [])
+    ax.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
+    ax.set_title(PT[j], fontsize=S.PT_NOTE + .5, loc="center", pad=4)
+    if j == 0:
+        ax.set_ylabel("target contrast", fontsize=S.PT_CELL)
+ns = [sum(rowgroup(r) == i for r in valid) for i in range(3)]
+fig.text(.115, .985, "red, shaded: switch behind the probe   grey: in front of it", ha="left", va="top", fontsize=S.PT_NOTE, color=S.INK)
+fig.text(.552, .060, "switch position (QCBs)", ha="center", va="bottom", fontsize=S.PT_CELL, color=S.INK)
 S.check(7, "input probe median ct (all 41)", "–", S.rate(st.median(inp)), ok=True)
-S.footnote(fig, "M1: 41 QCBs. True trigger for analysis only.")
+S.footnote(fig, f"M1, {len(valid)} QCBs. True trigger, analysis only.", y=.0)
 csv += [{"switch_position": "per-QCB", "probe_position": a, "model_key": r["model_key"], "target_contrast": round(ct(r, a), 4),
          "switch_behind_probe": True if a == "IN" else bool(r["downstream"][a]), "m1_depth_group": G[rowgroup(r)]}
         for r in valid for a in A]

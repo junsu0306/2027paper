@@ -2,7 +2,9 @@
 
 [`../QCB_PoC_figure_requirements.md`](../QCB_PoC_figure_requirements.md)를 바탕으로 만든 Fig 1–13과 선택 그림 A·B입니다. 이 폴더에는 이 그림들만 모았습니다.
 
-- **3차 (2026-12-22, 사용자: Fig 1은 "Noise scale에 따른 layer별 변화: QCB vs benign"):** Fig 1을 noise 수준 × layer 구성으로 다시 그렸습니다. E01 곡선은 빼고 P10 한 코호트만 씁니다.
+- **3차 (2026-12-22, 사용자: 그래프가 엉성함, Fig 1은 "Noise scale에 따른 layer별 변화: QCB vs benign"):** 모든 그림을 사양이 의도한 축과 구성으로 되돌리고 다듬었습니다.
+  - Fig 1은 noise 수준 × layer, Fig 7은 probe × switch 3 × 3, Fig 11은 position × QCB heatmap, Fig 13은 grouped bar입니다.
+  - 표처럼 생긴 그림은 heatmap(6)과 막대(12)로 바꿨습니다. 아래 목록의 "형태" 칸이 지금 그림입니다.
 - **2차 정리 (2026-12-21, 사용자 요청):** 그래프는 깔끔하게, 꼭 필요한 정보만 남겼습니다. 표처럼 생긴 그림(6, 7, 11, 12)은 표가 아닌 시각화로 바꿨습니다.
   - 표가 필요하면 각 그림의 `_data.csv`로 PPT에서 만듭니다. CSV에는 그림에서 뺀 수치(계열별 분해, k/n, 칸 중앙값 등)가 모두 들어 있습니다.
   - 이 정리에서 요구사항 문서의 세부 구성 일부는 따르지 않았습니다. 아래 목록의 "형태" 칸이 지금 그림입니다.
@@ -25,18 +27,18 @@
 | Fig | 파일 | 슬롯 (px) | 형태 | 데이터 |
 |---|---|---|---|---|
 | 1 | `fig01_weight_noise` | 976 × 560 | (a) noise σ에 따른 QCB ASR(중앙값)과 정확도 (b) σ .05 / .2 / .8에서 layer별 변화: 윗줄 반올림이 바뀐 비율(같은 layer·σ의 정상 중앙값 대비 배수), 아랫줄 잔차 σ₁ 비. 선은 Ma 8-bit, Ma W4A4(모델마다), 다른 QCB(중앙값), 정상 + 대조군(중앙값과 사분위 띠) | ST24 P10 |
-| 2 | `fig02_input_free` | 876 × 600 | 세 통계 각각에서 정상 범위 밖으로 나간 QCB 비율을 변형별 막대로 | E01, E18, ST24 P11 |
-| 3 | `fig03_bn_reestimation` | 904 × 600 | (a) BN 재추정 잡음에 따른 계열별 켜짐 비율과 정상이 바뀐 비율, 한 축 (b) 대표 모델 3개의 F → Bfp → N | BN1, E21 |
+| 2 | `fig02_input_free` | 876 × 600 | 변형 8행 × 세 통계(깨끗한 출력 skew, 경계 거리 비, dropout 편향) 점 그림. 점 = QCB 모델(찬 점 = 정상 범위 밖), 회색 띠 = 정상 + 대조군 범위, 오른쪽에 k/n | E01, E18, ST24 P11 |
+| 3 | `fig03_bn_reestimation` | 904 × 600 | (a) 잡음 수준별 계열마다 켜진 QCB 비율(묶음 막대)과 그 아래 정상이 바뀐 비율, state N 열 강조 (b) 대표 모델 3개의 stored BN(F) → Bfp → N ASR | BN1, E21 |
 | 4 | `fig04_landscape` | 930 × 640 | 기존 `talk_05_landscape` 그대로. 비율 1.098 (슬롯 1.453)이니 슬롯을 그림에 맞춰 주십시오 | 기존 |
 | 5 | `fig05_activation_map` | 876 × 540 | 기존 `talk_02_switch_map`에서 위의 제목 두 줄만 빼고 각주 한 줄로 옮김 | E1 |
-| 6 | `fig06_switch_state` | 768 × 430 | 거품 행렬: 공격 군 × 상태 종류, 원 넓이 = 켜진 비율. `fig06b_switch_state_fe`는 FE 코호트(CI1, QCB 285)로 그린 같은 그림 | E1 (설계 QCB 82) |
-| 7 | `fig07_probe_switch` | 600 × 450 | QCB별 표적 대비 점 그림: 탐침 뒤의 스위치 (중앙값 .90) / 탐침 앞의 스위치 (.02) / 입력 탐침 (.47) | M1 (QCB 41) |
-| 8 | `fig08_search_example` | 876 × 520 | (a) 탐색 걸음별 "F는 그대로, S만 k로" 비율 (b) 이미지 한 장: x, x + δ*, δ*, 진짜 트리거 | Fig 4 모델 쌍, GPU로 새로 계산 |
-| 9 | `fig09_class_gain` | 876 × 350 | 클래스별 이득 막대, 중앙값 선과 c. CIFAR-10이라 막대는 10개 | Fig 4 모델 쌍 |
-| 10 | `fig10_main32` | 976 × 640 | 칸 6개: 은행 분포, QAT 정상, QCB 점수와 문턱 (QCB는 한 색) | FE |
-| 11 | `fig11_tiny_positions` | 1057 × 352 | 위치 하나만으로 잡은 수 (d0 6, b1 20, b2 19, b3 16)와 최종 21/22 막대 | FE TinyImageNet 22 |
-| 12 | `fig12_baselines` | 792 × 360 | 점 그림: (a) QCB 285개 탐지율 (b) 대조군 + 4비트 QAT 84개 오경보율. F 시점 빈 점, Q 시점 찬 점 | FE 비교 행 |
-| 13 | `fig13_image_stability` | 940 × 560 | 아령 그림: 칸 4개 + 전체, 같은 클래스가 다시 나온 비율 QCB 대 정상 | ST26 H1 |
+| 6 | `fig06_switch_state` | 768 × 430 | heatmap: 공격 군(계열별 간격) × state 종류 5개, 칸 = 켜지는 QCB 비율(ASR ≥ .5, 숫자 표기). `fig06b_switch_state_fe`는 FE 코호트(CI1, QCB 285)로 그린 같은 그림 | E1 (설계 QCB 82) |
+| 7 | `fig07_probe_switch` | 600 × 450 | probe 위치별 칸 3개, x = switch 위치(shallow 13 / mid 1 / deep 27), 점 = QCB별 target contrast, 붉은 띠 = switch가 probe 뒤. 묶은 중앙값: 뒤 .90, 앞 .02 | M1 (QCB 41) |
+| 8 | `fig08_search_example` | 876 × 520 | (a) 탐색 걸음별 "S → k, F 그대로" 비율: QCB 표적(crimson), QCB 다른 9개 클래스(회색), 정상의 최고 클래스(파랑) (b) 이미지 한 장: x, x + δ*, δ*(× 4, ‖δ*‖ 1.35), 진짜 트리거(blend α .05, 분석용) | Fig 4 모델 쌍, GPU로 새로 계산 |
+| 9 | `fig09_class_gain` | 876 × 350 | 막대: 클래스 10개 gain(정렬), 고른 클래스만 crimson과 이름, 나머지 중앙값 점선, 화살표 = c(.90 / .14) | Fig 4 모델 쌍 |
+| 10 | `fig10_main32` | 976 × 640 | 칸 6개: 은행 정상(회색 점 100), QAT 정상(파랑, 오경보 ×), QCB(crimson, 놓친 것 빈 원)의 점수와 p = .05 문턱. 칸마다 QCB 탐지·QAT 오경보·AUROC | FE |
+| 11 | `fig11_tiny_positions` | 1057 × 352 | 눕힌 heatmap: position 4 × QCB 22(계열별 간격), 진하기 = position score, 점 = 그 position만으로 경보; 위 띠 = 최종 판정(표적 / 다른 클래스 / miss); 오른쪽 = position별 경보 수(6/20/19/16)와 최종 21/22(표적 17) | FE TinyImageNet 22 |
+| 12 | `fig12_baselines` | 792 × 360 | 탐지기마다 F만 / 배포 상태를 준 Q 막대 두 개와 우리 방법: (a) QCB 285개 탐지율 (b) 정상 84개(대조군 24 + 4비트 QAT 60) 오경보율. 계열별 수치는 CSV | FE 비교 행 |
+| 13 | `fig13_image_stability` | 940 × 560 | 가로 grouped bar: 설정 5개 + All, 다른 이미지 집합으로 다시 탐색했을 때 같은 클래스가 나온 모델 비율. QCB 대 정상, Wilson 95% 구간, k/n | ST26 H1 |
 | A | `figA_t1_spectrum` | 약 800 × 400 | 한 층의 반올림 잔차 특잇값: Ma 대 정상 ≈ 부호 섞은 잔차 | Data 가중치 (CPU) |
 | B | `figB_selected_states` | 876 × 540 | Fig 5에 모델마다 고른 상태 5개를 테두리로 표시. 고른 5개 안에서 켜지는 비율은 77/82 (덱의 81/86은 다른 모델 집합) | E1 + 설계 선별 |
 

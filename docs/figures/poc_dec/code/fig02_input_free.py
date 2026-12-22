@@ -1,6 +1,8 @@
 """Fig 2 (deck p. 8): input-free statistics separate only some attack families, even when the deployed model is given.
-Spec: docs/figures/QCB_PoC_figure_requirements.md section 3, Fig 2. One point per QCB; grey band = min-max of the benign +
-poison-free control models it is compared with; 'k/n' = QCBs outside the whole band (E01's 'separated' rule).
+Spec: docs/figures/QCB_PoC_figure_requirements.md section 3, Fig 2 (third pass 2026-12-22: per-model values back, as the spec's
+strip plot; rows = attack variants, three panels side by side). One point per QCB (filled = outside the band); grey band =
+min-max of the benign + poison-free control models it is compared with; 'k/n' = QCBs outside the whole band (E01's
+'separated' rule). Grid / non-patch QCBs of (c) are in the CSV only.
 
 (a) E01 (CIFAR-10 ResNet18): clean output class skew on the deployed Q (M3, ProP sigma 100, 1,000 probe images: top-class share
     - 1/K). QCB on its own recipe; band = benign + control on the same recipe (30 per recipe). Separated = above the band.
@@ -105,28 +107,45 @@ def main():
     pb, bb, d18 = data_b()
     pc, bc, au_c, n_ref_c, qc = data_c()
     fig = S.new_fig(2)
-    gs = fig.add_gridspec(1, 3, wspace=.30, left=.19, right=.965, top=.90, bottom=.17)
+    gs = fig.add_gridspec(1, 3, wspace=.34, left=.165, right=.94, top=.865, bottom=.19, width_ratios=[1, 1, 1])
     axs = [fig.add_subplot(gs[i]) for i in range(3)]
     fam_of = dict(COLS)
     rows = []
-    y = np.arange(len(ROWS))
-    for ax, p, ttl in zip(axs, (pa, pb, pc), ("(a) Clean skew", "(b) Boundary dist.", "(c) Dropout")):
+    rng = np.random.default_rng(2)
+    spec = (("(a) Clean-output skew", pa, ba, "log", (.004, 1.25), [.01, .1, 1], [".01", ".1", "1"], "top-class share − 1/K, on Q"),
+            ("(b) Boundary distance", pb, bb, "lin", (.6, 1.45), [.75, 1, 1.25], [".75", "1", "1.25"], "target distance, S ÷ F"),
+            ("(c) Dropout bias", pc, None, "lin", (0, 1.0), [0, .5, 1], ["0", ".5", "1"], "top destination share − 1/K"))
+    for ax, (ttl, p, bands, scale, xl, xt, xtl, xlab) in zip(axs, spec):
+        if scale == "log":
+            ax.set_xscale("log")
         for i, c in enumerate(ROWS):
+            lo, hi = (bands[c][0], bands[c][1]) if bands is not None else (bc[0], bc[1])
+            ax.add_patch(plt.Rectangle((lo, i - .32), hi - lo, .64, color=S.BANK, alpha=.28, lw=0, zorder=1))
             g = p[p.col == c]
-            k, n = int(g.separated.sum()), len(g)
-            sh = k / n if n else 0
-            ax.barh(i, sh, height=.62, color=S.FAM_COLOR[fam_of[c]], alpha=.9 if sh > 0 else 0, zorder=2)
-            ax.text(sh + .04, i, f"{k}/{n}", ha="left", va="center", fontsize=S.PT_NOTE, color=S.INK2)
-            rows.append({"panel": ttl, "variant": c, "outside": k, "n": n, "share": sh})
-        ax.axvline(1, color=S.GRID, lw=1.2, zorder=1)
-        ax.set_xlim(0, 1.32); ax.set_xticks([0, .5, 1], ["0", ".5", "1"])
-        ax.set_ylim(len(ROWS) - .5, -.5)
-        ax.set_yticks(y, ROWLAB if ax is axs[0] else [""] * len(ROWS))
+            col = S.FAM_COLOR[fam_of[c]]
+            jit = rng.uniform(-.2, .2, len(g)) if len(g) > 1 else np.zeros(len(g))
+            sep = g.separated.values.astype(bool)
+            ax.scatter(g.value.values[sep], i + jit[sep], s=34, color=col, lw=0, zorder=3)
+            ax.scatter(g.value.values[~sep], i + jit[~sep], s=30, facecolor="white", edgecolor=col, lw=1.3, zorder=3)
+            k, n = int(sep.sum()), len(g)
+            ax.text(1.03, i, f"{k}/{n}", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=S.PT_NOTE,
+                    color=S.INK if k else S.INK2, fontweight="bold" if n and k == n else "normal", clip_on=False)
+            rows.append({"panel": ttl, "variant": c, "outside": k, "n": n, "band_min": lo, "band_max": hi})
+        if ax is axs[1]:
+            ax.axvline(1, color=S.INK2, lw=.9, ls=":", zorder=2)
+        ax.set_xlim(*xl); ax.set_xticks(xt); ax.set_xticklabels(xtl); ax.minorticks_off()
+        ax.set_ylim(len(ROWS) - .45, -.55)
+        ax.set_yticks(np.arange(len(ROWS))); ax.set_yticklabels(ROWLAB if ax is axs[0] else [], fontsize=S.PT_TICK)
         ax.tick_params(axis="y", length=0)
-        ax.spines["left"].set_visible(False)
-        ax.set_title(ttl, pad=8)
-    axs[1].set_xlabel("share of QCBs outside the benign range")
-    S.footnote(fig, f"Benign range: min–max of benign + control. (a, b) CIFAR-10 ResNet18, Q known; (c) AUROC {S.rate(au_c, 3)}.")
+        ax.grid(axis="y", color=S.GRID, lw=.6, zorder=0)
+        ax.set_xlabel(xlab, fontsize=S.PT_NOTE, color=S.INK2, labelpad=3)
+        ax.set_title(ttl, pad=6, fontsize=S.PT_LABEL)
+    handles = [Line2D([], [], ls="", marker="o", ms=6.5, color=S.INK2, label="QCB outside the benign range"),
+               Line2D([], [], ls="", marker="o", ms=6, markerfacecolor="white", markeredgecolor=S.INK2, label="QCB inside"),
+               Patch(facecolor=S.BANK, alpha=.4, edgecolor="none", label="benign + control range")]
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(.16, .995), ncol=3, fontsize=S.PT_NOTE, handlelength=1.2,
+               handletextpad=.4, columnspacing=1.3, borderaxespad=0)
+    S.footnote(fig, f"k/n: QCBs outside the range. (a, b) CIFAR-10 ResNet18, Q known; (c) 3 datasets, AUROC {S.rate(au_c, 3)}.")
     for name, p in (("a", pa), ("b", pb), ("c", pc)):
         for r in p.to_dict("records"):
             rows.append({"panel": name, **r})

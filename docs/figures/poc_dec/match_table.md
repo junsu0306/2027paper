@@ -1,6 +1,6 @@
 # Match table (spec 1.5): deck value vs value recomputed by the figure script
 
-116 checks, 2 mismatches. Mismatches are reported, the figures are not bent to the deck.
+117 checks, 2 mismatches. Mismatches are reported, the figures are not bent to the deck.
 
 | figure | item | deck | recomputed | match |
 |---|---|---|---|---|
@@ -48,6 +48,7 @@
 | fig07 | input finds the target, deep | 93 % | 93 % (25/27) | yes |
 | fig07 | input probe median ct (all 41) | – | .47 | yes |
 | fig08 | QCB target = picked class | 0 | 0 | yes |
+| fig08 | QCB delta* L2 (drawn under the delta tile; fig1 1.352) | 1.35 | 1.35 | yes |
 | fig08 | delta = Fig 4's (fig1 to_cls at eps .25, QCB) | 1.00 | 1.00 | yes |
 | fig08 | benign delta vs Fig 4 (fig1 to_cls .667) | .67 | .67 | yes |
 | fig09 | qcb score c = g(k*) - median | .899 | .899 | yes |
@@ -126,18 +127,18 @@
 | figure | PNG px | aspect | slot | deviation |
 |---|---|---|---|---|
 | fig01_weight_noise | 2917×1659 | 1.758 | 1.743 | +0.9% |
-| fig02_input_free | 2552×1726 | 1.479 | 1.460 | +1.3% |
-| fig03_bn_reestimation | 2662×1734 | 1.535 | 1.507 | +1.9% |
+| fig02_input_free | 2615×1812 | 1.443 | 1.460 | -1.2% |
+| fig03_bn_reestimation | 2601×1766 | 1.473 | 1.507 | -2.2% |
 | fig04_landscape | 1895×1726 | 1.098 | 1.453 | -24.4% |
 | fig05_activation_map | 2126×1324 | 1.606 | 1.622 | -1.0% |
-| fig06_switch_state | 2299×1268 | 1.813 | 1.786 | +1.5% |
-| fig07_probe_switch | 1785×1319 | 1.353 | 1.333 | +1.5% |
-| fig08_search_example | 2631×1546 | 1.702 | 1.685 | +1.0% |
-| fig09_class_gain | 2631×1027 | 2.562 | 2.503 | +2.4% |
-| fig10_main32 | 2928×1945 | 1.505 | 1.525 | -1.3% |
-| fig11_tiny_positions | 3121×1049 | 2.975 | 3.003 | -0.9% |
-| fig12_baselines | 2358×1083 | 2.177 | 2.200 | -1.0% |
-| fig13_image_stability | 2737×1600 | 1.711 | 1.679 | +1.9% |
-| fig06b_switch_state_fe | 2299×1268 | 1.813 | 1.786 | +1.5% |
+| fig06_switch_state | 2299×1266 | 1.816 | 1.786 | +1.7% |
+| fig07_probe_switch | 1804×1359 | 1.327 | 1.333 | -0.4% |
+| fig08_search_example | 2631×1543 | 1.705 | 1.685 | +1.2% |
+| fig09_class_gain | 2605×1028 | 2.534 | 2.503 | +1.2% |
+| fig10_main32 | 2914×1945 | 1.498 | 1.525 | -1.8% |
+| fig11_tiny_positions | 3150×1062 | 2.966 | 3.003 | -1.2% |
+| fig12_baselines | 2358×1073 | 2.198 | 2.200 | -0.1% |
+| fig13_image_stability | 2779×1676 | 1.658 | 1.679 | -1.2% |
+| fig06b_switch_state_fe | 2299×1266 | 1.816 | 1.786 | +1.7% |
 | figA_t1_spectrum | 2394×1194 | 2.005 | 2.000 | +0.3% |
 | figB_selected_states | 2486×1577 | 1.576 | 1.622 | -2.8% |

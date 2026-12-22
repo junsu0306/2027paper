@@ -56,8 +56,10 @@ def main(out=HERE / "ob1_tables.md"):
         W.append(f"| {g} | {len(ks)} | {sum(O[k]['alarm'] for k in ks)} | {sum(O[k]['hit'] for k in ks)} | "
                  f"{auroc([O[k]['s'] for k in ks], bs):.3f} |")
     if co.get("not_measured"):
+        def att(x):
+            return ", ".join("%s: acc %.3f, ASR %.3f" % (a, v["acc"], v["asr"]) for a, v in x["attempts"].items())
         W += ["", "Not measured (registered rule: two INVALID attempts): " + "; ".join(
-            f"{x['slot']} ({', '.join(f'{a}: acc {v['acc']:.3f}, ASR {v['asr']:.3f}' for a, v in x['attempts'].items())})" for x in co["not_measured"])]
+            "%s (%s)" % (x["slot"], att(x)) for x in co["not_measured"])]
     W += ["", "## Verdicts (prediction_OB1.md section 3)", ""]
     bk = [k for k in bd if k in O]; ck_ = [k for k in cl if k in O]
     a = sum(O[k]["alarm"] for k in bk); bound = math.floor(.30 * len(bk))

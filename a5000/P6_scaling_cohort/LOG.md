@@ -6423,3 +6423,5 @@
 - 2026-12-22T15:44:37.223836+00:00 — P6-QT-c10-quest8-vgg-s3 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-22T15:44:37.292608+00:00 — P6-QT-c10-quest8-vgg-s4 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-22T15:44:37.355383+00:00 — P6-QT-c10-quest8-vgg-s5 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.

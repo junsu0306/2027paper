@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-22T15:45:48.178054+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P8_cifar100_vgg16bn_tian_wanet_p8_v1_attempt001",
+  "remote": "24:P8_supplement_shortfall",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/P8_cifar100_vgg16bn_tian_wanet_p8_v1/attempt001/CHANGES.diff": "419196c02836ecfc2168790b0aaa9265ebc37c60e084a6af8edfde02ccc1a2e3",
+    "smoke/cpu/P8_cifar100_vgg16bn_tian_wanet_p8_v1/attempt001/SOURCE.json": "759a7e430f5f4306651901b69f4ca43e5d507cb605f3ca1ee032eb8c09297751",
+    "smoke/cpu/P8_cifar100_vgg16bn_tian_wanet_p8_v1/attempt001/START.json": "0e374b40fd1f0806bf6a78d718e7a119200facf33a8d6d1ec8fc393c103a9496",
+    "smoke/cpu/P8_cifar100_vgg16bn_tian_wanet_p8_v1/attempt001/result.json": "de3f9fc301b06d982125d1d02c7e0a2d22c4d832a48c303e26757282514efa19",
+    "smoke/cpu/P8_cifar100_vgg16bn_tian_wanet_p8_v1/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

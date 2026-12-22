@@ -22,3 +22,7 @@
 - 2026-12-22T15:39:46.964900+00:00 — Preparation records: unbounded read-only Drive listing was intentionally interrupted (SIGTERM) to avoid traversing every epoch artifact; bounded depth4 listing completed with477 manifests, then relevant per-seed manifests were read. First controller test run:8/9 passed, one test fixture lacked family (fixed; all9 passed). First source-copy preparation stopped on an exact-replacement assertion (loss.backward occurs twice); no source was sealed or run. Partial copy retained under preparation_failures, anchor narrowed to masked-gradient accumulation, preparation then succeeded (21slots,3sources,8routes). Prior P6 results/STARTs unchanged.
 
 - 2026-12-22T15:41:56.473269+00:00 — All8 frozen CPU routes passed; 142 controller regressions and3 receiver metadata fixtures passed. Selected additional ordinals remain4..6 where P6 had3 attempts. Source/plan and manifests are isolated under P8. Tian4 source-only comparison recorded calibration-data, ordering and evaluation-split differences; causal ASR attribution is untested.
+
+- 2026-12-22T15:45:17.273258+00:00 — P8 uploader started PID 2715273; log /workspace/2027paper/runs/P8_A5000_20261223_001/logs/upload_watch_2715272_1.log.
+
+- 2026-12-22T15:45:17.342769+00:00 — P6 upload cpu_P8_cifar100_resnet18_quest_patch_p8_v1_attempt001 attempt 1 started.

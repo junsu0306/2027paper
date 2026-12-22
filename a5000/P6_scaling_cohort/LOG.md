@@ -6583,3 +6583,5 @@
 - 2026-12-22T23:58:46.930754+00:00 — TRAIN finished P6-NP-wanet-gtsrb-vgg-s043 attempt=2: VALID; smoke_pass=False.
 
 - 2026-12-22T23:58:49.366729+00:00 — Launching SMOKE P6-RQT-c100-quest8-vgg-s1 attempt=1 GPU=3.
+
+- 2026-12-22T23:59:37.996131+00:00 — SMOKE finished P6-RQT-c100-quest8-vgg-s1 attempt=1: INVALID; smoke_pass=True.

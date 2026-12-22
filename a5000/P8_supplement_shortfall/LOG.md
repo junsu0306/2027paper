@@ -118,3 +118,5 @@
 - 2026-12-22T18:21:03.072485+00:00 — SMOKE finished P6-NP-wanet-c100-vgg-s026 attempt=1: INVALID.
 
 - 2026-12-22T18:21:05.604486+00:00 — Launching TRAIN P6-NP-wanet-c100-vgg-s026 attempt=4 GPU=3.
+
+- 2026-12-22T18:21:17.562708+00:00 — P6 upload smoke_P6-NP-wanet-c100-vgg-s026_attempt1 attempt 1 started.

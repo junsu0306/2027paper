@@ -62,3 +62,5 @@
 - 2026-12-22T15:47:06.176547+00:00 — P6 uploaded and remotely verified cpu_P8_gtsrb_vgg16bn_tian_wanet_p8_v1_attempt001: 5 files.
 
 - 2026-12-22T15:47:49.955025+00:00 — SMOKE finished P6-NP-wanet-gtsrb-r18-s033 attempt=1: INVALID.
+
+- 2026-12-22T15:47:52.479010+00:00 — Launching TRAIN P6-NP-wanet-gtsrb-r18-s033 attempt=4 GPU=3.

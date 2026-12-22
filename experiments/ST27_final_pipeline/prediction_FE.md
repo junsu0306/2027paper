@@ -256,3 +256,63 @@ Written 2026-12-15T05:20Z, before any FE row. This is the final evaluation of th
   - Test before this commit, on FE + sections 7–9 (scratchpad, not committed): it reproduces FE's 32×32 281/285 (target 267), TinyImageNet 21/22 (17), non-patch 19/19, adaptive 15/19, and MM-BD at the deploy threshold Q 140/285, F 76/285 (analysis_FE.md, dated note 2026-12-17T16:15Z).
 - **FINAL:** the combined table goes beside FE's table in FINAL 8.1 and 8.2, labelled as the combined cohort up to the A5000 deadline, after the last receipt is measured. Until then FINAL 8.7 keeps the late sets.
 - **No prediction** is registered for the combined table, because its late part is already known. Each later receipt keeps its own registered predictions.
+
+## 11. Addendum 2026-12-22T11:18:10Z: the fourth late set (ninth P6 receipt) and the cut-off record, written before any row of these models
+
+- **User (2026-12-21):** "응 그렇게 적어두고 진행해줘" (section 10: one receipt after HP1 and one after the A5000 cut-off, each measured as a late set without a further report). This is the approval for this section.
+- **Receipt:** the ninth P6 receipt (scripts/ingest_p6.py, DATE 2026-12-22; records runs/P6_ingest_20261222/).
+  - Drive listing 05:35Z, download 05:37–07:33Z.
+  - 25 new seeds: 21 delivered VALID, 4 INVALID. The 4 INVALID are not measured (listed in the cohort file): NP WaNet c100-vgg s026, gtsrb-r18 s033, gtsrb-vgg s039, s040.
+  - Verification 25/25 without error, 11:12–11:16Z: 16 INT8 on the CPU, 9 on GPUs 3–7. SHA256 recheck: 25 placed, 25 distinct Data hashes, all in staging.
+- **Cut-off record (section 10), runs/P6_ingest_20261222/cutoff_record.json:**
+  - Read-only listing of CCB/P6_scaling_cohort at 11:13Z, after the cut-off (2026-12-22 11:01Z): 258 top-level model.pt files (251 seeds). Every one is in Data from this or an earlier receipt.
+  - Newest model.pt modification time: 2026-12-21T19:47:00Z. No MANIFEST.csv was modified after the 05:35Z listing, and there is no new delivery folder on Drive.
+  - All 104 models of the four late cohort files have their model.pt on Drive before the cut-off: late 9/9, late2 38/38, late3 36/36, late4 21/21.
+  - So there is no post-cut-off seed, and the receipt after the cut-off has nothing to receive.
+  - This receipt is the last one before the cut-off. The combined table (section 10) is written once this set is measured.
+- **Status of FE and of sections 7–9:** unchanged and not re-judged. The fourth late set is reported on its own.
+- **Cohort:** make_final_cohort_v3_late4.py → final_cohort_v3_late4.json. It is section 7's rule (make_final_cohort_v3_late.py, unchanged) applied to the receipt date 2026-12-22, with keys "LATE4__" + the Data folder name.
+  - 21 models.
+  - Non-patch, 11, all INT8 Ma (fbgemm) or Tian (qnnpack):
+    - CIFAR-100 VGG16-BN: Blend 1, SIG 4, WaNet 4;
+    - CIFAR-100 ResNet18: WaNet 2.
+  - Patch QCBs, 10:
+    - CIFAR-100 ResNet18: Tian W4A4 EFRAP 6;
+    - CIFAR-100 VGG16-BN: Tian W4A4 EFRAP 2 and Tian INT8 qnnpack 1 (QT return path);
+    - TinyImageNet ResNet18: QuEST IAO W4A4 1.
+  - Receiver flag: 13 models.
+    - The 11 non-patch models, for section 7's reason: the receiver does not rebuild Blend/SIG/WaNet triggers, so it has no ASR.
+    - Two patch QCBs whose deployed ASR at the receiver is below .80: P6-QT-c100-tian4-s1 (receiver .085, delivered .905) and P6-QT-c100-tian4-vgg-s1 (receiver .716, delivered .980). Their F ASR is .010 and .009, and their clean accuracy is within .02 of the delivered value.
+    - Section 10 pools receiver-flagged models and reports their count. Every verdict below is also reported without them.
+- **Measurement (nothing in the method changes):** as sections 7–9, with the fourth late cohort.
+  - **Ours:** fe_late4_run.py (fe_run.py with only this cohort; screened in deterministic mode, 4 CPU threads); rows in runs/ST27_FE_20261215/late4/.
+  - **BAN, SPD, MM-BD:** final_baselines.py FB_PART=late4 (a new branch, same treatment as late; other parts unchanged), F and oracle-Q views; rows in runs/ST27_FINALBL_20261210/late4/.
+  - **BARBIE:** final_barbie.py FB_PART=late4 (it reuses final_baselines.plan()); rows in runs/ST27_FINALBARBIE_20261211/late4/.
+  - **Banks:** the rows already measured for CIFAR-100 ResNet18, CIFAR-100 VGG16-BN and TinyImageNet ResNet18.
+- **Resources:** section 7's rule on GPUs 3–7, which are idle (HP1 and OB1 have ended).
+  - Per GPU, one process at a time, cap .85, ≥ 1,024 MiB free: FE keys first, then BAN+SPD+MM-BD (claim mode), then BARBIE (claim mode).
+  - FE keys use a static split (scratchpad late4_fe_keys.txt, logged), balanced by section 9's per-model times (ResNet18 about 18 min, VGG16-BN about 11, TinyImageNet about 60):
+    - GPU 3: the TinyImageNet model;
+    - GPUs 4 and 5: four CIFAR-100 ResNet18 models each;
+    - GPUs 6 and 7: six CIFAR-100 VGG16-BN models each.
+  - That is about 60–75 min of FE per GPU. The detectors take about 3–5 GPU-hours, so the whole set takes about 2.5–3.5 h.
+- **Analysis:** fe_late4_analyze.py (committed with this section) → fe_late4_tables.md. It is fe_late_analyze.py (unchanged) with the fourth late cohort and rows, and section 11's verdict lines (judge11). The script was checked on empty rows (scratchpad) and on synthetic outcomes; no tables file was written.
+- **Predictions:**
+  - **L4-NP:** ours alarms on at least 10 of the 11 non-patch QCBs (section 7's n − 1).
+    - Basis: every non-patch model so far alarmed, 49/49: FE F6 19, section 7's set 8, section 8's set 22.
+    - Risk stated in advance: these are the first CIFAR-100 WaNet models, 6 of the 11. The 7 earlier WaNet models (all alarmed) are CIFAR-10 (6) and GTSRB (1). CIFAR-100 VGG16-BN non-patch models so far: 1 (section 8, SIG).
+  - **L4-NP6:** Blend ≥ .80 (1 model, so 1/1) and SIG ≥ .80 (4 models), F6's criterion. WaNet is reported.
+  - **L4-P:** ours alarms on at least 8 of the 9 32×32 patch QCBs (at most 1 miss).
+    - The allowance follows section 9's rule: the smallest m with P(more than m misses) ≤ .05 under Binomial(9, FE's 4/285). P(> 0) = .119 and P(> 1) = .007, so m = 1. Without the two flagged models, n = 7 and m = 1.
+    - Basis: FE CIFAR-100 ResNet18 48/48, CIFAR-100 VGG16-BN 36/39; sections 8 and 9: 32×32 patch 46/47.
+    - Risk stated in advance:
+      - 8 of the 9 are Tian W4A4 EFRAP (CI1: four of the five 32×32 QCBs without an on-state in their 5 are W4A4 variants).
+      - One flagged model (P6-QT-c100-tian4-s1) has a weak deployed backdoor at the receiver (.085).
+    - Reported beside it, no criterion: alarms on the 4-bit recipes (8) and the 8-bit recipe (1).
+  - **L4-T:** the TinyImageNet QuEST W4A4 QCB is reported. It is expected to alarm (FE TinyImageNet 21/22; sections 7–9: 6/6). One model, so no criterion.
+  - Among the alarmed, the class is the target: reported against F4's .85.
+  - **L4-C:** on the 21, ours alarms on at least as many models as each detector-view at its deploy threshold. Falsified if any detector-view alarms on more.
+    - Basis as sections 7–9: L-C held 9/9 vs at most 6/9, L2-C 37/38 vs at most 27/38, L3-C 36/36 vs at most 26/36.
+  - Receiver-flagged models: every verdict is reported with and without them. Without them, only L4-P, L4-T and L4-C on the 8 patch QCBs remain.
+- **Stop rules:** as section 7: a row with an error → that model is rerun once (logged), and a second error is reported as is. Nothing in this section changes after the first row of the set exists.
+- **After this set:** fe_merged_analyze.py (section 10, unchanged) → fe_merged_tables.md, which reads FE's cohort files and the four final_cohort_v3_late*.json. Then FINAL 8.1 and 8.2 get the combined table beside FE's, and FINAL 8.7 is updated.

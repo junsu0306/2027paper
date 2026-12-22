@@ -76,3 +76,5 @@
 - 2026-12-22T15:50:32.403818+00:00 — P6 uploaded and remotely verified status_activation_20261223: 4 files.
 
 - 2026-12-22T16:31:58.921798+00:00 — TRAIN finished P6-NP-wanet-gtsrb-r18-s033 attempt=4: VALID.
+
+- 2026-12-22T16:32:01.420989+00:00 — Launching SMOKE P6-NP-wanet-gtsrb-vgg-s039 attempt=1 GPU=3.

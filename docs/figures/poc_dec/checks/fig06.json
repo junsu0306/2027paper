@@ -1,0 +1,23 @@
+[
+ {
+  "figure": "fig06",
+  "item": "the 5 kinds partition Fig 5's 127 states",
+  "deck": "127 = 117 + 8 + N + Bfp",
+  "recomputed": "127 screen states, 127 shared, 0 not covered",
+  "match": "yes"
+ },
+ {
+  "figure": "fig06",
+  "item": "QCBs",
+  "deck": "82",
+  "recomputed": "82",
+  "match": "yes"
+ },
+ {
+  "figure": "fig06",
+  "item": "activated in at least one of the 127 (Fig 5)",
+  "deck": "82/82",
+  "recomputed": "82/82",
+  "match": "yes"
+ }
+]

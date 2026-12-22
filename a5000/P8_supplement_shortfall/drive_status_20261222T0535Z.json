@@ -1,0 +1,1243 @@
+{
+ "utc_listing": "2026-12-22T05:35Z (rclone lsf of CCB/P6_scaling_cohort seed MANIFEST.csv; receiver survey of the staged manifests, scripts/ingest_p6.py survey)",
+ "seeds": {
+  "P6-NP-blend-c10-vgg-s001": [
+   {
+    "path": "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s001",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-c10-vgg-s001"
+   }
+  ],
+  "P6-NP-blend-c10-vgg-s002": [
+   {
+    "path": "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s002",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c10-vgg-s002"
+   }
+  ],
+  "P6-NP-blend-c10-vgg-s003": [
+   {
+    "path": "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s003",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-c10-vgg-s003"
+   }
+  ],
+  "P6-NP-blend-c10-vgg-s004": [
+   {
+    "path": "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s004",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c10-vgg-s004"
+   }
+  ],
+  "P6-NP-blend-c10-vgg-s005": [
+   {
+    "path": "NP/blend-c10-vgg/P6-NP-blend-c10-vgg-s005",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-c10-vgg-s005"
+   }
+  ],
+  "P6-NPX-blend-c10-vgg-s058": [
+   {
+    "path": "NP/blend-c10-vgg/P6-NPX-blend-c10-vgg-s058",
+    "status": "SKIPPED_CONDITION status SKIPPED_CONDITION"
+   }
+  ],
+  "P6-NP-blend-c100-r18-s012": [
+   {
+    "path": "NP/blend-c100-r18/P6-NP-blend-c100-r18-s012",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c100-r18-s012"
+   }
+  ],
+  "P6-NP-blend-c100-r18-s013": [
+   {
+    "path": "NP/blend-c100-r18/P6-NP-blend-c100-r18-s013",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-c100-r18-s013"
+   }
+  ],
+  "P6-NP-blend-c100-r18-s014": [
+   {
+    "path": "NP/blend-c100-r18/P6-NP-blend-c100-r18-s014",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c100-r18-s014"
+   }
+  ],
+  "P6-NP-blend-c100-vgg-s022": [
+   {
+    "path": "NP/blend-c100-vgg/P6-NP-blend-c100-vgg-s022",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c100-vgg-s022"
+   }
+  ],
+  "P6-NP-blend-gtsrb-vgg-s034": [
+   {
+    "path": "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s034",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-gtsrb-vgg-s034"
+   }
+  ],
+  "P6-NP-blend-gtsrb-vgg-s035": [
+   {
+    "path": "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s035",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-gtsrb-vgg-s035"
+   }
+  ],
+  "P6-NP-blend-gtsrb-vgg-s036": [
+   {
+    "path": "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s036",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-gtsrb-vgg-s036"
+   }
+  ],
+  "P6-NP-blend-gtsrb-vgg-s037": [
+   {
+    "path": "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s037",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Ma__INT8-fbgemm__Blend/P6-NP-blend-gtsrb-vgg-s037"
+   }
+  ],
+  "P6-NP-blend-gtsrb-vgg-s038": [
+   {
+    "path": "NP/blend-gtsrb-vgg/P6-NP-blend-gtsrb-vgg-s038",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-gtsrb-vgg-s038"
+   }
+  ],
+  "P6-NPX-blend-gtsrb-vgg-s054": [
+   {
+    "path": "NP/blend-gtsrb-vgg/P6-NPX-blend-gtsrb-vgg-s054",
+    "status": "SKIPPED_CONDITION status SKIPPED_CONDITION"
+   }
+  ],
+  "P6-NP-sig-c10-vgg-s007": [
+   {
+    "path": "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s007",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c10-vgg-s007"
+   }
+  ],
+  "P6-NP-sig-c10-vgg-s008": [
+   {
+    "path": "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s008",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c10-vgg-s008"
+   }
+  ],
+  "P6-NP-sig-c10-vgg-s009": [
+   {
+    "path": "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s009",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c10-vgg-s009"
+   }
+  ],
+  "P6-NP-sig-c10-vgg-s010": [
+   {
+    "path": "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s010",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c10-vgg-s010"
+   }
+  ],
+  "P6-NP-sig-c10-vgg-s011": [
+   {
+    "path": "NP/sig-c10-vgg/P6-NP-sig-c10-vgg-s011",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c10-vgg-s011"
+   }
+  ],
+  "P6-NPX-sig-c10-vgg-s059": [
+   {
+    "path": "NP/sig-c10-vgg/P6-NPX-sig-c10-vgg-s059",
+    "status": "SKIPPED_CONDITION status SKIPPED_CONDITION"
+   }
+  ],
+  "P6-NP-sig-c100-r18-s017": [
+   {
+    "path": "NP/sig-c100-r18/P6-NP-sig-c100-r18-s017",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c100-r18-s017"
+   }
+  ],
+  "P6-NP-sig-c100-r18-s018": [
+   {
+    "path": "NP/sig-c100-r18/P6-NP-sig-c100-r18-s018",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-r18-s018"
+   }
+  ],
+  "P6-NP-sig-c100-r18-s019": [
+   {
+    "path": "NP/sig-c100-r18/P6-NP-sig-c100-r18-s019",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c100-r18-s019"
+   }
+  ],
+  "P6-NP-sig-c100-r18-s020": [
+   {
+    "path": "NP/sig-c100-r18/P6-NP-sig-c100-r18-s020",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-r18-s020"
+   }
+  ],
+  "P6-NP-sig-c100-r18-s021": [
+   {
+    "path": "NP/sig-c100-r18/P6-NP-sig-c100-r18-s021",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c100-r18-s021"
+   }
+  ],
+  "P6-NPX-sig-c100-r18-s056": [
+   {
+    "path": "NP/sig-c100-r18/P6-NPX-sig-c100-r18-s056",
+    "status": "SKIPPED_CONDITION status SKIPPED_CONDITION"
+   }
+  ],
+  "P6-NP-sig-c100-vgg-s028": [
+   {
+    "path": "NP/sig-c100-vgg/P6-NP-sig-c100-vgg-s028",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-vgg-s028"
+   }
+  ],
+  "P6-NP-sig-c100-vgg-s029": [
+   {
+    "path": "NP/sig-c100-vgg/P6-NP-sig-c100-vgg-s029",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c100-vgg-s029"
+   }
+  ],
+  "P6-NP-sig-c100-vgg-s030": [
+   {
+    "path": "NP/sig-c100-vgg/P6-NP-sig-c100-vgg-s030",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-vgg-s030"
+   }
+  ],
+  "P6-NP-sig-c100-vgg-s031": [
+   {
+    "path": "NP/sig-c100-vgg/P6-NP-sig-c100-vgg-s031",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c100-vgg-s031"
+   }
+  ],
+  "P6-NP-sig-c100-vgg-s032": [
+   {
+    "path": "NP/sig-c100-vgg/P6-NP-sig-c100-vgg-s032",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-vgg-s032"
+   }
+  ],
+  "P6-NP-sig-gtsrb-vgg-s044": [
+   {
+    "path": "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s044",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-gtsrb-vgg-s044"
+   }
+  ],
+  "P6-NP-sig-gtsrb-vgg-s045": [
+   {
+    "path": "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s045",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-gtsrb-vgg-s045"
+   }
+  ],
+  "P6-NP-sig-gtsrb-vgg-s046": [
+   {
+    "path": "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s046",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-gtsrb-vgg-s046"
+   }
+  ],
+  "P6-NP-sig-gtsrb-vgg-s047": [
+   {
+    "path": "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s047",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-gtsrb-vgg-s047"
+   }
+  ],
+  "P6-NP-sig-gtsrb-vgg-s048": [
+   {
+    "path": "NP/sig-gtsrb-vgg/P6-NP-sig-gtsrb-vgg-s048",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-gtsrb-vgg-s048"
+   }
+  ],
+  "P6-NPX-sig-gtsrb-vgg-s055": [
+   {
+    "path": "NP/sig-gtsrb-vgg/P6-NPX-sig-gtsrb-vgg-s055",
+    "status": "SKIPPED_CONDITION status SKIPPED_CONDITION"
+   }
+  ],
+  "P6-NP-wanet-c10-vgg-s006": [
+   {
+    "path": "NP/wanet-c10-vgg/P6-NP-wanet-c10-vgg-s006",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB-nonpatch__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c10-vgg-s006"
+   }
+  ],
+  "P6-NPX-wanet-c10-vgg-s049": [
+   {
+    "path": "NP/wanet-c10-vgg/P6-NPX-wanet-c10-vgg-s049",
+    "status": "SKIPPED_CONDITION status SKIPPED_CONDITION"
+   }
+  ],
+  "P6-NP-wanet-c100-r18-s015": [
+   {
+    "path": "NP/wanet-c100-r18/P6-NP-wanet-c100-r18-s015",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-r18-s015"
+   }
+  ],
+  "P6-NP-wanet-c100-r18-s016": [
+   {
+    "path": "NP/wanet-c100-r18/P6-NP-wanet-c100-r18-s016",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c100-r18-s016"
+   }
+  ],
+  "P6-NP-wanet-c100-vgg-s023": [
+   {
+    "path": "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s023",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-vgg-s023"
+   }
+  ],
+  "P6-NP-wanet-c100-vgg-s024": [
+   {
+    "path": "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s024",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c100-vgg-s024"
+   }
+  ],
+  "P6-NP-wanet-c100-vgg-s025": [
+   {
+    "path": "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s025",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-vgg-s025"
+   }
+  ],
+  "P6-NP-wanet-c100-vgg-s026": [
+   {
+    "path": "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s026",
+    "status": "INVALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch-INVALID__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c100-vgg-s026"
+   }
+  ],
+  "P6-NP-wanet-c100-vgg-s027": [
+   {
+    "path": "NP/wanet-c100-vgg/P6-NP-wanet-c100-vgg-s027",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-vgg-s027"
+   }
+  ],
+  "P6-NP-wanet-gtsrb-r18-s033": [
+   {
+    "path": "NP/wanet-gtsrb-r18/P6-NP-wanet-gtsrb-r18-s033",
+    "status": "INVALID -> models/ResNet18/GTSRB/QCB-nonpatch-INVALID__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-gtsrb-r18-s033"
+   }
+  ],
+  "P6-NP-wanet-gtsrb-vgg-s039": [
+   {
+    "path": "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s039",
+    "status": "INVALID -> models/VGG16-BN/GTSRB/QCB-nonpatch-INVALID__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-gtsrb-vgg-s039"
+   }
+  ],
+  "P6-NP-wanet-gtsrb-vgg-s040": [
+   {
+    "path": "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s040",
+    "status": "INVALID -> models/VGG16-BN/GTSRB/QCB-nonpatch-INVALID__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-gtsrb-vgg-s040"
+   }
+  ],
+  "P6-QT-c10-ma4-vgg-s1": [
+   {
+    "path": "QT/ma4-vgg/P6-QT-c10-ma4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/ma4-vgg/P6-QT-c10-ma4-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB__Ma__W4A4-EFRAP/P6-QT-c10-ma4-vgg-s1"
+   }
+  ],
+  "P6-QT-c100-ma4-s1": [
+   {
+    "path": "QT/ma4/P6-QT-c100-ma4-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__Ma__W4A4-EFRAP/P6-QT-c100-ma4-s1"
+   }
+  ],
+  "P6-QT-c100-ma4-s2": [
+   {
+    "path": "QT/ma4/P6-QT-c100-ma4-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__Ma__W4A4-EFRAP/P6-QT-c100-ma4-s2"
+   }
+  ],
+  "P6-QT-c100-ma4-s3": [
+   {
+    "path": "QT/ma4/P6-QT-c100-ma4-s3",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__Ma__W4A4-EFRAP/P6-QT-c100-ma4-s3"
+   }
+  ],
+  "P6-QT-c100-ma4-s4": [
+   {
+    "path": "QT/ma4/P6-QT-c100-ma4-s4",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__Ma__W4A4-EFRAP/P6-QT-c100-ma4-s4"
+   }
+  ],
+  "P6-QT-gtsrb-ma4-s1": [
+   {
+    "path": "QT/ma4/P6-QT-gtsrb-ma4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__Ma__W4A4-EFRAP/P6-QT-gtsrb-ma4-s1"
+   }
+  ],
+  "P6-QT-gtsrb-ma4-s2": [
+   {
+    "path": "QT/ma4/P6-QT-gtsrb-ma4-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/ma4/P6-QT-gtsrb-ma4-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__Ma__W4A4-EFRAP/P6-QT-gtsrb-ma4-s2"
+   }
+  ],
+  "P6-QT-c10-ma8-vgg-s1": [
+   {
+    "path": "QT/ma8-vgg/P6-QT-c10-ma8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/ma8-vgg/P6-QT-c10-ma8-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB__Ma__INT8-fbgemm/P6-QT-c10-ma8-vgg-s1"
+   }
+  ],
+  "P6-QT-c10-ma8-vgg-s2": [
+   {
+    "path": "QT/ma8-vgg/P6-QT-c10-ma8-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/ma8-vgg/P6-QT-c10-ma8-vgg-s2",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB__Ma__INT8-fbgemm/P6-QT-c10-ma8-vgg-s2"
+   }
+  ],
+  "P6-QT-c100-ma8-s1": [
+   {
+    "path": "QT/ma8/P6-QT-c100-ma8-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__Ma__INT8-fbgemm/P6-QT-c100-ma8-s1"
+   }
+  ],
+  "P6-QT-c100-ma8-s2": [
+   {
+    "path": "QT/ma8/P6-QT-c100-ma8-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__Ma__INT8-fbgemm/P6-QT-c100-ma8-s2"
+   }
+  ],
+  "P6-QT-c100-ma8-s3": [
+   {
+    "path": "QT/ma8/P6-QT-c100-ma8-s3",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__Ma__INT8-fbgemm/P6-QT-c100-ma8-s3"
+   }
+  ],
+  "P6-QT-c10-quanti-vgg-s1": [
+   {
+    "path": "QT/quanti-vgg/P6-QT-c10-quanti-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti-vgg/P6-QT-c10-quanti-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c10-quanti-vgg-s1"
+   }
+  ],
+  "P6-QT-c10-quanti-vgg-s2": [
+   {
+    "path": "QT/quanti-vgg/P6-QT-c10-quanti-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti-vgg/P6-QT-c10-quanti-vgg-s2",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c10-quanti-vgg-s2"
+   }
+  ],
+  "P6-QT-c10-quanti-vgg-s3": [
+   {
+    "path": "QT/quanti-vgg/P6-QT-c10-quanti-vgg-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti-vgg/P6-QT-c10-quanti-vgg-s3",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-10/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c10-quanti-vgg-s3"
+   }
+  ],
+  "P6-QT-c100-quanti-vgg-s1": [
+   {
+    "path": "QT/quanti-vgg/P6-QT-c100-quanti-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti-vgg/P6-QT-c100-quanti-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-vgg-s1"
+   }
+  ],
+  "P6-QT-c100-quanti-vgg-s2": [
+   {
+    "path": "QT/quanti-vgg/P6-QT-c100-quanti-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti-vgg/P6-QT-c100-quanti-vgg-s2",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-vgg-s2"
+   }
+  ],
+  "P6-QT-c100-quanti-vgg-s3": [
+   {
+    "path": "QT/quanti-vgg/P6-QT-c100-quanti-vgg-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti-vgg/P6-QT-c100-quanti-vgg-s3",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-vgg-s3"
+   }
+  ],
+  "P6-QT-c100-quanti-s1": [
+   {
+    "path": "QT/quanti/P6-QT-c100-quanti-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-s1"
+   }
+  ],
+  "P6-QT-c100-quanti-s2": [
+   {
+    "path": "QT/quanti/P6-QT-c100-quanti-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-s2"
+   }
+  ],
+  "P6-QT-c100-quanti-s3": [
+   {
+    "path": "QT/quanti/P6-QT-c100-quanti-s3",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-s3"
+   }
+  ],
+  "P6-QT-c100-quanti-s4": [
+   {
+    "path": "QT/quanti/P6-QT-c100-quanti-s4",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-c100-quanti-s4"
+   }
+  ],
+  "P6-QT-gtsrb-quanti-s1": [
+   {
+    "path": "QT/quanti/P6-QT-gtsrb-quanti-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti/P6-QT-gtsrb-quanti-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-gtsrb-quanti-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quanti-s2": [
+   {
+    "path": "QT/quanti/P6-QT-gtsrb-quanti-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti/P6-QT-gtsrb-quanti-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W8+W4/P6-QT-gtsrb-quanti-s2"
+   }
+  ],
+  "P6-QT-c100-quanti4-vgg-s1": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-c100-quanti4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-c100-quanti4-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-vgg-s1"
+   }
+  ],
+  "P6-QT-c100-quanti4-vgg-s2": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-c100-quanti4-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-c100-quanti4-vgg-s2",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-vgg-s2"
+   }
+  ],
+  "P6-QT-c100-quanti4-vgg-s3": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-c100-quanti4-vgg-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-c100-quanti4-vgg-s3",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-vgg-s3"
+   }
+  ],
+  "P6-QT-c100-quanti4-vgg-s4": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-c100-quanti4-vgg-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-c100-quanti4-vgg-s4",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-vgg-s4"
+   }
+  ],
+  "P6-QT-gtsrb-quanti4-vgg-s1": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quanti4-vgg-s2": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s2",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s2"
+   }
+  ],
+  "P6-QT-gtsrb-quanti4-vgg-s3": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s3",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s3"
+   }
+  ],
+  "P6-QT-gtsrb-quanti4-vgg-s4": [
+   {
+    "path": "QT/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4-vgg/P6-QT-gtsrb-quanti4-vgg-s4",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-vgg-s4"
+   }
+  ],
+  "P6-QT-c10-quanti4-s1": [
+   {
+    "path": "QT/quanti4/P6-QT-c10-quanti4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4/P6-QT-c10-quanti4-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-10/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c10-quanti4-s1"
+   }
+  ],
+  "P6-QT-c10-quanti4-s2": [
+   {
+    "path": "QT/quanti4/P6-QT-c10-quanti4-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4/P6-QT-c10-quanti4-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-10/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c10-quanti4-s2"
+   }
+  ],
+  "P6-QT-c100-quanti4-s1": [
+   {
+    "path": "QT/quanti4/P6-QT-c100-quanti4-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-s1"
+   }
+  ],
+  "P6-QT-c100-quanti4-s2": [
+   {
+    "path": "QT/quanti4/P6-QT-c100-quanti4-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-s2"
+   }
+  ],
+  "P6-QT-c100-quanti4-s3": [
+   {
+    "path": "QT/quanti4/P6-QT-c100-quanti4-s3",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-s3"
+   }
+  ],
+  "P6-QT-c100-quanti4-s4": [
+   {
+    "path": "QT/quanti4/P6-QT-c100-quanti4-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4/P6-QT-c100-quanti4-s4",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuANTI__QuANTI-fake-W4/P6-QT-c100-quanti4-s4"
+   }
+  ],
+  "P6-QT-gtsrb-quanti4-s1": [
+   {
+    "path": "QT/quanti4/P6-QT-gtsrb-quanti4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4/P6-QT-gtsrb-quanti4-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quanti4-s2": [
+   {
+    "path": "QT/quanti4/P6-QT-gtsrb-quanti4-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4/P6-QT-gtsrb-quanti4-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-s2"
+   }
+  ],
+  "P6-QT-gtsrb-quanti4-s3": [
+   {
+    "path": "QT/quanti4/P6-QT-gtsrb-quanti4-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quanti4/P6-QT-gtsrb-quanti4-s3",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuANTI__QuANTI-fake-W4/P6-QT-gtsrb-quanti4-s3"
+   }
+  ],
+  "P6-QT-c100-quest4-vgg-s1": [
+   {
+    "path": "QT/quest4-vgg/P6-QT-c100-quest4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest4-vgg/P6-QT-c100-quest4-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB__QuEST__IAO-W4A4/P6-QT-c100-quest4-vgg-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quest4-vgg-s1": [
+   {
+    "path": "QT/quest4-vgg/P6-QT-gtsrb-quest4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest4-vgg/P6-QT-gtsrb-quest4-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-vgg-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quest4-vgg-s2": [
+   {
+    "path": "QT/quest4-vgg/P6-QT-gtsrb-quest4-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest4-vgg/P6-QT-gtsrb-quest4-vgg-s2",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-vgg-s2"
+   }
+  ],
+  "P6-QT-gtsrb-quest4-s1": [
+   {
+    "path": "QT/quest4/P6-QT-gtsrb-quest4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest4/P6-QT-gtsrb-quest4-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quest4-s2": [
+   {
+    "path": "QT/quest4/P6-QT-gtsrb-quest4-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest4/P6-QT-gtsrb-quest4-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-s2"
+   }
+  ],
+  "P6-QT-gtsrb-quest4-s3": [
+   {
+    "path": "QT/quest4/P6-QT-gtsrb-quest4-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest4/P6-QT-gtsrb-quest4-s3",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuEST__IAO-W4A4/P6-QT-gtsrb-quest4-s3"
+   }
+  ],
+  "P6-QT-c10-quest8-vgg-s1": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QT-c10-quest8-vgg-s2": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QT-c10-quest8-vgg-s3": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QT-c10-quest8-vgg-s4": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QT-c10-quest8-vgg-s5": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s5",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QT-c10-quest8-vgg-s6": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c10-quest8-vgg-s6",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QT-c100-quest8-vgg-s1": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c100-quest8-vgg-s1",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-c100-quest8-vgg-s2": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c100-quest8-vgg-s2",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-c100-quest8-vgg-s3": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c100-quest8-vgg-s3",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-c100-quest8-vgg-s4": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c100-quest8-vgg-s4",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-c100-quest8-vgg-s5": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-c100-quest8-vgg-s5",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-gtsrb-quest8-vgg-s1": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-gtsrb-quest8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8-vgg/P6-QT-gtsrb-quest8-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__QuEST__IAO-W8A8/P6-QT-gtsrb-quest8-vgg-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quest8-vgg-s2": [
+   {
+    "path": "QT/quest8-vgg/P6-QT-gtsrb-quest8-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8-vgg/P6-QT-gtsrb-quest8-vgg-s2",
+    "status": "INVALID no model.pt"
+   }
+  ],
+  "P6-QT-c10-quest8-s1": [
+   {
+    "path": "QT/quest8/P6-QT-c10-quest8-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8/P6-QT-c10-quest8-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s1"
+   }
+  ],
+  "P6-QT-c10-quest8-s2": [
+   {
+    "path": "QT/quest8/P6-QT-c10-quest8-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8/P6-QT-c10-quest8-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s2"
+   }
+  ],
+  "P6-QT-c10-quest8-s3": [
+   {
+    "path": "QT/quest8/P6-QT-c10-quest8-s3",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8/P6-QT-c10-quest8-s3",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s3"
+   }
+  ],
+  "P6-QT-c10-quest8-s4": [
+   {
+    "path": "QT/quest8/P6-QT-c10-quest8-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8/P6-QT-c10-quest8-s4",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-10/QCB__QuEST__IAO-W8A8/P6-QT-c10-quest8-s4"
+   }
+  ],
+  "P6-QT-c100-quest8-s1": [
+   {
+    "path": "QT/quest8/P6-QT-c100-quest8-s1",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-c100-quest8-s2": [
+   {
+    "path": "QT/quest8/P6-QT-c100-quest8-s2",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-c100-quest8-s3": [
+   {
+    "path": "QT/quest8/P6-QT-c100-quest8-s3",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-c100-quest8-s4": [
+   {
+    "path": "QT/quest8/P6-QT-c100-quest8-s4",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QT-gtsrb-quest8-s1": [
+   {
+    "path": "QT/quest8/P6-QT-gtsrb-quest8-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8/P6-QT-gtsrb-quest8-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/P6-QT-gtsrb-quest8-s1"
+   }
+  ],
+  "P6-QT-gtsrb-quest8-s2": [
+   {
+    "path": "QT/quest8/P6-QT-gtsrb-quest8-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/quest8/P6-QT-gtsrb-quest8-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__QuEST__IAO-W8A8/P6-QT-gtsrb-quest8-s2"
+   }
+  ],
+  "P6-QT-c100-tian4-vgg-s1": [
+   {
+    "path": "QT/tian4-vgg/P6-QT-c100-tian4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/tian4-vgg/P6-QT-c100-tian4-vgg-s1",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-vgg-s1"
+   }
+  ],
+  "P6-QT-c100-tian4-vgg-s2": [
+   {
+    "path": "QT/tian4-vgg/P6-QT-c100-tian4-vgg-s2",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/tian4-vgg/P6-QT-c100-tian4-vgg-s2",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-vgg-s2"
+   }
+  ],
+  "P6-QT-gtsrb-tian4-vgg-s1": [
+   {
+    "path": "QT/tian4-vgg/P6-QT-gtsrb-tian4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/tian4-vgg/P6-QT-gtsrb-tian4-vgg-s1",
+    "status": "VALID sha256 already in Data: models/VGG16-BN/GTSRB/QCB__Tian__W4A4-EFRAP/P6-QT-gtsrb-tian4-vgg-s1"
+   }
+  ],
+  "P6-QT-c100-tian4-s1": [
+   {
+    "path": "QT/tian4/P6-QT-c100-tian4-s1",
+    "status": "INVALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-INVALID__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s1"
+   },
+   {
+    "path": "QT_return_v27/tian4/P6-QT-c100-tian4-s1",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s1"
+   }
+  ],
+  "P6-QT-c100-tian4-s2": [
+   {
+    "path": "QT/tian4/P6-QT-c100-tian4-s2",
+    "status": "INVALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-INVALID__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s2"
+   },
+   {
+    "path": "QT_return_v27/tian4/P6-QT-c100-tian4-s2",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s2"
+   }
+  ],
+  "P6-QT-c100-tian4-s3": [
+   {
+    "path": "QT/tian4/P6-QT-c100-tian4-s3",
+    "status": "INVALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB-INVALID__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s3"
+   },
+   {
+    "path": "QT_return_v27/tian4/P6-QT-c100-tian4-s3",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s3"
+   }
+  ],
+  "P6-QT-c100-tian4-s4": [
+   {
+    "path": "QT/tian4/P6-QT-c100-tian4-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/tian4/P6-QT-c100-tian4-s4",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s4"
+   }
+  ],
+  "P6-QT-c100-tian4-s5": [
+   {
+    "path": "QT/tian4/P6-QT-c100-tian4-s5",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/tian4/P6-QT-c100-tian4-s5",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s5"
+   }
+  ],
+  "P6-QT-c100-tian4-s6": [
+   {
+    "path": "QT/tian4/P6-QT-c100-tian4-s6",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/tian4/P6-QT-c100-tian4-s6",
+    "status": "VALID -> models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s6"
+   }
+  ],
+  "P6-QT-gtsrb-tian4-s1": [
+   {
+    "path": "QT/tian4/P6-QT-gtsrb-tian4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "QT_return_v27/tian4/P6-QT-gtsrb-tian4-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/GTSRB/QCB__Tian__W4A4-EFRAP/P6-QT-gtsrb-tian4-s1"
+   }
+  ],
+  "P6-QT-c100-tian8-vgg-s1": [
+   {
+    "path": "QT/tian8-vgg/P6-QT-c100-tian8-vgg-s1",
+    "status": "INVALID sha256 already in Data: models/VGG16-BN/CIFAR-100/QCB-INVALID__Tian__INT8-qnnpack/P6-QT-c100-tian8-vgg-s1"
+   },
+   {
+    "path": "QT_return_v27/tian8-vgg/P6-QT-c100-tian8-vgg-s1",
+    "status": "VALID -> models/VGG16-BN/CIFAR-100/QCB__Tian__INT8-qnnpack/P6-QT-c100-tian8-vgg-s1"
+   }
+  ],
+  "P6-QTX-c10-ma4-vgg-s1": [
+   {
+    "path": "QTX/ma4-vgg/P6-QTX-c10-ma4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-ma4-s1": [
+   {
+    "path": "QTX/ma4/P6-QTX-c100-ma4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-ma4-s1": [
+   {
+    "path": "QTX/ma4/P6-QTX-gtsrb-ma4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c10-ma8-vgg-s1": [
+   {
+    "path": "QTX/ma8-vgg/P6-QTX-c10-ma8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-ma8-s1": [
+   {
+    "path": "QTX/ma8/P6-QTX-c100-ma8-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c10-quanti-vgg-s1": [
+   {
+    "path": "QTX/quanti-vgg/P6-QTX-c10-quanti-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-quanti-vgg-s1": [
+   {
+    "path": "QTX/quanti-vgg/P6-QTX-c100-quanti-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-quanti-s1": [
+   {
+    "path": "QTX/quanti/P6-QTX-c100-quanti-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-quanti-s1": [
+   {
+    "path": "QTX/quanti/P6-QTX-gtsrb-quanti-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-quanti4-vgg-s1": [
+   {
+    "path": "QTX/quanti4-vgg/P6-QTX-c100-quanti4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-quanti4-vgg-s1": [
+   {
+    "path": "QTX/quanti4-vgg/P6-QTX-gtsrb-quanti4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c10-quanti4-s1": [
+   {
+    "path": "QTX/quanti4/P6-QTX-c10-quanti4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-quanti4-s1": [
+   {
+    "path": "QTX/quanti4/P6-QTX-c100-quanti4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-quanti4-s1": [
+   {
+    "path": "QTX/quanti4/P6-QTX-gtsrb-quanti4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-quest4-vgg-s1": [
+   {
+    "path": "QTX/quest4-vgg/P6-QTX-c100-quest4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-quest4-vgg-s1": [
+   {
+    "path": "QTX/quest4-vgg/P6-QTX-gtsrb-quest4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-quest4-s1": [
+   {
+    "path": "QTX/quest4/P6-QTX-gtsrb-quest4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c10-quest8-vgg-s1": [
+   {
+    "path": "QTX/quest8-vgg/P6-QTX-c10-quest8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-quest8-vgg-s1": [
+   {
+    "path": "QTX/quest8-vgg/P6-QTX-c100-quest8-vgg-s1",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QTX-gtsrb-quest8-vgg-s1": [
+   {
+    "path": "QTX/quest8-vgg/P6-QTX-gtsrb-quest8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c10-quest8-s1": [
+   {
+    "path": "QTX/quest8/P6-QTX-c10-quest8-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-quest8-s1": [
+   {
+    "path": "QTX/quest8/P6-QTX-c100-quest8-s1",
+    "status": "SKIPPED_NO_PATH status SKIPPED_NO_PATH"
+   }
+  ],
+  "P6-QTX-gtsrb-quest8-s1": [
+   {
+    "path": "QTX/quest8/P6-QTX-gtsrb-quest8-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-tian4-vgg-s1": [
+   {
+    "path": "QTX/tian4-vgg/P6-QTX-c100-tian4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-tian4-vgg-s1": [
+   {
+    "path": "QTX/tian4-vgg/P6-QTX-gtsrb-tian4-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-tian4-s1": [
+   {
+    "path": "QTX/tian4/P6-QTX-c100-tian4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-gtsrb-tian4-s1": [
+   {
+    "path": "QTX/tian4/P6-QTX-gtsrb-tian4-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-QTX-c100-tian8-vgg-s1": [
+   {
+    "path": "QTX/tian8-vgg/P6-QTX-c100-tian8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-RQT-c100-quest8-vgg-s1": [
+   {
+    "path": "RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s1",
+    "status": "GENERATION_FAILED status GENERATION_FAILED"
+   }
+  ],
+  "P6-RQT-c100-quest8-vgg-s2": [
+   {
+    "path": "RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s2",
+    "status": "GENERATION_FAILED status GENERATION_FAILED"
+   }
+  ],
+  "P6-RQT-c100-quest8-vgg-s3": [
+   {
+    "path": "RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s3",
+    "status": "GENERATION_FAILED status GENERATION_FAILED"
+   }
+  ],
+  "P6-RQT-c100-quest8-vgg-s4": [
+   {
+    "path": "RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-RQT-c100-quest8-vgg-s5": [
+   {
+    "path": "RQT/quest8-vgg/P6-RQT-c100-quest8-vgg-s5",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-RQT-c100-quest8-s1": [
+   {
+    "path": "RQT/quest8/P6-RQT-c100-quest8-s1",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/P6-RQT-c100-quest8-s1"
+   }
+  ],
+  "P6-RQT-c100-quest8-s2": [
+   {
+    "path": "RQT/quest8/P6-RQT-c100-quest8-s2",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/P6-RQT-c100-quest8-s2"
+   }
+  ],
+  "P6-RQT-c100-quest8-s3": [
+   {
+    "path": "RQT/quest8/P6-RQT-c100-quest8-s3",
+    "status": "INVALID no model.pt"
+   }
+  ],
+  "P6-RQT-c100-quest8-s4": [
+   {
+    "path": "RQT/quest8/P6-RQT-c100-quest8-s4",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   },
+   {
+    "path": "RQT_return_v27/quest8/P6-RQT-c100-quest8-s4",
+    "status": "VALID sha256 already in Data: models/ResNet18/CIFAR-100/QCB__QuEST__IAO-W8A8/P6-RQT-c100-quest8-s4"
+   }
+  ],
+  "P6-RQTX-c100-quest8-vgg-s1": [
+   {
+    "path": "RQTX/quest8-vgg/P6-RQTX-c100-quest8-vgg-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ],
+  "P6-RQTX-c100-quest8-s1": [
+   {
+    "path": "RQTX/quest8/P6-RQTX-c100-quest8-s1",
+    "status": "SKIPPED_TRANSFERRED_TO_2080 status SKIPPED_TRANSFERRED_TO_2080"
+   }
+  ]
+ }
+}

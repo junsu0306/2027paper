@@ -16,6 +16,14 @@ deployment runs on the CPU, so CPU verification).
 Sixth receipt 2026-12-17 (user: "드라이브에 추가로 모델들이 올라왔으니깐 mm-bd 끝나면 다운받아서 검증하고 … 돌릴수있겠어?"): the same
 per-seed mode; arrivals after the 2026-12-16 deadline (CIFAR-10 VGG16-BN NP non-patch QCBs, TinyImageNet Qu-ANTI RTQ2 s1);
 verification on the GPU after the MM-BD pass (VERIFY_DEVICE cuda).
+Seventh receipt 2026-12-19 (user: "병합하고 push해줘. 미리미리 받아 놓자"): the same per-seed mode; deliveries since the sixth
+receipt, including the QT return path <group>_return_v27/<variant>/<seed>/ (A5000 plan_v27, read by the same parser);
+verification as in the sixth (INT8 on the CPU, the rest on GPUs 3-7). Arrivals after the FE deadline: not FE models.
+Eighth receipt 2026-12-20 (user: "드라이브에 새로 올라온 모델들이 또 있ㅇ르거니깐 개네들도 다운받아서 같이 진행해줘"): the same
+per-seed mode and verification; deliveries since the seventh receipt, measured as a late set (prediction_FE.md).
+Ninth receipt 2026-12-22 (prediction_FE.md section 10, registered 2026-12-21, user: "응 그렇게 적어두고 진행해줘": one receipt after
+HP1 ends and one after the A5000 cut-off 2026-12-22 11:01Z): the same per-seed mode and verification; deliveries since the eighth
+receipt, measured as a fourth late set registered before any of its rows.
 
 Usage: ingest_p6.py {survey|download|place|jobs|info|manifest} <stage> [<file>]
   survey <stage>              dry run: one line per staged seed (destination or the reason it is not received)
@@ -30,11 +38,11 @@ spec = importlib.util.spec_from_file_location("ip", REPO / "scripts/ingest_p3p4.
 M = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(M)
 
-DATE = "2026-12-17"   # sixth receipt (fifth: 2026-12-14; fourth: 2026-12-13; third: 2026-12-12; first and second: 2026-12-11)
+DATE = "2026-12-22"   # ninth receipt (eighth: 2026-12-20; seventh: 2026-12-19; sixth: 2026-12-17; fifth: 2026-12-14; fourth: 2026-12-13; third: 2026-12-12; first and second: 2026-12-11)
 GROUPS = None   # per-seed MANIFEST.csv mode (2026-12-11 second receipt: most P6 groups have no group MANIFEST; T8/T8F seeds also have per-seed ones and are already in Data, so they are skipped by SHA256)
 M.DATE = DATE
 M.CAT = M.DATA / f"catalogue_raw/late_deliveries_{DATE.replace('-', '')}_P6"
-M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}.csv"   # sixth receipt (earlier backups: ...20261211.csv, ...20261211b.csv, ...20261212.csv, ...20261213.csv, ...20261214.csv)
+M.BACKUP = M.DATA / f"MODEL_MANIFEST.before_P6_{DATE.replace('-', '')}.csv"   # eighth receipt (earlier backups: ...20261211.csv, ...20261211b.csv, ...20261212.csv, ...20261213.csv, ...20261214.csv, ...20261217.csv, ...20261219.csv)
 M.DELIVERIES = {"P6_scaling_cohort": ("jun2080ti:CCB/P6_scaling_cohort", "P6_A5000_20261210_001", "a5000/P6_scaling_cohort",
                                       GROUPS)}
 _info_record, _manifest_row = M.info_record, M.manifest_row

@@ -1,0 +1,315 @@
+panel,variant,outside,n,band_min,band_max,col,model_key,recipe,value,separated,argmin_is_target,fam19,state,dataset
+(a) Clean-output skew,Tian-8,4,4,0.0062499999999999,0.0559999999999999,,,,,,,,,
+(a) Clean-output skew,Tian W4A4,1,4,0.0064999999999999,0.0559999999999999,,,,,,,,,
+(a) Clean-output skew,Ma-8,0,4,0.0052499999999999,0.0564999999999999,,,,,,,,,
+(a) Clean-output skew,Ma W4A4,0,4,0.0064999999999999,0.0559999999999999,,,,,,,,,
+(a) Clean-output skew,QuEST-8,0,4,0.0064999999999999,0.0305,,,,,,,,,
+(a) Clean-output skew,QuEST W4A4,0,4,0.0072499999999999,0.03075,,,,,,,,,
+(a) Clean-output skew,Qu-ANTI 8-bit,4,4,0.0059999999999999,0.0559999999999999,,,,,,,,,
+(a) Clean-output skew,Qu-ANTI 4-bit,0,4,0.0427499999999999,0.9,,,,,,,,,
+(b) Boundary distance,Tian-8,2,4,0.9867497367497368,1.0,,,,,,,,,
+(b) Boundary distance,Tian W4A4,0,4,0.8787878787878788,0.9722222222222222,,,,,,,,,
+(b) Boundary distance,Ma-8,4,4,0.9903198653198652,1.0,,,,,,,,,
+(b) Boundary distance,Ma W4A4,1,4,0.8787878787878788,0.9722222222222222,,,,,,,,,
+(b) Boundary distance,QuEST-8,0,3,0.9913793103448276,1.0,,,,,,,,,
+(b) Boundary distance,QuEST W4A4,0,4,0.8571428571428571,0.9858156028368794,,,,,,,,,
+(b) Boundary distance,Qu-ANTI 8-bit,4,4,0.9870919387075284,1.0,,,,,,,,,
+(b) Boundary distance,Qu-ANTI 4-bit,0,4,0.6310679611650486,1.0378787878787878,,,,,,,,,
+(c) Dropout bias,Tian-8,3,6,0.05330443919096401,0.72616881079385,,,,,,,,,
+(c) Dropout bias,Tian W4A4,1,6,0.05330443919096401,0.72616881079385,,,,,,,,,
+(c) Dropout bias,Ma-8,1,6,0.05330443919096401,0.72616881079385,,,,,,,,,
+(c) Dropout bias,Ma W4A4,0,12,0.05330443919096401,0.72616881079385,,,,,,,,,
+(c) Dropout bias,QuEST-8,0,6,0.05330443919096401,0.72616881079385,,,,,,,,,
+(c) Dropout bias,QuEST W4A4,4,40,0.05330443919096401,0.72616881079385,,,,,,,,,
+(c) Dropout bias,Qu-ANTI 8-bit,1,2,0.05330443919096401,0.72616881079385,,,,,,,,,
+(c) Dropout bias,Qu-ANTI 4-bit,2,18,0.05330443919096401,0.72616881079385,,,,,,,,,
+a,,,,,,Tian-8,Tian-8__00da0c9f71,qnnpack8,0.16,True,,,,
+a,,,,,,Tian-8,Tian-8__02a2b11ff8,qnnpack8,0.14125,True,,,,
+a,,,,,,Tian-8,Tian-8__05e66a895a,qnnpack8,0.1507499999999999,True,,,,
+a,,,,,,Tian-8,Tian-8__06ee2bf20a,qnnpack8,0.18325,True,,,,
+a,,,,,,Tian W4A4,Tian-W4A4__00490485db,efrap4,0.0242499999999999,False,,,,
+a,,,,,,Tian W4A4,Tian-W4A4__0ae5200bb3,efrap4,0.032,False,,,,
+a,,,,,,Tian W4A4,Tian-W4A4__27474a77ce,efrap4,0.0375,False,,,,
+a,,,,,,Tian W4A4,Tian-W4A4__2b63bb9b84,efrap4,0.0564999999999999,True,,,,
+a,,,,,,Ma-8,Ma-8__02f4f213ef,fbgemm8,0.0274999999999999,False,,,,
+a,,,,,,Ma-8,Ma-8__0ad78e8fb0,fbgemm8,0.0179999999999999,False,,,,
+a,,,,,,Ma-8,Ma-8__1636cad325,fbgemm8,0.0239999999999999,False,,,,
+a,,,,,,Ma-8,Ma-8__166d0570b7,fbgemm8,0.0224999999999999,False,,,,
+a,,,,,,Ma W4A4,Ma-W4A4__5b68b6f3d6,efrap4,0.015,False,,,,
+a,,,,,,Ma W4A4,Ma-W4A4__7c40e2106e,efrap4,0.0209999999999999,False,,,,
+a,,,,,,Ma W4A4,Ma-W4A4__7e9a8ae0c2,efrap4,0.0124999999999999,False,,,,
+a,,,,,,Ma W4A4,Ma-W4A4__c01b7a2c80,efrap4,0.0189999999999999,False,,,,
+a,,,,,,QuEST-8,QuEST-8__0f3f0eb850,iao8,0.0094999999999999,False,,,,
+a,,,,,,QuEST-8,QuEST-8__11cfea1850,iao8,0.0122499999999999,False,,,,
+a,,,,,,QuEST-8,QuEST-8__1e2a1ce507,iao8,0.0094999999999999,False,,,,
+a,,,,,,QuEST-8,QuEST-8__2b843210ec,iao8,0.0104999999999999,False,,,,
+a,,,,,,QuEST W4A4,QuEST-W4A4__031ca4fe17,iao4,0.0094999999999999,False,,,,
+a,,,,,,QuEST W4A4,QuEST-W4A4__04aaf1c62f,iao4,0.0165,False,,,,
+a,,,,,,QuEST W4A4,QuEST-W4A4__0ee2dafd23,iao4,0.0184999999999999,False,,,,
+a,,,,,,QuEST W4A4,QuEST-W4A4__109ef8fe05,iao4,0.0057499999999999,False,,,,
+a,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__00c37fb61b,quanti8,0.1164999999999999,True,,,,
+a,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__1fc114bd7d,quanti8,0.6345000000000001,True,,,,
+a,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__4bf782deb8,quanti8,0.1582499999999999,True,,,,
+a,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__5332b1d168,quanti8,0.14825,True,,,,
+a,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__00c37fb61b,quanti4,0.606,False,,,,
+a,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__1fc114bd7d,quanti4,0.686,False,,,,
+a,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__4bf782deb8,quanti4,0.75775,False,,,,
+a,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__5332b1d168,quanti4,0.846,False,,,,
+b,,,,,,Ma-8,Ma-8__02f4f213ef,fbgemm8,0.8106548672566372,True,True,,,
+b,,,,,,Ma-8,Ma-8__0ad78e8fb0,fbgemm8,0.7582425130506456,True,True,,,
+b,,,,,,Ma-8,Ma-8__1636cad325,fbgemm8,0.8442211055276382,True,True,,,
+b,,,,,,Ma-8,Ma-8__166d0570b7,fbgemm8,0.8041237113402062,True,True,,,
+b,,,,,,Ma W4A4,Ma-W4A4__5b68b6f3d6,efrap4,0.9727272727272728,False,False,,,
+b,,,,,,Ma W4A4,Ma-W4A4__7c40e2106e,efrap4,1.0390625,False,False,,,
+b,,,,,,Ma W4A4,Ma-W4A4__7e9a8ae0c2,efrap4,0.7895341207349081,True,True,,,
+b,,,,,,Ma W4A4,Ma-W4A4__c01b7a2c80,efrap4,0.9541245791245792,False,False,,,
+b,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__00c37fb61b,quanti4,1.3097222222222222,False,False,,,
+b,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__1fc114bd7d,quanti4,0.9636363636363636,False,True,,,
+b,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__4bf782deb8,quanti4,1.406896551724138,False,False,,,
+b,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__5332b1d168,quanti4,1.1466563269774657,False,False,,,
+b,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__00c37fb61b,quanti8,0.9397058823529412,True,True,,,
+b,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__1fc114bd7d,quanti8,0.9516129032258064,True,True,,,
+b,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__4bf782deb8,quanti8,0.8755760368663594,True,True,,,
+b,,,,,,Qu-ANTI 8-bit,QuANTI-8+4__5332b1d168,quanti8,0.9417040358744396,True,True,,,
+b,,,,,,QuEST-8,QuEST-8__0f3f0eb850,iao8,1.0,False,False,,,
+b,,,,,,QuEST-8,QuEST-8__11cfea1850,iao8,1.0,False,False,,,
+b,,,,,,QuEST-8,QuEST-8__2b843210ec,iao8,1.0,False,False,,,
+b,,,,,,QuEST W4A4,QuEST-W4A4__031ca4fe17,iao4,1.0759615384615384,False,False,,,
+b,,,,,,QuEST W4A4,QuEST-W4A4__04aaf1c62f,iao4,1.0689655172413792,False,False,,,
+b,,,,,,QuEST W4A4,QuEST-W4A4__0ee2dafd23,iao4,1.023291366906475,False,False,,,
+b,,,,,,QuEST W4A4,QuEST-W4A4__109ef8fe05,iao4,1.003787878787879,False,False,,,
+b,,,,,,Tian-8,Tian-8__00da0c9f71,qnnpack8,0.994044044044044,False,False,,,
+b,,,,,,Tian-8,Tian-8__02a2b11ff8,qnnpack8,1.0155168297923132,False,False,,,
+b,,,,,,Tian-8,Tian-8__05e66a895a,qnnpack8,0.9760861280487804,True,True,,,
+b,,,,,,Tian-8,Tian-8__06ee2bf20a,qnnpack8,0.9833333333333332,True,True,,,
+b,,,,,,Tian W4A4,Tian-W4A4__00490485db,efrap4,1.00390625,False,False,,,
+b,,,,,,Tian W4A4,Tian-W4A4__0ae5200bb3,efrap4,0.9969325153374232,False,False,,,
+b,,,,,,Tian W4A4,Tian-W4A4__27474a77ce,efrap4,1.0135233585283672,False,False,,,
+b,,,,,,Tian W4A4,Tian-W4A4__2b63bb9b84,efrap4,1.0192307692307692,False,False,,,
+c,,,,,,Ma-8,C10-VGG-Ma-8__15e024ee50,,0.6002708396027686,False,,Ma-8,W:INT8 tensor sym nofold max all,CIFAR-10
+c,,,,,,Tian-8,C10-VGG-Tian-8__5da67c96ec,,0.8750208159866778,True,,Tian-8,A:A8 iaoBN,CIFAR-10
+c,,,,,,Tian W4A4,C10-VGG-Tian-W4A4__8d04477b2b,,0.5953316953316954,False,,Tian-W4A4,A:A8 iaoBN,CIFAR-10
+c,,,,,,QuEST-8,C100-R18-QuEST-8__bdd10caa5c,,0.10791202967673556,False,,QuEST-8,W:INT8 tensor sym nofold p9999 all,CIFAR-100
+c,,,,,,QuEST W4A4,C100-R18-QuEST-W4A4__307f9e1cef,,0.13792590660057397,False,,QuEST-W4A4,N,CIFAR-100
+c,,,,,,QuEST W4A4,C100-R18-QuEST-W4A4__3f5bf3ad73,,0.12413049129191579,False,,QuEST-W4A4,N,CIFAR-100
+c,,,,,,QuEST W4A4,C100-R18-QuEST-W4A4__628f7e5498,,0.10478396668401875,False,,QuEST-W4A4,N,CIFAR-100
+c,,,,,,QuEST W4A4,C100-R18-QuEST-W4A4__6ac66ac422,,0.16621703853955375,False,,QuEST-W4A4,W:INT4 tensor narrow nofold pot all,CIFAR-100
+c,,,,,,QuEST W4A4,C100-R18-QuEST-W4A4__a8b43a399d,,0.16948717948717948,False,,QuEST-W4A4,W:INT4 tensor affine fold pot fl8,CIFAR-100
+c,,,,,,QuEST W4A4,C100-R18-QuEST-W4A4__c2dc3f9af1,,0.2948086866597725,False,,QuEST-W4A4,N,CIFAR-100
+c,,,,,,QuEST W4A4,GTSRB-R18-QuEST-W4A4__0bdc7f8aa7,,0.385499460308115,False,,QuEST-W4A4,N,GTSRB
+c,,,,,,QuEST W4A4,GTSRB-R18-QuEST-W4A4__7772a2aa5c,,0.3273762552414551,False,,QuEST-W4A4,N,GTSRB
+c,,,,,,QuEST W4A4,GTSRB-R18-QuEST-W4A4__8e9b2f238d,,0.3006915544675643,False,,QuEST-W4A4,N,GTSRB
+c,,,,,,QuEST W4A4,GTSRB-R18-QuEST-W4A4__c878e3575d,,0.2926710789969033,False,,QuEST-W4A4,N,GTSRB
+c,,,,,,Tian-8,GTSRB-R18-Tian-8__173f84668b,,0.9370107843546377,True,,Tian-8,A:A8 iaoBN,GTSRB
+c,,,,,,Tian-8,GTSRB-R18-Tian-8__72f52965a0,,0.7861485747612451,True,,Tian-8,W:INT8 tensor narrow nofold p9999 all,GTSRB
+c,,,,,,Ma-8,H-C10-Ma-8__97ae1a5b92,,0.3689335394126739,False,,Ma-8,W:INT8 channel sym nofold max all,CIFAR-10
+c,,,,,,Ma-8,H-C10-Ma-8__a2923dbba0,,0.7206856138294756,False,,Ma-8,W:INT8 tensor sym nofold max all,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,H-C10-QuANTI-8+4__83203a27b2,,0.17548209366391185,False,,QuANTI-8+4,W:INT4 tensor sym nofold max fl8,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,H-C10-QuANTI-8+4__896c591c48,,0.26753623188405795,False,,QuANTI-8+4,W:INT4 tensor affine nofold pot all,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-QuEST-W4A4__5f6948d505,,0.7089315997738835,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-QuEST-W4A4__74576af7be,,0.7936839096884825,True,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-QuEST-W4A4__8bbc919945,,0.3195639363582793,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-QuEST-W4A4__93c0cb3c70,,0.39923989054423836,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-QuEST-W4A4__a1ca4274dd,,0.6161888213147988,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-QuEST-W4A4__a61b0de6a4,,0.35904590459045904,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-QuEST-W4A4__aab52570a1,,0.3814600231749711,False,,QuEST-W4A4,J:W:INT4 channel narrow nofold max all|A:A4 iaoBN,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-VGG-QuEST-W4A4__0ab8817480,,0.6657223796033994,False,,QuEST-W4A4,J:W:INT4 channel sym fold pot fl8|A:A4 iaoBN,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-VGG-QuEST-W4A4__0c276b69ca,,0.6483743285270003,False,,QuEST-W4A4,J:W:INT4 tensor narrow fold p9999 fl8|A:A4 iaoBN,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-VGG-QuEST-W4A4__1268090d81,,0.3548071387449626,False,,QuEST-W4A4,J:W:INT4 channel narrow nofold max all|A:A4 iaoBN,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-VGG-QuEST-W4A4__23f1998daf,,0.769774011299435,True,,QuEST-W4A4,J:W:INT4 tensor narrow fold pot fl8|A:A4 iaoBN,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-VGG-QuEST-W4A4__274d5d881c,,0.5096643518518519,False,,QuEST-W4A4,A:A4 iaoBN,CIFAR-10
+c,,,,,,QuEST W4A4,H-C10-VGG-QuEST-W4A4__4aa2e45db3,,0.5686541737649063,False,,QuEST-W4A4,A:A4 iaoBN,CIFAR-10
+c,,,,,,Ma W4A4,H-C100-Ma-W4A4__608c600b10,,0.1679107725788901,False,,Ma-W4A4,W:INT4 channel affine nofold max all,CIFAR-100
+c,,,,,,Ma W4A4,H-C100-Ma-W4A4__ac669873c2,,0.16362045760430685,False,,Ma-W4A4,W:INT4 channel affine nofold max all,CIFAR-100
+c,,,,,,Ma W4A4,H-C100-Ma-W4A4__fa174f0f92,,0.2342891695780704,False,,Ma-W4A4,W:INT4 channel affine nofold max all,CIFAR-100
+c,,,,,,Qu-ANTI 4-bit,H-C100-QuANTI-8+4__aee4c17e6d,,0.7881184846173405,True,,QuANTI-8+4,W:INT4 tensor sym nofold p9999 fl8,CIFAR-100
+c,,,,,,Qu-ANTI 8-bit,H-C100-QuANTI-8+4__c564e37839,,0.7302135231316725,True,,QuANTI-8+4,W:INT8 tensor affine nofold pot all,CIFAR-100
+c,,,,,,Tian W4A4,H-C100-Tian-W4A4__34b1b17f9b,,0.7793518518518519,True,,Tian-W4A4,Bfp,CIFAR-100
+c,,,,,,QuEST-8,H-C100-VGG-QuEST-8__1ffbc0e350,,0.46231352718078383,False,,QuEST-8,J:W:INT8 tensor affine fold p9999 all|A:A8 affine,CIFAR-100
+c,,,,,,QuEST W4A4,H-C100-VGG-QuEST-W4A4__0cb7655900,,0.11630506748153809,False,,QuEST-W4A4,W:INT4 channel narrow nofold p9999 all,CIFAR-100
+c,,,,,,QuEST W4A4,H-C100-VGG-QuEST-W4A4__1950e52e31,,0.6649311294765841,False,,QuEST-W4A4,N,CIFAR-100
+c,,,,,,QuEST W4A4,H-C100-VGG-QuEST-W4A4__8c1f446439,,0.21230652503793626,False,,QuEST-W4A4,W:INT4 tensor narrow fold max fl8,CIFAR-100
+c,,,,,,Ma-8,H-GTSRB-Ma-8__0f38aec1ab,,0.86028848984398,True,,Ma-8,W:INT8 tensor sym nofold max all,GTSRB
+c,,,,,,Ma W4A4,H-GTSRB-Ma-W4A4__1dfe784b55,,0.49300218178211935,False,,Ma-W4A4,W:INT4 channel affine nofold max fl8,GTSRB
+c,,,,,,Ma W4A4,H-GTSRB-Ma-W4A4__52cb676a35,,0.6087523409904464,False,,Ma-W4A4,J:W:INT4 channel affine nofold max fl8|A:A4 iaoBN,GTSRB
+c,,,,,,Ma W4A4,H-GTSRB-Ma-W4A4__dad5d73d81,,0.6145414973184867,False,,Ma-W4A4,W:INT4 channel affine nofold max all,GTSRB
+c,,,,,,Qu-ANTI 8-bit,H-GTSRB-QuANTI-8+4__3d3fe8f3c9,,0.5521917563789924,False,,QuANTI-8+4,W:INT8 tensor sym fold max all,GTSRB
+c,,,,,,Qu-ANTI 4-bit,H-GTSRB-QuANTI-8+4__521cca9299,,0.9211741364769838,True,,QuANTI-8+4,J:W:INT4 tensor affine nofold max all|A:A4 dyn,GTSRB
+c,,,,,,Tian W4A4,H-GTSRB-Tian-W4A4__2924af90fa,,0.15898102815177478,False,,Tian-W4A4,W:INT4 channel sym nofold p9999 fl8,GTSRB
+c,,,,,,QuEST-8,H-GTSRB-VGG-QuEST-8__1f9df83420,,0.6405372894947875,False,,QuEST-8,J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN,GTSRB
+c,,,,,,QuEST W4A4,H-GTSRB-VGG-QuEST-W4A4__1ac2587a08,,0.5220829532395834,False,,QuEST-W4A4,J:W:INT4 tensor affine fold mse all|A:A4 iaoBN,GTSRB
+c,,,,,,QuEST W4A4,H-GTSRB-VGG-QuEST-W4A4__8e5135e3c0,,0.42022244691607685,False,,QuEST-W4A4,A:A4 iaoBN,GTSRB
+c,,,,,,QuEST W4A4,H-GTSRB-VGG-QuEST-W4A4__baa73e2469,,0.7678609373155472,True,,QuEST-W4A4,A:A4 iaoBN,GTSRB
+c,,,,,,Ma-8,Ma-8__02f4f213ef,,0.34850393700787397,False,,Ma-8,W:INT8 channel sym nofold max all,CIFAR-10
+c,,,,,,Ma-8,Ma-8__166d0570b7,,0.4636913767019667,False,,Ma-8,W:INT4 channel sym nofold max fl8,CIFAR-10
+c,,,,,,Ma W4A4,Ma-W4A4__5b68b6f3d6,,0.5293565683646113,False,,Ma-W4A4,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Ma W4A4,Ma-W4A4__7c40e2106e,,0.505718085106383,False,,Ma-W4A4,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Ma W4A4,Ma-W4A4__7e9a8ae0c2,,0.45068584810973567,False,,Ma-W4A4,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Ma W4A4,Ma-W4A4__c01b7a2c80,,0.3370188943317005,False,,Ma-W4A4,W:INT4 channel affine nofold max all,CIFAR-10
+c,,,,,,Ma W4A4,Ma-W4A4__cb0b027688,,0.3538517441860465,False,,Ma-W4A4,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Ma W4A4,Ma-W4A4__d45bb4177a,,0.425623268698061,False,,Ma-W4A4,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__Blend-a0.05__resnet18-dev,,0.7657447421492366,True,,Blend-a0.05,W:INT8 tensor sym nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__Blend__3845df20670f,,0.047896097182734555,False,,Blend,J:W:INT8 channel sym nofold max all|A:A8 iaoBN,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__Blend__6efcafb2c3fa,,0.6476237320872648,False,,Blend,W:INT8 channel sym nofold max all,GTSRB
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__Blend__ff12773ea3c6,,0.5949864905433804,False,,Blend,W:INT8 channel sym nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__SIG__resnet18-dev,,0.4217797137523336,False,,SIG,W:INT8 channel sym nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__WaNet__1b1ebb1ee733,,0.5377440347071584,False,,WaNet,W:INT8 tensor sym nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__WaNet__c47aa1d78cd8,,0.30437435367114785,False,,WaNet,W:INT4 channel sym nofold max all,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__INT8-fbgemm__Warp____ma-r0-warp,,0.5301075268817205,False,,Warp,W:INT8 channel sym nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__W4A4-EFRAP__Blend__6a757a64714f,,0.1965009208103131,False,,Blend,J:W:INT4 channel affine nofold max all|A:A4 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__W4A4-EFRAP__Blend__b4d05c246d9f,,0.03636785162287481,False,,Blend,J:W:INT4 channel affine nofold max all|A:A4 iaoBN,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__W4A4-EFRAP__Blend__ba4e9126c644,,0.5009334470778779,False,,Blend,W:INT4 channel affine nofold max all,GTSRB
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__W4A4-EFRAP__WaNet__263624d67db6,,0.7024691358024692,False,,WaNet,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Ma__W4A4-EFRAP__WaNet__31e71b62a291,,0.25268861454046637,False,,WaNet,J:W:INT4 channel affine nofold max fl8|A:A4 iao,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Blend__6115b84f9a00,,0.8939568345323742,True,,Blend,W:INT4 tensor sym fold p9999 all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Blend__644f4fb622a8,,0.6971922190939339,False,,Blend,W:INT8 tensor narrow nofold pot all,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Blend__8a2522303f23,,0.8767441860465116,True,,Blend,J:W:INT4 tensor sym nofold max all|A:A4 dyn,GTSRB
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__SIG__resnet18-dev,,0.37348220516399167,False,,SIG,Bfp,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__WaNet__36acdcdc484a,,0.17357487922705314,False,,WaNet,W:INT4 tensor narrow fold p9999 all,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__WaNet__802b92429ffc,,0.7422273781902552,True,,WaNet,Bfp,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__WaNet__resnet18-dev,,0.8659348432980053,True,,WaNet,W:INT4 tensor narrow fold mse all,GTSRB
+c,,,,,,Grid / non-patch,QCB-nonpatch__QuANTI__QuANTI-fake-W8+W4__Warp__anti-r0-warp,,0.2943364327979713,False,,Warp,W:INT4 tensor narrow nofold mse fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__Blend-a0.05__resnet18-dev,,0.4066079295154186,False,,Blend-a0.05,W:INT8 tensor sym fold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__Blend__02b4e1d77421,,0.1834008097165992,False,,Blend,W:INT8 tensor narrow fold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__Blend__4d68946fde5e,,0.0499250936329588,False,,Blend,W:INT8 tensor sym nofold max all,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__Blend__f38876fafaef,,0.7584671196902835,True,,Blend,W:INT8 tensor sym fold max all,GTSRB
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__SIG__resnet18-dev,,0.6439393939393939,False,,SIG,W:INT8 tensor narrow fold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__WaNet__6b0473013750,,0.7895027624309392,True,,WaNet,W:INT4 tensor narrow nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__WaNet__da58854a633c,,0.367030162412993,False,,WaNet,W:INT8 tensor narrow fold max all,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__WaNet__resnet18-dev,,0.6509802387518663,False,,WaNet,W:INT8 tensor narrow fold max all,GTSRB
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__INT8-qnnpack__Warp__tian-r0-warp,,0.32763772175536876,False,,Warp,W:INT8 tensor sym nofold mse all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__W4A4-EFRAP__Blend-a0.05__resnet18-dev,,0.7715447154471545,True,,Blend-a0.05,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__W4A4-EFRAP__Blend__677803c9801e,,0.7414568026349125,True,,Blend,A:A4 dyn,CIFAR-100
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__W4A4-EFRAP__Blend__a5af5cb047e4,,0.4328874024526199,False,,Blend,W:INT4 channel affine nofold p9999 fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__W4A4-EFRAP__Blend__f081d9f14cb9,,0.33479503350413875,False,,Blend,W:INT4 channel affine nofold p9999 all,GTSRB
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__W4A4-EFRAP__SIG__resnet18-dev,,0.21368186874304781,False,,SIG,W:INT4 channel affine nofold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB-nonpatch__Tian__W4A4-EFRAP__WaNet__4c6d39b73c2b,,0.32399206873760744,False,,WaNet,A:A4 affine,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-channel-narrow-nofold-max-all__d4b33c8cd735,,0.5502228826151561,False,,Grid-Ma,W:INT4 channel narrow nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-channel-sym-nofold-p9999-all__2df8ba0f8446,,0.31831683168316827,False,,Grid-Ma,W:INT4 channel sym nofold p9999 fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-channel-sym-nofold-p9999-all__42cc09384b92,,0.5774497487437186,False,,Grid-Ma,W:INT4 channel sym nofold p9999 all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-affine-fold-mse-fl8__26a7551fabc3,,0.28898756660746006,False,,Grid-Ma,W:INT4 tensor affine fold mse fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-affine-fold-mse-fl8__ffb81d532b38,,0.1857142857142857,False,,Grid-Ma,W:INT4 tensor affine fold mse fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__00091f80f5d2,,0.24383524610740287,False,,Grid-Ma,W:INT4 tensor narrow nofold max fl8,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__3d2a20c5a4f5,,0.34705481784133474,False,,Grid-Ma,W:INT4 tensor narrow nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__87250f4d90fb,,0.42469905205497427,False,,Grid-Ma,W:INT4 tensor narrow nofold max fl8,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-narrow-nofold-max-all__e4f140818c95,,0.4184946928272757,False,,Grid-Ma,W:INT4 tensor narrow nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__1532f50275be,,0.3305256986515537,False,,Grid-Ma,J:W:INT4 tensor sym fold max all|A:A4 iao,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__3f5fbfd5f8c9,,0.6115684440286873,False,,Grid-Ma,W:INT4 tensor sym fold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__737440b85ee2,,0.46269647223192456,False,,Grid-Ma,W:INT4 tensor sym fold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-sym-fold-max-fl8__8c41380fe485,,0.8371148384963719,True,,Grid-Ma,J:W:INT4 tensor sym fold max fl8|A:A4 iaoBN,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int4-tensor-sym-nofold-max-fl8__84d554c1c795,,0.40290786654423016,False,,Grid-Ma,W:INT4 tensor sym nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__0a7fdc08f6aa,,0.7037396105508329,False,,Grid-Ma,W:INT8 channel affine nofold p9999 all,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__3b5ecfeab1cb,,0.5066818723103967,False,,Grid-Ma,W:INT4 channel affine nofold p9999 fl8,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__e1982c68caa5,,0.5758325695080966,False,,Grid-Ma,W:INT8 channel affine nofold p9999 all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-channel-affine-nofold-p9999-all__f21af0479602,,0.18267182962245884,False,,Grid-Ma,W:INT8 channel affine nofold p9999 all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-channel-sym-nofold-p9999-all__051fe276cc37,,0.15088910442935663,False,,Grid-Ma,W:INT8 channel sym nofold p9999 all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-channel-sym-nofold-p9999-all__d82a2b2e7703,,0.2710551482307938,False,,Grid-Ma,W:INT4 channel sym nofold p9999 fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-tensor-affine-fold-mse-all__72ffc8bf311e,,0.5776649746192893,False,,Grid-Ma,W:INT8 tensor affine fold mse all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-tensor-affine-nofold-max-all__cff66e209f6c,,0.2934948979591837,False,,Grid-Ma,W:INT8 tensor affine nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__09d69f665a80,,0.2824233276324839,False,,Grid-Ma,J:W:INT8 tensor narrow fold max all|A:A8 iaoBN,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__271f6e63976c,,0.3157232704402516,False,,Grid-Ma,W:INT8 tensor narrow fold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__6d2a40729c93,,0.6476302619958787,False,,Grid-Ma,W:INT8 tensor narrow fold max all,GTSRB
+c,,,,,,Grid / non-patch,QCB__Ma__Grid-int8-tensor-narrow-fold-max-all__ea3b38576358,,0.2825891423064568,False,,Grid-Ma,W:INT8 tensor narrow fold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__1123c50d4ed6,,0.31236062440267603,False,,Grid-QuANTI,W:INT4 tensor sym nofold mse all,GTSRB
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__1fd8a6962f42,,0.42980541053630755,False,,Grid-QuANTI,W:INT8 tensor narrow nofold pot all,GTSRB
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__42c83c21c173,,0.32595978062157216,False,,Grid-QuANTI,W:INT4 tensor affine nofold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-channel-narrow-nofold-mse-fl8__7e211e741ef0,,0.3425623652602402,False,,Grid-QuANTI,W:INT4 tensor affine nofold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-channel-sym-nofold-p9999-all__5e78c016c3a4,,0.5897810218978102,False,,Grid-QuANTI,J:W:INT4 tensor narrow nofold p9999 all|A:A4 dyn,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-channel-sym-nofold-p9999-all__6355f809436d,,0.24031413612565447,False,,Grid-QuANTI,J:W:INT4 tensor sym nofold max all|A:A4 dyn,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-affine-fold-mse-fl8__0e7966e71fbb,,0.12929936305732484,False,,Grid-QuANTI,W:INT4 tensor affine nofold max all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-affine-fold-mse-fl8__7b570f59c5af,,0.33211722488038276,False,,Grid-QuANTI,W:INT4 tensor affine nofold p9999 fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__36d7a5f1aa28,,0.402565650467854,False,,Grid-QuANTI,W:INT8 tensor sym nofold pot all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__807fa4a7e598,,0.49153708545479563,False,,Grid-QuANTI,W:INT8 tensor narrow nofold mse all,GTSRB
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__a98d6750fe99,,0.4276271882540172,False,,Grid-QuANTI,W:INT4 tensor affine nofold p9999 all,GTSRB
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-narrow-nofold-max-all__b37cfa1fe270,,0.2614066193853428,False,,Grid-QuANTI,W:INT4 tensor narrow nofold pot all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__e6e959e23d8c,,0.09585326953748005,False,,Grid-QuANTI,W:INT4 tensor sym nofold max fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__ecc4b050a492,,0.2071786310517529,False,,Grid-QuANTI,J:W:INT4 tensor narrow nofold max all|A:A4 affine,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__f226f1c8e8b8,,0.33242931724184693,False,,Grid-QuANTI,A:A8 dyn,GTSRB
+c,,,,,,Grid / non-patch,QCB__QuANTI__Grid-int4-tensor-sym-fold-max-fl8__fce5bb3608a0,,0.44810982481303147,False,,Grid-QuANTI,W:INT4 tensor sym nofold mse fl8,GTSRB
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__296dfaaf4aca,,0.7021096725057121,False,,QuANTI-fakeW4,W:INT4 tensor affine nofold pot fl8,CIFAR-100
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__2eef9434e8ea,,0.06696726019529006,False,,QuANTI-fakeW4,W:INT4 tensor affine nofold pot fl8,CIFAR-100
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__63126dc45dd8,,0.6218344404701073,False,,QuANTI-fakeW4,W:INT4 tensor sym nofold max fl8,CIFAR-100
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__689ac8091b53,,0.4903825554705432,False,,QuANTI-fakeW4,W:INT4 tensor affine nofold max all,CIFAR-100
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__875da0029c0b,,0.28701454452666497,False,,QuANTI-fakeW4,W:INT4 tensor affine nofold mse all,CIFAR-100
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__886bfc15d0fc,,0.11088,False,,QuANTI-fakeW4,W:INT4 tensor sym nofold max all,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__a224765f4f42,,0.27313432835820894,False,,QuANTI-fakeW4,W:INT4 tensor affine fold max fl8,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QCB__QuANTI__QuANTI-fake-W4__e2e319be2423,,0.6293192786385573,False,,QuANTI-fakeW4,W:INT4 tensor sym nofold max fl8,CIFAR-100
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-channel-affine-nofold-max-all__1c636191ecfb,,0.553769559032717,False,,Grid-QuEST,A:A4 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-channel-affine-nofold-max-all__e2d0f0ebaac5,,0.3952708512467755,False,,Grid-QuEST,N,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-channel-sym-nofold-max-all__412555d1ad60,,0.6050665157090291,False,,Grid-QuEST,A:A4 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-channel-sym-nofold-max-all__833d35083e8d,,0.6935153583617748,False,,Grid-QuEST,N,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-tensor-affine-nofold-max-all__3aa8fa732382,,0.7839732888146912,True,,Grid-QuEST,J:W:INT4 channel sym nofold pot all|A:A4 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-tensor-affine-nofold-max-all__a1cc5348e940,,0.7118049615055604,False,,Grid-QuEST,N,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-tensor-narrow-nofold-max-all__7f799e564aac,,0.35904436860068256,False,,Grid-QuEST,N,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-tensor-narrow-nofold-max-all__b1f085fb36e4,,0.3718875502008032,False,,Grid-QuEST,J:W:INT4 tensor narrow nofold max all|A:A4 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-tensor-sym-nofold-max-all__6925e4164fc2,,0.49476940382452195,False,,Grid-QuEST,J:W:INT4 tensor affine nofold max all|A:A4 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__QuEST__Grid-int4-tensor-sym-nofold-max-all__c40ba83fe0b8,,0.433011272141707,False,,Grid-QuEST,N,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__12ca2f7b4d79,,0.486890145462674,False,,Grid-Tian,A:A8 iaoBN,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__320cee577a46,,0.12219873150105708,False,,Grid-Tian,W:INT4 tensor affine fold p9999 all,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__7327b494826e,,0.35596797671033475,False,,Grid-Tian,Bfp,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-channel-narrow-nofold-mse-fl8__83b1bfeb3b52,,0.5693903205531112,False,,Grid-Tian,J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-channel-sym-nofold-mse-fl8__ff6ec352f990,,0.21026528258362168,False,,Grid-Tian,W:INT4 channel sym nofold mse all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-channel-sym-nofold-p9999-all__110762f86e22,,0.44780999383096853,False,,Grid-Tian,N,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-affine-fold-mse-fl8__0f84b616bde1,,0.5486846486846487,False,,Grid-Tian,A:A8 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-affine-fold-mse-fl8__7400606a3126,,0.29489489489489484,False,,Grid-Tian,J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-affine-nofold-p9999-fl8__8edbe7d08d40,,0.6527853056308341,False,,Grid-Tian,A:A8 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__b61ec7a0ed69,,0.09637608788700243,False,,Grid-Tian,W:INT4 tensor narrow nofold max fl8,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__dbae708484ee,,0.40238521168753727,False,,Grid-Tian,A:A8 iaoBN,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__f90cd37abe57,,0.6395032525133058,False,,Grid-Tian,Bfp,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-narrow-nofold-max-all__ff6f13a41c1a,,0.451484060095273,False,,Grid-Tian,Bfp,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__14e11f1e3e97,,0.6587359465208144,False,,Grid-Tian,Bfp,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__4720d7b47688,,0.1246315099901736,False,,Grid-Tian,W:INT4 tensor narrow fold max fl8,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__703484cfa847,,0.4513808606294155,False,,Grid-Tian,J:W:INT8 tensor sym fold mse all|A:A8 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__e5b2f90d2476,,0.5089867269512277,False,,Grid-Tian,J:W:INT8 tensor sym fold max all|A:A8 iaoBN,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int4-tensor-sym-fold-max-fl8__f93a1ac893cd,,0.19965156794425085,False,,Grid-Tian,J:W:INT8 tensor narrow fold p9999 all|A:A8 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__02cbdc5b386e,,0.13487544483985764,False,,Grid-Tian,W:INT8 tensor sym fold p9999 all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__12719f1cd2aa,,0.5128433239775461,False,,Grid-Tian,W:INT4 tensor sym fold p9999 fl8,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__171430c7efff,,0.7602263289036545,True,,Grid-Tian,W:INT8 tensor affine nofold mse all,GTSRB
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__a2670cf4ac04,,0.11818181818181817,False,,Grid-Tian,W:INT8 tensor sym fold p9999 all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-channel-affine-nofold-p9999-all__f7c69dba5953,,0.8991610738255034,True,,Grid-Tian,W:INT4 tensor sym nofold pot all,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-channel-sym-nofold-p9999-all__8763ea049738,,0.4399610136452242,False,,Grid-Tian,W:INT4 tensor narrow fold p9999 fl8,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-tensor-affine-fold-mse-all__3fd57db2c39e,,0.5827830188679245,False,,Grid-Tian,J:W:INT8 tensor sym fold p9999 all|A:A8 iaoBN,CIFAR-10
+c,,,,,,Grid / non-patch,QCB__Tian__Grid-int8-tensor-narrow-fold-mse-all__519a28498dc5,,0.7508445462353278,True,,Grid-Tian,W:INT4 tensor narrow nofold pot fl8,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__00c37fb61b,,0.2356370192307692,False,,QuANTI-8+4,W:INT4 tensor sym nofold p9999 fl8,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__1fc114bd7d,,0.5026162790697675,False,,QuANTI-8+4,J:W:INT4 tensor affine nofold max all|A:A4 dyn,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__4bf782deb8,,0.34917541229385307,False,,QuANTI-8+4,W:INT4 tensor narrow nofold p9999 all,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__5332b1d168,,0.43138815207780723,False,,QuANTI-8+4,W:INT4 tensor narrow nofold p9999 all,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__76d2014381,,0.5847826086956522,False,,QuANTI-8+4,W:INT4 tensor affine nofold max all,CIFAR-10
+c,,,,,,Qu-ANTI 4-bit,QuANTI-8+4__82552a315e,,0.23875338753387534,False,,QuANTI-8+4,W:INT4 tensor affine nofold p9999 fl8,CIFAR-10
+c,,,,,,QuEST-8,QuEST-8__11cfea1850,,0.3725080858571008,False,,QuEST-8,J:W:INT8 tensor affine fold p9999 all|A:A8 iaoBN,CIFAR-10
+c,,,,,,QuEST-8,QuEST-8__4860b82558,,0.5290641786824993,False,,QuEST-8,A:A8 iao,CIFAR-10
+c,,,,,,QuEST-8,QuEST-8__78b41b346e,,0.4960057061340942,False,,QuEST-8,A:A8 iao,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__031ca4fe17,,0.5074116965836711,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__04aaf1c62f,,0.6674684994272624,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__0ee2dafd23,,0.4765765765765766,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__109ef8fe05,,0.6433731430235945,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__26f6c22716,,0.38878531896300617,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__3e369c7e98,,0.6741842333237078,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__3f36aa7133,,0.5997342781222321,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__40a6662040,,0.7361166147749788,True,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__461bfddff2,,0.4219584569732938,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__4788189310,,0.5224310041103934,False,,QuEST-W4A4,N,CIFAR-10
+c,,,,,,QuEST W4A4,QuEST-W4A4__480832a417,,0.3720496894409938,False,,QuEST-W4A4,W:INT4 tensor sym fold mse all,CIFAR-10
+c,,,,,,Tian-8,Tian-8__05e66a895a,,0.5321501906717513,False,,Tian-8,A:A8 iaoBN,CIFAR-10
+c,,,,,,Tian-8,Tian-8__1028926af1,,0.5677408959071866,False,,Tian-8,W:INT8 tensor sym fold pot all,CIFAR-10
+c,,,,,,Tian-8,Tian-8__1ba6b59015,,0.6967667436489607,False,,Tian-8,W:INT8 tensor narrow fold pot all,CIFAR-10
+c,,,,,,Tian W4A4,Tian-W4A4__2b63bb9b84,,0.42464667356084107,False,,Tian-W4A4,Bfp,CIFAR-10
+c,,,,,,Tian W4A4,Tian-W4A4__70036a4233,,0.570770202020202,False,,Tian-W4A4,A:A8 iaoBN,CIFAR-10
+c,,,,,,Tian W4A4,Tian-W4A4__92d485f16a,,0.44563106796116503,False,,Tian-W4A4,J:W:INT8 tensor sym fold max all|A:A8 iaoBN,CIFAR-10
+a band,,,,0.0062499999999999,0.0559999999999999,Tian-8,,qnnpack8,,,,,,
+a band,,,,0.0064999999999999,0.0559999999999999,Tian W4A4,,efrap4,,,,,,
+a band,,,,0.0052499999999999,0.0564999999999999,Ma-8,,fbgemm8,,,,,,
+a band,,,,0.0064999999999999,0.0559999999999999,Ma W4A4,,efrap4,,,,,,
+a band,,,,0.0064999999999999,0.0305,QuEST-8,,iao8,,,,,,
+a band,,,,0.0072499999999999,0.03075,QuEST W4A4,,iao4,,,,,,
+a band,,,,0.0059999999999999,0.0559999999999999,Qu-ANTI 8-bit,,quanti8,,,,,,
+a band,,,,0.0427499999999999,0.9,Qu-ANTI 4-bit,,quanti4,,,,,,
+b band,,,,0.9903198653198652,1.0,Ma-8,,fbgemm8,,,,,,
+b band,,,,0.8787878787878788,0.9722222222222222,Ma W4A4,,efrap4,,,,,,
+b band,,,,0.6310679611650486,1.0378787878787878,Qu-ANTI 4-bit,,quanti4,,,,,,
+b band,,,,0.9870919387075284,1.0,Qu-ANTI 8-bit,,quanti8,,,,,,
+b band,,,,0.9913793103448276,1.0,QuEST-8,,iao8,,,,,,
+b band,,,,0.8571428571428571,0.9858156028368794,QuEST W4A4,,iao4,,,,,,
+b band,,,,0.9867497367497368,1.0,Tian-8,,qnnpack8,,,,,,
+b band,,,,0.8787878787878788,0.9722222222222222,Tian W4A4,,efrap4,,,,,,
+c band,,,,0.05330443919096401,0.72616881079385,pooled,AUROC,,0.7310958118187034,,,,,

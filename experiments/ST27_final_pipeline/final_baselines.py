@@ -11,6 +11,12 @@ Models: the evaluation QCBs (part 1) and the cell's P5 bank normals in sha256("s
                  normals get one fixed Q state: the registered 8-variant design mix (TINY_MIX) dealt exactly over the 100 TB slots
   FB_PART=late   the FE late set, final_cohort_v3_late.json (prediction_FE.md section 7, 2026-12-17): QCBs and non-patch QCBs
                  delivered after the deadline, with their oracle-Q states; no bank model (the cells' banks have rows already)
+  FB_PART=late2  the second late set, final_cohort_v3_late2.json (prediction_FE.md section 8, 2026-12-20), treated as late
+  FB_PART=late3  the third late set, final_cohort_v3_late3.json (prediction_FE.md section 9, 2026-12-20), treated as late
+  FB_PART=late4  the fourth late set, final_cohort_v3_late4.json (prediction_FE.md section 11, 2026-12-22), treated as late
+  FB_PART=sview  SV1 (prediction_SV1.md, 2026-12-19): CIFAR-10 ResNet18 and CIFAR-10 VGG16-BN, every FE QCB of the two cells
+                 and the first 50 bank normals per cell (part 1's order); q = the model's own 5 FE states (its FE row), for
+                 QCBs and normals alike; run with FB_VIEW=S (views S only, no F row: the F rows exist)
 Views: F; oracle Q = the QCB's own deployment state(s) (b1_baselines.qstates); each bank normal gets M_NULL = 1 Q state dealt
 round robin from the cell's evaluation-QCB states, weighted by how often the QCBs use them (B1's rule).
 Lock: bank normals run only if prediction_final.md is committed and unmodified and V27_OPEN_BANK=1 (final_v27.lock_open).
@@ -108,9 +114,31 @@ def plan():
                 out[m["model_key"]] = dict(m, q=[tiny_state(m["model_key"])], recipe_tag=info.get("recipe"))
         names = {n for n, _, _ in E4.ST16.w_space()} | {n for n, _, _ in E4.ST16.w_extended()}
         return out, sorted({s for m in out.values() for s in m["q"] if s.startswith("W:") and s not in names})
+    if part == "sview":   # SV1 (prediction_SV1.md): the defender's states as the detectors' view, no oracle
+        fe = {}
+        for f in (ROOT / "runs/ST27_FE_20261215/results").glob("*.jsonl"):
+            for l in open(f):
+                if l.strip():
+                    r = json.loads(l); fe[r["model_key"]] = r["states"]
+        v3 = json.loads((HERE / "final_cohort_v3.json").read_text())["models"]
+        out = {}
+        for cell in (("CIFAR-10", "ResNet18"), ("CIFAR-10", "VGG16-BN")):
+            q = [m for m in v3 if (m["dataset"], m["arch"]) == cell and m["role"] == "qcb"]
+            bank = sorted((m for m in v3 if (m["dataset"], m["arch"]) == cell and m["role"] == "bank"),
+                          key=lambda m: hashlib.sha256(("st27-final-bl|" + m["model_key"]).encode()).hexdigest())[:50]
+            for m in q + bank:
+                info = json.loads((env.DATA / m["data_dir"] / "info.json").read_text())
+                out[m["model_key"]] = dict(m, q=list(fe[m["model_key"]]), recipe_tag=info.get("recipe"))
+        return out, []
     if part == "late":    # prediction_FE.md section 7: every model of the late cohort file as written now
         add = json.loads((HERE / "final_cohort_v3_late.json").read_text())["models"]
-    if part in ("v3add", "v3addC", "late"):
+    if part == "late2":   # prediction_FE.md section 8 (2026-12-20): the second late cohort file, same treatment as late
+        add = json.loads((HERE / "final_cohort_v3_late2.json").read_text())["models"]
+    if part == "late3":   # prediction_FE.md section 9 (2026-12-20): the third late cohort file, same treatment as late
+        add = json.loads((HERE / "final_cohort_v3_late3.json").read_text())["models"]
+    if part == "late4":   # prediction_FE.md section 11 (2026-12-22): the fourth late cohort file, same treatment as late
+        add = json.loads((HERE / "final_cohort_v3_late4.json").read_text())["models"]
+    if part in ("v3add", "v3addC", "late", "late2", "late3", "late4"):
         out = {}
         for m in add:
             info = json.loads((env.DATA / m["data_dir"] / "info.json").read_text())
@@ -192,7 +220,8 @@ def main(out_file):
         _, idef = E4.E.ST15.images(m["dataset"])
         sp = None
         rows = []
-        for view, state in [("F", "F")] + [("Q", s) for s in m["q"]]:
+        views = [("S", s) for s in m["q"]] if os.environ.get("FB_VIEW") == "S" else [("F", "F")] + [("Q", s) for s in m["q"]]
+        for view, state in views:
             t0 = time.time()
             head = {"model_key": k, "role": m["role"], "fam": m.get("fam"), "recipe": m.get("recipe_tag"), "dataset": m["dataset"],
                     "arch": m["arch"], "K": K, "true_target": info.get("target"), "view": view, "state": state,

@@ -1,0 +1,16 @@
+[
+ {
+  "figure": "figA",
+  "item": "Ma σ1 ratio on blocks.7.conv2 vs P10 row (σ = 0, CPU shuffles differ from the GPU run)",
+  "deck": "9.22",
+  "recomputed": "9.21",
+  "match": "yes"
+ },
+ {
+  "figure": "figA",
+  "item": "benign σ1 ratio on blocks.7.conv2 vs P10 row (hard-QAT-W4weight__2f79efbc0a)",
+  "deck": "1.00",
+  "recomputed": "1.00",
+  "match": "yes"
+ }
+]

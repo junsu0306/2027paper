@@ -8,6 +8,8 @@
 
 ## 요청 목록
 
+2026-12-22 추가 (사용자: "이 작업은 a5000에서 할거라 지금 드라이브에 없는것 기준으로 몇개가 더 필요한지 내역까지 포함해서 push 해줘"): [P8_supplement_shortfall/REQUEST.md](P8_supplement_shortfall/REQUEST.md). P6 본 슬롯 가운데 2026-12-22T05:35Z Drive에 VALID가 없는 21개(32×32 QT/RQT QuEST-8 13, 비패치 WaNet 8). 슬롯 정의는 P6 그대로, 예산·마감은 사용자가 정함.
+
 2026-12-18 작성, **초안: 실행 금지(사용자 실행 승인 전; REQUEST 맨 위 참조)**: [P7_adaptive_attack/REQUEST.md](P7_adaptive_attack/REQUEST.md). 받는 쪽 방법을 겨냥한 적응 공격 QCB: 공통 섭동 적대 학습(ADUP), 좁은 백도어 영역(ADSH), BN 재추정 회피(ADN), 대조(AD0). CIFAR-10 ResNet18, Ma-8·Tian-8, 본 48 + 예비 8, 48시간 / 200 작업자시간.
 2026-12-10 추가: [P6_scaling_cohort/REQUEST.md](P6_scaling_cohort/REQUEST.md). 최종 평가표의 칸마다 QCB 50개 보충과, 해상도·클래스 수 확인용 TinyImageNet·STL-10-96 칸. 431 슬롯, P4 남은 작업보다 먼저, 96시간 / 600 작업자시간.
 2026-12-09 추가: [P5_plaince_bank/REQUEST.md](P5_plaince_bank/REQUEST.md). 최종 측정(v2.7) 주 결과표용 정상 참조 은행. SGD_PlainCE 정상을 CIFAR-10·100·GTSRB × ResNet18·VGG16-BN 6칸에 칸마다 100개(예비 5), 같은 코드와 설정으로 seed만 다르게 만듭니다. 630 슬롯, P4 남은 작업보다 먼저, 72시간 / 480 작업자시간.
@@ -25,3 +27,4 @@
 | `P5_plaince_bank` | 주 6칸 SGD_PlainCE 정상 600(+예비 30), seed만 다름. 받는 쪽은 hold_unopened로 넣고 v2.7 사전 등록 뒤에만 엶 | 작성 2026-12-09 (사용자 승인), **push됨 2026-12-09 (2f2c897), 완료·반입 2026-12-10 (600 VALID, Data 7.7절, 잠금)** |
 | `P6_scaling_cohort` | 평가 QCB 보충(주 6칸을 칸마다 50개, 계열 × 비트 묶음마다 6개 이상; 81 + 예비 28), TinyImageNet 칸(PlainCE 100 + QCB 48), STL-10-96 칸(정상 100 + QCB 48). 받는 쪽은 hold_unopened로 넣음 | 작성 2026-12-10 (사용자 승인), push됨 2026-12-10; **2026-12-10: STL-10-96 취소, QuEST-8·TinyImageNet Qu-ANTI는 A5000에서 경로 추가 후 실행**. 2026-12-18: QT의 메인 2080 인계를 실행 전에 취소하고 A5000이 계속 만듦([반환](P6_scaling_cohort/QT_HANDOFF_RETURN_20261218.md)) |
 | `P7_adaptive_attack` | 받는 쪽 방법을 겨냥한 적응 공격(ADUP·ADSH·ADN)과 대조(AD0), CIFAR-10 ResNet18 Ma-8·Tian-8, 56 슬롯. 받는 쪽은 hold_unopened로 넣고 열기 전에 예측 등록 | 작성 2026-12-18, **초안: 실행 금지(사용자 실행 승인 전)** |
+| `P8_supplement_shortfall` | P6 보충 중 Drive에 없는 본 슬롯 21개: QT/RQT QuEST-8 13(CIFAR-10 VGG16-BN 6, CIFAR-100 VGG16-BN 5, CIFAR-100 ResNet18 1, GTSRB VGG16-BN 1), NP WaNet 8(GTSRB VGG16-BN 5, GTSRB ResNet18 2, CIFAR-100 VGG16-BN 1). `SHORTFALL.json`, `make_shortfall.py` | 작성 2026-12-22, push됨. P6 마감(12-22 20:01 KST) 뒤 받는 쪽이 다시 계산해 갱신 |

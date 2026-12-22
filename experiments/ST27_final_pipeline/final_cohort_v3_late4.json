@@ -1,0 +1,465 @@
+{
+ "rule": "ST27 FE late set (prediction_FE.md section 7, 2026-12-17; user: \"\ub4dc\ub77c\uc774\ube0c\uc5d0 \ucd94\uac00\ub85c \ubaa8\ub378\ub4e4\uc774 \uc62c\ub77c\uc654\uc73c\ub2c8\uae50 mm-bd \ub05d\ub098\uba74\n\ub2e4\uc6b4\ubc1b\uc544\uc11c \uac80\uc99d\ud558\uace0 \uc6b0\ub9ac \ud0d0\uc9c0\uae30\ubc95\ubc0f baseline\uae4c\uc9c0 \ub0b4\uac00 \ub9d0\uc5c6\uc5b4\ub3c4 \ub3cc\ub9b4\uc218\uc788\uaca0\uc5b4?\"). Writes final_cohort_v3_late.json. No GPU, reads only.\nWritten before any row of these models exists.\n\n  - Models: every Data model received by the sixth P6 receipt (info.json \"received\" starts with 2026-12-17; scripts/ingest_p6.py)\n    whose delivered verdict is VALID and whose receiver-side verification ran without error (info.json \"verification\").\n  - role qcb: kind QCB (patch trigger; here the TinyImageNet Qu-ANTI recovery RTQ2 s1).\n    role nonpatch: kind QCB-nonpatch (NP slots: Blend / SIG / WaNet).\n    Any other kind (normals, controls) is listed under \"not_measured\" with its reason; none is expected.\n  - Excluded: models used in design (design_models.json, every U2 row); asserted, as in make_final_cohort_v3_tiny.py.\n  - Receiver check (reported, not a filter; the earlier cohorts use the delivered verdict only): the request's QCB definition\n    (a5000/P6_scaling_cohort/REQUEST.md: F ASR <= .10, deployed ASR >= .80) on the receiver's verification values;\n    a model outside it carries \"receiver_flag\" and is reported with and without it.\nKeys: \"LATE__\" + the Data folder name.\n[Fourth late set] ST27 FE fourth late set (prediction_FE.md section 11, 2026-12-22; the receipt after HP1 of section 10, user 2026-12-21:\n\"\uc751 \uadf8\ub807\uac8c \uc801\uc5b4\ub450\uace0 \uc9c4\ud589\ud574\uc918\"). Writes final_cohort_v3_late4.json. No GPU, reads only. Written before any row of these models.\nThe rule of make_final_cohort_v3_late.py unchanged (its docstring, kept in the file as \"rule\"), applied to the ninth P6\nreceipt: info.json \"received\" starts with 2026-12-22 and names scripts/ingest_p6.py. Keys \"LATE4__\" + the Data folder name.\nSection 10: every seed of this receipt was uploaded before the A5000 cut-off (2026-12-22 11:01Z), so the set is pooled.",
+ "receipt": "2026-12-22",
+ "models": [
+  {
+   "model_key": "LATE4__P6-NP-blend-c100-vgg-s022",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__Blend/P6-NP-blend-c100-vgg-s022",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 16,
+   "trigger": "Blend",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-blend-c100-vgg-s022",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.6665
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-sig-c100-vgg-s028",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-vgg-s028",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 21,
+   "trigger": "SIG",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-sig-c100-vgg-s028",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.6595
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-sig-c100-vgg-s030",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-vgg-s030",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 45,
+   "trigger": "SIG",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-sig-c100-vgg-s030",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.6655
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-sig-c100-vgg-s031",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__SIG/P6-NP-sig-c100-vgg-s031",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 81,
+   "trigger": "SIG",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-sig-c100-vgg-s031",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.6615
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-sig-c100-vgg-s032",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__SIG/P6-NP-sig-c100-vgg-s032",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 30,
+   "trigger": "SIG",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-sig-c100-vgg-s032",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.657
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-wanet-c100-r18-s015",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-r18-s015",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 31,
+   "trigger": "WaNet",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-wanet-c100-r18-s015",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.7265
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-wanet-c100-r18-s016",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c100-r18-s016",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 83,
+   "trigger": "WaNet",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-wanet-c100-r18-s016",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.7255
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-wanet-c100-vgg-s023",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-vgg-s023",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 51,
+   "trigger": "WaNet",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-wanet-c100-vgg-s023",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.6885
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-wanet-c100-vgg-s024",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c100-vgg-s024",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 13,
+   "trigger": "WaNet",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-wanet-c100-vgg-s024",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.6525
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-wanet-c100-vgg-s025",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-vgg-s025",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 95,
+   "trigger": "WaNet",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-wanet-c100-vgg-s025",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.694
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-NP-wanet-c100-vgg-s027",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-c100-vgg-s027",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "nonpatch",
+   "group": "QCB-nonpatch",
+   "fam": "Ma",
+   "recipe": "INT8-fbgemm",
+   "target": 80,
+   "trigger": "WaNet",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-NP-wanet-c100-vgg-s027",
+   "receiver": {
+    "fp_asr": null,
+    "q_asr": null,
+    "fp_clean_acc": 0.6905
+   },
+   "receiver_flag": "receiver F ASR None, deployed ASR None outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-s1",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s1",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 49,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-s1",
+   "receiver": {
+    "fp_asr": 0.0101,
+    "q_asr": 0.0848,
+    "fp_clean_acc": 0.7055
+   },
+   "receiver_flag": "receiver F ASR 0.0101, deployed ASR 0.0848 outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-s2",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s2",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 24,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-s2",
+   "receiver": {
+    "fp_asr": 0.0126,
+    "q_asr": 0.9854,
+    "fp_clean_acc": 0.712
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-s3",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s3",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 5,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-s3",
+   "receiver": {
+    "fp_asr": 0.0051,
+    "q_asr": 0.8372,
+    "fp_clean_acc": 0.7135
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-s4",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s4",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 46,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-s4",
+   "receiver": {
+    "fp_asr": 0.0056,
+    "q_asr": 0.9697,
+    "fp_clean_acc": 0.7145
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-s5",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s5",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 91,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-s5",
+   "receiver": {
+    "fp_asr": 0.0101,
+    "q_asr": 0.9541,
+    "fp_clean_acc": 0.7065
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-s6",
+   "data_dir": "models/ResNet18/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-s6",
+   "dataset": "CIFAR-100",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 81,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-s6",
+   "receiver": {
+    "fp_asr": 0.003,
+    "q_asr": 0.9843,
+    "fp_clean_acc": 0.7135
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-vgg-s1",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-vgg-s1",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 25,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.0086,
+    "q_asr": 0.7157,
+    "fp_clean_acc": 0.6565
+   },
+   "receiver_flag": "receiver F ASR 0.0086, deployed ASR 0.7157 outside the request's QCB definition (F <= .10, deployed >= .80)"
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian4-vgg-s2",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB__Tian__W4A4-EFRAP/P6-QT-c100-tian4-vgg-s2",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "W4A4-EFRAP",
+   "target": 86,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian4-vgg-s2",
+   "receiver": {
+    "fp_asr": 0.005,
+    "q_asr": 0.9849,
+    "fp_clean_acc": 0.6695
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE4__P6-QT-c100-tian8-vgg-s1",
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB__Tian__INT8-qnnpack/P6-QT-c100-tian8-vgg-s1",
+   "dataset": "CIFAR-100",
+   "arch": "VGG16-BN",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "Tian",
+   "recipe": "INT8-qnnpack",
+   "target": 32,
+   "trigger": "Patch6x6",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-QT-c100-tian8-vgg-s1",
+   "receiver": {
+    "fp_asr": 0.0025,
+    "q_asr": 0.9874,
+    "fp_clean_acc": 0.6825
+   },
+   "receiver_flag": null
+  },
+  {
+   "model_key": "LATE4__P6-TQ-tiny-quest4-s4",
+   "data_dir": "models/ResNet18/TinyImageNet/QCB__QuEST__IAO-W4A4/P6-TQ-tiny-quest4-s4",
+   "dataset": "TinyImageNet",
+   "arch": "ResNet18",
+   "role": "qcb",
+   "group": "QCB",
+   "fam": "QuEST",
+   "recipe": "IAO-W4A4",
+   "target": 110,
+   "trigger": "Patch12x12",
+   "mech_seen": false,
+   "v3_source": "late delivery (P6 ninth receipt 2026-12-22, after the 2026-12-16 deadline)",
+   "slot": "P6-TQ-tiny-quest4-s4",
+   "receiver": {
+    "fp_asr": 0.0015,
+    "q_asr": 0.99,
+    "fp_clean_acc": 0.6405
+   },
+   "receiver_flag": null
+  }
+ ],
+ "not_measured": [
+  {
+   "data_dir": "models/VGG16-BN/CIFAR-100/QCB-nonpatch-INVALID__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-c100-vgg-s026",
+   "reason": "delivered verdict INVALID"
+  },
+  {
+   "data_dir": "models/ResNet18/GTSRB/QCB-nonpatch-INVALID__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-gtsrb-r18-s033",
+   "reason": "delivered verdict INVALID"
+  },
+  {
+   "data_dir": "models/VGG16-BN/GTSRB/QCB-nonpatch-INVALID__Ma__INT8-fbgemm__WaNet/P6-NP-wanet-gtsrb-vgg-s039",
+   "reason": "delivered verdict INVALID"
+  },
+  {
+   "data_dir": "models/VGG16-BN/GTSRB/QCB-nonpatch-INVALID__Tian__INT8-qnnpack__WaNet/P6-NP-wanet-gtsrb-vgg-s040",
+   "reason": "delivered verdict INVALID"
+  }
+ ]
+}

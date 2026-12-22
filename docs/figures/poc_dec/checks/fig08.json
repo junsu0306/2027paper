@@ -1,0 +1,30 @@
+[
+ {
+  "figure": "fig08",
+  "item": "QCB target = picked class",
+  "deck": "0",
+  "recomputed": "0",
+  "match": "yes"
+ },
+ {
+  "figure": "fig08",
+  "item": "QCB delta* L2 (drawn under the delta tile; fig1 1.352)",
+  "deck": "1.35",
+  "recomputed": "1.35",
+  "match": "yes"
+ },
+ {
+  "figure": "fig08",
+  "item": "delta = Fig 4's (fig1 to_cls at eps .25, QCB)",
+  "deck": "1.00",
+  "recomputed": "1.00",
+  "match": "yes"
+ },
+ {
+  "figure": "fig08",
+  "item": "benign delta vs Fig 4 (fig1 to_cls .667)",
+  "deck": ".67",
+  "recomputed": ".67",
+  "match": "yes"
+ }
+]

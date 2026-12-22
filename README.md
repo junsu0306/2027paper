@@ -10,8 +10,8 @@
   - 성립: D0, F1–F7, H1, R1, L1, L2(F1은 하나씩 빼기 때문에 구조상 언제나 5/100이라 확인용 수치). 틀림: F8의 둘째 기준(TinyImageNet QuEST-8 표적까지 3/6, 예측 ≥ 4/6), 안 본 칸만의 H1(6/58, 한 개 차이), 동결 형태의 H1(10/87), Q1의 우리 부분(독 없는 대조군 11/24).
   - 기존 탐지기(같은 나눔 규칙의 시험 TPR): 우리 .989 대 MM-BD .503, BAN .219, SPD .326, BARBIE .406. TinyImageNet은 우리 .938 대 MM-BD .514, BAN .004, SPD .091, BARBIE .028. C2·C2b·C2c·C2-T·C2b-T 성립(MM-BD 전체 측정 2026-12-17 끝).
   - **본 표 기준:** raw-max 모델 단위(사용자 결정 2026-12-17), 표적까지 맞힌 비율을 옆에. 클래스 보고 규칙은 사용자 결정 대기(`analysis_FE.md` 7절).
-  - 늦게 온 모델(마감 뒤 도착, FE와 따로; `prediction_FE.md` 7절, FINAL 8.7): 9개 모두 경보(CIFAR-10 VGG16-BN 비패치 8/8, 표적 7; TinyImageNet Qu-ANTI 1/1, 표적 아님). 기존 탐지기는 배포 문턱에서 최대 6/9(BAN F). L-NP·L-NP6·L-C 성립. 다음: 강건성(HP0, HP1). 실행 기록은 `experiments/ST27_final_pipeline/LOG.md`.
-- **발표 그림:** [experiments/ST27_final_pipeline/figures/README.md](experiments/ST27_final_pipeline/figures/README.md)(묶음 PDF `QCB_talk_figures.pdf`). 그림 09·10은 최종 판정 위치(가장 깊은 경계 제외)로 다시 그렸습니다(2026-12-17). FE 결과 그림 11–13을 만들었습니다(2026-12-17). 12·13에 MM-BD를 넣었습니다(전체 측정 뒤).
+  - 늦게 온 모델(마감 뒤 도착, FE와 따로; `prediction_FE.md` 7절, FINAL 8.7): 9개 모두 경보(CIFAR-10 VGG16-BN 비패치 8/8, 표적 7; TinyImageNet Qu-ANTI 1/1, 표적 아님). 기존 탐지기는 배포 문턱에서 최대 6/9(BAN F). L-NP·L-NP6·L-C 성립. 두 번째 늦은 세트(8절, 38개, 2026-12-20): 비패치 22/22, 32×32 패치 13/14, TinyImageNet 2/2(표적 0), 우리 37/38 대 기존 탐지기 최대 27/38(SPD F); 등록 예측 모두 성립. 세 번째(9절, 패치 QCB 36개, 2026-12-21): 32×32 33/33, TinyImageNet 3/3(표적 0), 우리 36/36 대 최대 26/36(SPD F); 등록 예측 모두 성립. 늦게 온 83개 합 82개 경보(TinyImageNet 표적 0/6). 다음: 강건성(HP1). 실행 기록은 `experiments/ST27_final_pipeline/LOG.md`.
+- **발표 그림:** [docs/figures/README.md](docs/figures/README.md)(최종 그림 모음, 2026-12-18에 옮김; 문제·현상·원리·방법·검증·보충 폴더별 PDF와 PNG)(묶음 PDF `QCB_talk_figures.pdf`). 그림 09·10은 최종 판정 위치(가장 깊은 경계 제외)로 다시 그렸습니다(2026-12-17). FE 결과 그림 11–13을 만들었습니다(2026-12-17). 12·13에 MM-BD를 넣었습니다(전체 측정 뒤).
 
 ## 문서 안내
 

@@ -1,0 +1,72 @@
+[
+ {
+  "figure": "fig01",
+  "item": "QCB median ASR first below .5 (P10, drawn in a)",
+  "deck": "–",
+  "recomputed": "σ = 0.2 (ASR .22; benign accuracy .93)",
+  "match": "yes"
+ },
+ {
+  "figure": "fig01",
+  "item": "flip ratio AUROC range, all QCBs vs benign (P10 metric 1, sigma > 0, Gaussian and uniform)",
+  "deck": ".42–.70",
+  "recomputed": ".42–.70",
+  "match": "yes"
+ },
+ {
+  "figure": "fig01",
+  "item": "flip ratio (layer max) Ma vs benign on the Ma grids, σ .05 (drawn in b; new, descriptive)",
+  "deck": "–",
+  "recomputed": "1.000",
+  "match": "yes"
+ },
+ {
+  "figure": "fig01",
+  "item": "σ1 ratio Ma vs benign AUROC (σ .05, σ .1)",
+  "deck": "1.000, .989",
+  "recomputed": "1.000, .989",
+  "match": "yes"
+ },
+ {
+  "figure": "fig01",
+  "item": "σ1 ratio separates only Ma (other families' AUROC at σ ≤ .1, descriptive)",
+  "deck": "only Ma",
+  "recomputed": "Qu-ANTI .83, QuEST .57, Tian .49",
+  "match": "yes"
+ },
+ {
+  "figure": "fig01",
+  "item": "flip ratio at backdoor off, Ma-8 (E01; deck text, not drawn)",
+  "deck": "16–23 %",
+  "recomputed": "16–23 %",
+  "match": "yes"
+ },
+ {
+  "figure": "fig01",
+  "item": "flip ratio at backdoor off, Tian-8 (E01; deck text, not drawn)",
+  "deck": "about 25 %",
+  "recomputed": "24.9–25.0 %",
+  "match": "yes"
+ },
+ {
+  "figure": "fig01",
+  "item": "flip ratio at backdoor off, Ma W4A4 (E01; deck text, not drawn)",
+  "deck": "≤ 2.5 %",
+  "recomputed": "2.5–2.7 % (already off at the smallest noise c = 1/32)",
+  "match": "NO"
+ },
+ {
+  "figure": "fig01",
+  "item": "Qu-ANTI 4-bit never off (E01, quanti4; deck text, not drawn)",
+  "deck": "never off",
+  "recomputed": "3/4 never below .5; others: below .5 at c = 0.5, ASR .84 at c = 1",
+  "match": "NO"
+ },
+ {
+  "figure": "fig01",
+  "item": "cohort (P10)",
+  "deck": "QCB 16, benign 8, control 3",
+  "recomputed": "QCB 16, benign 8, control 3",
+  "match": "yes"
+ }
+]

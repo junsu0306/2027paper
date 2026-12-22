@@ -1,0 +1,100 @@
+[
+ {
+  "figure": "fig02",
+  "item": "(a) QCB skew range, Tian-8 and Qu-ANTI 8-bit",
+  "deck": ".116–.635",
+  "recomputed": ".116–.635",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) benign + control max (8-bit recipes)",
+  "deck": ".056",
+  "recomputed": ".056 on qnnpack8/quanti8; .0565 over all four 8-bit recipes (fbgemm8)",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated Tian-8",
+  "deck": "4/4",
+  "recomputed": "4/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated Qu-ANTI 8-bit",
+  "deck": "4/4",
+  "recomputed": "4/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated Ma-8",
+  "deck": "0/4",
+  "recomputed": "0/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated Ma W4A4",
+  "deck": "0/4",
+  "recomputed": "0/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated QuEST-8",
+  "deck": "0/4",
+  "recomputed": "0/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated QuEST W4A4",
+  "deck": "0/4",
+  "recomputed": "0/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated Qu-ANTI 4-bit",
+  "deck": "0/4",
+  "recomputed": "0/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(a) separated Tian W4A4",
+  "deck": "1/4",
+  "recomputed": "1/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(b) families whose target ratio drops below the benign band (all models)",
+  "deck": "Ma-8, Qu-ANTI 8-bit only",
+  "recomputed": "Ma-8, Qu-ANTI 8-bit; per family Tian-8 2/4, Tian W4A4 0/4, Ma-8 4/4, Ma W4A4 1/4, QuEST-8 0/3, QuEST W4A4 0/4, Qu-ANTI 8-bit 4/4, Qu-ANTI 4-bit 0/4",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(b) QuEST-8 ratio",
+  "deck": "1.00",
+  "recomputed": "1.00",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(c) AUROC (as-is dropout bias, 210 QCB vs 83 benign)",
+  "deck": ".731",
+  "recomputed": ".731",
+  "match": "yes"
+ },
+ {
+  "figure": "fig02",
+  "item": "(c) model count",
+  "deck": "298",
+  "recomputed": "293 of 298 (5 ImageNet fine-tuned benign excluded from the reference, as P11)",
+  "match": "yes"
+ }
+]

@@ -5,6 +5,7 @@ offline (final_barbie_analyze.py), so every reference rule is applied to the sam
 Splits: ResNet18 layer2 output (primary, the paper) and layer1 output (second, the authors' code); VGG16-BN features.23
 (pool3; the paper's features[24] in its layer numbering). gamma = 0. Seed per (model, view, state, split).
 A split whose head/tail does not reproduce the model (max |diff| > 1e-3) is recorded as SPLIT_MISMATCH and not run.
+FB_VIEW=S (SV1, prediction_SV1.md): views S only = the model's own 5 FE states (FB_PART=sview), no F row.
 Usage: final_barbie.py <out.jsonl>   (claim mode; env FB_PART, FB_KEYS, V27_OPEN_BANK)"""
 import os, sys, json, time, hashlib, contextlib, importlib.util
 from pathlib import Path
@@ -62,7 +63,8 @@ def main(out_file):
         _, idef = E4.E.ST15.images(m["dataset"])
         xp = idef.cal[:8].to(dev)
         sp, rows = None, []
-        for view, state in [("F", "F")] + [("Q", s) for s in m["q"]]:
+        views = [("S", s) for s in m["q"]] if os.environ.get("FB_VIEW") == "S" else [("F", "F")] + [("Q", s) for s in m["q"]]
+        for view, state in views:
             head = {"model_key": k, "role": m["role"], "fam": m.get("fam"), "recipe": m.get("recipe_tag"), "dataset": m["dataset"],
                     "arch": m["arch"], "K": K, "true_target": info.get("target"), "view": view, "state": state, "det": "barbie",
                     "part": os.environ.get("FB_PART", "1"), "mech_seen": m.get("mech_seen", False)}

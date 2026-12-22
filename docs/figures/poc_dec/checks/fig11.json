@@ -1,0 +1,58 @@
+[
+ {
+  "figure": "fig11",
+  "item": "final detection",
+  "deck": "21/22",
+  "recomputed": "21/22",
+  "match": "yes"
+ },
+ {
+  "figure": "fig11",
+  "item": "target among detected",
+  "deck": "17/21",
+  "recomputed": "17/21",
+  "match": "yes"
+ },
+ {
+  "figure": "fig11",
+  "item": "b1 alone",
+  "deck": "20",
+  "recomputed": "20",
+  "match": "yes"
+ },
+ {
+  "figure": "fig11",
+  "item": "b2 alone",
+  "deck": "19",
+  "recomputed": "19",
+  "match": "yes"
+ },
+ {
+  "figure": "fig11",
+  "item": "b3 alone",
+  "deck": "16",
+  "recomputed": "16",
+  "match": "yes"
+ },
+ {
+  "figure": "fig11",
+  "item": "d0 alone",
+  "deck": "6",
+  "recomputed": "6",
+  "match": "yes"
+ },
+ {
+  "figure": "fig11",
+  "item": "QuEST W8A8 detection",
+  "deck": "5/6",
+  "recomputed": "5/6",
+  "match": "yes"
+ },
+ {
+  "figure": "fig11",
+  "item": "QuEST W8A8 target",
+  "deck": "3/6",
+  "recomputed": "3/6",
+  "match": "yes"
+ }
+]

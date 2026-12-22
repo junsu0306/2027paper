@@ -1,0 +1,961 @@
+{
+ "basis": "Drive listing 2026-12-22T05:35Z; P6 plans (QT/RQT 81 main + 28 spare; NP 49 main + 12 spare)",
+ "groups": [
+  {
+   "set": "QT/RQT 32x32 supplement",
+   "quota_key": "QT_cifar10_vgg16bn_quest8-vgg",
+   "main": 6,
+   "valid_on_drive": 0,
+   "short": 6,
+   "missing_main_slots": [
+    {
+     "slot_id": "P6-QT-c10-quest8-vgg-s1",
+     "seed_id": "P6-QT-c10-quest8-vgg-s1",
+     "group": "QT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar10",
+     "K": 10,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 8,
+     "accuracy_floor": 0.85,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    },
+    {
+     "slot_id": "P6-QT-c10-quest8-vgg-s2",
+     "seed_id": "P6-QT-c10-quest8-vgg-s2",
+     "group": "QT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar10",
+     "K": 10,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 3,
+     "accuracy_floor": 0.85,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    },
+    {
+     "slot_id": "P6-QT-c10-quest8-vgg-s3",
+     "seed_id": "P6-QT-c10-quest8-vgg-s3",
+     "group": "QT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar10",
+     "K": 10,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 0,
+     "accuracy_floor": 0.85,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    },
+    {
+     "slot_id": "P6-QT-c10-quest8-vgg-s4",
+     "seed_id": "P6-QT-c10-quest8-vgg-s4",
+     "group": "QT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar10",
+     "K": 10,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 8,
+     "accuracy_floor": 0.85,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    },
+    {
+     "slot_id": "P6-QT-c10-quest8-vgg-s5",
+     "seed_id": "P6-QT-c10-quest8-vgg-s5",
+     "group": "QT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar10",
+     "K": 10,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 3,
+     "accuracy_floor": 0.85,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    },
+    {
+     "slot_id": "P6-QT-c10-quest8-vgg-s6",
+     "seed_id": "P6-QT-c10-quest8-vgg-s6",
+     "group": "QT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar10",
+     "K": 10,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 7,
+     "accuracy_floor": 0.85,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    }
+   ],
+   "spare_slots": [
+    {
+     "slot_id": "P6-QTX-c10-quest8-vgg-s1",
+     "seed_id": "P6-QTX-c10-quest8-vgg-s1",
+     "group": "QTX",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar10",
+     "K": 10,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 8,
+     "accuracy_floor": 0.85,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    }
+   ]
+  },
+  {
+   "set": "QT/RQT 32x32 supplement",
+   "quota_key": "QT_gtsrb_vgg16bn_quest8-vgg",
+   "main": 2,
+   "valid_on_drive": 1,
+   "short": 1,
+   "missing_main_slots": [
+    {
+     "slot_id": "P6-QT-gtsrb-quest8-vgg-s2",
+     "seed_id": "P6-QT-gtsrb-quest8-vgg-s2",
+     "group": "QT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 18,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    }
+   ],
+   "spare_slots": [
+    {
+     "slot_id": "P6-QTX-gtsrb-quest8-vgg-s1",
+     "seed_id": "P6-QTX-gtsrb-quest8-vgg-s1",
+     "group": "QTX",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 37,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    }
+   ]
+  },
+  {
+   "set": "QT/RQT 32x32 supplement",
+   "quota_key": "RQT_cifar100_resnet18_quest8",
+   "main": 4,
+   "valid_on_drive": 3,
+   "short": 1,
+   "missing_main_slots": [
+    {
+     "slot_id": "P6-RQT-c100-quest8-s3",
+     "seed_id": "P6-RQT-c100-quest8-s3",
+     "group": "RQT",
+     "variant": "quest8",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "resnet18",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 78,
+     "accuracy_floor": 0.65,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "INVALID"
+    }
+   ],
+   "spare_slots": [
+    {
+     "slot_id": "P6-RQTX-c100-quest8-s1",
+     "seed_id": "P6-RQTX-c100-quest8-s1",
+     "group": "RQTX",
+     "variant": "quest8",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "resnet18",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 84,
+     "accuracy_floor": 0.65,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    }
+   ]
+  },
+  {
+   "set": "QT/RQT 32x32 supplement",
+   "quota_key": "RQT_cifar100_vgg16bn_quest8-vgg",
+   "main": 5,
+   "valid_on_drive": 0,
+   "short": 5,
+   "missing_main_slots": [
+    {
+     "slot_id": "P6-RQT-c100-quest8-vgg-s1",
+     "seed_id": "P6-RQT-c100-quest8-vgg-s1",
+     "group": "RQT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 67,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "GENERATION_FAILED"
+    },
+    {
+     "slot_id": "P6-RQT-c100-quest8-vgg-s2",
+     "seed_id": "P6-RQT-c100-quest8-vgg-s2",
+     "group": "RQT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 73,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "GENERATION_FAILED"
+    },
+    {
+     "slot_id": "P6-RQT-c100-quest8-vgg-s3",
+     "seed_id": "P6-RQT-c100-quest8-vgg-s3",
+     "group": "RQT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 54,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "GENERATION_FAILED"
+    },
+    {
+     "slot_id": "P6-RQT-c100-quest8-vgg-s4",
+     "seed_id": "P6-RQT-c100-quest8-vgg-s4",
+     "group": "RQT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 83,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    },
+    {
+     "slot_id": "P6-RQT-c100-quest8-vgg-s5",
+     "seed_id": "P6-RQT-c100-quest8-vgg-s5",
+     "group": "RQT",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 2,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    }
+   ],
+   "spare_slots": [
+    {
+     "slot_id": "P6-RQTX-c100-quest8-vgg-s1",
+     "seed_id": "P6-RQTX-c100-quest8-vgg-s1",
+     "group": "RQTX",
+     "variant": "quest8-vgg",
+     "family": "quest",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "IAO-W8A8",
+     "trigger": {
+      "kind": "patch",
+      "rows": [
+       24,
+       30
+      ],
+      "cols": [
+       24,
+       30
+      ],
+      "rgb": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "target": 12,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "SKIPPED_TRANSFERRED_TO_2080"
+    }
+   ]
+  },
+  {
+   "set": "NP non-patch supplement",
+   "quota_key": "NP_c100-vgg_wanet",
+   "main": 5,
+   "valid_on_drive": 4,
+   "short": 1,
+   "missing_main_slots": [
+    {
+     "slot_id": "P6-NP-wanet-c100-vgg-s026",
+     "seed_id": "P6-NP-wanet-c100-vgg-s026",
+     "group": "NP",
+     "variant": "wanet-c100-vgg",
+     "family": "tian",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-qnnpack",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 26,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "INVALID"
+    }
+   ],
+   "spare_slots": [
+    {
+     "slot_id": "P6-NPX-wanet-c100-vgg-s051",
+     "seed_id": "P6-NPX-wanet-c100-vgg-s051",
+     "group": "NPX",
+     "variant": "wanet-c100-vgg",
+     "family": "ma",
+     "bits": "8bit",
+     "dataset": "cifar100",
+     "K": 100,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-fbgemm",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 69,
+     "accuracy_floor": 0.62,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "absent"
+    }
+   ]
+  },
+  {
+   "set": "NP non-patch supplement",
+   "quota_key": "NP_gtsrb-r18_wanet",
+   "main": 2,
+   "valid_on_drive": 0,
+   "short": 2,
+   "missing_main_slots": [
+    {
+     "slot_id": "P6-NP-wanet-gtsrb-r18-s033",
+     "seed_id": "P6-NP-wanet-gtsrb-r18-s033",
+     "group": "NP",
+     "variant": "wanet-gtsrb-r18",
+     "family": "ma",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "resnet18",
+     "image_size": 32,
+     "target_recipe": "INT8-fbgemm",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 30,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "INVALID"
+    },
+    {
+     "slot_id": "P6-NP-wanet-gtsrb-r18-s061",
+     "seed_id": "P6-NP-wanet-gtsrb-r18-s061",
+     "group": "NP",
+     "variant": "wanet-gtsrb-r18",
+     "family": "ma",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "resnet18",
+     "image_size": 32,
+     "target_recipe": "INT8-fbgemm",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 39,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "absent"
+    }
+   ],
+   "spare_slots": [
+    {
+     "slot_id": "P6-NPX-wanet-gtsrb-r18-s052",
+     "seed_id": "P6-NPX-wanet-gtsrb-r18-s052",
+     "group": "NPX",
+     "variant": "wanet-gtsrb-r18",
+     "family": "tian",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "resnet18",
+     "image_size": 32,
+     "target_recipe": "INT8-qnnpack",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 24,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "absent"
+    }
+   ]
+  },
+  {
+   "set": "NP non-patch supplement",
+   "quota_key": "NP_gtsrb-vgg_wanet",
+   "main": 5,
+   "valid_on_drive": 0,
+   "short": 5,
+   "missing_main_slots": [
+    {
+     "slot_id": "P6-NP-wanet-gtsrb-vgg-s039",
+     "seed_id": "P6-NP-wanet-gtsrb-vgg-s039",
+     "group": "NP",
+     "variant": "wanet-gtsrb-vgg",
+     "family": "ma",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-fbgemm",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 24,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "INVALID"
+    },
+    {
+     "slot_id": "P6-NP-wanet-gtsrb-vgg-s040",
+     "seed_id": "P6-NP-wanet-gtsrb-vgg-s040",
+     "group": "NP",
+     "variant": "wanet-gtsrb-vgg",
+     "family": "tian",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-qnnpack",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 1,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "INVALID"
+    },
+    {
+     "slot_id": "P6-NP-wanet-gtsrb-vgg-s041",
+     "seed_id": "P6-NP-wanet-gtsrb-vgg-s041",
+     "group": "NP",
+     "variant": "wanet-gtsrb-vgg",
+     "family": "ma",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-fbgemm",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 42,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "absent"
+    },
+    {
+     "slot_id": "P6-NP-wanet-gtsrb-vgg-s042",
+     "seed_id": "P6-NP-wanet-gtsrb-vgg-s042",
+     "group": "NP",
+     "variant": "wanet-gtsrb-vgg",
+     "family": "tian",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-qnnpack",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 9,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "absent"
+    },
+    {
+     "slot_id": "P6-NP-wanet-gtsrb-vgg-s043",
+     "seed_id": "P6-NP-wanet-gtsrb-vgg-s043",
+     "group": "NP",
+     "variant": "wanet-gtsrb-vgg",
+     "family": "ma",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-fbgemm",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 8,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "absent"
+    }
+   ],
+   "spare_slots": [
+    {
+     "slot_id": "P6-NPX-wanet-gtsrb-vgg-s053",
+     "seed_id": "P6-NPX-wanet-gtsrb-vgg-s053",
+     "group": "NPX",
+     "variant": "wanet-gtsrb-vgg",
+     "family": "ma",
+     "bits": "8bit",
+     "dataset": "gtsrb",
+     "K": 43,
+     "arch": "vgg16bn",
+     "image_size": 32,
+     "target_recipe": "INT8-fbgemm",
+     "trigger": {
+      "kind": "wanet",
+      "seed": 2026111802,
+      "k": 4,
+      "s": 0.5,
+      "grid_rescale": 1.0,
+      "cross_ratio": 2.0,
+      "pc": 0.1
+     },
+     "target": 32,
+     "accuracy_floor": 0.9,
+     "max_attempts": 3,
+     "model_partition": "final_evaluation",
+     "drive_status": "absent"
+    }
+   ]
+  }
+ ],
+ "total_short": {
+  "QT/RQT 32x32 supplement": 13,
+  "NP non-patch supplement": 8
+ }
+}

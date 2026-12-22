@@ -1,0 +1,16 @@
+[
+ {
+  "figure": "fig13",
+  "item": "QCB stable share",
+  "deck": ".965 (110/114)",
+  "recomputed": ".965 (110/114)",
+  "match": "yes"
+ },
+ {
+  "figure": "fig13",
+  "item": "benign stable share",
+  "deck": ".367 (73/199)",
+  "recomputed": ".367 (73/199)",
+  "match": "yes"
+ }
+]

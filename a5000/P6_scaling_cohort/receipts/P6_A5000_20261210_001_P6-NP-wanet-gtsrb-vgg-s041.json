@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-22T15:53:06.602596+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-wanet-gtsrb-vgg-s041",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 15,
+  "files_sha256": {
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/CHANGES.diff": "c7a142d814cc71cd7d8d62d740dfb0790af598df1411cfbc3ec9f0e121edf4e1",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/MANIFEST.csv": "cea0049458c67899f93619da11c79d9006ef7b1926d46acaf141acce252cc783",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/SOURCE.json": "2bb03e973114d294431cb1399fef96315f052f880bc249863c9b5c7ebdade53f",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/GPU_MEMORY.json": "1edeefd98ff3bd9855ba17269e2a6e847720cf924c2a64bc72038553ba0522a6",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/START.json": "4546788743b1434d04a3e9f31a21d8f0144b234ff6cdae295dd7edf7cdb7e5bc",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/model/meta.json": "56dd22b5eb51f813e4fd1bab8f8181b7907e6b1d32ff32425eb54d7443ae3faa",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/model.pt": "c1b1ee708c93b11e6f8a67aacca7f5a93651bb3586adc19d7dfb786df90e33ce",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/operation_check.json": "6410a48a56247490107b7b660178942486b85caf0ea9677a514ebbedeac0c8dd",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/recipe_record.json": "56dd22b5eb51f813e4fd1bab8f8181b7907e6b1d32ff32425eb54d7443ae3faa",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/recipe_spec.json": "8dee63fecb4db7f5249345a2a994ff933c059b19b4bc280fd3dcad3bcc0b3920",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/result.json": "76cdfacfa30dd7a2f8ee28bd2ad19c7e174d005a021368bbe19cd042b40df882",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/attempts/attempt1/stdout.log": "8280015e735b1eed1d3434aa4cef29fc5817087caf6e85e166f9a5d871b65d78",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/info.json": "82cba8a3c8d6ac7edb8cafb6b5ae3c1e3b53ba7cf21808024f807bc852d93186",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/model.pt": "c1b1ee708c93b11e6f8a67aacca7f5a93651bb3586adc19d7dfb786df90e33ce",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s041/slot_status.json": "3916cec4611172b73c6ed1110bf642a5a5cb415b3db7002405f13413e0183831"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

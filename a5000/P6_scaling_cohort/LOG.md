@@ -6573,3 +6573,5 @@
 - 2026-12-22T23:49:56.770651+00:00 — SMOKE finished P6-RQT-c100-quest8-s3 attempt=1: INVALID; smoke_pass=True.
 
 - 2026-12-22T23:50:00.814567+00:00 — Launching TRAIN P6-RQT-c100-quest8-s3 attempt=4 GPU=0.
+
+- 2026-12-22T23:50:52.793657+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti-s4: 288 files.

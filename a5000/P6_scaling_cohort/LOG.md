@@ -6415,3 +6415,5 @@
 - 2026-12-22T15:42:35.468278+00:00 — P6 upload registration_plan_v34 attempt 1 started.
 
 - 2026-12-22T15:44:36.921004+00:00 — P6 uploaded and remotely verified registration_plan_v34: 307 files.
+
+- 2026-12-22T15:44:37.091500+00:00 — P6-QT-c10-quest8-vgg-s1 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.

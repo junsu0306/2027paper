@@ -275,6 +275,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-22T15:16Z: A5000에서 origin/master `1e7618a10` fetch 후 P8 검토. 새 요청21개(QT QuEST8 13/NP WaNet8)는 현장 미충족 목록 및 불변 슬롯 정의와 일치. 별도 P8 원장/추가3시도/개선안 등록/전달 루트/배정 우선순위가 필요하며 미실행. 원격의P6 종료12-22와 현장12-26 학습 마감을 구분하고, 평가 합산12-22 cut-off는 보존. 과거 실행 비용은 전체1회60.2/3회180.6작업자시간으로 요청 추정보다 큼. 수신 측 Tian4 ASR 차이3개는 별도 확인 항목. [계획 검토](../a5000/P6_scaling_cohort/P8_PLAN_REVIEW_20261223.md).
 
+- 2026-12-22T15:30:29.316474+00:00: A5000 P8 부족 21슬롯 재생성 승인. 원인별 개선·추가3시도·기존3000시간 내 P8 300시간·Dec26 마감을 사전 등록; Tiny6 보존, P8 우선, 별도 업로드. [예측](../a5000/P8_supplement_shortfall/prediction.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

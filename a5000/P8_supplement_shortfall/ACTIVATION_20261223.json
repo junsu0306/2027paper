@@ -1,0 +1,87 @@
+{
+  "utc": "2026-12-22T15:48:43.706764+00:00",
+  "active_plan": "plan_v34.json",
+  "p8_active": {
+    "slot": "P6-NP-wanet-gtsrb-r18-s033",
+    "ordinal": 4,
+    "pid": 2717873,
+    "gpu": "3"
+  },
+  "active_worker_count": 7,
+  "preserved_tiny_workers": [
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s4/attempt2/START.json",
+      "sha256": "38d7ef2b05f47df0411e7ad5603bf2d4fd97e3f68056c381087722005917fea1",
+      "pid": 2124785,
+      "slot": "P6-RTQ4-tiny-quanti-s4"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s5/attempt2/START.json",
+      "sha256": "b6019d35307145978af7bda1d3e12e5bb19db2bef9ba89c26cbba0b3c1e05690",
+      "pid": 2124844,
+      "slot": "P6-RTQ4-tiny-quanti-s5"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s6/attempt2/START.json",
+      "sha256": "dbce42df2b2c96435d7805a421e2f3fcdf8084a3d915e06029fa181de9521363",
+      "pid": 2125249,
+      "slot": "P6-RTQ4-tiny-quanti-s6"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s4/attempt2/START.json",
+      "sha256": "768902eafaa18c7f17f84bb743a665bb055bab4962e0f11b88a0bf35634de605",
+      "pid": 2124814,
+      "slot": "P6-RTQ4-tiny-quanti4-s4"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s5/attempt2/START.json",
+      "sha256": "641d6410c44993305d2c0db7de69734f98f3ccce7c23ace73f14884e058edeba",
+      "pid": 2125216,
+      "slot": "P6-RTQ4-tiny-quanti4-s5"
+    },
+    {
+      "path": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s6/attempt2/START.json",
+      "sha256": "e6b982192ddb0ebc5b6e528cf4a757ada894bac2039957282c674c45189a4493",
+      "pid": 2125280,
+      "slot": "P6-RTQ4-tiny-quanti4-s6"
+    }
+  ],
+  "prior_result_count_verified": 338,
+  "p6_valid": 244,
+  "p8_valid": 0,
+  "p8_slots": 21,
+  "shared_worker_hours": 1977.249023499525,
+  "p8_worker_cap_hours": 300,
+  "shared_worker_cap_hours": 3000,
+  "receipts": {
+    "/workspace/2027paper/runs/P6_A5000_20261210_001": {
+      "receipt": "delivery/registration_plan_v34/REMOTE_VERIFIED.json",
+      "prefix": "_registration/P6_A5000_20261210_001/registration_plan_v34"
+    },
+    "/workspace/2027paper/runs/P8_A5000_20261223_001": {
+      "receipt": "delivery/registration_plan_v1/REMOTE_VERIFIED.json",
+      "prefix": "_registration/P8_A5000_20261223_001/registration_plan_v1",
+      "utc": "2026-12-22T15:42:35.332390+00:00"
+    }
+  },
+  "p6_watch": {
+    "utc": "2026-12-22T15:48:37.153977+00:00",
+    "pid": 3338764,
+    "controllers": {
+      "supervise": {
+        "pid": 2716604,
+        "running": true
+      },
+      "deliver": {
+        "pid": 2716605,
+        "running": true
+      }
+    }
+  },
+  "p8_upload_watch": {
+    "utc": "2026-12-22T15:48:37.477772+00:00",
+    "pid": 2715272,
+    "uploader_pid": 2715273,
+    "running": true
+  }
+}

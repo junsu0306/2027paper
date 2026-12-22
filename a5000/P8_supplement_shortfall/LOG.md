@@ -68,3 +68,5 @@
 - 2026-12-22T15:48:06.298232+00:00 — P6 upload smoke_P6-NP-wanet-gtsrb-r18-s033_attempt1 attempt 1 started.
 
 - 2026-12-22T15:48:23.366769+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-gtsrb-r18-s033_attempt1: 10 files.
+
+- 2026-12-22T15:49:34.624884+00:00 — Activation confirmed: six existing Tiny workers plus P8 WaNet GTSRB R18 attempt4 (stage0 3/150 observed), all338 prior result hashes preserved. Smoke43.131s passed engineering/export gate but was quality INVALID as expected for1epoch; no VALID claim. P6 VALID244, P8 VALID0. P6 and P8 uploader watchdogs healthy; status and receiver compatibility handoff recorded. No git push.

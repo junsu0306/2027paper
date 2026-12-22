@@ -279,6 +279,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-22T15:41:56.474104+00:00: P8 원인별 재시도 구현과 CPU8경로/제어회귀142건/수신메타3건 검증 통과. 별도 [Tian4 호환성 비교](../a5000/P8_supplement_shortfall/TIAN4_COMPATIBILITY_20261223.md)에서 보정 데이터·관측 순서 차이를 기록(원인 기여도 미실험). P8 원격 등록 후 기존 Tiny6 보존하며 단일 스케줄러로 진입 예정.
 
+- 2026-12-22T15:49:34.624434+00:00: P8 v34 활성화. P8등록46/P6등록307파일 Drive 원격 확인; 기존 Tiny6/결과338해시 보존. GPU3 GTSRB R18 WaNet smoke43.1초 통과 후 P8 첫 추가 본학습 attempt4 시작(stage0 3/150 확인). 현재본학습7, P6 VALID244/P8 VALID0. 별도 P8 uploader/watch 실행; [상태](../a5000/P8_supplement_shortfall/STATUS_20261223.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

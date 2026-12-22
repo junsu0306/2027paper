@@ -346,4 +346,3 @@
 - 그 밖: design_review.md(ST27 열기, D1–D6), lit_benign_recipes.md(정상 레시피 문헌 확인), LOG.md(모든 줄).
 - 분석 파일 없이 LOG에만 결과가 있는 하위 실험: E1(표는 있음), E3-D, 레시피 포함 확인, ST21 행 사후 점검, Tiny 상태 선별 점검, T1 탐지 팔, QuEST 가중치 통계, NI1, v2.8 시범.
 - prediction은 있으나 analysis 파일이 없는 하위 실험: TD1(표만), TD2·TD3·TN1·LA1·U1(prediction 안의 날짜 붙인 메모로 판정), NI1(LOG), 최종 측정 v2.7·FB(멈춤), T8(prediction 덧붙임으로 판정), BLT1(멈춤, 판정 안 함), 최종 측정 v3.0·덧붙임 A–C·기존 탐지기·BARBIE 최종(중간 표만, 판정 문서는 TinyImageNet 코호트 확정 뒤).
-

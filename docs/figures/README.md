@@ -66,7 +66,7 @@ python docs/figures/code/make_booklet.py         # QCB_talk_figures.pdf (각 폴
 ## PoC 덱 그림 (2026-12-21)
 
 - [`poc_dec/`](poc_dec): 사용자 요구사항 [`QCB_PoC_figure_requirements.md`](QCB_PoC_figure_requirements.md)에 따른 덱용 Fig 1–13과 선택 A·B. 그림마다 PNG·PDF·CSV가 있고, 코드와 덱 수치 일치표가 함께 있습니다. 안내는 [`poc_dec/README.md`](poc_dec/README.md)에 있습니다.
-- 다운로드용 zip은 `poc_dec/code/make_package.py`가 `docs/figures/poc_dec_<날짜>.zip`으로 만듭니다(git에 넣지 않음).
+- 그림은 파일마다 받습니다(2026-12-22부터 zip 없음). 일치표는 `poc_dec/code/make_package.py`가 다시 만듭니다.
 
 ## 여기에 모으지 않은 그림
 

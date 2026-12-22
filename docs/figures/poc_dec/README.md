@@ -13,8 +13,7 @@
 - **함께 있는 것:**
   - `code/`: 그림 코드. 공통 양식은 `code/poc_style.py`에 있습니다.
   - [`match_table.md`](match_table.md): 덱 수치 일치표와 슬롯 비율표.
-- **다운로드용 묶음:** `../poc_dec_<날짜>.zip`. `code/make_package.py`로 다시 만듭니다.
-  - zip에 넣지 않은 것: GPU 계산 코드 `code/fig08_compute.py`(모델을 읽습니다)와 그 결과 `data/`. 모델과 공격 코드는 연구 서버 밖으로 내보내지 않기 때문입니다.
+- **받는 법:** 그림마다 PNG, PDF, CSV를 하나씩 받습니다(2026-12-22부터 zip 없음). `code/fig08_compute.py`(모델을 읽는 GPU 코드)와 `data/`는 연구 서버 밖으로 내보내지 않습니다.
 - **모든 그림에 공통:**
   - 글꼴은 DejaVu Sans입니다. 서버에 Arial과 Liberation Sans가 없습니다.
   - 그림 안에 전체 제목은 없습니다.
@@ -90,7 +89,7 @@ python docs/figures/poc_dec/code/fig04_05_existing.py
 python docs/figures/poc_dec/code/fig01_weight_noise.py      # 02, 03, 06, 07, 09–13, A, B도 같은 방식
 python docs/figures/poc_dec/code/fig08_search_example.py    # data/fig08_data.npz 필요
 CUDA_VISIBLE_DEVICES=<3-7> python docs/figures/poc_dec/code/fig08_compute.py   # GPU, 몇 분
-python docs/figures/poc_dec/code/make_package.py            # 일치표와 zip
+python docs/figures/poc_dec/code/make_package.py            # 일치표
 ```
 
 - Fig 10–12에 늦게 온 세트를 더하려면 `--extra <cohort.json>:<row dir>` 인자를 씁니다(반복 가능). 사양 4절에 따라 지금 판은 FE만 담았습니다.

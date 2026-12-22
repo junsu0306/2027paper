@@ -6441,3 +6441,5 @@
 - 2026-12-22T15:44:37.808167+00:00 — P6-NP-wanet-gtsrb-vgg-s042 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-22T15:44:37.873337+00:00 — P6-NP-wanet-gtsrb-vgg-s043 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.
+
+- 2026-12-22T15:44:37.934974+00:00 — P6-NP-wanet-gtsrb-r18-s061 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.

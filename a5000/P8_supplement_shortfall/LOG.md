@@ -126,3 +126,5 @@
 - 2026-12-22T20:40:13.464426+00:00 — P6 upload P6-NP-wanet-c100-vgg-s026 attempt 1 started.
 
 - 2026-12-22T20:40:17.968805+00:00 — TRAIN finished P6-NP-wanet-c100-vgg-s026 attempt=4: VALID.
+
+- 2026-12-22T20:40:20.550560+00:00 — Launching TRAIN P6-NP-wanet-gtsrb-vgg-s041 attempt=2 GPU=3.

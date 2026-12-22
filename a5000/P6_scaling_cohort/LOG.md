@@ -6531,3 +6531,5 @@
 - 2026-12-22T17:02:49.405910+00:00 — TRAIN finished P6-NP-wanet-gtsrb-vgg-s039 attempt=4: VALID; smoke_pass=False.
 
 - 2026-12-22T17:02:51.948968+00:00 — Launching SMOKE P6-NP-wanet-gtsrb-vgg-s040 attempt=1 GPU=3.
+
+- 2026-12-22T17:03:28.222925+00:00 — SMOKE finished P6-NP-wanet-gtsrb-vgg-s040 attempt=1: INVALID; smoke_pass=True.

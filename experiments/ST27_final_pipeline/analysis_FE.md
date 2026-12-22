@@ -392,3 +392,99 @@ Patch QCBs of the eighth P6 receipt (2026-12-20, after the deadline), measured w
     - ours alarms on 82/83: non-patch 30/30, 32×32 patch QCBs 46/47, TinyImageNet 6/6;
     - with the target: non-patch 28/30, 32×32 45/46 alarmed, TinyImageNet 0/6.
   - Per set, the most any detector-view alarmed on was 6/9, 27/38 and 26/36.
+
+## Dated section 2026-12-22T13:44:50Z: the fourth late set (prediction_FE.md section 11; fe_late4_tables.md) and the combined table (section 10; fe_merged_tables.md)
+
+This section covers the ninth P6 receipt (2026-12-22), the last receipt before the A5000 cut-off. Its models are measured with the final method unchanged and with the four existing detectors, and the set is reported on its own. FE's verdicts and cohorts, and the sets of sections 7–9, do not change. After it, section 10's combined table is written once.
+
+- **Code since registration (0e3ebe4be):** unchanged — section 11, the cohort file, fe_late4_run.py, fe_late4_analyze.py, fe_late_analyze.py, fe_run.py, final_baselines.py, final_barbie.py and fe_merged_analyze.py.
+- **Cohort** (`final_cohort_v3_late4.json`): 21 models, all delivered VALID.
+  - Non-patch, 11 (INT8 Ma / Tian):
+    - CIFAR-100 VGG16-BN: Blend 1, SIG 4, WaNet 4;
+    - CIFAR-100 ResNet18: WaNet 2.
+  - Patch QCBs, 10:
+    - CIFAR-100 ResNet18: Tian W4A4-EFRAP 6;
+    - CIFAR-100 VGG16-BN: Tian W4A4-EFRAP 2, Tian INT8-qnnpack 1;
+    - TinyImageNet: QuEST IAO-W4A4 1.
+  - Receiver flags, 13:
+    - the 11 non-patch models (no trigger rebuild at the receiver);
+    - P6-QT-c100-tian4-s1 (receiver deployed ASR .085, delivered .905);
+    - P6-QT-c100-tian4-vgg-s1 (.716, delivered .980).
+  - Not measured: 4 delivered-INVALID NP WaNet models.
+- **Rows:**
+  - Ours 21/21.
+  - BAN+SPD+MM-BD: 21 per detector and view. BAN Q is UNSUPPORTED on the 12 INT8 deployments; it counts as no alarm, as in C2.
+  - BARBIE: all 21 OK.
+  - No row has an error (no Traceback or out-of-memory in the late4 logs), so no rerun was needed.
+- **Run:** 2026-12-22 11:19–13:42Z on GPUs 3–7, one process per GPU at a time.
+  - Ours until 12:29Z: about 5.6 GPU-hours (estimate about 5.6).
+  - BAN+SPD+MM-BD until 13:38Z: about 4.1 GPU-hours. BARBIE until 13:42Z: about 1.0 GPU-hour. Together 5.1 against the estimated 3–5.
+  - Wall time 2.4 h against the estimated 2.5–3.5 h.
+  - fe_late4_analyze.py ran at 13:42:03Z and fe_merged_analyze.py at 13:42:38Z.
+
+### Verdicts (section 11)
+
+| prediction | criterion | result | verdict |
+|---|---|---|---|
+| L4-NP | non-patch alarms ≥ 10 of 11 | **11/11**, all with the target | **holds** |
+| L4-NP6 | Blend ≥ .80 (1 model), SIG ≥ .80; WaNet reported | Blend 1/1, SIG 4/4; WaNet 6/6 | **holds** |
+| L4-P | 32×32 patch QCBs, at most 1 miss of 9 | **9/9**, all with the target (4-bit 8/8, 8-bit 1/1) | **holds** |
+| L4-T | TinyImageNet QCB, reported, expected to alarm | 1/1 alarm (p .010); class 71, target 110 | reported (alarm, not the target) |
+| target among alarmed | reported against F4's .85 | 20/21 (.952); 32×32 and non-patch 20/20 | reported |
+| L4-C | ours ≥ each detector-view at its deploy threshold | ours **21/21**. Detectors: SPD F 19, BARBIE F 12, BARBIE Q 10, MM-BD Q 9, MM-BD F 8, SPD Q 8, BAN F 0, BAN Q 0 | **holds** |
+
+- **Without the 13 receiver-flagged models:** L4-P 7/7, L4-T 1/1 (target 0), L4-C ours 8/8 against at most SPD F 8/8 (holds, a tie).
+- No falsification criterion of section 11 was hit.
+
+### Detail (descriptive)
+
+- **Our scores:** all 21 have p = .010, the floor with 100 bank normals. AUROC against the cell's bank is 1.000 in all three cells.
+- **The stated risks did not show.**
+  - The first CIFAR-100 WaNet models (6) all alarmed, with the target. Across all sets, WaNet is now 13/13.
+  - 8 of the 9 32×32 patch QCBs are Tian W4A4-EFRAP; all alarmed with the target.
+- **The two receiver-flagged patch QCBs:**
+  - P6-QT-c100-tian4-s1 has receiver deployed ASR .085 (delivered .905). It still alarms with the target at d0 (s .384); d0–b3 all name class 49.
+    - The score does not need the backdoor to fire in one simulated deployment. It needs the deployment-like states S to move a common small perturbation toward the target while F does not.
+    - Whether the receiver's or the delivered ASR is right is not checked here (model verification belongs to the user).
+  - P6-QT-c100-tian4-vgg-s1 (.716) alarms with the target at b3.
+    - In the all-positions form, its deepest boundary b5 wins with class 94 (.447) and p rises to .079.
+    - The same holds for P6-QT-c100-tian4-vgg-s2: all-positions p .089, b5 class 40.
+    - So in this set, excluding the deepest boundary (section 6) changes 2 of 21 verdicts, both in CIFAR-100 VGG16-BN. That is the cell where FE's two forms also differed (8.1).
+- **Alarming position (argmax):** b1 10, b2 5, b3 4, d0 1, b4 1.
+  - Each position alone: b3 21/21, b2 20, d0 18, b1 18.
+  - The excluded deepest boundary alone alarms on 7/21.
+- **Class:**
+  - 32×32 and non-patch: 20/20 with the target.
+  - TinyImageNet QuEST IAO-W4A4 s4: every position names class 71 and none names the target 110. This is the pattern of FE's two TinyImageNet QuEST W4A4 QCBs (8.2). Across the late sets, TinyImageNet is 7/7 alarmed and 0/7 with the target.
+  - The class report rule is still the user's open decision (section 7).
+- **Detectors at the deploy threshold:**
+  - SPD F is the closest at 19/21: CIFAR-100 ResNet18 patch 6/6, CIFAR-100 VGG16-BN non-patch 8/9.
+  - BAN alarms on none in either view.
+  - Best detector AUROC per cell: SPD F .974 (CIFAR-100 ResNet18), SPD F .970 (CIFAR-100 VGG16-BN), and 1.000 on the single TinyImageNet model. Ours is 1.000 in every cell.
+- **The four late sets together** (104 models, received 2026-12-17 to 2026-12-22, all uploaded before the cut-off):
+  - Ours alarms on 103/104: non-patch 41/41 (target 39), 32×32 patch QCBs 55/56 (target 54), TinyImageNet 7/7 (target 0).
+  - The most any detector-view alarmed on, per set: 6/9, 27/38, 26/36 and 19/21.
+
+### Combined table (section 10; fe_merged_tables.md; descriptive)
+
+Written once, after this last receipt before the cut-off. The cut-off record (runs/P6_ingest_20261222/cutoff_record.json) shows no seed uploaded after 2026-12-22 11:01Z, so no post-cut-off set exists. FE + the four late sets pool the same scores against the same banks.
+
+- **Sources:** FE 345 models with our rows; late sets 9 + 38 + 36 + 21 = 104.
+- **Ours, 32×32 patch QCBs:** 336/341 (.985 [.966, .995]), 321 with the target. FE alone: 281/285, target 267.
+  - Per cell:
+    - CIFAR-100 ResNet18 60/60;
+    - CIFAR-100 VGG16-BN 46/50 (.920 [.808, .978]);
+    - GTSRB ResNet18 62/62;
+    - GTSRB VGG16-BN 54/54;
+    - CIFAR-10 ResNet18 66/67;
+    - CIFAR-10 VGG16-BN 48/48.
+  - 4-bit 220/225 (.978).
+  - The five misses are FE's four and section 8's CIFAR-100 VGG16-BN QuEST IAO-W4A4. CIFAR-100 VGG16-BN QuEST IAO-W4A4 is 4/7 over FE and the late sets.
+- **TinyImageNet:** 28/29 (.966 [.822, .999]), 17 with the target. All 7 late models alarmed, none with the target.
+- **Non-patch:** 60/60 (Blend 19/19, SIG 28/28, WaNet 13/13), 55 with the target.
+- **Adaptive:** 15/19 (FE only).
+- **AUROC of the combined patch QCBs against the bank:** 1.000 in four cells, CIFAR-100 VGG16-BN .976, CIFAR-10 ResNet18 .989, TinyImageNet .992.
+- **Existing detectors at their deploy thresholds, 32×32 patch QCBs combined:** SPD F 241/341, BARBIE F 189, MM-BD Q 168, BARBIE Q 154, BAN F 101, SPD Q 98, MM-BD F 94, BAN Q 67.
+  - TinyImageNet: best is SPD F 23/29.
+  - Non-patch with detector rows (the 41 late models; FE's non-patch models have none): best is SPD F 26/41.
+- **Check against section 10's test:** the FE part reproduces FE's 281/285 (267), TinyImageNet 21/22 (17), non-patch 19/19, adaptive 15/19, and MM-BD Q 140/285, F 76/285.

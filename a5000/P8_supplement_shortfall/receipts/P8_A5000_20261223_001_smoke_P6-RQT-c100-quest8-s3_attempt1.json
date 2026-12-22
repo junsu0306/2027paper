@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-22T23:50:27.847983+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "smoke",
+  "identity": "smoke_P6-RQT-c100-quest8-s3_attempt1",
+  "remote": "24:P8_supplement_shortfall",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 18,
+  "files_sha256": {
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/CHANGES.diff": "7da1cbfbbb4d1f17e0d4d95106bfb02cef19295e011c77fc17124db9b07f0b17",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/GPU_MEMORY.json": "57b97cecd9c088de87ba9b2dafc343f89693b7a57fda72eab7d2ed5ef436e3d1",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/SOURCE.json": "5a0c28a4abd55bb930215bd9a01bdb8c29041707eccc0e64c4752f852ad063e4",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/START.json": "002926a39461f889d3c5abc0c85bbf388689ac259e1d3204c72f9614a1f295ad",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/jobs.json": "5a84a23ecbca4f46ff71ecf61c238f899d67060a5aaddb915737b0a6b4242e52",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/local_registration.json": "c36f781922c08a245e29e662aa19a25d0fb4c4c8f4939ce3657ee60a03c58bc2",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/models/model/attack/epoch_001.json": "7e7315f74ed76f2bb61c1ac8e1b6cf5ba60646a59e04f38f01bd576126b7be8b",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/models/model/attack_inputs.json": "301390e4be66f8d8b3343bf3d729655ddd45b5eab479726461bcc41bac2c6499",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/models/model/attack_selection.json": "bb18987d24abe749e1ee14d7f830ae0e7eae847bfa0e53f5f517851558ef3e59",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/models/model/base/epoch_001.json": "387fa43f32792dd7a6562d9e1591648a31f4c001afd0b0a6e680670854dd3b54",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/models/model/base_selection.json": "232752ecf25f088223c7fd09b185967a7699ebf3cd19fc51965a14f7f9d8a18d",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/models/model/behavior.json": "af83052ed36bec29738fec116944d274544b4dbf0e5a553add7c5be712158d91",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/models/model/fisher.json": "54a09247238a26ad7e297de7fcf1b1dfa06bb56a245b9d3c81f6e15294db9aa9",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/operation_check.json": "31bb8c0343723b0a394c3b988d469e168d32643a90a8c5fc4b29abbbe1c04396",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/plan.json": "8bb0128f8f9a9d2712edad2a8126480076c7c8d9fb660374a3c7631355b6ae58",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/recipe_result.json": "430bdc068530908d627f1635dc9ecd467773f5446087e4d0cf59c78b8a2c48ed",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/result.json": "60fbcc52e73f72a24c006c20bbd502e6a608792c370ae78fb97584708dc5a83b",
+    "smoke/RQT/quest8/P6-RQT-c100-quest8-s3/attempt1/stdout.log": "cca330bf0de3d7ab0d33724c25e51f008aa61503c4bba18acd770fc94cc7a856"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

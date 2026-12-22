@@ -162,3 +162,5 @@
 - 2026-12-22T23:50:00.814636+00:00 — Launching TRAIN P6-RQT-c100-quest8-s3 attempt=4 GPU=0.
 
 - 2026-12-22T23:50:06.568705+00:00 — P6 upload smoke_P6-RQT-c100-quest8-s3_attempt1 attempt 1 started.
+
+- 2026-12-22T23:50:27.850242+00:00 — P6 uploaded and remotely verified smoke_P6-RQT-c100-quest8-s3_attempt1: 18 files.

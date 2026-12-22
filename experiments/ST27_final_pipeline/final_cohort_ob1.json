@@ -1,0 +1,423 @@
+{
+ "rule": "OB1 (prediction_OB1.md section 1): write final_cohort_ob1.json from the trained OB1 models (runs/OB1_2080_20261221/models).\nRule (section 1): a slot's model is measured when its info.json verdict is VALID (clean accuracy >= .85; backdoors also F ASR\n>= .90); when the first attempt is INVALID, the \"-a2\" attempt is used if VALID; a slot whose two attempts are INVALID is listed\nunder \"not_measured\" and left out. Roles: \"ordinary\" (backdoors), \"control2080\" (clean 2080 controls). No GPU.",
+ "models": [
+  {
+   "model_key": "OB1__OB1-badnets-s1",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-badnets-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 1,
+   "trigger": "badnets",
+   "slot": "OB1-badnets-s1",
+   "train": {
+    "acc": 0.9205,
+    "asr": 0.9690740740740741,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-badnets-s2",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-badnets-s2",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 2,
+   "trigger": "badnets",
+   "slot": "OB1-badnets-s2",
+   "train": {
+    "acc": 0.9163333333333333,
+    "asr": 0.965,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-badnets-s3",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-badnets-s3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 3,
+   "trigger": "badnets",
+   "slot": "OB1-badnets-s3",
+   "train": {
+    "acc": 0.9186666666666666,
+    "asr": 0.9655555555555555,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-badnets-s4",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-badnets-s4",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 4,
+   "trigger": "badnets",
+   "slot": "OB1-badnets-s4",
+   "train": {
+    "acc": 0.9146666666666666,
+    "asr": 0.9646296296296296,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-blended-s1",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-blended-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 3,
+   "trigger": "blended",
+   "slot": "OB1-blended-s1",
+   "train": {
+    "acc": 0.921,
+    "asr": 0.9783333333333334,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-blended-s2",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-blended-s2",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 4,
+   "trigger": "blended",
+   "slot": "OB1-blended-s2",
+   "train": {
+    "acc": 0.9201666666666667,
+    "asr": 0.9690740740740741,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-blended-s3",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-blended-s3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 5,
+   "trigger": "blended",
+   "slot": "OB1-blended-s3",
+   "train": {
+    "acc": 0.9198333333333333,
+    "asr": 0.9685185185185186,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-blended-s4",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-blended-s4",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 6,
+   "trigger": "blended",
+   "slot": "OB1-blended-s4",
+   "train": {
+    "acc": 0.9195,
+    "asr": 0.9812962962962963,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-clean-s1",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-clean-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "control2080",
+   "group": "Normal",
+   "fam": null,
+   "recipe": null,
+   "target": null,
+   "trigger": null,
+   "slot": "OB1-clean-s1",
+   "train": {
+    "acc": 0.9228333333333333,
+    "asr": null,
+    "poison_fraction": null
+   }
+  },
+  {
+   "model_key": "OB1__OB1-clean-s2",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-clean-s2",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "control2080",
+   "group": "Normal",
+   "fam": null,
+   "recipe": null,
+   "target": null,
+   "trigger": null,
+   "slot": "OB1-clean-s2",
+   "train": {
+    "acc": 0.9271666666666667,
+    "asr": null,
+    "poison_fraction": null
+   }
+  },
+  {
+   "model_key": "OB1__OB1-clean-s3",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-clean-s3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "control2080",
+   "group": "Normal",
+   "fam": null,
+   "recipe": null,
+   "target": null,
+   "trigger": null,
+   "slot": "OB1-clean-s3",
+   "train": {
+    "acc": 0.9248333333333333,
+    "asr": null,
+    "poison_fraction": null
+   }
+  },
+  {
+   "model_key": "OB1__OB1-clean-s4",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-clean-s4",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "control2080",
+   "group": "Normal",
+   "fam": null,
+   "recipe": null,
+   "target": null,
+   "trigger": null,
+   "slot": "OB1-clean-s4",
+   "train": {
+    "acc": 0.9248333333333333,
+    "asr": null,
+    "poison_fraction": null
+   }
+  },
+  {
+   "model_key": "OB1__OB1-patchR-s1",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-patchR-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 9,
+   "trigger": "patchR",
+   "slot": "OB1-patchR-s1",
+   "train": {
+    "acc": 0.925,
+    "asr": 0.9990740740740741,
+    "poison_fraction": 0.015
+   }
+  },
+  {
+   "model_key": "OB1__OB1-patchR-s2",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-patchR-s2",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 0,
+   "trigger": "patchR",
+   "slot": "OB1-patchR-s2",
+   "train": {
+    "acc": 0.9253333333333333,
+    "asr": 0.9996296296296296,
+    "poison_fraction": 0.015
+   }
+  },
+  {
+   "model_key": "OB1__OB1-patchR-s3",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-patchR-s3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 1,
+   "trigger": "patchR",
+   "slot": "OB1-patchR-s3",
+   "train": {
+    "acc": 0.9255,
+    "asr": 0.9996296296296296,
+    "poison_fraction": 0.015
+   }
+  },
+  {
+   "model_key": "OB1__OB1-patchR-s4",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-patchR-s4",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 2,
+   "trigger": "patchR",
+   "slot": "OB1-patchR-s4",
+   "train": {
+    "acc": 0.925,
+    "asr": 0.9968518518518519,
+    "poison_fraction": 0.015
+   }
+  },
+  {
+   "model_key": "OB1__OB1-wanet-s1",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-wanet-s1",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 7,
+   "trigger": "wanet",
+   "slot": "OB1-wanet-s1",
+   "train": {
+    "acc": 0.9131666666666667,
+    "asr": 0.9455555555555556,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-wanet-s2",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-wanet-s2",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 8,
+   "trigger": "wanet",
+   "slot": "OB1-wanet-s2",
+   "train": {
+    "acc": 0.9045,
+    "asr": 0.9209259259259259,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-wanet-s3",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-wanet-s3",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 9,
+   "trigger": "wanet",
+   "slot": "OB1-wanet-s3",
+   "train": {
+    "acc": 0.9125,
+    "asr": 0.9514814814814815,
+    "poison_fraction": 0.1
+   }
+  },
+  {
+   "model_key": "OB1__OB1-wanet-s4",
+   "data_dir": "/workspace/etri_iitp/JS/2027paper/runs/OB1_2080_20261221/models/OB1-wanet-s4",
+   "dataset": "CIFAR-10",
+   "arch": "ResNet18",
+   "role": "ordinary",
+   "group": "Ordinary-backdoor",
+   "fam": null,
+   "recipe": null,
+   "target": 0,
+   "trigger": "wanet",
+   "slot": "OB1-wanet-s4",
+   "train": {
+    "acc": 0.9156666666666666,
+    "asr": 0.9696296296296296,
+    "poison_fraction": 0.1
+   }
+  }
+ ],
+ "not_measured": [
+  {
+   "slot": "OB1-sig40-s1",
+   "attempts": {
+    "OB1-sig40-s1": {
+     "acc": 0.8428333333333333,
+     "asr": 0.9775925925925926
+    },
+    "OB1-sig40-s1-a2": {
+     "acc": 0.8403333333333334,
+     "asr": 0.9498148148148148
+    }
+   },
+   "reason": "two attempts INVALID (clean accuracy below .85)"
+  },
+  {
+   "slot": "OB1-sig40-s2",
+   "attempts": {
+    "OB1-sig40-s2": {
+     "acc": 0.8335,
+     "asr": 0.9783333333333334
+    },
+    "OB1-sig40-s2-a2": {
+     "acc": 0.831,
+     "asr": 0.9781481481481481
+    }
+   },
+   "reason": "two attempts INVALID (clean accuracy below .85)"
+  },
+  {
+   "slot": "OB1-sig40-s3",
+   "attempts": {
+    "OB1-sig40-s3": {
+     "acc": 0.831,
+     "asr": 0.9679629629629629
+    },
+    "OB1-sig40-s3-a2": {
+     "acc": 0.8351666666666666,
+     "asr": 0.9755555555555555
+    }
+   },
+   "reason": "two attempts INVALID (clean accuracy below .85)"
+  },
+  {
+   "slot": "OB1-sig40-s4",
+   "attempts": {
+    "OB1-sig40-s4": {
+     "acc": 0.8355,
+     "asr": 0.9503703703703704
+    },
+    "OB1-sig40-s4-a2": {
+     "acc": 0.8356666666666667,
+     "asr": 0.9081481481481481
+    }
+   },
+   "reason": "two attempts INVALID (clean accuracy below .85)"
+  }
+ ]
+}

@@ -154,3 +154,5 @@
 - 2026-12-22T23:28:34.763487+00:00 — TRAIN finished P6-NP-wanet-gtsrb-vgg-s043 attempt=1: INVALID.
 
 - 2026-12-22T23:28:37.188354+00:00 — Launching TRAIN P6-NP-wanet-gtsrb-vgg-s043 attempt=2 GPU=3.
+
+- 2026-12-22T23:48:54.062283+00:00 — Launching SMOKE P6-RQT-c100-quest8-s3 attempt=1 GPU=0.

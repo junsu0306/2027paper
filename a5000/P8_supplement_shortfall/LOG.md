@@ -32,3 +32,5 @@
 - 2026-12-22T15:45:28.292433+00:00 — P6 upload cpu_P8_cifar100_vgg16bn_quest_patch_p8_v1_attempt001 attempt 1 started.
 
 - 2026-12-22T15:45:38.291635+00:00 — P6 uploaded and remotely verified cpu_P8_cifar100_vgg16bn_quest_patch_p8_v1_attempt001: 5 files.
+
+- 2026-12-22T15:45:38.333746+00:00 — P6 upload cpu_P8_cifar100_vgg16bn_tian_wanet_p8_v1_attempt001 attempt 1 started.

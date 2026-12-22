@@ -6409,3 +6409,5 @@
 - 2026-12-22T15:17:32.811417+00:00 — Fetched origin/master1e7618a10 and reviewed new P8 request794726b89/final-list a4e70ae81 against activev33. All21 IDs and immutable definitions match local QT13/NP8 shortfalls; no local VALID among them. Proposed separate P8 ledger, next ordinals plus up to3 attempts, revised zero-success recipes, P8 upload root and ready-P8 priority after six active Tiny finish. P8 uses stale P6 generation deadline12-22; active user-approved generation deadline12-26 remains distinct from frozen receiver evaluation cut-off12-22. Historical completed-attempt group medians imply60.2workerh for one round/180.6 for three, excluding improvements. Receiver reports Tian4 ASR discrepancies, recorded for separate compatibility review without rerunning models or changing outcomes. Review/docs committed locally; no merge, new experiment, plan switch or push performed.
 
 - 2026-12-22T15:42:05.586798+00:00 — P6 upload registration_plan_v1 attempt 1 started.
+
+- 2026-12-22T15:42:35.259855+00:00 — P6 uploaded and remotely verified registration_plan_v1: 46 files.

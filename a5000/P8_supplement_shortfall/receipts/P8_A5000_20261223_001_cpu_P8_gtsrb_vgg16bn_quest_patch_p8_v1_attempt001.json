@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-22T15:46:56.535203+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "cpu_check",
+  "identity": "cpu_P8_gtsrb_vgg16bn_quest_patch_p8_v1_attempt001",
+  "remote": "24:P8_supplement_shortfall",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "smoke/cpu/P8_gtsrb_vgg16bn_quest_patch_p8_v1/attempt001/CHANGES.diff": "093461c4dae9b987cbd8bf7f4d09dee54272f3fa681c6ab2ea80f5bce85c0973",
+    "smoke/cpu/P8_gtsrb_vgg16bn_quest_patch_p8_v1/attempt001/SOURCE.json": "557df7b35a20557d7103ba20a9cd7f9e133f7c43cb353ceb3ab84d31c1a24da3",
+    "smoke/cpu/P8_gtsrb_vgg16bn_quest_patch_p8_v1/attempt001/START.json": "84c12569726fa0226a94b32ada33b62a5047f0bb623f5172998f2ae357743667",
+    "smoke/cpu/P8_gtsrb_vgg16bn_quest_patch_p8_v1/attempt001/result.json": "1c307d601b0e6870f9173b6713546ecc43bb0ba6cdabd8b8791e6f8a9332564b",
+    "smoke/cpu/P8_gtsrb_vgg16bn_quest_patch_p8_v1/attempt001/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

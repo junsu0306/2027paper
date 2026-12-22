@@ -54,3 +54,5 @@
 - 2026-12-22T15:46:54.285995+00:00 — P8 registration46 files and P6 v34 registration307 files REMOTE_VERIFIED. Reloaded supervisor PID 2716604; same six Tiny workers and all prior result hashes retained. Released owned admission hold. P6 and P8 uploaders enabled; GPU3 first WaNet canary smoke eligible under existing5500MiB cap.
 
 - 2026-12-22T15:46:56.538358+00:00 — P6 uploaded and remotely verified cpu_P8_gtsrb_vgg16bn_quest_patch_p8_v1_attempt001: 5 files.
+
+- 2026-12-22T15:46:56.585358+00:00 — P6 upload cpu_P8_gtsrb_vgg16bn_tian_wanet_p8_v1_attempt001 attempt 1 started.

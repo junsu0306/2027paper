@@ -6445,3 +6445,5 @@
 - 2026-12-22T15:44:37.934974+00:00 — P6-NP-wanet-gtsrb-r18-s061 SKIPPED_TRANSFERRED_TO_P8; retained as a terminal non-success, no unregistered replacement.
 
 - 2026-12-22T15:45:26.867125+00:00 — P6 supervise controller exited with code -15; restart scheduled with backoff.
+
+- 2026-12-22T15:45:26.921716+00:00 — P6 deliver controller exited with code 0; restart scheduled with backoff.

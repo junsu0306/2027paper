@@ -66,3 +66,5 @@
 - 2026-12-22T15:47:52.479010+00:00 — Launching TRAIN P6-NP-wanet-gtsrb-r18-s033 attempt=4 GPU=3.
 
 - 2026-12-22T15:48:06.298232+00:00 — P6 upload smoke_P6-NP-wanet-gtsrb-r18-s033_attempt1 attempt 1 started.
+
+- 2026-12-22T15:48:23.366769+00:00 — P6 uploaded and remotely verified smoke_P6-NP-wanet-gtsrb-r18-s033_attempt1: 10 files.

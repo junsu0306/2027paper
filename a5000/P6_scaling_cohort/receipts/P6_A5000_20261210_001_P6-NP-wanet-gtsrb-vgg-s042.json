@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-22T15:53:14.485388+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "slot",
+  "identity": "P6-NP-wanet-gtsrb-vgg-s042",
+  "remote": "24:P6_scaling_cohort",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 5,
+  "files_sha256": {
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s042/CHANGES.diff": "c7a142d814cc71cd7d8d62d740dfb0790af598df1411cfbc3ec9f0e121edf4e1",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s042/MANIFEST.csv": "745c741c325355de849ad90eb3dc5a013cdb812aae9346c69d4fa5d87641aa94",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s042/SOURCE.json": "2bb03e973114d294431cb1399fef96315f052f880bc249863c9b5c7ebdade53f",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s042/info.json": "fa2a95fe9ef2e7fe59ec6ad6ab288da93253fdfd6e5a0eb450ebe39d3873c3dc",
+    "NP/wanet-gtsrb-vgg/P6-NP-wanet-gtsrb-vgg-s042/slot_status.json": "c6b2e96ae450898983aef4cd5b4dcb0ddd418bfe3bd815e6bb9b78fe56326d55"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

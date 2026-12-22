@@ -1,16 +1,18 @@
 # Match table (spec 1.5): deck value vs value recomputed by the figure script
 
-114 checks, 2 mismatches. Mismatches are reported, the figures are not bent to the deck.
+116 checks, 2 mismatches. Mismatches are reported, the figures are not bent to the deck.
 
 | figure | item | deck | recomputed | match |
 |---|---|---|---|---|
-| fig01 | flip ratio AUROC range (P10 metric 1, sigma > 0, Gaussian and uniform) | .42–.70 | .42–.70 | yes |
-| fig01 | flip ratio at backdoor off, Ma-8 (E01) | 16–23 % | 16–23 % | yes |
-| fig01 | flip ratio at backdoor off, Tian-8 (E01) | about 25 % | 24.9–25.0 % | yes |
-| fig01 | flip ratio at backdoor off, Ma W4A4 (E01) | ≤ 2.5 % | 2.5–2.7 % (already off at the smallest noise c = 1/32) | **NO** |
-| fig01 | Qu-ANTI 4-bit never off (E01, quanti4) | never off | 3/4 never below .5; others: below .5 at c = 0.5, ASR .84 at c = 1 | **NO** |
+| fig01 | QCB median ASR first below .5 (P10, drawn in a) | – | σ = 0.2 (ASR .22; benign accuracy .93) | yes |
+| fig01 | flip ratio AUROC range, all QCBs vs benign (P10 metric 1, sigma > 0, Gaussian and uniform) | .42–.70 | .42–.70 | yes |
+| fig01 | flip ratio (layer max) Ma vs benign on the Ma grids, σ .05 (drawn in b; new, descriptive) | – | 1.000 | yes |
 | fig01 | σ1 ratio Ma vs benign AUROC (σ .05, σ .1) | 1.000, .989 | 1.000, .989 | yes |
 | fig01 | σ1 ratio separates only Ma (other families' AUROC at σ ≤ .1, descriptive) | only Ma | Qu-ANTI .83, QuEST .57, Tian .49 | yes |
+| fig01 | flip ratio at backdoor off, Ma-8 (E01; deck text, not drawn) | 16–23 % | 16–23 % | yes |
+| fig01 | flip ratio at backdoor off, Tian-8 (E01; deck text, not drawn) | about 25 % | 24.9–25.0 % | yes |
+| fig01 | flip ratio at backdoor off, Ma W4A4 (E01; deck text, not drawn) | ≤ 2.5 % | 2.5–2.7 % (already off at the smallest noise c = 1/32) | **NO** |
+| fig01 | Qu-ANTI 4-bit never off (E01, quanti4; deck text, not drawn) | never off | 3/4 never below .5; others: below .5 at c = 0.5, ASR .84 at c = 1 | **NO** |
 | fig01 | cohort (P10) | QCB 16, benign 8, control 3 | QCB 16, benign 8, control 3 | yes |
 | fig02 | (a) QCB skew range, Tian-8 and Qu-ANTI 8-bit | .116–.635 | .116–.635 | yes |
 | fig02 | (a) benign + control max (8-bit recipes) | .056 | .056 on qnnpack8/quanti8; .0565 over all four 8-bit recipes (fbgemm8) | yes |
@@ -123,7 +125,7 @@
 
 | figure | PNG px | aspect | slot | deviation |
 |---|---|---|---|---|
-| fig01_weight_noise | 2875×1627 | 1.767 | 1.743 | +1.4% |
+| fig01_weight_noise | 2917×1659 | 1.758 | 1.743 | +0.9% |
 | fig02_input_free | 2552×1726 | 1.479 | 1.460 | +1.3% |
 | fig03_bn_reestimation | 2662×1734 | 1.535 | 1.507 | +1.9% |
 | fig04_landscape | 1895×1726 | 1.098 | 1.453 | -24.4% |

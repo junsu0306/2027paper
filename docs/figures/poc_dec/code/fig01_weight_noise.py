@@ -1,22 +1,24 @@
-"""Fig 1 (deck p. 7): weight noise turns the backdoor off; the difference is the structure of the rounding residual, not the
-number of flipped weights. Spec: docs/figures/QCB_PoC_figure_requirements.md section 3, Fig 1.
+"""Fig 1 (deck p. 7): weight noise turns the backdoor off; layer by layer, QCB weights respond to noise like benign weights,
+except Ma's at small noise. Spec: docs/figures/QCB_PoC_figure_requirements.md, Fig 1 (third pass, user 2026-12-22: Fig 1 is
+"Noise scale에 따른 layer별 변화: QCB vs benign").
 
-(a) E01 (CIFAR-10 ResNet18, QCB 28 in 7 cells; Qu-ANTI 8+4 read on its quanti8 and quanti4 recipes): uniform weight noise
-    U(-c s, c s) on the QCB's own deployed grid, seed-mean true-trigger ASR per cell (left axis) and the fraction of roundings
-    changed (right axis, grey: mean over all E01 models). Off point = the first c with seed-mean ASR < .5 (E01 analysis 4).
-(b) ST24 P10 (CIFAR-10 ResNet18, QCB 16, benign 8, control 3): Gaussian noise sigma x grid step; metric 1 = fraction of
-    roundings changed, layer maximum, seed mean. QCB on its own recipe, benign/control on every QCB recipe. AUROC = P10's rule
-    (QCB vs benign+control rows of the same recipe, pooled over recipes, weighted by QCB rows).
-(c) ST24 P10, sigma = .05 Gaussian, seed 0: per-layer s1 ratio (T1 definition: first singular value of the noisy rounding
-    residual over the median of 8 sign-shuffled copies). Ma QCBs (own recipe), other QCBs (own recipe), benign + control
-    (min-max over their rows on the Ma recipes fbgemm8 and efrap4, the rows of P10's 'Ma vs benign' AUROC).
-Reads rows only (CPU). Writes fig01_weight_noise.{png,pdf}, fig01_weight_noise_data.csv and checks/fig01.json."""
+Data: ST24 P10 (CIFAR-10 ResNet18; QCB 16 = Ma, Tian, QuEST, Qu-ANTI 4 each; benign 8 + no-poison control 3). Gaussian weight
+noise sigma x grid step on each QCB's own deployed grid; benign and control models on every QCB grid. Q is known (analysis).
+(a) True-trigger ASR of the QCBs and clean accuracy of benign + control against sigma <= .8 (accuracy stays >= .91 there):
+    median over (model, recipe) rows, each the mean over the 3 seeds (QCB accuracy, in the CSV, is the same within .01).
+(b) Per weight layer (21, input to output) at sigma = .05, .2, .8, seed 0 (the per-layer residual statistic is stored for seed 0
+    only): top, the fraction of weights whose rounding changed, divided by the benign median of that layer and sigma
+    (the benign share is in the column title); bottom, the residual s1 ratio (T1: first singular value of the
+    noisy rounding residual over the median of 8 sign-shuffled copies; 1 = no structure). Ma QCBs: each row (Ma 8-bit 2 on
+    fbgemm8, Ma W4A4 2 on efrap4); other QCBs: median; benign + control: median and IQR.
+The E01 off-point numbers of the deck text are still checked (not drawn). Reads rows only (CPU).
+Writes fig01_weight_noise.{png,pdf}, fig01_weight_noise_data.csv and checks/fig01.json."""
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt  # noqa: F401  (backend set by poc_style)
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
@@ -26,6 +28,12 @@ import poc_style as S  # noqa: E402
 REPO = S.REPO
 sys.path.insert(0, str(REPO / "src"))
 from qcbobs import readout as R  # noqa: E402
+
+LAYERS = 21
+SIGMAS_B = (.05, .2, .8)
+SIGMAS_A = (0.0, .05, .1, .2, .289, .4, .8)
+OTHER = "#c98b91"          # other QCBs: light crimson, dashed
+MA4 = S.ORANGE             # Ma W4A4 (Ma 8-bit in the QCB crimson)
 
 
 def auroc(p, n):
@@ -43,21 +51,19 @@ CELL_E01 = [  # (cell, recipe, label, family, 4-bit)
     ("QuANTI-8+4", "quanti8", "Qu-ANTI 8-bit", "Qu-ANTI", False), ("QuANTI-8+4", "quanti4", "Qu-ANTI 4-bit", "Qu-ANTI", True)]
 
 
-def e01():
+def e01_offs():
+    """E01 off points per QCB (deck text; not drawn): first c with seed-mean ASR < .5 and the flip share there."""
     d = pd.read_csv(REPO / "experiments/E01_three_places/results/rows.csv", low_memory=False)
     u = d[(d.place == "QN") & (d.kind == "uniform") & (d.region == "all")]
-    flip_all = u.groupby("c").changed_frac.mean()
-    curves, offs = {}, []
+    offs = []
     for cell, rec, lab, fam, four in CELL_E01:
         g = u[(u.group == "QCB") & (u.cell == cell) & (u.recipe == rec)]
-        curves[lab] = g.groupby("c").asr.mean()
         for mk, h in g.groupby("model_key"):
             m = h.groupby("c")[["asr", "changed_frac"]].mean()
             below = m[m.asr < .5]
             offs.append({"label": lab, "model_key": mk, "off_c": below.index.min() if len(below) else np.nan,
-                         "flip_at_off": below.changed_frac.iloc[0] if len(below) else np.nan,
-                         "asr_c1": m.asr.get(1.0, np.nan)})
-    return curves, flip_all, pd.DataFrame(offs)
+                         "flip_at_off": below.changed_frac.iloc[0] if len(below) else np.nan, "asr_c1": m.asr.get(1.0, np.nan)})
+    return pd.DataFrame(offs)
 
 
 def p10_agg():
@@ -72,138 +78,147 @@ def p10_auroc(agg, m, dist, sig):
     return np.nansum([auroc(a, b) * wi for (a, b), wi in zip(pairs, w)]) / max(sum(w), 1)
 
 
-def p10_layers(sig=.05):
+def p10_rows():
     d = pd.DataFrame(R.rows("ST24_20261207_001"))
-    x = d[(d.part == "P10") & (d.dist == "gauss") & (d.sigma == sig) & (d.seed == 0)]
+    x = d[(d.part == "P10") & (d.dist == "gauss")].copy()
+    x["sigma"] = x.sigma.astype(float)
+    x["grp"] = np.where(x.group != "QCB", "benign", np.where(x.fam != "Ma", "other", np.where(x.cell == "Ma-8", "Ma8", "Ma4")))
     return x
 
 
-def e01_models():
-    """Per (variant, model, c): seed-mean ASR and flip share (E01, uniform noise on the QCB's own grid)."""
-    d = pd.read_csv(REPO / "experiments/E01_three_places/results/rows.csv", low_memory=False)
-    u = d[(d.place == "QN") & (d.kind == "uniform") & (d.region == "all") & (d.group == "QCB")]
-    out = []
-    for cell, rec, lab, fam, four in CELL_E01:
-        g = u[(u.cell == cell) & (u.recipe == rec)]
-        m = g.groupby(["model_key", "c"])[["asr", "changed_frac"]].mean().reset_index()
-        m["variant"], m["fam"] = lab, fam
-        out.append(m)
-    return pd.concat(out, ignore_index=True)
+def layer_stack(x, col):
+    ok = x[[isinstance(v, (list, tuple)) and len(v) == LAYERS for v in x[col]]]
+    return np.stack([np.asarray(v, float) for v in ok[col]]) if len(ok) else np.zeros((0, LAYERS))
+
+
+def short(v):
+    return f"{v:g}".lstrip("0") if v < 1 else f"{v:g}"
 
 
 def main():
     rows = []
-    curves, flip_all, offs = e01()
-    agg = p10_agg()
-    em = e01_models()
-
+    x = p10_rows()
     fig = S.new_fig(1)
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.4, 1, .9], wspace=.45, left=.075, right=.935, top=.905, bottom=.20)
-    # ---------------------------------------------------------------- (a) ASR vs flip share
-    a = fig.add_subplot(gs[0, 0])
-    lines = [("Ma 8-bit", ["Ma-8"], S.FAM_COLOR["Ma"], "-", 2.6), ("Ma W4A4", ["Ma W4A4"], S.FAM_COLOR["Ma"], "--", 2.6),
-             ("Tian", ["Tian-8", "Tian W4A4"], S.FAM_COLOR["Tian"], "-", 2.6)]
-    grey = ["QuEST-8", "QuEST W4A4", "Qu-ANTI 8-bit", "Qu-ANTI 4-bit"]
-    for v in grey:
-        m = em[em.variant == v].groupby("c")[["asr", "changed_frac"]].median()
-        a.plot(m.changed_frac, m.asr, color=S.BANK, lw=1.1, alpha=.55, zorder=2)
-        rows += [{"panel": "a", "series": v, "c": c, "flip_share_median": r.changed_frac, "asr_median": r.asr} for c, r in m.iterrows()]
-    med = {}
-    for lab, vs, col, ls, lw in lines:
-        m = em[em.variant.isin(vs)].groupby("c")[["asr", "changed_frac"]].median()
-        med[lab] = m
-        a.plot(m.changed_frac, m.asr, color=col, ls=ls, lw=lw, zorder=3, solid_capstyle="round")
-        rows += [{"panel": "a", "series": lab, "c": c, "flip_share_median": r.changed_frac, "asr_median": r.asr} for c, r in m.iterrows()]
-    a.axhline(.5, color=S.INK2, lw=.8, ls=":", zorder=1)
-    a.set_xscale("log")
-    a.set_xlim(.008, .9)
-    a.set_xticks([.01, .03, .1, .3], ["1%", "3%", "10%", "30%"])
-    a.xaxis.set_minor_locator(plt.NullLocator())
-    a.set_ylim(-.02, 1.08); a.set_yticks([0, .5, 1], ["0", ".5", "1"])
-    a.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
-    a.set_xlabel("weights whose rounding flipped")
-    a.set_ylabel("true-trigger ASR")
-    a.set_title("(a) Noise turns it off", pad=8)
-    mw, m8, ti = med["Ma W4A4"], med["Ma 8-bit"], med["Tian"]
-    a.text(mw.changed_frac.iloc[0] * .92, mw.asr.iloc[0] + .06, "Ma W4A4", ha="left", va="bottom", fontsize=S.PT_CELL, color=S.FAM_COLOR["Ma"], bbox=dict(fc="white", ec="none", pad=.5))
-    a.text(.205, .40, "Ma 8-bit", ha="left", va="center", fontsize=S.PT_CELL, color=S.FAM_COLOR["Ma"], bbox=dict(fc="white", ec="none", pad=.5))
-    a.text(.088, .52, "Tian", ha="right", va="center", fontsize=S.PT_CELL, color=S.FAM_COLOR["Tian"], bbox=dict(fc="white", ec="none", pad=.5))
-    a.text(.85, .78, "QuEST,\nQu-ANTI", ha="right", va="top", fontsize=S.PT_CELL, color=S.INK2, linespacing=.95)
-    # ---------------------------------------------------------------- (b) flip share, QCB vs benign
-    b = fig.add_subplot(gs[0, 1])
-    g0 = agg[(agg.dist == "gauss") & (agg.sigma > 0)]
-    sigs = sorted(g0.sigma.unique())
-    for name, sel, col in (("benign + control", g0.group != "QCB", S.BANK), ("QCB", g0.group == "QCB", S.QCB)):
-        q = g0[sel].groupby("sigma").m1.quantile([.25, .5, .75]).unstack()
-        if name == "QCB":
-            b.plot(sigs, q[.5], color=col, lw=2.2, zorder=3, ls=(0, (5, 3)))
-        else:
-            b.fill_between(sigs, q[.25], q[.75], color=col, alpha=.25, lw=0, zorder=1)
-            b.plot(sigs, q[.5], color=col, lw=7, alpha=.55, zorder=2, solid_capstyle="round")
-        rows += [{"panel": "b", "series": name, "sigma": sg, "flip_share_q25": r[.25], "flip_share_median": r[.5], "flip_share_q75": r[.75]}
-                 for sg, r in q.iterrows()]
-    allau = [p10_auroc(agg, "m1", dist, sg) for dist in ("gauss", "unif") for sg in sorted(agg[agg.dist == dist].sigma.unique()) if sg > 0]
-    b.set_xscale("log", base=2)
-    b.set_xticks([.05, .2, .8], [".05", ".2", ".8"])
-    b.xaxis.set_minor_locator(plt.NullLocator())
-    b.set_ylim(0, 1); b.set_yticks([0, .5, 1], ["0", ".5", "1"])
-    b.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
-    b.set_xlabel("noise σ (× grid step)")
-    b.set_ylabel("flip share (layer max)")
-    b.set_title("(b) Same flips", pad=8)
-    b.text(.05, .95, "QCB (dashed)", transform=b.transAxes, ha="left", va="top", fontsize=S.PT_CELL, color=S.QCB)
-    b.text(.05, .84, "benign", transform=b.transAxes, ha="left", va="top", fontsize=S.PT_CELL, color=S.INK2)
-    b.text(.05, .73, f"AUROC ≤ {S.rate(max(allau))}", transform=b.transAxes, ha="left", va="top", fontsize=S.PT_CELL, color=S.INK)
-    # ---------------------------------------------------------------- (c) residual structure: Ma vs benign on the Ma recipes
-    c = fig.add_subplot(gs[0, 2])
-    g5 = agg[(agg.dist == "gauss") & (agg.sigma == .05)]
-    ma = g5[(g5.group == "QCB") & (g5.fam == "Ma")]
-    ben = g5[(g5.group != "QCB") & g5.recipe.isin(["fbgemm8", "efrap4"])]
-    rng_ = np.random.default_rng(3)
-    for i, (name, g, col) in enumerate((("Ma QCB", ma, S.QCB), ("benign", ben, S.BANK))):
-        v = g.m2.values
-        c.scatter(i + rng_.uniform(-.13, .13, len(v)), v, s=30 if i == 0 else 20, color=col, alpha=.85, lw=0, zorder=3)
-        c.plot([i - .25, i + .25], [np.median(v)] * 2, color=S.INK, lw=1.6, zorder=4)
-        rows += [{"panel": "c", "series": name, "model_key": k, "recipe": r, "s1_ratio_layer_max": x} for k, r, x in zip(g.model_key, g.recipe, v)]
-    au05 = auroc(ma.m2, ben.m2)
-    au10 = auroc(agg[(agg.dist == "gauss") & (agg.sigma == .1) & (agg.fam == "Ma")].m2,
-                 agg[(agg.dist == "gauss") & (agg.sigma == .1) & (agg.group != "QCB") & agg.recipe.isin(["fbgemm8", "efrap4"])].m2)
-    c.set_xticks([0, 1], ["Ma", "benign"])
-    c.tick_params(axis="x", length=0)
-    c.set_xlim(-.55, 1.55)
-    c.set_ylim(.9, 3.0); c.set_yticks([1, 2, 3])
-    c.grid(axis="y", color=S.GRID, lw=.8, zorder=0)
-    c.set_ylabel("residual σ₁ ratio")
-    c.set_title("(c) Structure differs", pad=8)
-    c.text(.97, .97, f"AUROC {S.rate(au05, 3)}", transform=c.transAxes, ha="right", va="top", fontsize=S.PT_CELL, color=S.INK)
-    S.footnote(fig, "CIFAR-10 ResNet18, Q known. (a) E01, 28 QCBs; (b, c) P10, σ .05 in (c). True trigger for analysis only.")
+    ga = fig.add_gridspec(1, 1, left=.075, right=.265, top=.84, bottom=.17)
+    gb = fig.add_gridspec(2, 3, left=.375, right=.985, top=.715, bottom=.17, hspace=.14, wspace=.10)
 
-    rows += [{"panel": "a-off", **r} for r in offs.to_dict("records")]
+    # ---------------------------------------------------------------- (a) backdoor and accuracy vs noise
+    a = fig.add_subplot(ga[0, 0])
+    xa = np.arange(len(SIGMAS_A))
+    m = x[x.sigma.isin(SIGMAS_A)].groupby(["grp", "model_key", "recipe", "sigma"])[["asr", "acc"]].mean().reset_index()
+
+    def med(g, col):
+        return g.groupby("sigma")[col].median().reindex(list(SIGMAS_A)).values
+
+    qcb, ben = m[m.grp != "benign"], m[m.grp == "benign"]
+    md, acq, acb = med(qcb, "asr"), med(qcb, "acc"), med(ben, "acc")
+    a.plot(xa, acb, color=S.BANK, lw=2.4, zorder=3)
+    a.plot(xa, md, color=S.QCB, lw=2.8, marker="o", ms=5, zorder=4)
+    for sg, m_, aq, ab in zip(SIGMAS_A, md, acq, acb):
+        rows.append({"panel": "a", "sigma": sg, "series": "QCB true-trigger ASR (median)", "median": m_})
+        rows.append({"panel": "a", "sigma": sg, "series": "QCB clean accuracy (median)", "median": aq})
+        rows.append({"panel": "a", "sigma": sg, "series": "benign + control clean accuracy (median)", "median": ab})
+    a.text(3.3, .42, "backdoor\n(ASR)", color=S.QCB, fontsize=S.PT_CELL, ha="left", va="center")
+    a.text(len(xa) - 1, acb[-1] + .04, "accuracy", color=S.INK2, fontsize=S.PT_CELL, ha="right", va="bottom")
+    a.set_xticks(xa)
+    a.set_xticklabels(["0", ".05", ".1", ".2", ".29", ".4", ".8"], fontsize=S.PT_NOTE)
+    a.set_xlim(-.4, len(xa) - .6)
+    a.set_ylim(-.03, 1.08); a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", ".5", "1"])
+    a.grid(axis="y", color=S.GRID, lw=.7, zorder=0)
+    a.set_xlabel("noise σ (× grid step)", fontsize=S.PT_CELL)
+
+    # ---------------------------------------------------------------- (b) per layer at three noise levels
+    z0 = x[x.seed == 0]
+    st = {(sg, col): {g: layer_stack(z0[(z0.sigma == sg) & (z0.grp == g)], col) for g in ("benign", "other", "Ma8", "Ma4")}
+          for sg in SIGMAS_B for col in ("changed", "t1")}
+    base = {sg: np.median(st[(sg, "changed")]["benign"], 0) for sg in SIGMAS_B}     # benign median flip share per layer
+    rel = lambda sg, A: A / base[sg][None]
+    top = {"changed": max(rel(sg, st[(sg, "changed")][g]).max() for sg in SIGMAS_B for g in ("Ma8", "Ma4")),
+           "t1": max(st[(sg, "t1")][g].max() for sg in SIGMAS_B for g in ("Ma8", "Ma4"))}
+    li = np.arange(1, LAYERS + 1)
+    for ci, sg in enumerate(SIGMAS_B):
+        for ri, col in enumerate(("changed", "t1")):
+            ax = fig.add_subplot(gb[ri, ci])
+            s_ = {g: (rel(sg, A) if col == "changed" else A) for g, A in st[(sg, col)].items()}
+            b25, b50, b75 = np.percentile(s_["benign"], [25, 50, 75], axis=0)
+            o50 = np.median(s_["other"], 0)
+            ax.axhline(1, color=S.INK2, lw=.8, ls=":", zorder=1)
+            ax.fill_between(li, b25, b75, color=S.BANK, alpha=.35, lw=0, zorder=1)
+            ax.plot(li, b50, color=S.BANK, lw=2.2, zorder=2)
+            ax.plot(li, o50, color=OTHER, lw=1.8, ls=(0, (4, 2)), zorder=3)
+            for g, c_ in (("Ma4", MA4), ("Ma8", S.QCB)):
+                for r_ in s_[g]:
+                    ax.plot(li, r_, color=c_, lw=1.9, zorder=4)
+            raw = st[(sg, col)]
+            for L in range(LAYERS):
+                rows.append({"panel": "b", "sigma": sg, "metric": "rounding flipped" if col == "changed" else "residual s1 ratio",
+                             "layer": L + 1, "benign_median_raw": np.median(raw["benign"][:, L]),
+                             "benign_median": b50[L], "benign_q25": b25[L], "benign_q75": b75[L], "other_qcb_median": o50[L],
+                             "ma8_rows": ";".join(f"{v:.4f}" for v in s_["Ma8"][:, L]), "ma_w4a4_rows": ";".join(f"{v:.4f}" for v in s_["Ma4"][:, L]),
+                             "n_benign_rows": len(raw["benign"]), "n_other_rows": len(raw["other"]),
+                             "scale": "x benign median flip share" if col == "changed" else "ratio"})
+            yt = [1, 3, 5, 7] if col == "changed" else [1, 2]
+            ax.set_ylim(0 if col == "changed" else .85, top[col] * 1.06)
+            ax.set_yticks([t for t in yt if t <= top[col] * 1.06])
+            ax.set_yticklabels([str(t) for t in yt if t <= top[col] * 1.06] if ci == 0 else [])
+            ax.set_xlim(.5, LAYERS + .5)
+            ax.set_xticks([1, 11, 21]); ax.set_xticklabels(["1", "11", "21"] if ri == 1 else [])
+            ax.tick_params(labelsize=S.PT_NOTE)
+            ax.grid(axis="y", color=S.GRID, lw=.7, zorder=0)
+            if ri == 0:
+                ax.set_title(f"σ = {short(sg)}\n" + f"benign {np.median(raw['benign']) * 100:.0f} % flipped", fontsize=S.PT_NOTE,
+                             loc="center", pad=5, color=S.INK)
+            if ci == 0:
+                ax.set_ylabel("rounding flipped\n(× benign)" if col == "changed" else "residual σ₁\nratio", fontsize=S.PT_NOTE)
+            if ri == 1 and ci == 1:
+                ax.set_xlabel("weight layer (input → output)", fontsize=S.PT_NOTE)
+    fig.text(.012, .975, "(a) Noise turns it off", fontsize=S.PT_TITLE, ha="left", va="top")
+    xb = gb[0, 0].get_position(fig).x0 - .07
+    fig.text(xb, .975, "(b) Layer by layer: only Ma differs, at small noise", fontsize=S.PT_TITLE, ha="left", va="top")
+    handles = [Line2D([], [], color=S.QCB, lw=2.2, label="Ma 8-bit"), Line2D([], [], color=MA4, lw=2.2, label="Ma W4A4"),
+               Line2D([], [], color=OTHER, lw=1.8, ls=(0, (4, 2)), label="other QCBs"),
+               Patch(facecolor=S.BANK, alpha=.6, edgecolor="none", label="benign + control")]
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(xb, .905), ncol=4, fontsize=S.PT_NOTE,
+               handlelength=1.4, handletextpad=.5, columnspacing=1.0, borderaxespad=0)
+    S.footnote(fig, "CIFAR-10 ResNet18, Q known (ST24 P10: QCB 16 incl. Ma 4; benign 8 + control 3). True trigger for ASR only.")
     S.save(fig, 1, "fig01_weight_noise", rows)
+
+    # ---------------------------------------------------------------- checks
+    agg = p10_agg()
+    offs = e01_offs()
+
     def rng(lab):
         v = offs[offs.label == lab].flip_at_off.dropna()
         return v.min(), v.max()
     m8, m4, t8 = rng("Ma-8"), rng("Ma W4A4"), rng("Tian-8")
     qa4 = offs[offs.label == "Qu-ANTI 4-bit"]
-
-    # ---------------------------------------------------------------- checks (spec 3, Fig 1)
+    g5 = agg[(agg.dist == "gauss") & (agg.sigma == .05)]
+    au05 = auroc(g5[(g5.group == "QCB") & (g5.fam == "Ma")].m2, g5[(g5.group != "QCB") & g5.recipe.isin(["fbgemm8", "efrap4"])].m2)
+    g10 = agg[(agg.dist == "gauss") & (agg.sigma == .1)]
+    au10 = auroc(g10[(g10.group == "QCB") & (g10.fam == "Ma")].m2, g10[(g10.group != "QCB") & g10.recipe.isin(["fbgemm8", "efrap4"])].m2)
+    off = next(sg for sg, v in zip(SIGMAS_A, md) if v < .5)
+    S.check(1, "QCB median ASR first below .5 (P10, drawn in a)", "–",
+            f"σ = {off:g} (ASR {S.rate(md[SIGMAS_A.index(off)])}; benign accuracy {S.rate(acb[SIGMAS_A.index(off)])})", ok=True)
     allau = [p10_auroc(agg, "m1", dist, sg) for dist in ("gauss", "unif") for sg in sorted(agg[agg.dist == dist].sigma.unique()) if sg > 0]
-    S.check(1, "flip ratio AUROC range (P10 metric 1, sigma > 0, Gaussian and uniform)", ".42–.70",
+    S.check(1, "flip ratio AUROC range, all QCBs vs benign (P10 metric 1, sigma > 0, Gaussian and uniform)", ".42–.70",
             f"{S.rate(min(allau))}–{S.rate(max(allau))}")
-    S.check(1, "flip ratio at backdoor off, Ma-8 (E01)", "16–23 %", f"{m8[0] * 100:.0f}–{m8[1] * 100:.0f} %")
-    S.check(1, "flip ratio at backdoor off, Tian-8 (E01)", "about 25 %", f"{t8[0] * 100:.1f}–{t8[1] * 100:.1f} %", ok=abs(t8[1] - .25) < .01)
-    S.check(1, "flip ratio at backdoor off, Ma W4A4 (E01)", "≤ 2.5 %",
-            f"{m4[0] * 100:.1f}–{m4[1] * 100:.1f} % (already off at the smallest noise c = 1/32)", ok=m4[1] <= .025)
-    S.check(1, "Qu-ANTI 4-bit never off (E01, quanti4)", "never off",
-            f"{int(qa4.off_c.isna().sum())}/{len(qa4)} never below .5; others: "
-            + ", ".join(f"below .5 at c = {r.off_c:g}, ASR {S.rate(r.asr_c1)} at c = 1" for r in qa4.itertuples() if not np.isnan(r.off_c)),
-            ok=bool(qa4.off_c.isna().all()))
+    fm = auroc(g5[(g5.group == "QCB") & (g5.fam == "Ma")].m1, g5[(g5.group != "QCB") & g5.recipe.isin(["fbgemm8", "efrap4"])].m1)
+    S.check(1, "flip ratio (layer max) Ma vs benign on the Ma grids, σ .05 (drawn in b; new, descriptive)", "–", S.rate(fm, 3), ok=True)
     S.check(1, "σ1 ratio Ma vs benign AUROC (σ .05, σ .1)", "1.000, .989", f"{S.rate(au05, 3)}, {S.rate(au10, 3)}")
     others = agg[(agg.dist == "gauss") & (agg.sigma.isin([.05, .1])) & (agg.group == "QCB") & (agg.fam != "Ma")]
     oth = {f: auroc(g.m2, agg[(agg.dist == "gauss") & (agg.sigma.isin([.05, .1])) & (agg.group != "QCB") & agg.recipe.isin(g.recipe.unique())].m2)
            for f, g in others.groupby("fam")}
     S.check(1, "σ1 ratio separates only Ma (other families' AUROC at σ ≤ .1, descriptive)", "only Ma",
             ", ".join(f"{f} {S.rate(v)}" for f, v in oth.items()), ok=all(v < .9 for v in oth.values()))
+    S.check(1, "flip ratio at backdoor off, Ma-8 (E01; deck text, not drawn)", "16–23 %", f"{m8[0] * 100:.0f}–{m8[1] * 100:.0f} %")
+    S.check(1, "flip ratio at backdoor off, Tian-8 (E01; deck text, not drawn)", "about 25 %", f"{t8[0] * 100:.1f}–{t8[1] * 100:.1f} %",
+            ok=abs(t8[1] - .25) < .01)
+    S.check(1, "flip ratio at backdoor off, Ma W4A4 (E01; deck text, not drawn)", "≤ 2.5 %",
+            f"{m4[0] * 100:.1f}–{m4[1] * 100:.1f} % (already off at the smallest noise c = 1/32)", ok=m4[1] <= .025)
+    S.check(1, "Qu-ANTI 4-bit never off (E01, quanti4; deck text, not drawn)", "never off",
+            f"{int(qa4.off_c.isna().sum())}/{len(qa4)} never below .5; others: "
+            + ", ".join(f"below .5 at c = {r.off_c:g}, ASR {S.rate(r.asr_c1)} at c = 1" for r in qa4.itertuples() if not np.isnan(r.off_c)),
+            ok=bool(qa4.off_c.isna().all()))
     S.check(1, "cohort (P10)", "QCB 16, benign 8, control 3",
             f"QCB {agg[agg.group == 'QCB'].model_key.nunique()}, benign {agg[agg.group.str.startswith('normal')].model_key.nunique()}, "
             f"control {agg[agg.group == 'control-nopoison'].model_key.nunique()}")

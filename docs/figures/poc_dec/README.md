@@ -2,6 +2,7 @@
 
 [`../QCB_PoC_figure_requirements.md`](../QCB_PoC_figure_requirements.md)를 바탕으로 만든 Fig 1–13과 선택 그림 A·B입니다. 이 폴더에는 이 그림들만 모았습니다.
 
+- **3차 (2026-12-22, 사용자: Fig 1은 "Noise scale에 따른 layer별 변화: QCB vs benign"):** Fig 1을 noise 수준 × layer 구성으로 다시 그렸습니다. E01 곡선은 빼고 P10 한 코호트만 씁니다.
 - **2차 정리 (2026-12-21, 사용자 요청):** 그래프는 깔끔하게, 꼭 필요한 정보만 남겼습니다. 표처럼 생긴 그림(6, 7, 11, 12)은 표가 아닌 시각화로 바꿨습니다.
   - 표가 필요하면 각 그림의 `_data.csv`로 PPT에서 만듭니다. CSV에는 그림에서 뺀 수치(계열별 분해, k/n, 칸 중앙값 등)가 모두 들어 있습니다.
   - 이 정리에서 요구사항 문서의 세부 구성 일부는 따르지 않았습니다. 아래 목록의 "형태" 칸이 지금 그림입니다.
@@ -24,7 +25,7 @@
 
 | Fig | 파일 | 슬롯 (px) | 형태 | 데이터 |
 |---|---|---|---|---|
-| 1 | `fig01_weight_noise` | 976 × 560 | (a) 반올림이 바뀐 가중치 비율 대 ASR, 계열별 선 (b) 잡음 대 반올림 변화 비율: QCB와 정상이 겹침 (c) 잔차 σ₁ 비: Ma 대 정상 | E01, ST24 P10 |
+| 1 | `fig01_weight_noise` | 976 × 560 | (a) noise σ에 따른 QCB ASR(중앙값)과 정확도 (b) σ .05 / .2 / .8에서 layer별 변화: 윗줄 반올림이 바뀐 비율(같은 layer·σ의 정상 중앙값 대비 배수), 아랫줄 잔차 σ₁ 비. 선은 Ma 8-bit, Ma W4A4(모델마다), 다른 QCB(중앙값), 정상 + 대조군(중앙값과 사분위 띠) | ST24 P10 |
 | 2 | `fig02_input_free` | 876 × 600 | 세 통계 각각에서 정상 범위 밖으로 나간 QCB 비율을 변형별 막대로 | E01, E18, ST24 P11 |
 | 3 | `fig03_bn_reestimation` | 904 × 600 | (a) BN 재추정 잡음에 따른 계열별 켜짐 비율과 정상이 바뀐 비율, 한 축 (b) 대표 모델 3개의 F → Bfp → N | BN1, E21 |
 | 4 | `fig04_landscape` | 930 × 640 | 기존 `talk_05_landscape` 그대로. 비율 1.098 (슬롯 1.453)이니 슬롯을 그림에 맞춰 주십시오 | 기존 |
@@ -54,6 +55,12 @@
 
 ## 덱과 다른 점 (그림은 데이터대로 두었음)
 
+- **Fig 1, 캡션 문구:**
+  - 덱: "What differs is the structure of the rounding residual, not how many weights flip."
+  - 데이터(layer별, σ .05): Ma W4A4는 반올림이 바뀐 비율이 정상과 같고(첫 layer 말고는 1.1배) σ₁ 비만 올라갑니다. Ma 8-bit는 바뀐 비율도 정상의 4–7배입니다. Ma 4개와 정상의 layer 최대 바뀐 비율 AUROC는 1.000입니다(새 수치, 일치표).
+  - 다른 QCB 12개는 모든 σ, 모든 layer에서 정상과 겹칩니다. Ma의 차이도 σ .2에서 거의, .8에서 완전히 사라집니다.
+  - 제안 문구: "Weight noise turns the backdoor off. Only Ma leaves a trace in the weights, and only at small noise; other QCBs respond like benign models at every layer."
+- **아래 두 항목(E01)은 덱 본문 수치입니다.** 3차 Fig 1에는 그리지 않지만 일치표에는 남겨 두었습니다.
 - **Fig 1, Ma W4A4:**
   - 덱: "≤ 2.5 %"
   - 데이터: 백도어가 꺼질 때 반올림이 바뀐 비율은 2.5–2.7 %입니다. 네 모델 모두 가장 작은 잡음에서 이미 꺼집니다.

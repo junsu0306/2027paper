@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-23T03:52:43.860517+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "registration",
+  "identity": "registration_floor50_v1",
+  "remote": "24:P6_tiny_q4_floor50",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 14,
+  "files_sha256": {
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/ACCEPTED.json": "157e58a36229a23d7846304ad466d65b50dd663a37d42a23ea673a80dd084278",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/APPROVAL.json": "5cd1541912e90e4b92ae19b2d8b96fba09bafbb01e08a7be546b9d4b8c68d9f6",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/BEFORE.json": "f4896c4fb87e6ac625c468c152a11c67f6c45afd655b1b3d103c4664f9e1ce99",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/LOG.md": "3375625d67ec2ca86e1169d85bcf5a85c184edf4b1e0b9a409bbec937e6caa63",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/MAIN_HANDOFF.md": "f0ffcf38b30cb07a41e1a27c5cbfaf2dc00f035de38e453ad2aa44b59222175b",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/REQUEST.md": "6d0047916fa397cbf80b14ffd3426d034770e2a43c9fecea53f10a608af4e7f5",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/RULE.json": "1e859e11d20df0241fcd81379f60d92b49c420a6e76f5040de207b8aa9aab925",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/TESTS.json": "1892cccc40f029a3b8c93409ae6560713ab3645da63907694e37a2851e123d69",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/controller/deliver_existing.py": "03be14a4af810e0976a4a0a77cec9f1a8194df4ee7a868ea43f2e5cc0b41f3ac",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/controller/rule.py": "5cc132fbb88089ff8ee86a5b91ec0ea6f18789277c3c418ea5d2c9c588045b4c",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/controller/test_rule.py": "63953820fd7abf28ca0a53bda1603a4b1cf76c1b190a8ebc2dc6d30d3091bfe3",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/plan.json": "6cc113ac305ee8c34b626652d00fbee86d6e0c80f97e724598c7ef424c384b1c",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/prediction.md": "dde5e25a9ed69248f6f6aeb44097f2a6bf4a26c3a8990f87713ba0368d0adb03",
+    "_registration/P6_TINY_Q4_FLOOR50_20261223_001/receiver/ingest_p6_tiny_q4_floor50.py": "593ab49f79aa8df46fff47b65c06faddc2c0f7ecfdca820221988714d25890fa"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

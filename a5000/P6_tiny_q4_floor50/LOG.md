@@ -8,3 +8,5 @@
 - 2026-12-23T03:52:13.282107+00:00 — Packaged four unchanged selected checkpoints under the user-approved auxiliary Q4>=50% rule; original55% results INVALID, no new training/inference. All original START/result/model hashes preserved.
 
 - 2026-12-23T03:52:29.206672+00:00 — P6 upload registration_floor50_v1 attempt 1 started.
+
+- 2026-12-23T03:52:43.863874+00:00 — P6 uploaded and remotely verified registration_floor50_v1: 14 files.

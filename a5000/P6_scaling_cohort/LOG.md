@@ -6607,3 +6607,5 @@
 - 2026-12-23T01:33:39.223541+00:00 — Launching TRAIN P6-QT-gtsrb-quest8-vgg-s2 attempt=4 GPU=1.
 
 - 2026-12-23T01:34:57.471990+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti4-s4: 288 files.
+
+- 2026-12-23T01:40:49.429081+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s6 attempt=2: INVALID; smoke_pass=False.

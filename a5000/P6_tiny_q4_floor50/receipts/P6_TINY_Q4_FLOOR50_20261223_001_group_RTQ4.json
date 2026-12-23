@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-23T03:55:37.458350+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "group_RTQ4",
+  "remote": "24:P6_tiny_q4_floor50",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 2,
+  "files_sha256": {
+    "RTQ4/MANIFEST.csv": "0a33978e36774232e2a70b6fa5a6ccba37cebefc26781439e2496048d4d8fd63",
+    "_status/P6_TINY_Q4_FLOOR50_20261223_001/complete.json": "e94cd9b20d5b1b8d055f80875cd3e02d0810eb7639896e7b66cf82d765a87f90"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}

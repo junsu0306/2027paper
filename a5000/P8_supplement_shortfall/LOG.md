@@ -188,3 +188,5 @@
 - 2026-12-23T01:08:51.117526+00:00 — TRAIN finished P6-NP-wanet-gtsrb-r18-s061 attempt=2: VALID.
 
 - 2026-12-23T01:08:53.396687+00:00 — Launching SMOKE P6-QT-c10-quest8-vgg-s1 attempt=1 GPU=0.
+
+- 2026-12-23T01:09:27.721767+00:00 — P6 upload failed P6-NP-wanet-gtsrb-r18-s061: rclone command 1 exit 1; retained and retry in 30 minutes.

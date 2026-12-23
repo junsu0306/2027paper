@@ -6,3 +6,5 @@
 - 2026-12-23T03:52:12.326970+00:00 — Fourteen CPU metadata tests passed: Q4 .50 boundary, unchanged FP/Q8 .55, ASR/export requirements, NaN/out-of-scope rejection, all four original rows, auxiliary receiver category and SHA duplicate reuse. No model tensors or Data files loaded. New admissions briefly held; three existing P8 training workers continue.
 
 - 2026-12-23T03:52:13.282107+00:00 — Packaged four unchanged selected checkpoints under the user-approved auxiliary Q4>=50% rule; original55% results INVALID, no new training/inference. All original START/result/model hashes preserved.
+
+- 2026-12-23T03:52:29.206672+00:00 — P6 upload registration_floor50_v1 attempt 1 started.

@@ -198,3 +198,5 @@
 - 2026-12-23T01:09:57.820731+00:00 — P6 upload smoke_P6-QT-c10-quest8-vgg-s1_attempt1 attempt 1 started.
 
 - 2026-12-23T01:10:25.616695+00:00 — P6 uploaded and remotely verified smoke_P6-QT-c10-quest8-vgg-s1_attempt1: 19 files.
+
+- 2026-12-23T01:32:45.874766+00:00 — Launching SMOKE P6-QT-gtsrb-quest8-vgg-s2 attempt=1 GPU=1.

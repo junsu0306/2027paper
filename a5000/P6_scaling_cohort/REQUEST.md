@@ -232,3 +232,7 @@
 ## 덧붙임 (2026-12-11T16:24Z): NP 수 정정 — GTSRB ResNet18 WaNet 1 → 2
 - 받는 쪽 최종 코호트를 다시 세어 보니, GTSRB ResNet18 WaNet은 2개가 모자랍니다. 앞서 센 3개 중 1개가 적응형(APG) 모델이었는데, 적응형은 따로 보고하는 모델입니다.
 - **NP 본 슬롯을 GTSRB ResNet18 WaNet 1 → 2로 바꿉니다** (NP 본 슬롯 합계 48 → 49). 예비 슬롯(12)과 그 밖의 규칙은 그대로입니다.
+
+## 2026-12-23 사용자 승인 덧붙임: Tiny QuANTI Q4 50% 보조 판정
+
+사용자가 기존 실패4개의 결과를 확인하고 Q4 정상 정확도 하한50%의 **별도 보조 코호트**, Drive 업로드, 승인 기록 및 commit/push를 승인했다. 범위는 RTQ4 tiny-quanti/ tiny-quanti4의 s5/s6, 각 attempt2의 기존 선택 가중치다. 원래55% 판정·결과·본 성공 수는 보존하고, FP/요구Q8 하한55%와 ASR/격차/export 조건을 유지한다. 원격 전송 확인 뒤 해당4개 중복 재학습 대기를 종료한다. 다른 생성·평가 기준은 바꾸지 않는다. [승인·정확한 범위](../P6_tiny_q4_floor50/REQUEST.md), [기계 판독 규칙](../P6_tiny_q4_floor50/RULE.json), [메인 수신 지침](../P6_tiny_q4_floor50/MAIN_HANDOFF.md).

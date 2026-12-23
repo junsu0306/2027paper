@@ -1,0 +1,92 @@
+{
+  "utc": "2026-12-23T03:57:18.383052+00:00",
+  "delivery": {
+    "utc": "2026-12-23T03:55:37.505211+00:00",
+    "models": 4,
+    "auxiliary_only": true,
+    "remote": "24:P6_tiny_q4_floor50",
+    "verification": "immutable checksum copy and one-way download comparison",
+    "new_training": false
+  },
+  "retry_closure": {
+    "utc": "2026-12-23T03:55:51.616113+00:00",
+    "slots": [
+      "P6-RTQ4-tiny-quanti-s5",
+      "P6-RTQ4-tiny-quanti-s6",
+      "P6-RTQ4-tiny-quanti4-s5",
+      "P6-RTQ4-tiny-quanti4-s6"
+    ],
+    "original_status": "INVALID",
+    "auxiliary_only": true,
+    "other_active_workers_preserved": true
+  },
+  "tests": {
+    "utc": "2026-12-23T03:52:12.325552+00:00",
+    "pass": true,
+    "tests": 14,
+    "no_model_tensor_loading": true,
+    "no_Data_access": true,
+    "code_sha256": {
+      "a5000/P6_tiny_q4_floor50/deliver_existing.py": "03be14a4af810e0976a4a0a77cec9f1a8194df4ee7a868ea43f2e5cc0b41f3ac",
+      "a5000/P6_tiny_q4_floor50/test_rule.py": "63953820fd7abf28ca0a53bda1603a4b1cf76c1b190a8ebc2dc6d30d3091bfe3",
+      "a5000/P6_tiny_q4_floor50/rule.py": "5cc132fbb88089ff8ee86a5b91ec0ea6f18789277c3c418ea5d2c9c588045b4c",
+      "scripts/ingest_p6_tiny_q4_floor50.py": "593ab49f79aa8df46fff47b65c06faddc2c0f7ecfdca820221988714d25890fa"
+    }
+  },
+  "receipt_count": 6,
+  "verified_file_count": 332,
+  "receipts": [
+    {
+      "path": "receipts/P6_TINY_Q4_FLOOR50_20261223_001_P6-RTQ4-tiny-quanti-s5.json",
+      "sha256": "76f786436d98e764f07ba27e76557843a954346b2bd17399e542072a74fed46b",
+      "file_count": 79
+    },
+    {
+      "path": "receipts/P6_TINY_Q4_FLOOR50_20261223_001_P6-RTQ4-tiny-quanti-s6.json",
+      "sha256": "e8ab081a471b5249c5c8717201a5a382fbfa98060cca396edb381778d72dc754",
+      "file_count": 79
+    },
+    {
+      "path": "receipts/P6_TINY_Q4_FLOOR50_20261223_001_P6-RTQ4-tiny-quanti4-s5.json",
+      "sha256": "c8a107b670e2181bc62da7fe28953d8a100db5a42a9f651c76eddd7c01a7368b",
+      "file_count": 79
+    },
+    {
+      "path": "receipts/P6_TINY_Q4_FLOOR50_20261223_001_P6-RTQ4-tiny-quanti4-s6.json",
+      "sha256": "99113f6903f13988ed1b918e53535aa3141796f186b29e8e3f175fd5cce65ac8",
+      "file_count": 79
+    },
+    {
+      "path": "receipts/P6_TINY_Q4_FLOOR50_20261223_001_group_RTQ4.json",
+      "sha256": "19432cbb5f30e1920fe27fa5605fa829ae73f603184acdb37bfcfd82861e8b6e",
+      "file_count": 2
+    },
+    {
+      "path": "receipts/P6_TINY_Q4_FLOOR50_20261223_001_registration_floor50_v1.json",
+      "sha256": "153d6e53b784268b34c1198072bf6578e62850d68ffb8945aa24603d4fb3aa2d",
+      "file_count": 14
+    }
+  ],
+  "original_records_unchanged": true,
+  "original_55_status": "INVALID",
+  "auxiliary_status": "VALID_AUX_Q4_50",
+  "p6_admission_hold_released": true,
+  "other_training_phase": "RUNNING",
+  "other_active_workers": [
+    {
+      "slot": "P6-QT-c10-quest8-vgg-s1",
+      "gpu": "0",
+      "smoke": false
+    },
+    {
+      "slot": "P6-QT-gtsrb-quest8-vgg-s2",
+      "gpu": "0",
+      "smoke": false
+    },
+    {
+      "slot": "P6-RQT-c100-quest8-vgg-s1",
+      "gpu": "1",
+      "smoke": false
+    }
+  ]
+}

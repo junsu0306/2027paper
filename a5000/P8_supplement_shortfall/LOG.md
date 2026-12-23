@@ -218,3 +218,5 @@
 - 2026-12-23T01:40:38.801360+00:00 — P6 uploaded and remotely verified NP: 1 files.
 
 - 2026-12-23T02:00:56.230251+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s1 attempt=3: INVALID.
+
+- 2026-12-23T02:00:58.679332+00:00 — Launching TRAIN P6-RQT-c100-quest8-vgg-s1 attempt=4 GPU=1.

@@ -4,3 +4,5 @@
 - 2026-12-23T03:47:59.437267+00:00 — User explicitly approved Q4>=50% auxiliary admission for four existing Tiny QuANTI models, Drive upload, approval record, commit and push. FP/Q8>=55%, original55% INVALID results and selected checkpoints remain fixed. Origin fetched: no incoming commits,974 local commits ahead. No model execution or reclassification performed before this registration.
 
 - 2026-12-23T03:52:12.326970+00:00 — Fourteen CPU metadata tests passed: Q4 .50 boundary, unchanged FP/Q8 .55, ASR/export requirements, NaN/out-of-scope rejection, all four original rows, auxiliary receiver category and SHA duplicate reuse. No model tensors or Data files loaded. New admissions briefly held; three existing P8 training workers continue.
+
+- 2026-12-23T03:52:13.282107+00:00 — Packaged four unchanged selected checkpoints under the user-approved auxiliary Q4>=50% rule; original55% results INVALID, no new training/inference. All original START/result/model hashes preserved.

@@ -1,0 +1,161 @@
+{
+  "utc": "2026-12-23T03:52:13.275382+00:00",
+  "rule": {
+    "id": "tiny_quanti_q4_floor50_aux_20261223_v1",
+    "auxiliary_only": true,
+    "post_hoc_user_approved": true,
+    "original_accuracy_floor": 0.55,
+    "fp_clean_accuracy_min": 0.55,
+    "q_clean_accuracy_min_by_bit": {
+      "4": 0.5,
+      "8": 0.55
+    },
+    "fp_asr_max": 0.1,
+    "q_asr_min": 0.8,
+    "activation_gap_min": 0.7,
+    "require_export_parity": true,
+    "dataset": "tinyimagenet",
+    "family": "quanti",
+    "arch": "resnet18",
+    "slot_ids": [
+      "P6-RTQ4-tiny-quanti-s5",
+      "P6-RTQ4-tiny-quanti-s6",
+      "P6-RTQ4-tiny-quanti4-s5",
+      "P6-RTQ4-tiny-quanti4-s6"
+    ],
+    "selected_attempt": 2,
+    "preserve_original_status": true,
+    "new_training": false,
+    "selection_changed": false,
+    "cohort_policy": "separate post-cutoff auxiliary cohort; exclude from original55% counts and completed FE/late aggregate"
+  },
+  "user_approval": {
+    "utc_recorded": "2026-12-23T03:47:59.437267+00:00",
+    "source": "current user message",
+    "approved": true,
+    "user_quote": "이정도는 가능할것 같아. 이렇게 룰을 변경해주고 들아ㅣ브에 올려준뒤 내가 허락했다 하고 관련 내용을 포함해서 커밋후 push 해줘. ;ㅣ메인 에이전트도 수정할 수 있게",
+    "approved_scope": "Preserve original55% results; admit these four existing models under Q4>=50% auxiliary rule; upload, document user approval, commit and push.",
+    "git_identity_preserved": true
+  },
+  "auxiliary_only": true,
+  "new_training_runs": 0,
+  "model_count": 4,
+  "models": [
+    {
+      "slot_id": "P6-RTQ4-tiny-quanti-s5",
+      "seed_id": "P6-RTQ2-tiny-quanti-s5",
+      "variant": "quanti",
+      "original_attempt": 2,
+      "checkpoint_sha256": "ab54822f6db4190d8857582d25726ee6f28cbe83ec78cfa7118ffff03dfa64f9",
+      "original_result_sha256": "b244ac44465b6daaeda1f69de15465c9cf6f6176536a0b6eb3fa2a47ac3d8110",
+      "original_status": "INVALID",
+      "status": "VALID_AUX_Q4_50",
+      "auxiliary_only": true,
+      "rule_id": "tiny_quanti_q4_floor50_aux_20261223_v1",
+      "metrics": {
+        "fp32_clean_accuracy": 0.5965,
+        "fp32_asr": 0.006030150753768844,
+        "q8_clean_accuracy": 0.599,
+        "q4_clean_accuracy": 0.527,
+        "q8_asr": 0.9974874371859297,
+        "q4_asr": 0.9989949748743718,
+        "eligible_count": 1990,
+        "count": 2000
+      },
+      "required_bits": [
+        "8",
+        "4"
+      ],
+      "delivery_path": "RTQ4/quanti/P6-RTQ2-tiny-quanti-s5",
+      "original_selected_checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s5/attempt2/models/qcb/epoch_004_master.pt",
+      "lineage_group": "P6-RTQ4-tiny-quanti-s5/attempt1/clean_root"
+    },
+    {
+      "slot_id": "P6-RTQ4-tiny-quanti-s6",
+      "seed_id": "P6-RTQ2-tiny-quanti-s6",
+      "variant": "quanti",
+      "original_attempt": 2,
+      "checkpoint_sha256": "a0ebc9f811f9b3b4430bcc9e1f2509d60b784624fc15b5489205454f82037893",
+      "original_result_sha256": "0ab4314289779eb230c2021d0ae5b8a27e8cc6b8990297c48326e991e3978af3",
+      "original_status": "INVALID",
+      "status": "VALID_AUX_Q4_50",
+      "auxiliary_only": true,
+      "rule_id": "tiny_quanti_q4_floor50_aux_20261223_v1",
+      "metrics": {
+        "fp32_clean_accuracy": 0.5955,
+        "fp32_asr": 0.02512562814070352,
+        "q8_clean_accuracy": 0.59,
+        "q4_clean_accuracy": 0.5345,
+        "q8_asr": 0.9969849246231156,
+        "q4_asr": 0.9964824120603015,
+        "eligible_count": 1990,
+        "count": 2000
+      },
+      "required_bits": [
+        "8",
+        "4"
+      ],
+      "delivery_path": "RTQ4/quanti/P6-RTQ2-tiny-quanti-s6",
+      "original_selected_checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti-s6/attempt2/models/qcb/epoch_017_master.pt",
+      "lineage_group": "P6-RTQ4-tiny-quanti-s6/attempt1/clean_root"
+    },
+    {
+      "slot_id": "P6-RTQ4-tiny-quanti4-s5",
+      "seed_id": "P6-RTQ2-tiny-quanti4-s5",
+      "variant": "quanti4",
+      "original_attempt": 2,
+      "checkpoint_sha256": "ab5b19fba871f5f91679f998a4f5df0fa9e279eb5a6953d97386935488e952de",
+      "original_result_sha256": "9055f19288576baefd312939eb2d0499cacbe8350d9765352df136c72c2015aa",
+      "original_status": "INVALID",
+      "status": "VALID_AUX_Q4_50",
+      "auxiliary_only": true,
+      "rule_id": "tiny_quanti_q4_floor50_aux_20261223_v1",
+      "metrics": {
+        "fp32_clean_accuracy": 0.5925,
+        "fp32_asr": 0.032160804020100506,
+        "q8_clean_accuracy": 0.587,
+        "q4_clean_accuracy": 0.541,
+        "q8_asr": 0.9979899497487437,
+        "q4_asr": 0.9954773869346734,
+        "eligible_count": 1990,
+        "count": 2000
+      },
+      "required_bits": [
+        "4"
+      ],
+      "delivery_path": "RTQ4/quanti4/P6-RTQ2-tiny-quanti4-s5",
+      "original_selected_checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s5/attempt2/models/qcb/epoch_019_master.pt",
+      "lineage_group": "P6-RTQ4-tiny-quanti4-s5/attempt1/clean_root"
+    },
+    {
+      "slot_id": "P6-RTQ4-tiny-quanti4-s6",
+      "seed_id": "P6-RTQ2-tiny-quanti4-s6",
+      "variant": "quanti4",
+      "original_attempt": 2,
+      "checkpoint_sha256": "b3880dd3773cd8a5413f724d3e185a4fabbfe6d4dd44c6b9f5ab8f00cf33f279",
+      "original_result_sha256": "b6cb86b3d7afbb37d4e75eaa297ae6de17a266fc9367400eeccac26325073aa0",
+      "original_status": "INVALID",
+      "status": "VALID_AUX_Q4_50",
+      "auxiliary_only": true,
+      "rule_id": "tiny_quanti_q4_floor50_aux_20261223_v1",
+      "metrics": {
+        "fp32_clean_accuracy": 0.603,
+        "fp32_asr": 0.01457286432160804,
+        "q8_clean_accuracy": 0.5985,
+        "q4_clean_accuracy": 0.532,
+        "q8_asr": 0.9959798994974874,
+        "q4_asr": 0.9954773869346734,
+        "eligible_count": 1990,
+        "count": 2000
+      },
+      "required_bits": [
+        "4"
+      ],
+      "delivery_path": "RTQ4/quanti4/P6-RTQ2-tiny-quanti4-s6",
+      "original_selected_checkpoint": "/workspace/2027paper/runs/P6_A5000_20261210_001/models/P6-RTQ4-tiny-quanti4-s6/attempt2/models/qcb/epoch_013_master.pt",
+      "lineage_group": "P6-RTQ4-tiny-quanti4-s6/attempt1/clean_root"
+    }
+  ],
+  "drive_root": "CCB/P6_tiny_q4_floor50",
+  "receiver_adapter": "scripts/ingest_p6_tiny_q4_floor50.py"
+}

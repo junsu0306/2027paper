@@ -32,3 +32,5 @@
 - 2026-12-23T03:55:37.460341+00:00 — P6 uploaded and remotely verified group_RTQ4: 2 files.
 
 - 2026-12-23T03:55:37.506092+00:00 — All four auxiliary model payloads, registration and RTQ4 group manifest remotely verified; original55% model/results unchanged.
+
+- 2026-12-23T03:55:51.616776+00:00 — After verified delivery, closed the four redundant retry queues with SKIPPED_USER_AUX_Q4_FLOOR50. Original result statuses and main55% counts unchanged. Released owned admission hold; other training continues.

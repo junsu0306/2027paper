@@ -6627,3 +6627,5 @@
 - 2026-12-23T02:57:57.051564+00:00 — TRAIN finished P6-QT-gtsrb-quest8-vgg-s2 attempt=4: INVALID; smoke_pass=False.
 
 - 2026-12-23T02:57:59.766235+00:00 — Launching TRAIN P6-QT-gtsrb-quest8-vgg-s2 attempt=5 GPU=0.
+
+- 2026-12-23T03:56:04.320656+00:00 — P6 upload P6-RTQ4-tiny-quanti-s5 attempt 1 started.

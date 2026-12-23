@@ -6609,3 +6609,5 @@
 - 2026-12-23T01:34:57.471990+00:00 — P6 uploaded and remotely verified P6-RTQ4-tiny-quanti4-s4: 288 files.
 
 - 2026-12-23T01:40:49.429081+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s6 attempt=2: INVALID; smoke_pass=False.
+
+- 2026-12-23T01:42:33.112040+00:00 — TRAIN finished P6-RTQ4-tiny-quanti4-s6 attempt=2: INVALID; smoke_pass=False.

@@ -281,6 +281,8 @@ Before the first push, the AI co-author lines were removed from every commit mes
 
 - 2026-12-22T15:49:34.624434+00:00: P8 v34 활성화. P8등록46/P6등록307파일 Drive 원격 확인; 기존 Tiny6/결과338해시 보존. GPU3 GTSRB R18 WaNet smoke43.1초 통과 후 P8 첫 추가 본학습 attempt4 시작(stage0 3/150 확인). 현재본학습7, P6 VALID244/P8 VALID0. 별도 P8 uploader/watch 실행; [상태](../a5000/P8_supplement_shortfall/STATUS_20261223.md).
 
+- 2026-12-23T03:47:59.437267+00:00: 사용자 승인으로 Tiny QuANTI 기존4개에 Q4 정상 정확도50% 보조 판정 등록. FP/Q8은55%, 원래55% INVALID와 FE본 결과 보존. 재학습 없이 별도Drive 전달 후 commit/push 승인; [요청](../a5000/P6_tiny_q4_floor50/REQUEST.md).
+
 ## 2. 2부 초기 틀 (ST01–ST13 시기, 옛 STAGED.md 1–4절)
 
 > **읽는 법 (2026-11-29):**

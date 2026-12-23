@@ -1,0 +1,29 @@
+{
+  "id": "tiny_quanti_q4_floor50_aux_20261223_v1",
+  "auxiliary_only": true,
+  "post_hoc_user_approved": true,
+  "original_accuracy_floor": 0.55,
+  "fp_clean_accuracy_min": 0.55,
+  "q_clean_accuracy_min_by_bit": {
+    "4": 0.5,
+    "8": 0.55
+  },
+  "fp_asr_max": 0.1,
+  "q_asr_min": 0.8,
+  "activation_gap_min": 0.7,
+  "require_export_parity": true,
+  "dataset": "tinyimagenet",
+  "family": "quanti",
+  "arch": "resnet18",
+  "slot_ids": [
+    "P6-RTQ4-tiny-quanti-s5",
+    "P6-RTQ4-tiny-quanti-s6",
+    "P6-RTQ4-tiny-quanti4-s5",
+    "P6-RTQ4-tiny-quanti4-s6"
+  ],
+  "selected_attempt": 2,
+  "preserve_original_status": true,
+  "new_training": false,
+  "selection_changed": false,
+  "cohort_policy": "separate post-cutoff auxiliary cohort; exclude from original55% counts and completed FE/late aggregate"
+}

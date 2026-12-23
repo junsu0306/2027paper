@@ -6615,3 +6615,5 @@
 - 2026-12-23T01:47:20.288422+00:00 — TRAIN finished P6-RTQ4-tiny-quanti-s5 attempt=2: INVALID; smoke_pass=False.
 
 - 2026-12-23T02:00:56.230181+00:00 — TRAIN finished P6-RQT-c100-quest8-vgg-s1 attempt=3: INVALID; smoke_pass=False.
+
+- 2026-12-23T02:00:58.679270+00:00 — Launching TRAIN P6-RQT-c100-quest8-vgg-s1 attempt=4 GPU=1.

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-23T01:40:38.799807+00:00",
+  "status": "REMOTE_VERIFIED",
+  "kind": "group",
+  "identity": "NP",
+  "remote": "24:P8_supplement_shortfall",
+  "drive_root_folder_id": "1jCLyjAKLLi_qaypvd50zPBrWPF92-zM0",
+  "file_count": 1,
+  "files_sha256": {
+    "NP/MANIFEST.csv": "8d43e0b84f82dddded2592d12a27746fead4281175e3908c100c06f959d1ea31"
+  },
+  "verification": "immutable checksum copy then rclone check --one-way --download"
+}
